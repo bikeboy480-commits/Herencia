@@ -1,0 +1,27 @@
+{
+  "description": "Shared normalization vectors. Checked by tests/validator/test_normalize_vectors.py (reference) and game/tests/test_intent_matcher.gd (runtime). Add a case here when either side changes.",
+  "minimal_pairs": [["si", "sí"], ["tu", "tú"], ["papa", "papá"]],
+  "cases": [
+    {"input": "¡Buenos DÍAS!", "expect": "buenos dias"},
+    {"input": "  ¿Cuánto   cuesta? ", "expect": "cuanto cuesta"},
+    {"input": "Quiero el pan, por favor.", "expect": "quiero el pan por favor"},
+    {"input": "año", "expect": "año"},
+    {"input": "AÑO", "expect": "año"},
+    {"input": "ano", "expect": "ano"},
+    {"input": "Sí", "expect": "sí"},
+    {"input": "si", "expect": "si"},
+    {"input": "¿Tú?", "expect": "tú"},
+    {"input": "Papá", "expect": "papá"},
+    {"input": "pingüino", "expect": "pinguino"},
+    {"input": "«Mande»…", "expect": "mande"},
+    {"input": "“Hola”, dijo", "expect": "hola dijo"},
+    {"input": "No, gracias", "expect": "no gracias"},
+    {"input": "medio-día", "expect": "medio dia"},
+    {"input": "Árbol Él Óscar Úrsula Íñigo", "expect": "arbol el oscar ursula iñigo"},
+    {"input": "café", "expect": "cafe"},
+    {"input": "sí", "expect": "sí"},
+    {"input": "año", "expect": "año"},
+    {"input": "", "expect": ""},
+    {"input": "?!", "expect": ""}
+  ]
+}

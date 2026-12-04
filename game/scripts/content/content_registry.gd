@@ -1,5 +1,7 @@
-## Loads content packs for the runtime. First slice: pack manifests and `sprites` documents.
-## T-3 extends this to the remaining document kinds.
+## Loads content packs for the runtime: manifests and every document kind the dialogue
+## runtime needs (state, characters, dialogue, lexicon, quests, field_guide, encounters,
+## strings, match_tests, sprites). The Python validator is the authority on content
+## correctness; this loader only reports what it cannot use (bad JSON, duplicate IDs).
 ##
 ## Roots are folders that contain one folder per pack (each with manifest.json).
 ## Default roots, in order:
@@ -14,8 +16,37 @@ extends RefCounted
 
 const ROOTS_ENV := "HERENCIA_CONTENT_ROOTS"
 
+const LOCALE := "es-MX"
+## Document kinds loaded from <pack>/<kind>/*.json, and the list field each one holds.
+const KIND_LISTS := {
+	"state": ["flags", "counters"],
+	"characters": ["characters"],
+	"dialogue": ["dialogues"],
+	"lexicon": ["units", "intents", "minimal_pairs"],
+	"quests": ["quests"],
+	"field_guide": ["entries"],
+	"encounters": ["encounters"],
+	"match_tests": ["cases"],
+}
+
 ## pack id -> {manifest: Dictionary, dir: String}
 var packs: Dictionary = {}
+## id -> definition, per kind. Each definition gets a "_pack" key with its pack id.
+var flags: Dictionary = {}
+var counters: Dictionary = {}
+var characters: Dictionary = {}
+var dialogues: Dictionary = {}
+var units: Dictionary = {}
+var intents: Dictionary = {}
+var quests: Dictionary = {}
+var guide_entries: Dictionary = {}
+var encounters: Dictionary = {}
+## Arrays of minimal pair form lists, e.g. [["si", "sí"]].
+var minimal_pairs: Array = []
+## Match test documents: [{pack, file, cases}].
+var match_tests: Array = []
+## locale -> {key: text}
+var strings: Dictionary = {}
 ## sprite id -> {def: Dictionary, pack: String, dir: String}
 var _sprite_docs: Dictionary = {}
 var _sprite_cache: Dictionary = {}
@@ -56,6 +87,20 @@ func load_pack(pack_dir: String) -> bool:
 	if packs.has(pid):
 		return false
 	packs[pid] = {"manifest": manifest, "dir": pack_dir}
+	for kind in KIND_LISTS:
+		for f in _json_files(pack_dir.path_join(kind)):
+			var doc = _read_json(pack_dir.path_join(kind).path_join(f))
+			if not doc is Dictionary or doc.get("kind") != kind:
+				errors.append("E_DOC %s/%s/%s" % [pid, kind, f])
+				continue
+			_add_doc(pid, kind, f, doc)
+	for f in _json_files(pack_dir.path_join("strings")):
+		var doc = _read_json(pack_dir.path_join("strings").path_join(f))
+		if not doc is Dictionary or doc.get("kind") != "strings":
+			errors.append("E_DOC %s/strings/%s" % [pid, f])
+			continue
+		var table: Dictionary = strings.get_or_add(str(doc.get("locale", f.get_basename())), {})
+		table.merge(doc.get("strings", {}), false)
 	var sprites_dir := pack_dir.path_join("sprites")
 	var d := DirAccess.open(sprites_dir)
 	if d != null:
@@ -73,6 +118,79 @@ func load_pack(pack_dir: String) -> bool:
 					continue
 				_sprite_docs[sid] = {"def": s, "pack": pid, "dir": pack_dir}
 	return true
+
+
+func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
+	match kind:
+		"state":
+			_add_all(pid, doc.get("flags", []), flags)
+			_add_all(pid, doc.get("counters", []), counters)
+		"characters":
+			_add_all(pid, doc.get("characters", []), characters)
+		"dialogue":
+			_add_all(pid, doc.get("dialogues", []), dialogues)
+		"lexicon":
+			_add_all(pid, doc.get("units", []), units)
+			_add_all(pid, doc.get("intents", []), intents)
+			for mp in doc.get("minimal_pairs", []):
+				minimal_pairs.append(mp.get("forms", []))
+		"quests":
+			_add_all(pid, doc.get("quests", []), quests)
+		"field_guide":
+			_add_all(pid, doc.get("entries", []), guide_entries)
+		"encounters":
+			_add_all(pid, doc.get("encounters", []), encounters)
+		"match_tests":
+			match_tests.append({"pack": pid, "file": file, "cases": doc.get("cases", [])})
+
+
+func _add_all(pid: String, items: Array, into: Dictionary) -> void:
+	for item in items:
+		if not item is Dictionary:
+			continue
+		var id := str(item.get("id", ""))
+		if into.has(id):
+			errors.append("E_DUPLICATE_ID %s" % id)
+			continue
+		item["_pack"] = pid
+		if into == dialogues:
+			# Index nodes by local id for the runner.
+			var by_id := {}
+			for n in item.get("nodes", []):
+				by_id[str(n.get("id", ""))] = n
+			item["_nodes"] = by_id
+		into[id] = item
+
+
+## Display text for a string key. Falls back to `en`, then to the key in brackets so a
+## missing string is visible in the sandbox instead of silently blank.
+func text(key: String, locale: String = LOCALE) -> String:
+	var t = strings.get(locale, {}).get(key)
+	if t == null:
+		t = strings.get("en", {}).get(key)
+	return str(t) if t != null else "[%s]" % key
+
+
+func character_name(character_id: String) -> String:
+	var c: Dictionary = characters.get(character_id, {})
+	return text(str(c["name"])) if c.has("name") else ""
+
+
+## Classification of the pack that defines `id` ("canonical", "noncanonical", "test_only").
+func classification_of_pack(pack_id: String) -> String:
+	return str(packs.get(pack_id, {}).get("manifest", {}).get("classification", ""))
+
+
+static func _json_files(dir_path: String) -> PackedStringArray:
+	var d := DirAccess.open(dir_path)
+	if d == null:
+		return PackedStringArray()
+	var out := PackedStringArray()
+	for f in d.get_files():
+		if f.ends_with(".json"):
+			out.append(f)
+	out.sort()
+	return out
 
 
 func has_sprite(sprite_id: String) -> bool:
@@ -110,7 +228,8 @@ func get_sprite_or_placeholder(sprite_id: String) -> SpriteDef:
 
 
 func summary() -> String:
-	return "content: %d packs, %d sprites, %d errors" % [packs.size(), _sprite_docs.size(), errors.size()]
+	return "content: %d packs, %d sprites, %d characters, %d dialogues, %d intents, %d errors" % [
+		packs.size(), _sprite_docs.size(), characters.size(), dialogues.size(), intents.size(), errors.size()]
 
 
 static func _load_texture(path: String) -> Texture2D:
