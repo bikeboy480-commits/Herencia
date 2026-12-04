@@ -39,6 +39,11 @@
           "conditions": {
             "$ref": "common.schema.json#/$defs/condition"
           },
+          "fragment": {
+            "type": "boolean",
+            "default": false,
+            "description": "Reusable fragment, entered via 'call' nodes and returning at 'end'."
+          },
           "participants": {
             "type": "array",
             "items": {
@@ -68,6 +73,7 @@
                     "effects",
                     "encounter",
                     "jump",
+                    "call",
                     "end"
                   ]
                 }
@@ -112,6 +118,25 @@
                       },
                       "next": {
                         "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "variants": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "common.schema.json#/$defs/text_key"
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true,
+                        "description": "Alternative texts for repeat visits; 'text' is the first variant."
+                      },
+                      "variant_mode": {
+                        "enum": [
+                          "cycle",
+                          "random_no_repeat"
+                        ],
+                        "default": "cycle"
+                      },
+                      "audio": {
+                        "$ref": "common.schema.json#/$defs/asset_path"
                       }
                     }
                   }
@@ -250,6 +275,9 @@
                       },
                       "on_unmatched": {
                         "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "hints": {
+                        "$ref": "common.schema.json#/$defs/hints"
                       }
                     }
                   }
@@ -420,6 +448,46 @@
                       },
                       "dialogue": {
                         "$ref": "common.schema.json#/$defs/id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "call"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "dialogue",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "call"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "dialogue": {
+                        "$ref": "common.schema.json#/$defs/id"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
                       }
                     }
                   }

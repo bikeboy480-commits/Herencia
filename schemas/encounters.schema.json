@@ -231,6 +231,9 @@
               }
             }
           },
+          "hints": {
+            "$ref": "common.schema.json#/$defs/hints"
+          },
           "outcomes": {
             "type": "array",
             "items": {

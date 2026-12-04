@@ -14,6 +14,7 @@ content/<pack_id>/
   lexicon/*.json         lexical units, intents, formulations, minimal pairs
   field_guide/*.json
   quests/*.json
+  match_tests/*.json     deterministic intent-matching cases
   strings/<locale>.json  es-MX required, en optional
   assets/                images and audio referenced by content
 ```
