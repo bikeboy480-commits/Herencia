@@ -65,7 +65,8 @@ def to_dict(result, redact: bool) -> dict:
         m = p.manifest if isinstance(p.manifest, dict) else {}
         packs.append({
             "id": r.pack(p.id),
-            "kind": m.get("kind"),
+            "classification": m.get("classification"),
+            "visibility": m.get("visibility"),
             "version": m.get("version"),
             "sealed": p.sealed,
             "redacted": r.is_sealed(p.id),
@@ -108,7 +109,7 @@ def to_text(result, redact: bool) -> str:
     for p in d["packs"]:
         tag = " sealed, redacted" if p["redacted"] else (" sealed" if p["sealed"] else "")
         lines.append("")
-        lines.append(f"pack {p['id']} [{p['kind']}{tag}] v{p['version']}  documents={p.get('documents', 0)}")
+        lines.append(f"pack {p['id']} [{p['classification']}{tag}] v{p['version']}  documents={p.get('documents', 0)}")
         if p.get("counts"):
             lines.append("  counts: " + " ".join(f"{k}={v}" for k, v in p["counts"].items()))
         if p.get("review_status"):
@@ -116,6 +117,8 @@ def to_text(result, redact: bool) -> str:
         if p.get("strings"):
             lines.append("  strings: " + " ".join(f"{k}={v}" for k, v in p["strings"].items())
                          + f"  text refs missing en: {p.get('text_refs_missing_en', 0)}")
+        if p.get("match_tests"):
+            lines.append("  match_tests: " + " ".join(f"{k}={v}" for k, v in p["match_tests"].items()))
     if d["issues"]:
         lines.append("")
     for i in d["issues"]:

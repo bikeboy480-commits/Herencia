@@ -26,6 +26,7 @@ KIND_SCHEMAS = {
     "encounters": "encounters.schema.json",
     "field_guide": "field-guide.schema.json",
     "quests": "quests.schema.json",
+    "match_tests": "match-tests.schema.json",
 }
 
 

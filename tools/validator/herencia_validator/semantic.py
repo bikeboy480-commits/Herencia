@@ -90,6 +90,9 @@ class Validator:
         self.used_ids: set[str] = set()
         self.formulation_texts = []  # (formulation_id, intent_id, text, ctx, ptr)
         self.minimal_pair_forms = []
+        self.match_cases = []        # (case, ctx, ptr)
+        self.fragment_calls = []     # (dialogue_id, ctx, ptr)
+        self.match_stats: dict[str, Counter] = defaultdict(Counter)
 
         packs = [load_pack(p) for p in discover(paths)]
         self.packs = packs
@@ -112,6 +115,8 @@ class Validator:
                     self._walk(pack, doc)
         self._resolve_refs()
         self._check_ambiguity()
+        self._check_calls()
+        self._run_match_tests()
         self._check_unused(packs)
         stats = self._stats(packs)
         order = {ERROR: 0, WARNING: 1}
@@ -165,9 +170,10 @@ class Validator:
                 if not semver.satisfies(target.manifest["version"], dep["version"]):
                     self.err("E_DEP_VERSION", p, ptr, "dependency {dep} version does not satisfy {c}",
                              file="manifest.json", dep=Id(dep["id"]), c=dep["version"])
-                if p.manifest["kind"] == "canonical" and target.manifest["kind"] != "canonical":
-                    self.err("E_DEP_KIND", p, ptr, "canonical pack may not depend on a {k} pack",
-                             file="manifest.json", k=target.manifest["kind"])
+                if (p.manifest["classification"] == "canonical"
+                        and target.manifest["classification"] != "canonical"):
+                    self.err("E_DEP_CLASSIFICATION", p, ptr, "canonical pack may not depend on a {k} pack",
+                             file="manifest.json", k=target.manifest["classification"])
         # cycles and visibility
         self.visible: dict[str, set[str]] = {}
         for p in ok:
@@ -397,6 +403,31 @@ class Validator:
     def _walk_strings(self, pack, f, d):
         pass
 
+    def hints(self, hints, ctx, ptr):
+        seen = set()
+        for i, h in enumerate(hints or []):
+            hp = f"{ptr}/{i}"
+            if h["id"] in seen:
+                self.err("E_LOCAL_DUPLICATE", ctx, hp + "/id", "hint {loc} is defined twice", loc=Local(h["id"]))
+            seen.add(h["id"])
+            self.text(h["text"], ctx, hp + "/text")
+            if "conditions" in h:
+                self.condition(h["conditions"], ctx, hp + "/conditions")
+
+    def _walk_match_tests(self, pack, f, d):
+        seen = set()
+        for i, c in enumerate(d["cases"]):
+            cp = pointer("cases", i)
+            ctx = Ctx(pack, f, None)
+            if c["id"] in seen:
+                self.err("E_LOCAL_DUPLICATE", ctx, cp + "/id", "case {loc} is defined twice", loc=Local(c["id"]))
+            seen.add(c["id"])
+            for j, iid in enumerate(c.get("candidates", [])):
+                self.ref(("intent",), iid, ctx, f"{cp}/candidates/{j}")
+            if "intent" in c["expect"]:
+                self.ref(("intent",), c["expect"]["intent"], ctx, cp + "/expect/intent")
+            self.match_cases.append((c, ctx, cp))
+
     def _walk_state(self, pack, f, d):
         for i, c in enumerate(d.get("counters", [])):
             ctx, ptr = Ctx(pack, f, c["id"]), pointer("counters", i)
@@ -440,6 +471,10 @@ class Validator:
                 for key in ("text", "prompt"):
                     if key in n:
                         self.text(n[key], ctx, f"{np}/{key}")
+                for k, v in enumerate(n.get("variants", [])):
+                    self.text(v, ctx, f"{np}/variants/{k}")
+                self.asset(n.get("audio"), ctx, np + "/audio")
+                self.hints(n.get("hints"), ctx, np + "/hints")
                 if "next" in n:
                     targets.append((n["next"], np + "/next"))
                 if t == "choice":
@@ -470,6 +505,9 @@ class Validator:
                     self.ref(("encounter",), n["encounter"], ctx, np + "/encounter")
                 elif t == "jump":
                     self.ref(("dialogue",), n["dialogue"], ctx, np + "/dialogue")
+                elif t == "call":
+                    self.ref(("dialogue",), n["dialogue"], ctx, np + "/dialogue")
+                    self.fragment_calls.append((n["dialogue"], ctx, np + "/dialogue"))
                 for tgt, tp in targets:
                     if tgt not in nodes:
                         self.err("E_LOCAL_MISSING", ctx, tp, "node {loc} is not defined", loc=Local(tgt))
@@ -533,6 +571,7 @@ class Validator:
             if (uses_intents or enc["mode"] != "nonverbal") and "on_unclear" not in enc:
                 self.err("E_NO_CLARIFICATION", ctx, base,
                          "encounter accepts speech but has no on_unclear clarification")
+            self.hints(enc.get("hints"), ctx, base + "/hints")
             for key in ("on_unclear", "on_unmatched"):
                 if key in enc:
                     self.text(enc[key]["reply"], ctx, f"{base}/{key}/reply")
@@ -671,6 +710,7 @@ class Validator:
                 fctx = Ctx(pack, f, fm["id"])
                 self.formulation_texts.append((fm["id"], it["id"], fm["text"], fctx, fp))
                 self.text(fm.get("meaning"), fctx, fp + "/meaning")
+                self.asset(fm.get("audio"), fctx, fp + "/audio")
                 for k, u in enumerate(fm.get("lexicon", [])):
                     self.ref(("unit",), u, fctx, f"{fp}/lexicon/{k}")
                 used = set(SLOT_RE.findall(fm["text"]))
@@ -770,6 +810,43 @@ class Validator:
                 self.warn("W_DUPLICATE_FORMULATION", ctx, ptr + "/text",
                           "duplicates {other} after normalization", other=Id(prev[0]))
 
+    def _check_calls(self):
+        for did, ctx, ptr in self.fragment_calls:
+            d = self.defs.get(did)
+            if d and d.type == "dialogue" and not d.data.get("fragment", False):
+                self.warn("W_CALL_NOT_FRAGMENT", ctx, ptr, "{id} is called but not marked as a fragment", id=Id(did))
+
+    def _run_match_tests(self):
+        """Exact matching after normalization, with slots expanded. Fuzzy cases ('unclear') are skipped."""
+        if not self.match_cases:
+            return
+        protected = normalize.protected_forms(self.minimal_pair_forms)
+        table = defaultdict(set)  # normalized text -> intent ids
+        for fid, intent, text, ctx, ptr in self.formulation_texts:
+            fm = self.defs[fid].data if fid in self.defs else {}
+            for surface in _expand(text, fm.get("slots", [])):
+                table[normalize.normalize(surface, protected)].add(intent)
+        for case, ctx, ptr in self.match_cases:
+            stats = self.match_stats[ctx.pack.id]
+            expect = case["expect"]
+            if expect.get("result") == "unclear":
+                stats["skipped"] += 1
+                continue
+            visible = self.visible.get(ctx.pack.id, {ctx.pack.id})
+            hits = {i for i in table.get(normalize.normalize(case["input"], protected), set())
+                    if i in self.defs and self.defs[i].pack.id in visible}
+            if "candidates" in case:
+                hits &= set(case["candidates"])
+            got = next(iter(hits)) if len(hits) == 1 else ("no_match" if not hits else "ambiguous")
+            want = expect.get("intent") or expect.get("result")
+            if got == want:
+                stats["passed"] += 1
+            else:
+                stats["failed"] += 1
+                self.err("E_MATCH_TEST", ctx, ptr, "case {loc} expected {want}, got {got}", loc=Local(case["id"]),
+                         want=Id(want) if "intent" in expect else want,
+                         got=Id(got) if got not in ("no_match", "ambiguous") else got)
+
     def _check_unused(self, packs):
         # Unused checks need every document walked; skip packs with schema failures to avoid noise.
         partial = {p.id for p in packs if any(not d.schema_ok for d in p.documents)}
@@ -822,7 +899,18 @@ class Validator:
                 "strings": dict(sorted(strings.items())),
                 "text_refs_missing_en": self.missing_en.get(p.id, 0),
             }
+            if self.match_stats.get(p.id):
+                out[p.id]["match_tests"] = dict(sorted(self.match_stats[p.id].items()))
         return out
+
+
+def _expand(text, slots, limit=500):
+    """All surface forms of a formulation, slots filled with their listed values."""
+    forms = [text]
+    for slot in slots:
+        marker = "{" + slot["name"] + "}"
+        forms = [f.replace(marker, v["text"]) for f in forms for v in slot["values"]][:limit]
+    return forms
 
 
 def _reachable(start, edges):

@@ -243,9 +243,9 @@ def test_negation_flag(ws):
 
 # Packs, dependencies, migrations
 
-def _second_pack(ws, kind="test", deps=None, ns="tsx"):
+def _second_pack(ws, kind="test_only", deps=None, ns="tsx"):
     ws.write("manifest.json", {"format": "herencia.pack", "id": "tst_ext", "namespace": ns, "version": "0.2.0",
-                               "schema_version": "0.1", "kind": kind, "sealed": False,
+                               "schema_version": "0.1", "classification": kind, "visibility": "public",
                                "dependencies": deps or []}, pack="tst_ext")
 
 
@@ -261,7 +261,7 @@ def test_dependency_version(ws):
 
 def test_canonical_cannot_depend_on_test(ws):
     _second_pack(ws, kind="canonical", deps=[{"id": "tst_core", "version": ">=0.1.0 <0.2.0"}])
-    assert "E_DEP_KIND" in ws.codes()
+    assert "E_DEP_CLASSIFICATION" in ws.codes()
 
 
 def test_dependency_cycle(ws):
@@ -355,3 +355,61 @@ def test_terminal_with_next(ws):
     ws.edit(QST, lambda d: d["quests"][0]["stages"][1].update(
         next=[{"stage": "s3", "when": {"op": "flag", "flag": "tst.flag.a", "value": True}}]))
     assert "W_TERMINAL_HAS_NEXT" in ws.codes()
+
+
+# Classification and visibility
+
+def test_only_canonical_may_be_sealed(ws):
+    ws.edit("manifest.json", lambda m: m.update(visibility="sealed"))
+    assert "E_SCHEMA" in ws.codes()
+    ws.edit("manifest.json", lambda m: m.update(classification="canonical"))
+    assert "E_SCHEMA" not in ws.codes()
+
+
+# Section 12 additions
+
+def test_call_target_should_be_fragment(ws):
+    ws.edit(DLG, lambda d: d["dialogues"][1].update(fragment=False))
+    assert "W_CALL_NOT_FRAGMENT" in ws.codes()
+
+
+def test_hint_duplicate_and_missing_text(ws):
+    def f(d):
+        nodes(d)[1]["hints"].append({"id": "h1", "text": "tst.str.nope"})
+    ws.edit(DLG, f)
+    codes = ws.codes()
+    assert "E_LOCAL_DUPLICATE" in codes and "E_STRING_MISSING" in codes
+
+
+def test_variant_text_must_exist(ws):
+    ws.edit(DLG, lambda d: nodes(d)[0]["variants"].append("tst.str.nope"))
+    assert "E_STRING_MISSING" in ws.codes()
+
+
+def test_audio_asset_checked(ws):
+    ws.edit(DLG, lambda d: nodes(d)[0].update(audio="assets/missing.ogg"))
+    assert "W_ASSET_MISSING" in ws.codes()
+
+
+MT = "match_tests/greetings.json"
+
+
+def test_match_tests_pass_and_skip_unclear(ws):
+    result = ws.run()
+    assert result.stats["tst_core"]["match_tests"] == {"passed": 8, "skipped": 1}
+
+
+def test_match_test_failure(ws):
+    ws.edit(MT, lambda d: d["cases"][0].update(expect={"intent": "tst.int.deny"}))
+    issues = [i for i in ws.run().issues if i.code == "E_MATCH_TEST"]
+    assert len(issues) == 1 and issues[0].args["got"] == "tst.int.greet"
+
+
+def test_match_test_enye_is_strict(ws):
+    ws.edit(MT, lambda d: d["cases"].append({"id": "enye", "input": "Hola, amina", "expect": {"result": "no_match"}}))
+    assert "E_MATCH_TEST" not in ws.codes()
+
+
+def test_match_test_unknown_intent(ws):
+    ws.edit(MT, lambda d: d["cases"][0].update(expect={"intent": "tst.int.nope"}))
+    assert "E_REF_MISSING" in ws.codes()

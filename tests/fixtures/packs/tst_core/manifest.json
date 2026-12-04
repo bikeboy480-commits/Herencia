@@ -4,7 +4,7 @@
   "namespace": "tst",
   "version": "0.1.0",
   "schema_version": "0.1",
-  "kind": "test",
-  "sealed": false,
+  "classification": "test_only",
+  "visibility": "public",
   "dependencies": []
 }

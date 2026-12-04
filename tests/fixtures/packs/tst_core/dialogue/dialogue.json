@@ -5,29 +5,140 @@
     {
       "id": "tst.dlg.a",
       "start": "n1",
-      "participants": ["tst.chr.a"],
+      "participants": [
+        "tst.chr.a"
+      ],
       "nodes": [
-        { "id": "n1", "type": "line", "speaker": "tst.chr.a", "text": "tst.str.dlg_a_1", "next": "n2" },
-        { "id": "n2", "type": "input", "speaker": "tst.chr.a", "prompt": "tst.str.dlg_a_2",
-          "accept": [
-            { "intent": "tst.int.greet", "next": "n3", "effects": [{ "op": "set_flag", "flag": "tst.flag.a", "value": true }] },
-            { "intent": "tst.int.deny", "next": "n5" }
+        {
+          "id": "n1",
+          "type": "line",
+          "speaker": "tst.chr.a",
+          "text": "tst.str.dlg_a_1",
+          "next": "n2",
+          "variants": [
+            "tst.str.dlg_a_6"
           ],
-          "on_unclear": "n4", "on_unmatched": "n4" },
-        { "id": "n3", "type": "effects", "effects": [
-            { "op": "add_counter", "counter": "tst.ctr.a", "amount": 1, "grant": "tst.grant.a" },
-            { "op": "set_quest_status", "quest": "tst.qst.a", "status": "active" }
-          ], "next": "n6" },
-        { "id": "n4", "type": "line", "speaker": "tst.chr.a", "text": "tst.str.dlg_a_3", "next": "n2" },
-        { "id": "n5", "type": "choice", "options": [
-            { "text": "tst.str.dlg_a_4", "next": "n6" },
-            { "text": "tst.str.dlg_a_5", "next": "n6", "conditions": { "op": "flag", "flag": "tst.flag.a", "value": true } }
-          ] },
-        { "id": "n6", "type": "branch", "branches": [
-            { "if": { "op": "counter", "counter": "tst.ctr.a", "cmp": ">=", "value": 1 }, "next": "n7" }
-          ], "else": "n8" },
-        { "id": "n7", "type": "encounter", "encounter": "tst.enc.a", "next": "n8" },
-        { "id": "n8", "type": "end" }
+          "variant_mode": "random_no_repeat"
+        },
+        {
+          "id": "n2",
+          "type": "input",
+          "speaker": "tst.chr.a",
+          "prompt": "tst.str.dlg_a_2",
+          "accept": [
+            {
+              "intent": "tst.int.greet",
+              "next": "n3",
+              "effects": [
+                {
+                  "op": "set_flag",
+                  "flag": "tst.flag.a",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "intent": "tst.int.deny",
+              "next": "n5"
+            }
+          ],
+          "on_unclear": "n4",
+          "on_unmatched": "n4",
+          "hints": [
+            {
+              "id": "h1",
+              "text": "tst.str.hint_1",
+              "tier": 1
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "type": "effects",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tst.ctr.a",
+              "amount": 1,
+              "grant": "tst.grant.a"
+            },
+            {
+              "op": "set_quest_status",
+              "quest": "tst.qst.a",
+              "status": "active"
+            }
+          ],
+          "next": "n6"
+        },
+        {
+          "id": "n4",
+          "type": "call",
+          "dialogue": "tst.dlg.clarify",
+          "next": "n2"
+        },
+        {
+          "id": "n5",
+          "type": "choice",
+          "options": [
+            {
+              "text": "tst.str.dlg_a_4",
+              "next": "n6"
+            },
+            {
+              "text": "tst.str.dlg_a_5",
+              "next": "n6",
+              "conditions": {
+                "op": "flag",
+                "flag": "tst.flag.a",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "branch",
+          "branches": [
+            {
+              "if": {
+                "op": "counter",
+                "counter": "tst.ctr.a",
+                "cmp": ">=",
+                "value": 1
+              },
+              "next": "n7"
+            }
+          ],
+          "else": "n8"
+        },
+        {
+          "id": "n7",
+          "type": "encounter",
+          "encounter": "tst.enc.a",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tst.dlg.clarify",
+      "fragment": true,
+      "start": "c1",
+      "nodes": [
+        {
+          "id": "c1",
+          "type": "line",
+          "speaker": "tst.chr.a",
+          "text": "tst.str.dlg_a_3",
+          "next": "c2"
+        },
+        {
+          "id": "c2",
+          "type": "end"
+        }
       ]
     }
   ]

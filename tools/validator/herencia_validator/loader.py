@@ -14,6 +14,7 @@ FOLDER_KINDS = {
     "encounters": "encounters",
     "field_guide": "field_guide",
     "quests": "quests",
+    "match_tests": "match_tests",
 }
 IGNORED_FOLDERS = {"assets"}
 
@@ -49,7 +50,7 @@ class Pack:
     def sealed(self) -> bool:
         # Unknown sealing status is treated as sealed so nothing leaks.
         m = self.manifest
-        return True if not isinstance(m, dict) or not isinstance(m.get("sealed"), bool) else m["sealed"]
+        return not isinstance(m, dict) or m.get("visibility") != "public"
 
 
 def _read_json(path: Path):

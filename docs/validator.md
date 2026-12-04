@@ -19,7 +19,7 @@ Exit codes: `0` clean, `1` errors (or warnings with `--strict`), `2` bad argumen
 
 - Reports contain IDs, JSON pointers, counts and error codes. They never print content strings: display text, Spanish formulations, lemmas or slot values.
 - Schema errors are rebuilt from the schema side; the offending value is never echoed.
-- Sealed packs (`"sealed": true`) are redacted by default: pack ID, IDs in that namespace, file names and author-chosen pointer segments become `sealed:<hash>`. Folder names (the content kind) stay visible. `--reveal` disables redaction for content authors working locally.
+- Sealed packs (`"visibility": "sealed"`, canonical only) are redacted by default: pack ID, IDs in that namespace, file names and author-chosen pointer segments become `sealed:<hash>`. Folder names (the content kind) stay visible. `--reveal` disables redaction for content authors working locally.
 - A pack whose manifest cannot be read is treated as sealed.
 - Tests in `tests/validator/test_spoiler_safety.py` enforce this with a sentinel string.
 
@@ -40,7 +40,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_DUPLICATE_ID | ID defined twice across all packs |
 | E_DUPLICATE_STRING | String key defined twice for one locale |
 | E_DEP_MISSING / E_DEP_VERSION / E_DEP_CYCLE | Dependency not loaded, wrong version, or cyclic |
-| E_DEP_KIND | Canonical pack depends on a sandbox or test pack |
+| E_DEP_CLASSIFICATION | Canonical pack depends on a noncanonical or test_only pack |
 | E_REF_MISSING / E_REF_TYPE | Reference to an undefined ID, or to the wrong type |
 | E_REF_SCOPE | Reference into a pack that is not a dependency |
 | E_REF_RENAMED / E_REF_RETIRED | Reference to an ID listed in migrations |
@@ -57,8 +57,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_SLOT | Slot used but not declared, declared but unused, or declared twice |
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
+| E_MATCH_TEST | A match test case got a different intent or result than expected |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
+| W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
 | W_SPEAKER_NOT_PARTICIPANT | Speaker missing from the dialogue's participants |
 | W_NONVERBAL_INTENT | Nonverbal encounter responds to an intent |
 | W_NO_WITHDRAW / W_NO_WITHDRAW_OUTCOME | No `retirarse`, or no outcome with safety `withdrew` |
@@ -78,8 +80,14 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 
 `herencia_validator/normalize.py` is the reference for the runtime matcher: case-folded, punctuation removed, whitespace collapsed, accents stripped except on tokens listed in any `minimal_pairs`, `ñ` always kept. The GDScript matcher must reproduce it; shared test vectors will be added when the runtime matcher exists.
 
+## Match tests
+
+Cases in `match_tests/*.json` run against exact matching after normalization, with every slot value expanded. A case passes when exactly one candidate intent matches (or none, for `no_match`). `unclear` cases are skipped until the fuzzy matcher exists. Counts appear in the pack summary; inputs are never printed.
+
 ## Not yet checked
 
 - Full reachability (whether conditions can ever become true).
+- Deterministic encounter outcome tests (needs the EncounterRunner).
+- Multiple valid paths to an objective (needs condition analysis).
 - Encounter outcome coverage against tuning thresholds (needs the tuning config format).
 - Save migration round trips (needs SaveSystem).

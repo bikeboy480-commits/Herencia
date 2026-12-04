@@ -29,6 +29,9 @@
     "tst.str.fg_a_rev1": "TEXTO_ES_023",
     "tst.str.qst_a_title": "TEXTO_ES_024",
     "tst.str.qst_a_s1": "TEXTO_ES_025",
-    "tst.str.qst_a_obj1": "TEXTO_ES_026"
+    "tst.str.qst_a_obj1": "TEXTO_ES_026",
+    "tst.str.dlg_a_6": "TEXTO_ES_DLG_A_6",
+    "tst.str.hint_1": "TEXTO_ES_HINT_1",
+    "tst.str.hint_2": "TEXTO_ES_HINT_2"
   }
 }

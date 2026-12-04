@@ -23,6 +23,7 @@ def _poison(ws):
         d["intents"][0]["formulations"][1]["slots"][0]["values"][0]["text"] = SENTINEL
         d["minimal_pairs"][0]["forms"] = [SENTINEL, "sí"]
     ws.edit("lexicon/lexicon.json", lex)
+    ws.edit("match_tests/greetings.json", lambda d: d["cases"][0].update(input=SENTINEL))  # fails, input never shown
 
     def dlg(d):
         d["dialogues"][0]["nodes"][0]["text"] = SENTINEL           # pattern error on a text key field
@@ -42,7 +43,7 @@ def test_no_content_text_in_reports(ws):
 
 
 def test_sealed_pack_is_redacted(ws):
-    ws.edit("manifest.json", lambda m: m.update(sealed=True))
+    ws.edit("manifest.json", lambda m: m.update(classification="canonical", visibility="sealed"))
     ws.edit("dialogue/dialogue.json", lambda d: d["dialogues"][0]["nodes"][1]["accept"][0].update(intent="tst.int.nope"))
     result = ws.run()
     assert result.errors
@@ -55,7 +56,7 @@ def test_sealed_pack_is_redacted(ws):
 
 
 def test_sealed_unknown_property_names_are_redacted(ws):
-    ws.edit("manifest.json", lambda m: m.update(sealed=True))
+    ws.edit("manifest.json", lambda m: m.update(classification="canonical", visibility="sealed"))
     ws.edit("dialogue/dialogue.json", lambda d: d["dialogues"][0]["nodes"][1].update({SENTINEL: 1}))
     out = report.to_json(ws.run(), redact=True)
     assert SENTINEL not in out
