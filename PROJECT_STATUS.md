@@ -14,7 +14,7 @@ Last updated: 2026-12-04
 
 ## Art pipeline
 
-- Art asset contract, viewport and camera, asset validation: in review (130 validator tests, 16 Godot tests). See docs/art-asset-contract.md.
+- Art asset contract, viewport and camera, asset validation: in review (130 validator tests, 17 Godot tests). See docs/art-asset-contract.md.
 
 ## Open technical items
 

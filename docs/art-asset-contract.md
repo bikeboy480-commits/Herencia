@@ -25,7 +25,7 @@ Camera: `game/scripts/camera/pixel_camera_2d.gd` (`PixelCamera2D`).
 - Godot's built-in Camera2D smoothing and limits stay off. Call `snap_now()` after teleports and room changes.
 - UI lives on `CanvasLayer` nodes, so it is positioned in viewport pixels independent of the camera.
 - Dialogue overlay and conversation framing follow `docs/framing.md` (approved): panel top edge at or below y = 196, both speakers' full 48x64 frames on screen with at least 10 px between frame bottoms and the panel top. With the `[24, 60]` anchor, each speaker's anchor must sit between screen y 60 and 182 and screen x 24 and 616.
-- `begin_conversation(speakers)` moves the camera the least distance that satisfies this, snaps there before the panel opens and holds until `end_conversation()`. It stays inside the map when it can. When it cannot, it passes the map edge (Matt, 2026-12-04) and reports `out_of_bounds`; the area past the edge shows the clear color. It reports `fits = false` if the speakers are too far apart to frame at all; the camera still holds a best-effort center, so the dialogue caller must check `fits` before opening the panel and apply a fallback that restores full visibility first (for example bringing the speakers closer).
+- `begin_conversation(speakers)` moves the camera the least distance that satisfies this, snaps there before the panel opens and holds until `end_conversation()`. It stays inside the map when it can. When it cannot, it passes the map edge (Matt, 2026-12-04) and reports `out_of_bounds`; the area past the edge shows the clear color, #191D27 (Art Studio Release 0.1). It reports `fits = false` if the speakers are too far apart to frame at all; the camera still holds a best-effort center, so the dialogue caller must check `fits` before opening the panel and apply a fallback that restores full visibility first (for example bringing the speakers closer).
 - Level design rule, so the fallback stays rare: in scrolling maps, conversation spots (speaker anchors) sit at least 178 px (about 6 tiles) above the map's bottom edge and 60 px below its top. In small centered interiors, they sit no lower than 2 px below the room's vertical center.
 
 ## 2. Character sprites
@@ -272,7 +272,7 @@ Gameplay checks that need systems not built yet. Each must pass before its syste
 | AC-ART-01 | Movement | At the default walk speed, the walk cycle shows no foot sliding; one cycle covers 2 tiles. |
 | AC-ART-02 | Camera | Walking in all eight input directions at 1x, 2x and 3x shows no shimmer, seams or player jitter against tiles, with smoothing off and on. Checked on Matt's machine. |
 | AC-ART-03 | Camera, UI | Partial tile rows at the top and bottom read as intentional; dialogue and HUD overlays never cover the player in any camera position. |
-| AC-ART-04 | Camera | Small interiors are centered; the out-of-bounds area uses a palette color (choice pending the palette file). |
+| AC-ART-04 | Camera | Small interiors are centered; the out-of-bounds area shows the clear color #191D27. |
 | AC-ART-05 | Movement | The 20x10 footprint passes one-tile doorways and corridors without snagging and slides along walls. |
 | AC-ART-06 | Rendering | Characters sort correctly in front of and behind 1x2 objects and each other; `Overhead` always covers characters. |
 | AC-ART-07 | Rendering | No interactable spot is fully hidden; decide whether a silhouette for hidden characters is needed. |
