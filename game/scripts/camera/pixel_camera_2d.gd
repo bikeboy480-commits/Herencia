@@ -55,7 +55,8 @@ func snap_now() -> void:
 
 
 ## Frames the given speakers (their global positions are feet anchors) and holds the camera.
-## Returns {center: Vector2i, fits: bool, out_of_bounds: bool}.
+## Returns {center: Vector2i, fits: bool, out_of_bounds: bool}. When fits is false the camera
+## still holds a best-effort center; the caller must apply a fallback before opening the panel.
 func begin_conversation(speakers: Array) -> Dictionary:
 	var anchors: Array[Vector2] = []
 	for n in speakers:
