@@ -1,0 +1,121 @@
+{
+  "kind": "match_tests",
+  "schema_version": "0.1",
+  "cases": [
+    {
+      "id": "hola",
+      "input": "hola",
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "buenos_dias_sin_acento",
+      "input": "buenos dias",
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "mayusculas_puntuacion",
+      "input": "¡BUENAS TARDES!",
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "precio",
+      "input": "cuanto cuesta",
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "precio_slot",
+      "input": "¿Cuánto cuesta el agua?",
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "pedido_slot",
+      "input": "Quiero un pan, por favor",
+      "expect": {
+        "intent": "pdp.int.request_item"
+      }
+    },
+    {
+      "id": "pedido_me_da",
+      "input": "me da el pan por favor",
+      "expect": {
+        "intent": "pdp.int.request_item"
+      }
+    },
+    {
+      "id": "pedido_no_listado",
+      "input": "Quiero tortillas",
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "gracias",
+      "input": "Muchas gracias",
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "repetir",
+      "input": "No entiendo",
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "negacion_estricta",
+      "input": "entiendo",
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "rechazo",
+      "input": "No, gracias",
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "si_acento",
+      "input": "Sí",
+      "expect": {
+        "intent": "pdp.int.affirm"
+      }
+    },
+    {
+      "id": "si_sin_acento",
+      "input": "si",
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "candidatos",
+      "input": "hola",
+      "expect": {
+        "result": "no_match"
+      },
+      "candidates": [
+        "pdp.int.thanks"
+      ]
+    },
+    {
+      "id": "error_tipografico",
+      "input": "grasias",
+      "expect": {
+        "result": "unclear"
+      }
+    }
+  ]
+}

@@ -63,6 +63,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
 | W_SPEAKER_NOT_PARTICIPANT | Speaker missing from the dialogue's participants |
 | W_NONVERBAL_INTENT | Nonverbal encounter responds to an intent |
+| W_OUTCOME_UNREACHABLE | Encounter outcome with no `when` that no response resolves to |
 | W_NO_WITHDRAW / W_NO_WITHDRAW_OUTCOME | No `retirarse`, or no outcome with safety `withdrew` |
 | W_GUIDE_LOCKED | Field Guide entry or part never unlocked by any effect |
 | W_DUPLICATE_NUMBER | Two guide entries share a number |

@@ -565,6 +565,9 @@ class Validator:
                     self.err("E_COMMAND_UNAVAILABLE", ctx, rp + "/trigger",
                              "response uses command {cmd} which is not available", cmd=trig["command"])
                 self.text(r.get("reply"), ctx, rp + "/reply")
+                if "resolve" in r and r["resolve"] not in {o["id"] for o in enc["outcomes"]}:
+                    self.err("E_LOCAL_MISSING", ctx, rp + "/resolve", "outcome {loc} is not defined in this encounter",
+                             loc=Local(r["resolve"]))
                 if "conditions" in r:
                     self.condition(r["conditions"], ctx, rp + "/conditions")
                 self.effects(r.get("effects"), ctx, rp + "/effects")
@@ -576,9 +579,14 @@ class Validator:
                 if key in enc:
                     self.text(enc[key]["reply"], ctx, f"{base}/{key}/reply")
             withdraw_outcome = False
+            resolved = {r["resolve"] for r in enc.get("responses", []) if "resolve" in r}
             for j, oc in enumerate(enc["outcomes"]):
                 op = f"{base}/outcomes/{j}"
-                self.condition(oc["when"], ctx, op + "/when")
+                if "when" in oc:
+                    self.condition(oc["when"], ctx, op + "/when")
+                elif oc["id"] not in resolved:
+                    self.warn("W_OUTCOME_UNREACHABLE", ctx, op,
+                              "outcome {loc} has no condition and no response resolves to it", loc=Local(oc["id"]))
                 self.text(oc.get("text"), ctx, op + "/text")
                 self.effects(oc.get("effects"), ctx, op + "/effects")
                 res = oc["result"]

@@ -1,0 +1,126 @@
+{
+  "kind": "field_guide",
+  "schema_version": "0.1",
+  "entries": [
+    {
+      "id": "pdp.fg.criatura_a",
+      "number": 1,
+      "category": "fauna",
+      "name": "pdp.str.fg_a_name",
+      "original": [
+        {
+          "id": "orig1",
+          "topic": "behavior",
+          "text": "pdp.str.fg_a_orig1"
+        },
+        {
+          "id": "orig2",
+          "topic": "habitat",
+          "text": "pdp.str.fg_a_orig2"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev1",
+          "topic": "behavior",
+          "text": "pdp.str.fg_a_ev1",
+          "source": "observation",
+          "contradicts": [
+            "orig1"
+          ]
+        },
+        {
+          "id": "ev2",
+          "topic": "habitat",
+          "text": "pdp.str.fg_a_ev2",
+          "source": "encounter",
+          "supports": [
+            "orig2"
+          ]
+        }
+      ],
+      "revised": [
+        {
+          "id": "rev1",
+          "topic": "behavior",
+          "text": "pdp.str.fg_a_rev1",
+          "based_on": [
+            "ev1"
+          ]
+        }
+      ],
+      "vocabulary": [
+        "pdp.lex.tranquilo"
+      ],
+      "encounters": [
+        "pdp.enc.puente"
+      ],
+      "tags": [
+        "sandbox"
+      ]
+    },
+    {
+      "id": "pdp.fg.criatura_b",
+      "number": 2,
+      "category": "fauna",
+      "name": "pdp.str.fg_b_name",
+      "original": [
+        {
+          "id": "orig1",
+          "topic": "diet",
+          "text": "pdp.str.fg_b_orig1"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev1",
+          "topic": "diet",
+          "text": "pdp.str.fg_b_ev1",
+          "source": "observation",
+          "contradicts": [
+            "orig1"
+          ]
+        },
+        {
+          "id": "ev2",
+          "topic": "behavior",
+          "text": "pdp.str.fg_b_ev2",
+          "source": "observation"
+        }
+      ],
+      "revised": [
+        {
+          "id": "rev1",
+          "topic": "ecology",
+          "text": "pdp.str.fg_b_rev1",
+          "based_on": [
+            "ev1",
+            "ev2"
+          ]
+        }
+      ],
+      "manifestations": [
+        {
+          "id": "man_hojas",
+          "when": {
+            "op": "guide_unlocked",
+            "entry": "pdp.fg.criatura_b",
+            "part": "rev1"
+          },
+          "tags": [
+            "waking"
+          ]
+        }
+      ],
+      "vocabulary": [
+        "pdp.lex.agua"
+      ],
+      "encounters": [
+        "pdp.enc.claro"
+      ],
+      "tags": [
+        "sandbox"
+      ]
+    }
+  ]
+}
