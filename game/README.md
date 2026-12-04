@@ -4,7 +4,7 @@ Godot 4 project (4.7.2, pinned in CI). Planned runtime systems: ContentRegistry,
 
 ## What exists
 
-- `project.godot`: 640x360 viewport, integer scaling, nearest filtering, pixel snapping, texture importer defaults. See docs/art-asset-contract.md.
+- `project.godot`: kept in the exact format the Godot 4.7 editor writes, so opening the editor leaves it unchanged. Change settings in the editor, not by hand. 640x360 viewport, integer scaling, nearest filtering, pixel snapping, texture importer defaults. See docs/art-asset-contract.md.
 - `scripts/camera/pixel_camera_2d.gd`: bounded, pixel-aligned follow camera.
 - `scripts/art/corner_terrain.gd`: corner16 autotile layout to Godot terrain peering bits.
 - `scripts/movement/`: `PlayerController` and `WalkAnimator` (field movement, D-017).
