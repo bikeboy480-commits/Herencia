@@ -178,6 +178,15 @@ static func facing_for(dir: Vector2, current: String) -> String:
 	return v if v != "" else h
 
 
+## Turns to face a world position (the dominant axis), without moving.
+func face_toward(world_pos: Vector2) -> void:
+	var d := world_pos - global_position
+	if d.length_squared() < 1.0:
+		return
+	facing = ("right" if d.x > 0 else "left") if absf(d.x) > absf(d.y) else ("down" if d.y > 0 else "up")
+	_apply_frame()
+
+
 func current_column() -> int:
 	return animator.column()
 

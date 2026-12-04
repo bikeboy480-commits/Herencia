@@ -26,6 +26,13 @@
       "tags": [
         "nonverbal"
       ]
+    },
+    {
+      "id": "pdp.chr.guia",
+      "name": "pdp.str.chr_guia",
+      "tags": [
+        "role:guide"
+      ]
     }
   ]
 }

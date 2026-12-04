@@ -14,6 +14,8 @@
 ##   O  arch: walkable cell with an Overhead piece covering it and the cell above
 ##   N  NPC spot (static character, footprint collision)
 ##   P  player start
+##   Any letter passed in `spot_letters` records a named spot (feet position) in `spots`,
+##   for scenes that place specific characters there.
 class_name GridMapBuilder
 extends RefCounted
 
@@ -31,11 +33,13 @@ var overhead: Node2D
 var size_cells := Vector2i.ZERO
 var player_start := Vector2.ZERO
 var npc_spots: Array[Vector2] = []
+## letter -> feet position, for letters listed in build()'s `spot_letters`.
+var spots: Dictionary = {}
 var trees: Array[Node2D] = []
 var arches: Array[Node2D] = []
 
 
-func build(layout: PackedStringArray) -> Node2D:
+func build(layout: PackedStringArray, spot_letters: String = "") -> Node2D:
 	root = Node2D.new()
 	root.name = "Map"
 	ground = TileMapLayer.new()
@@ -70,6 +74,9 @@ func build(layout: PackedStringArray) -> Node2D:
 					npc_spots.append(feet)
 				"P":
 					player_start = feet
+				_:
+					if ch in spot_letters:
+						spots[ch] = feet
 	return root
 
 

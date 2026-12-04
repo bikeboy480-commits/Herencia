@@ -1,0 +1,241 @@
+## Runs one conversation through a dialogue graph (content-authoring-spec.md section 7.2).
+## UI-agnostic and deterministic, so headless tests drive it exactly like the panel does.
+##
+## Pull model: start(), then read `view` and answer it with advance() (line), choose()
+## (choice) or submit() (input). Each returns the next view. Nodes that show nothing
+## (branch, effects, call, jump, end inside a fragment) run automatically.
+##
+## view = {
+##   kind: "line" | "choice" | "input" | "end",
+##   node: "<dialogue id>#<node id>",
+##   speaker: character id or "", speaker_name: display name or "",
+##   text: display text (line text, choice or input prompt),
+##   options: [{index, text}]            choice only; options whose conditions fail are hidden
+##   hints: [{id, tier, text}]           input only; sorted by tier, the panel decides display
+##   attempts: int                       input only; failed tries at this node this conversation
+## }
+## An input node without its own `prompt` repeats the last line shown, so the question stays
+## on screen while the player types.
+##
+## Rules: node `effects` apply on entering the node; option and accept `effects` apply when
+## chosen. `on_unclear` never costs anything (no effects of its own are added by the engine).
+## `encounter` nodes are skipped with a logged warning until the EncounterRunner exists.
+class_name DialogueRunner
+extends RefCounted
+
+const AUTO_STEP_LIMIT := 256
+
+var registry: ContentRegistry
+var state: GameState
+var matcher: IntentMatcher
+var rng := RandomNumberGenerator.new()
+
+var view: Dictionary = {}
+## Node keys entered, in order, for tests and the debug overlay. IDs only.
+var trace: PackedStringArray = []
+var last_match: Dictionary = {}
+var warnings: PackedStringArray = []
+
+var _dialogue: Dictionary = {}
+var _node: Dictionary = {}
+## Return stack for `call`: [{dialogue: Dictionary, next: String}]
+var _stack: Array = []
+var _attempts: Dictionary = {}
+var _last_line := {"speaker": "", "text": ""}
+
+
+func _init(reg: ContentRegistry, st: GameState, m: IntentMatcher = null) -> void:
+	registry = reg
+	state = st
+	matcher = m if m != null else IntentMatcher.new(reg)
+
+
+func is_active() -> bool:
+	return not view.is_empty() and view["kind"] != "end"
+
+
+## True when the dialogue exists and its start `conditions` hold.
+func can_start(dialogue_id: String) -> bool:
+	var d: Dictionary = registry.dialogues.get(dialogue_id, {})
+	return not d.is_empty() and not d.get("fragment", false) and state.check(d.get("conditions"))
+
+
+func start(dialogue_id: String) -> Dictionary:
+	trace.clear()
+	warnings.clear()
+	_stack.clear()
+	_attempts.clear()
+	_last_line = {"speaker": "", "text": ""}
+	last_match = {}
+	_node = {}
+	if not can_start(dialogue_id):
+		warnings.append("W_DIALOGUE_UNAVAILABLE %s" % dialogue_id)
+		return _finish()
+	_dialogue = registry.dialogues[dialogue_id]
+	return _goto(str(_dialogue["start"]))
+
+
+## Continue past a line.
+func advance() -> Dictionary:
+	if view.get("kind") != "line":
+		return view
+	return _goto(str(_node.get("next", "")))
+
+
+## Pick a visible option by its `index` (as listed in view.options).
+func choose(index: int) -> Dictionary:
+	if view.get("kind") != "choice":
+		return view
+	var opts: Array = _node.get("options", [])
+	if index < 0 or index >= opts.size() or not state.check(opts[index].get("conditions")):
+		return view
+	var opt: Dictionary = opts[index]
+	state.apply(opt.get("effects", []))
+	return _goto(str(opt.get("next", "")))
+
+
+## Answer an input node with typed (or recognized) Spanish. Empty input is ignored.
+## `uncertain` marks a low-confidence recognition result: it always routes to on_unclear.
+func submit(text: String, uncertain: bool = false) -> Dictionary:
+	if view.get("kind") != "input" or text.strip_edges() == "":
+		return view
+	var accepted: Array = []
+	for a in _node.get("accept", []):
+		if state.check(a.get("conditions")):
+			accepted.append(a)
+	var candidates: Array = []
+	for a in accepted:
+		candidates.append(str(a.get("intent", "")))
+	last_match = {"result": "unclear", "intent": ""} if uncertain else matcher.match_text(text, candidates)
+	var key := _key()
+	if last_match["result"] == "intent":
+		for a in accepted:
+			if a.get("intent") == last_match["intent"]:
+				state.apply(a.get("effects", []))
+				return _goto(str(a.get("next", "")))
+	_attempts[key] = int(_attempts.get(key, 0)) + 1
+	var target := str(_node.get("on_unclear" if last_match["result"] == "unclear" else "on_unmatched", ""))
+	return _goto(target)
+
+
+## Leave the conversation now (the player walked away). State changes so far are kept.
+func abort() -> Dictionary:
+	return _finish()
+
+
+func _key() -> String:
+	return "%s#%s" % [_dialogue.get("id", ""), _node.get("id", "")]
+
+
+func _goto(node_id: String) -> Dictionary:
+	for _i in AUTO_STEP_LIMIT:
+		var n: Dictionary = _dialogue.get("_nodes", {}).get(node_id, {})
+		if n.is_empty():
+			warnings.append("E_NODE %s#%s" % [_dialogue.get("id", ""), node_id])
+			return _finish()
+		_node = n
+		trace.append(_key())
+		state.apply(n.get("effects", []))
+		match str(n.get("type", "")):
+			"line":
+				return _show_line()
+			"choice":
+				return _show_choice()
+			"input":
+				return _show_input()
+			"branch":
+				node_id = str(n.get("else", ""))
+				for b in n.get("branches", []):
+					if state.check(b.get("if")):
+						node_id = str(b.get("next", ""))
+						break
+			"effects":
+				# Node effects were applied on entry above.
+				node_id = str(n.get("next", ""))
+			"call":
+				var frag: Dictionary = registry.dialogues.get(str(n.get("dialogue", "")), {})
+				if frag.is_empty():
+					warnings.append("E_CALL %s" % n.get("dialogue", ""))
+					node_id = str(n.get("next", ""))
+					continue
+				_stack.append({"dialogue": _dialogue, "next": str(n.get("next", ""))})
+				_dialogue = frag
+				node_id = str(frag.get("start", ""))
+			"jump":
+				var target: Dictionary = registry.dialogues.get(str(n.get("dialogue", "")), {})
+				if target.is_empty():
+					warnings.append("E_JUMP %s" % n.get("dialogue", ""))
+					return _finish()
+				_dialogue = target
+				node_id = str(target.get("start", ""))
+			"encounter":
+				warnings.append("W_ENCOUNTER_PENDING %s" % n.get("encounter", ""))
+				node_id = str(n.get("next", ""))
+			"end":
+				if _stack.is_empty():
+					return _finish()
+				var frame: Dictionary = _stack.pop_back()
+				_dialogue = frame["dialogue"]
+				node_id = frame["next"]
+			_:
+				warnings.append("E_NODE_TYPE %s" % _key())
+				return _finish()
+	warnings.append("E_AUTO_LOOP %s" % _key())
+	return _finish()
+
+
+func _base_view(kind: String, speaker: String) -> Dictionary:
+	return {"kind": kind, "node": _key(), "speaker": speaker, "speaker_name": registry.character_name(speaker) if speaker != "" else ""}
+
+
+func _show_line() -> Dictionary:
+	var keys: Array = [str(_node.get("text", ""))]
+	keys.append_array(_node.get("variants", []))
+	var idx := 0
+	if keys.size() > 1:
+		var k := _key()
+		var last := int(state.variants.get(k, -1))
+		if str(_node.get("variant_mode", "cycle")) == "random_no_repeat":
+			idx = rng.randi_range(0, keys.size() - 2)
+			if last >= 0 and idx >= last:
+				idx += 1
+		else:
+			idx = (last + 1) % keys.size()
+		state.variants[k] = idx
+	var speaker := str(_node.get("speaker", ""))
+	view = _base_view("line", speaker)
+	view["text"] = registry.text(str(keys[idx]))
+	view["variant"] = idx
+	_last_line = {"speaker": speaker, "text": view["text"]}
+	return view
+
+
+func _show_choice() -> Dictionary:
+	view = _base_view("choice", _last_line["speaker"])
+	view["text"] = registry.text(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	var opts: Array = []
+	var all: Array = _node.get("options", [])
+	for i in all.size():
+		if state.check(all[i].get("conditions")):
+			opts.append({"index": i, "text": registry.text(str(all[i].get("text", "")))})
+	view["options"] = opts
+	return view
+
+
+func _show_input() -> Dictionary:
+	var speaker := str(_node.get("speaker", _last_line["speaker"]))
+	view = _base_view("input", speaker)
+	view["text"] = registry.text(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	var hints: Array = []
+	for h in _node.get("hints", []):
+		hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": registry.text(str(h.get("text", "")))})
+	hints.sort_custom(func(a, b): return a["tier"] < b["tier"])
+	view["hints"] = hints
+	view["attempts"] = int(_attempts.get(_key(), 0))
+	return view
+
+
+func _finish() -> Dictionary:
+	_stack.clear()
+	view = {"kind": "end", "node": _key() if not _node.is_empty() else "", "speaker": "", "speaker_name": "", "text": ""}
+	return view

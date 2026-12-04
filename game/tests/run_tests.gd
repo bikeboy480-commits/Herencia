@@ -13,6 +13,10 @@ const TEST_FILES := [
 	"res://tests/test_content_registry.gd",
 	"res://tests/test_player_movement.gd",
 	"res://tests/test_movement_scene.gd",
+	"res://tests/test_intent_matcher.gd",
+	"res://tests/test_game_state.gd",
+	"res://tests/test_dialogue_runner.gd",
+	"res://tests/test_dialogue_panel.gd",
 ]
 
 

@@ -1,30 +1,41 @@
-## Testing village movement sandbox (noncanonical, development only).
-## Walk the protagonist around a placeholder map with collision, the bounded pixel camera and
-## conversation framing. Controls: arrows or WASD move, E frames a conversation with the
-## nearest NPC, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
-## window to 1x/2x/3x, Esc quits.
+## Testing village sandbox (noncanonical, development only).
+## Walk the protagonist around a placeholder map and talk to the Pueblo de Pruebas cast:
+## E near a character frames the conversation (docs/framing.md) and plays its dialogue
+## through DialogueRunner and DialoguePanel. Typed replies are matched to authored intents.
+## Controls: arrows or WASD move, E talks and continues, Up/Down pick a reply, Enter says a
+## typed reply, Esc leaves a conversation (or quits), F1 toggles hints, F4 resets the
+## village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
+## window to 1x/2x/3x.
 extends Node2D
 
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 const TALK_RANGE := 64.0
+## Who stands where. Map placement has no content schema yet (characters carry no position),
+## so the sandbox scene owns it. Letters match LAYOUT. Tint tells placeholder sheets apart
+## until the characters have sprites.
+const CAST := {
+	"V": {"character": "pdp.chr.vendedora", "dialogue": "pdp.dlg.tienda", "tint": Color("#ffc8b4"), "facing": "down"},
+	"C": {"character": "pdp.chr.vecino", "dialogue": "pdp.dlg.vecino", "tint": Color("#b4c8ff"), "facing": "left"},
+	"G": {"character": "pdp.chr.guia", "dialogue": "pdp.dlg.guia", "tint": Color("#fff0a0"), "facing": "down"},
+}
 const LAYOUT := [
 	"########################################",
 	"#...................#..................#",
 	"#...................#..................#",
 	"#...................#...........#####..#",
 	"#....T..............#...........#......#",
-	"#...................#...........#......#",
+	"#.............G.....#...........#......#",
 	"#...........T.......#...........#......#",
 	"#...................#...........#......#",
 	"#...................O..............T...#",
 	"#.,,,,,,,,,,,,,,,,,.#..................#",
 	"#...P.....,....T....#..................#",
-	"#.....N...,.........#..................#",
+	"#.....V...,.........#..................#",
 	"#.........,.........#...###########....#",
 	"#.........,.........#..................#",
 	"#.......TT,.........#...###########....#",
 	"#.........,.........#..................#",
-	"#.........,.........#......N...........#",
+	"#.........,.........#......C...........#",
 	"#.........,.........#..................#",
 	"#.........,...................T........#",
 	"#.........,.........#..................#",
@@ -42,9 +53,14 @@ var registry: ContentRegistry
 var builder: GridMapBuilder
 var player: PlayerController
 var npcs: Array[PlayerController] = []
+## npc node -> CAST entry
+var cast_of: Dictionary = {}
 var camera: PixelCamera2D
 var hud: Label
-var panel: ColorRect
+var panel: DialoguePanel
+var state: GameState
+var runner: DialogueRunner
+var talking_to: PlayerController
 var _notice := ""
 var _notice_until := 0
 
@@ -60,7 +76,9 @@ func _ready() -> void:
 	var movement := Tuning.load_section("movement")
 
 	builder = GridMapBuilder.new()
-	add_child(builder.build(PackedStringArray(LAYOUT)))
+	add_child(builder.build(PackedStringArray(LAYOUT), "".join(CAST.keys())))
+	state = GameState.new(registry)
+	runner = DialogueRunner.new(registry, state)
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -68,22 +86,33 @@ func _ready() -> void:
 	player.position = builder.player_start
 	builder.objects.add_child(player)
 
-	for i in builder.npc_spots.size():
+	for letter in CAST:
+		if not builder.spots.has(letter):
+			continue
+		var entry: Dictionary = CAST[letter]
+		var cdef: Dictionary = registry.characters.get(entry["character"], {})
 		var npc := PlayerController.new()
-		npc.name = "Npc%d" % i
-		npc.setup(def, movement)
+		npc.name = str(entry["character"]).get_slice(".", 2).capitalize()
+		npc.setup(registry.get_sprite_or_placeholder(str(cdef.get("sprite", ""))), movement)
+		npc.sprite.modulate = entry["tint"]
 		npc.controllable = false
 		npc.collision_layer = 2
 		npc.collision_mask = 0
-		npc.position = builder.npc_spots[i]
+		npc.position = builder.spots[letter]
+		npc.facing = entry["facing"]
+		npc.step(Vector2.ZERO, 0.0)
 		builder.objects.add_child(npc)
 		npcs.append(npc)
+		cast_of[npc] = entry
+		if cdef.is_empty():
+			push_warning("%s not loaded; its spot stays silent." % entry["character"])
 
 	camera = PixelCamera2D.new()
 	camera.name = "Camera"
 	camera.target = player
 	camera.bounds = builder.bounds()
 	camera.process_priority = 10  # after the player moves this frame
+	camera.panel_top = DialoguePanel.PANEL.position.y
 	add_child(camera)
 	camera.make_current()
 	camera.snap_now()
@@ -91,11 +120,10 @@ func _ready() -> void:
 	var ui := CanvasLayer.new()
 	ui.layer = 10
 	add_child(ui)
-	panel = ColorRect.new()
-	panel.color = Color("#2c323e")
-	panel.position = Vector2(0, camera.panel_top)
-	panel.size = Vector2(640, 360 - camera.panel_top)
-	panel.visible = false
+	panel = DialoguePanel.new()
+	panel.advanced.connect(func(): _show(runner.advance()))
+	panel.chosen.connect(func(i: int): _show(runner.choose(i)))
+	panel.submitted.connect(func(t: String): _show(runner.submit(t)))
 	ui.add_child(panel)
 
 	var dbg := CanvasLayer.new()
@@ -116,12 +144,42 @@ func _process(_delta: float) -> void:
 		hud.text = "%s [%s]  pos %d,%d  %s col %d  smooth %s  %d fps\nArrows/WASD move  E talk  F2 smooth  F3 hide  1/2/3 scale" % [
 			PLAYER_SPRITE, src, roundi(player.position.x), roundi(player.position.y), player.facing,
 			player.current_column(), "on" if camera.smoothing_speed > 0 else "off", Engine.get_frames_per_second()]
+		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s" % [
+			"on" if panel.hints_enabled else "off", int(state.counters.get("pdp.ctr.coins", 0)),
+			state.quest_status("pdp.qst.pan"), _match_summary()]
 		if Time.get_ticks_msec() < _notice_until:
 			hud.text += "\n" + _notice
 
 
+func _match_summary() -> String:
+	var m := runner.last_match
+	if m.is_empty():
+		return "-"
+	return str(m["intent"]) if m["result"] == "intent" else str(m["result"])
+
+
+## Esc and F1 work even while the reply field has focus, so they are read before the GUI.
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo) or not panel.is_open():
+		return
+	match event.physical_keycode:
+		KEY_ESCAPE:
+			end_conversation()
+			get_viewport().set_input_as_handled()
+		KEY_F1:
+			panel.hints_enabled = not panel.hints_enabled
+			panel.queue_redraw()
+			get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.pressed and not event.echo):
+	if not (event is InputEventKey and event.pressed):
+		return
+	if panel.is_open():
+		if panel.handle_key(event):
+			get_viewport().set_input_as_handled()
+		return
+	if event.echo:
 		return
 	match event.physical_keycode:
 		KEY_E:
@@ -130,6 +188,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera.smoothing_speed = 0.0 if camera.smoothing_speed > 0 else 8.0
 		KEY_F3:
 			hud.visible = not hud.visible
+		KEY_F1:
+			panel.hints_enabled = not panel.hints_enabled
+			_set_notice("Hints %s" % ("on" if panel.hints_enabled else "off"), 2000)
+		KEY_F4:
+			state.reset()
+			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 		KEY_1, KEY_2, KEY_3:
 			set_window_scale(event.physical_keycode - KEY_0)
 		KEY_KP_1, KEY_KP_2, KEY_KP_3:
@@ -155,12 +219,17 @@ func set_window_scale(factor: int) -> bool:
 	return true
 
 
-## Frames the player and the nearest NPC in range, or releases the framing.
+func _set_notice(text: String, ms: int) -> void:
+	_notice = text
+	_notice_until = Time.get_ticks_msec() + ms
+
+
+## Opens a conversation with the nearest cast member in range, or closes the open one.
+## Returns the framing result ({} when nobody is in range). The panel opens only when both
+## frames fit above it (AC-ART-12) and the character has a dialogue that can start.
 func toggle_conversation() -> Dictionary:
-	if camera.is_holding():
-		camera.end_conversation()
-		panel.visible = false
-		player.controllable = true
+	if panel.is_open() or camera.is_holding():
+		end_conversation()
 		return {}
 	var nearest: PlayerController = null
 	for n in npcs:
@@ -169,12 +238,35 @@ func toggle_conversation() -> Dictionary:
 			nearest = n
 	if nearest == null:
 		return {}
+	var dialogue_id := str(cast_of.get(nearest, {}).get("dialogue", ""))
+	if not runner.can_start(dialogue_id):
+		return {}
 	var r := camera.begin_conversation([player, nearest])
 	if not r["fits"]:
-		# Dialogue callers must never open the panel without full visibility (AC-ART-12).
 		camera.end_conversation()
 		return r
 	player.controllable = false
 	player.step(Vector2.ZERO, 0.0)
-	panel.visible = true
+	player.face_toward(nearest.global_position)
+	nearest.face_toward(player.global_position)
+	talking_to = nearest
+	_show(runner.start(dialogue_id))
 	return r
+
+
+func _show(v: Dictionary) -> void:
+	if not panel.show_view(v):
+		end_conversation()
+
+
+func end_conversation() -> void:
+	if runner.is_active():
+		runner.abort()
+	panel.close()
+	camera.end_conversation()
+	player.controllable = true
+	if talking_to != null:
+		var entry: Dictionary = cast_of.get(talking_to, {})
+		talking_to.facing = entry.get("facing", "down")
+		talking_to.step(Vector2.ZERO, 0.0)
+		talking_to = null

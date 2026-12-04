@@ -5,6 +5,8 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Dialogue runtime in the testing village: `ContentRegistry` loads every pack kind, `GameState` (conditions, idempotent effects with grants, counter clamps, quests, reset, sandbox save namespace), `IntentMatcher` (runtime port of the reference normalization plus a near-miss check that only routes to clarification), `DialogueRunner` (fragments, variants, hints, input routing) and `DialoguePanel` (two-line pages, three stacked replies with scrolling, typed Spanish input) with a stand-in OFL pixel font (Departure Mono). Shared normalization vectors in `tests/vectors/normalize.json` are checked by pytest and Godot.
+- Pueblo de Pruebas 0.2.0: test guide character with a reply menu that exercises paging, wrapping and scrolling.
 - Godot field movement: `PlayerController` (footprint collision, wall sliding, corner assist, walk cycle tied to distance), `WalkAnimator`, `SpriteDef`, a first `ContentRegistry` slice (manifests and sprites), tuning config, and a noncanonical testing village movement scene with placeholder map art. Headless tests cover AC-ART-01, 05 and 06.
 - Content Authoring Specification v0.1 (`docs/content-authoring-spec.md`), with its JSON examples checked by tests.
 - Repository skeleton, project documents and Godot project placeholder.

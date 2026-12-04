@@ -12,8 +12,8 @@ func setup(t: SceneTree) -> void:
 
 func _spawn() -> Node:
 	var s: Node = load(SCENE).instantiate()
-	s.content_roots = PackedStringArray([
-		ProjectSettings.globalize_path("res://").path_join("../tests/fixtures/packs").simplify_path()])
+	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
+	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
 	tree.root.add_child(s)
 	return s
 

@@ -2,7 +2,7 @@
   "format": "herencia.pack",
   "id": "pueblo_de_pruebas",
   "namespace": "pdp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "schema_version": "0.1",
   "classification": "noncanonical",
   "visibility": "public",
