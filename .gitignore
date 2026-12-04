@@ -1,0 +1,29 @@
+# Godot 4
+.godot/
+*.import
+export_presets.cfg
+export/
+build/
+game/content/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Validator output
+reports/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets (never commit)
+.env
+*.key
+credentials*.json
