@@ -1,0 +1,72 @@
+{
+  "kind": "match_tests",
+  "schema_version": "0.1",
+  "cases": [
+    {
+      "id": "exact",
+      "input": "hola",
+      "expect": {
+        "intent": "tst.int.greet"
+      }
+    },
+    {
+      "id": "punct_case",
+      "input": "¡HOLA!",
+      "expect": {
+        "intent": "tst.int.greet"
+      }
+    },
+    {
+      "id": "slot",
+      "input": "Hola, amiga",
+      "expect": {
+        "intent": "tst.int.greet"
+      }
+    },
+    {
+      "id": "slot_unlisted",
+      "input": "Hola, señor",
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "accent_pair_si",
+      "input": "sí",
+      "expect": {
+        "intent": "tst.int.affirm"
+      }
+    },
+    {
+      "id": "accent_pair_if",
+      "input": "si",
+      "expect": {
+        "intent": "tst.int.condition"
+      }
+    },
+    {
+      "id": "negation_kept",
+      "input": "no gracias",
+      "expect": {
+        "intent": "tst.int.deny"
+      }
+    },
+    {
+      "id": "candidates",
+      "input": "hola",
+      "candidates": [
+        "tst.int.deny"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "typo_later",
+      "input": "ola",
+      "expect": {
+        "result": "unclear"
+      }
+    }
+  ]
+}
