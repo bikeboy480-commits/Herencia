@@ -19,7 +19,7 @@ Last updated: 2026-12-04
 ## Open technical items
 
 - Godot 4.7.2 runs headless in the sandbox and in CI (import plus GDScript tests). The editor UI has not been opened on Matt's machine yet.
-- Art deferred acceptance criteria AC-ART-01 to AC-ART-11 are listed in docs/art-asset-contract.md.
+- Art deferred acceptance criteria AC-ART-01 to AC-ART-12 are listed in docs/art-asset-contract.md.
 - Tuning config format (time budget, Lucidity, reentry, tension thresholds) is not defined yet. Encounters reference a tuning profile by name only.
 - The GDScript matcher must reproduce `normalize.py`; shared test vectors are pending.
 - `herencia-content` is empty. Its pack layout should mirror `content/` here.

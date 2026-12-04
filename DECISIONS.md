@@ -30,7 +30,7 @@ Proposed. Packs live in `content/` at repo root, not inside `game/`. A build ste
 Accepted. Runs without Godot so it works in CI and for any collaborator with Python 3.11+.
 
 ## D-010 Screen framing
-Accepted (Matt, Art Direction Handoff 0.2, 2026-12-04). 640x360 native viewport, 32x32 tiles, partial tiles allowed at viewport edges. Bounded, player-following, pixel-aligned camera; centered framing for small interiors; UI overlays positioned independently. Character frames 48x64, bottom-center anchor. Details belong to the art asset contract.
+Accepted (Matt, Art Direction Handoff 0.2, 2026-12-04). 640x360 native viewport, 32x32 tiles, partial tiles allowed at viewport edges. Bounded, player-following, pixel-aligned camera; centered framing for small interiors; UI overlays positioned independently. Character frames 48x64, bottom-center anchor. Asset details belong to the art asset contract. For dialogue overlay behavior and character clearance, see the [approved framing spec in PR #6](https://github.com/bikeboy480-commits/Herencia/blob/8cd14c3b0d6d630173332b011f9481335a9b4001/docs/framing.md#dialogue-overlay).
 
 ## D-011 No hardcoded story structure
 Accepted. No schema field ties content to acts, chapters or regions. Packs and content use free-form `tags` instead.

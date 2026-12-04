@@ -24,6 +24,7 @@ Camera: `game/scripts/camera/pixel_camera_2d.gd` (`PixelCamera2D`).
 - Smoothing is off by default. When on (`smoothing_speed > 0`), it runs on an internal unrounded position and only the rounded value is applied, so it cannot produce subpixel offsets.
 - Godot's built-in Camera2D smoothing and limits stay off. Call `snap_now()` after teleports and room changes.
 - UI lives on `CanvasLayer` nodes, so it is positioned in viewport pixels independent of the camera.
+- Dialogue overlay and conversation framing follow `docs/framing.md` (approved): panel top edge at or below y = 196, both speakers' full 48x64 frames on screen with at least 10 px between frame bottoms and the panel top, camera adjusted before the panel opens and held while it is open. With the `[24, 60]` anchor, that means each speaker's anchor must sit between screen y 60 and 182 and screen x 24 and 616. The camera needs a conversation framing mode for this; it is not implemented yet (AC-ART-12).
 
 ## 2. Character sprites
 
@@ -277,6 +278,7 @@ Gameplay checks that need systems not built yet. Each must pass before its syste
 | AC-ART-09 | Art review | The protagonist at 40 to 48 px reads clearly against the testing village tiles at 1x, in both waking and dreaming palettes. |
 | AC-ART-10 | Display | Non-integer window sizes letterbox cleanly; fullscreen at common monitor sizes picks the largest integer scale. |
 | AC-ART-11 | Android | Phone resolutions (for example 2400x1080 at 3x) letterbox cleanly and all textures stay within 2048 px. |
+| AC-ART-12 | Camera, dialogue UI | Conversation framing per `docs/framing.md`: both speakers' frames fully visible with 10 px clearance above the panel (top edge y = 196), including near map edges and in centered small interiors, held while the panel is open. Verified with a two-line prompt plus three replies, a multi-page prompt and scrolling wrapped replies. |
 
 ## 12. Next Art Studio deliverables
 
