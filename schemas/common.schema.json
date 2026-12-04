@@ -1,0 +1,964 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia common definitions",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+      "maxLength": 128,
+      "description": "Namespaced ID: <namespace>.<type>.<name>."
+    },
+    "local_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "maxLength": 64,
+      "description": "ID unique within its parent object."
+    },
+    "text_key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+      "maxLength": 128,
+      "description": "Key into the pack's string tables."
+    },
+    "asset_path": {
+      "type": "string",
+      "pattern": "^assets/[a-z0-9_./-]+\\.(png|ogg|wav)$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+(:[a-z0-9_]+)?$"
+      },
+      "uniqueItems": true
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "native_verified"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "formality": {
+      "enum": [
+        "formal",
+        "informal",
+        "neutral"
+      ]
+    },
+    "register": {
+      "enum": [
+        "colloquial",
+        "neutral",
+        "polite",
+        "formal"
+      ]
+    },
+    "usage": {
+      "enum": [
+        "mx_common",
+        "mx_regional",
+        "pan_hispanic",
+        "non_mx"
+      ]
+    },
+    "understanding_domain": {
+      "enum": [
+        "observacion",
+        "escucha",
+        "expresion",
+        "interpretacion"
+      ],
+      "description": "Provisional domains from GDD v0.1."
+    },
+    "mastery_skill": {
+      "enum": [
+        "recognition",
+        "listening",
+        "supported_recall",
+        "independent_recall",
+        "transfer",
+        "retention"
+      ]
+    },
+    "meter": {
+      "enum": [
+        "tension",
+        "mutual_understanding",
+        "lucidity"
+      ]
+    },
+    "condition": {
+      "description": "Declarative condition. 'meter' and 'observed' are only valid inside an encounter.",
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "all",
+            "any",
+            "not",
+            "flag",
+            "counter",
+            "quest_status",
+            "quest_stage",
+            "guide_unlocked",
+            "encounter_outcome",
+            "understanding",
+            "relationship",
+            "mastery",
+            "meter",
+            "observed"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "all"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "of"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "all"
+              },
+              "of": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "any"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "of"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "any"
+              },
+              "of": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "not"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "condition"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "not"
+              },
+              "condition": {
+                "$ref": "common.schema.json#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "flag"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "flag",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "flag"
+              },
+              "flag": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "counter"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "counter",
+              "cmp",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "counter"
+              },
+              "counter": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "cmp": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "quest_status"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "quest",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "quest_status"
+              },
+              "quest": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "status": {
+                "enum": [
+                  "inactive",
+                  "active",
+                  "completed",
+                  "failed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "quest_stage"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "quest",
+              "stage"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "quest_stage"
+              },
+              "quest": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "stage": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "guide_unlocked"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "entry"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "guide_unlocked"
+              },
+              "entry": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "part": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "encounter_outcome"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "encounter",
+              "outcome"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "encounter_outcome"
+              },
+              "encounter": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "outcome": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "understanding"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "domain",
+              "cmp",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "understanding"
+              },
+              "domain": {
+                "$ref": "common.schema.json#/$defs/understanding_domain"
+              },
+              "cmp": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "relationship"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "character",
+              "cmp",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "relationship"
+              },
+              "character": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "cmp": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "mastery"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "target",
+              "skill",
+              "at_least"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "mastery"
+              },
+              "target": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "skill": {
+                "$ref": "common.schema.json#/$defs/mastery_skill"
+              },
+              "at_least": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "meter"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "meter",
+              "cmp",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "meter"
+              },
+              "meter": {
+                "$ref": "common.schema.json#/$defs/meter"
+              },
+              "cmp": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "observation"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "observed"
+              },
+              "observation": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/effect"
+      }
+    },
+    "effect": {
+      "description": "Declarative, idempotent effect. Non-idempotent ops carry a unique 'grant' ID applied at most once.",
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "set_flag",
+            "set_counter",
+            "add_counter",
+            "set_quest_status",
+            "set_quest_stage",
+            "unlock_guide",
+            "grant_understanding",
+            "adjust_relationship",
+            "adjust_reentry"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "set_flag"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "flag",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set_flag"
+              },
+              "flag": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "set_counter"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "counter",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set_counter"
+              },
+              "counter": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "add_counter"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "counter",
+              "amount",
+              "grant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "add_counter"
+              },
+              "counter": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "amount": {
+                "type": "integer"
+              },
+              "grant": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "set_quest_status"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "quest",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set_quest_status"
+              },
+              "quest": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "completed",
+                  "failed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "set_quest_stage"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "quest",
+              "stage"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set_quest_stage"
+              },
+              "quest": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "stage": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "unlock_guide"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "entry"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "unlock_guide"
+              },
+              "entry": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "part": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "grant_understanding"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "domain",
+              "amount",
+              "grant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "grant_understanding"
+              },
+              "domain": {
+                "$ref": "common.schema.json#/$defs/understanding_domain"
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "grant": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "adjust_relationship"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "character",
+              "amount",
+              "grant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "adjust_relationship"
+              },
+              "character": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "amount": {
+                "type": "integer"
+              },
+              "grant": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "adjust_reentry"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "amount",
+              "grant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "adjust_reentry"
+              },
+              "amount": {
+                "type": "integer"
+              },
+              "grant": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/local_id"
+          },
+          "text": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "1 = gentle nudge, 3 = most explicit. Shown only if the player enables hints."
+          },
+          "conditions": {
+            "$ref": "common.schema.json#/$defs/condition"
+          }
+        }
+      },
+      "description": "Optional hints, independent of solutions. Never required to progress."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia characters",
+  "description": "Speakers and encounter participants.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "characters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "characters"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "portrait": {
+            "$ref": "common.schema.json#/$defs/asset_path"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

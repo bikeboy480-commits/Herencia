@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia lexicon",
+  "description": "Lexical units, communicative intents with surface formulations, and accent minimal pairs.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "lexicon"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "lemma",
+          "pos",
+          "gloss",
+          "usage",
+          "difficulty",
+          "review_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "lemma": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pos": {
+            "enum": [
+              "noun",
+              "verb",
+              "adjective",
+              "adverb",
+              "pronoun",
+              "determiner",
+              "preposition",
+              "conjunction",
+              "interjection",
+              "number",
+              "phrase",
+              "other"
+            ]
+          },
+          "gender": {
+            "enum": [
+              "m",
+              "f",
+              "mf"
+            ]
+          },
+          "gloss": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "usage": {
+            "$ref": "common.schema.json#/$defs/usage"
+          },
+          "difficulty": {
+            "$ref": "common.schema.json#/$defs/difficulty"
+          },
+          "review_status": {
+            "$ref": "common.schema.json#/$defs/review_status"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "meaning",
+          "function",
+          "formulations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "meaning": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "function": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Communicative function, e.g. greeting, request."
+          },
+          "difficulty": {
+            "$ref": "common.schema.json#/$defs/difficulty"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          },
+          "formulations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "text",
+                "formality",
+                "register",
+                "usage",
+                "difficulty",
+                "review_status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Spanish surface form. Slots as {name}."
+                },
+                "meaning": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "formality": {
+                  "$ref": "common.schema.json#/$defs/formality"
+                },
+                "register": {
+                  "$ref": "common.schema.json#/$defs/register"
+                },
+                "usage": {
+                  "$ref": "common.schema.json#/$defs/usage"
+                },
+                "difficulty": {
+                  "$ref": "common.schema.json#/$defs/difficulty"
+                },
+                "review_status": {
+                  "$ref": "common.schema.json#/$defs/review_status"
+                },
+                "negated": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "audio": {
+                  "$ref": "common.schema.json#/$defs/asset_path"
+                },
+                "lexicon": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "uniqueItems": true
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "values"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "text"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "gender": {
+                              "enum": [
+                                "m",
+                                "f",
+                                "n"
+                              ]
+                            },
+                            "number": {
+                              "enum": [
+                                "sg",
+                                "pl"
+                              ]
+                            },
+                            "lexicon": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "common.schema.json#/$defs/id"
+                              },
+                              "uniqueItems": true
+                            }
+                          }
+                        },
+                        "minItems": 1
+                      }
+                    }
+                  }
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "minimal_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "forms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}
