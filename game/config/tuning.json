@@ -1,0 +1,7 @@
+{
+  "movement": {
+    "walk_speed_px_s": 120,
+    "corner_assist_px": 10,
+    "turn_in_place_ms": 0
+  }
+}
