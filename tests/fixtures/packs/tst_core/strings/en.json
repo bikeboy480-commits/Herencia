@@ -1,0 +1,12 @@
+{
+  "kind": "strings",
+  "schema_version": "0.1",
+  "locale": "en",
+  "strings": {
+    "tst.str.chr_a": "TEXT_EN_000",
+    "tst.str.chr_b": "TEXT_EN_001",
+    "tst.str.lex_hola": "TEXT_EN_002",
+    "tst.str.lex_si": "TEXT_EN_003",
+    "tst.str.lex_no": "TEXT_EN_004"
+  }
+}

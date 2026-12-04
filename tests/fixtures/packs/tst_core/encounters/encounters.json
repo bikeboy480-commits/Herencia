@@ -1,0 +1,33 @@
+{
+  "kind": "encounters",
+  "schema_version": "0.1",
+  "encounters": [
+    {
+      "id": "tst.enc.a",
+      "mode": "mixed",
+      "participants": ["tst.chr.b"],
+      "tuning_profile": "default",
+      "intro": "tst.str.enc_a_intro",
+      "commands": ["observar", "hablar", "aclarar", "retirarse"],
+      "observations": [
+        { "id": "o1", "text": "tst.str.enc_a_obs1", "effects": [{ "op": "unlock_guide", "entry": "tst.fg.a", "part": "ev1" }] }
+      ],
+      "responses": [
+        { "id": "r1", "trigger": { "intent": "tst.int.greet" }, "reply": "tst.str.enc_a_r1", "deltas": { "mutual_understanding": 1 } },
+        { "id": "r2", "trigger": { "command": "aclarar" }, "reply": "tst.str.enc_a_r2", "deltas": { "tension": -1 },
+          "conditions": { "op": "observed", "observation": "o1" } }
+      ],
+      "on_unclear": { "reply": "tst.str.enc_a_unclear" },
+      "on_unmatched": { "reply": "tst.str.enc_a_unmatched", "deltas": { "tension": 1 } },
+      "outcomes": [
+        { "id": "ok", "when": { "op": "meter", "meter": "mutual_understanding", "cmp": ">=", "value": 2 },
+          "result": { "communication": "understood", "objective": "achieved", "safety": "safe", "revisitable": true,
+                      "relationship": [{ "character": "tst.chr.b", "delta": 1 }],
+                      "evidence": [{ "entry": "tst.fg.a", "part": "ev1" }] },
+          "effects": [{ "op": "unlock_guide", "entry": "tst.fg.a", "part": "rev1" }, { "op": "unlock_guide", "entry": "tst.fg.a", "part": "ill1" }] },
+        { "id": "left", "when": { "op": "meter", "meter": "tension", "cmp": ">=", "value": 3 },
+          "result": { "communication": "partially_understood", "objective": "not_achieved", "safety": "withdrew", "revisitable": true } }
+      ]
+    }
+  ]
+}

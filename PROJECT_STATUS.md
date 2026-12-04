@@ -7,15 +7,17 @@ Last updated: 2026-12-04
 | Step | Item | Status |
 |---|---|---|
 | 1 | Repo skeleton and pack manifest format | In review |
-| 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In progress |
-| 3 | Validator with spoiler-safe reports | In progress |
-| 4 | Sample Pueblo de Pruebas pack | Not started |
+| 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In review |
+| 3 | Validator with spoiler-safe reports | In review (74 tests) |
+| 4 | Sample Pueblo de Pruebas pack | Next |
 | 5 | Content Authoring Specification v0.1 | Blocked on steps 2 to 4 |
 
 ## Open technical items
 
 - Godot is not installed in Claude's cloud sandbox. Headless Godot tests (import, load, run) are untested. Options: install a Godot binary in CI, or run on Matt's machine.
 - `game/project.godot` is hand-written and has not been opened in the editor yet.
+- Tuning config format (time budget, Lucidity, reentry, tension thresholds) is not defined yet. Encounters reference a tuning profile by name only.
+- The GDScript matcher must reproduce `normalize.py`; shared test vectors are pending.
 - `herencia-content` is empty. Its pack layout should mirror `content/` here.
 
 ## Open decisions (Matt)
