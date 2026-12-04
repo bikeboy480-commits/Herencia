@@ -22,7 +22,8 @@
     },
     "asset_path": {
       "type": "string",
-      "pattern": "^assets/[a-z0-9_./-]+\\.(png|ogg|wav)$"
+      "pattern": "^assets/((sprites|tilesets|portraits|guide|ui|fx)/([a-z0-9_]+/)*[a-z0-9_]+\\.png|audio/(voice|sfx|music|ambience)/([a-z0-9_]+/)*[a-z0-9_]+\\.(ogg|wav))$",
+      "description": "Pack-relative asset path. Layout and naming: docs/art-asset-contract.md."
     },
     "tags": {
       "type": "array",
@@ -959,6 +960,43 @@
         }
       },
       "description": "Optional hints, independent of solutions. Never required to progress."
+    },
+    "grid_cell": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[column, row] in tile cells."
+    },
+    "pixel_rect": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }

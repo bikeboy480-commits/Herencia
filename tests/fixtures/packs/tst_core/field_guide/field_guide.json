@@ -10,7 +10,7 @@
       "original": [{ "id": "orig1", "topic": "behavior", "text": "tst.str.fg_a_orig1" }],
       "evidence": [{ "id": "ev1", "topic": "behavior", "text": "tst.str.fg_a_ev1", "source": "observation", "contradicts": ["orig1"] }],
       "revised": [{ "id": "rev1", "topic": "behavior", "text": "tst.str.fg_a_rev1", "based_on": ["ev1"] }],
-      "illustrations": [{ "id": "ill1", "asset": "assets/fg_a_0.png", "layer": "original" }],
+      "illustrations": [{ "id": "ill1", "asset": "assets/guide/fg_a_0.png", "layer": "original" }],
       "manifestations": [{ "id": "man1", "when": { "op": "guide_unlocked", "entry": "tst.fg.a", "part": "rev1" } }],
       "vocabulary": ["tst.lex.hola"],
       "encounters": ["tst.enc.a"]

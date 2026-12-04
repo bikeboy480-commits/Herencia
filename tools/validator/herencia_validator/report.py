@@ -89,6 +89,7 @@ def to_dict(result, redact: bool) -> dict:
             "documents": sum(len(p.documents) for p in result.packs),
             "errors": len(result.errors),
             "warnings": len(result.warnings),
+            "palette": result.palette,
         },
         "packs": packs,
         "issues": issues,
@@ -104,7 +105,8 @@ def to_text(result, redact: bool) -> str:
     s = d["summary"]
     lines = [
         f"Herencia validator {d['validator_version']} (schema {', '.join(d['schema_versions'])})",
-        f"Packs: {s['packs']}  Documents: {s['documents']}  Errors: {s['errors']}  Warnings: {s['warnings']}",
+        f"Packs: {s['packs']}  Documents: {s['documents']}  Errors: {s['errors']}  Warnings: {s['warnings']}"
+        f"  Palette: {s['palette']}",
     ]
     for p in d["packs"]:
         tag = " sealed, redacted" if p["redacted"] else (" sealed" if p["sealed"] else "")
@@ -117,6 +119,8 @@ def to_text(result, redact: bool) -> str:
         if p.get("strings"):
             lines.append("  strings: " + " ".join(f"{k}={v}" for k, v in p["strings"].items())
                          + f"  text refs missing en: {p.get('text_refs_missing_en', 0)}")
+        if p.get("assets"):
+            lines.append("  assets: " + " ".join(f"{k}={v}" for k, v in p["assets"].items()))
         if p.get("match_tests"):
             lines.append("  match_tests: " + " ".join(f"{k}={v}" for k, v in p["match_tests"].items()))
     if d["issues"]:

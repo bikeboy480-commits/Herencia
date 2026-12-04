@@ -27,6 +27,8 @@ KIND_SCHEMAS = {
     "field_guide": "field-guide.schema.json",
     "quests": "quests.schema.json",
     "match_tests": "match-tests.schema.json",
+    "sprites": "sprites.schema.json",
+    "tilesets": "tilesets.schema.json",
 }
 
 

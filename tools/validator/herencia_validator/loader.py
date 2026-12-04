@@ -15,6 +15,8 @@ FOLDER_KINDS = {
     "field_guide": "field_guide",
     "quests": "quests",
     "match_tests": "match_tests",
+    "sprites": "sprites",
+    "tilesets": "tilesets",
 }
 IGNORED_FOLDERS = {"assets"}
 
@@ -37,6 +39,7 @@ class Pack:
     manifest_ok: bool = False
     documents: list[Document] = field(default_factory=list)
     stray_files: list[str] = field(default_factory=list)
+    asset_files: list[str] = field(default_factory=list)
 
     @property
     def id(self) -> str:
@@ -89,6 +92,7 @@ def load_pack(path: Path) -> Pack:
             continue
         top = rel.split("/", 1)[0]
         if top in IGNORED_FOLDERS:
+            pack.asset_files.append(rel)
             continue
         if f.suffix != ".json" or "/" not in rel or top not in FOLDER_KINDS:
             pack.stray_files.append(rel)

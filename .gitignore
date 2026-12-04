@@ -1,6 +1,6 @@
-# Godot 4
+# Godot 4 (.import and .uid files are committed for game/ assets and scripts)
 .godot/
-*.import
+content/**/*.import
 export_presets.cfg
 export/
 build/

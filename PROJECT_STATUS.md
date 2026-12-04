@@ -10,21 +10,23 @@ Last updated: 2026-12-04
 | 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In review |
 | 3 | Validator with spoiler-safe reports | In review (83 tests) |
 | 4 | Sample Pueblo de Pruebas pack | Next |
+| Art | Art asset contract, viewport and camera, asset validation | In review (130 validator tests, 10 Godot tests) |
 | 5 | Content Authoring Specification v0.1 | Blocked on steps 2 to 4 |
 
 ## Open technical items
 
-- Godot is not installed in Claude's cloud sandbox. Headless Godot tests (import, load, run) are untested. Options: install a Godot binary in CI, or run on Matt's machine.
-- `game/project.godot` is hand-written and has not been opened in the editor yet.
+- Godot 4.7.2 runs headless in the sandbox and in CI (import plus GDScript tests). The editor UI has not been opened on Matt's machine yet.
+- Art deferred acceptance criteria AC-ART-01 to AC-ART-11 are listed in docs/art-asset-contract.md.
 - Tuning config format (time budget, Lucidity, reentry, tension thresholds) is not defined yet. Encounters reference a tuning profile by name only.
 - The GDScript matcher must reproduce `normalize.py`; shared test vectors are pending.
 - `herencia-content` is empty. Its pack layout should mirror `content/` here.
 
 ## Open decisions (Matt)
 
-- Screen framing: 640x360 internal resolution with 32px tiles gives 11.25 rows. Configurable; see DECISIONS.md D-010.
 - Names (protagonist, partner, town), platform, age rating, act and chapter numbering. None of these are hardcoded.
 
 ## Waiting on others
+
+- ChatGPT: Herencia-48 palette hex values (`art/palette/herencia-48.json`), protagonist walking sheet, testing village tileset.
 
 - Nothing. ChatGPT's section 12 arrived on 2026-12-04 and is reconciled (DECISIONS.md D-004, docs/schemas.md).
