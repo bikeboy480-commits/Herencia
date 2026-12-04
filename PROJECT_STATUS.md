@@ -41,7 +41,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-3 | Testing village tileset | P1 | Tileset PNG plus `tilesets` definition for `content/pueblo_de_pruebas` (minimum contents: section 12 of `docs/art-asset-contract.md`) | C-1 |
 | C-4 | Dialogue panel art (ink and parchment) | P2 | PNG panel frame per `docs/framing.md` (panel top at or below y = 196) | None |
 | C-5 | Pixel font choice | P2 | Font name and license. License must allow bundling in a game; must cover Spanish accents, ñ, ¿ and ¡ | None |
-| C-6 | Review draft Spanish in the sample pack | P2 | Corrections to the 25 formulations in `content/pueblo_de_pruebas` (status stays `draft` until a native speaker verifies) | None |
+| C-6 | Review draft Spanish in the sample pack | P2 | Corrections to the 25 formulations and the new guide strings (`pdp.str.guia_*`, pack 0.2.0 in PR 15) in `content/pueblo_de_pruebas` (status stays `draft` until a native speaker verifies) | None |
 | C-7 | Confirm no semi-transparent pixels in world art | Done | Confirmed in Release 0.1 | None |
 
 ## Needs Claude
@@ -49,12 +49,12 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
 | T-1 | Content Authoring Specification v0.1 | P1 | `docs/content-authoring-spec.md`, written against merged, tested code | None |
-| T-2 | Dialogue panel in the testing village | P2 | Godot scene per `docs/framing.md`, with headless tests | Placeholder art until C-4 and C-5 |
-| T-3 | Core systems in the testing village | P2 | ContentRegistry, GameState, DialogueRunner, EncounterRunner loading `pueblo_de_pruebas` | None |
+| T-2 | Dialogue panel in the testing village | In review | PR 15: panel per `docs/framing.md`, stand-in art and font, framing tests | Final look waits on C-4 and C-5 |
+| T-3 | Core systems in the testing village | P2 | ContentRegistry, GameState, DialogueRunner in PR 15. Remaining: EncounterRunner | None |
 | T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
 | T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
-| T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vector file plus tests on both sides | T-3 |
+| T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vectors done in PR 15. Remaining: port the runtime near-miss (`unclear`) rule to the Python validator | None |
 
 ## Blocked tasks and dependencies
 
@@ -75,6 +75,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-04: PR 15 opened: pressing E near a testing village character plays its Pueblo de Pruebas conversation (typed Spanish matched to intents, reply menu, hints). Godot tests 66 passing, pytest 165.
+
 - 2026-12-04: Matt playtested the movement sandbox: movement, collision, depth sorting and conversation framing approved. Window scale keys did nothing in the editor-embedded Game tab; PR 14 merged (on-screen hint, numpad keys, README). The dialogue box is a blank placeholder until T-2.
 - 2026-12-04: PR 13 merged: project.godot stored in Godot 4.7 editor format.
 
@@ -87,3 +89,4 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
+- Herencia PR 15: testing village conversations (includes PR 14).
