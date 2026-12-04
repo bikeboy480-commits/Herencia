@@ -322,3 +322,10 @@ def test_sealed_pack_art_issues_are_redacted(ws):
     assert {"W_ASSET_UNUSED", "E_TILESET_OVERLAP"} <= {i.code for i in result.issues}
     text = report.to_text(result, True) + report.to_json(result, True)
     assert "zqxsecret" not in text
+
+
+def test_repo_master_palette_is_valid():
+    from herencia_validator.art import load_palette
+    colors, scope = load_palette(ROOT / "art" / "palette" / "herencia-48.json")
+    assert len(colors) == 48 and set(scope) == {"sprites", "tilesets"}
+    assert (0x19, 0x1D, 0x27) in colors  # camera clear color (game/project.godot)
