@@ -74,6 +74,17 @@
     "pdp.str.fg_b_rev1": "Needs shade and moisture.",
     "pdp.str.qst_pan_title": "Bread for the neighbor",
     "pdp.str.qst_pan_comprar": "Buy bread at the shop.",
-    "pdp.str.qst_pan_obj": "Buy a bread"
+    "pdp.str.qst_pan_obj": "Buy a bread",
+    "pdp.str.chr_guia": "Test guide",
+    "pdp.str.guia_bienvenida": "Welcome to the Testing Village. Practice here without hurry. The shopkeeper has bread and the neighbor needs a favor. If something is unclear, people ask you to repeat it, and that is fine.",
+    "pdp.str.guia_menu": "What would you like to know?",
+    "pdp.str.guia_op_tienda": "What do I do at the shop?",
+    "pdp.str.guia_op_acentos": "Do I have to type accents?",
+    "pdp.str.guia_op_larga": "This is a very long test reply, to see how it wraps onto two lines without breaking any word.",
+    "pdp.str.guia_op_adios": "Nothing, thanks. Bye.",
+    "pdp.str.guia_info_tienda": "Greet the shopkeeper, ask for what you want and thank her.",
+    "pdp.str.guia_info_acentos": "Almost never. The village understands you without accents. They only matter in pairs like sí and si, or tú and tu.",
+    "pdp.str.guia_info_larga": "Good. The long reply took two lines and the list scrolled so it showed in full.",
+    "pdp.str.guia_despedida": "Take care!"
   }
 }

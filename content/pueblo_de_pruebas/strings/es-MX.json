@@ -74,6 +74,17 @@
     "pdp.str.fg_b_rev1": "Necesita sombra y humedad.",
     "pdp.str.qst_pan_title": "Pan para el vecino",
     "pdp.str.qst_pan_comprar": "Compra pan en la tienda.",
-    "pdp.str.qst_pan_obj": "Comprar un pan"
+    "pdp.str.qst_pan_obj": "Comprar un pan",
+    "pdp.str.chr_guia": "Guía de prueba",
+    "pdp.str.guia_bienvenida": "Bienvenido al Pueblo de Pruebas. Aquí se practica sin prisa. La vendedora tiene pan y el vecino necesita un favor. Si algo no se entiende, la gente del pueblo pide que lo repitas, y no pasa nada.",
+    "pdp.str.guia_menu": "¿Qué quieres saber?",
+    "pdp.str.guia_op_tienda": "¿Qué hago en la tienda?",
+    "pdp.str.guia_op_acentos": "¿Tengo que escribir los acentos?",
+    "pdp.str.guia_op_larga": "Esta es una respuesta de prueba muy larga, para ver cómo se ajusta en dos líneas sin cortar ninguna palabra.",
+    "pdp.str.guia_op_adios": "Nada, gracias. Adiós.",
+    "pdp.str.guia_info_tienda": "Saluda a la vendedora, pide lo que quieres y dale las gracias.",
+    "pdp.str.guia_info_acentos": "Casi nunca. El pueblo te entiende sin acentos. Solo cuentan en pares como sí y si, o tú y tu.",
+    "pdp.str.guia_info_larga": "Muy bien. La respuesta larga ocupó dos líneas y la lista se movió para que se viera completa.",
+    "pdp.str.guia_despedida": "¡Que te vaya bien!"
   }
 }

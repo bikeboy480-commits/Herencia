@@ -1,0 +1,85 @@
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "pdp.dlg.guia",
+      "start": "bienvenida",
+      "participants": [
+        "pdp.chr.guia"
+      ],
+      "tags": [
+        "area:plaza",
+        "test:framing"
+      ],
+      "nodes": [
+        {
+          "id": "bienvenida",
+          "type": "line",
+          "speaker": "pdp.chr.guia",
+          "text": "pdp.str.guia_bienvenida",
+          "next": "menu"
+        },
+        {
+          "id": "menu",
+          "type": "choice",
+          "prompt": "pdp.str.guia_menu",
+          "options": [
+            {
+              "id": "tienda",
+              "text": "pdp.str.guia_op_tienda",
+              "next": "info_tienda"
+            },
+            {
+              "id": "acentos",
+              "text": "pdp.str.guia_op_acentos",
+              "next": "info_acentos"
+            },
+            {
+              "id": "larga",
+              "text": "pdp.str.guia_op_larga",
+              "next": "info_larga"
+            },
+            {
+              "id": "adios",
+              "text": "pdp.str.guia_op_adios",
+              "next": "despedida"
+            }
+          ]
+        },
+        {
+          "id": "info_tienda",
+          "type": "line",
+          "speaker": "pdp.chr.guia",
+          "text": "pdp.str.guia_info_tienda",
+          "next": "menu"
+        },
+        {
+          "id": "info_acentos",
+          "type": "line",
+          "speaker": "pdp.chr.guia",
+          "text": "pdp.str.guia_info_acentos",
+          "next": "menu"
+        },
+        {
+          "id": "info_larga",
+          "type": "line",
+          "speaker": "pdp.chr.guia",
+          "text": "pdp.str.guia_info_larga",
+          "next": "menu"
+        },
+        {
+          "id": "despedida",
+          "type": "line",
+          "speaker": "pdp.chr.guia",
+          "text": "pdp.str.guia_despedida",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

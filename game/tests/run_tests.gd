@@ -16,6 +16,7 @@ const TEST_FILES := [
 	"res://tests/test_intent_matcher.gd",
 	"res://tests/test_game_state.gd",
 	"res://tests/test_dialogue_runner.gd",
+	"res://tests/test_dialogue_panel.gd",
 ]
 
 
