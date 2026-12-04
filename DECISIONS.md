@@ -49,3 +49,6 @@ Proposed. Godot 4.7.2 stable, pinned in CI. It runs headless in Claude's cloud s
 
 ## D-016 Texture import
 Proposed. Project-wide importer defaults: lossless, no mipmaps, 3D detection off, no premultiplied alpha. Pack PNGs carry no `.import` files and take these defaults at build time. Files under `game/` commit their `.import` and `.uid` files.
+
+## D-017 Field movement
+Proposed. `PlayerController` (CharacterBody2D) moves in `_process`, once per rendered frame, with eight-way input normalized to `walk_speed_px_s` from `game/config/tuning.json` (provisional format until T-5). Collision is the sprite footprint. Head-on blocked cardinal moves get corner assist up to `corner_assist_px` (default 10) toward an opening, so near-miss doorways do not snag. Turning in place from rest is supported but off by default (`turn_in_place_ms: 0`). Development runs read packs straight from `content/` and a sibling `herencia-content/content/` checkout; exported builds read only `res://content`. Placeholder map art comes from `GridMapBuilder` until the testing village tileset (C-3) and the TileSet builder (AC-ART-08) exist.
