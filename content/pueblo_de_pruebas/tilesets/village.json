@@ -1,0 +1,133 @@
+{
+  "kind": "tilesets",
+  "schema_version": "0.1",
+  "tilesets": [
+    {
+      "id": "pdp.ts.village",
+      "image": "assets/tilesets/village.png",
+      "tile_size": 32,
+      "terrains": [
+        "grass",
+        "dirt",
+        "water"
+      ],
+      "blocks": [
+        {
+          "id": "dirt_on_grass",
+          "layout": "corner16",
+          "origin": [
+            0,
+            0
+          ],
+          "lower": "grass",
+          "upper": "dirt",
+          "layer": "ground"
+        },
+        {
+          "id": "water_on_grass",
+          "layout": "corner16",
+          "origin": [
+            4,
+            0
+          ],
+          "lower": "grass",
+          "upper": "water",
+          "layer": "ground"
+        }
+      ],
+      "tiles": [
+        {
+          "id": "grass_a",
+          "origin": [
+            0,
+            4
+          ],
+          "layer": "ground",
+          "terrain": "grass"
+        },
+        {
+          "id": "dirt_a",
+          "origin": [
+            1,
+            4
+          ],
+          "layer": "ground",
+          "terrain": "dirt"
+        },
+        {
+          "id": "water_a",
+          "origin": [
+            2,
+            4
+          ],
+          "layer": "ground",
+          "terrain": "water",
+          "animation": {
+            "frames": 3,
+            "frame_ms": 220
+          }
+        },
+        {
+          "id": "tree_a",
+          "origin": [
+            5,
+            4
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "layer": "objects",
+          "collision": [
+            {
+              "x": 12,
+              "y": 53,
+              "w": 9,
+              "h": 9
+            }
+          ]
+        },
+        {
+          "id": "wildflowers",
+          "origin": [
+            6,
+            4
+          ],
+          "layer": "ground_detail"
+        },
+        {
+          "id": "trail_stones",
+          "origin": [
+            7,
+            4
+          ],
+          "layer": "ground_detail"
+        },
+        {
+          "id": "reeds",
+          "origin": [
+            0,
+            5
+          ],
+          "layer": "ground_detail"
+        },
+        {
+          "id": "tuft",
+          "origin": [
+            1,
+            5
+          ],
+          "layer": "ground_detail"
+        },
+        {
+          "id": "canopy",
+          "origin": [
+            2,
+            5
+          ],
+          "layer": "overhead"
+        }
+      ]
+    }
+  ]
+}
