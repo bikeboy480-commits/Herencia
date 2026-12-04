@@ -4,7 +4,7 @@ Technical summary of what each schema models and why. Not the Content Authoring 
 
 ## Common
 
-- **IDs**: `<namespace>.<type>.<name>`. Suggested type segments: `flag`, `ctr`, `chr`, `dlg`, `enc`, `lex`, `int`, `frm`, `fg`, `qst`, `grant`, `str`.
+- **IDs**: `<namespace>.<type>.<name>`. Suggested type segments: `flag`, `ctr`, `chr`, `dlg`, `enc`, `lex`, `int`, `frm`, `fg`, `qst`, `grant`, `str`, `spr`, `ts`.
 - **Local IDs**: nodes, stages, objectives, guide parts, observations and outcomes use IDs unique within their parent.
 - **Text keys**: every displayed string is a key into `strings/<locale>.json`.
 - **Tags**: free-form `word` or `group:word`. Used instead of act, chapter or region fields.
@@ -75,3 +75,7 @@ A quest is a stage graph with a `start` stage, conditional transitions and at le
 | Idempotent effects | Supported: `grant` IDs, unique across packs |
 | Independent sandbox and canonical save namespaces | Specified: namespace derives from `classification`; implemented with SaveSystem |
 | Classification: canonical, noncanonical, test-only | Supported: manifest `classification`, independent of `visibility` |
+
+## Sprites and tilesets
+
+Art geometry lives in data so the validator can check it and the engine can build Godot resources from it. A sprite defines its sheet image, frame size, anchor, collision footprint and named animations (rows per direction, column sequence, timing). A tileset defines its atlas image, terrains, corner16 autotile blocks and individual tiles with layer, size, collision and animation. Characters may reference a sprite. Full rules: docs/art-asset-contract.md.

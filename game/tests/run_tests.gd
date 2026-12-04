@@ -1,0 +1,41 @@
+## Headless test runner.
+## godot --headless --path game --script res://tests/run_tests.gd
+## Each test file is a RefCounted script with methods named test_*. A test fails by
+## returning a non-empty String (the failure message). Exit code 0 means all passed.
+extends SceneTree
+
+const TEST_FILES := [
+	"res://tests/test_pixel_camera.gd",
+	"res://tests/test_corner_terrain.gd",
+	"res://tests/test_project_settings.gd",
+]
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var failed := 0
+	var passed := 0
+	for path in TEST_FILES:
+		var script: GDScript = load(path)
+		if script == null or not script.can_instantiate():
+			failed += 1
+			printerr("FAIL %s: script did not load" % path)
+			continue
+		var suite = script.new()
+		if suite.has_method("setup"):
+			suite.setup(self)
+		for m in suite.get_method_list():
+			var name: String = m["name"]
+			if not name.begins_with("test_"):
+				continue
+			var result = suite.call(name)
+			if result is String and result != "":
+				failed += 1
+				printerr("FAIL %s::%s: %s" % [path.get_file(), name, result])
+			else:
+				passed += 1
+	print("godot tests: %d passed, %d failed" % [passed, failed])
+	quit(1 if failed or passed == 0 else 0)

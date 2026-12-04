@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import SUPPORTED_SCHEMA_VERSIONS, normalize, semver
+from .art import ArtChecker, PaletteError, load_palette
 from .loader import Pack, discover, load_pack
 from .model import ERROR, WARNING, Id, Issue, Local, pointer
 from .schema_check import SchemaSet
@@ -17,7 +18,7 @@ DEF_TYPE_LABELS = {
     "flag": "flags", "counter": "counters", "character": "characters", "dialogue": "dialogues",
     "encounter": "encounters", "unit": "lexical_units", "intent": "intents",
     "formulation": "formulations", "minimal_pair": "minimal_pairs", "guide_entry": "guide_entries",
-    "quest": "quests",
+    "quest": "quests", "sprite": "sprites", "tileset": "tilesets",
 }
 
 
@@ -44,6 +45,7 @@ class Result:
     issues: list[Issue]
     stats: dict
     property_names: frozenset = frozenset()
+    palette: str = "not_configured"
 
     @property
     def errors(self):
@@ -55,8 +57,9 @@ class Result:
 
 
 class Validator:
-    def __init__(self, schema_dir: Path):
+    def __init__(self, schema_dir: Path, palette_path: Path | None = None):
         self.schemas = SchemaSet(schema_dir)
+        self.palette_path = palette_path
 
     # ------------------------------------------------------------------ helpers
     def _issue(self, severity, code, pack, file, ptr, owner, template, **args):
@@ -93,6 +96,16 @@ class Validator:
         self.match_cases = []        # (case, ctx, ptr)
         self.fragment_calls = []     # (dialogue_id, ctx, ptr)
         self.match_stats: dict[str, Counter] = defaultdict(Counter)
+        self.asset_refs: dict[str, set[str]] = defaultdict(set)
+        palette, scope, self.palette_status = None, (), "not_configured"
+        if self.palette_path is not None and self.palette_path.is_file():
+            try:
+                palette, scope = load_palette(self.palette_path)
+                self.palette_status = "enforced"
+            except PaletteError as e:
+                self.palette_status = "invalid"
+                self._issue(ERROR, "E_PALETTE", None, self.palette_path.name, "", None, str(e))
+        self.art = ArtChecker(self, palette, scope)
 
         packs = [load_pack(p) for p in discover(paths)]
         self.packs = packs
@@ -118,10 +131,13 @@ class Validator:
         self._check_calls()
         self._run_match_tests()
         self._check_unused(packs)
+        for pack in packs:
+            self.art.check_files(pack, self.asset_refs[pack.id],
+                                 warn_unused=all(d.schema_ok for d in pack.documents))
         stats = self._stats(packs)
         order = {ERROR: 0, WARNING: 1}
         self.issues.sort(key=lambda i: (order[i.severity], i.pack or "", i.file or "", i.pointer, i.code))
-        return Result(packs, self.issues, stats, self.schemas.property_names)
+        return Result(packs, self.issues, stats, self.schemas.property_names, self.palette_status)
 
     # ------------------------------------------------------------------ manifest and pack set
     def _check_manifest(self, pack: Pack):
@@ -251,6 +267,12 @@ class Validator:
                 self._define("flag", it.get("id"), pack, f, pointer("flags", i), it)
             for i, it in items("counters"):
                 self._define("counter", it.get("id"), pack, f, pointer("counters", i), it)
+        elif k == "sprites":
+            for i, it in items("sprites"):
+                self._define("sprite", it.get("id"), pack, f, pointer("sprites", i), it)
+        elif k == "tilesets":
+            for i, it in items("tilesets"):
+                self._define("tileset", it.get("id"), pack, f, pointer("tilesets", i), it)
         elif k == "characters":
             for i, it in items("characters"):
                 self._define("character", it.get("id"), pack, f, pointer("characters", i), it)
@@ -324,6 +346,8 @@ class Validator:
         self.local_refs.append((kind, parent, loc, ctx, ptr))
 
     def asset(self, rel, ctx, ptr):
+        if rel:
+            self.asset_refs[ctx.pack.id].add(rel)
         if rel and not (ctx.pack.path / rel).is_file():
             self.warn("W_ASSET_MISSING", ctx, ptr, "referenced asset file is missing")
 
@@ -442,6 +466,20 @@ class Validator:
             ctx, ptr = Ctx(pack, f, c["id"]), pointer("characters", i)
             self.text(c["name"], ctx, ptr + "/name")
             self.asset(c.get("portrait"), ctx, ptr + "/portrait")
+            if "sprite" in c:
+                self.ref(("sprite",), c["sprite"], ctx, ptr + "/sprite")
+
+    def _walk_sprites(self, pack, f, d):
+        for i, s in enumerate(d["sprites"]):
+            ctx, ptr = Ctx(pack, f, s["id"]), pointer("sprites", i)
+            self.asset(s["image"], ctx, ptr + "/image")
+            self.art.check_sprite(s, ctx, ptr)
+
+    def _walk_tilesets(self, pack, f, d):
+        for i, t in enumerate(d["tilesets"]):
+            ctx, ptr = Ctx(pack, f, t["id"]), pointer("tilesets", i)
+            self.asset(t["image"], ctx, ptr + "/image")
+            self.art.check_tileset(t, ctx, ptr)
 
     def _walk_dialogue(self, pack, f, d):
         for i, dlg in enumerate(d["dialogues"]):
@@ -907,6 +945,8 @@ class Validator:
                 "strings": dict(sorted(strings.items())),
                 "text_refs_missing_en": self.missing_en.get(p.id, 0),
             }
+            if self.art.stats.get(p.id):
+                out[p.id]["assets"] = self.art.stats[p.id]
             if self.match_stats.get(p.id):
                 out[p.id]["match_tests"] = dict(sorted(self.match_stats[p.id].items()))
         return out

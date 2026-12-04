@@ -1,0 +1,29 @@
+{
+  "kind": "sprites",
+  "schema_version": "0.1",
+  "sprites": [
+    {
+      "id": "tst.spr.chr_a",
+      "class": "character",
+      "image": "assets/sprites/characters/chr_a.png",
+      "frame_size": [48, 64],
+      "anchor": [24, 60],
+      "footprint": { "x": -10, "y": -10, "w": 20, "h": 10 },
+      "animations": {
+        "idle": {
+          "rows": { "down": 0, "left": 1, "right": 2, "up": 3 },
+          "sequence": [0],
+          "frame_ms": 1000,
+          "loop": true
+        },
+        "walk": {
+          "rows": { "down": 0, "left": 1, "right": 2, "up": 3 },
+          "sequence": [1, 0, 2, 0],
+          "frame_ms": 133,
+          "advance_px": 16,
+          "loop": true
+        }
+      }
+    }
+  ]
+}

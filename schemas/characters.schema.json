@@ -38,6 +38,10 @@
           "portrait": {
             "$ref": "common.schema.json#/$defs/asset_path"
           },
+          "sprite": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Field sprite ID (kind sprites)."
+          },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
           }

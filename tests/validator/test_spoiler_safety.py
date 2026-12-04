@@ -71,4 +71,4 @@ def test_invalid_manifest_defaults_to_sealed(ws):
 def test_json_report_shape(ws):
     data = json.loads(report.to_json(ws.run(), redact=True))
     assert set(data) == {"validator_version", "schema_versions", "summary", "packs", "issues"}
-    assert set(data["summary"]) == {"packs", "documents", "errors", "warnings"}
+    assert set(data["summary"]) == {"packs", "documents", "errors", "warnings", "palette"}

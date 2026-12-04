@@ -1,5 +1,6 @@
 ; Herencia Godot 4 project settings.
-; Hand-written and not yet opened in the editor. See DECISIONS.md D-010 for display values.
+; Display and import values follow docs/art-asset-contract.md and DECISIONS.md D-010, D-016.
+; Guarded by tests/test_project_settings.gd.
 
 config_version=5
 
@@ -15,6 +16,17 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false,
+"process/fix_alpha_border": true,
+"process/premult_alpha": false,
+"process/size_limit": 0
+}
 
 [rendering]
 

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia sprites",
+  "description": "Sprite sheet definitions: frame grid, anchor, collision footprint and animations. Contract: docs/art-asset-contract.md.",
+  "type": "object",
+  "required": ["kind", "schema_version", "sprites"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "sprites" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "sprites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "class", "image", "frame_size", "anchor", "animations"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "class": {
+            "enum": ["character", "creature", "prop", "effect"],
+            "description": "character requires the standard 48x64 frame, anchor [24, 60], idle and walk in four directions."
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^assets/sprites/([a-z0-9_]+/)*[a-z0-9_]+\\.png$"
+          },
+          "frame_size": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 8, "maximum": 256, "multipleOf": 8 },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[width, height] of one frame cell in pixels."
+          },
+          "anchor": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Pixel-edge coordinate inside a frame cell that maps to the node position (feet contact point)."
+          },
+          "footprint": {
+            "$ref": "common.schema.json#/$defs/pixel_rect",
+            "description": "Collision rectangle relative to the anchor. Omit for no collision."
+          },
+          "animations": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "$ref": "common.schema.json#/$defs/local_id" },
+            "additionalProperties": { "$ref": "#/$defs/animation" }
+          },
+          "tags": { "$ref": "common.schema.json#/$defs/tags" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "direction": { "enum": ["down", "left", "right", "up"] },
+    "animation": {
+      "type": "object",
+      "required": ["sequence", "frame_ms", "loop"],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/direction" },
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "description": "Sheet row for each direction."
+        },
+        "row": { "type": "integer", "minimum": 0, "description": "Sheet row for a non-directional animation." },
+        "mirror": {
+          "type": "object",
+          "propertyNames": { "enum": ["left", "right"] },
+          "additionalProperties": { "enum": ["left", "right"] },
+          "description": "Direction drawn by flipping another direction's row, for symmetric sprites only. Example: {\"left\": \"right\"}."
+        },
+        "sequence": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 1,
+          "description": "Column indexes in playback order."
+        },
+        "frame_ms": { "type": "integer", "minimum": 16, "maximum": 5000 },
+        "advance_px": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "If set, the runtime advances one step per this many pixels moved instead of by time."
+        },
+        "loop": { "type": "boolean" }
+      },
+      "oneOf": [
+        { "required": ["rows"], "not": { "required": ["row"] } },
+        { "required": ["row"], "not": { "anyOf": [{ "required": ["rows"] }, { "required": ["mirror"] }] } }
+      ]
+    }
+  }
+}

@@ -11,6 +11,7 @@ python tools/validate.py path/to/packs       # a pack folder or a folder of pack
 python tools/validate.py --format json --output reports/validation.json
 python tools/validate.py --strict            # warnings also fail
 python tools/validate.py --schemas ../herencia/schemas ../herencia-content/content
+python tools/validate.py --palette art/palette/herencia-48.json   # default path; skipped if absent
 ```
 
 Exit codes: `0` clean, `1` errors (or warnings with `--strict`), `2` bad arguments or missing schemas.
@@ -76,6 +77,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_ASSET_MISSING | Referenced asset file not found |
 | W_STRAY_FILE | File outside the known pack layout |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
+
+Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
 
 ## Matching normalization
 

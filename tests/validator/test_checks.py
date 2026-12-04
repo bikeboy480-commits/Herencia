@@ -148,7 +148,7 @@ def test_guide_part_never_unlocked(ws):
 
 
 def test_asset_missing(ws):
-    (ws.root / "tst_core" / "assets" / "fg_a_0.png").unlink()
+    (ws.root / "tst_core" / "assets" / "guide" / "fg_a_0.png").unlink()
     assert "W_ASSET_MISSING" in ws.codes()
 
 
@@ -387,7 +387,7 @@ def test_variant_text_must_exist(ws):
 
 
 def test_audio_asset_checked(ws):
-    ws.edit(DLG, lambda d: nodes(d)[0].update(audio="assets/missing.ogg"))
+    ws.edit(DLG, lambda d: nodes(d)[0].update(audio="assets/audio/voice/missing.ogg"))
     assert "W_ASSET_MISSING" in ws.codes()
 
 

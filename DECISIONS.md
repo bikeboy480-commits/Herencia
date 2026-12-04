@@ -40,3 +40,12 @@ Accepted. The engine has no field for the cause of the father's death or whether
 
 ## D-013 Tuning in config
 Accepted. Time budget, Lucidity drain, reentry cost, tension thresholds and similar values live in config files, never in code or content.
+
+## D-014 Art asset contract
+Accepted in part, rest Proposed. Matt approved the 48x64 character frame, 40 to 48 px visible height, four directions, three walk frames and bottom-center anchor. Proposed by Claude: anchor `[24, 60]`, sheet rows down/left/right/up with columns neutral/step A/step B, walk sequence `1, 0, 2, 0` advancing every 16 px, 20x10 footprint, corner16 autotile layout, layer stack, binary alpha for world art, asset folder layout. Matt decided (2026-12-04) that palette checks apply to sprites and tilesets only for now. Matt decided (2026-12-04) that conversation framing follows a level design rule (talk spots about 6 tiles above a map's bottom edge) with the camera allowed past the map edge as a fallback. Full text: docs/art-asset-contract.md. Camera: `game/scripts/camera/pixel_camera_2d.gd`. Sprites and tilesets are pack documents (kinds `sprites`, `tilesets`) added to schema set 0.1, which is still unreleased.
+
+## D-015 Godot version
+Proposed. Godot 4.7.2 stable, pinned in CI. It runs headless in Claude's cloud sandbox and in GitHub Actions. Headless tests: `godot --headless --path game --script res://tests/run_tests.gd`.
+
+## D-016 Texture import
+Proposed. Project-wide importer defaults: lossless, no mipmaps, 3D detection off, no premultiplied alpha. Pack PNGs carry no `.import` files and take these defaults at build time. Files under `game/` commit their `.import` and `.uid` files.

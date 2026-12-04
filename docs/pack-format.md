@@ -15,8 +15,10 @@ content/<pack_id>/
   field_guide/*.json
   quests/*.json
   match_tests/*.json     deterministic intent-matching cases
+  sprites/*.json         sprite sheet definitions
+  tilesets/*.json        tile atlas definitions
   strings/<locale>.json  es-MX required, en optional
-  assets/                images and audio referenced by content
+  assets/<category>/     images and audio referenced by content (see docs/art-asset-contract.md)
 ```
 
 Every JSON document outside `manifest.json` declares its `kind` and `schema_version`. The folder must match the kind. A pack may omit folders it does not use.
