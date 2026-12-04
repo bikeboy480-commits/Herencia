@@ -31,3 +31,9 @@ func test_texture_import_defaults() -> String:
 		if d.get(k) != want[k]:
 			msg += "%s = %s, want %s; " % [k, d.get(k), want[k]]
 	return msg
+
+
+func test_clear_color_is_palette_ink() -> String:
+	# #191D27, proposed by the Art Studio. Shows past the map edge and around small rooms.
+	var c: Color = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
+	return "" if c.to_html(false) == "191d27" else "clear color %s, want 191d27" % c.to_html(false)

@@ -36,13 +36,13 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| C-1 | Herencia-48 hex values | P1 | `art/palette/herencia-48.json` (format in `art/palette/README.md`) | None |
-| C-2 | Protagonist walk sheet | P1 | 144x256 PNG plus `sprites` definition in a `herencia-content` pack, ID `<ns>.spr.protagonist` | C-1 (palette check) |
+| C-1 | Herencia-48 hex values | Done | Installed at `art/palette/herencia-48.json` (Release 0.1); enforced for sprites and tilesets | None |
+| C-2 | Protagonist walk sheet | P1 | Authored (Release 0.1) but not yet in a repo. Pack `core_art`, namespace `coreart` (approved), ID `coreart.spr.protagonist`, in `herencia-content` | None |
 | C-3 | Testing village tileset | P1 | Tileset PNG plus `tilesets` definition for `content/pueblo_de_pruebas` (minimum contents: section 12 of `docs/art-asset-contract.md`) | C-1 |
 | C-4 | Dialogue panel art (ink and parchment) | P2 | PNG panel frame per `docs/framing.md` (panel top at or below y = 196) | None |
 | C-5 | Pixel font choice | P2 | Font name and license. License must allow bundling in a game; must cover Spanish accents, ñ, ¿ and ¡ | None |
 | C-6 | Review draft Spanish in the sample pack | P2 | Corrections to the 25 formulations in `content/pueblo_de_pruebas` (status stays `draft` until a native speaker verifies) | None |
-| C-7 | Confirm no semi-transparent pixels in world art | P2 | Yes, or a request for soft shadows or anti-aliasing | None |
+| C-7 | Confirm no semi-transparent pixels in world art | Done | Confirmed in Release 0.1 | None |
 
 ## Needs Claude
 
@@ -57,7 +57,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 
 ## Blocked tasks and dependencies
 
-- C-2 and C-3 can be drawn now, but the palette check runs only after C-1 lands.
+- The palette check is live. Camera clear color is #191D27 (palette entry 1).
 - T-4 waits on C-2 and C-3.
 - Final dialogue panel visuals wait on C-4 and C-5. Not blocking: T-2 starts with placeholders.
 
