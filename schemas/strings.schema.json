@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia string table",
+  "description": "Display text for one locale. File name must equal the locale.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "locale",
+    "strings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "strings"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "locale": {
+      "enum": [
+        "es-MX",
+        "en"
+      ]
+    },
+    "strings": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

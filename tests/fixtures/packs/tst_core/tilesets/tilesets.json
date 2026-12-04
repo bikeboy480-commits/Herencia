@@ -1,0 +1,20 @@
+{
+  "kind": "tilesets",
+  "schema_version": "0.1",
+  "tilesets": [
+    {
+      "id": "tst.ts.village",
+      "image": "assets/tilesets/tst_village.png",
+      "tile_size": 32,
+      "terrains": ["grass", "dirt", "water"],
+      "blocks": [
+        { "id": "dirt_on_grass", "layout": "corner16", "origin": [0, 0], "lower": "grass", "upper": "dirt", "layer": "ground" }
+      ],
+      "tiles": [
+        { "id": "tree_a", "origin": [4, 0], "size": [1, 2], "layer": "objects", "collision": [{ "x": 8, "y": 40, "w": 16, "h": 24 }] },
+        { "id": "water_a", "origin": [5, 0], "layer": "ground", "terrain": "water", "animation": { "frames": 2, "frame_ms": 250 } },
+        { "id": "grass_var_a", "origin": [7, 0], "layer": "ground", "terrain": "grass", "weight": 0.25 }
+      ]
+    }
+  ]
+}

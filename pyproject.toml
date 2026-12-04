@@ -1,0 +1,13 @@
+[project]
+name = "herencia-tools"
+version = "0.1.0"
+description = "Herencia content validator and tooling"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.18", "Pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools/validator"]

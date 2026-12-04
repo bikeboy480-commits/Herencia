@@ -1,0 +1,69 @@
+{
+  "kind": "quests",
+  "schema_version": "0.1",
+  "quests": [
+    {
+      "id": "tst.qst.a",
+      "title": "tst.str.qst_a_title",
+      "start": "s1",
+      "stages": [
+        {
+          "id": "s1",
+          "summary": "tst.str.qst_a_s1",
+          "objectives": [
+            {
+              "id": "obj1",
+              "text": "tst.str.qst_a_obj1",
+              "complete_when": {
+                "op": "encounter_outcome",
+                "encounter": "tst.enc.a",
+                "outcome": "ok"
+              }
+            }
+          ],
+          "next": [
+            {
+              "stage": "s2",
+              "when": {
+                "op": "encounter_outcome",
+                "encounter": "tst.enc.a",
+                "outcome": "ok"
+              }
+            },
+            {
+              "stage": "s3",
+              "when": {
+                "op": "encounter_outcome",
+                "encounter": "tst.enc.a",
+                "outcome": "left"
+              }
+            }
+          ],
+          "on_enter": [
+            {
+              "op": "unlock_guide",
+              "entry": "tst.fg.a",
+              "part": "orig1"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "terminal": "completed"
+        },
+        {
+          "id": "s3",
+          "terminal": "failed"
+        }
+      ],
+      "on_complete": [
+        {
+          "op": "grant_understanding",
+          "domain": "escucha",
+          "amount": 1,
+          "grant": "tst.grant.qst_a"
+        }
+      ]
+    }
+  ]
+}

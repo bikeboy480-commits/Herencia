@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia state declarations",
+  "description": "Flags and counters that conditions and effects may use.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "state"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "default": {
+            "type": "boolean",
+            "default": false
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "counters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "default": {
+            "type": "integer",
+            "default": 0
+          },
+          "min": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    }
+  }
+}

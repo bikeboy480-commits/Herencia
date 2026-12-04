@@ -1,0 +1,23 @@
+{
+  "kind": "state",
+  "schema_version": "0.1",
+  "flags": [
+    {
+      "id": "pdp.flag.met_vendor"
+    },
+    {
+      "id": "pdp.flag.bought_bread"
+    },
+    {
+      "id": "pdp.flag.asked_price"
+    }
+  ],
+  "counters": [
+    {
+      "id": "pdp.ctr.coins",
+      "default": 10,
+      "min": 0,
+      "max": 99
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "units": [
+    {
+      "id": "pdp.lex.hola",
+      "lemma": "hola",
+      "pos": "interjection",
+      "gloss": "pdp.str.lex_hola",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.buenos_dias",
+      "lemma": "buenos días",
+      "pos": "phrase",
+      "gloss": "pdp.str.lex_buenos_dias",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.pan",
+      "lemma": "pan",
+      "pos": "noun",
+      "gloss": "pdp.str.lex_pan",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "gender": "m"
+    },
+    {
+      "id": "pdp.lex.agua",
+      "lemma": "agua",
+      "pos": "noun",
+      "gloss": "pdp.str.lex_agua",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "gender": "f"
+    },
+    {
+      "id": "pdp.lex.cuanto",
+      "lemma": "cuánto",
+      "pos": "adverb",
+      "gloss": "pdp.str.lex_cuanto",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.costar",
+      "lemma": "costar",
+      "pos": "verb",
+      "gloss": "pdp.str.lex_costar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.querer",
+      "lemma": "querer",
+      "pos": "verb",
+      "gloss": "pdp.str.lex_querer",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.gracias",
+      "lemma": "gracias",
+      "pos": "interjection",
+      "gloss": "pdp.str.lex_gracias",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.por_favor",
+      "lemma": "por favor",
+      "pos": "phrase",
+      "gloss": "pdp.str.lex_por_favor",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.repetir",
+      "lemma": "repetir",
+      "pos": "verb",
+      "gloss": "pdp.str.lex_repetir",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.despacio",
+      "lemma": "despacio",
+      "pos": "adverb",
+      "gloss": "pdp.str.lex_despacio",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.entender",
+      "lemma": "entender",
+      "pos": "verb",
+      "gloss": "pdp.str.lex_entender",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.no",
+      "lemma": "no",
+      "pos": "adverb",
+      "gloss": "pdp.str.lex_no",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.si",
+      "lemma": "sí",
+      "pos": "adverb",
+      "gloss": "pdp.str.lex_si",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "pdp.lex.tranquilo",
+      "lemma": "tranquilo",
+      "pos": "adjective",
+      "gloss": "pdp.str.lex_tranquilo",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    }
+  ],
+  "intents": [
+    {
+      "id": "pdp.int.greet",
+      "meaning": "pdp.str.int_greet",
+      "function": "greeting",
+      "formulations": [
+        {
+          "id": "pdp.frm.greet_hola",
+          "text": "Hola",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.hola"
+          ]
+        },
+        {
+          "id": "pdp.frm.greet_buenos_dias",
+          "text": "Buenos días",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.buenos_dias"
+          ]
+        },
+        {
+          "id": "pdp.frm.greet_buenas_tardes",
+          "text": "Buenas tardes",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "pdp.frm.greet_buenas",
+          "text": "Buenas",
+          "formality": "informal",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.ask_price",
+      "meaning": "pdp.str.int_ask_price",
+      "function": "request_information",
+      "formulations": [
+        {
+          "id": "pdp.frm.price_cuanto_cuesta",
+          "text": "¿Cuánto cuesta?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.cuanto",
+            "pdp.lex.costar"
+          ]
+        },
+        {
+          "id": "pdp.frm.price_cuanto_es",
+          "text": "¿Cuánto es?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.cuanto"
+          ]
+        },
+        {
+          "id": "pdp.frm.price_item",
+          "text": "¿Cuánto cuesta {item}?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.cuanto",
+            "pdp.lex.costar"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "un pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "el agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                },
+                {
+                  "text": "agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.request_item",
+      "meaning": "pdp.str.int_request_item",
+      "function": "request",
+      "formulations": [
+        {
+          "id": "pdp.frm.request_quiero",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.querer"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "un pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "el agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                },
+                {
+                  "text": "agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pdp.frm.request_quiero_pf",
+          "text": "Quiero {item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.querer",
+            "pdp.lex.por_favor"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "un pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "el agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                },
+                {
+                  "text": "agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pdp.frm.request_me_da",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.por_favor"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "un pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "el agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                },
+                {
+                  "text": "agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.thanks",
+      "meaning": "pdp.str.int_thanks",
+      "function": "thanks",
+      "formulations": [
+        {
+          "id": "pdp.frm.thanks_gracias",
+          "text": "Gracias",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.gracias"
+          ]
+        },
+        {
+          "id": "pdp.frm.thanks_muchas",
+          "text": "Muchas gracias",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.gracias"
+          ]
+        },
+        {
+          "id": "pdp.frm.thanks_mil",
+          "text": "Mil gracias",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.gracias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.repeat",
+      "meaning": "pdp.str.int_repeat",
+      "function": "repair",
+      "formulations": [
+        {
+          "id": "pdp.frm.repeat_puede",
+          "text": "¿Puede repetirlo?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.repetir"
+          ]
+        },
+        {
+          "id": "pdp.frm.repeat_otra_vez",
+          "text": "Otra vez, por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.por_favor"
+          ]
+        },
+        {
+          "id": "pdp.frm.repeat_despacio",
+          "text": "Más despacio, por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.despacio",
+            "pdp.lex.por_favor"
+          ]
+        },
+        {
+          "id": "pdp.frm.repeat_no_entiendo",
+          "text": "No entiendo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "pdp.lex.no",
+            "pdp.lex.entender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.reassure",
+      "meaning": "pdp.str.int_reassure",
+      "function": "reassurance",
+      "formulations": [
+        {
+          "id": "pdp.frm.reassure_tranquilo",
+          "text": "Tranquilo",
+          "formality": "informal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.tranquilo"
+          ]
+        },
+        {
+          "id": "pdp.frm.reassure_todo_bien",
+          "text": "Todo está bien",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "pdp.frm.reassure_calma",
+          "text": "Calma",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.refuse",
+      "meaning": "pdp.str.int_refuse",
+      "function": "refusal",
+      "formulations": [
+        {
+          "id": "pdp.frm.refuse_no_gracias",
+          "text": "No, gracias",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "pdp.lex.no",
+            "pdp.lex.gracias"
+          ]
+        },
+        {
+          "id": "pdp.frm.refuse_no_quiero",
+          "text": "No quiero",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "pdp.lex.no",
+            "pdp.lex.querer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdp.int.affirm",
+      "meaning": "pdp.str.int_affirm",
+      "function": "agreement",
+      "formulations": [
+        {
+          "id": "pdp.frm.affirm_si",
+          "text": "Sí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.si"
+          ]
+        },
+        {
+          "id": "pdp.frm.affirm_claro",
+          "text": "Claro",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "pdp.frm.affirm_esta_bien",
+          "text": "Está bien",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    }
+  ],
+  "minimal_pairs": [
+    {
+      "id": "pdp.mp.si",
+      "forms": [
+        "si",
+        "sí"
+      ]
+    },
+    {
+      "id": "pdp.mp.tu",
+      "forms": [
+        "tu",
+        "tú"
+      ]
+    }
+  ]
+}

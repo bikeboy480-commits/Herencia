@@ -1,3 +1,7 @@
 # tools/
 
-Standalone tooling that runs without Godot. The content validator lands here in build order step 3.
+Standalone tooling that runs without Godot.
+
+- `validate.py`: content validator entry point. See [docs/validator.md](../docs/validator.md).
+- `validator/herencia_validator/`: validator package (Python 3.11+, `jsonschema`, `Pillow`).
+- `art/terrain_template.py`: writes a corner16 autotile guide image. See [docs/art-asset-contract.md](../docs/art-asset-contract.md).

@@ -1,0 +1,221 @@
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "pdp.dlg.tienda",
+      "start": "saludo",
+      "participants": [
+        "pdp.chr.vendedora"
+      ],
+      "tags": [
+        "area:tienda"
+      ],
+      "nodes": [
+        {
+          "id": "saludo",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_saludo_1",
+          "next": "espera_saludo",
+          "variants": [
+            "pdp.str.tienda_saludo_2"
+          ],
+          "variant_mode": "cycle"
+        },
+        {
+          "id": "espera_saludo",
+          "type": "input",
+          "speaker": "pdp.chr.vendedora",
+          "accept": [
+            {
+              "intent": "pdp.int.greet",
+              "next": "pregunta",
+              "effects": [
+                {
+                  "op": "set_flag",
+                  "flag": "pdp.flag.met_vendor",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "aclarar_saludo",
+          "on_unmatched": "mande_saludo",
+          "hints": [
+            {
+              "id": "h1",
+              "text": "pdp.str.hint_saludo",
+              "tier": 1
+            }
+          ]
+        },
+        {
+          "id": "aclarar_saludo",
+          "type": "call",
+          "dialogue": "pdp.dlg.aclarar",
+          "next": "espera_saludo"
+        },
+        {
+          "id": "mande_saludo",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_mande",
+          "next": "espera_saludo"
+        },
+        {
+          "id": "pregunta",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_pregunta",
+          "next": "espera_pedido"
+        },
+        {
+          "id": "espera_pedido",
+          "type": "input",
+          "speaker": "pdp.chr.vendedora",
+          "accept": [
+            {
+              "intent": "pdp.int.request_item",
+              "next": "compra"
+            },
+            {
+              "intent": "pdp.int.ask_price",
+              "next": "precio",
+              "effects": [
+                {
+                  "op": "set_flag",
+                  "flag": "pdp.flag.asked_price",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "aclarar_pedido"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "aclarar_pedido",
+          "on_unmatched": "mande_pedido",
+          "hints": [
+            {
+              "id": "h1",
+              "text": "pdp.str.hint_pedido_1",
+              "tier": 1
+            },
+            {
+              "id": "h2",
+              "text": "pdp.str.hint_pedido_2",
+              "tier": 3
+            }
+          ]
+        },
+        {
+          "id": "precio",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_precio",
+          "next": "espera_pedido"
+        },
+        {
+          "id": "aclarar_pedido",
+          "type": "call",
+          "dialogue": "pdp.dlg.aclarar",
+          "next": "espera_pedido"
+        },
+        {
+          "id": "mande_pedido",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_no_hay",
+          "next": "espera_pedido"
+        },
+        {
+          "id": "compra",
+          "type": "effects",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pdp.ctr.coins",
+              "amount": -2,
+              "grant": "pdp.grant.compra_pan"
+            },
+            {
+              "op": "set_flag",
+              "flag": "pdp.flag.bought_bread",
+              "value": true
+            }
+          ],
+          "next": "entrega"
+        },
+        {
+          "id": "entrega",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_entrega",
+          "next": "espera_gracias"
+        },
+        {
+          "id": "espera_gracias",
+          "type": "input",
+          "speaker": "pdp.chr.vendedora",
+          "accept": [
+            {
+              "intent": "pdp.int.thanks",
+              "next": "de_nada"
+            }
+          ],
+          "on_unclear": "de_nada",
+          "on_unmatched": "de_nada"
+        },
+        {
+          "id": "de_nada",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_de_nada",
+          "next": "fin"
+        },
+        {
+          "id": "adios",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.tienda_adios",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "pdp.dlg.aclarar",
+      "fragment": true,
+      "start": "repite",
+      "participants": [
+        "pdp.chr.vendedora"
+      ],
+      "nodes": [
+        {
+          "id": "repite",
+          "type": "line",
+          "speaker": "pdp.chr.vendedora",
+          "text": "pdp.str.aclarar_repite",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

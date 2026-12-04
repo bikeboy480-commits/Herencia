@@ -1,0 +1,97 @@
+# Validator
+
+Standalone Python tool. Checks content packs against the JSON Schemas, then runs cross-reference, graph and matching checks. Runs without Godot.
+
+## Usage
+
+```
+pip install -r requirements.txt
+python tools/validate.py                     # validates content/
+python tools/validate.py path/to/packs       # a pack folder or a folder of packs
+python tools/validate.py --format json --output reports/validation.json
+python tools/validate.py --strict            # warnings also fail
+python tools/validate.py --schemas ../herencia/schemas ../herencia-content/content
+python tools/validate.py --palette art/palette/herencia-48.json   # default path; skipped if absent
+```
+
+Exit codes: `0` clean, `1` errors (or warnings with `--strict`), `2` bad arguments or missing schemas.
+
+## Spoiler safety
+
+- Reports contain IDs, JSON pointers, counts and error codes. They never print content strings: display text, Spanish formulations, lemmas or slot values.
+- Schema errors are rebuilt from the schema side; the offending value is never echoed.
+- Sealed packs (`"visibility": "sealed"`, canonical only) are redacted by default: pack ID, IDs in that namespace, file names and author-chosen pointer segments become `sealed:<hash>`. Folder names (the content kind) stay visible. `--reveal` disables redaction for content authors working locally.
+- A pack whose manifest cannot be read is treated as sealed.
+- Tests in `tests/validator/test_spoiler_safety.py` enforce this with a sentinel string.
+
+## Checks
+
+Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
+
+| Code | Meaning |
+|---|---|
+| E_JSON | File is not valid UTF-8 JSON |
+| E_SCHEMA | Document does not match its schema |
+| E_KIND_MISMATCH | Document `kind` does not match its folder |
+| E_SCHEMA_VERSION | Unsupported schema version, or document differs from manifest |
+| E_PACK_FOLDER | Manifest `id` differs from folder name |
+| E_PACK_DUPLICATE | Two packs share an ID |
+| E_NAMESPACE_DUPLICATE | Two packs share a namespace |
+| E_NAMESPACE | ID or string key outside the pack namespace |
+| E_DUPLICATE_ID | ID defined twice across all packs |
+| E_DUPLICATE_STRING | String key defined twice for one locale |
+| E_DEP_MISSING / E_DEP_VERSION / E_DEP_CYCLE | Dependency not loaded, wrong version, or cyclic |
+| E_DEP_CLASSIFICATION | Canonical pack depends on a noncanonical or test_only pack |
+| E_REF_MISSING / E_REF_TYPE | Reference to an undefined ID, or to the wrong type |
+| E_REF_SCOPE | Reference into a pack that is not a dependency |
+| E_REF_RENAMED / E_REF_RETIRED | Reference to an ID listed in migrations |
+| E_MIGRATION_TARGET / E_MIGRATION_REDEFINED | Rename target missing, or migrated ID still defined |
+| E_LOCAL_MISSING / E_LOCAL_DUPLICATE | Undefined or duplicate node, stage, part, observation or outcome |
+| E_CONDITION_CONTEXT | `meter` or `observed` used outside an encounter |
+| E_GRANT_DUPLICATE | Grant ID used by more than one effect |
+| E_NO_CLARIFICATION | Speech-accepting encounter without `on_unclear` |
+| E_COMMAND_UNAVAILABLE | Response or observation uses a command the encounter does not offer |
+| E_DEAD_END / E_NO_TERMINAL | Quest stage with no way forward, or quest with no ending |
+| E_RANGE | Counter min, max or default inconsistent |
+| E_MINIMAL_PAIR | Minimal pair forms differ by more than accents |
+| E_AMBIGUOUS_FORMULATION | Formulations of different intents normalize to the same input |
+| E_SLOT | Slot used but not declared, declared but unused, or declared twice |
+| E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
+| E_STRINGS_LOCALE | Strings file name differs from its locale |
+| E_MATCH_TEST | A match test case got a different intent or result than expected |
+| W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
+| W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
+| W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
+| W_SPEAKER_NOT_PARTICIPANT | Speaker missing from the dialogue's participants |
+| W_NONVERBAL_INTENT | Nonverbal encounter responds to an intent |
+| W_OUTCOME_UNREACHABLE | Encounter outcome with no `when` that no response resolves to |
+| W_NO_WITHDRAW / W_NO_WITHDRAW_OUTCOME | No `retirarse`, or no outcome with safety `withdrew` |
+| W_GUIDE_LOCKED | Field Guide entry or part never unlocked by any effect |
+| W_DUPLICATE_NUMBER | Two guide entries share a number |
+| W_QUEST_NEVER_STARTS | Nothing ever starts a quest |
+| W_TERMINAL_HAS_NEXT | Terminal quest stage has transitions |
+| W_UNUSED_STATE | Flag or counter never used |
+| W_STRING_UNUSED | es-MX string key never referenced |
+| W_DUPLICATE_FORMULATION | Two formulations of one intent normalize identically |
+| W_NEGATION | Negation words and the `negated` flag disagree |
+| W_ASSET_MISSING | Referenced asset file not found |
+| W_STRAY_FILE | File outside the known pack layout |
+| W_PARTIAL | Unused and unlock checks skipped because of schema errors |
+
+Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
+
+## Matching normalization
+
+`herencia_validator/normalize.py` is the reference for the runtime matcher: case-folded, punctuation removed, whitespace collapsed, accents stripped except on tokens listed in any `minimal_pairs`, `ñ` always kept. The GDScript matcher must reproduce it; shared test vectors will be added when the runtime matcher exists.
+
+## Match tests
+
+Cases in `match_tests/*.json` run against exact matching after normalization, with every slot value expanded. A case passes when exactly one candidate intent matches (or none, for `no_match`). `unclear` cases are skipped until the fuzzy matcher exists. Counts appear in the pack summary; inputs are never printed.
+
+## Not yet checked
+
+- Full reachability (whether conditions can ever become true).
+- Deterministic encounter outcome tests (needs the EncounterRunner).
+- Multiple valid paths to an objective (needs condition analysis).
+- Encounter outcome coverage against tuning thresholds (needs the tuning config format).
+- Save migration round trips (needs SaveSystem).

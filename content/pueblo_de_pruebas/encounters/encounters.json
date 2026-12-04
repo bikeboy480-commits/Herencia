@@ -1,0 +1,283 @@
+{
+  "kind": "encounters",
+  "schema_version": "0.1",
+  "encounters": [
+    {
+      "id": "pdp.enc.puente",
+      "mode": "mixed",
+      "participants": [
+        "pdp.chr.criatura_a"
+      ],
+      "tuning_profile": "default",
+      "intro": "pdp.str.puente_intro",
+      "commands": [
+        "observar",
+        "escuchar",
+        "hablar",
+        "calmar",
+        "aclarar",
+        "retirarse"
+      ],
+      "observations": [
+        {
+          "id": "o_postura",
+          "text": "pdp.str.puente_obs_postura",
+          "effects": [
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
+              "part": "ev1"
+            }
+          ]
+        },
+        {
+          "id": "o_sonido",
+          "command": "escuchar",
+          "text": "pdp.str.puente_obs_sonido"
+        }
+      ],
+      "responses": [
+        {
+          "id": "r_saludo",
+          "trigger": {
+            "intent": "pdp.int.greet"
+          },
+          "reply": "pdp.str.puente_r_saludo",
+          "deltas": {
+            "mutual_understanding": 1
+          }
+        },
+        {
+          "id": "r_tranquilo",
+          "trigger": {
+            "intent": "pdp.int.reassure"
+          },
+          "reply": "pdp.str.puente_r_tranquilo",
+          "deltas": {
+            "tension": -1,
+            "mutual_understanding": 1
+          }
+        },
+        {
+          "id": "r_calmar",
+          "trigger": {
+            "command": "calmar"
+          },
+          "deltas": {
+            "tension": -1
+          },
+          "conditions": {
+            "op": "observed",
+            "observation": "o_postura"
+          }
+        },
+        {
+          "id": "r_repetir",
+          "trigger": {
+            "intent": "pdp.int.repeat"
+          },
+          "reply": "pdp.str.puente_r_repetir"
+        },
+        {
+          "id": "r_retirarse",
+          "trigger": {
+            "command": "retirarse"
+          },
+          "resolve": "retirada"
+        }
+      ],
+      "on_unclear": {
+        "reply": "pdp.str.puente_unclear"
+      },
+      "on_unmatched": {
+        "reply": "pdp.str.puente_unmatched",
+        "deltas": {
+          "tension": 1
+        }
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "text": "pdp.str.hint_puente_1",
+          "tier": 1
+        },
+        {
+          "id": "h2",
+          "text": "pdp.str.hint_puente_2",
+          "tier": 2,
+          "conditions": {
+            "op": "observed",
+            "observation": "o_postura"
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "paso",
+          "when": {
+            "op": "meter",
+            "meter": "mutual_understanding",
+            "cmp": ">=",
+            "value": 2
+          },
+          "priority": 1,
+          "text": "pdp.str.puente_paso",
+          "effects": [
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
+              "part": "rev1"
+            },
+            {
+              "op": "grant_understanding",
+              "domain": "expresion",
+              "amount": 1,
+              "grant": "pdp.grant.puente_paso"
+            }
+          ],
+          "result": {
+            "communication": "understood",
+            "objective": "achieved",
+            "safety": "safe",
+            "revisitable": true,
+            "relationship": [
+              {
+                "character": "pdp.chr.criatura_a",
+                "delta": 1
+              }
+            ],
+            "evidence": [
+              {
+                "entry": "pdp.fg.criatura_a",
+                "part": "ev2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "escalada",
+          "when": {
+            "op": "meter",
+            "meter": "tension",
+            "cmp": ">=",
+            "value": 3
+          },
+          "result": {
+            "communication": "misunderstood",
+            "objective": "not_achieved",
+            "safety": "escalated",
+            "revisitable": true
+          }
+        },
+        {
+          "id": "retirada",
+          "result": {
+            "communication": "partially_understood",
+            "objective": "not_achieved",
+            "safety": "withdrew",
+            "revisitable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdp.enc.claro",
+      "mode": "nonverbal",
+      "participants": [
+        "pdp.chr.criatura_b"
+      ],
+      "tuning_profile": "observation",
+      "intro": "pdp.str.claro_intro",
+      "commands": [
+        "observar",
+        "escuchar",
+        "objeto",
+        "retirarse"
+      ],
+      "observations": [
+        {
+          "id": "o_comida",
+          "text": "pdp.str.claro_obs_comida",
+          "effects": [
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "ev1"
+            }
+          ]
+        },
+        {
+          "id": "o_luz",
+          "text": "pdp.str.claro_obs_luz",
+          "effects": [
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "ev2"
+            }
+          ]
+        },
+        {
+          "id": "o_canto",
+          "command": "escuchar",
+          "text": "pdp.str.claro_obs_canto"
+        }
+      ],
+      "responses": [
+        {
+          "id": "r_retirarse",
+          "trigger": {
+            "command": "retirarse"
+          },
+          "resolve": "retirada"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "identificada",
+          "when": {
+            "op": "all",
+            "of": [
+              {
+                "op": "observed",
+                "observation": "o_comida"
+              },
+              {
+                "op": "observed",
+                "observation": "o_luz"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "rev1"
+            },
+            {
+              "op": "grant_understanding",
+              "domain": "observacion",
+              "amount": 1,
+              "grant": "pdp.grant.claro_identificada"
+            }
+          ],
+          "result": {
+            "communication": "not_attempted",
+            "objective": "achieved",
+            "safety": "safe",
+            "revisitable": true
+          }
+        },
+        {
+          "id": "retirada",
+          "result": {
+            "communication": "not_attempted",
+            "objective": "not_achieved",
+            "safety": "withdrew",
+            "revisitable": true
+          }
+        }
+      ]
+    }
+  ]
+}

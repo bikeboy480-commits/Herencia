@@ -1,0 +1,8 @@
+{
+  "kind": "characters",
+  "schema_version": "0.1",
+  "characters": [
+    { "id": "tst.chr.a", "name": "tst.str.chr_a", "sprite": "tst.spr.chr_a" },
+    { "id": "tst.chr.b", "name": "tst.str.chr_b", "portrait": "assets/portraits/chr_b.png" }
+  ]
+}

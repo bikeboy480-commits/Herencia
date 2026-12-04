@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia encounters",
+  "description": "Communication encounters. Outcome fields are independent.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "encounters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "encounters"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "encounters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "commands",
+          "outcomes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "mode": {
+            "enum": [
+              "spoken",
+              "nonverbal",
+              "mixed"
+            ]
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "tuning_profile": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "default": "default",
+            "description": "Name of a tuning profile in config. Numbers never live in content."
+          },
+          "intro": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "observar",
+                "escuchar",
+                "preguntar",
+                "hablar",
+                "persuadir",
+                "calmar",
+                "aclarar",
+                "defender",
+                "objeto",
+                "retirarse"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "command": {
+                  "enum": [
+                    "observar",
+                    "escuchar"
+                  ],
+                  "default": "observar"
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "conditions": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "deltas": {
+                  "type": "object",
+                  "required": [],
+                  "additionalProperties": false,
+                  "properties": {
+                    "tension": {
+                      "type": "integer"
+                    },
+                    "mutual_understanding": {
+                      "type": "integer"
+                    },
+                    "lucidity": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "effects": {
+                  "$ref": "common.schema.json#/$defs/effects"
+                }
+              }
+            }
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "trigger"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "trigger": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {
+                    "intent": {
+                      "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "command": {
+                      "enum": [
+                        "observar",
+                        "escuchar",
+                        "preguntar",
+                        "hablar",
+                        "persuadir",
+                        "calmar",
+                        "aclarar",
+                        "defender",
+                        "objeto",
+                        "retirarse"
+                      ]
+                    }
+                  }
+                },
+                "conditions": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "reply": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "deltas": {
+                  "type": "object",
+                  "required": [],
+                  "additionalProperties": false,
+                  "properties": {
+                    "tension": {
+                      "type": "integer"
+                    },
+                    "mutual_understanding": {
+                      "type": "integer"
+                    },
+                    "lucidity": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "effects": {
+                  "$ref": "common.schema.json#/$defs/effects"
+                },
+                "resolve": {
+                  "$ref": "common.schema.json#/$defs/local_id",
+                  "description": "Ends the encounter with this outcome, e.g. retirarse leading to a withdrew outcome."
+                }
+              }
+            }
+          },
+          "on_unclear": {
+            "type": "object",
+            "required": [
+              "reply"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "reply": {
+                "$ref": "common.schema.json#/$defs/text_key"
+              }
+            },
+            "description": "Clarification for uncertain matches. No deltas allowed: uncertainty is never penalized."
+          },
+          "on_unmatched": {
+            "type": "object",
+            "required": [
+              "reply"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "reply": {
+                "$ref": "common.schema.json#/$defs/text_key"
+              },
+              "deltas": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": false,
+                "properties": {
+                  "tension": {
+                    "type": "integer"
+                  },
+                  "mutual_understanding": {
+                    "type": "integer"
+                  },
+                  "lucidity": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "hints": {
+            "$ref": "common.schema.json#/$defs/hints"
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "result"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "when": {
+                  "$ref": "common.schema.json#/$defs/condition",
+                  "description": "Omit for outcomes reached only through a response's 'resolve'."
+                },
+                "priority": {
+                  "type": "integer",
+                  "default": 0
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "effects": {
+                  "$ref": "common.schema.json#/$defs/effects"
+                },
+                "result": {
+                  "type": "object",
+                  "required": [
+                    "communication",
+                    "objective",
+                    "safety",
+                    "revisitable"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "communication": {
+                      "enum": [
+                        "understood",
+                        "partially_understood",
+                        "misunderstood",
+                        "not_attempted"
+                      ]
+                    },
+                    "objective": {
+                      "enum": [
+                        "achieved",
+                        "partial",
+                        "not_achieved",
+                        "not_applicable"
+                      ]
+                    },
+                    "safety": {
+                      "enum": [
+                        "safe",
+                        "withdrew",
+                        "escalated"
+                      ]
+                    },
+                    "relationship": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "character",
+                          "delta"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "character": {
+                            "$ref": "common.schema.json#/$defs/id"
+                          },
+                          "delta": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "entry",
+                          "part"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "entry": {
+                            "$ref": "common.schema.json#/$defs/id"
+                          },
+                          "part": {
+                            "$ref": "common.schema.json#/$defs/local_id"
+                          }
+                        }
+                      }
+                    },
+                    "revisitable": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

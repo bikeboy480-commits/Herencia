@@ -22,11 +22,22 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
 - [CHANGELOG.md](CHANGELOG.md): notable changes
 - [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest
+- [docs/schemas.md](docs/schemas.md): schema reference
+- [docs/validator.md](docs/validator.md): validator usage and check codes
+- [docs/art-asset-contract.md](docs/art-asset-contract.md): sprite, tile, camera and asset rules
 
 ## Requirements
 
-- Godot 4 (latest stable) for the game. Not yet tested headless in CI.
-- Python 3.11 or newer with `jsonschema` for the validator.
+- Godot 4.7.2 for the game. Runs headless in CI.
+- Python 3.11 or newer with `jsonschema` and `Pillow` for the validator.
+
+## Quick start
+
+```
+pip install -r requirements.txt
+python -m pytest -q
+python tools/validate.py
+```
 
 ## Spoiler policy (short version)
 

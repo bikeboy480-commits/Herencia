@@ -1,0 +1,168 @@
+extends RefCounted
+
+const Cam := preload("res://scripts/camera/pixel_camera_2d.gd")
+const VIEW := Vector2i(640, 360)
+const OFF := Vector2i(0, -16)
+
+var tree: SceneTree
+
+
+func setup(t: SceneTree) -> void:
+	tree = t
+
+
+func _eq(got, want, what: String) -> String:
+	return "" if got == want else "%s: got %s, want %s" % [what, got, want]
+
+
+func test_unbounded_follows_rounded_target() -> String:
+	return _eq(Cam.compute_center(Vector2(100.6, 200.4), OFF, Rect2i(), VIEW), Vector2i(101, 184), "center")
+
+
+func test_clamps_to_map_edges() -> String:
+	var map := Rect2i(0, 0, 64 * 32, 40 * 32)
+	var r := _eq(Cam.compute_center(Vector2(10, 10), OFF, map, VIEW), Vector2i(320, 180), "top left")
+	if r: return r
+	return _eq(Cam.compute_center(Vector2(5000, 5000), OFF, map, VIEW), Vector2i(2048 - 320, 1280 - 180), "bottom right")
+
+
+func test_partial_tiles_allowed_mid_map() -> String:
+	# 360 / 32 = 11.25 rows; the camera stops wherever the player is, not on tile boundaries.
+	var map := Rect2i(0, 0, 64 * 32, 40 * 32)
+	return _eq(Cam.compute_center(Vector2(517, 611), OFF, map, VIEW), Vector2i(517, 595), "mid map")
+
+
+func test_small_interior_is_centered() -> String:
+	# 12 x 8 tile room, smaller than the viewport on both axes.
+	var room := Rect2i(64, 32, 12 * 32, 8 * 32)
+	var want := Vector2i(64 + 192, 32 + 128)
+	var r := _eq(Cam.compute_center(Vector2(70, 40), OFF, room, VIEW), want, "corner")
+	if r: return r
+	return _eq(Cam.compute_center(Vector2(400, 250), OFF, room, VIEW), want, "other corner")
+
+
+func test_centered_on_one_axis_only() -> String:
+	# Wide corridor: 40 tiles wide, 6 tall. Scrolls horizontally, centered vertically.
+	var room := Rect2i(0, 0, 40 * 32, 6 * 32)
+	return _eq(Cam.compute_center(Vector2(700, 10), OFF, room, VIEW), Vector2i(700, 96), "corridor")
+
+
+func test_runtime_position_is_whole_pixels() -> String:
+	var root := Node2D.new()
+	var player := Node2D.new()
+	var cam: Camera2D = Cam.new()
+	cam.target = player
+	cam.smoothing_speed = 8.0
+	cam.bounds = Rect2i(0, 0, 64 * 32, 40 * 32)
+	root.add_child(player)
+	root.add_child(cam)
+	tree.root.add_child(root)
+	player.global_position = Vector2(400.3, 300.7)
+	cam.snap_now()
+	var msg := ""
+	for i in 30:
+		player.global_position += Vector2(1.37, 0.61)
+		cam._process(1.0 / 60.0)
+		var p := cam.global_position
+		if p != p.round():
+			msg = "subpixel camera position %s at step %d" % [p, i]
+			break
+	root.queue_free()
+	return msg
+
+
+# ---------------------------------------------------------------- conversation framing
+const MAP := Rect2i(0, 0, 64 * 32, 40 * 32)
+
+
+func _frames_clear(anchors: Array[Vector2], c: Vector2i) -> String:
+	for a in anchors:
+		var s := Vector2i(a.round()) - c + VIEW / 2
+		var top := s.y - 60
+		var bottom := s.y + 4
+		if top < 0 or bottom > 196 - 10 or s.x - 24 < 0 or s.x + 24 > 640:
+			return "frame at anchor %s lands at screen %s" % [a, s]
+	return ""
+
+
+func _talk(anchors: Array[Vector2], map: Rect2i) -> Dictionary:
+	var preferred := Cam.compute_center(anchors[0], OFF, map, VIEW)
+	return Cam.compute_conversation_center(anchors, preferred, map, VIEW)
+
+
+func test_conversation_lifts_speakers_above_panel() -> String:
+	var anchors: Array[Vector2] = [Vector2(1000, 640), Vector2(1032, 640)]
+	var f := _talk(anchors, MAP)
+	if not f["fits"] or f["out_of_bounds"]:
+		return "expected in-bounds fit, got %s" % f
+	var r := _frames_clear(anchors, f["center"])
+	if r: return r
+	# Minimal move: the lower frame bottom sits exactly 10 px above the panel.
+	return _eq(f["center"], Vector2i(1000, 638), "center")
+
+
+func test_conversation_near_bottom_edge_passes_map_edge() -> String:
+	var anchors: Array[Vector2] = [Vector2(600, 1240), Vector2(632, 1240)]
+	var f := _talk(anchors, MAP)
+	if not f["fits"] or not f["out_of_bounds"]:
+		return "expected out-of-bounds fallback, got %s" % f
+	return _frames_clear(anchors, f["center"])
+
+
+func test_design_rule_spot_stays_in_bounds() -> String:
+	# Level rule: talk spots at least 178 px above the map bottom need no fallback.
+	var ok: Array[Vector2] = [Vector2(600, 1280 - 178)]
+	var bad: Array[Vector2] = [Vector2(600, 1280 - 177)]
+	if _talk(ok, MAP)["out_of_bounds"]:
+		return "178 px from the bottom should stay in bounds"
+	if not _talk(bad, MAP)["out_of_bounds"]:
+		return "177 px from the bottom should need the fallback"
+	return ""
+
+
+func test_small_interior_upper_half_stays_centered() -> String:
+	var room := Rect2i(64, 32, 12 * 32, 8 * 32)  # centered at (256, 160)
+	var ok: Array[Vector2] = [Vector2(200, 162), Vector2(232, 150)]
+	var f := _talk(ok, room)
+	var r := _eq(f["center"], Vector2i(256, 160), "centered room")
+	if r: return r
+	if f["out_of_bounds"]:
+		return "upper-half talk spot should keep the room centered"
+	var low: Array[Vector2] = [Vector2(200, 272)]
+	var g := _talk(low, room)
+	if not g["out_of_bounds"]:
+		return "low talk spot should shift the room off center"
+	return _frames_clear(low, g["center"])
+
+
+func test_speakers_too_far_apart_report_no_fit() -> String:
+	var anchors: Array[Vector2] = [Vector2(500, 500), Vector2(500, 700)]
+	return "" if not _talk(anchors, MAP)["fits"] else "200 px apart vertically cannot fit"
+
+
+func test_conversation_holds_then_resumes() -> String:
+	var root := Node2D.new()
+	var player := Node2D.new()
+	var npc := Node2D.new()
+	var cam: Camera2D = Cam.new()
+	cam.target = player
+	cam.bounds = MAP
+	root.add_child(player)
+	root.add_child(npc)
+	root.add_child(cam)
+	tree.root.add_child(root)
+	player.global_position = Vector2(1000, 640)
+	npc.global_position = Vector2(1032, 640)
+	cam.snap_now()
+	var f: Dictionary = cam.begin_conversation([player, npc])
+	var msg := _eq(Vector2i(cam.global_position), f["center"], "held center")
+	player.global_position += Vector2(200, 0)
+	cam._process(1.0 / 60.0)
+	if not msg:
+		msg = _eq(Vector2i(cam.global_position), f["center"], "camera moved while held")
+	cam.end_conversation()
+	cam._process(1.0 / 60.0)
+	if not msg:
+		msg = _eq(Vector2i(cam.global_position), Vector2i(1200, 624), "resumed follow")
+	root.queue_free()
+	return msg

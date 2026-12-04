@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia tilesets",
+  "description": "Tile atlas definitions: terrains, corner16 autotile blocks and individual tiles. Contract: docs/art-asset-contract.md.",
+  "type": "object",
+  "required": ["kind", "schema_version", "tilesets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "tilesets" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "tilesets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "image", "tile_size"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "image": {
+            "type": "string",
+            "pattern": "^assets/tilesets/([a-z0-9_]+/)*[a-z0-9_]+\\.png$"
+          },
+          "tile_size": { "const": 32 },
+          "terrains": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/local_id" },
+            "uniqueItems": true
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "layout", "origin", "lower", "upper", "layer"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "common.schema.json#/$defs/local_id" },
+                "layout": { "const": "corner16" },
+                "origin": { "$ref": "common.schema.json#/$defs/grid_cell" },
+                "lower": { "$ref": "common.schema.json#/$defs/local_id" },
+                "upper": { "$ref": "common.schema.json#/$defs/local_id" },
+                "layer": { "enum": ["ground", "ground_detail"] }
+              }
+            }
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "origin", "layer"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "common.schema.json#/$defs/local_id" },
+                "origin": { "$ref": "common.schema.json#/$defs/grid_cell" },
+                "size": {
+                  "type": "array",
+                  "items": { "type": "integer", "minimum": 1, "maximum": 8 },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[columns, rows] in cells. Default [1, 1]."
+                },
+                "layer": { "enum": ["ground", "ground_detail", "objects", "overhead"] },
+                "terrain": {
+                  "$ref": "common.schema.json#/$defs/local_id",
+                  "description": "Marks a full-cell variant of a terrain (ground layer, size 1x1)."
+                },
+                "weight": { "type": "number", "exclusiveMinimum": 0, "description": "Relative pick weight among variants." },
+                "collision": {
+                  "type": "array",
+                  "items": { "$ref": "common.schema.json#/$defs/pixel_rect" },
+                  "description": "Rectangles in pixels relative to the tile region's top-left corner."
+                },
+                "animation": {
+                  "type": "object",
+                  "required": ["frames", "frame_ms"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "frames": { "type": "integer", "minimum": 2, "maximum": 16 },
+                    "frame_ms": { "type": "integer", "minimum": 16, "maximum": 5000 }
+                  },
+                  "description": "Frames sit to the right of origin, one tile region apart."
+                },
+                "tags": { "$ref": "common.schema.json#/$defs/tags" }
+              }
+            }
+          },
+          "tags": { "$ref": "common.schema.json#/$defs/tags" }
+        }
+      }
+    }
+  }
+}
