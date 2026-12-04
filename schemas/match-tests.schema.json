@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia intent match tests",
+  "description": "Deterministic intent-matching cases run by the validator and, later, the runtime matcher.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "match_tests"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/local_id"
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Player input as typed."
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Intents in play, like an input node's accept list. Default: all visible intents."
+          },
+          "expect": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "intent": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "result": {
+                "enum": [
+                  "no_match",
+                  "unclear"
+                ]
+              }
+            }
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

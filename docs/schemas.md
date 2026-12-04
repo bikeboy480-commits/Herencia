@@ -23,7 +23,11 @@ The schemas keep these apart, matching the agreed design: learner mastery (`mast
 
 ## Dialogue
 
-A dialogue is a node graph with a `start` node. Node types: `line`, `choice`, `input`, `branch`, `effects`, `encounter`, `jump`, `end`. An `input` node lists accepted intents and must route `on_unclear` (clarification) and `on_unmatched`.
+A dialogue is a node graph with a `start` node. Node types: `line`, `choice`, `input`, `branch`, `effects`, `encounter`, `jump`, `call`, `end`. An `input` node lists accepted intents, must route `on_unclear` (clarification) and `on_unmatched`, and may carry optional `hints`.
+
+- **Fragments**: a dialogue marked `fragment: true` is reusable. A `call` node runs it and resumes at `next` when the fragment reaches `end`. Use this for shared clarification exchanges.
+- **Variation**: a `line` may list `variants` (extra text keys) with `variant_mode` `cycle` or `random_no_repeat`, so repeat visits do not repeat the same line.
+- **Audio**: `line` nodes and formulations take an optional `audio` asset path.
 
 ## Lexicon
 
@@ -43,6 +47,31 @@ Three objects, as agreed:
 
 Entries hold three layers that never overwrite each other: `original` (the father's account), `evidence` (player findings, which may support or contradict original parts) and `revised` (interpretations based on evidence). Parts and illustrations unlock independently through `unlock_guide`. `manifestations` mark waking-world changes by condition only; the schema takes no position on their cause.
 
+Encounters may also carry optional `hints` (tiered 1 to 3). Hints never gate progress and are separate from responses and outcomes.
+
+## Match tests
+
+`match_tests/*.json` lists deterministic cases: an input string, optional candidate intents, and the expected intent, `no_match` or `unclear`. The validator runs them against the reference normalization (exact match after normalization, slots expanded). `unclear` cases are recorded but not evaluated until the fuzzy matcher exists.
+
 ## Quests
 
 A quest is a stage graph with a `start` stage, conditional transitions and at least one terminal stage (`completed` or `failed`). Objectives complete by condition.
+
+## ChatGPT section 12 coverage
+
+| Request | Status |
+|---|---|
+| Reusable dialogue fragments and clarification actions | Supported: `fragment` dialogues and `call` nodes; `on_unclear` routes |
+| Parameterized phrase templates with controlled slots | Supported: formulation `slots` with listed values and agreement data |
+| Optional hints independent of solutions | Supported: `hints` on input nodes and encounters |
+| Multiple valid paths to the same objective | Supported: several accepts, responses and outcomes may reach `objective: achieved`. No validator check yet |
+| NPC dialogue variation | Supported: line `variants` and `variant_mode` |
+| Audio references and transcript alignment | Partial: `audio` on lines and formulations. Alignment deferred until the audio format is chosen |
+| Content-version migrations, renamed or retired IDs | Supported: manifest `migrations`, validator enforces |
+| Dependency validation and cross-pack references | Supported: validator enforces versions, cycles, scope and classification |
+| Reachability across dialogue and quest branches | Partial: graph reachability, dead ends and missing exits. Condition satisfiability deferred |
+| Deterministic tests for intent matching | Supported: `match_tests` run by the validator (exact cases) |
+| Deterministic tests for encounter outcomes | Deferred: needs the EncounterRunner and tuning config |
+| Idempotent effects | Supported: `grant` IDs, unique across packs |
+| Independent sandbox and canonical save namespaces | Specified: namespace derives from `classification`; implemented with SaveSystem |
+| Classification: canonical, noncanonical, test-only | Supported: manifest `classification`, independent of `visibility` |

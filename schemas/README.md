@@ -14,6 +14,7 @@ JSON Schema (draft 2020-12) for schema set `0.1`.
 | `lexicon.schema.json` | `lexicon/*.json` |
 | `field-guide.schema.json` | `field_guide/*.json` |
 | `quests.schema.json` | `quests/*.json` |
+| `match-tests.schema.json` | `match_tests/*.json` deterministic intent-matching cases |
 
 Refs between files are relative (`common.schema.json#/$defs/id`) so editors resolve them from disk. Content files may set `"$schema"` to a relative path for editor support.
 
