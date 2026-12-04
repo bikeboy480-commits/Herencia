@@ -31,8 +31,8 @@ Schema: `schemas/pack-manifest.schema.json`.
 | `namespace` | yes | First segment of every ID the pack defines; unique across packs |
 | `version` | yes | Pack version, `MAJOR.MINOR.PATCH` |
 | `schema_version` | yes | Schema set targeted, `MAJOR.MINOR` (currently `0.1`) |
-| `kind` | yes | `canonical`, `sandbox` or `test` |
-| `sealed` | yes | Redacts IDs and paths in validator reports |
+| `classification` | yes | `canonical`, `noncanonical` or `test_only` |
+| `visibility` | yes | `public` or `sealed`. Only canonical packs may be sealed. Sealed redacts IDs and paths in validator reports |
 | `dependencies` | no | `[{ "id": "...", "version": ">=0.1.0 <0.2.0" }]` |
 | `migrations` | no | `renamed` (old ID to new ID) and `retired` (list of IDs) |
 | `tags` | no | Free-form, for tooling only |
@@ -46,8 +46,8 @@ Example (placeholder values):
   "namespace": "smp",
   "version": "0.1.0",
   "schema_version": "0.1",
-  "kind": "test",
-  "sealed": false,
+  "classification": "test_only",
+  "visibility": "public",
   "dependencies": []
 }
 ```
@@ -56,6 +56,7 @@ Example (placeholder values):
 
 - IDs are `<namespace>.<type>.<name>`, lowercase, digits and underscores, dot separated.
 - A pack may only reference IDs from itself or its declared dependencies.
-- Canonical packs may not depend on sandbox or test packs.
+- Canonical packs may not depend on noncanonical or test_only packs.
+- Save namespace follows classification: canonical and noncanonical saves never mix. Test_only packs never load in player or sandbox builds.
 - Renamed and retired IDs may not be redefined or referenced.
 - Saves store content IDs plus pack versions; migrations map old IDs forward.
