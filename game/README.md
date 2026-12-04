@@ -12,6 +12,7 @@ Godot 4 project (4.7.2, pinned in CI). Planned runtime systems: ContentRegistry,
 - `scripts/state/game_state.gd`: flags, counters, quests, Field Guide unlocks, grants; conditions and idempotent effects; sandbox save namespace.
 - `scripts/language/`: `SpanishText` (normalization, port of `normalize.py`) and `IntentMatcher`.
 - `scripts/dialogue/dialogue_runner.gd`: runs dialogue graphs (DECISIONS.md D-018).
+- `scripts/encounter/encounter_runner.gd`: runs encounters (DECISIONS.md D-019); tuning profiles in `config/tuning.json`.
 - `scripts/ui/dialogue_panel.gd`: dialogue panel per docs/framing.md, stand-in art and font (`assets/fonts/departure_mono`, SIL OFL 1.1).
 - `scripts/world/grid_map_builder.gd`: placeholder test maps from ASCII layouts.
 - `scenes/testing_village/movement_test.tscn`: main scene for now. Noncanonical testing village: movement plus the Pueblo de Pruebas cast and conversations.
@@ -31,7 +32,7 @@ Godot 4 project (4.7.2, pinned in CI). Planned runtime systems: ContentRegistry,
 
 Controls: arrows or WASD move. E next to a character starts a conversation; E (or Enter or Space) continues, Up/Down pick a reply, and when a text box appears you type your answer in Spanish and press Enter. Esc leaves a conversation (outside one it quits). F1 toggles hints, F4 resets the village (coins, flags, quest), F2 toggles camera smoothing, F3 toggles the debug lines, 1/2/3 (top row or numpad) set the window to 1x/2x/3x.
 
-Cast (placeholder sheets, tinted): the guide (yellow, upper left area) has a reply menu; the shopkeeper (pink, near the start) expects typed Spanish; the neighbor (blue, right half) gives an errand. The debug lines show coins, the errand status and how your last typed reply was understood (an intent ID, `unclear` or `no_match`). Accents are optional except in pairs like sí/si.
+Cast (placeholder sheets, tinted): the guide (yellow, upper left area) has a reply menu; the shopkeeper (pink, near the start) expects typed Spanish; the neighbor (blue, right half) gives an errand. Two test creatures start encounters: creature A (purple, top of the right half) and creature B (green, bottom of the right half). Pick actions from the menu; Hablar opens a text box for Spanish. The tension and understanding meters show at the top right of the panel. The debug lines show coins, the errand status and how your last typed reply was understood (an intent ID, `unclear` or `no_match`), and the last result of each encounter. Accents are optional except in pairs like sí/si.
 
 The scale keys need the game in its own window. Godot 4.7 runs the game inside the editor's Game tab by default, and the editor then controls its size. To get a separate window, open the Game tab, turn off "Embed Game on Next Play" (in the three-dot menu at the right of its toolbar), and press F5 again.
 

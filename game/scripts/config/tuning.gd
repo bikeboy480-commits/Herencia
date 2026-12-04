@@ -10,6 +10,11 @@ const DEFAULTS := {
 		"corner_assist_px": 10,
 		"turn_in_place_ms": 0.0,
 	},
+	## Encounter tuning profiles, named by encounters' `tuning_profile`. Starting meters, the
+	## meter cap and whether lucidity running out wakes the player (dream encounters).
+	"encounter_profiles": {
+		"default": {"start": {"tension": 1, "mutual_understanding": 0, "lucidity": 0}, "max": 5, "dream": false},
+	},
 }
 
 

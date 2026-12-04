@@ -3,5 +3,25 @@
     "walk_speed_px_s": 120,
     "corner_assist_px": 10,
     "turn_in_place_ms": 0
+  },
+  "encounter_profiles": {
+    "default": {
+      "start": {
+        "tension": 1,
+        "mutual_understanding": 0,
+        "lucidity": 0
+      },
+      "max": 5,
+      "dream": false
+    },
+    "observation": {
+      "start": {
+        "tension": 0,
+        "mutual_understanding": 0,
+        "lucidity": 0
+      },
+      "max": 5,
+      "dream": false
+    }
   }
 }

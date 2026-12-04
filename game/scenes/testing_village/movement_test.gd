@@ -2,6 +2,7 @@
 ## Walk the protagonist around a placeholder map and talk to the Pueblo de Pruebas cast:
 ## E near a character frames the conversation (docs/framing.md) and plays its dialogue
 ## through DialogueRunner and DialoguePanel. Typed replies are matched to authored intents.
+## The two test creatures start encounters (EncounterRunner) in the same panel.
 ## Controls: arrows or WASD move, E talks and continues, Up/Down pick a reply, Enter says a
 ## typed reply, Esc leaves a conversation (or quits), F1 toggles hints, F4 resets the
 ## village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
@@ -17,6 +18,8 @@ const CAST := {
 	"V": {"character": "pdp.chr.vendedora", "dialogue": "pdp.dlg.tienda", "tint": Color("#ffc8b4"), "facing": "down"},
 	"C": {"character": "pdp.chr.vecino", "dialogue": "pdp.dlg.vecino", "tint": Color("#b4c8ff"), "facing": "left"},
 	"G": {"character": "pdp.chr.guia", "dialogue": "pdp.dlg.guia", "tint": Color("#fff0a0"), "facing": "down"},
+	"A": {"character": "pdp.chr.criatura_a", "encounter": "pdp.enc.puente", "tint": Color("#c8a0ff"), "facing": "down"},
+	"B": {"character": "pdp.chr.criatura_b", "encounter": "pdp.enc.claro", "tint": Color("#a0ffc8"), "facing": "left"},
 }
 const LAYOUT := [
 	"########################################",
@@ -25,7 +28,7 @@ const LAYOUT := [
 	"#...................#...........#####..#",
 	"#....T..............#...........#......#",
 	"#.............G.....#...........#......#",
-	"#...........T.......#...........#......#",
+	"#...........T.......#.....A.....#......#",
 	"#...................#...........#......#",
 	"#...................O..............T...#",
 	"#.,,,,,,,,,,,,,,,,,.#..................#",
@@ -39,7 +42,7 @@ const LAYOUT := [
 	"#.........,.........#..................#",
 	"#.........,...................T........#",
 	"#.........,.........#..................#",
-	"#...................#.....T............#",
+	"#...................#.....T...B........#",
 	"#...................#..................#",
 	"#...................#..................#",
 	"#...................#..................#",
@@ -60,6 +63,9 @@ var hud: Label
 var panel: DialoguePanel
 var state: GameState
 var runner: DialogueRunner
+var encounter_runner: EncounterRunner
+## The runner the panel is showing: `runner` or `encounter_runner`.
+var active: RefCounted
 var talking_to: PlayerController
 var _notice := ""
 var _notice_until := 0
@@ -79,6 +85,7 @@ func _ready() -> void:
 	add_child(builder.build(PackedStringArray(LAYOUT), "".join(CAST.keys())))
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
+	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -121,9 +128,9 @@ func _ready() -> void:
 	ui.layer = 10
 	add_child(ui)
 	panel = DialoguePanel.new()
-	panel.advanced.connect(func(): _show(runner.advance()))
-	panel.chosen.connect(func(i: int): _show(runner.choose(i)))
-	panel.submitted.connect(func(t: String): _show(runner.submit(t)))
+	panel.advanced.connect(func(): _show(active.advance()))
+	panel.chosen.connect(func(i: int): _show(active.choose(i)))
+	panel.submitted.connect(func(t: String): _show(active.submit(t)))
 	ui.add_child(panel)
 
 	var dbg := CanvasLayer.new()
@@ -144,15 +151,16 @@ func _process(_delta: float) -> void:
 		hud.text = "%s [%s]  pos %d,%d  %s col %d  smooth %s  %d fps\nArrows/WASD move  E talk  F2 smooth  F3 hide  1/2/3 scale" % [
 			PLAYER_SPRITE, src, roundi(player.position.x), roundi(player.position.y), player.facing,
 			player.current_column(), "on" if camera.smoothing_speed > 0 else "off", Engine.get_frames_per_second()]
-		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s" % [
+		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s  puente %s  claro %s" % [
 			"on" if panel.hints_enabled else "off", int(state.counters.get("pdp.ctr.coins", 0)),
-			state.quest_status("pdp.qst.pan"), _match_summary()]
+			state.quest_status("pdp.qst.pan"), _match_summary(),
+			state.encounter_outcomes.get("pdp.enc.puente", "-"), state.encounter_outcomes.get("pdp.enc.claro", "-")]
 		if Time.get_ticks_msec() < _notice_until:
 			hud.text += "\n" + _notice
 
 
 func _match_summary() -> String:
-	var m := runner.last_match
+	var m: Dictionary = active.last_match if active != null else runner.last_match
 	if m.is_empty():
 		return "-"
 	return str(m["intent"]) if m["result"] == "intent" else str(m["result"])
@@ -238,8 +246,10 @@ func toggle_conversation() -> Dictionary:
 			nearest = n
 	if nearest == null:
 		return {}
-	var dialogue_id := str(cast_of.get(nearest, {}).get("dialogue", ""))
-	if not runner.can_start(dialogue_id):
+	var entry: Dictionary = cast_of.get(nearest, {})
+	var dialogue_id := str(entry.get("dialogue", ""))
+	var encounter_id := str(entry.get("encounter", ""))
+	if not (runner.can_start(dialogue_id) or encounter_runner.can_start(encounter_id)):
 		return {}
 	var r := camera.begin_conversation([player, nearest])
 	if not r["fits"]:
@@ -250,16 +260,31 @@ func toggle_conversation() -> Dictionary:
 	player.face_toward(nearest.global_position)
 	nearest.face_toward(player.global_position)
 	talking_to = nearest
-	_show(runner.start(dialogue_id))
+	if runner.can_start(dialogue_id):
+		active = runner
+		_show(runner.start(dialogue_id))
+	else:
+		active = encounter_runner
+		_show(encounter_runner.start(encounter_id))
 	return r
 
 
+## Shows a view from the active runner. A dialogue `encounter` node hands over to the
+## EncounterRunner; when the encounter ends the dialogue resumes after that node.
 func _show(v: Dictionary) -> void:
+	if v.get("kind") == "encounter":
+		active = encounter_runner
+		v = encounter_runner.start(str(v["encounter"]))
+	if v.get("kind") == "end" and active == encounter_runner and runner.view.get("kind") == "encounter":
+		active = runner
+		v = runner.resume()
 	if not panel.show_view(v):
 		end_conversation()
 
 
 func end_conversation() -> void:
+	if encounter_runner.is_active():
+		encounter_runner.abort()
 	if runner.is_active():
 		runner.abort()
 	panel.close()

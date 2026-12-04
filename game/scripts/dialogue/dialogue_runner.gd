@@ -6,7 +6,7 @@
 ## (branch, effects, call, jump, end inside a fragment) run automatically.
 ##
 ## view = {
-##   kind: "line" | "choice" | "input" | "end",
+##   kind: "line" | "choice" | "input" | "encounter" | "end",
 ##   node: "<dialogue id>#<node id>",
 ##   speaker: character id or "", speaker_name: display name or "",
 ##   text: display text (line text, choice or input prompt),
@@ -19,7 +19,8 @@
 ##
 ## Rules: node `effects` apply on entering the node; option and accept `effects` apply when
 ## chosen. `on_unclear` never costs anything (no effects of its own are added by the engine).
-## `encounter` nodes are skipped with a logged warning until the EncounterRunner exists.
+## An `encounter` node returns view {kind: "encounter", encounter: id}: the owner runs it with
+## EncounterRunner and then calls resume(), which continues at the node's `next`.
 class_name DialogueRunner
 extends RefCounted
 
@@ -118,6 +119,13 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	return _goto(target)
 
 
+## Continue after an `encounter` view, once the owner has run the encounter.
+func resume() -> Dictionary:
+	if view.get("kind") != "encounter":
+		return view
+	return _goto(str(_node.get("next", "")))
+
+
 ## Leave the conversation now (the player walked away). State changes so far are kept.
 func abort() -> Dictionary:
 	return _finish()
@@ -169,8 +177,10 @@ func _goto(node_id: String) -> Dictionary:
 				_dialogue = target
 				node_id = str(target.get("start", ""))
 			"encounter":
-				warnings.append("W_ENCOUNTER_PENDING %s" % n.get("encounter", ""))
-				node_id = str(n.get("next", ""))
+				# The owner runs the encounter (EncounterRunner), then calls resume().
+				view = _base_view("encounter", "")
+				view["encounter"] = str(n.get("encounter", ""))
+				return view
 			"end":
 				if _stack.is_empty():
 					return _finish()

@@ -3,7 +3,8 @@
 ##
 ## Layout in viewport pixels (640x360), fixed at the tallest (three-reply) size:
 ##   panel  x 8..632, y 196..356 (top edge exactly at the framing limit, y = 196)
-##   name   one row          text   two rows (pages of two wrapped lines)
+##   name   one row (encounter meters right-aligned)
+##   text   two rows (pages of two wrapped lines)
 ##   replies three rows, single column, wrapped at word boundaries, scrolled so the
 ##           selected reply is fully visible; or the typed-input field for `input` nodes
 ##   hint   one row (when hints are on)        footer  one row of controls
@@ -293,6 +294,9 @@ func _draw() -> void:
 	var x := PANEL.position.x + PAD
 	if str(view.get("speaker_name", "")) != "":
 		_text(x, NAME_Y, str(view["speaker_name"]), C_NAME)
+	var status := str(view.get("status", ""))
+	if status != "":
+		_text(PANEL.end.x - PAD - _w(status), NAME_Y, status, C_DIM)
 	if not pages.is_empty():
 		var lines: Array = pages[page]
 		for i in lines.size():
