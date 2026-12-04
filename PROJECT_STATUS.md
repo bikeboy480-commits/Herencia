@@ -28,7 +28,7 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-2 | Merge PR 14 (window scale keys fix). Merging herencia-content PR 2 makes the real protagonist load. | P2 | Merged PR | None |
+| M-2 | Merge herencia-content PR 2 so the real protagonist loads in the sandbox. | P2 | Merged PR | None |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
@@ -76,7 +76,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-04: Matt playtested the movement sandbox: movement, collision, depth sorting and conversation framing approved. Window scale keys did nothing in the editor-embedded Game tab; fix in PR 14. The dialogue box is a blank placeholder until T-2.
+- 2026-12-04: Matt playtested the movement sandbox: movement, collision, depth sorting and conversation framing approved. Window scale keys did nothing in the editor-embedded Game tab; PR 14 merged (on-screen hint, numpad keys, README). The dialogue box is a blank placeholder until T-2.
 - 2026-12-04: PR 13 merged: project.godot stored in Godot 4.7 editor format.
 
 - 2026-12-04: PR 12 merged: field movement and movement sandbox. Godot tests 44 passing. AC-ART-09 waits on the testing village tileset (C-3).
@@ -88,5 +88,4 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- Herencia PR 14: window scale keys fix for the movement sandbox.
 - herencia-content PR 2: core_art pack with the protagonist sheet (C-2).
