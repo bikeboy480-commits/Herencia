@@ -14,7 +14,7 @@ Last updated: 2026-12-04
 
 ## Art pipeline
 
-- Art asset contract, viewport and camera, asset validation: in review (130 validator tests, 17 Godot tests). See docs/art-asset-contract.md.
+- Art asset contract, viewport and camera, asset validation: in review (131 validator tests, 17 Godot tests). See docs/art-asset-contract.md.
 
 ## Open technical items
 
@@ -30,6 +30,6 @@ Last updated: 2026-12-04
 
 ## Waiting on others
 
-- ChatGPT: Herencia-48 palette hex values (`art/palette/herencia-48.json`), protagonist walking sheet, testing village tileset.
+- ChatGPT: protagonist walking sheet and `core_art` pack files (Release 0.1 not yet in a repo), testing village tileset.
 
 - Nothing. ChatGPT's section 12 arrived on 2026-12-04 and is reconciled (DECISIONS.md D-004, docs/schemas.md).

@@ -1,6 +1,6 @@
 # Master palette
 
-The validator enforces the Herencia-48 master palette once `herencia-48.json` exists here. Until then it reports `Palette: not_configured` and skips color checks.
+`herencia-48.json` is the approved Herencia-48 master palette (Art Studio Release 0.1). The validator enforces it by default and reports `Palette: enforced`. The camera clear color #191D27 is palette entry 1.
 
 Format:
 
