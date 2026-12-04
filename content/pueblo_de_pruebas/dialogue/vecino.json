@@ -1,0 +1,79 @@
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "pdp.dlg.vecino",
+      "start": "rama",
+      "participants": [
+        "pdp.chr.vecino"
+      ],
+      "nodes": [
+        {
+          "id": "rama",
+          "type": "branch",
+          "branches": [
+            {
+              "if": {
+                "op": "flag",
+                "flag": "pdp.flag.bought_bread",
+                "value": true
+              },
+              "next": "despues"
+            }
+          ],
+          "else": "antes"
+        },
+        {
+          "id": "antes",
+          "type": "line",
+          "speaker": "pdp.chr.vecino",
+          "text": "pdp.str.vecino_antes",
+          "next": "encargo"
+        },
+        {
+          "id": "encargo",
+          "type": "effects",
+          "effects": [
+            {
+              "op": "set_quest_status",
+              "quest": "pdp.qst.pan",
+              "status": "active"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
+              "part": "orig1"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
+              "part": "orig2"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "orig1"
+            }
+          ],
+          "next": "fin"
+        },
+        {
+          "id": "despues",
+          "type": "line",
+          "speaker": "pdp.chr.vecino",
+          "text": "pdp.str.vecino_despues_1",
+          "next": "fin",
+          "variants": [
+            "pdp.str.vecino_despues_2"
+          ],
+          "variant_mode": "random_no_repeat"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

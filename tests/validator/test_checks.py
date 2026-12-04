@@ -413,3 +413,15 @@ def test_match_test_enye_is_strict(ws):
 def test_match_test_unknown_intent(ws):
     ws.edit(MT, lambda d: d["cases"][0].update(expect={"intent": "tst.int.nope"}))
     assert "E_REF_MISSING" in ws.codes()
+
+
+def test_response_resolve_must_name_outcome(ws):
+    ws.edit(ENC, lambda d: d["encounters"][0]["responses"][1].update(resolve="nope"))
+    assert "E_LOCAL_MISSING" in ws.codes()
+
+
+def test_outcome_without_condition_needs_resolve(ws):
+    ws.edit(ENC, lambda d: d["encounters"][0]["outcomes"][1].pop("when"))
+    assert "W_OUTCOME_UNREACHABLE" in ws.codes()
+    ws.edit(ENC, lambda d: d["encounters"][0]["responses"][1].update(resolve="left"))
+    assert "W_OUTCOME_UNREACHABLE" not in ws.codes()

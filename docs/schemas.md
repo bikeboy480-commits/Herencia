@@ -41,7 +41,7 @@ Three objects, as agreed:
 
 ## Encounters
 
-`mode` is `spoken`, `nonverbal` or `mixed`. Commands come from the agreed list (`observar` ... `retirarse`). Observations, responses (triggered by an intent or a command) and meter deltas drive state. `on_unclear` has no deltas by schema: uncertain recognition never costs anything. Outcomes carry independent fields: communication, objective, safety, relationship changes, evidence and revisitable. Numbers for thresholds live in a config tuning profile, referenced by name.
+`mode` is `spoken`, `nonverbal` or `mixed`. Commands come from the agreed list (`observar` ... `retirarse`). Observations, responses (triggered by an intent or a command) and meter deltas drive state. A response may `resolve` the encounter with a named outcome, which is how `retirarse` ends it with a `withdrew` outcome. `on_unclear` has no deltas by schema: uncertain recognition never costs anything. Outcomes carry independent fields: communication, objective, safety, relationship changes, evidence and revisitable. Numbers for thresholds live in a config tuning profile, referenced by name.
 
 ## Field Guide
 

@@ -8,9 +8,9 @@ Last updated: 2026-12-04
 |---|---|---|
 | 1 | Repo skeleton and pack manifest format | In review |
 | 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In review |
-| 3 | Validator with spoiler-safe reports | In review (83 tests) |
-| 4 | Sample Pueblo de Pruebas pack | Next |
-| 5 | Content Authoring Specification v0.1 | Blocked on steps 2 to 4 |
+| 3 | Validator with spoiler-safe reports | In review (86 tests) |
+| 4 | Sample Pueblo de Pruebas pack | In review |
+| 5 | Content Authoring Specification v0.1 | Next, once steps 1 to 4 merge |
 
 ## Acceptance criteria for deferred checks
 

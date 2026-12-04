@@ -35,3 +35,9 @@ def test_cli_json_output(tmp_path):
 
 def test_empty_content_root_passes(tmp_path):
     assert main([str(tmp_path)]) == 0
+
+
+def test_shipped_content_is_clean(validator):
+    result = validator.run([ROOT / "content"])
+    assert [(i.code, i.pointer) for i in result.issues] == []
+    assert result.stats["pueblo_de_pruebas"]["match_tests"]["passed"] >= 15

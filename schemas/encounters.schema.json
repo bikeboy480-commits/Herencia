@@ -186,6 +186,10 @@
                 },
                 "effects": {
                   "$ref": "common.schema.json#/$defs/effects"
+                },
+                "resolve": {
+                  "$ref": "common.schema.json#/$defs/local_id",
+                  "description": "Ends the encounter with this outcome, e.g. retirarse leading to a withdrew outcome."
                 }
               }
             }
@@ -240,7 +244,6 @@
               "type": "object",
               "required": [
                 "id",
-                "when",
                 "result"
               ],
               "additionalProperties": false,
@@ -249,7 +252,8 @@
                   "$ref": "common.schema.json#/$defs/local_id"
                 },
                 "when": {
-                  "$ref": "common.schema.json#/$defs/condition"
+                  "$ref": "common.schema.json#/$defs/condition",
+                  "description": "Omit for outcomes reached only through a response's 'resolve'."
                 },
                 "priority": {
                   "type": "integer",

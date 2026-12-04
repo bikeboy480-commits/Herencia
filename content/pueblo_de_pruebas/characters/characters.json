@@ -1,0 +1,31 @@
+{
+  "kind": "characters",
+  "schema_version": "0.1",
+  "characters": [
+    {
+      "id": "pdp.chr.vendedora",
+      "name": "pdp.str.chr_vendedora",
+      "tags": [
+        "role:shop"
+      ]
+    },
+    {
+      "id": "pdp.chr.vecino",
+      "name": "pdp.str.chr_vecino"
+    },
+    {
+      "id": "pdp.chr.criatura_a",
+      "name": "pdp.str.chr_criatura_a",
+      "tags": [
+        "speaks"
+      ]
+    },
+    {
+      "id": "pdp.chr.criatura_b",
+      "name": "pdp.str.chr_criatura_b",
+      "tags": [
+        "nonverbal"
+      ]
+    }
+  ]
+}

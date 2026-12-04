@@ -1,0 +1,59 @@
+{
+  "kind": "quests",
+  "schema_version": "0.1",
+  "quests": [
+    {
+      "id": "pdp.qst.pan",
+      "title": "pdp.str.qst_pan_title",
+      "start": "comprar",
+      "stages": [
+        {
+          "id": "comprar",
+          "summary": "pdp.str.qst_pan_comprar",
+          "objectives": [
+            {
+              "id": "pan",
+              "text": "pdp.str.qst_pan_obj",
+              "complete_when": {
+                "op": "flag",
+                "flag": "pdp.flag.bought_bread",
+                "value": true
+              }
+            }
+          ],
+          "next": [
+            {
+              "stage": "listo",
+              "when": {
+                "op": "flag",
+                "flag": "pdp.flag.bought_bread",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "listo",
+          "terminal": "completed"
+        }
+      ],
+      "on_complete": [
+        {
+          "op": "adjust_relationship",
+          "character": "pdp.chr.vecino",
+          "amount": 1,
+          "grant": "pdp.grant.qst_pan_vecino"
+        },
+        {
+          "op": "grant_understanding",
+          "domain": "expresion",
+          "amount": 1,
+          "grant": "pdp.grant.qst_pan"
+        }
+      ],
+      "tags": [
+        "sandbox"
+      ]
+    }
+  ]
+}
