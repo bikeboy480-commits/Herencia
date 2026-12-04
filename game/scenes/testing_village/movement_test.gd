@@ -45,6 +45,8 @@ var npcs: Array[PlayerController] = []
 var camera: PixelCamera2D
 var hud: Label
 var panel: ColorRect
+var _notice := ""
+var _notice_until := 0
 
 
 func _ready() -> void:
@@ -114,6 +116,8 @@ func _process(_delta: float) -> void:
 		hud.text = "%s [%s]  pos %d,%d  %s col %d  smooth %s  %d fps\nArrows/WASD move  E talk  F2 smooth  F3 hide  1/2/3 scale" % [
 			PLAYER_SPRITE, src, roundi(player.position.x), roundi(player.position.y), player.facing,
 			player.current_column(), "on" if camera.smoothing_speed > 0 else "off", Engine.get_frames_per_second()]
+		if Time.get_ticks_msec() < _notice_until:
+			hud.text += "\n" + _notice
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -127,9 +131,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F3:
 			hud.visible = not hud.visible
 		KEY_1, KEY_2, KEY_3:
-			get_window().size = Vector2i(640, 360) * (event.physical_keycode - KEY_0)
+			set_window_scale(event.physical_keycode - KEY_0)
+		KEY_KP_1, KEY_KP_2, KEY_KP_3:
+			set_window_scale(event.physical_keycode - KEY_KP_0)
 		KEY_ESCAPE:
 			get_tree().quit()
+
+
+## Sets the window to 640x360 times `factor`. Returns false when the game runs inside the
+## editor's Game tab, which owns the window size (Godot 4.4+ embeds the game by default).
+func set_window_scale(factor: int) -> bool:
+	if Engine.is_embedded_in_editor():
+		_notice = "Scale keys need a separate window: in the Game tab, turn off Embed Game on Next Play, then press F5 again."
+		_notice_until = Time.get_ticks_msec() + 6000
+		return false
+	var w := get_window()
+	if w.mode != Window.MODE_WINDOWED:
+		w.mode = Window.MODE_WINDOWED
+	w.size = Vector2i(640, 360) * factor
+	w.move_to_center()
+	_notice = "Window %dx (%dx%d)" % [factor, w.size.x, w.size.y]
+	_notice_until = Time.get_ticks_msec() + 2000
+	return true
 
 
 ## Frames the player and the nearest NPC in range, or releases the framing.
