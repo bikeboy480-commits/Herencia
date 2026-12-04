@@ -1,0 +1,42 @@
+# Technical decisions
+
+Each entry: decision, reason, status. Status is Accepted (agreed by Matt, Claude and ChatGPT), Proposed (Claude's call, open to review) or Open (needs Matt).
+
+## D-001 Engine: Godot 4, GDScript
+Accepted. Desktop first, Android export kept in mind.
+
+## D-002 Two repositories
+Accepted. `herencia` holds engine, schemas, validator, sandbox content and specs, and stays spoiler-free. `herencia-content` holds canonical and sealed content. The build merges them. Spoiler protection is workflow, not security.
+
+## D-003 Content packs
+Accepted. Each pack is `content/<pack_id>/` with a `manifest.json` (id, version, schema version, dependencies). All content is JSON validated by JSON Schema. Details in docs/pack-format.md.
+
+## D-004 Classification and visibility
+Accepted (ChatGPT section 12). Two independent manifest fields. `classification`: `canonical` (the adventure), `noncanonical` (playable dev and demo content, including Pueblo de Pruebas) or `test_only` (fixtures and intentionally invalid samples). `visibility`: `public` or `sealed`; only canonical packs may be sealed. Sealed packs have IDs and file names redacted in validator reports by default. Canonical packs may not depend on noncanonical or test_only packs. The save namespace derives from classification.
+
+## D-005 IDs
+Accepted (format Proposed). Stable namespaced IDs, lowercase, dot separated: `<namespace>.<type>.<name>`, for example `sbx.dlg.market_intro`. The first segment must equal the pack's `namespace`. Content refers to other content by ID only. Sealed packs should use opaque names.
+
+## D-006 Text as string keys
+Accepted. Display text lives in per-locale string tables (`strings/es-MX.json`, `strings/en.json`). Content holds keys. Spanish (es-MX) is primary and required; English is optional scaffolding.
+
+## D-007 Declarative conditions and effects
+Accepted. No code in content. Effects are idempotent: non-idempotent effects (counter increments, rewards) carry a unique `grant` ID that the runtime records once.
+
+## D-008 Content location at build time
+Proposed. Packs live in `content/` at repo root, not inside `game/`. A build step will copy packs from both repos into `game/content/` (git-ignored). Keeps the validator independent of Godot.
+
+## D-009 Validator is standalone Python
+Accepted. Runs without Godot so it works in CI and for any collaborator with Python 3.11+.
+
+## D-010 Screen framing
+Open (Matt). Provisional: 640x360 internal resolution, 32x32 tiles, integer scaling, nearest-neighbor. 360/32 = 11.25 rows, so fixed-screen interiors need padding or different framing. Recommendation: keep 640x360 and let the camera scroll; design fixed rooms at 20x11 tiles with an 8px letterbox band. Values live in `game/project.godot` and can change without code edits.
+
+## D-011 No hardcoded story structure
+Accepted. No schema field ties content to acts, chapters or regions. Packs and content use free-form `tags` instead.
+
+## D-012 Ambiguity is structural
+Accepted. The engine has no field for the cause of the father's death or whether the dream world is real.
+
+## D-013 Tuning in config
+Accepted. Time budget, Lucidity drain, reentry cost, tension thresholds and similar values live in config files, never in code or content.
