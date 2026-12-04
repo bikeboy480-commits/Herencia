@@ -28,7 +28,7 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-2 | Playtest the movement sandbox and merge PR 12 when happy. Merging herencia-content PR 2 makes the real protagonist load. | P2 | Feedback on feel (speed, doorways, camera at 1x to 3x) | PR 12 |
+| M-2 | Playtest the movement sandbox (F5 in Godot). Merging herencia-content PR 2 makes the real protagonist load. | P2 | Feedback on feel (speed, doorways, camera at 1x to 3x) | None |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
@@ -53,7 +53,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-2 | Dialogue panel in the testing village | P2 | Godot scene per `docs/framing.md`, with headless tests | Placeholder art until C-4 and C-5 |
 | T-3 | Core systems in the testing village | P2 | ContentRegistry, GameState, DialogueRunner, EncounterRunner loading `pueblo_de_pruebas` | None |
 | T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
-| T-7 | Field movement in the testing village | P2 | PR 12 (open): player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
+| T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vector file plus tests on both sides | T-3 |
 
@@ -76,7 +76,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-04: PR 12 opened: field movement and movement sandbox. Godot tests 44 passing. AC-ART-09 waits on the testing village tileset (C-3).
+- 2026-12-04: PR 12 merged: field movement and movement sandbox. Godot tests 44 passing. AC-ART-09 waits on the testing village tileset (C-3).
 
 - 2026-12-04: PR 7 merged (this status file).
 - 2026-12-04: PRs 1 to 6 merged: repo skeleton and manifest, schemas v0.1, validator (CI), Pueblo de Pruebas sample pack, art asset contract with pixel camera and asset validation, screen framing spec. Build order steps 1 to 4 complete.
@@ -86,5 +86,4 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 ## Open pull requests
 
 - Herencia PR 11: C-3 testing village terrain art.
-- Herencia PR 12: field movement and movement sandbox (T-7).
 - herencia-content PR 2: core_art pack with the protagonist sheet (C-2).
