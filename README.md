@@ -1,3 +1,33 @@
 # Herencia
 
-Engine, schemas, validator and sandbox content for Herencia. Repository bootstrap; the skeleton arrives in the first pull request.
+A single-player, 16-bit-style JRPG that teaches practical Mexican Spanish. Built in Godot 4 with GDScript.
+
+This repository holds the engine, schemas, validator, sandbox content and technical specs. It is spoiler-free by policy. Canonical and sealed narrative content lives in the separate `herencia-content` repository and is merged at build time.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `game/` | Godot 4 project (engine code, scenes, runtime systems) |
+| `content/` | Content packs, one folder per pack (`content/<pack_id>/`) |
+| `schemas/` | JSON Schemas for manifests and content documents |
+| `tools/` | Standalone tooling, including the Python validator |
+| `tests/` | Validator tests and fixtures (placeholder IDs only) |
+| `docs/` | Technical reference (pack format, schemas, validator) |
+
+## Project documents
+
+- [PROJECT_STATUS.md](PROJECT_STATUS.md): where things stand and what is next
+- [DECISIONS.md](DECISIONS.md): technical decisions and their reasons
+- [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
+- [CHANGELOG.md](CHANGELOG.md): notable changes
+- [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest
+
+## Requirements
+
+- Godot 4 (latest stable) for the game. Not yet tested headless in CI.
+- Python 3.11 or newer with `jsonschema` for the validator.
+
+## Spoiler policy (short version)
+
+No plot, hidden content, encounter solutions or narrative text in code, docs, commit messages, PRs or tool output. Tools report IDs, counts and errors only. See [COLLABORATION.md](COLLABORATION.md).

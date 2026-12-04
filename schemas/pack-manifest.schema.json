@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia pack manifest",
+  "description": "content/<pack_id>/manifest.json. Identifies a content pack, its version, schema version and dependencies.",
+  "type": "object",
+  "required": ["format", "id", "namespace", "version", "schema_version", "kind", "sealed"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "herencia.pack" },
+    "id": {
+      "description": "Pack ID. Must equal the pack folder name.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "namespace": {
+      "description": "First segment of every ID this pack defines. Unique across all loaded packs.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "version": { "$ref": "#/$defs/semver" },
+    "schema_version": {
+      "description": "Schema set this pack targets, major.minor.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "kind": {
+      "description": "canonical: campaign content. sandbox: Pueblo de Pruebas and other dev content, excluded from player builds. test: validator and engine fixtures.",
+      "enum": ["canonical", "sandbox", "test"]
+    },
+    "sealed": {
+      "description": "Sealed packs have IDs and file paths redacted in validator reports by default.",
+      "type": "boolean"
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["id", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "version": {
+            "description": "Space-separated comparators, all must hold. Example: \">=0.1.0 <0.2.0\".",
+            "type": "string",
+            "pattern": "^(?:(?:>=|<=|>|<|=)?[0-9]+\\.[0-9]+\\.[0-9]+)(?: (?:>=|<=|>|<|=)?[0-9]+\\.[0-9]+\\.[0-9]+)*$"
+          }
+        }
+      }
+    },
+    "migrations": {
+      "description": "ID history so saves made against older versions still load.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "renamed": {
+          "description": "Map of old ID to new ID.",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$" },
+          "additionalProperties": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$" }
+        },
+        "retired": {
+          "description": "IDs removed with no replacement.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$" }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+(:[a-z0-9_]+)?$" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  }
+}
