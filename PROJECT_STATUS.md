@@ -28,7 +28,6 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-2 | Merge herencia-content PR 2 so the real protagonist loads in the sandbox. | P2 | Merged PR | None |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
@@ -38,7 +37,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
 | C-1 | Herencia-48 hex values | Done | Installed at `art/palette/herencia-48.json` (Release 0.1); enforced for sprites and tilesets | None |
-| C-2 | Protagonist walk sheet | P1 | In herencia-content PR 2 (open); loads in the movement sandbox. Pack `core_art`, namespace `coreart` (approved), ID `coreart.spr.protagonist`, in `herencia-content` | None |
+| C-2 | Protagonist walk sheet | Done | Merged in herencia-content PR 2; loads in the movement sandbox. Pack `core_art`, namespace `coreart` (approved), ID `coreart.spr.protagonist`, in `herencia-content` | None |
 | C-3 | Testing village tileset | P1 | Tileset PNG plus `tilesets` definition for `content/pueblo_de_pruebas` (minimum contents: section 12 of `docs/art-asset-contract.md`) | C-1 |
 | C-4 | Dialogue panel art (ink and parchment) | P2 | PNG panel frame per `docs/framing.md` (panel top at or below y = 196) | None |
 | C-5 | Pixel font choice | P2 | Font name and license. License must allow bundling in a game; must cover Spanish accents, ñ, ¿ and ¡ | None |
@@ -88,4 +87,3 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- herencia-content PR 2: core_art pack with the protagonist sheet (C-2).
