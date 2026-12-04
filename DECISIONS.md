@@ -30,7 +30,7 @@ Proposed. Packs live in `content/` at repo root, not inside `game/`. A build ste
 Accepted. Runs without Godot so it works in CI and for any collaborator with Python 3.11+.
 
 ## D-010 Screen framing
-Accepted (Matt, Art Direction Handoff 0.2). 640x360 native viewport, 32x32 tiles, integer scaling, nearest-neighbor. Partial tiles at the viewport edge are allowed; dimensions are not changed for divisibility. Bounded player-following camera with pixel-aligned output, centered framing for small interiors, UI on independent canvas layers. Implemented in `game/project.godot` and `game/scripts/camera/pixel_camera_2d.gd`.
+Accepted (Matt, Art Direction Handoff 0.2, 2026-12-04). 640x360 native viewport, 32x32 tiles, partial tiles allowed at viewport edges. Bounded, player-following, pixel-aligned camera; centered framing for small interiors; UI overlays positioned independently. Character frames 48x64, bottom-center anchor. Details belong to the art asset contract.
 
 ## D-011 No hardcoded story structure
 Accepted. No schema field ties content to acts, chapters or regions. Packs and content use free-form `tags` instead.
@@ -42,7 +42,7 @@ Accepted. The engine has no field for the cause of the father's death or whether
 Accepted. Time budget, Lucidity drain, reentry cost, tension thresholds and similar values live in config files, never in code or content.
 
 ## D-014 Art asset contract
-Accepted in part, rest Proposed. Matt approved the 48x64 character frame, 40 to 48 px visible height, four directions, three walk frames and bottom-center anchor. Proposed by Claude: anchor `[24, 60]`, sheet rows down/left/right/up with columns neutral/step A/step B, walk sequence `1, 0, 2, 0` advancing every 16 px, 20x10 footprint, corner16 autotile layout, layer stack, binary alpha for world art, asset folder layout. Full text: docs/art-asset-contract.md. Sprites and tilesets are pack documents (kinds `sprites`, `tilesets`) added to schema set 0.1, which is still unreleased.
+Accepted in part, rest Proposed. Matt approved the 48x64 character frame, 40 to 48 px visible height, four directions, three walk frames and bottom-center anchor. Proposed by Claude: anchor `[24, 60]`, sheet rows down/left/right/up with columns neutral/step A/step B, walk sequence `1, 0, 2, 0` advancing every 16 px, 20x10 footprint, corner16 autotile layout, layer stack, binary alpha for world art, asset folder layout. Full text: docs/art-asset-contract.md. Camera: `game/scripts/camera/pixel_camera_2d.gd`. Sprites and tilesets are pack documents (kinds `sprites`, `tilesets`) added to schema set 0.1, which is still unreleased.
 
 ## D-015 Godot version
 Proposed. Godot 4.7.2 stable, pinned in CI. It runs headless in Claude's cloud sandbox and in GitHub Actions. Headless tests: `godot --headless --path game --script res://tests/run_tests.gd`.

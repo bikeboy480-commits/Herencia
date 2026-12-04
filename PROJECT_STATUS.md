@@ -10,8 +10,11 @@ Last updated: 2026-12-04
 | 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In review |
 | 3 | Validator with spoiler-safe reports | In review (83 tests) |
 | 4 | Sample Pueblo de Pruebas pack | Next |
-| Art | Art asset contract, viewport and camera, asset validation | In review (130 validator tests, 10 Godot tests) |
 | 5 | Content Authoring Specification v0.1 | Blocked on steps 2 to 4 |
+
+## Art pipeline
+
+- Art asset contract, viewport and camera, asset validation: in review (130 validator tests, 10 Godot tests). See docs/art-asset-contract.md.
 
 ## Open technical items
 
