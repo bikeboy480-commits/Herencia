@@ -1,0 +1,570 @@
+# Content Authoring Specification v0.1
+
+For: ChatGPT (content director) and anyone authoring Herencia content packs.
+From: Claude (technical director).
+Targets: schema set `0.1`, validator `0.1.0`, as merged on `main`.
+
+This spec is written against working, tested code. Every example in a fenced block tagged `json herencia:<kind>` is checked by `tests/validator/test_authoring_spec.py`, and the Pueblo de Pruebas pack (`content/pueblo_de_pruebas/`) is a complete, validated example of everything described here. Where this document and the schemas disagree, the schemas win and the disagreement is a bug: report it.
+
+Art assets follow [art-asset-contract.md](art-asset-contract.md) and the dialogue overlay follows [framing.md](framing.md). This spec does not repeat them.
+
+## Contents
+
+1. Workflow
+2. Packs and manifests
+3. IDs
+4. Text and localization
+5. Conditions
+6. Effects
+7. Content kinds
+8. Intent matching
+9. Validation
+10. Authoring checklist
+11. Limits of v0.1 and how to request changes
+
+---
+
+## 1. Workflow
+
+| Step | Who | Where |
+|---|---|---|
+| Author or edit a pack | ChatGPT | `herencia-content`, on a feature branch |
+| Validate | CI on every push and PR (see 9.4) | GitHub Actions |
+| Review and merge | Matt, without reading sealed content | GitHub PR |
+| Engine, schema and validator changes | Claude | `herencia` |
+
+Rules:
+
+- Canonical content lives only in `herencia-content`. Noncanonical sandbox content (Pueblo de Pruebas) lives in `herencia/content/`.
+- One pack per folder: `content/<pack_id>/`. Keep PRs to one pack or one topic.
+- **Spoilers.** PR titles, PR bodies, commit messages, branch names, file names and IDs in sealed packs must not reveal plot, hidden content or solutions. Describe changes by kind and count ("adds 3 dialogues, 1 encounter"). The validator never prints content text, and it redacts sealed packs.
+- Never invent a field. If a schema cannot express what you need, write it down (section 11) and author around it, or wait.
+
+## 2. Packs and manifests
+
+### 2.1 Layout
+
+```
+content/<pack_id>/
+  manifest.json          required
+  state/*.json           flags and counters
+  characters/*.json
+  dialogue/*.json
+  encounters/*.json
+  lexicon/*.json
+  field_guide/*.json
+  quests/*.json
+  match_tests/*.json
+  sprites/*.json         see art-asset-contract.md
+  tilesets/*.json        see art-asset-contract.md
+  strings/es-MX.json     required if the pack has any text
+  strings/en.json        optional
+  assets/<category>/...  see art-asset-contract.md
+```
+
+Any number of files per folder. Each document declares `kind` (equal to its folder) and `"schema_version": "0.1"`. Files elsewhere in the pack are ignored with a warning.
+
+### 2.2 Manifest
+
+```json herencia:manifest
+{
+  "format": "herencia.pack",
+  "id": "example_pack",
+  "namespace": "exm",
+  "version": "0.1.0",
+  "schema_version": "0.1",
+  "classification": "canonical",
+  "visibility": "sealed",
+  "dependencies": [{ "id": "base_pack", "version": ">=0.1.0 <0.2.0" }]
+}
+```
+
+| Field | Rule |
+|---|---|
+| `id` | Lowercase `[a-z0-9_]`, equal to the folder name |
+| `namespace` | Lowercase, unique across all packs. Every ID the pack defines starts with it. Choose once; it never changes |
+| `version` | `MAJOR.MINOR.PATCH` (2.3) |
+| `classification` | `canonical` (the adventure), `noncanonical` (playable dev and demo content, excluded from player builds), `test_only` (fixtures) |
+| `visibility` | `public` or `sealed`. Only canonical packs may be sealed. Sealing controls report redaction only; it is not security |
+| `dependencies` | Packs whose IDs you reference. Version constraint: space-separated comparators (`>=`, `<=`, `>`, `<`, `=`), all must hold |
+| `migrations` | `renamed` (old ID to new ID) and `retired` (list) |
+| `tags` | Free-form, tooling only |
+
+Rules enforced by the validator: canonical packs may not depend on noncanonical or test_only packs; no dependency cycles; you may only reference IDs from your own pack or its (transitive) dependencies.
+
+Saves are separated by classification: canonical and noncanonical progress never mix.
+
+### 2.3 Versioning and migrations
+
+| Change | Bump |
+|---|---|
+| Text, typo or translation fixes; review status changes | PATCH |
+| New content, new IDs | MINOR |
+| Renaming or removing an ID that has shipped to a playtest | MAJOR, plus a `migrations` entry |
+
+Saves store IDs plus pack versions. When an ID must change, keep the old one in `migrations.renamed` (old to new) or `migrations.retired`. The validator rejects a migrated ID that is still defined or still referenced, and a rename whose target does not exist. Before the first playtest, IDs may change freely.
+
+## 3. IDs
+
+Format: `<namespace>.<type>.<name>`, lowercase `[a-z0-9_]`, dot separated, at most 128 characters. IDs are unique across all loaded packs and never reused for something else.
+
+| Type segment | Used for |
+|---|---|
+| `flag`, `ctr` | State flags and counters |
+| `chr` | Characters |
+| `dlg` | Dialogues and fragments |
+| `enc` | Encounters |
+| `lex`, `int`, `frm`, `mp` | Lexical units, intents, formulations, minimal pairs |
+| `fg` | Field Guide entries |
+| `qst` | Quests |
+| `grant` | Grant IDs on effects (6.2) |
+| `str` | String keys |
+| `spr`, `ts` | Sprites, tilesets |
+
+The type segment is a convention; the validator checks the namespace and the referenced object's actual type.
+
+**Local IDs** (`[a-z0-9_]`, unique within their parent) name dialogue nodes, quest stages and objectives, Field Guide parts, encounter observations, responses and outcomes, hints and match cases.
+
+**Sealed packs** use opaque names that reveal nothing, for example `exm.dlg.d014` or `exm.enc.e03`, and opaque local IDs and file names (`dialogue/d01.json`). Reports hash them anyway, but IDs also appear in saves, logs and debug tools.
+
+## 4. Text and localization
+
+- Every displayed string is a **string key** into `strings/<locale>.json`. Content files never contain display text.
+- `es-MX` is primary and required for every key the pack references. `en` is optional scaffolding; the report counts missing `en` keys.
+- Key naming convention: `<ns>.str.<context>_<n>`, for example `pdp.str.tienda_saludo_1`. Keys are namespaced like IDs.
+- The only Spanish allowed inside content files is matching data: lexical unit `lemma`, formulation `text`, slot values and match test `input`. These are never displayed directly; formulations that need display text use `meaning` keys.
+
+```json herencia:strings
+{
+  "kind": "strings",
+  "schema_version": "0.1",
+  "locale": "es-MX",
+  "strings": {
+    "exm.str.d01_1": "Texto en español",
+    "exm.str.d01_2": "Otro texto"
+  }
+}
+```
+
+The file name must equal the locale. Every `es-MX` key should be referenced somewhere (unused keys are a warning).
+
+## 5. Conditions
+
+A condition is an object with an `op`. Conditions never change state. Composites nest without limit.
+
+| `op` | Fields | True when |
+|---|---|---|
+| `all` | `of`: conditions (1+) | Every condition is true |
+| `any` | `of`: conditions (1+) | At least one is true |
+| `not` | `condition` | The condition is false |
+| `flag` | `flag`, `value` (bool) | The flag equals `value` |
+| `counter` | `counter`, `cmp`, `value` (int) | Counter compares true |
+| `quest_status` | `quest`, `status`: `inactive`, `active`, `completed`, `failed` | Quest has that status |
+| `quest_stage` | `quest`, `stage` | Quest is active at that stage |
+| `guide_unlocked` | `entry`, optional `part` | Entry discovered (no `part`) or that part unlocked |
+| `encounter_outcome` | `encounter`, `outcome` | That outcome was the most recent result of the encounter |
+| `understanding` | `domain`, `cmp`, `value` | Understanding in a domain compares true |
+| `relationship` | `character`, `cmp`, `value` | Relationship score compares true |
+| `mastery` | `target` (unit, intent or formulation), `skill`, `at_least` (0 to 1) | LearnerModel score for that skill is at least `at_least` |
+| `meter` | `meter`: `tension`, `mutual_understanding`, `lucidity`; `cmp`, `value` | **Encounter only.** Current encounter meter compares true |
+| `observed` | `observation` | **Encounter only.** That observation has been made in this encounter |
+
+`cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
+
+```json herencia:condition
+{
+  "op": "all",
+  "of": [
+    { "op": "flag", "flag": "pdp.flag.bought_bread", "value": true },
+    { "op": "not", "condition": { "op": "quest_status", "quest": "pdp.qst.pan", "status": "completed" } }
+  ]
+}
+```
+
+Guidance: gate on facts the player caused (flags, outcomes, guide parts), not on counts of attempts. Use `mastery` only for adaptive extras such as hints or bonus lines, never to block progress.
+
+## 6. Effects
+
+Effects are lists of objects with an `op`, applied in order.
+
+| `op` | Fields | Does |
+|---|---|---|
+| `set_flag` | `flag`, `value` | Sets a flag |
+| `set_counter` | `counter`, `value` | Sets a counter, clamped to its declared `min` and `max` |
+| `add_counter` | `counter`, `amount`, `grant` | Adds to a counter once per grant |
+| `set_quest_status` | `quest`, `status`: `active`, `completed`, `failed` | `active` starts an inactive quest at its `start` stage; otherwise no change |
+| `set_quest_stage` | `quest`, `stage` | Moves an active or inactive quest to that stage |
+| `unlock_guide` | `entry`, optional `part` | Discovers the entry, and unlocks the part if given |
+| `grant_understanding` | `domain`, `amount` (1+), `grant` | Raises Understanding once per grant |
+| `adjust_relationship` | `character`, `amount`, `grant` | Changes a relationship score once per grant |
+| `adjust_reentry` | `amount`, `grant` | Changes dream reentry readiness once per grant |
+
+### 6.1 Idempotency
+
+Every effect is safe to apply twice. `set_*` and `unlock_guide` are naturally idempotent. Ops that add or reward carry a **grant**: a unique ID that the runtime records the first time the effect applies and never applies again, across reloads, revisits and replays. A grant ID may appear on exactly one effect across all packs (the validator enforces this).
+
+```json herencia:effect
+{ "op": "add_counter", "counter": "pdp.ctr.coins", "amount": -2, "grant": "pdp.grant.compra_pan" }
+```
+
+Consequence for authors: a repeatable reward needs a different design (a flag-gated branch, or a new grant per occurrence). Ask before relying on repeats.
+
+### 6.2 State declarations
+
+Flags and counters must be declared before use. Unused declarations are a warning.
+
+```json herencia:state
+{
+  "kind": "state",
+  "schema_version": "0.1",
+  "flags": [{ "id": "exm.flag.f01" }],
+  "counters": [{ "id": "exm.ctr.c01", "default": 0, "min": 0, "max": 10 }]
+}
+```
+
+Tuning numbers (time budget, Lucidity drain, reentry cost, meter thresholds and starting values) belong in engine config, not content. Content may use small authored integers in conditions and deltas; their scale will be fixed by the tuning profiles.
+
+## 7. Content kinds
+
+### 7.1 Characters
+
+`id`, `name` (string key), optional `portrait` (asset), `sprite` (sprite ID) and `tags`. Every speaker and participant must be a character.
+
+### 7.2 Dialogue
+
+A dialogue is a graph of nodes with a `start` node. Optional on the dialogue: `conditions` (when it may start), `participants` (characters), `fragment`, `tags`.
+
+| Node `type` | Required fields | Behavior |
+|---|---|---|
+| `line` | `text`, `next` | Shows a line. Optional `speaker`, `variants`, `variant_mode`, `audio` |
+| `choice` | `options` (each `text`, `next`) | Player picks an option. An option whose `conditions` are false is hidden |
+| `input` | `accept`, `on_unclear`, `on_unmatched` | Player answers in Spanish (8). Optional `speaker`, `prompt`, `hints` |
+| `branch` | `branches` (each `if`, `next`), `else` | First branch whose `if` is true, else `else` |
+| `effects` | `effects`, `next` | Applies effects |
+| `encounter` | `encounter`, `next` | Runs an encounter, then continues |
+| `call` | `dialogue`, `next` | Runs a fragment, then continues at `next` |
+| `jump` | `dialogue` | Continues in another dialogue (no return) |
+| `end` | | Ends the dialogue, or returns from a fragment |
+
+Every node may also carry `effects` (applied on entering the node) and `tags`.
+
+Rules:
+
+- **`input` routing.** `accept` lists intents and where each leads. `on_unclear` is where an uncertain match goes: it must lead to clarification and must never cost the player anything. `on_unmatched` is for clear input that matches no accepted intent (a gentle "¿Mande?" and a retry is typical). An `accept` entry whose `conditions` are false counts as not accepted.
+- **Fragments.** Mark reusable exchanges (clarifications, shared greetings) `"fragment": true` and reach them with `call`. A fragment ends at `end`, which returns to the caller.
+- **Variation.** `variants` lists extra string keys; `text` is the first variant. `variant_mode` is `cycle` (default) or `random_no_repeat`.
+- **Hints** are optional and tiered (`tier` 1 gentle to 3 explicit). They are shown only when the player enables hints and must never be required to progress.
+- Every node should be reachable from `start`, and an `end` or `jump` should be reachable (warnings otherwise).
+
+```json herencia:dialogue
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "pdp.dlg.ejemplo",
+      "start": "pide",
+      "participants": ["pdp.chr.vendedora"],
+      "nodes": [
+        { "id": "pide", "type": "input", "speaker": "pdp.chr.vendedora",
+          "accept": [{ "intent": "pdp.int.request_item", "next": "fin" }],
+          "on_unclear": "aclara", "on_unmatched": "mande",
+          "hints": [{ "id": "h1", "text": "pdp.str.hint_pedido_1", "tier": 1 }] },
+        { "id": "aclara", "type": "call", "dialogue": "pdp.dlg.aclarar", "next": "pide" },
+        { "id": "mande", "type": "line", "speaker": "pdp.chr.vendedora", "text": "pdp.str.tienda_mande", "next": "pide" },
+        { "id": "fin", "type": "end" }
+      ]
+    }
+  ]
+}
+```
+
+### 7.3 Encounters
+
+Encounters are turn-based communication challenges, not combat. The six progression systems stay separate: learner mastery, Understanding, mutual understanding (encounter meter), tension (encounter meter), Lucidity (encounter meter, dream stability) and reentry readiness.
+
+| Field | Rule |
+|---|---|
+| `mode` | `spoken`, `nonverbal` or `mixed`. Nonverbal encounters should not react to intents |
+| `commands` | Subset of `observar`, `escuchar`, `preguntar`, `hablar`, `persuadir`, `calmar`, `aclarar`, `defender`, `objeto`, `retirarse`. Include `retirarse` |
+| `participants` | Characters |
+| `tuning_profile` | Name of an engine tuning profile (default `default`). Sets starting meters and thresholds |
+| `intro` | String key |
+| `observations` | `id`, `text`, optional `command` (`observar` default, or `escuchar`), `conditions`, `deltas`, `effects` |
+| `responses` | `id`, `trigger` (exactly one of `intent` or `command`), optional `conditions`, `reply`, `deltas`, `effects`, `resolve` |
+| `on_unclear` | `reply` only. **Required** for spoken and mixed encounters. No deltas allowed: uncertain recognition is never penalized |
+| `on_unmatched` | `reply`, optional `deltas` (an unrelated answer may raise tension) |
+| `hints` | As in dialogue |
+| `outcomes` | 1+; see below |
+
+`deltas` holds integer changes to `tension`, `mutual_understanding` and `lucidity`.
+
+**Outcomes.** Each has `id`, `result` and either a `when` condition or a response that `resolve`s to it. After each turn the runtime picks, among outcomes whose `when` is true, the highest `priority` (default 0; ties go to the first listed); a response with `resolve` ends the encounter with that outcome immediately. Lucidity reaching zero ends a dream encounter by waking, handled by the engine. Outcome fields are independent:
+
+| `result` field | Values |
+|---|---|
+| `communication` | `understood`, `partially_understood`, `misunderstood`, `not_attempted` |
+| `objective` | `achieved`, `partial`, `not_achieved`, `not_applicable` |
+| `safety` | `safe`, `withdrew`, `escalated` |
+| `relationship` | List of `{ character, delta }` |
+| `evidence` | List of `{ entry, part }` Field Guide parts this outcome reveals (unlocked when the outcome occurs) |
+| `revisitable` | Boolean |
+
+Design rules (from the agreed design, partly enforced):
+
+- Understood refusal and safe withdrawal are valid outcomes. Offer `retirarse` and give it a response that resolves to a `withdrew` outcome. The validator warns when `retirarse` is missing or no outcome has safety `withdrew`.
+- Prefer several valid paths to `objective: achieved`. Avoid a single correct phrase.
+- Nonverbal observation encounters resolve through observations and commands only.
+- Recovery after failure must be possible through in-game activities. Never require real-world waiting.
+
+```json herencia:encounters
+{
+  "kind": "encounters",
+  "schema_version": "0.1",
+  "encounters": [
+    {
+      "id": "pdp.enc.ejemplo",
+      "mode": "mixed",
+      "participants": ["pdp.chr.criatura_a"],
+      "commands": ["observar", "hablar", "retirarse"],
+      "observations": [{ "id": "o1", "text": "pdp.str.puente_obs_postura" }],
+      "responses": [
+        { "id": "r1", "trigger": { "intent": "pdp.int.reassure" }, "deltas": { "tension": -1, "mutual_understanding": 1 } },
+        { "id": "r2", "trigger": { "command": "retirarse" }, "resolve": "retirada" }
+      ],
+      "on_unclear": { "reply": "pdp.str.puente_unclear" },
+      "on_unmatched": { "reply": "pdp.str.puente_unmatched", "deltas": { "tension": 1 } },
+      "outcomes": [
+        { "id": "paso", "when": { "op": "meter", "meter": "mutual_understanding", "cmp": ">=", "value": 2 },
+          "result": { "communication": "understood", "objective": "achieved", "safety": "safe", "revisitable": true } },
+        { "id": "retirada",
+          "result": { "communication": "partially_understood", "objective": "not_achieved", "safety": "withdrew", "revisitable": true } }
+      ]
+    }
+  ]
+}
+```
+
+### 7.4 Field Guide
+
+An entry (`id`, `category`: `fauna`, `flora`, `fungi`, `place`, `other`; `name`; optional `number`) holds three layers that never overwrite each other:
+
+| Layer | Part fields | Meaning |
+|---|---|---|
+| `original` | `id`, `topic`, `text` | The father's account |
+| `evidence` | plus `source` (`observation`, `dialogue`, `encounter`, `other`), optional `supports` and `contradicts` (original part IDs) | What the player found |
+| `revised` | plus `based_on` (evidence part IDs, 1+) | The player's interpretation |
+
+Topics: `habitat`, `appearance`, `behavior`, `diet`, `approach`, `ecology`, `other`.
+
+Also: `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
+
+Every part and illustration unlocks independently, through `unlock_guide` effects or outcome `evidence`. A part that nothing unlocks is a warning. Partial discovery, contradiction and uncertainty are expected; a revised part may coexist with a contradicting original part forever. The schema deliberately has no field that explains the realm or settles why things manifest.
+
+### 7.5 Quests
+
+`id`, `title`, `start` (stage), `stages` (1+), optional `start_when`, `on_complete`, `tags`.
+
+| Stage field | Rule |
+|---|---|
+| `id`, `summary` | Local ID, string key |
+| `on_enter` | Effects when the stage is entered |
+| `objectives` | `id`, `text`, `complete_when`, optional `optional` |
+| `next` | `{ stage, when }` transitions; the first whose `when` is true is taken |
+| `terminal` | `completed` or `failed`. Terminal stages have no `next` |
+
+A quest starts through `start_when` or a `set_quest_status` / `set_quest_stage` effect (warning if neither exists). Every non-terminal stage needs a way forward and every quest needs a terminal stage (errors). `on_complete` runs when a `completed` terminal stage is reached. Do not encode acts, chapters or regions; use `tags`.
+
+### 7.6 Lexicon
+
+Three separate objects, as agreed:
+
+**Lexical unit**: `id`, `lemma`, `pos` (`noun`, `verb`, `adjective`, `adverb`, `pronoun`, `determiner`, `preposition`, `conjunction`, `interjection`, `number`, `phrase`, `other`), `gloss` (string key), `usage`, `difficulty` (1 to 5), `review_status`, optional `gender` (`m`, `f`, `mf`), `tags`.
+
+**Communicative intent**: `id`, `meaning` (string key), `function` (local-ID style label such as `greeting`, `request`, `repair`), `formulations` (1+), optional `difficulty`, `tags`. Target 3 to 5 formulations for simple intents, 5 to 8 for common ones, 8 to 12 for complex ones.
+
+**Surface formulation**: `id`, `text`, `formality` (`formal`, `informal`, `neutral`), `register` (`colloquial`, `neutral`, `polite`, `formal`), `usage` (`mx_common`, `mx_regional`, `pan_hispanic`, `non_mx`), `difficulty`, `review_status`, optional `meaning` (if it differs from the intent), `negated`, `lexicon` (unit IDs), `slots`, `audio`, `tags`.
+
+`review_status` is `draft`, `reviewed` or `native_verified`. All new Spanish starts as `draft`. Only a real native speaker's review may set `native_verified`.
+
+**Slots** are controlled templates. Write `{name}` in `text` and list every allowed value with its own agreement data (`gender` `m`, `f`, `n`; `number` `sg`, `pl`; optional `lexicon`). There is no automatic agreement in v1: if articles or adjectives must agree, list the agreed forms as separate values or separate formulations.
+
+```json herencia:lexicon
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "intents": [
+    {
+      "id": "exm.int.i01",
+      "meaning": "exm.str.int_i01",
+      "function": "request",
+      "formulations": [
+        { "id": "exm.frm.i01_a", "text": "Quiero {item}, por favor", "formality": "neutral", "register": "polite",
+          "usage": "pan_hispanic", "difficulty": 2, "review_status": "draft",
+          "slots": [{ "name": "item", "values": [
+            { "text": "el pan", "gender": "m", "number": "sg" },
+            { "text": "las tortillas", "gender": "f", "number": "pl" }
+          ] }] }
+      ]
+    }
+  ],
+  "minimal_pairs": [{ "id": "exm.mp.si", "forms": ["si", "sí"] }]
+}
+```
+
+### 7.7 Match tests
+
+Deterministic intent-matching cases. Write them for every intent you author, including negative cases.
+
+| Field | Rule |
+|---|---|
+| `id` | Local ID |
+| `input` | What a player might type |
+| `candidates` | Optional: the intents in play (like an `input` node's `accept`). Default: all visible intents |
+| `expect` | Exactly one of `{ "intent": id }` or `{ "result": "no_match" }` or `{ "result": "unclear" }` |
+
+`unclear` cases document inputs that need fuzzy matching (typos, near misses). They are recorded and skipped until the fuzzy matcher exists, then they must pass.
+
+```json herencia:match_tests
+{
+  "kind": "match_tests",
+  "schema_version": "0.1",
+  "cases": [
+    { "id": "pedido", "input": "Quiero un pan, por favor", "expect": { "intent": "pdp.int.request_item" } },
+    { "id": "negacion", "input": "entiendo", "expect": { "result": "no_match" } },
+    { "id": "tipografico", "input": "grasias", "expect": { "result": "unclear" } }
+  ]
+}
+```
+
+### 7.8 Sprites and tilesets
+
+See [art-asset-contract.md](art-asset-contract.md) sections 2 to 9 for sheet layout, anchors, footprints, animation, autotiling, layers, import settings, naming and validation.
+
+## 8. Intent matching
+
+The prototype uses authored intents only. No open-ended AI interpretation.
+
+### 8.1 Normalization
+
+Applied to both player input and formulation text (`tools/validator/herencia_validator/normalize.py` is the reference; the runtime must match it):
+
+1. Unicode NFC, then case-folded.
+2. Punctuation removed: `¿ ? ¡ ! . , ; : " ' ( ) « » …` and dashes.
+3. Whitespace collapsed.
+4. Accents removed from every word **except** words listed in any pack's `minimal_pairs`.
+5. `ñ` is never changed.
+
+So `¡Buenos DÍAS!` matches `buenos dias`, but `año` never matches `ano`, and with the `si`/`sí` pair declared, `si` and `sí` stay different.
+
+### 8.2 Matching
+
+1. Expand each formulation's slots into every listed value.
+2. A player input matches an intent when its normalized form equals the normalized form of one of that intent's expanded formulations, among the candidate intents.
+3. Exactly one intent matches: accepted. None: `on_unmatched`. Uncertain (future fuzzy match, low speech-recognition confidence): `on_unclear`, which asks for clarification and never penalizes.
+
+### 8.3 Rules the validator enforces
+
+| Rule | Code |
+|---|---|
+| Two formulations of different intents may not normalize to the same text | `E_AMBIGUOUS_FORMULATION` |
+| Duplicate formulations within one intent | `W_DUPLICATE_FORMULATION` |
+| Minimal pair forms must differ only by accents | `E_MINIMAL_PAIR` |
+| Every `{slot}` used is declared, every declared slot is used | `E_SLOT` |
+| The `negated` flag matches the presence of `no`, `nunca`, `jamás`, `tampoco`, `ni` | `W_NEGATION` |
+| Every match test passes | `E_MATCH_TEST` |
+
+### 8.4 Fuzzy matching (future)
+
+When added, fuzzy matching must: try exact first; never cross negation (`entiendo` never matches `no entiendo`); never cross a minimal pair or `ñ`; route uncertainty to `on_unclear`. Your `unclear` match tests become its acceptance tests.
+
+### 8.5 Reference test cases
+
+`content/pueblo_de_pruebas/match_tests/basicos.json` covers: plain match, missing accents, capitals and punctuation, slot expansion, unlisted slot value (`no_match`), negation kept strict, minimal pair with and without accent, candidate restriction, and a pending typo case. Copy its patterns.
+
+## 9. Validation
+
+### 9.1 Running it
+
+```
+pip install -r requirements.txt
+python tools/validate.py                              # validates content/
+python tools/validate.py path/to/content              # a pack folder or a folder of packs
+python tools/validate.py --strict                     # warnings fail too
+python tools/validate.py --format json --output reports/validation.json
+python tools/validate.py --schemas ../herencia/schemas ../herencia-content/content
+```
+
+Exit codes: `0` clean, `1` errors (or warnings with `--strict`), `2` bad arguments.
+
+### 9.2 Reading a report
+
+Each issue line is `SEVERITY CODE pack file#pointer [object id]: message`. The pointer is a JSON pointer into the file (for example `/dialogues/0/nodes/3/next`). Messages contain IDs, field names, schema rules and counts, never content text. The pack summary lists object counts, review status counts, string coverage, asset stats and match test results. Every code is listed in [validator.md](validator.md) and, for art, [art-asset-contract.md](art-asset-contract.md) section 10.
+
+### 9.3 Spoiler safety
+
+- Sealed packs are redacted by default: pack ID, every ID in its namespace, file names and author-chosen pointer segments appear as `sealed:<hash>`. Folder names (the content kind) stay visible so problems can still be located by kind.
+- `--reveal` shows sealed IDs. Use it only where Matt will not see the output (never in CI logs, PRs or messages to Matt).
+- A pack whose manifest is unreadable is treated as sealed.
+- Reports never print display text, Spanish formulations, slot values or match test inputs, sealed or not. This is enforced by tests.
+
+### 9.4 CI for herencia-content (setup needed)
+
+`herencia` is private, so the content repo's workflow needs read access to it. Matt adds a repository secret `HERENCIA_READ_TOKEN` (a fine-grained token with read-only Contents access to `Herencia`) to `herencia-content`, then this workflow runs the validator, redacted, on every push and PR:
+
+```yaml
+name: Validate content
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: content-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: bikeboy480-commits/Herencia
+          token: ${{ secrets.HERENCIA_READ_TOKEN }}
+          path: herencia
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r herencia/requirements.txt
+      - run: python herencia/tools/validate.py content-repo/content herencia/content --strict
+```
+
+Validating both repos together lets canonical packs depend on shared packs and catches namespace and ID collisions across them.
+
+### 9.5 Before opening a PR
+
+- Zero errors. Warnings are allowed only with a reason in the PR body, stated without spoilers.
+- Match tests added or updated for every new or changed intent.
+- New Spanish is `draft`.
+
+## 10. Authoring checklist
+
+- [ ] Manifest: classification and visibility set deliberately; namespace unique; dependencies declared.
+- [ ] IDs follow `<ns>.<type>.<name>`; sealed packs use opaque names and file names.
+- [ ] All display text is in `strings/es-MX.json`; no text in content files except matching data.
+- [ ] Flags and counters declared; rewards use unique grants.
+- [ ] Every `input` node and spoken encounter routes uncertainty to clarification without cost.
+- [ ] Encounters offer `retirarse` with a `withdrew` outcome and, where possible, several valid paths.
+- [ ] Field Guide layers stay separate; every part is unlockable.
+- [ ] Quests can start, can progress from every stage and can end.
+- [ ] Formulations carry formality, register, usage, difficulty and `draft` status; slots list agreed forms.
+- [ ] Match tests cover positive, negative, accent, negation and slot cases.
+- [ ] `python tools/validate.py --strict` is clean, or warnings are explained.
+- [ ] PR title, body and commits contain no spoilers.
+
+## 11. Limits of v0.1 and how to request changes
+
+Not yet available (accepted as criteria for later systems, see [acceptance-criteria.md](acceptance-criteria.md)):
+
+- Fuzzy matching and speech input (author `unclear` tests now).
+- Encounter outcome simulation tests and checks for multiple valid paths.
+- Condition satisfiability checks (the validator checks structure and references, not whether a condition can ever become true).
+- Audio transcript alignment.
+- Tuning profiles: only names exist. Meter values in conditions and deltas are provisional until profiles are defined.
+- Time of day and the daily time budget: no condition or effect yet.
+- Items and inventory: no schema yet. Use flags or counters for now.
+
+To request a change, send Claude (through Matt or a GitHub issue in `herencia`) the need, an example using placeholder IDs, and which pack is blocked. Do not include spoilers. Schema changes ship with a schema version bump, validator support and tests in the same PR, and this spec is updated with them.

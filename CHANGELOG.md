@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Content Authoring Specification v0.1 (`docs/content-authoring-spec.md`), with its JSON examples checked by tests.
 - Repository skeleton, project documents and Godot project placeholder.
 - Pack manifest schema and pack format reference.
 - JSON Schemas (v0.1) for state, characters, strings, dialogue, lexicon, encounters, Field Guide and quests.

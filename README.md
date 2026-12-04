@@ -21,6 +21,7 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [DECISIONS.md](DECISIONS.md): technical decisions and their reasons
 - [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
 - [CHANGELOG.md](CHANGELOG.md): notable changes
+- [docs/content-authoring-spec.md](docs/content-authoring-spec.md): Content Authoring Specification v0.1 (start here to author content)
 - [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest
 - [docs/schemas.md](docs/schemas.md): schema reference
 - [docs/validator.md](docs/validator.md): validator usage and check codes
