@@ -13,7 +13,7 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 | Step | Item | Status |
 |---|---|---|
-| 1 | Repo skeleton and pack manifest format | Done, awaiting merge (PR 1) |
+| 1 | Repo skeleton and pack manifest format | Merged (PR 1) |
 | 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | Done, awaiting merge (PR 2) |
 | 3 | Validator with spoiler-safe reports | Done, CI green, awaiting merge (PR 3) |
 | 4 | Sample Pueblo de Pruebas pack | Done, CI green, awaiting merge (PR 4) |
@@ -26,7 +26,7 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-1 | Merge open PRs in this order: PR 1, 2, 3, 4, 5, using **Create a merge commit** (not squash or rebase). Merge PR 7 (this file) last. | P1 | PRs merged on `main` | None. All merge cleanly in this order (checked 2026-12-04). |
+| M-1 | Merge open PRs in this order: PR 2, 3, 4, 5, using **Create a merge commit** (not squash or rebase). Merge PR 7 (this file) last. | P1 | PRs merged on `main` | None. All merge cleanly in this order (checked 2026-12-04). |
 | M-2 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 After each merge, click **Delete branch** on the merged PR. GitHub then retargets the next stacked PR to `main`. If a PR's base still shows a `claude/...` branch instead of `main`, stop and tell Claude.
@@ -76,8 +76,9 @@ Technical details: `docs/art-asset-contract.md` (PR 5) and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-04: PR 1 merged (repo skeleton and pack manifest format).
 - 2026-12-04: PR 6 merged (screen framing spec, `docs/framing.md`).
-- 2026-12-04: PR 1 to 4 opened (skeleton, schemas v0.1, validator, sample pack). Validator CI green on PRs 3 and 4.
+- 2026-12-04: PR 2 to 4 opened (skeleton, schemas v0.1, validator, sample pack). Validator CI green on PRs 3 and 4.
 - 2026-12-04: PR 5 opened (art asset contract, pixel camera, asset validation). Godot 4.7.2 runs headless in CI; validator and Godot jobs green.
 - 2026-12-04: Matt approved screen framing and the palette check scope. ChatGPT's section 12 reconciled (content classification and visibility).
 
@@ -85,8 +86,7 @@ Technical details: `docs/art-asset-contract.md` (PR 5) and `docs/framing.md`.
 
 | PR | Title | Base | CI |
 |---|---|---|---|
-| 1 | Repo skeleton and pack manifest format | `main` | No CI yet (added in PR 3) |
-| 2 | JSON Schemas for content | PR 1 | No CI yet |
+| 2 | JSON Schemas for content | `main` | No CI yet (added in PR 3) |
 | 3 | Standalone validator | PR 2 | Green |
 | 4 | Pueblo de Pruebas sample pack | PR 3 | Green |
 | 5 | Art asset contract, pixel camera, asset validation | PR 3 | Green |
