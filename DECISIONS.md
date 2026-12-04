@@ -11,8 +11,8 @@ Accepted. `herencia` holds engine, schemas, validator, sandbox content and specs
 ## D-003 Content packs
 Accepted. Each pack is `content/<pack_id>/` with a `manifest.json` (id, version, schema version, dependencies). All content is JSON validated by JSON Schema. Details in docs/pack-format.md.
 
-## D-004 Pack kind and sealing
-Proposed. Manifest field `kind` is one of `canonical`, `sandbox`, `test`. A separate boolean `sealed` marks packs whose IDs and file names are redacted in validator reports by default. Canonical packs may not depend on sandbox or test packs. May change once ChatGPT's section 12 (content classification) arrives.
+## D-004 Classification and visibility
+Accepted (ChatGPT section 12). Two independent manifest fields. `classification`: `canonical` (the adventure), `noncanonical` (playable dev and demo content, including Pueblo de Pruebas) or `test_only` (fixtures and intentionally invalid samples). `visibility`: `public` or `sealed`; only canonical packs may be sealed. Sealed packs have IDs and file names redacted in validator reports by default. Canonical packs may not depend on noncanonical or test_only packs. The save namespace derives from classification.
 
 ## D-005 IDs
 Accepted (format Proposed). Stable namespaced IDs, lowercase, dot separated: `<namespace>.<type>.<name>`, for example `sbx.dlg.market_intro`. The first segment must equal the pack's `namespace`. Content refers to other content by ID only. Sealed packs should use opaque names.

@@ -25,4 +25,4 @@ Last updated: 2026-12-04
 
 ## Waiting on others
 
-- ChatGPT's last handoff message was cut off in section 12 ("Content classification distinguishin..."). Anything about content classification is unconfirmed until the rest arrives. Current assumption: pack `kind` (canonical, sandbox, test) plus a `sealed` flag. See DECISIONS.md D-004.
+- Nothing. ChatGPT's section 12 arrived on 2026-12-04 and is reconciled (DECISIONS.md D-004, docs/schemas.md).
