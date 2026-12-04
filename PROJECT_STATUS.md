@@ -28,8 +28,7 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-1 | Merge PR 7 (this file) with **Create a merge commit**. | P2 | PR 7 merged on `main` | None |
-| M-2 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
+| M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
 
@@ -75,12 +74,11 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-04: PR 7 merged (this status file).
 - 2026-12-04: PRs 1 to 6 merged: repo skeleton and manifest, schemas v0.1, validator (CI), Pueblo de Pruebas sample pack, art asset contract with pixel camera and asset validation, screen framing spec. Build order steps 1 to 4 complete.
 - 2026-12-04: Godot 4.7.2 runs headless in CI; validator and Godot jobs green on `main`.
 - 2026-12-04: Matt approved screen framing and the palette check scope. ChatGPT's section 12 reconciled (content classification and visibility).
 
 ## Open pull requests
 
-| PR | Title | CI |
-|---|---|---|
-| 7 | This status file | n/a (docs only) |
+None besides status updates.
