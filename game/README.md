@@ -25,7 +25,9 @@ Godot 4 project (4.7.2, pinned in CI). Planned runtime systems: ContentRegistry,
    Without `herencia-content` (or before the core_art pack is merged there) a placeholder sheet is used and a warning is printed.
 3. Open `Herencia/game/project.godot` in Godot and press F5, or run `godot --path game` from the repo root.
 
-Controls: arrows or WASD move, E frames a conversation with a nearby NPC (press again to release), F2 toggles camera smoothing, F3 toggles the debug line, 1/2/3 set the window to 1x/2x/3x, Esc quits.
+Controls: arrows or WASD move, E frames a conversation with a nearby NPC (press again to release), F2 toggles camera smoothing, F3 toggles the debug line, 1/2/3 (top row or numpad) set the window to 1x/2x/3x, Esc quits.
+
+The scale keys need the game in its own window. Godot 4.7 runs the game inside the editor's Game tab by default, and the editor then controls its size. To get a separate window, open the Game tab, turn off "Embed Game on Next Play" (in the three-dot menu at the right of its toolbar), and press F5 again.
 
 What to look for: feet planted while walking (AC-ART-01), no shimmer or jitter at 1x to 3x with smoothing off and on (AC-ART-02), doorways and the corridor on the right do not snag (AC-ART-05), the player sorts behind and in front of trees and passes under the red arch (AC-ART-06), and the protagonist reads clearly at 1x (AC-ART-09, final check waits for the real tileset).
 
