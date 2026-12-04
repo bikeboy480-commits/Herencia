@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia Field Guide",
+  "description": "Specimen entries with three non-destructive layers. Parts unlock independently via unlock_guide effects.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "field_guide"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "category": {
+            "enum": [
+              "fauna",
+              "flora",
+              "fungi",
+              "place",
+              "other"
+            ]
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "original": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "topic",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "topic": {
+                  "enum": [
+                    "habitat",
+                    "appearance",
+                    "behavior",
+                    "diet",
+                    "approach",
+                    "ecology",
+                    "other"
+                  ]
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "topic",
+                "text",
+                "source"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "topic": {
+                  "enum": [
+                    "habitat",
+                    "appearance",
+                    "behavior",
+                    "diet",
+                    "approach",
+                    "ecology",
+                    "other"
+                  ]
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                },
+                "source": {
+                  "enum": [
+                    "observation",
+                    "dialogue",
+                    "encounter",
+                    "other"
+                  ]
+                },
+                "supports": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/local_id"
+                  },
+                  "uniqueItems": true
+                },
+                "contradicts": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/local_id"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "revised": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "topic",
+                "text",
+                "based_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "topic": {
+                  "enum": [
+                    "habitat",
+                    "appearance",
+                    "behavior",
+                    "diet",
+                    "approach",
+                    "ecology",
+                    "other"
+                  ]
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                },
+                "based_on": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/local_id"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "illustrations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "asset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "asset": {
+                  "$ref": "common.schema.json#/$defs/asset_path"
+                },
+                "layer": {
+                  "enum": [
+                    "original",
+                    "player"
+                  ]
+                }
+              }
+            }
+          },
+          "manifestations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "when"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "when": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              }
+            }
+          },
+          "vocabulary": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "encounters": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

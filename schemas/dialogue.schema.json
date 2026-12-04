@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia dialogue",
+  "description": "Dialogue sequences as node graphs.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "dialogues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "dialogue"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "dialogues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start",
+          "nodes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "start": {
+            "$ref": "common.schema.json#/$defs/local_id"
+          },
+          "conditions": {
+            "$ref": "common.schema.json#/$defs/condition"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "description": "Dialogue node. 'input' nodes must route unclear matches to clarification.",
+              "type": "object",
+              "required": [
+                "type",
+                "id"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "line",
+                    "choice",
+                    "input",
+                    "branch",
+                    "effects",
+                    "encounter",
+                    "jump",
+                    "end"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "line"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "text",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "line"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "speaker": {
+                        "$ref": "common.schema.json#/$defs/id"
+                      },
+                      "text": {
+                        "$ref": "common.schema.json#/$defs/text_key"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "choice"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "options"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "choice"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "prompt": {
+                        "$ref": "common.schema.json#/$defs/text_key"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "text",
+                            "next"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "$ref": "common.schema.json#/$defs/local_id"
+                            },
+                            "text": {
+                              "$ref": "common.schema.json#/$defs/text_key"
+                            },
+                            "next": {
+                              "$ref": "common.schema.json#/$defs/local_id"
+                            },
+                            "conditions": {
+                              "$ref": "common.schema.json#/$defs/condition"
+                            },
+                            "effects": {
+                              "$ref": "common.schema.json#/$defs/effects"
+                            }
+                          }
+                        },
+                        "minItems": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "input"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "accept",
+                      "on_unclear",
+                      "on_unmatched"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "input"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "speaker": {
+                        "$ref": "common.schema.json#/$defs/id"
+                      },
+                      "prompt": {
+                        "$ref": "common.schema.json#/$defs/text_key"
+                      },
+                      "accept": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "intent",
+                            "next"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "intent": {
+                              "$ref": "common.schema.json#/$defs/id"
+                            },
+                            "next": {
+                              "$ref": "common.schema.json#/$defs/local_id"
+                            },
+                            "conditions": {
+                              "$ref": "common.schema.json#/$defs/condition"
+                            },
+                            "effects": {
+                              "$ref": "common.schema.json#/$defs/effects"
+                            }
+                          }
+                        },
+                        "minItems": 1
+                      },
+                      "on_unclear": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "on_unmatched": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "branch"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "branches",
+                      "else"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "branch"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "branches": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "if",
+                            "next"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "if": {
+                              "$ref": "common.schema.json#/$defs/condition"
+                            },
+                            "next": {
+                              "$ref": "common.schema.json#/$defs/local_id"
+                            }
+                          }
+                        },
+                        "minItems": 1
+                      },
+                      "else": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "effects"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "effects",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "effects"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "encounter"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "encounter",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "encounter"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "encounter": {
+                        "$ref": "common.schema.json#/$defs/id"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "jump"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "dialogue"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "jump"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "dialogue": {
+                        "$ref": "common.schema.json#/$defs/id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "end"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "end"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# schemas/
+
+JSON Schema (draft 2020-12) for schema set `0.1`.
+
+| File | Validates |
+|---|---|
+| `pack-manifest.schema.json` | `content/<pack>/manifest.json` |
+| `common.schema.json` | Shared definitions: IDs, text keys, conditions, effects, enums |
+| `state.schema.json` | `state/*.json` flags and counters |
+| `characters.schema.json` | `characters/*.json` |
+| `strings.schema.json` | `strings/<locale>.json` |
+| `dialogue.schema.json` | `dialogue/*.json` |
+| `encounters.schema.json` | `encounters/*.json` |
+| `lexicon.schema.json` | `lexicon/*.json` |
+| `field-guide.schema.json` | `field_guide/*.json` |
+| `quests.schema.json` | `quests/*.json` |
+
+Refs between files are relative (`common.schema.json#/$defs/id`) so editors resolve them from disk. Content files may set `"$schema"` to a relative path for editor support.
+
+JSON Schema covers shape only. Cross-references, graph checks and Spanish matching rules are enforced by the validator. See [docs/schemas.md](../docs/schemas.md).

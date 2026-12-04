@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia quests",
+  "description": "Quests as stage graphs with objectives.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "quests"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "quests"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "quests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "start",
+          "stages"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "title": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "start": {
+            "$ref": "common.schema.json#/$defs/local_id"
+          },
+          "start_when": {
+            "$ref": "common.schema.json#/$defs/condition"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "summary": {
+                  "$ref": "common.schema.json#/$defs/text_key"
+                },
+                "on_enter": {
+                  "$ref": "common.schema.json#/$defs/effects"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "text",
+                      "complete_when"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "text": {
+                        "$ref": "common.schema.json#/$defs/text_key"
+                      },
+                      "complete_when": {
+                        "$ref": "common.schema.json#/$defs/condition"
+                      },
+                      "optional": {
+                        "type": "boolean",
+                        "default": false
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "stage",
+                      "when"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "stage": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "when": {
+                        "$ref": "common.schema.json#/$defs/condition"
+                      }
+                    }
+                  }
+                },
+                "terminal": {
+                  "enum": [
+                    "completed",
+                    "failed"
+                  ]
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "on_complete": {
+            "$ref": "common.schema.json#/$defs/effects"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}
