@@ -1,39 +1,86 @@
 # Project status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-04 by Claude (technical director).
 
-## Build order
+Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
+
+Priority: **P1** blocks the current milestone. **P2** needed this milestone. **P3** later.
+Needs Matt lists only items that require Matt's decision, approval or action. Routine implementation choices stay with the owner.
+
+## Current milestone
+
+**M1: Engine foundations** (build order steps 1 to 5 from the handoff).
 
 | Step | Item | Status |
 |---|---|---|
-| 1 | Repo skeleton and pack manifest format | In review |
-| 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | In review |
-| 3 | Validator with spoiler-safe reports | In review (86 tests) |
-| 4 | Sample Pueblo de Pruebas pack | In review |
-| 5 | Content Authoring Specification v0.1 | Next, once steps 1 to 4 merge |
+| 1 | Repo skeleton and pack manifest format | Merged (PR 1) |
+| 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | Merged (PR 2) |
+| 3 | Validator with spoiler-safe reports | Merged (PR 3) |
+| 4 | Sample Pueblo de Pruebas pack | Merged (PR 4) |
+| 5 | Content Authoring Specification v0.1 | Next (T-1), now unblocked |
+| Art | Asset contract, pixel camera, asset validation | Merged (PR 5) |
 
-## Acceptance criteria for deferred checks
+CI on `main` is green (validator and Godot jobs).
 
-See [docs/acceptance-criteria.md](docs/acceptance-criteria.md). Each deferred check is a requirement of the system that will make it possible.
+**Next: M2: Testing village core.** Dialogue panel and core systems (ContentRegistry, GameState, DialogueRunner, EncounterRunner) running the Pueblo de Pruebas pack in Godot, plus compatibility testing of the art direction below.
 
-## Art pipeline
+## Needs Matt
 
-- Art asset contract, viewport and camera, asset validation: in review (130 validator tests, 16 Godot tests). See docs/art-asset-contract.md.
+| # | Action | Priority | Deliverable | Depends on |
+|---|---|---|---|---|
+| M-1 | Merge PR 7 (this file) with **Create a merge commit**. | P2 | PR 7 merged on `main` | None |
+| M-2 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
-## Open technical items
+Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
 
-- Godot 4.7.2 runs headless in the sandbox and in CI (import plus GDScript tests). The editor UI has not been opened on Matt's machine yet.
-- Art deferred acceptance criteria AC-ART-01 to AC-ART-12 are listed in docs/art-asset-contract.md.
-- Tuning config format (time budget, Lucidity, reentry, tension thresholds) is not defined yet. Encounters reference a tuning profile by name only.
-- The GDScript matcher must reproduce `normalize.py`; shared test vectors are pending.
-- `herencia-content` is empty. Its pack layout should mirror `content/` here.
+## Needs ChatGPT
 
-## Open decisions (Matt)
+| # | Action | Priority | Deliverable | Depends on |
+|---|---|---|---|---|
+| C-1 | Herencia-48 hex values | P1 | `art/palette/herencia-48.json` (format in `art/palette/README.md`) | None |
+| C-2 | Protagonist walk sheet | P1 | 144x256 PNG plus `sprites` definition in a `herencia-content` pack, ID `<ns>.spr.protagonist` | C-1 (palette check) |
+| C-3 | Testing village tileset | P1 | Tileset PNG plus `tilesets` definition for `content/pueblo_de_pruebas` (minimum contents: section 12 of `docs/art-asset-contract.md`) | C-1 |
+| C-4 | Dialogue panel art (ink and parchment) | P2 | PNG panel frame per `docs/framing.md` (panel top at or below y = 196) | None |
+| C-5 | Pixel font choice | P2 | Font name and license. License must allow bundling in a game; must cover Spanish accents, ñ, ¿ and ¡ | None |
+| C-6 | Review draft Spanish in the sample pack | P2 | Corrections to the 25 formulations in `content/pueblo_de_pruebas` (status stays `draft` until a native speaker verifies) | None |
+| C-7 | Confirm no semi-transparent pixels in world art | P2 | Yes, or a request for soft shadows or anti-aliasing | None |
 
-- Names (protagonist, partner, town), platform, age rating, act and chapter numbering. None of these are hardcoded.
+## Needs Claude
 
-## Waiting on others
+| # | Action | Priority | Deliverable | Depends on |
+|---|---|---|---|---|
+| T-1 | Content Authoring Specification v0.1 | P1 | `docs/content-authoring-spec.md`, written against merged, tested code | None |
+| T-2 | Dialogue panel in the testing village | P2 | Godot scene per `docs/framing.md`, with headless tests | Placeholder art until C-4 and C-5 |
+| T-3 | Core systems in the testing village | P2 | ContentRegistry, GameState, DialogueRunner, EncounterRunner loading `pueblo_de_pruebas` | None |
+| T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
+| T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
+| T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vector file plus tests on both sides | T-3 |
 
-- ChatGPT: Herencia-48 palette hex values (`art/palette/herencia-48.json`), protagonist walking sheet, testing village tileset.
+## Blocked tasks and dependencies
 
-- Nothing. ChatGPT's section 12 arrived on 2026-12-04 and is reconciled (DECISIONS.md D-004, docs/schemas.md).
+- C-2 and C-3 can be drawn now, but the palette check runs only after C-1 lands.
+- T-4 waits on C-2 and C-3.
+- Final dialogue panel visuals wait on C-4 and C-5. Not blocking: T-2 starts with placeholders.
+
+## Art direction (subject to technical compatibility testing)
+
+- 640x360 native viewport, integer scaling, pixel-aligned rendering.
+- 32x32 tiles. Partial edge tiles permitted.
+- Herencia-48 master palette. Palette check applies to sprites and tiles only (Matt's decision).
+- 48x64 character frames, 16 to 32 colors per character as a working target (not enforced).
+- Four directions, three walk frames per direction.
+- Player-following bounded scrolling camera.
+
+Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
+
+## Recently completed work
+
+- 2026-12-04: PRs 1 to 6 merged: repo skeleton and manifest, schemas v0.1, validator (CI), Pueblo de Pruebas sample pack, art asset contract with pixel camera and asset validation, screen framing spec. Build order steps 1 to 4 complete.
+- 2026-12-04: Godot 4.7.2 runs headless in CI; validator and Godot jobs green on `main`.
+- 2026-12-04: Matt approved screen framing and the palette check scope. ChatGPT's section 12 reconciled (content classification and visibility).
+
+## Open pull requests
+
+| PR | Title | CI |
+|---|---|---|
+| 7 | This status file | n/a (docs only) |
