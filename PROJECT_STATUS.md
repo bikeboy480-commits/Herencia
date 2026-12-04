@@ -12,6 +12,10 @@ Last updated: 2026-12-04
 | 4 | Sample Pueblo de Pruebas pack | Next |
 | 5 | Content Authoring Specification v0.1 | Blocked on steps 2 to 4 |
 
+## Acceptance criteria for deferred checks
+
+See [docs/acceptance-criteria.md](docs/acceptance-criteria.md). Each deferred check is a requirement of the system that will make it possible.
+
 ## Open technical items
 
 - Godot is not installed in Claude's cloud sandbox. Headless Godot tests (import, load, run) are untested. Options: install a Godot binary in CI, or run on Matt's machine.
@@ -22,7 +26,6 @@ Last updated: 2026-12-04
 
 ## Open decisions (Matt)
 
-- Screen framing: 640x360 internal resolution with 32px tiles gives 11.25 rows. Configurable; see DECISIONS.md D-010.
 - Names (protagonist, partner, town), platform, age rating, act and chapter numbering. None of these are hardcoded.
 
 ## Waiting on others

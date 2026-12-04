@@ -30,7 +30,7 @@ Proposed. Packs live in `content/` at repo root, not inside `game/`. A build ste
 Accepted. Runs without Godot so it works in CI and for any collaborator with Python 3.11+.
 
 ## D-010 Screen framing
-Open (Matt). Provisional: 640x360 internal resolution, 32x32 tiles, integer scaling, nearest-neighbor. 360/32 = 11.25 rows, so fixed-screen interiors need padding or different framing. Recommendation: keep 640x360 and let the camera scroll; design fixed rooms at 20x11 tiles with an 8px letterbox band. Values live in `game/project.godot` and can change without code edits.
+Accepted (Matt, Art Direction Handoff 0.2, 2026-12-04). 640x360 native viewport, 32x32 tiles, partial tiles allowed at viewport edges. Bounded, player-following, pixel-aligned camera; centered framing for small interiors; UI overlays positioned independently. Character frames 48x64, bottom-center anchor. Details belong to the art asset contract.
 
 ## D-011 No hardcoded story structure
 Accepted. No schema field ties content to acts, chapters or regions. Packs and content use free-form `tags` instead.
