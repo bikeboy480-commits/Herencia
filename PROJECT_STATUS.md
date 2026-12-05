@@ -28,9 +28,10 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
+| M-2 | Make the music in Suno | P2 | One take per cue from the Suno prompt sheet, files named by cue ID (`mus.village.wav`), uploaded to the project. Check your Suno plan allows commercial use | T-9 |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
-Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget; who composes the final music (placeholders are generated in code until then, see `docs/sound-direction.md`). Decide whenever ready.
+Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
 
 ## Needs ChatGPT
 
@@ -54,7 +55,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
 | T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
-| T-8 | Sound system and placeholder audio | P2 | PR 19: AudioDirector, cue table `game/config/audio.json`, generated placeholder music and SFX wired into the testing village, `docs/sound-direction.md` (Matt's brief). Needs Matt's merge and a listening playtest | None |
+| T-8 | Sound system and placeholder audio | Done | PR 19 merged: AudioDirector, cue table, generated placeholder music and SFX in the testing village. Listening playtest pending | None |
+| T-9 | Suno music import tool | P2 | `tools/audio/import_music.py` (D-021), PR open | None |
 | T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vectors done in PR 15. Remaining: port the runtime near-miss (`unclear`) rule to the Python validator | None |
 
 ## Blocked tasks and dependencies
@@ -76,6 +78,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-05: PR 19 merged: sound in the testing village (generated placeholder music and SFX). Matt chose full Suno-made music over SNES-style (D-021); SFX stay retro.
+
 - 2026-12-05: Matt playtested the testing village (PRs 15 and 16): conversations, typed Spanish, reply menu, hints and both creature encounters work.
 
 - 2026-12-04: PR 16 merged: creature encounters playable in the testing village (EncounterRunner, tuning profiles). Godot tests 72 passing.
@@ -94,4 +98,4 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 19: audio system and placeholder sound (T-8).
+- Suno music import tool (T-9).
