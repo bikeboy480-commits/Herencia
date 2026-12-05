@@ -116,6 +116,178 @@
       "expect": {
         "result": "unclear"
       }
+    },
+    {
+      "id": "saludo_nocturno",
+      "input": "Buenas noches",
+      "expect": {
+        "intent": "pdp.int.greet"
+      },
+      "candidates": [
+        "pdp.int.greet",
+        "pdp.int.refuse"
+      ]
+    },
+    {
+      "id": "precio_a_como_pan",
+      "input": "¿A cómo está el pan?",
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      },
+      "candidates": [
+        "pdp.int.request_item",
+        "pdp.int.ask_price",
+        "pdp.int.repeat",
+        "pdp.int.refuse"
+      ]
+    },
+    {
+      "id": "precio_a_como_agua_sin_acentos",
+      "input": "a como esta el agua",
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "pedido_me_puede_dar_un_pan",
+      "input": "¿Me puede dar un pan, por favor?",
+      "expect": {
+        "intent": "pdp.int.request_item"
+      },
+      "candidates": [
+        "pdp.int.request_item",
+        "pdp.int.ask_price",
+        "pdp.int.repeat",
+        "pdp.int.refuse"
+      ]
+    },
+    {
+      "id": "pedido_me_puede_dar_el_pan",
+      "input": "Me puede dar el pan por favor",
+      "expect": {
+        "intent": "pdp.int.request_item"
+      }
+    },
+    {
+      "id": "gracias_por_su_ayuda",
+      "input": "Gracias por su ayuda",
+      "expect": {
+        "intent": "pdp.int.thanks"
+      },
+      "candidates": [
+        "pdp.int.thanks"
+      ]
+    },
+    {
+      "id": "repetir_me_repite",
+      "input": "¿Me repite, por favor?",
+      "expect": {
+        "intent": "pdp.int.repeat"
+      },
+      "candidates": [
+        "pdp.int.request_item",
+        "pdp.int.ask_price",
+        "pdp.int.repeat",
+        "pdp.int.refuse"
+      ]
+    },
+    {
+      "id": "repetir_no_entendi",
+      "input": "no entendi",
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "repetir_entendi_sin_negacion",
+      "input": "Entendí",
+      "expect": {
+        "result": "no_match"
+      },
+      "candidates": [
+        "pdp.int.repeat"
+      ]
+    },
+    {
+      "id": "repetir_otra_vez",
+      "input": "Otra vez, por favor",
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "repetir_mas_despacio",
+      "input": "Más despacio, por favor",
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tranquila",
+      "input": "¡Tranquila!",
+      "expect": {
+        "intent": "pdp.int.reassure"
+      },
+      "candidates": [
+        "pdp.int.greet",
+        "pdp.int.reassure",
+        "pdp.int.repeat"
+      ]
+    },
+    {
+      "id": "tranquilizar_no_te_preocupes",
+      "input": "No te preocupes",
+      "expect": {
+        "intent": "pdp.int.reassure"
+      },
+      "candidates": [
+        "pdp.int.greet",
+        "pdp.int.reassure",
+        "pdp.int.repeat"
+      ]
+    },
+    {
+      "id": "tranquilizar_sin_negacion",
+      "input": "Te preocupes",
+      "expect": {
+        "result": "no_match"
+      },
+      "candidates": [
+        "pdp.int.reassure"
+      ]
+    },
+    {
+      "id": "repetir_error_tipografico",
+      "input": "No entiendoo",
+      "expect": {
+        "result": "unclear"
+      },
+      "candidates": [
+        "pdp.int.request_item",
+        "pdp.int.ask_price",
+        "pdp.int.repeat",
+        "pdp.int.refuse"
+      ]
+    },
+    {
+      "id": "tu_con_acento_no_es_afirmacion",
+      "input": "Tú",
+      "expect": {
+        "result": "no_match"
+      },
+      "candidates": [
+        "pdp.int.affirm"
+      ]
+    },
+    {
+      "id": "tu_sin_acento_no_es_afirmacion",
+      "input": "Tu",
+      "expect": {
+        "result": "no_match"
+      },
+      "candidates": [
+        "pdp.int.affirm"
+      ]
     }
   ]
 }
