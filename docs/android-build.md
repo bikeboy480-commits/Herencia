@@ -4,7 +4,7 @@ Spoiler-safe. The test APK holds only the noncanonical testing village (`pueblo_
 
 ## Install on a phone (Matt)
 
-1. On the phone, open the APK link (GitHub release asset or the file Claude shared) and download it.
+1. Get the APK onto the phone: download it from the project files (`android/herencia-pueblo-de-pruebas-<version>-debug.apk`) on the phone, or download it on the computer and copy it over (USB, Google Drive or email to yourself). GitHub releases cannot be created from Claude's sessions, so builds are shared as files.
 2. Tap the downloaded file. Android asks to allow installs from that app (browser or Files): allow it, go back and tap Install. If Play Protect warns about an unknown developer, choose "Install anyway": the build is signed with a debug key, not a store key.
 3. Open "Herencia Pruebas". It runs in landscape, fullscreen.
 4. To update, install the new APK over the old one. To remove, long-press the icon and uninstall.
