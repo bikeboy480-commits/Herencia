@@ -202,13 +202,17 @@ func apply_settings() -> void:
 	panel.set_no_autocorrect(settings.get_flag("no_autocorrect"))
 	panel.queue_redraw()
 	touch.show_controls = settings.get_flag("touch_controls")
+	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.queue_redraw()
 	hud.visible = settings.get_flag("debug")
 
 
 func _process(_delta: float) -> void:
 	_footsteps()
-	touch.safe = ScreenMetrics.safe_view_rect()
+	var safe := ScreenMetrics.safe_view_rect()
+	if safe != touch.safe:
+		touch.safe = safe
+		touch.queue_redraw()
 	_sync_touch()
 	var in_range := nearest_in_range() != null
 	if in_range != touch.talk_ready:

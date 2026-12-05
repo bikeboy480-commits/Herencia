@@ -29,6 +29,9 @@ func test_blocks_and_tiles() -> String:
 		msg += "open water not solid; "
 	if t.is_solid_coords(t.tile_coords("grass_a")) or t.is_solid_coords(t.tile_coords("dirt_a")):
 		msg += "grass or dirt solid; "
+	var shore := t.block_coords(t.block_for("grass", "water"), CornerTerrain.NW | CornerTerrain.NE)
+	if t.is_solid_coords(shore) or not t.has_collision(shore):
+		msg += "shoreline edge should be partly solid; "
 	if t.region("tree_a").size != Vector2i(32, 64):
 		msg += "tree region %s; " % t.region("tree_a").size
 	if t.collision_rects("tree_a").is_empty():

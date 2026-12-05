@@ -5,7 +5,7 @@
 ##   terrain set 0, peering bits from CornerTerrain) and every 1x1 ground and ground_detail
 ##   tile. Animated tiles get Godot atlas animation (frames to the right of the origin).
 ## - Full cells of a `solid` terrain (water by default) carry a full-cell collision polygon on
-##   physics layer 1 (world).
+##   physics layer 1 (world); its edge tiles are solid in a 12 px square at each water corner.
 ## - Multi-cell `objects` tiles (trees) and `overhead` tiles are not TileSet tiles: maps place
 ##   them as sprites with region(), so they y-sort as one piece.
 class_name PackTileset
@@ -13,6 +13,9 @@ extends RefCounted
 
 const SOURCE := 0
 const SOLID_TERRAINS := ["water"]
+## Edge tiles of a solid terrain block are solid in a square this many pixels wide at each
+## corner that shows the solid terrain, so feet stop near the drawn shoreline.
+const EDGE_SOLID_PX := 12
 
 var id := ""
 var tile := 32
@@ -23,6 +26,8 @@ var blocks: Dictionary = {}
 ## tile id -> definition
 var tiles: Dictionary = {}
 var tile_set: TileSet
+## Atlas coords of tiles that are solid over the whole cell.
+var _full_solid: Dictionary = {}
 
 
 static func from_dict(d: Dictionary, tex: Texture2D) -> PackTileset:
@@ -95,10 +100,15 @@ func ids_on_layer(layer: String) -> PackedStringArray:
 	return out
 
 
+## True when the tile at `coords` is solid over the whole cell (open water).
 func is_solid_coords(coords: Vector2i) -> bool:
-	if not tile_set.get_source(SOURCE).has_tile(coords):
-		return false
-	return tile_set.get_source(SOURCE).get_tile_data(coords, 0).get_collision_polygons_count(0) > 0
+	return _full_solid.has(coords)
+
+
+## True when the tile has any collision (open water or a shoreline corner).
+func has_collision(coords: Vector2i) -> bool:
+	var src: TileSetAtlasSource = tile_set.get_source(SOURCE)
+	return src.has_tile(coords) and src.get_tile_data(coords, 0).get_collision_polygons_count(0) > 0
 
 
 func _origin(e: Dictionary) -> Vector2i:
@@ -143,10 +153,29 @@ func _build() -> void:
 			data.terrain = terrains.find(str(e["terrain"]))
 			if str(e["terrain"]) in SOLID_TERRAINS:
 				_add_full_collision(data)
-	# The plain upper tile of a block (mask 15) of a solid terrain is solid too.
+				_full_solid[c] = true
+	# The plain upper tile of a block (mask 15) of a solid terrain is solid; edge tiles are
+	# solid in the corners that show it.
 	for b in blocks.values():
-		if str(b["upper"]) in SOLID_TERRAINS:
-			_add_full_collision(src.get_tile_data(block_coords(b, 15), 0))
+		if not str(b["upper"]) in SOLID_TERRAINS:
+			continue
+		_add_full_collision(src.get_tile_data(block_coords(b, 15), 0))
+		_full_solid[block_coords(b, 15)] = true
+		for mask in range(1, 15):
+			_add_corner_collision(src.get_tile_data(block_coords(b, mask), 0), mask)
+
+
+func _add_corner_collision(data: TileData, mask: int) -> void:
+	var h := tile / 2.0
+	var e := float(EDGE_SOLID_PX)
+	var corners := {CornerTerrain.NW: Vector2(-h, -h), CornerTerrain.NE: Vector2(h - e, -h),
+		CornerTerrain.SW: Vector2(-h, h - e), CornerTerrain.SE: Vector2(h - e, h - e)}
+	for bit in corners:
+		if mask & bit:
+			var o: Vector2 = corners[bit]
+			var i := data.get_collision_polygons_count(0)
+			data.add_collision_polygon(0)
+			data.set_collision_polygon_points(0, i, PackedVector2Array([o, o + Vector2(e, 0), o + Vector2(e, e), o + Vector2(0, e)]))
 
 
 func _add_full_collision(data: TileData) -> void:
