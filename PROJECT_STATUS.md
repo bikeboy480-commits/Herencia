@@ -28,7 +28,6 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-3 | Playtest the testing village (PRs 15 and 16 merged): three characters and two creatures (steps in `game/README.md`). | P1 | Playtest notes | None |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
@@ -75,6 +74,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-05: Matt playtested the testing village (PRs 15 and 16): conversations, typed Spanish, reply menu, hints and both creature encounters work.
 
 - 2026-12-04: PR 16 merged: creature encounters playable in the testing village (EncounterRunner, tuning profiles). Godot tests 72 passing.
 
