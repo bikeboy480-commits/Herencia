@@ -7,32 +7,37 @@
       "name": "pdp.str.chr_vendedora",
       "tags": [
         "role:shop"
-      ]
+      ],
+      "sprite": "pdp.spr.vendedora"
     },
     {
       "id": "pdp.chr.vecino",
-      "name": "pdp.str.chr_vecino"
+      "name": "pdp.str.chr_vecino",
+      "sprite": "pdp.spr.vecino"
     },
     {
       "id": "pdp.chr.criatura_a",
       "name": "pdp.str.chr_criatura_a",
       "tags": [
         "speaks"
-      ]
+      ],
+      "sprite": "pdp.spr.criatura_a"
     },
     {
       "id": "pdp.chr.criatura_b",
       "name": "pdp.str.chr_criatura_b",
       "tags": [
         "nonverbal"
-      ]
+      ],
+      "sprite": "pdp.spr.criatura_b"
     },
     {
       "id": "pdp.chr.guia",
       "name": "pdp.str.chr_guia",
       "tags": [
         "role:guide"
-      ]
+      ],
+      "sprite": "pdp.spr.guia"
     }
   ]
 }
