@@ -2,7 +2,7 @@
 
 Source: Matt's Sound Direction Brief (2026-12-04), built from his listening library. This is the reference for all Herencia music and sound effects. Spoiler-free: it describes sound only.
 
-Status: direction approved as a brief. Who composes the final music is undecided (Matt's call). Everything in the game today is a generated placeholder (see "Engine implementation" below).
+Status: direction approved as a brief. Matt decided (2026-12-05) that final music is full, high-resolution music made with Suno instead of SNES-style sound; the SFX stay retro. Instruments, moods, tempos, keys and the hard no's below still apply to music; the retro treatment in section 3 now applies to SFX only. Until Suno tracks are imported, the game plays generated placeholders (see "Engine implementation" and "Final music from Suno" below).
 
 Reference tracks describe mood and arrangement only. Nothing may be sampled, copied or closely imitated from them.
 
@@ -27,7 +27,7 @@ A handmade inheritance: an SNES-era sampled palette built from Mexican folk inst
 
 ## 3. Production style
 
-Hybrid: SNES-style sampled acoustic instruments with sparing chip color.
+Original brief: hybrid SNES-style sampled acoustic instruments with sparing chip color. Since 2026-12-05 this retro treatment applies to SFX and placeholders only; final music is full-fidelity (see "Final music from Suno").
 
 - **Core palette:** nylon and steel guitar, jarana, requinto, harp, accordion, upright or guitarrón-style bass, güiro, shaker, cajón, zapateado foot stomps, marimba, trumpet duo, small violin section.
 - **Retro treatment:** low-pass around 14 kHz, 32 kHz sample feel, short SNES-style echo or small-room reverb, slightly crunchy 16-bit edge.
@@ -96,3 +96,13 @@ Decision record: DECISIONS.md D-020.
 - **Placeholders:** `tools/audio/generate_placeholders.py` synthesizes every file in `game/assets/audio/placeholder/` from code (additive and FM synthesis, filtered noise, chip waveforms), following sections 2 to 5. No samples, no recordings. The motif is an original placeholder (scale degrees 5, 8, 7, 6, 3) used in the title, village, overworld, shop, conversation, encounter, night and victory cues. Placeholder loops are 16 bars (25 to 56 s), shorter than the 60 to 120 s target for final music.
 - **Testing village:** village music, shop music in the shop conversation, conversation music for the other characters, encounter music for the creatures with a victory or failure stinger on the outcome, footsteps (grass uses dirt, the path uses stone), cursor, confirm, close, typing, correct, unclear and wrong replies, coins. M and N step music and SFX volume, J steps through every music cue (F-keys clash with editor shortcuts).
 - **Later:** content-pack music references (areas and dialogues naming cues) once maps have a schema; AudioStreamInteractive or synchronized stems when final music has stems; title, night and overworld cues get wired when those scenes exist.
+
+## Final music from Suno
+
+Decision record: DECISIONS.md D-021.
+
+- **Prompts:** one ready-to-paste Suno style prompt per `mus.*` cue, with target lengths, in Matt's prompt sheet (a Claude doc: https://claude.ai/artifact/V4DnmUaeUNHzWVwyRv7AR5). Instrumental only, no artist or song names in prompts.
+- **Import:** `python tools/audio/import_music.py mus.village=<file> ...`, or drop files named `mus.<cue>.<ext>` into `game/assets/audio/incoming/` (git-ignored) and run it with no arguments. It trims silence, finds a loop of whole 4-bar phrases (at least 16 bars) inside the cue's target length where the music repeats best, makes the seam continuous with a 60 ms equal-power crossfade (no fade-out), cuts stingers to 3 to 8 s ending on the quietest moment, levels to -16 LUFS with a soft ceiling near -1 dBFS, writes OGG Vorbis (q6, 44.1 kHz stereo) to `game/assets/audio/music/`, and updates the cue's `stream` and exact `bpm` in `game/config/audio.json`. `--dry-run` reports without writing. Needs numpy and ffmpeg.
+- **Placeholders** stay in `game/assets/audio/placeholder/`; pointing a cue back at its placeholder undoes an import.
+- **Rights:** Suno's paid plans generally grant ownership and commercial use of songs made while subscribed; free-plan songs are non-commercial. Since September 2026 downloads are capped per month by plan. Matt should check his plan's current terms before release (Suno help: https://help.suno.com/en/articles/2416769, https://help.suno.com/en/articles/13614785).
+- **Recurring theme:** Suno cannot guarantee one motif across separate songs. Options: reuse the title cue through Suno's Cover or Persona features, or have a composer add it later.

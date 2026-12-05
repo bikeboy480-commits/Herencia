@@ -48,11 +48,12 @@ def test_references_resolve():
     assert CONFIG["typing"]["key_cue"] in sfx and CONFIG["typing"]["accent_cue"] in sfx
 
 
-def test_no_unused_placeholder_files():
+def test_no_unreferenced_imported_music():
+    """Imported music (tools/audio/import_music.py) must be in use; placeholders stay as fallbacks."""
     used = {res_path(c["stream"]).resolve() for c in CONFIG["music"].values()}
-    used |= {res_path(p).resolve() for c in CONFIG["sfx"].values() for p in c["streams"]}
-    on_disk = {p.resolve() for p in (ROOT / "game/assets/audio/placeholder").rglob("*.ogg")}
-    assert on_disk == used, sorted(str(p) for p in on_disk ^ used)
+    folder = ROOT / "game/assets/audio/music"
+    on_disk = {p.resolve() for p in folder.rglob("*.ogg")} if folder.is_dir() else set()
+    assert on_disk <= used, sorted(str(p) for p in on_disk - used)
 
 
 def _generator():

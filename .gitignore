@@ -5,6 +5,8 @@ export_presets.cfg
 export/
 build/
 game/content/
+# Raw music waiting for tools/audio/import_music.py
+game/assets/audio/incoming/
 
 # Python
 __pycache__/
