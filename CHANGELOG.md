@@ -26,5 +26,6 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 - Herencia-48 master palette (`art/palette/herencia-48.json`), enforced for sprites and tilesets. Camera clear color #191D27.
 
 ### Changed
+- Pueblo de Pruebas 0.4.0 (C-6): revised es-MX and English scaffolding, added eight draft formulations, and expanded the matcher cases from 16 to 33.
 - Asset paths now use category folders (`assets/sprites/...`, `assets/portraits/...`, `assets/guide/...`, `assets/audio/<type>/...`).
 - `.import` files are committed for `game/`; only pack imports are ignored.

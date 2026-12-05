@@ -1,6 +1,6 @@
 # Pueblo de Pruebas sample pack
 
-`content/pueblo_de_pruebas/` is the first validated pack and the foundation of the testing village. Version 0.2.0. Classification `noncanonical`, visibility `public`: solutions are meant to be known. Excluded from player builds. All Spanish is `draft`.
+`content/pueblo_de_pruebas/` is the first validated pack and the foundation of the testing village. Version 0.4.0. Classification `noncanonical`, visibility `public`: solutions are meant to be known. Excluded from player builds. All Spanish is `draft`.
 
 ## What it exercises
 
@@ -10,8 +10,8 @@
 | Quest | Neighbor errand started by dialogue, completed by a flag, rewards with `grant` IDs |
 | Encounters | `pdp.enc.puente` (mixed: intents, commands, observation-gated calm, escalation, `retirarse` resolving to a `withdrew` outcome). `pdp.enc.claro` (nonverbal: identification by observation only) |
 | Field Guide | Two entries with original, evidence (supporting and contradicting) and revised layers, unlocked independently; one waking-world manifestation |
-| Lexicon | 15 units, 8 intents, 25 formulations, slot templates with agreement data, `si`/`sí` and `tu`/`tú` minimal pairs, negation flags |
-| Match tests | 16 cases: accents, punctuation, slots, unlisted slot values, negation, minimal pairs, candidate restriction, one `unclear` case pending fuzzy matching |
+| Lexicon | 15 units, 8 intents, 33 formulations, slot templates with agreement data, `si`/`sí` and `tu`/`tú` minimal pairs, negation flags |
+| Match tests | 33 cases: accents, punctuation, slots, unlisted slot values, negation, minimal pairs, candidate restriction, and two `unclear` cases exercised in Godot |
 
 ## Known solutions (sandbox only)
 
@@ -22,4 +22,4 @@
 
 ## Not yet covered
 
-Tuning profiles (`default`, `observation`) are names only until the tuning config exists. No art or audio assets yet; those follow the art asset contract.
+Native-speaker verification and physical-device playtesting remain separate acceptance steps.

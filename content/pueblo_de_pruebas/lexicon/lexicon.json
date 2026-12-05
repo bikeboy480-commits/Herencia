@@ -161,7 +161,7 @@
         {
           "id": "pdp.frm.greet_buenos_dias",
           "text": "Buenos días",
-          "formality": "formal",
+          "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
           "difficulty": 1,
@@ -173,7 +173,7 @@
         {
           "id": "pdp.frm.greet_buenas_tardes",
           "text": "Buenas tardes",
-          "formality": "formal",
+          "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
           "difficulty": 1,
@@ -185,6 +185,15 @@
           "formality": "informal",
           "register": "colloquial",
           "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "pdp.frm.greet_buenas_noches",
+          "text": "Buenas noches",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"
         }
@@ -262,6 +271,38 @@
                 },
                 {
                   "text": "agua",
+                  "gender": "f",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pdp.frm.price_a_como",
+          "text": "¿A cómo está {item}?",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "el agua",
                   "gender": "f",
                   "number": "sg",
                   "lexicon": [
@@ -385,9 +426,9 @@
         {
           "id": "pdp.frm.request_me_da",
           "text": "¿Me da {item}, por favor?",
-          "formality": "neutral",
+          "formality": "formal",
           "register": "polite",
-          "usage": "mx_common",
+          "usage": "pan_hispanic",
           "difficulty": 2,
           "review_status": "draft",
           "lexicon": [
@@ -427,6 +468,41 @@
                   "number": "sg",
                   "lexicon": [
                     "pdp.lex.agua"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pdp.frm.request_me_puede_dar",
+          "text": "¿Me puede dar {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.por_favor"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "el pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
+                  ]
+                },
+                {
+                  "text": "un pan",
+                  "gender": "m",
+                  "number": "sg",
+                  "lexicon": [
+                    "pdp.lex.pan"
                   ]
                 }
               ]
@@ -475,6 +551,18 @@
           "lexicon": [
             "pdp.lex.gracias"
           ]
+        },
+        {
+          "id": "pdp.frm.thanks_por_su_ayuda",
+          "text": "Gracias por su ayuda",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.gracias"
+          ]
         }
       ]
     },
@@ -499,7 +587,7 @@
           "id": "pdp.frm.repeat_otra_vez",
           "text": "Otra vez, por favor",
           "formality": "neutral",
-          "register": "neutral",
+          "register": "polite",
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft",
@@ -511,7 +599,7 @@
           "id": "pdp.frm.repeat_despacio",
           "text": "Más despacio, por favor",
           "formality": "neutral",
-          "register": "neutral",
+          "register": "polite",
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft",
@@ -523,6 +611,33 @@
         {
           "id": "pdp.frm.repeat_no_entiendo",
           "text": "No entiendo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "pdp.lex.no",
+            "pdp.lex.entender"
+          ]
+        },
+        {
+          "id": "pdp.frm.repeat_me_repite",
+          "text": "¿Me repite, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.repetir",
+            "pdp.lex.por_favor"
+          ]
+        },
+        {
+          "id": "pdp.frm.repeat_no_entendi",
+          "text": "No entendí",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -570,6 +685,31 @@
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"
+        },
+        {
+          "id": "pdp.frm.reassure_tranquila",
+          "text": "Tranquila",
+          "formality": "informal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.tranquilo"
+          ]
+        },
+        {
+          "id": "pdp.frm.reassure_no_te_preocupes",
+          "text": "No te preocupes",
+          "formality": "informal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "pdp.lex.no"
+          ]
         }
       ]
     },
