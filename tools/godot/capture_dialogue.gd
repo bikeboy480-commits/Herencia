@@ -54,4 +54,10 @@ func _run() -> void:
 	scene.panel.hints_enabled = true
 	scene.panel.input.text = "Buenos dí"
 	await _shot(out, "shop_typing")
+	scene.end_conversation()
+	_talk(scene, "pdp.chr.criatura_a")
+	_press(scene, KEY_E)
+	await _shot(out, "bridge_menu")
+	scene.panel.chosen.emit(0)
+	await _shot(out, "bridge_observation")
 	quit()
