@@ -11,6 +11,7 @@
 ##
 ## Drive it with show_view(runner.view). It emits `advanced`, `chosen(index)` and
 ## `submitted(text)`; the owner calls the runner and passes the next view back.
+## `page_turned`, `cursor_moved` and `typed(ch)` exist for sound and change nothing.
 ## Everything is drawn in _draw except the LineEdit used for typing.
 class_name DialoguePanel
 extends Control
@@ -18,6 +19,10 @@ extends Control
 signal advanced
 signal chosen(index: int)
 signal submitted(text: String)
+signal page_turned
+signal cursor_moved
+## One character added to the reply field (typed or pasted: the last one only).
+signal typed(ch: String)
 
 const PANEL := Rect2i(8, 196, 624, 160)
 const PAD := 10
@@ -89,6 +94,7 @@ func _init() -> void:
 	input.context_menu_enabled = false
 	input.visible = false
 	input.text_submitted.connect(_on_input_submitted)
+	input.text_changed.connect(_on_input_changed)
 	add_child(input)
 	visible = false
 
@@ -120,6 +126,7 @@ func show_view(v: Dictionary) -> bool:
 				reply_rows.append({"option": i, "text": line, "first": first})
 				first = false
 	input.text = ""
+	_last_input = ""
 	visible = true
 	_update_input()
 	queue_redraw()
@@ -159,6 +166,7 @@ func handle_key(event: InputEventKey) -> bool:
 	if not on_last_page():
 		if confirm and not event.echo:
 			page += 1
+			page_turned.emit()
 			_update_input()
 			queue_redraw()
 		return true
@@ -189,7 +197,10 @@ func select(i: int) -> void:
 	var n: int = view.get("options", []).size()
 	if n == 0:
 		return
+	var before := selected
 	selected = clampi(i, 0, n - 1)
+	if selected != before:
+		cursor_moved.emit()
 	var first := -1
 	var last := -1
 	for r in reply_rows.size():
@@ -244,10 +255,21 @@ func _update_input() -> void:
 		input.release_focus()
 
 
+var _last_input := ""
+
+
+func _on_input_changed(text: String) -> void:
+	if text.length() > _last_input.length():
+		var at := clampi(input.caret_column - 1, 0, text.length() - 1)
+		typed.emit(text[at])
+	_last_input = text
+
+
 func _on_input_submitted(text: String) -> void:
 	if text.strip_edges() == "":
 		return
 	input.text = ""
+	_last_input = ""
 	submitted.emit(text)
 
 

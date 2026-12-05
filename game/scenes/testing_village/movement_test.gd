@@ -6,11 +6,18 @@
 ## Controls: arrows or WASD move, E talks and continues, Up/Down pick a reply, Enter says a
 ## typed reply, Esc leaves a conversation (or quits), F1 toggles hints, F4 resets the
 ## village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
-## window to 1x/2x/3x.
+## window to 1x/2x/3x. M and N step the music and SFX volume, J steps through the music cues.
+## Sound: AudioDirector plays placeholder cues from config/audio.json (D-020).
 extends Node2D
 
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 const TALK_RANGE := 64.0
+## Area ID for the music (contexts.areas in config/audio.json).
+const AREA_ID := "testing_village"
+## Ground tiles -> footstep surface names (footsteps in config/audio.json).
+const SURFACES := {Vector2i(0, 0): "grass", Vector2i(1, 0): "path"}
+## Walk sheet columns where a foot lands (art contract: step A and step B).
+const STEP_COLUMNS := [1, 2]
 ## Who stands where. Map placement has no content schema yet (characters carry no position),
 ## so the sandbox scene owns it. Letters match LAYOUT. Tint tells placeholder sheets apart
 ## until the characters have sprites.
@@ -67,6 +74,12 @@ var encounter_runner: EncounterRunner
 ## The runner the panel is showing: `runner` or `encounter_runner`.
 var active: RefCounted
 var talking_to: PlayerController
+var audio: AudioDirector
+var _last_step_index := -1
+var _last_coins := 0
+var _enc_sounded := false
+## Music of the dialogue in progress, to return to after an encounter it hands over to.
+var _dialogue_music := ""
 var _notice := ""
 var _notice_until := 0
 
@@ -86,6 +99,9 @@ func _ready() -> void:
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
+	audio = AudioDirector.new()
+	add_child(audio)
+	audio.set_area(AREA_ID)
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -128,9 +144,16 @@ func _ready() -> void:
 	ui.layer = 10
 	add_child(ui)
 	panel = DialoguePanel.new()
-	panel.advanced.connect(func(): _show(active.advance()))
-	panel.chosen.connect(func(i: int): _show(active.choose(i)))
-	panel.submitted.connect(func(t: String): _show(active.submit(t)))
+	panel.advanced.connect(func():
+		audio.play_sfx("sfx.ui.confirm")
+		_show(active.advance()))
+	panel.chosen.connect(func(i: int):
+		audio.play_sfx("sfx.ui.confirm")
+		_show(active.choose(i)))
+	panel.submitted.connect(_on_submitted)
+	panel.page_turned.connect(func(): audio.play_sfx("sfx.ui.cursor"))
+	panel.cursor_moved.connect(func(): audio.play_sfx("sfx.ui.cursor"))
+	panel.typed.connect(func(ch: String): audio.play_typing(ch))
 	ui.add_child(panel)
 
 	var dbg := CanvasLayer.new()
@@ -146,11 +169,18 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_footsteps()
+	var coins := int(state.counters.get("pdp.ctr.coins", 0))
+	if coins > _last_coins:
+		audio.play_sfx("sfx.coin")
+	_last_coins = coins
 	if hud.visible:
 		var src := "placeholder" if player.sprite_def.is_placeholder else registry.pack_of(PLAYER_SPRITE)
 		hud.text = "%s [%s]  pos %d,%d  %s col %d  smooth %s  %d fps\nArrows/WASD move  E talk  F2 smooth  F3 hide  1/2/3 scale" % [
 			PLAYER_SPRITE, src, roundi(player.position.x), roundi(player.position.y), player.facing,
 			player.current_column(), "on" if camera.smoothing_speed > 0 else "off", Engine.get_frames_per_second()]
+		hud.text += "\nM music %d%%  N sfx %d%%  J cue: %s" % [roundi(audio.volumes.get("music", 0) * 100),
+			roundi(audio.volumes.get("sfx", 0) * 100), audio.current_cue if audio.current_cue != "" else audio.stinger_cue]
 		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s  puente %s  claro %s" % [
 			"on" if panel.hints_enabled else "off", int(state.counters.get("pdp.ctr.coins", 0)),
 			state.quest_status("pdp.qst.pan"), _match_summary(),
@@ -201,7 +231,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_notice("Hints %s" % ("on" if panel.hints_enabled else "off"), 2000)
 		KEY_F4:
 			state.reset()
+			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
+		KEY_M:
+			_set_notice("Music volume %d%%" % roundi(audio.cycle_volume("music") * 100), 2000)
+		KEY_N:
+			_set_notice("SFX volume %d%%" % roundi(audio.cycle_volume("sfx") * 100), 2000)
+		KEY_J:
+			var cue := audio.jukebox_next()
+			_set_notice("Music: %s" % (cue if cue != "" else "follow the scene"), 2000)
 		KEY_1, KEY_2, KEY_3:
 			set_window_scale(event.physical_keycode - KEY_0)
 		KEY_KP_1, KEY_KP_2, KEY_KP_3:
@@ -260,8 +298,11 @@ func toggle_conversation() -> Dictionary:
 	player.face_toward(nearest.global_position)
 	nearest.face_toward(player.global_position)
 	talking_to = nearest
+	audio.play_sfx("sfx.ui.confirm")
 	if runner.can_start(dialogue_id):
 		active = runner
+		_dialogue_music = audio.dialogue_cue(dialogue_id)
+		audio.set_override(_dialogue_music)
 		_show(runner.start(dialogue_id))
 	else:
 		active = encounter_runner
@@ -278,8 +319,49 @@ func _show(v: Dictionary) -> void:
 	if v.get("kind") == "end" and active == encounter_runner and runner.view.get("kind") == "encounter":
 		active = runner
 		v = runner.resume()
+	_encounter_sounds()
 	if not panel.show_view(v):
 		end_conversation()
+
+
+func _on_submitted(text: String) -> void:
+	var r: RefCounted = active
+	var v: Dictionary = r.submit(text)
+	match str(r.last_match.get("result", "")):
+		"intent": audio.play_sfx("sfx.answer.correct")
+		"unclear": audio.play_sfx("sfx.answer.unclear")
+		"": pass
+		_: audio.play_sfx("sfx.answer.wrong")
+	_show(v)
+
+
+## Encounter music while one runs; a victory or failure stinger as soon as its outcome is
+## decided, then the dialogue that handed over (or the area) gets the music back.
+func _encounter_sounds() -> void:
+	if encounter_runner.is_active() and encounter_runner.outcome == "" and not _enc_sounded:
+		_enc_sounded = true
+		audio.play_sfx("sfx.encounter.start")
+		audio.set_override(audio.context_cue("encounter"))
+	elif _enc_sounded and encounter_runner.outcome != "":
+		_enc_sounded = false
+		var result: Dictionary = {}
+		for oc in encounter_runner.enc.get("outcomes", []):
+			if oc.get("id") == encounter_runner.outcome:
+				result = oc.get("result", {})
+		audio.set_override(_dialogue_music if runner.is_active() else "")
+		audio.play_stinger(audio.stinger_for_result(result))
+
+
+## One footstep each time the walk cycle lands on a step frame.
+func _footsteps() -> void:
+	var anim := player.animator
+	if not anim.walking:
+		_last_step_index = -1
+		return
+	if anim.index != _last_step_index and int(anim.sequence[anim.index]) in STEP_COLUMNS:
+		var cell := builder.ground.local_to_map(builder.ground.to_local(player.global_position))
+		audio.play_footstep(SURFACES.get(builder.ground.get_cell_atlas_coords(cell), "default"))
+	_last_step_index = anim.index
 
 
 func end_conversation() -> void:
@@ -287,6 +369,10 @@ func end_conversation() -> void:
 		encounter_runner.abort()
 	if runner.is_active():
 		runner.abort()
+	if panel.is_open():
+		audio.play_sfx("sfx.ui.cancel")
+	_enc_sounded = false
+	audio.set_override("")
 	panel.close()
 	camera.end_conversation()
 	player.controllable = true

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "crossfade_s": 1.2,
+  "stinger_duck_s": 0.15,
+  "resume_window_s": 90,
+  "default_volumes": {
+    "master": 0.8,
+    "music": 0.7,
+    "sfx": 0.8
+  },
+  "music": {
+    "mus.title": {"stream": "res://assets/audio/placeholder/music/title.ogg", "volume_db": -2, "bpm": 76},
+    "mus.village": {"stream": "res://assets/audio/placeholder/music/village.ogg", "volume_db": -3, "bpm": 100},
+    "mus.overworld": {"stream": "res://assets/audio/placeholder/music/overworld.ogg", "volume_db": -3, "bpm": 112},
+    "mus.shop": {"stream": "res://assets/audio/placeholder/music/shop.ogg", "volume_db": -4, "bpm": 96},
+    "mus.conversation": {"stream": "res://assets/audio/placeholder/music/conversation.ogg", "volume_db": -7, "bpm": 84},
+    "mus.encounter": {"stream": "res://assets/audio/placeholder/music/encounter.ogg", "volume_db": -4, "bpm": 152},
+    "mus.night": {"stream": "res://assets/audio/placeholder/music/night.ogg", "volume_db": -4, "bpm": 68},
+    "mus.victory": {"stream": "res://assets/audio/placeholder/music/victory.ogg", "volume_db": -3, "bpm": 126, "stinger": true},
+    "mus.failure": {"stream": "res://assets/audio/placeholder/music/failure.ogg", "volume_db": -4, "bpm": 70, "stinger": true}
+  },
+  "sfx": {
+    "sfx.step.dirt": {"streams": [
+      "res://assets/audio/placeholder/sfx/step_dirt_0.ogg",
+      "res://assets/audio/placeholder/sfx/step_dirt_1.ogg",
+      "res://assets/audio/placeholder/sfx/step_dirt_2.ogg"
+    ], "volume_db": -16, "pitch_jitter": 0.05},
+    "sfx.step.stone": {"streams": [
+      "res://assets/audio/placeholder/sfx/step_stone_0.ogg",
+      "res://assets/audio/placeholder/sfx/step_stone_1.ogg",
+      "res://assets/audio/placeholder/sfx/step_stone_2.ogg"
+    ], "volume_db": -16, "pitch_jitter": 0.05},
+    "sfx.ui.cursor": {"streams": ["res://assets/audio/placeholder/sfx/ui_cursor.ogg"], "volume_db": -14},
+    "sfx.ui.confirm": {"streams": ["res://assets/audio/placeholder/sfx/ui_confirm.ogg"], "volume_db": -10},
+    "sfx.ui.cancel": {"streams": ["res://assets/audio/placeholder/sfx/ui_cancel.ogg"], "volume_db": -10},
+    "sfx.type.key": {"streams": ["res://assets/audio/placeholder/sfx/type_key.ogg"], "volume_db": -17},
+    "sfx.type.accent": {"streams": ["res://assets/audio/placeholder/sfx/type_accent.ogg"], "volume_db": -15},
+    "sfx.answer.correct": {"streams": ["res://assets/audio/placeholder/sfx/answer_correct.ogg"], "volume_db": -6},
+    "sfx.answer.wrong": {"streams": ["res://assets/audio/placeholder/sfx/answer_wrong.ogg"], "volume_db": -6},
+    "sfx.answer.unclear": {"streams": ["res://assets/audio/placeholder/sfx/answer_unclear.ogg"], "volume_db": -8},
+    "sfx.coin": {"streams": ["res://assets/audio/placeholder/sfx/coin.ogg"], "volume_db": -8},
+    "sfx.encounter.start": {"streams": ["res://assets/audio/placeholder/sfx/encounter_start.ogg"], "volume_db": -6},
+    "sfx.hit": {"streams": ["res://assets/audio/placeholder/sfx/hit.ogg"], "volume_db": -8},
+    "sfx.door": {"streams": ["res://assets/audio/placeholder/sfx/door.ogg"], "volume_db": -8}
+  },
+  "contexts": {
+    "areas": {
+      "testing_village": "mus.village"
+    },
+    "conversation": "mus.conversation",
+    "dialogues": {
+      "pdp.dlg.tienda": "mus.shop"
+    },
+    "encounter": "mus.encounter",
+    "victory": "mus.victory",
+    "failure": "mus.failure",
+    "victory_when": {
+      "objective": "achieved"
+    }
+  },
+  "footsteps": {
+    "grass": "sfx.step.dirt",
+    "path": "sfx.step.stone",
+    "default": "sfx.step.dirt"
+  },
+  "typing": {
+    "key_cue": "sfx.type.key",
+    "accent_cue": "sfx.type.accent",
+    "accented": "áéíóúüñÁÉÍÓÚÜÑ¿¡",
+    "scale_semitones": [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
+  }
+}
