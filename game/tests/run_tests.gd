@@ -18,6 +18,7 @@ const TEST_FILES := [
 	"res://tests/test_dialogue_runner.gd",
 	"res://tests/test_dialogue_panel.gd",
 	"res://tests/test_encounter_runner.gd",
+	"res://tests/test_audio_director.gd",
 ]
 
 
@@ -47,5 +48,9 @@ func _run() -> void:
 				printerr("FAIL %s::%s: %s" % [path.get_file(), name, result])
 			else:
 				passed += 1
+	# Let freed scenes leave the tree so audio playbacks are released before exit.
+	for i in 3:
+		await process_frame
+	await create_timer(0.3).timeout
 	print("godot tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed or passed == 0 else 0)
