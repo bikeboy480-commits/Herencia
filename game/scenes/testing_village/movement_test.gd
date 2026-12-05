@@ -1,5 +1,5 @@
 ## Testing village sandbox (noncanonical, development only).
-## Walk the protagonist around a placeholder map and talk to the Pueblo de Pruebas cast:
+## Walk the protagonist around the testing village map (pack tileset) and talk to the Pueblo de Pruebas cast:
 ## E near a character frames the conversation (docs/framing.md) and plays its dialogue
 ## through DialogueRunner and DialoguePanel. Typed replies are matched to authored intents.
 ## The two test creatures start encounters (EncounterRunner) in the same panel.
@@ -8,19 +8,21 @@
 ## village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
 ## window to 1x/2x/3x. M and N step the music and SFX volume, J steps through the music cues.
 ## Sound: AudioDirector plays placeholder cues from config/audio.json (D-020).
+## Touch (phones; D-022): floating stick on the left, "Hablar" button, tap a character to
+## talk, tap the panel to read and reply, menu button top right, Android back leaves a
+## conversation or opens the menu. Tab opens the menu on desktop.
 extends Node2D
 
 const PLAYER_SPRITE := "coreart.spr.protagonist"
+const TILESET := "pdp.ts.village"
 const TALK_RANGE := 64.0
 ## Area ID for the music (contexts.areas in config/audio.json).
 const AREA_ID := "testing_village"
-## Ground tiles -> footstep surface names (footsteps in config/audio.json).
-const SURFACES := {Vector2i(0, 0): "grass", Vector2i(1, 0): "path"}
 ## Walk sheet columns where a foot lands (art contract: step A and step B).
 const STEP_COLUMNS := [1, 2]
 ## Who stands where. Map placement has no content schema yet (characters carry no position),
 ## so the sandbox scene owns it. Letters match LAYOUT. Tint tells placeholder sheets apart
-## until the characters have sprites.
+## when a character's sprite is missing (real sprites draw untinted).
 const CAST := {
 	"V": {"character": "pdp.chr.vendedora", "dialogue": "pdp.dlg.tienda", "tint": Color("#ffc8b4"), "facing": "down"},
 	"C": {"character": "pdp.chr.vecino", "dialogue": "pdp.dlg.vecino", "tint": Color("#b4c8ff"), "facing": "left"},
@@ -30,35 +32,37 @@ const CAST := {
 }
 const LAYOUT := [
 	"########################################",
-	"#...................#..................#",
-	"#...................#..................#",
-	"#...................#...........#####..#",
-	"#....T..............#...........#......#",
-	"#.............G.....#...........#......#",
-	"#...........T.......#.....A.....#......#",
-	"#...................#...........#......#",
-	"#...................O..............T...#",
-	"#.,,,,,,,,,,,,,,,,,.#..................#",
-	"#...P.....,....T....#..................#",
-	"#.....V...,.........#..................#",
-	"#.........,.........#...###########....#",
-	"#.........,.........#..................#",
-	"#.......TT,.........#...###########....#",
-	"#.........,.........#..................#",
-	"#.........,.........#......C...........#",
-	"#.........,.........#..................#",
-	"#.........,...................T........#",
-	"#.........,.........#..................#",
-	"#...................#.....T...B........#",
-	"#...................#..................#",
-	"#...................#..................#",
-	"#...................#..................#",
-	"#...................#..................#",
+	"#..................##..................#",
+	"#..................##..................#",
+	"#....T.............##..........###.....#",
+	"#..........T.......##.........#####....#",
+	"#.............G....##..........###.....#",
+	"#..................##.....A............#",
+	"#....T.....................T...........#",
+	"#..,,,,,,,,,,,,,........O..............#",
+	"#..........,...........................#",
+	"#...P......,....T..##..................#",
+	"#.....V....,.......##.........T........#",
+	"#..........,.......##..................#",
+	"#.......TT.,.......##..................#",
+	"#..........,.......##..................#",
+	"#..........,.........................T.#",
+	"#..........,...........................#",
+	"#..........,.................C.........#",
+	"#..................##..........T.......#",
+	"#..................##..................#",
+	"#..................##.....T...B........#",
+	"#...........T......##.............###..#",
+	"#..................##............####..#",
+	"#....T.............##..................#",
+	"#..................##..................#",
 	"########################################",
 ]
 
 ## Extra content roots, mainly for tests. Empty uses ContentRegistry.default_roots().
 var content_roots: PackedStringArray = []
+## Interface settings file. Empty: defaults only, nothing saved (tests and captures).
+var settings_path := UiSettings.PATH
 var registry: ContentRegistry
 var builder: GridMapBuilder
 var player: PlayerController
@@ -82,10 +86,14 @@ var _enc_sounded := false
 var _dialogue_music := ""
 var _notice := ""
 var _notice_until := 0
+var settings: UiSettings
+var touch: TouchControls
+var menu: PauseMenu
 
 
 func _ready() -> void:
 	PlayerController.ensure_input_actions()
+	settings = UiSettings.new().load_file(settings_path)
 	registry = ContentRegistry.new()
 	registry.load_roots(content_roots if not content_roots.is_empty() else ContentRegistry.default_roots())
 	print(registry.summary())
@@ -95,7 +103,10 @@ func _ready() -> void:
 	var movement := Tuning.load_section("movement")
 
 	builder = GridMapBuilder.new()
-	add_child(builder.build(PackedStringArray(LAYOUT), "".join(CAST.keys())))
+	var ts := registry.get_tileset(TILESET)
+	if ts == null:
+		push_warning("%s not loaded; using placeholder terrain." % TILESET)
+	add_child(builder.build(PackedStringArray(LAYOUT), "".join(CAST.keys()), ts))
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
@@ -117,7 +128,8 @@ func _ready() -> void:
 		var npc := PlayerController.new()
 		npc.name = str(entry["character"]).get_slice(".", 2).capitalize()
 		npc.setup(registry.get_sprite_or_placeholder(str(cdef.get("sprite", ""))), movement)
-		npc.sprite.modulate = entry["tint"]
+		if npc.sprite_def.is_placeholder:
+			npc.sprite.modulate = entry["tint"]
 		npc.controllable = false
 		npc.collision_layer = 2
 		npc.collision_mask = 0
@@ -154,7 +166,20 @@ func _ready() -> void:
 	panel.page_turned.connect(func(): audio.play_sfx("sfx.ui.cursor"))
 	panel.cursor_moved.connect(func(): audio.play_sfx("sfx.ui.cursor"))
 	panel.typed.connect(func(ch: String): audio.play_typing(ch))
+	panel.exit_requested.connect(end_conversation)
+	panel.hints_toggled.connect(func(on: bool): settings.set_flag("hints", on))
+	touch = TouchControls.new()
+	touch.interact_pressed.connect(func(): toggle_conversation())
+	touch.menu_pressed.connect(open_menu)
+	touch.world_tapped.connect(_on_world_tapped)
+	ui.add_child(touch)
 	ui.add_child(panel)
+	menu = PauseMenu.new()
+	menu.activated.connect(_on_menu)
+	var menu_layer := CanvasLayer.new()
+	menu_layer.layer = 20
+	add_child(menu_layer)
+	menu_layer.add_child(menu)
 
 	var dbg := CanvasLayer.new()
 	dbg.layer = 100
@@ -166,10 +191,29 @@ func _ready() -> void:
 	hud.add_theme_color_override("font_outline_color", Color("#191d27"))
 	hud.add_theme_constant_override("outline_size", 2)
 	dbg.add_child(hud)
+	apply_settings()
+
+
+## Applies saved interface settings to the panel, touch controls and debug overlay.
+func apply_settings() -> void:
+	panel.touch_mode = settings.get_flag("touch_controls") or OS.has_feature("mobile")
+	panel.set_large_text(settings.get_flag("large_text"))
+	panel.hints_enabled = settings.get_flag("hints")
+	panel.set_no_autocorrect(settings.get_flag("no_autocorrect"))
+	panel.queue_redraw()
+	touch.show_controls = settings.get_flag("touch_controls")
+	touch.queue_redraw()
+	hud.visible = settings.get_flag("debug")
 
 
 func _process(_delta: float) -> void:
 	_footsteps()
+	touch.safe = ScreenMetrics.safe_view_rect()
+	_sync_touch()
+	var in_range := nearest_in_range() != null
+	if in_range != touch.talk_ready:
+		touch.talk_ready = in_range
+		touch.queue_redraw()
 	var coins := int(state.counters.get("pdp.ctr.coins", 0))
 	if coins > _last_coins:
 		audio.play_sfx("sfx.coin")
@@ -197,7 +241,12 @@ func _match_summary() -> String:
 
 
 ## Esc and F1 work even while the reply field has focus, so they are read before the GUI.
+## The menu takes keys first while it is open.
 func _input(event: InputEvent) -> void:
+	if menu.visible and event is InputEventKey:
+		if menu.handle_key(event):
+			get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo) or not panel.is_open():
 		return
 	match event.physical_keycode:
@@ -206,11 +255,16 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		KEY_F1:
 			panel.hints_enabled = not panel.hints_enabled
+			settings.set_flag("hints", panel.hints_enabled)
 			panel.queue_redraw()
 			get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		if route_touch(event):
+			get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey and event.pressed):
 		return
 	if panel.is_open():
@@ -226,9 +280,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera.smoothing_speed = 0.0 if camera.smoothing_speed > 0 else 8.0
 		KEY_F3:
 			hud.visible = not hud.visible
+			settings.set_flag("debug", hud.visible)
 		KEY_F1:
 			panel.hints_enabled = not panel.hints_enabled
+			settings.set_flag("hints", panel.hints_enabled)
 			_set_notice("Hints %s" % ("on" if panel.hints_enabled else "off"), 2000)
+		KEY_TAB:
+			open_menu()
 		KEY_F4:
 			state.reset()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
@@ -277,11 +335,7 @@ func toggle_conversation() -> Dictionary:
 	if panel.is_open() or camera.is_holding():
 		end_conversation()
 		return {}
-	var nearest: PlayerController = null
-	for n in npcs:
-		if n.position.distance_to(player.position) <= TALK_RANGE and (nearest == null
-				or n.position.distance_to(player.position) < nearest.position.distance_to(player.position)):
-			nearest = n
+	var nearest := nearest_in_range()
 	if nearest == null:
 		return {}
 	var entry: Dictionary = cast_of.get(nearest, {})
@@ -307,6 +361,7 @@ func toggle_conversation() -> Dictionary:
 	else:
 		active = encounter_runner
 		_show(encounter_runner.start(encounter_id))
+	_sync_touch()
 	return r
 
 
@@ -359,9 +414,108 @@ func _footsteps() -> void:
 		_last_step_index = -1
 		return
 	if anim.index != _last_step_index and int(anim.sequence[anim.index]) in STEP_COLUMNS:
-		var cell := builder.ground.local_to_map(builder.ground.to_local(player.global_position))
-		audio.play_footstep(SURFACES.get(builder.ground.get_cell_atlas_coords(cell), "default"))
+		audio.play_footstep(builder.surface_at(builder.cell_of(player.global_position)))
 	_last_step_index = anim.index
+
+
+func _sync_touch() -> void:
+	touch.set_active(not panel.is_open() and not menu.visible and not camera.is_holding())
+
+
+## The closest cast member within TALK_RANGE of the player, or null.
+func nearest_in_range() -> PlayerController:
+	var nearest: PlayerController = null
+	for n in npcs:
+		if n.position.distance_to(player.position) <= TALK_RANGE and (nearest == null
+				or n.position.distance_to(player.position) < nearest.position.distance_to(player.position)):
+			nearest = n
+	return nearest
+
+
+## Touch routing: menu first, then the dialogue panel, then the field controls.
+func route_touch(event: InputEvent) -> bool:
+	if menu.visible:
+		return menu.handle_touch(event)
+	if panel.is_open() and panel.handle_touch(event):
+		return true
+	return touch.handle_touch(event)
+
+
+## A tap on a character (its 48x64 frame) talks to it when it is in range.
+func _on_world_tapped(pos: Vector2) -> void:
+	var world := get_viewport().get_canvas_transform().affine_inverse() * pos
+	for n in npcs:
+		if Rect2(n.global_position - Vector2(24, 60), Vector2(48, 64)).has_point(world):
+			if n == nearest_in_range():
+				toggle_conversation()
+			else:
+				_set_notice("Acércate para hablar", 1500)
+			return
+
+
+func open_menu() -> void:
+	if menu.visible:
+		menu.close()
+		return
+	_refresh_menu()
+	menu.open()
+	_sync_touch()
+	audio.play_sfx("sfx.ui.confirm")
+
+
+func _refresh_menu() -> void:
+	var yes := func(k: String) -> String: return "sí" if settings.get_flag(k) else "no"
+	menu.labels = {
+		"hints": "Pistas: %s" % yes.call("hints"),
+		"large_text": "Letra grande: %s" % yes.call("large_text"),
+		"no_autocorrect": "Autocorrección del teclado: %s" % ("no" if settings.get_flag("no_autocorrect") else "sí"),
+		"music": "Música: %d%%" % roundi(audio.volumes.get("music", 0) * 100),
+		"sfx": "Efectos: %d%%" % roundi(audio.volumes.get("sfx", 0) * 100),
+		"touch_controls": "Controles táctiles: %s" % yes.call("touch_controls"),
+		"debug": "Datos de prueba: %s" % yes.call("debug"),
+		"reset": "Reiniciar el pueblo",
+		"close": "Volver",
+	}
+	menu.info = "%s\nHerencia %s, Pueblo de Pruebas (no canónico)" % [ScreenMetrics.report(),
+		ProjectSettings.get_setting("application/config/version", "dev")]
+	menu.queue_redraw()
+
+
+func _on_menu(id: String) -> void:
+	audio.play_sfx("sfx.ui.confirm")
+	match id:
+		"hints", "large_text", "touch_controls", "debug":
+			settings.set_flag(id, not settings.get_flag(id))
+			apply_settings()
+		"no_autocorrect":
+			settings.set_flag(id, not settings.get_flag(id))
+			apply_settings()
+		"music", "sfx":
+			audio.cycle_volume(id)
+		"reset":
+			end_conversation()
+			state.reset()
+			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
+			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
+			menu.close()
+			return
+		"close":
+			menu.close()
+			return
+	_refresh_menu()
+
+
+## Android back: leaves a conversation, closes the menu, or opens it.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if menu != null and menu.visible:
+			menu.close()
+		elif panel != null and panel.is_open():
+			end_conversation()
+		elif menu != null:
+			open_menu()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and touch != null:
+		touch.release_all()
 
 
 func end_conversation() -> void:
@@ -376,6 +530,7 @@ func end_conversation() -> void:
 	panel.close()
 	camera.end_conversation()
 	player.controllable = true
+	_sync_touch()
 	if talking_to != null:
 		var entry: Dictionary = cast_of.get(talking_to, {})
 		talking_to.facing = entry.get("facing", "down")

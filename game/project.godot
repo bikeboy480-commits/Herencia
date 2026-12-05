@@ -11,8 +11,11 @@ config_version=5
 [application]
 
 config/name="Herencia"
+config/version="0.1.0"
 run/main_scene="res://scenes/testing_village/movement_test.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7")
+config/icon="res://assets/icon/icon.png"
 
 [display]
 
@@ -22,6 +25,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [importer_defaults]
 
@@ -34,9 +38,15 @@ texture={
 "process/size_limit": 0
 }
 
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.09803922, 0.11372549, 0.15294118, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

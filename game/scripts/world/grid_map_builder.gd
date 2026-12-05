@@ -1,17 +1,20 @@
-## Builds a noncanonical test map from an ASCII layout with placeholder art.
-## Used by the testing village movement scene and by headless tests. Real maps will use
-## TileSets built from `tilesets` documents (AC-ART-08); this builder only stands in for them.
+## Builds a noncanonical test map from an ASCII layout. Used by the testing village scene
+## and by headless tests.
+## - With a PackTileset (the pack `tilesets` art, AC-ART-08): corner16 terrain from the
+##   layout, animated water, decals, tileset trees and the overhead canopy.
+## - Without one: generated placeholder art (headless movement tests use this).
 ##
 ## Node tree (docs/art-asset-contract.md section 5):
 ##   <root>
-##     Ground    TileMapLayer, z -20, walls carry collision on physics layer 1 (world)
-##     Objects   Node2D, y-sorted, z 0: trees, characters
-##     Overhead  Node2D, z 20: pieces that always cover characters
+##     Ground        TileMapLayer, z -20, solid cells carry collision on physics layer 1 (world)
+##     GroundDetail  TileMapLayer, z -10, decals (tileset maps only)
+##     Objects       Node2D, y-sorted, z 0: trees, characters
+##     Overhead      Node2D, z 20: pieces that always cover characters
 ##
 ## Legend:
-##   #  wall (solid)          .  grass         ,  dirt path
-##   T  1x2 tree: base collision 16x24 at the bottom of the cell, canopy on the cell above
-##   O  arch: walkable cell with an Overhead piece covering it and the cell above
+##   #  solid: wall (placeholder) or water (tileset)     .  grass     ,  dirt path
+##   T  1x2 tree: base collision at the bottom of the cell, crown on the cell above
+##   O  walkable cell with an Overhead piece (arch, or the tileset canopy) over it
 ##   N  NPC spot (static character, footprint collision)
 ##   P  player start
 ##   Any letter passed in `spot_letters` records a named spot (feet position) in `spots`,
@@ -28,6 +31,7 @@ const TREE_COLLISION := Rect2i(8, 40, 16, 24)
 
 var root: Node2D
 var ground: TileMapLayer
+var ground_detail: TileMapLayer
 var objects: Node2D
 var overhead: Node2D
 var size_cells := Vector2i.ZERO
@@ -37,16 +41,30 @@ var npc_spots: Array[Vector2] = []
 var spots: Dictionary = {}
 var trees: Array[Node2D] = []
 var arches: Array[Node2D] = []
+var tileset: PackTileset
+var layout_rows: PackedStringArray = []
+## Cells whose corners touch both water and dirt (drawn as water over grass). Layouts keep
+## dirt and water a cell apart, so this stays 0.
+var terrain_conflicts := 0
+## Decal tile id -> count placed.
+var decals: Dictionary = {}
 
 
-func build(layout: PackedStringArray, spot_letters: String = "") -> Node2D:
+func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: PackTileset = null) -> Node2D:
+	tileset = pack_tileset
+	layout_rows = layout
 	root = Node2D.new()
 	root.name = "Map"
 	ground = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.z_index = -20
-	ground.tile_set = _make_tileset()
+	ground.tile_set = tileset.tile_set if tileset != null else _make_tileset()
 	root.add_child(ground)
+	ground_detail = TileMapLayer.new()
+	ground_detail.name = "GroundDetail"
+	ground_detail.z_index = -10
+	ground_detail.tile_set = ground.tile_set
+	root.add_child(ground_detail)
 	objects = Node2D.new()
 	objects.name = "Objects"
 	objects.y_sort_enabled = true
@@ -63,7 +81,8 @@ func build(layout: PackedStringArray, spot_letters: String = "") -> Node2D:
 		for x in row.length():
 			var c := Vector2i(x, y)
 			var ch := row[x]
-			ground.set_cell(c, 0, WALL if ch == "#" else (DIRT if ch == "," else GRASS))
+			if tileset == null:
+				ground.set_cell(c, 0, WALL if ch == "#" else (DIRT if ch == "," else GRASS))
 			var feet := Vector2(x * TILE + TILE / 2, (y + 1) * TILE - 6)
 			match ch:
 				"T":
@@ -77,7 +96,116 @@ func build(layout: PackedStringArray, spot_letters: String = "") -> Node2D:
 				_:
 					if ch in spot_letters:
 						spots[ch] = feet
+	if tileset != null:
+		_paint_terrain()
+		_scatter_decals()
 	return root
+
+
+func char_at(c: Vector2i) -> String:
+	if c.y < 0 or c.y >= layout_rows.size() or c.x < 0 or c.x >= layout_rows[c.y].length():
+		return ""
+	return layout_rows[c.y][c.x]
+
+
+func is_solid(c: Vector2i) -> bool:
+	return char_at(c) == "#"
+
+
+## Footstep surface of a cell: "path" on dirt, "grass" elsewhere.
+func surface_at(c: Vector2i) -> String:
+	return "path" if char_at(c) == "," else "grass"
+
+
+func cell_of(world_pos: Vector2) -> Vector2i:
+	return ground.local_to_map(ground.to_local(world_pos))
+
+
+## Terrain of a layout cell for the corner16 painter. Cells outside the map copy the nearest
+## edge cell, so the border paints without a ring of extra cells.
+func terrain_at(c: Vector2i) -> String:
+	var cc := Vector2i(clampi(c.x, 0, size_cells.x - 1), clampi(c.y, 0, size_cells.y - 1))
+	match char_at(cc):
+		"#": return "water"
+		",": return "dirt"
+	return "grass"
+
+
+## A grid vertex shows the upper terrain when any of its four cells has it; water wins.
+func vertex_terrain(v: Vector2i) -> String:
+	var found := "grass"
+	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		var t := terrain_at(v + d)
+		if t == "water":
+			return "water"
+		if t == "dirt":
+			found = "dirt"
+	return found
+
+
+## The corner16 block and mask for a cell: {upper, mask, conflict}.
+func corner_mask(c: Vector2i) -> Dictionary:
+	var corners := [vertex_terrain(c), vertex_terrain(c + Vector2i(1, 0)),
+		vertex_terrain(c + Vector2i(0, 1)), vertex_terrain(c + Vector2i(1, 1))]
+	var upper := "water" if "water" in corners else ("dirt" if "dirt" in corners else "")
+	var mask := 0
+	for i in 4:
+		if corners[i] == upper:
+			mask |= 1 << i
+	return {"upper": upper, "mask": mask, "conflict": upper == "water" and "dirt" in corners}
+
+
+func _paint_terrain() -> void:
+	for y in size_cells.y:
+		for x in size_cells.x:
+			var c := Vector2i(x, y)
+			var m := corner_mask(c)
+			if m["conflict"]:
+				terrain_conflicts += 1
+			var coords: Vector2i
+			if m["upper"] == "" or m["mask"] == 0:
+				coords = _full("grass", Vector2i.ZERO)
+			else:
+				var block := tileset.block_for("grass", str(m["upper"]))
+				coords = tileset.block_coords(block, int(m["mask"]))
+				if m["mask"] == 15:
+					coords = _full(str(m["upper"]), coords)
+			ground.set_cell(c, PackTileset.SOURCE, coords)
+
+
+func _full(terrain: String, fallback: Vector2i) -> Vector2i:
+	var t := tileset.full_tile(terrain)
+	return tileset.tile_coords(str(t["id"])) if not t.is_empty() else fallback
+
+
+## Deterministic decals on the GroundDetail layer: flowers and tufts on open grass, stones on
+## the path, reeds on shorelines. Never on spots, trees or overhead cells.
+func _scatter_decals() -> void:
+	var by_id := {}
+	for k in tileset.ids_on_layer("ground_detail"):
+		by_id[k] = tileset.tile_coords(k)
+	for y in size_cells.y:
+		for x in size_cells.x:
+			var c := Vector2i(x, y)
+			var ch := char_at(c)
+			if not ch in [".", ","]:
+				continue
+			var m := corner_mask(c)
+			var roll := _hash(c) % 100
+			var pick := ""
+			if m["upper"] == "water":
+				pick = "reeds" if roll < 30 else ""
+			elif ch == "," and m["mask"] == 15:
+				pick = "trail_stones" if roll < 12 else ""
+			elif m["mask"] == 0:
+				pick = "wildflowers" if roll < 5 else ("tuft" if roll < 11 else "")
+			if pick != "" and by_id.has(pick):
+				ground_detail.set_cell(c, PackTileset.SOURCE, by_id[pick])
+				decals[pick] = int(decals.get(pick, 0)) + 1
+
+
+static func _hash(c: Vector2i) -> int:
+	return absi((c.x * 73856093) ^ (c.y * 19349663) ^ 0x5bd1e995) / 7
 
 
 ## Map rectangle in pixels, for the camera.
@@ -124,6 +252,25 @@ func _add_tree(c: Vector2i) -> Node2D:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	body.position = Vector2(c.x * TILE, (c.y + 1) * TILE)
+	var objs := tileset.ids_on_layer("objects") if tileset != null else PackedStringArray()
+	if not objs.is_empty():
+		var tid := objs[0]
+		var r := tileset.region(tid)
+		var tspr := Sprite2D.new()
+		tspr.name = "Sprite"
+		tspr.centered = false
+		tspr.texture = tileset.atlas_texture(tid)
+		tspr.offset = Vector2(0, -r.size.y)
+		body.add_child(tspr)
+		for rect in tileset.collision_rects(tid):
+			var cs := CollisionShape2D.new()
+			var rs := RectangleShape2D.new()
+			rs.size = Vector2(rect.size)
+			cs.shape = rs
+			cs.position = Vector2(rect.position) + Vector2(rect.size) / 2.0 - Vector2(0, r.size.y)
+			body.add_child(cs)
+		objects.add_child(body)
+		return body
 	var img := Image.create(TILE, TILE * 2, false, Image.FORMAT_RGBA8)
 	img.fill_rect(Rect2i(12, 36, 8, 28), Color("#50392c"))
 	img.fill_rect(Rect2i(2, 2, 28, 38), Color("#2d5140"))
@@ -145,6 +292,17 @@ func _add_tree(c: Vector2i) -> Node2D:
 
 
 func _add_arch(c: Vector2i) -> Node2D:
+	var over := tileset.ids_on_layer("overhead") if tileset != null else PackedStringArray()
+	if not over.is_empty():
+		# The canopy sits on the cell above, so it covers the upper body of a character
+		# standing in the walkable cell.
+		var cspr := Sprite2D.new()
+		cspr.name = "Canopy_%d_%d" % [c.x, c.y]
+		cspr.centered = false
+		cspr.texture = tileset.atlas_texture(over[0])
+		cspr.position = Vector2(c.x * TILE, (c.y - 1) * TILE)
+		overhead.add_child(cspr)
+		return cspr
 	var img := Image.create(TILE, TILE * 2, false, Image.FORMAT_RGBA8)
 	img.fill_rect(Rect2i(0, 0, TILE, 40), Color("#743b3b"))
 	img.fill_rect(Rect2i(0, 36, TILE, 4), Color("#49282d"))

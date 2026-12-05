@@ -19,6 +19,9 @@ const TEST_FILES := [
 	"res://tests/test_dialogue_panel.gd",
 	"res://tests/test_encounter_runner.gd",
 	"res://tests/test_audio_director.gd",
+	"res://tests/test_pack_tileset.gd",
+	"res://tests/test_screen_metrics.gd",
+	"res://tests/test_touch_controls.gd",
 ]
 
 
