@@ -28,7 +28,7 @@ CI on `main` is green (validator and Godot jobs).
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-3 | Merge PR 16 (creature encounters), then playtest the testing village: three characters and two creatures (steps in `game/README.md`). | P1 | Merged PR, playtest notes | None |
+| M-3 | Playtest the testing village (PRs 15 and 16 merged): three characters and two creatures (steps in `game/README.md`). | P1 | Playtest notes | None |
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget. Decide whenever ready.
@@ -51,7 +51,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 |---|---|---|---|---|
 | T-1 | Content Authoring Specification v0.1 | P1 | `docs/content-authoring-spec.md`, written against merged, tested code | None |
 | T-2 | Dialogue panel in the testing village | Done | PR 15 merged: panel per `docs/framing.md`, stand-in art and font, framing tests | Final look waits on C-4 and C-5 |
-| T-3 | Core systems in the testing village | In review | ContentRegistry, GameState, DialogueRunner merged (PR 15). EncounterRunner in PR 16 | None |
+| T-3 | Core systems in the testing village | Done | ContentRegistry, GameState, DialogueRunner (PR 15) and EncounterRunner (PR 16) merged | None |
 | T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
 | T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
@@ -76,7 +76,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-04: PR 16 opened: creature encounters playable in the testing village (EncounterRunner, tuning profiles). Godot tests 72 passing.
+- 2026-12-04: PR 16 merged: creature encounters playable in the testing village (EncounterRunner, tuning profiles). Godot tests 72 passing.
 
 - 2026-12-04: PR 15 merged: pressing E near a testing village character plays its Pueblo de Pruebas conversation (typed Spanish matched to intents, reply menu, hints). Godot tests 66 passing, pytest 165.
 
@@ -92,4 +92,4 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- Herencia PR 16: creature encounters.
+None in Herencia.
