@@ -20,7 +20,7 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 | Departure Mono kept provisionally, 11 px and 22 px sizes to compare | PR 22 |
 | Placeholder music and sound kept | Yes |
 | No sealed canonical content in the build | Checked at build time and in the APK |
-| Debug APK 0.1.0 | Built; project files `android/` |
+| Debug APK 0.1.1 | Built; project files `android/`; 0.1.0 tested on a Pixel 9 |
 
 CI on `main` is green. Mobile is the primary player target; desktop stays the development target (D-022).
 
