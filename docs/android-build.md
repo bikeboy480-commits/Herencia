@@ -29,7 +29,7 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 | D-02 | Picture is sharp (no blur or uneven pixels); black bars on the sides are fine | AC-ART-11 |
 | D-03 | Nothing important sits under the camera cutout or rounded corners | Menu shows the safe area |
 | D-04 | Stick movement feels responsive; doorways and the river crossings do not snag | AC-ART-05 |
-| D-05 | Trees sort in front of and behind the player; the canopy covers the player | AC-ART-06 |
+| D-05 | Trees sort in front of and behind the player; bushes and water edges block walking | AC-ART-06 |
 | D-06 | "Hablar" lights up near a character; tapping a character also starts talking | |
 | D-07 | Dialogue text is readable at normal size for a few minutes; compare "Letra grande" | C-5 |
 | D-08 | Accents, ñ, ¿ and ¡ display correctly | |

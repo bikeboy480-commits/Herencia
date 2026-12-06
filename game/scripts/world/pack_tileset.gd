@@ -5,7 +5,7 @@
 ##   terrain set 0, peering bits from CornerTerrain) and every 1x1 ground and ground_detail
 ##   tile. Animated tiles get Godot atlas animation (frames to the right of the origin).
 ## - Full cells of a `solid` terrain (water by default) carry a full-cell collision polygon on
-##   physics layer 1 (world); its edge tiles are solid in a 12 px square at each water corner.
+##   physics layer 1 (world); its edge tiles are solid in each quadrant that shows water.
 ## - Multi-cell `objects` tiles (trees) and `overhead` tiles are not TileSet tiles: maps place
 ##   them as sprites with region(), so they y-sort as one piece.
 class_name PackTileset
@@ -13,9 +13,9 @@ extends RefCounted
 
 const SOURCE := 0
 const SOLID_TERRAINS := ["water"]
-## Edge tiles of a solid terrain block are solid in a square this many pixels wide at each
-## corner that shows the solid terrain, so feet stop near the drawn shoreline.
-const EDGE_SOLID_PX := 12
+## corner16 art fills the whole quadrant of each corner that shows the upper terrain (a
+## quarter circle when only one corner does), so edge tiles of a solid terrain are solid in
+## those quadrants and feet stop at the drawn shoreline.
 
 var id := ""
 var tile := 32
@@ -167,15 +167,21 @@ func _build() -> void:
 
 func _add_corner_collision(data: TileData, mask: int) -> void:
 	var h := tile / 2.0
-	var e := float(EDGE_SOLID_PX)
-	var corners := {CornerTerrain.NW: Vector2(-h, -h), CornerTerrain.NE: Vector2(h - e, -h),
-		CornerTerrain.SW: Vector2(-h, h - e), CornerTerrain.SE: Vector2(h - e, h - e)}
+	var corners := {CornerTerrain.NW: Vector2(-1, -1), CornerTerrain.NE: Vector2(1, -1),
+		CornerTerrain.SW: Vector2(-1, 1), CornerTerrain.SE: Vector2(1, 1)}
+	var single := mask in [CornerTerrain.NW, CornerTerrain.NE, CornerTerrain.SW, CornerTerrain.SE]
 	for bit in corners:
-		if mask & bit:
-			var o: Vector2 = corners[bit]
-			var i := data.get_collision_polygons_count(0)
-			data.add_collision_polygon(0)
-			data.set_collision_polygon_points(0, i, PackedVector2Array([o, o + Vector2(e, 0), o + Vector2(e, e), o + Vector2(0, e)]))
+		if not mask & bit:
+			continue
+		var d: Vector2 = corners[bit]
+		var corner := d * h
+		var pts := PackedVector2Array([corner, Vector2(0, corner.y), Vector2.ZERO, Vector2(corner.x, 0)])
+		if single:
+			# Quarter circle: a triangle from the tile corner along its two edges.
+			pts = PackedVector2Array([corner, Vector2(0, corner.y), Vector2(corner.x, 0)])
+		var i := data.get_collision_polygons_count(0)
+		data.add_collision_polygon(0)
+		data.set_collision_polygon_points(0, i, pts)
 
 
 func _add_full_collision(data: TileData) -> void:

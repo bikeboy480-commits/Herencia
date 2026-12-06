@@ -7,7 +7,7 @@ const SHOTS := {
 	"open_field": Vector2(144, 346),
 	"behind_tree": Vector2(368, 132),
 	"in_front_of_tree": Vector2(368, 180),
-	"under_canopy": Vector2(784, 282),
+	"by_bush": Vector2(784, 282),
 	"near_npc": Vector2(240, 378),
 	"river_crossing": Vector2(640, 282),
 	"pond_and_creature": Vector2(900, 200),

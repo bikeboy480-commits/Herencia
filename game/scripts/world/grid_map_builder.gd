@@ -1,7 +1,7 @@
 ## Builds a noncanonical test map from an ASCII layout. Used by the testing village scene
 ## and by headless tests.
 ## - With a PackTileset (the pack `tilesets` art, AC-ART-08): corner16 terrain from the
-##   layout, animated water, decals, tileset trees and the overhead canopy.
+##   layout, animated water, decals, tileset trees and bushes.
 ## - Without one: generated placeholder art (headless movement tests use this).
 ##
 ## Node tree (docs/art-asset-contract.md section 5):
@@ -14,7 +14,7 @@
 ## Legend:
 ##   #  solid: wall (placeholder) or water (tileset)     .  grass     ,  dirt path
 ##   T  1x2 tree: base collision at the bottom of the cell, crown on the cell above
-##   O  walkable cell with an Overhead piece (arch, or the tileset canopy) over it
+##   O  placeholder: walkable cell under an Overhead arch; tileset: a solid bush prop
 ##   N  NPC spot (static character, footprint collision)
 ##   P  player start
 ##   Any letter passed in `spot_letters` records a named spot (feet position) in `spots`,
@@ -28,6 +28,8 @@ const DIRT := Vector2i(1, 0)
 const WALL := Vector2i(2, 0)
 ## Tree base collision inside its 32x64 region (art contract section 9 example).
 const TREE_COLLISION := Rect2i(8, 40, 16, 24)
+## Base collision of the tileset bush inside its 32x32 cell.
+const BUSH_COLLISION := Rect2i(3, 14, 26, 16)
 
 var root: Node2D
 var ground: TileMapLayer
@@ -41,6 +43,7 @@ var npc_spots: Array[Vector2] = []
 var spots: Dictionary = {}
 var trees: Array[Node2D] = []
 var arches: Array[Node2D] = []
+var bushes: Array[Node2D] = []
 var tileset: PackTileset
 var layout_rows: PackedStringArray = []
 ## Cells whose corners touch both water and dirt (drawn as water over grass). Layouts keep
@@ -88,7 +91,9 @@ func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: P
 				"T":
 					trees.append(_add_tree(c))
 				"O":
-					arches.append(_add_arch(c))
+					var piece := _add_arch(c)
+					if not piece in bushes:
+						arches.append(piece)
 				"N":
 					npc_spots.append(feet)
 				"P":
@@ -294,15 +299,28 @@ func _add_tree(c: Vector2i) -> Node2D:
 func _add_arch(c: Vector2i) -> Node2D:
 	var over := tileset.ids_on_layer("overhead") if tileset != null else PackedStringArray()
 	if not over.is_empty():
-		# The canopy sits on the cell above, so it covers the upper body of a character
-		# standing in the walkable cell.
-		var cspr := Sprite2D.new()
-		cspr.name = "Canopy_%d_%d" % [c.x, c.y]
-		cspr.centered = false
-		cspr.texture = tileset.atlas_texture(over[0])
-		cspr.position = Vector2(c.x * TILE, (c.y - 1) * TILE)
-		overhead.add_child(cspr)
-		return cspr
+		# The release's canopy tile reads as a bush on the ground, so it stands in the cell as
+		# a solid, y-sorted prop (playtest 2026-12-05); a true overhead piece needs new art.
+		var body := StaticBody2D.new()
+		body.name = "Bush_%d_%d" % [c.x, c.y]
+		body.collision_layer = 1
+		body.collision_mask = 0
+		body.position = Vector2(c.x * TILE, (c.y + 1) * TILE)
+		var bspr := Sprite2D.new()
+		bspr.name = "Sprite"
+		bspr.centered = false
+		bspr.texture = tileset.atlas_texture(over[0])
+		bspr.offset = Vector2(0, -TILE)
+		body.add_child(bspr)
+		var cs := CollisionShape2D.new()
+		var rs := RectangleShape2D.new()
+		rs.size = Vector2(BUSH_COLLISION.size)
+		cs.shape = rs
+		cs.position = Vector2(BUSH_COLLISION.position) + Vector2(BUSH_COLLISION.size) / 2.0 - Vector2(0, TILE)
+		body.add_child(cs)
+		objects.add_child(body)
+		bushes.append(body)
+		return body
 	var img := Image.create(TILE, TILE * 2, false, Image.FORMAT_RGBA8)
 	img.fill_rect(Rect2i(0, 0, TILE, 40), Color("#743b3b"))
 	img.fill_rect(Rect2i(0, 36, TILE, 4), Color("#49282d"))

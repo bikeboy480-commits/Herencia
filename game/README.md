@@ -17,7 +17,7 @@ Godot 4 project (4.7.2, pinned in CI). Planned runtime systems: ContentRegistry,
 - `scripts/ui/dialogue_panel.gd`: dialogue panel per docs/framing.md, ink and parchment frame (`assets/ui/dialogue_panel.png`), provisional font (`assets/fonts/departure_mono`, SIL OFL 1.1), 11 px and 22 px text, touch handling, lifts above the software keyboard.
 - `scripts/ui/touch_controls.gd`, `pause_menu.gd`, `ui_settings.gd`, `screen_metrics.gd`: phone controls, menu, saved interface settings, safe area and keyboard geometry (DECISIONS.md D-022).
 - `scripts/world/pack_tileset.gd`: TileSet from a pack `tilesets` document (AC-ART-08).
-- `scripts/world/grid_map_builder.gd`: test maps from ASCII layouts, painted with a pack tileset (corner16 terrain, water, decals, trees, canopy) or placeholder art.
+- `scripts/world/grid_map_builder.gd`: test maps from ASCII layouts, painted with a pack tileset (corner16 terrain, water, decals, trees, bushes) or placeholder art.
 - `export_presets.cfg`: the Android debug export preset. Build steps: docs/android-build.md.
 - `scenes/testing_village/movement_test.tscn`: main scene for now. Noncanonical testing village: movement plus the Pueblo de Pruebas cast and conversations.
 - `config/tuning.json`: walk speed, corner assist, turn in place.
@@ -38,13 +38,13 @@ Controls (phone: see docs/android-build.md): arrows or WASD move. E next to a ch
 
 Sound (all placeholders, generated in code): village music while walking, shop music with the shopkeeper, conversation music with the others, encounter music with the creatures and a short victory or failure sting when an encounter ends, footsteps (softer on grass, harder on the path), menu ticks, typing notes (accented letters ring a bell), a strum for an understood reply, a soft "hm?" for an unclear one, a soft bonk for no match, and a coin sound.
 
-Map: the Pueblo de Pruebas tileset (grass, dirt path, water, trees, a canopy, decals). Water is solid; the river has two crossings.
+Map: the Pueblo de Pruebas tileset (grass, dirt path, water, trees, a bush, decals). Water is solid up to its drawn edge; the river has two crossings.
 
 Cast (Pueblo de Pruebas inhabitant sprites): the guide (upper left area) has a reply menu; the shopkeeper (near the start) expects typed Spanish; the neighbor (right half) gives an errand. Two test creatures start encounters (top and bottom of the right half). Pick actions from the menu; Hablar opens a text box for Spanish. The tension and understanding meters show at the top right of the panel. The debug lines show coins, the errand status and how your last typed reply was understood (an intent ID, `unclear` or `no_match`), and the last result of each encounter. Accents are optional except in pairs like sí/si.
 
 The scale keys need the game in its own window. Godot 4.7 runs the game inside the editor's Game tab by default, and the editor then controls its size. To get a separate window, open the Game tab, turn off "Embed Game on Next Play" (in the three-dot menu at the right of its toolbar), and press F5 again.
 
-What to look for: feet planted while walking (AC-ART-01), no shimmer or jitter at 1x to 3x with smoothing off and on (AC-ART-02), the river crossings do not snag (AC-ART-05), the player sorts behind and in front of trees and passes under the canopy (AC-ART-06), and the protagonist reads clearly against the village tiles at 1x (AC-ART-09).
+What to look for: feet planted while walking (AC-ART-01), no shimmer or jitter at 1x to 3x with smoothing off and on (AC-ART-02), the river crossings do not snag (AC-ART-05), the player sorts behind and in front of trees, and cannot walk through the bush (AC-ART-06), and the protagonist reads clearly against the village tiles at 1x (AC-ART-09).
 
 Screenshots at 1x (needs a display, not `--headless`):
 ```

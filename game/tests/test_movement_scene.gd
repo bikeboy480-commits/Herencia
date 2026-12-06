@@ -35,8 +35,8 @@ func test_layer_stack_and_y_sort() -> String:
 	for n in s.npcs:
 		if n.get_parent() != b.objects:
 			msg += "npc not in Objects; "
-	if b.arches.is_empty():
-		msg += "no Overhead piece in the test map; "
+	if b.arches.is_empty() and b.bushes.is_empty():
+		msg += "no arch or bush in the test map; "
 	s.queue_free()
 	return msg
 
@@ -61,20 +61,42 @@ func test_y_sort_order_around_tree() -> String:
 	return "" if frame_bottom == 4.0 else "frame extends %.0f px below the anchor, want 4" % frame_bottom
 
 
-func test_overhead_covers_canopy_cell() -> String:
-	# The canopy (Overhead) sits on the cell above a walkable cell and covers the upper body
-	# of a character standing there.
+func test_bush_is_solid_and_sorted() -> String:
+	# The tileset bush stands in its cell: y-sorted in Objects, base collision blocks walking.
 	var s := _spawn()
+	await tree.physics_frame
 	var b: GridMapBuilder = s.builder
-	var piece: Sprite2D = b.arches[0]
-	var cell := Vector2i(piece.position / 32) + Vector2i(0, 1)
-	var walkable: bool = not b.is_solid(cell)
-	var feet := Vector2(cell.x * 32 + 16, (cell.y + 1) * 32 - 6)
-	var frame := Rect2(feet - Vector2(24, 60), Vector2(48, 64))
-	var covers := Rect2(piece.position, piece.texture.get_size()).intersects(frame)
-	var on_overhead: bool = piece.get_parent() == b.overhead
+	if b.bushes.is_empty():
+		s.queue_free()
+		return "no bush in the village"
+	var bush: Node2D = b.bushes[0]
+	var msg := ""
+	if bush.get_parent() != b.objects or int(bush.position.y) % 32 != 0:
+		msg += "bush not sorted by its base row; "
+	var p: PlayerController = s.player
+	p.position = bush.position + Vector2(16, 40)
+	for i in 60:
+		p.step(Vector2.UP, 1.0 / 60.0)
+		await tree.physics_frame
+	if p.position.y < bush.position.y - 4:
+		msg += "walked through the bush (feet y %.0f, base %.0f); " % [p.position.y, bush.position.y]
 	s.queue_free()
-	return "" if walkable and covers and on_overhead else "canopy walkable=%s covers=%s overhead=%s" % [walkable, covers, on_overhead]
+	return msg
+
+
+func test_shoreline_stops_feet_at_drawn_water() -> String:
+	# Walking down toward the bottom lake: feet stop where the edge tile's water half starts.
+	var s := _spawn()
+	await tree.physics_frame
+	var p: PlayerController = s.player
+	p.position = Vector2(6 * 32 + 16, 22 * 32)
+	for i in 120:
+		p.step(Vector2.DOWN, 1.0 / 60.0)
+		await tree.physics_frame
+	var limit := 24 * 32 + 16  # top of the water half of row 24's edge tiles
+	var msg := "" if p.position.y <= limit + 1 else "feet at y %.0f, past the shoreline at %d" % [p.position.y, limit]
+	s.queue_free()
+	return msg
 
 
 func test_village_uses_pack_tileset() -> String:
