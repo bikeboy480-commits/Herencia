@@ -59,6 +59,11 @@ const LAYOUT := [
 	"########################################",
 ]
 
+## Art review (D-025): creature sprites no character uses (in practice, a sealed art pack in
+## the art review build) walk loops starting at these tiles, east of the river. In other
+## builds there are none and nothing is placed.
+const REVIEW_TILES := [Vector2i(23, 13), Vector2i(28, 13), Vector2i(33, 13)]
+
 ## Save slot the menu uses. The sandbox has one slot in its own namespace (D-023).
 const SAVE_SLOT := "1"
 
@@ -70,6 +75,8 @@ var registry: ContentRegistry
 var builder: GridMapBuilder
 var player: PlayerController
 var npcs: Array[PlayerController] = []
+## Art review walkers (not talkable).
+var review_walkers: Array[PatrolWalker] = []
 ## npc node -> CAST entry
 var cast_of: Dictionary = {}
 var camera: PixelCamera2D
@@ -154,6 +161,8 @@ func _ready() -> void:
 		cast_of[npc] = entry
 		if cdef.is_empty():
 			push_warning("%s not loaded; its spot stays silent." % entry["character"])
+
+	_place_review_sprites(movement)
 
 	camera = PixelCamera2D.new()
 	camera.name = "Camera"
@@ -596,3 +605,34 @@ func end_conversation() -> void:
 		talking_to.facing = entry.get("facing", "down")
 		talking_to.step(Vector2.ZERO, 0.0)
 		talking_to = null
+
+
+## Creature sprites that no loaded character uses, sorted by ID (spoiler-safe: IDs only).
+func review_sprite_ids() -> PackedStringArray:
+	var used := {}
+	for cdef in registry.characters.values():
+		used[str(cdef.get("sprite", ""))] = true
+	var ids: Array = []
+	for sid in registry.sprite_ids():
+		if registry.sprite_class(sid) == "creature" and not used.has(sid):
+			ids.append(sid)
+	ids.sort()
+	return PackedStringArray(ids)
+
+
+func _place_review_sprites(movement: Dictionary) -> void:
+	var ids := review_sprite_ids()
+	for i in mini(ids.size(), REVIEW_TILES.size()):
+		var def := registry.get_sprite(ids[i])
+		if def == null:
+			continue
+		var w := PatrolWalker.new()
+		w.name = "Review%d" % (i + 1)
+		w.setup(def, movement)
+		w.walk_speed = minf(w.walk_speed, 48.0)
+		var t: Vector2i = REVIEW_TILES[i]
+		w.position = Vector2(t.x * GridMapBuilder.TILE + GridMapBuilder.TILE / 2, (t.y + 1) * GridMapBuilder.TILE - 6)
+		builder.objects.add_child(w)
+		review_walkers.append(w)
+	if ids.size() > REVIEW_TILES.size():
+		push_warning("art review: %d sprites, %d placed" % [ids.size(), REVIEW_TILES.size()])

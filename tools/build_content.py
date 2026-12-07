@@ -9,6 +9,9 @@ Rules:
   content repo).
 - Sealed packs are never copied, even if a profile names one. A sealed pack found in a
   profile is an error, not a silent skip, so a wrong profile cannot slip through.
+  One exception: an art review profile may name sealed packs in SEALED_ART_REVIEW. Such a
+  pack must be art only (manifest, sprites/ documents and assets/sprites/ images); anything
+  else in it fails the build. Matt approved this per build (D-025).
 - Godot import files (*.import) are not copied; Godot re-imports in game/.
 - The output folder is cleared first and gets BUILD_MANIFEST.json (IDs, versions,
   classification, visibility, file count and a content hash per pack).
@@ -34,7 +37,16 @@ PROFILES = {
     # Phone test build of the testing village: the noncanonical village pack plus the
     # public protagonist art. Never sealed content.
     "android_test": ["pueblo_de_pruebas", "core_art"],
+    # Phone art review build: the test build plus named sealed art-only packs, so Matt can
+    # review new sprites at game scale (D-025). The scene places them; no story content.
+    "android_art_review": ["pueblo_de_pruebas", "core_art", "field_01"],
 }
+
+# Sealed packs a profile may ship, by profile. Each must be art only (see art_only_problems).
+SEALED_ART_REVIEW = {
+    "android_art_review": {"field_01"},
+}
+ART_ONLY_TOP = {"manifest.json", "sprites", "assets"}
 
 DEFAULT_ROOTS = [REPO / "content", REPO.parent / "herencia-content" / "content"]
 SKIP_SUFFIXES = (".import",)
@@ -82,14 +94,35 @@ def is_sealed(manifest: dict) -> bool:
     return manifest.get("visibility") == "sealed"
 
 
-def assemble(pack_ids: list[str], roots: list[Path], out: Path) -> dict:
+def art_only_problems(pack_dir: Path) -> list[str]:
+    """Why a pack is not art only (empty list when it is). Reports paths, never content."""
+    problems = []
+    for f in pack_files(pack_dir):
+        rel = f.relative_to(pack_dir)
+        top = rel.parts[0]
+        if top not in ART_ONLY_TOP:
+            problems.append(rel.as_posix())
+        elif top == "assets" and (len(rel.parts) < 3 or rel.parts[1] != "sprites" or f.suffix != ".png"):
+            problems.append(rel.as_posix())
+        elif top == "sprites" and f.suffix != ".json":
+            problems.append(rel.as_posix())
+    return problems
+
+
+def assemble(pack_ids: list[str], roots: list[Path], out: Path, sealed_ok: set[str] | None = None) -> dict:
+    sealed_ok = sealed_ok or set()
     found = find_packs(roots)
     missing = [p for p in pack_ids if p not in found]
     if missing:
         raise BuildError("missing packs: " + ", ".join(missing))
     for pid in pack_ids:
         if is_sealed(read_manifest(found[pid])):
-            raise BuildError("profile names a sealed pack; sealed content is never built into test builds")
+            if pid not in sealed_ok:
+                raise BuildError("profile names a sealed pack; sealed content is never built into test builds")
+            if art_only_problems(found[pid]):
+                raise BuildError("sealed review pack %s is not art only (%d files)" % (pid, len(art_only_problems(found[pid]))))
+        elif pid in sealed_ok:
+            raise BuildError("pack %s is listed as sealed art review but is not sealed" % pid)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -111,7 +144,7 @@ def assemble(pack_ids: list[str], roots: list[Path], out: Path) -> dict:
             "files": len(pack_files(dest)),
             "sha256": pack_hash(dest),
         })
-    manifest = {"format": "herencia.build", "packs": packs}
+    manifest = {"format": "herencia.build", "packs": packs, "sealed_art_review": sorted(sealed_ok & set(pack_ids))}
     (out / "BUILD_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -130,14 +163,19 @@ def validate(path: Path) -> dict:
     return report
 
 
-def check_report(report: dict, expected_ids: list[str]) -> None:
+def check_report(report: dict, expected_ids: list[str], sealed_count: int = 0) -> None:
+    """Strict validation passed, the packs match the profile and exactly `sealed_count` are
+    sealed. The validator redacts sealed pack IDs, so sealed packs are matched by count."""
     s = report.get("summary", {})
     if report.get("_exit") != 0 or s.get("errors") or s.get("warnings"):
         raise BuildError("validation failed: %s errors, %s warnings" % (s.get("errors"), s.get("warnings")))
-    ids = sorted(str(p.get("id")) for p in report.get("packs", []))
-    if any(p.get("sealed") or p.get("visibility") == "sealed" for p in report.get("packs", [])):
-        raise BuildError("sealed pack present in build content")
-    if ids != sorted(expected_ids):
+    packs = report.get("packs", [])
+    sealed = [p for p in packs if p.get("sealed") or p.get("visibility") == "sealed"]
+    if len(sealed) != sealed_count:
+        raise BuildError("sealed pack present in build content" if not sealed_count
+                         else "expected %d sealed packs, found %d" % (sealed_count, len(sealed)))
+    ids = sorted(str(p.get("id")) for p in packs if p not in sealed)
+    if len(ids) + len(sealed) != len(expected_ids) or not set(ids) <= set(expected_ids):
         raise BuildError("validated packs %s differ from the profile" % ids)
 
 
@@ -148,15 +186,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=REPO / "game" / "content")
     args = ap.parse_args(argv)
     ids = PROFILES[args.profile]
+    sealed_ok = SEALED_ART_REVIEW.get(args.profile, set())
     try:
-        manifest = assemble(ids, [Path(r).resolve() for r in args.roots], args.out)
-        check_report(validate(args.out), ids)
+        manifest = assemble(ids, [Path(r).resolve() for r in args.roots], args.out, sealed_ok)
+        n_sealed = sum(1 for p in manifest["packs"] if p["visibility"] == "sealed")
+        check_report(validate(args.out), ids, n_sealed)
     except BuildError as e:
         print("build content: FAILED: %s" % e, file=sys.stderr)
         return 1
     for p in manifest["packs"]:
         print("pack %s v%s [%s, %s] files=%d" % (p["id"], p["version"], p["classification"], p["visibility"], p["files"]))
-    print("build content: %d packs, 0 sealed, validation passed (strict)" % len(manifest["packs"]))
+    print("build content: profile %s, %d packs, %d sealed art-only, validation passed (strict)"
+          % (args.profile, len(manifest["packs"]), n_sealed))
     return 0
 
 

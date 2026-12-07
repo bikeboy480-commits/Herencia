@@ -101,3 +101,72 @@ def test_verify_apk_rejects_missing_images(tmp_path):
     p = _pack(tmp_path / "src", "pueblo_de_pruebas")
     with pytest.raises(verify_apk.ApkError, match="W_ASSET_MISSING"):
         verify_apk.verify(_apk(tmp_path, {"pueblo_de_pruebas": p}, with_imports=False))
+
+
+# Art review profile (D-025): named sealed packs may ship, only as art.
+
+def _art_pack(root: Path, name: str, pid: str = "field_01", extra: str = "") -> Path:
+    d = root / name
+    (d / "sprites").mkdir(parents=True)
+    shutil.copytree(PDP / "assets" / "sprites", d / "assets" / "sprites")
+    shutil.copy2(PDP / "sprites" / "inhabitants.json", d / "sprites" / "inhabitants.json")
+    m = json.loads((PDP / "manifest.json").read_text())
+    m.update({"id": pid, "visibility": "sealed", "classification": "canonical"})
+    (d / "manifest.json").write_text(json.dumps(m))
+    if extra:
+        (d / extra).parent.mkdir(parents=True, exist_ok=True)
+        (d / extra).write_text("{}")
+    return d
+
+
+def test_art_review_profile_ships_sealed_art_only_pack(tmp_path):
+    src = tmp_path / "src"
+    _art_pack(src, "field_01")
+    out = tmp_path / "out"
+    m = build_content.assemble(["field_01"], [src], out, {"field_01"})
+    assert m["sealed_art_review"] == ["field_01"]
+    build_content.check_report(build_content.validate(out), ["field_01"], sealed_count=1)
+
+
+def test_art_review_refuses_sealed_pack_with_story_files(tmp_path):
+    src = tmp_path / "src"
+    _art_pack(src, "field_01", extra="dialogue/d.json")
+    with pytest.raises(build_content.BuildError, match="not art only"):
+        build_content.assemble(["field_01"], [src], tmp_path / "out", {"field_01"})
+    assert not (tmp_path / "out").exists()
+
+
+def test_sealed_pack_not_on_review_list_still_fails(tmp_path):
+    src = tmp_path / "src"
+    _art_pack(src, "other", pid="other")
+    with pytest.raises(build_content.BuildError, match="never built"):
+        build_content.assemble(["other"], [src], tmp_path / "out", {"field_01"})
+
+
+def test_check_report_counts_sealed_packs(tmp_path):
+    src = tmp_path / "src"
+    _art_pack(src, "field_01")
+    out = tmp_path / "out"
+    build_content.assemble(["field_01"], [src], out, {"field_01"})
+    with pytest.raises(build_content.BuildError, match="sealed"):
+        build_content.check_report(build_content.validate(out), ["field_01"])
+
+
+def test_android_test_profile_unchanged():
+    assert build_content.PROFILES["android_test"] == ["pueblo_de_pruebas", "core_art"]
+    assert "android_test" not in build_content.SEALED_ART_REVIEW
+
+
+def test_verify_apk_art_review_accepts_art_only_sealed_pack(tmp_path):
+    a = _art_pack(tmp_path / "src", "field_01")
+    apk = _apk(tmp_path, {"field_01": a})
+    with pytest.raises(verify_apk.ApkError, match="sealed"):
+        verify_apk.verify(apk)  # default profile android_test
+    r = verify_apk.verify(apk, "android_art_review")
+    assert r["sealed"] == 1
+
+
+def test_verify_apk_art_review_rejects_sealed_story_files(tmp_path):
+    a = _art_pack(tmp_path / "src", "field_01", extra="dialogue/d.json")
+    with pytest.raises(verify_apk.ApkError, match="not art only"):
+        verify_apk.verify(_apk(tmp_path, {"field_01": a}), "android_art_review")
