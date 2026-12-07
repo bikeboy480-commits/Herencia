@@ -30,7 +30,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 |---|---|---|---|---|
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged 2026-12-07 | None |
-| M-4 | Phone check of the compact typing view (APK 0.1.2), then merge its PR | P2 | Typing in the shop on the Pixel 9: question, your text, Decir, Salir and hint all visible above the keyboard | T-13 PR |
+| M-4 | Phone check of the compact typing view, then merge its PR | P2 | Phone check passed 2026-12-07 (APK 0.1.2, Pixel 9). Remaining: merge PR 24 | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -55,7 +55,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-9 | Android test build | Done | PR 22: touch controls, keyboard handling, text sizes, safe area readout, build and APK checks, APK 0.1.0 | None |
 | T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
 | T-12 | Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu | P3 | Revisit only if a one-swipe Back is wanted | None |
-| T-13 | Compact typing view: the landscape keyboard covers about two thirds of the screen. A short panel now sits just above the keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint) | P2, PR open | PR (this branch), APK 0.1.2 for a phone check (M-4) | None |
+| T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24, APK 0.1.2 passed on the Pixel 9 | Merge (M-4) |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
 | T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P3 | Proposals and PRs, one system at a time | M3 done |
