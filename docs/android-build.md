@@ -34,7 +34,7 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 | D-07 | Dialogue text is readable at normal size for a few minutes; compare "Letra grande" | C-5 |
 | D-08 | Accents, ñ, ¿ and ¡ display correctly | |
 | D-09 | Reply selection by tap works without wrong picks; scrolling long replies works | |
-| D-10 | Typing: keyboard opens, the panel moves above it, the prompt and your text stay visible | |
+| D-10 | Typing: keyboard opens, a short typing panel sits just above it with the name, the question, your text, Decir, Salir and the hint (if on) | |
 | D-11 | Typing accents works; no autocorrect changes your words (try the menu switch both ways) | |
 | D-12 | Done key and "Decir" both send the reply; hints and "Salir" work | |
 | D-13 | Creature encounters: menu commands, Hablar typing, meters readable | |
@@ -61,7 +61,7 @@ Release signing, store packaging (AAB) and a final package name are not set up; 
 
 ## Screenshots
 
-`tools/godot/capture_mobile.gd` renders the touch interface at 1x (stick, both text sizes, keyboard lift, menu):
+`tools/godot/capture_mobile.gd` renders the touch interface at 1x (stick, both text sizes, the compact typing view above a 52 % keyboard and a Pixel 9 keyboard, menu):
 
 ```
 xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_mobile.gd -- /tmp/out
