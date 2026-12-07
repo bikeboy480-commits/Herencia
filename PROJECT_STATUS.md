@@ -58,7 +58,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24 merged, APK 0.1.2 passed on the Pixel 9 | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
-| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide merged (PR 29). T-11d maps: PR 30 | None (M3 done) |
+| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide merged (PR 29). T-11d maps: PR 31 | None (M3 done) |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -112,7 +112,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 30: T-11d maps content kind; testing village built from map content (pack 0.5.0).
+- PR 31: T-11d maps content kind; testing village built from map content (pack 0.5.0).
 - PR 26: art handbook link in the README (ChatGPT).
 - PR 23: superseded by PR 25 (merged); can be closed.
 - PR 20: Suno music import tool (separate; not needed for the phone test).
