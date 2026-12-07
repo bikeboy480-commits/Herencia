@@ -28,7 +28,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-2 | Install the test APK on your phone and run the device checklist | P1 | Phone model, Android version, the menu's screen line, and any failing check from D-01 to D-16 (`docs/android-build.md`) | APK in project files `android/` |
+| M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | P1 | Merged PR | None (can merge before or after M-2) |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
@@ -41,7 +41,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-2 | Protagonist walk sheet | Done | herencia-content PR 2, glasses revision PR 4 | None |
 | C-3 | Testing village tileset | Done | PR 11; in the village since PR 22 | None |
 | C-4 | Dialogue panel art | Done | PR 17; drawn in the panel since PR 22 | None |
-| C-5 | Pixel font choice | Deferred | Departure Mono provisional; decide after the phone test compares 11 px and 22 px | M-2 |
+| C-5 | Pixel font choice | Deferred | Departure Mono provisional; phone test (2026-12-07): 11 px and 22 px both read well | None |
 | C-6 | Review draft Spanish in the sample pack | P2, active | Corrections to `content/pueblo_de_pruebas` 0.3.0 (status stays `draft`), PR to this repo | None |
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
@@ -52,7 +52,9 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 |---|---|---|---|---|
 | T-4 | Art compatibility testing | Done | PR 22: real terrain, untinted cast, parchment panel; AC-ART-05, 06, 08 tested headless, 09 reviewed in 1x captures; AC-ART-02, 10, 11 need Matt's screens (M-2) | None |
 | T-9 | Android test build | Done | PR 22: touch controls, keyboard handling, text sizes, safe area readout, build and APK checks, APK 0.1.0 | None |
-| T-10 | Fix issues from the phone test | P1 | Follow-up PR and APK | M-2 |
+| T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
+| T-12 | Android back swipe gesture does nothing in game (back key works; likely immersive mode) | P3 | Fix or document | None |
+| T-13 | Compact typing view: the landscape keyboard covers about two thirds of the screen (prompt and field stay visible) | P3 | Proposal after more typed content exists | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
 | T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P3 | Proposals and PRs, one system at a time | M3 done |
@@ -61,7 +63,7 @@ Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
 ## Blocked tasks and dependencies
 
-- T-10 and the C-5 font decision wait on Matt's phone test (M-2).
+- C-5: Matt found both text sizes readable on the phone; final font choice can proceed whenever ChatGPT and Matt want.
 - Release signing, store packaging and a final package name wait on Matt's naming and platform decisions. Not needed for testing.
 - GitHub releases cannot be created from Claude's sessions; APKs are shared through project files.
 
@@ -78,6 +80,8 @@ Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-07: Phone test on a Pixel 9 (Android 17) passed except the back swipe (T-12). APK 0.1.1 fixes water edges and the bush.
 
 - 2026-12-05: PR 22 opened: Android test build of the testing village (touch, keyboard, real art, sealed-content checks). Debug APK 0.1.0 built in the cloud; Godot tests 99, pytest 180.
 - 2026-12-05: PRs 17, 18, 19 merged (dialogue art, inhabitant sprites, audio placeholders). Music production deferred by Matt.
