@@ -4,6 +4,15 @@ Spoiler-safe. The test APK holds only the noncanonical testing village (`pueblo_
 
 ## Install on a phone (Matt)
 
+**Usual way (Windows PC with Android Studio, phone on USB):** keep `tools/android/Install-Herencia.bat` on the PC (also in project files `android/`). For each build:
+
+1. Download the new APK from the Claude thread into Downloads.
+2. Plug in and unlock the phone, then double-click `Install-Herencia.bat`.
+
+It finds adb, picks the newest `herencia-pueblo-de-pruebas-*.apk` in Downloads, installs it over the old one (save kept), opens the game and shows the installed version. If the phone is not found it says what to tap. If the phone has a build signed with a different key it offers to remove the old one first (that resets the village save). The phone needs USB debugging on (already set on Matt's Pixel 9). The Claude app's file viewer cannot install APKs, and Claude's remote sessions may be blocked from running adb, so the double-click file is the reliable route.
+
+**Without a PC:**
+
 1. Get the APK onto the phone: download it from the project files (`android/herencia-pueblo-de-pruebas-<version>-debug.apk`) on the phone, or download it on the computer and copy it over (USB, Google Drive or email to yourself). GitHub releases cannot be created from Claude's sessions, so builds are shared as files.
 2. Tap the downloaded file. Android asks to allow installs from that app (browser or Files): allow it, go back and tap Install. If Play Protect warns about an unknown developer, choose "Install anyway": the build is signed with a debug key, not a store key.
 3. Open "Herencia Pruebas". It runs in landscape, fullscreen.
@@ -21,6 +30,10 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 - "Pistas" and "Salir" at the bottom of the panel toggle hints and leave the conversation.
 - Menu (top right, or the Android back button outside a conversation): hints, large text, keyboard autocorrect, music and sound volume, touch controls, test data overlay, reset the village. The bottom of the menu shows the screen size, scale and safe area: include it in a screenshot when reporting a layout problem.
 
+## Signing key
+
+Every test APK is signed with the pinned key `tools/android/herencia-test.keystore` (debug-style, alias `androiddebugkey`, password `android`, certificate SHA-256 `aa72bd4c...e181ab9b`). `setup_cloud.sh` points Godot at it and `build_apk.sh` refuses an APK signed with anything else, so each build installs over the previous one. Builds up to 0.1.1 used a per-machine key and need one uninstall. It is a test key only, never a store key.
+
 ## Device test checklist
 
 | # | Check | Note |
@@ -34,7 +47,7 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 | D-07 | Dialogue text is readable at normal size for a few minutes; compare "Letra grande" | C-5 |
 | D-08 | Accents, ñ, ¿ and ¡ display correctly | |
 | D-09 | Reply selection by tap works without wrong picks; scrolling long replies works | |
-| D-10 | Typing: keyboard opens, the panel moves above it, the prompt and your text stay visible | |
+| D-10 | Typing: keyboard opens, a short typing panel sits just above it with the name, the question, your text, Decir, Salir and the hint (if on) | |
 | D-11 | Typing accents works; no autocorrect changes your words (try the menu switch both ways) | |
 | D-12 | Done key and "Decir" both send the reply; hints and "Salir" work | |
 | D-13 | Creature encounters: menu commands, Hablar typing, meters readable | |
@@ -61,7 +74,7 @@ Release signing, store packaging (AAB) and a final package name are not set up; 
 
 ## Screenshots
 
-`tools/godot/capture_mobile.gd` renders the touch interface at 1x (stick, both text sizes, keyboard lift, menu):
+`tools/godot/capture_mobile.gd` renders the touch interface at 1x (stick, both text sizes, the compact typing view above a 52 % keyboard and a Pixel 9 keyboard, menu):
 
 ```
 xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_mobile.gd -- /tmp/out

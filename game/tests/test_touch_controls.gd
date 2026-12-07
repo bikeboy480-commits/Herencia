@@ -1,6 +1,6 @@
 extends RefCounted
 ## Touch play in the testing village: stick, talk button, tap to talk, touch dialogue,
-## keyboard lift, menu and Android back. Events go through the scene's route_touch.
+## keyboard lift, compact typing view, menu and Android back. Events go through the scene's route_touch.
 
 const SCENE := "res://scenes/testing_village/movement_test.tscn"
 
@@ -141,11 +141,14 @@ func test_typed_reply_with_say_button_and_keyboard_lift() -> String:
 		return "no reply field"
 	if panel.input.virtual_keyboard_type != LineEdit.KEYBOARD_TYPE_URL:
 		msg += "keyboard allows autocorrect by default; "
-	panel.fit_above_keyboard(180.0)
+	# A short keyboard (tablet) lifts the whole panel; phones get the compact view (below).
+	panel.fit_above_keyboard(250.0)
+	if panel.compact:
+		msg += "compact view for a short keyboard; "
 	if panel.keyboard_lift <= 0 or panel.position.y != -panel.keyboard_lift:
 		msg += "panel not lifted (%d); " % panel.keyboard_lift
 	var field_bottom := panel.input.position.y + panel.input.size.y - panel.keyboard_lift
-	if field_bottom > 180.0:
+	if field_bottom > 250.0:
 		msg += "reply field bottom %.0f under the keyboard; " % field_bottom
 	if DialoguePanel.PANEL.position.y - panel.keyboard_lift < 2:
 		msg += "panel lifted off screen; "
@@ -159,6 +162,120 @@ func test_typed_reply_with_say_button_and_keyboard_lift() -> String:
 	panel.fit_above_keyboard(360.0)
 	if panel.keyboard_lift != 0:
 		msg += "panel stayed lifted after the keyboard closed; "
+	s.end_conversation()
+	s.queue_free()
+	return msg
+
+
+## Phone keyboards (Pixel 9: about two thirds of the screen) at both text sizes, hints on
+## and off: a short panel above the keyboard with the field, at least one prompt line, the
+## header when it fits, everything inside the panel and nothing under the keyboard.
+func test_compact_typing_view() -> String:
+	var s := _spawn()
+	await tree.process_frame
+	var panel: DialoguePanel = s.panel
+	var msg := ""
+	for large in [false, true]:
+		s.settings.values["large_text"] = large
+		s.apply_settings()
+		var v := _npc(s, "pdp.chr.vendedora")
+		s.player.position = v.position + Vector2(40, 0)
+		s.camera.snap_now()
+		s.toggle_conversation()
+		for i in 8:
+			if panel.input.visible:
+				break
+			_tap(s, Vector2(320, 230))
+		if not panel.input.visible:
+			s.end_conversation()
+			s.queue_free()
+			return "no reply field"
+		for hints in [false, true]:
+			panel.hints_enabled = hints
+			for top in [173.0, 120.0, 90.0, 60.0]:
+				var tag := "%s hints=%s top=%d: " % ["large" if large else "normal", hints, top]
+				panel.fit_above_keyboard(top)
+				var r := panel.panel_rect
+				if not panel.compact or panel.keyboard_lift != 0 or panel.position.y != 0:
+					msg += tag + "not compact; "
+					continue
+				if r.end.y > top or r.position.y < 2 or r.size.y >= DialoguePanel.PANEL.size.y:
+					msg += tag + "panel %s does not fit above the keyboard; " % r
+				var min_rows := 1 if top >= 90.0 else 0
+				if panel.compact_rows < min_rows or panel.compact_rows > panel.prompt_lines.size():
+					msg += tag + "%d prompt lines shown; " % panel.compact_rows
+				for c in panel.content_rects():
+					if not r.encloses(c):
+						msg += tag + "row %s outside panel %s; " % [c, r]
+				if top >= 120.0 and not panel.compact_header:
+					msg += tag + "header dropped; "
+				if top >= 120.0 and hints and panel.current_hint().is_empty():
+					msg += tag + "hint dropped; "
+				if top >= 120.0 and not large and r.position.y < 20:
+					msg += tag + "no world left above the panel; "
+		panel.hints_enabled = false
+		# Taps land where the compact view draws: Salir sits in the header row.
+		panel.fit_above_keyboard(120.0)
+		var exits := [0]
+		panel.exit_requested.connect(func() -> void: exits[0] += 1)
+		var salir: Rect2i = panel.footer_buttons().get("exit", Rect2i())
+		_tap(s, Vector2(salir.get_center()))
+		if exits[0] != 1:
+			msg += "Salir not tappable in the compact view; "
+		for c in panel.exit_requested.get_connections():
+			panel.exit_requested.disconnect(c["callable"])
+		if panel.is_open():
+			panel.fit_above_keyboard(360.0)
+			if panel.compact or panel.panel_rect != DialoguePanel.PANEL:
+				msg += "compact view stayed after the keyboard closed; "
+		s.end_conversation()
+	s.queue_free()
+	return msg
+
+
+## In the compact view a prompt longer than the shown lines scrolls back by tap, and Decir
+## submits from its compact position.
+func test_compact_prompt_scroll_and_say() -> String:
+	var s := _spawn()
+	await tree.process_frame
+	var panel: DialoguePanel = s.panel
+	var v := _npc(s, "pdp.chr.vendedora")
+	s.player.position = v.position + Vector2(40, 0)
+	s.camera.snap_now()
+	s.toggle_conversation()
+	for i in 8:
+		if panel.input.visible:
+			break
+		_tap(s, Vector2(320, 230))
+	var msg := ""
+	if not panel.input.visible:
+		s.queue_free()
+		return "no reply field"
+	# A long placeholder prompt (six pages) on the panel, at its last page.
+	var view := (s.runner.view as Dictionary).duplicate()
+	view["text"] = " ".join(PackedStringArray(range(60).map(func(i: int) -> String: return "palabra%d" % i)))
+	panel.show_view(view)
+	panel.page = panel.pages.size() - 1
+	panel._update_input()
+	panel.fit_above_keyboard(120.0)
+	if panel.prompt_lines.size() > panel.compact_rows:
+		var last := panel.compact_scroll
+		if last != panel.prompt_lines.size() - panel.compact_rows:
+			msg += "prompt not showing its last lines; "
+		_tap(s, Vector2(320, panel.text_y + 2))
+		if panel.compact_scroll != last - 1:
+			msg += "tap did not scroll the prompt back (%d -> %d); " % [last, panel.compact_scroll]
+		panel.scroll_prompt(99)
+		if panel.compact_scroll != last:
+			msg += "prompt did not scroll back to its end; "
+	else:
+		msg += "long prompt (%d lines) not scrollable; " % panel.prompt_lines.size()
+	panel.show_view(s.runner.view)
+	panel.input.text = "Buenas tardes"
+	var node_before := str(s.runner.view.get("node"))
+	_tap(s, Vector2(panel.say_button_rect().get_center()))
+	if str(s.runner.view.get("node")) == node_before and s.runner.last_match.is_empty():
+		msg += "Decir did not submit in the compact view; "
 	s.end_conversation()
 	s.queue_free()
 	return msg

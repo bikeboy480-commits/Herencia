@@ -8,7 +8,16 @@
 ## Touch (handle_touch): tap to continue, tap a reply to select it and tap it again to say
 ## it, drag or tap the arrows to scroll, tap the field to type (the software keyboard opens),
 ## "Decir" says the typed reply, footer buttons toggle hints and leave. While the software
-## keyboard is up the whole panel slides up so the prompt and field stay above it.
+## keyboard is up and leaves room (keyboard top at or below y = COMPACT_BELOW), the whole panel
+## slides up so the prompt and field stay above it. On phones the landscape keyboard covers
+## most of the screen, so the panel switches to the compact typing view instead (T-13):
+##   a short panel anchored just above the keyboard, the world stays visible above it
+##   header  name, encounter meters and the Salir / Pistas buttons (no footer row)
+##   text    the end of the prompt, as many lines as fit; tap or drag to scroll back
+##   field   the reply field and "Decir"          hint  one row (when hints are on and it fits)
+## Rows are dropped in this order when space is short: extra prompt lines, hint, header.
+## The field always stays; one prompt line stays unless the keyboard leaves under about
+## 70 px (normal) or 90 px (large) of screen.
 ##
 ## Layout in viewport pixels (640x360), fixed at the tallest (three-reply) size:
 ##   panel  x 8..632, y 196..356 (top edge exactly at the framing limit, y = 196)
@@ -50,6 +59,14 @@ const REPLY_ROWS := 3
 const MARKER_W := 14
 ## Right-hand column kept free for the page and scroll arrows.
 const ARROW_W := 12
+## Keyboard top (viewport y) below which the compact typing view replaces the lifted panel.
+const COMPACT_BELOW := 240.0
+## Most prompt lines the compact view shows at once.
+const COMPACT_MAX_LINES := 6
+## Frame art rows kept unscaled at the top and bottom when the frame is drawn shorter, and a
+## plain band of the paper (no ruled lines) stretched between them.
+const FRAME_MARGIN := 16
+const FRAME_BAND := Rect2(0, 60, 624, 70)
 ## Row tops, in viewport pixels.
 const NAME_Y := PANEL.position.y + 8
 const TEXT_Y := NAME_Y + ROW + 4
@@ -78,6 +95,18 @@ var touch_mode := false
 var no_autocorrect := true
 ## Pixels the panel is lifted while the software keyboard is up (viewport pixels).
 var keyboard_lift := 0
+## Compact typing view (see the header). panel_rect is the panel's current rectangle.
+var compact := false
+var panel_rect := PANEL
+## Prompt lines shown in the compact view, first shown line, and whether the header and the
+## hint row are shown (hint_y < 0 when not).
+var compact_rows := 0
+var compact_scroll := 0
+var compact_header := true
+## Every wrapped line of the current prompt (all pages), for the compact view.
+var prompt_lines := PackedStringArray()
+var _compact_pinned := true
+var _keyboard_top := 360.0
 ## Active layout (normal or large): font_size, row, text_lines, reply_rows and row tops.
 var font_size := FONT_SIZE
 var row := ROW
@@ -156,6 +185,18 @@ func _process(_delta: float) -> void:
 ## Switches between the 11 px and 22 px layouts. Keeps the current view.
 func set_large_text(on: bool) -> void:
 	large_text = on
+	_apply_layout()
+	if not view.is_empty():
+		var v := view
+		var keep_sel := selected
+		show_view(v)
+		select(keep_sel)
+
+
+## Normal (or large) layout, then the compact one on top of it when the compact view is on.
+func _apply_layout() -> void:
+	var on := large_text
+	panel_rect = PANEL
 	font_size = LARGE_FONT_SIZE if on else FONT_SIZE
 	row = LARGE_ROW if on else ROW
 	text_lines = 2
@@ -167,13 +208,50 @@ func set_large_text(on: bool) -> void:
 	# Large: the hint uses the second reply row (input views have a single field row).
 	hint_y = reply_y + row if on else HINT_Y
 	footer_y = FOOTER_Y
+	if compact:
+		_layout_compact()
 	input.add_theme_font_size_override("font_size", font_size)
 	_layout_input()
-	if not view.is_empty():
-		var v := view
-		var keep_sel := selected
-		show_view(v)
-		select(keep_sel)
+	queue_redraw()
+
+
+## Compact typing view above a keyboard whose top edge is _keyboard_top (viewport pixels).
+func _layout_compact() -> void:
+	var pad := 5 if large_text else 6
+	var bottom := floori(_keyboard_top) - 2
+	var avail := bottom - 2
+	var h := 2 * pad + row + 2
+	var total := prompt_lines.size()
+	var n := 0
+	if total > 0 and h + row + 4 <= avail:
+		n = 1
+		h += row + 4
+	compact_header = h + row + 2 <= avail
+	if compact_header:
+		h += row + 2
+	var show_hint := h + row + 2 <= avail and not _hint_for_view().is_empty()
+	if show_hint:
+		h += row + 2
+	while n < mini(total, COMPACT_MAX_LINES) and h + row <= avail:
+		n += 1
+		h += row
+	compact_rows = n
+	h = maxi(h, 2 * FRAME_MARGIN)
+	if _compact_pinned:
+		compact_scroll = maxi(total - n, 0)
+	compact_scroll = clampi(compact_scroll, 0, maxi(total - n, 0))
+	panel_rect = Rect2i(PANEL.position.x, bottom - h, PANEL.size.x, h)
+	var y := panel_rect.position.y + pad
+	name_y = y
+	footer_y = y + (row - ROW) / 2
+	if compact_header:
+		y += row + 2
+	text_y = y
+	if n > 0:
+		y += n * row + 4
+	reply_y = y + 1
+	y += row + 2
+	hint_y = y + 2 if show_hint else -1
 
 
 func set_no_autocorrect(on: bool) -> void:
@@ -181,17 +259,17 @@ func set_no_autocorrect(on: bool) -> void:
 	input.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL if on else LineEdit.KEYBOARD_TYPE_DEFAULT
 
 
-## Room left of the field for the "Decir" button in touch mode.
+## The "Decir" button left of the field (touch mode and the compact view).
 func say_button_rect() -> Rect2i:
 	var w := _w_at("Decir", font_size) + 12
-	return Rect2i(PANEL.end.x - PAD - ARROW_W - w, reply_y - 1, w, row + 2)
+	return Rect2i(panel_rect.end.x - PAD - ARROW_W - w, reply_y - 1, w, row + 2)
 
 
 func _layout_input() -> void:
-	var w := PANEL.size.x - 2 * PAD - marker_w - ARROW_W
-	if touch_mode:
+	var w := panel_rect.size.x - 2 * PAD - marker_w - ARROW_W
+	if touch_mode or compact:
 		w -= say_button_rect().size.x + 6
-	input.position = Vector2(PANEL.position.x + PAD + marker_w, reply_y - 1)
+	input.position = Vector2(panel_rect.position.x + PAD + marker_w, reply_y - 1)
 	input.size = Vector2(w, row + 2)
 
 
@@ -202,6 +280,8 @@ func show_view(v: Dictionary) -> bool:
 		close()
 		return false
 	var lines := wrap_text(str(v.get("text", "")), wrap_width())
+	prompt_lines = lines
+	_compact_pinned = true
 	pages = []
 	for i in range(0, maxi(lines.size(), 1), text_lines):
 		pages.append(lines.slice(i, i + text_lines))
@@ -220,6 +300,10 @@ func show_view(v: Dictionary) -> bool:
 	_last_input = ""
 	visible = true
 	_update_input()
+	if compact and input.visible:
+		_apply_layout()
+	elif compact:
+		_set_compact(false)
 	queue_redraw()
 	return true
 
@@ -230,6 +314,7 @@ func close() -> void:
 	input.release_focus()
 	view = {}
 	_set_lift(0)
+	_set_compact(false)
 
 
 func is_open() -> bool:
@@ -241,7 +326,7 @@ func on_last_page() -> bool:
 
 
 func text_width() -> int:
-	return PANEL.size.x - 2 * PAD
+	return panel_rect.size.x - 2 * PAD
 
 
 ## Width available to wrapped text: the row minus the arrow column.
@@ -316,10 +401,13 @@ func scroll_by(rows: int) -> void:
 		queue_redraw()
 
 
-## Footer buttons in touch mode: {id: rect}. "hints" only when the view has hints.
+## Footer buttons in touch mode (header row in the compact view): {id: rect}. "hints" only
+## when the view has hints. None when the compact header is dropped.
 func footer_buttons() -> Dictionary:
 	var out := {}
-	var x := PANEL.end.x - PAD
+	if compact and not compact_header:
+		return out
+	var x := panel_rect.end.x - PAD
 	for id in ["exit", "hints"]:
 		if id == "hints" and (view.get("kind") != "input" or view.get("hints", []).is_empty()):
 			continue
@@ -345,7 +433,13 @@ func handle_touch(event: InputEvent) -> bool:
 		return false
 	var pos: Vector2 = event.position - Vector2(0, -keyboard_lift)
 	if event is InputEventScreenDrag:
-		if view.get("kind") == "choice" and on_last_page() and _reply_area().has_point(Vector2i(_drag_from)):
+		if compact and _compact_text_area().has_point(Vector2i(_drag_from)):
+			var lines := int((pos.y - _drag_from.y) / row)
+			if lines != 0:
+				scroll_prompt(-lines)
+				_drag_from.y += lines * row
+				_drag_scrolled = true
+		elif view.get("kind") == "choice" and on_last_page() and _reply_area().has_point(Vector2i(_drag_from)):
 			var rows := int((_drag_from.y - pos.y) / row)
 			if rows != 0:
 				scroll_by(rows)
@@ -360,7 +454,7 @@ func handle_touch(event: InputEvent) -> bool:
 		return true
 	if _drag_scrolled:
 		return true
-	if not Rect2(PANEL).has_point(pos):
+	if not Rect2(panel_rect).has_point(pos):
 		return false
 	return tap(pos)
 
@@ -368,7 +462,7 @@ func handle_touch(event: InputEvent) -> bool:
 ## One tap at a viewport position inside the panel (keyboard lift already removed).
 func tap(pos: Vector2) -> bool:
 	var p := Vector2i(pos)
-	var fb := footer_buttons() if touch_mode else {}
+	var fb := footer_buttons() if touch_mode or compact else {}
 	for id in fb:
 		if fb[id].grow(3).has_point(p):
 			if id == "exit":
@@ -376,6 +470,8 @@ func tap(pos: Vector2) -> bool:
 			else:
 				hints_enabled = not hints_enabled
 				hints_toggled.emit(hints_enabled)
+				if compact:
+					_apply_layout()
 				queue_redraw()
 			return true
 	if not on_last_page():
@@ -389,7 +485,7 @@ func tap(pos: Vector2) -> bool:
 			advanced.emit()
 		"choice":
 			var area := _reply_area()
-			var arrow_x := PANEL.end.x - PAD - ARROW_W
+			var arrow_x := panel_rect.end.x - PAD - ARROW_W
 			if area.has_point(p) and p.x >= arrow_x:
 				scroll_by(-1 if p.y < area.get_center().y else 1)
 				return true
@@ -402,24 +498,61 @@ func tap(pos: Vector2) -> bool:
 						select(int(r["option"]))
 					return true
 		"input":
-			if say_button_rect().grow(3).has_point(p) and touch_mode:
+			var area := _compact_text_area()
+			if say_button_rect().grow(3).has_point(p) and (touch_mode or compact):
 				_on_input_submitted(input.text)
+			elif compact and area.has_point(p) and compact_rows < prompt_lines.size():
+				scroll_prompt(-1 if p.y < area.get_center().y else 1)
 			elif not input.has_focus():
 				input.grab_focus()
 	return true
 
 
 func _reply_area() -> Rect2i:
-	return Rect2i(PANEL.position.x + PAD, reply_y, text_width(), row * reply_rows_shown)
+	return Rect2i(panel_rect.position.x + PAD, reply_y, text_width(), row * reply_rows_shown)
 
 
-## Lifts the panel above the software keyboard. `keyboard_top` is the keyboard's top edge in
-## viewport pixels (360 or more when hidden). The lift never moves the panel top above y = 2.
+## Prompt rows of the compact view (empty when not compact or no lines are shown).
+func _compact_text_area() -> Rect2i:
+	if not compact or compact_rows == 0:
+		return Rect2i()
+	return Rect2i(panel_rect.position.x + PAD, text_y, text_width(), row * compact_rows)
+
+
+## Scrolls the compact view's prompt lines. Scrolling back to the end pins it there again.
+func scroll_prompt(lines: int) -> void:
+	var last := maxi(prompt_lines.size() - compact_rows, 0)
+	var before := compact_scroll
+	compact_scroll = clampi(compact_scroll + lines, 0, last)
+	_compact_pinned = compact_scroll == last
+	if compact_scroll != before:
+		cursor_moved.emit()
+		queue_redraw()
+
+
+## Fits the panel to the software keyboard. `keyboard_top` is the keyboard's top edge in
+## viewport pixels (360 or more when hidden). A short keyboard lifts the whole panel (never
+## above y = 2); a keyboard reaching above COMPACT_BELOW switches to the compact typing view.
 func fit_above_keyboard(keyboard_top: float) -> void:
-	var need := 0
-	if input.visible and keyboard_top < 360.0:
-		need = clampi(int(ceil(PANEL.end.y + 2 - keyboard_top)), 0, PANEL.position.y - 2)
-	_set_lift(need)
+	if not input.visible or keyboard_top >= 360.0:
+		_set_lift(0)
+		_set_compact(false)
+		return
+	if keyboard_top >= COMPACT_BELOW:
+		_set_compact(false)
+		_set_lift(clampi(int(ceil(PANEL.end.y + 2 - keyboard_top)), 0, PANEL.position.y - 2))
+		return
+	_set_lift(0)
+	_set_compact(true, keyboard_top)
+
+
+func _set_compact(on: bool, keyboard_top := 360.0) -> void:
+	var top := floorf(keyboard_top) if on else 360.0
+	if on == compact and top == _keyboard_top:
+		return
+	compact = on
+	_keyboard_top = top
+	_apply_layout()
 
 
 func _set_lift(px: int) -> void:
@@ -434,31 +567,55 @@ func visible_reply_rows() -> Array:
 	var out: Array = []
 	for r in range(scroll, mini(scroll + reply_rows_shown, reply_rows.size())):
 		var rr: Dictionary = reply_rows[r].duplicate()
-		rr["rect"] = Rect2i(PANEL.position.x + PAD, reply_y + (r - scroll) * row, text_width(), row)
+		rr["rect"] = Rect2i(panel_rect.position.x + PAD, reply_y + (r - scroll) * row, text_width(), row)
 		out.append(rr)
 	return out
 
 
-## Every rectangle drawn this frame (rows and the input field). Tests check they sit inside PANEL.
+## Every rectangle drawn this frame (rows and the input field). Tests check they sit inside panel_rect.
 func content_rects() -> Array:
-	var out: Array = [Rect2i(PANEL.position.x + PAD, name_y, text_width(), row)]
+	if compact:
+		return _compact_rects()
+	var out: Array = [Rect2i(panel_rect.position.x + PAD, name_y, text_width(), row)]
 	for i in (pages[page] as Array).size() if not pages.is_empty() else 0:
-		out.append(Rect2i(PANEL.position.x + PAD, text_y + i * row, text_width(), row))
+		out.append(Rect2i(panel_rect.position.x + PAD, text_y + i * row, text_width(), row))
 	for rr in visible_reply_rows():
 		out.append(rr["rect"])
 	if input.visible:
 		out.append(Rect2i(Rect2(input.position, input.size)))
 	if not current_hint().is_empty():
-		out.append(Rect2i(PANEL.position.x + PAD, hint_y, text_width(), row))
-	out.append(Rect2i(PANEL.position.x + PAD, footer_y, text_width(), ROW))
+		out.append(Rect2i(panel_rect.position.x + PAD, hint_y, text_width(), row))
+	out.append(Rect2i(panel_rect.position.x + PAD, footer_y, text_width(), ROW))
 	for b in footer_buttons().values():
 		if touch_mode:
 			out.append(b)
 	return out
 
 
+func _compact_rects() -> Array:
+	var x := panel_rect.position.x + PAD
+	var out: Array = []
+	if compact_header:
+		out.append(Rect2i(x, name_y, text_width(), row))
+		out.append_array(footer_buttons().values())
+	for i in compact_rows:
+		out.append(Rect2i(x, text_y + i * row, text_width(), row))
+	out.append(Rect2i(Rect2(input.position, input.size)))
+	out.append(say_button_rect())
+	if not current_hint().is_empty():
+		out.append(Rect2i(x, hint_y, text_width(), row))
+	return out
+
+
 ## The hint to show now, or {}: the lowest tier at first, one tier more per failed attempt.
+## In the compact view, {} when the hint row did not fit.
 func current_hint() -> Dictionary:
+	if compact and hint_y < 0:
+		return {}
+	return _hint_for_view()
+
+
+func _hint_for_view() -> Dictionary:
 	var hints: Array = view.get("hints", [])
 	if not hints_enabled or hints.is_empty() or view.get("kind") != "input":
 		return {}
@@ -545,26 +702,34 @@ func _body(x: int, top: int, s: String, color: Color) -> void:
 func _draw() -> void:
 	if not visible:
 		return
-	var p := Rect2(PANEL)
-	if frame != null:
+	var p := Rect2(panel_rect)
+	if frame != null and not compact:
 		draw_texture_rect(frame, p, false)
+	elif frame != null:
+		var m := FRAME_MARGIN
+		draw_texture_rect_region(frame, Rect2(p.position, Vector2(p.size.x, m)), Rect2(0, 0, PANEL.size.x, m))
+		draw_texture_rect_region(frame, Rect2(p.position.x, p.position.y + m, p.size.x, p.size.y - 2 * m), FRAME_BAND)
+		draw_texture_rect_region(frame, Rect2(p.position.x, p.end.y - m, p.size.x, m), Rect2(0, PANEL.size.y - m, PANEL.size.x, m))
 	else:
 		draw_rect(p, C_BORDER)
 		draw_rect(p.grow(-2), C_FILL)
 		draw_rect(p.grow(-4), C_INNER, false, 1.0)
-	var x := PANEL.position.x + PAD
+	var x := panel_rect.position.x + PAD
+	if compact:
+		_draw_compact(x)
+		return
 	if str(view.get("speaker_name", "")) != "":
 		_body(x, name_y, str(view["speaker_name"]), C_NAME)
 	var status := str(view.get("status", ""))
 	if status != "":
-		_text(PANEL.end.x - PAD - _w(status), name_y, status, C_DIM)
+		_text(panel_rect.end.x - PAD - _w(status), name_y, status, C_DIM)
 	if not pages.is_empty():
 		var lines: Array = pages[page]
 		for i in lines.size():
 			_body(x, text_y + i * row, lines[i], C_INK)
 	var last := on_last_page()
 	if not last:
-		_text(PANEL.end.x - PAD - 7, text_y + row * (text_lines - 1), "▼", C_NAME)
+		_text(panel_rect.end.x - PAD - 7, text_y + row * (text_lines - 1), "▼", C_NAME)
 	if last and view.get("kind") == "choice":
 		for rr in visible_reply_rows():
 			var r: Rect2i = rr["rect"]
@@ -575,9 +740,9 @@ func _draw() -> void:
 				_body(r.position.x, r.position.y, ">", C_NAME)
 			_body(r.position.x + marker_w, r.position.y, rr["text"], C_INK)
 		if scroll > 0:
-			_text(PANEL.end.x - PAD - 7, reply_y, "▲", C_DIM)
+			_text(panel_rect.end.x - PAD - 7, reply_y, "▲", C_DIM)
 		if scroll + reply_rows_shown < reply_rows.size():
-			_text(PANEL.end.x - PAD - 7, reply_y + row * (reply_rows_shown - 1), "▼", C_DIM)
+			_text(panel_rect.end.x - PAD - 7, reply_y + row * (reply_rows_shown - 1), "▼", C_DIM)
 	if last and view.get("kind") == "input":
 		_body(x, reply_y, ">", C_NAME)
 		if touch_mode:
@@ -596,6 +761,41 @@ func _draw() -> void:
 			draw_rect(Rect2(b), C_SELECT)
 			draw_rect(Rect2(b), C_BORDER, false, 1.0)
 			_text(b.position.x + 5, b.position.y + 1, _button_label(id), C_INK)
+
+
+func _draw_compact(x: int) -> void:
+	var right := panel_rect.end.x - PAD
+	if compact_header:
+		var speaker := str(view.get("speaker_name", ""))
+		_body(x, name_y, speaker, C_NAME)
+		var fb := footer_buttons()
+		for id in fb:
+			var b: Rect2i = fb[id]
+			right = mini(right, b.position.x - 8)
+			draw_rect(Rect2(b), C_SELECT)
+			draw_rect(Rect2(b), C_BORDER, false, 1.0)
+			_text(b.position.x + 5, b.position.y + 1, _button_label(id), C_INK)
+		# Meters sit left of the buttons; dropped if they would run into the name.
+		var status := str(view.get("status", ""))
+		if status != "" and right - _w(status) > x + _wb(speaker) + 8:
+			_text(right - _w(status), footer_y, status, C_DIM)
+	var arrow_x := panel_rect.end.x - PAD - 7
+	for i in compact_rows:
+		var li := compact_scroll + i
+		if li < prompt_lines.size():
+			_body(x, text_y + i * row, prompt_lines[li], C_INK)
+	if compact_rows > 0 and compact_scroll > 0:
+		_text(arrow_x, text_y, "▲", C_DIM)
+	if compact_rows > 0 and compact_scroll + compact_rows < prompt_lines.size():
+		_text(arrow_x, text_y + row * (compact_rows - 1), "▼", C_DIM)
+	_body(x, reply_y, ">", C_NAME)
+	var sb := say_button_rect()
+	draw_rect(Rect2(sb), C_INNER)
+	draw_rect(Rect2(sb), C_BORDER, false, 1.0)
+	_body(sb.position.x + 6, sb.position.y + 1, "Decir", C_INK)
+	var hint := current_hint()
+	if not hint.is_empty():
+		_body(x, hint_y, "Pista: " + str(hint["text"]), C_HINT)
 
 
 func _footer(last: bool) -> String:

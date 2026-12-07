@@ -4,3 +4,5 @@
 *.wav binary
 *.ttf binary
 *.otf binary
+*.bat binary
+*.keystore binary

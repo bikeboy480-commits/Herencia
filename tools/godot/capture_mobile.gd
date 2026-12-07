@@ -1,5 +1,5 @@
 ## Renders 1x screenshots of the phone interface in the testing village: touch controls,
-## touch dialogue at both text sizes, the panel lifted above a simulated software keyboard,
+## touch dialogue at both text sizes, the compact typing view above simulated phone keyboards,
 ## and the menu. Needs a rendering driver (not --headless):
 ##   godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_mobile.gd -- <out_dir>
 extends SceneTree
@@ -81,6 +81,9 @@ func _run() -> void:
 		scene.panel.fit_above_keyboard(ScreenMetrics.keyboard_top_for(Vector2i(2400, 1080), 560))
 		scene.panel.set_process(false)
 		await _shot(out, "touch_keyboard_%s" % tag)
+		# Pixel 9 (2424x1080, 3x): the keyboard covers about two thirds of the screen.
+		scene.panel.fit_above_keyboard(ScreenMetrics.keyboard_top_for(Vector2i(2424, 1080), 720))
+		await _shot(out, "touch_keyboard_pixel9_%s" % tag)
 		scene.panel.set_process(true)
 		scene.end_conversation()
 	scene.open_menu()

@@ -20,6 +20,12 @@ rm -f "$OUT" "$OUT.idsig" "$OUT.sha256"
 test -s "$OUT" || { echo "export failed: no APK"; exit 1; }
 python3 tools/verify_apk.py "$OUT"
 apksigner verify "$OUT" >/dev/null 2>&1 && echo "signature: ok (debug key)"
+# Must be the pinned test key (tools/android/herencia-test.keystore, cert SHA-256 below), or
+# the APK will not install over the previous build on Matt's phone.
+PINNED="aa72bd4c7ccb554fec8a9baf1d89d7dbd9e7892a1cf89ec886bf08c3e181ab9b"
+apksigner verify --print-certs "$OUT" 2>/dev/null | grep -q "SHA-256 digest: $PINNED" \
+  || { echo "APK not signed with the pinned test key; run tools/android/setup_cloud.sh"; exit 1; }
+echo "signing key: pinned test key"
 sha256sum "$OUT" | cut -d' ' -f1 > "$OUT.sha256"
 echo "APK: $OUT ($(du -h "$OUT" | cut -f1)), sha256 $(cat "$OUT.sha256")"
 if [ "${KEEP_CONTENT:-0}" != "1" ]; then
