@@ -4,7 +4,6 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 
 ## [Unreleased]
 
-
 ### Added
 - Art review build (D-025): `android_art_review` profile ships named sealed art-only packs; review creature sprites walk loops in the testing village (`PatrolWalker`). APK 0.1.3 (version code 4).
 - `LearnerModel` (T-11b, D-024): persistent mastery per formulation, intent and lexical unit from typed answers (supported and independent recall, transfer across contexts, retention after play time; unclear answers never lower scores), saved as the `learner` save section with content migrations. The `mastery` condition reads it. `IntentMatcher` results name the matched formulation. Tuning in `game/config/tuning.json` `learner`.
