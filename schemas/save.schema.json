@@ -3,48 +3,121 @@
   "title": "Herencia save file",
   "description": "user://saves/<namespace>/<slot>.json, written by the SaveSystem (format_version 1). IDs, pack versions and numbers only. Older versions are upgraded on load; version 0 was a bare GameState snapshot.",
   "type": "object",
-  "required": ["format", "format_version", "namespace", "slot", "saved_at", "packs", "state", "systems"],
+  "required": [
+    "format",
+    "format_version",
+    "namespace",
+    "slot",
+    "saved_at",
+    "packs",
+    "state",
+    "systems"
+  ],
   "additionalProperties": false,
   "properties": {
-    "format": {"const": "herencia.save"},
-    "format_version": {"const": 1},
-    "namespace": {"enum": ["sandbox", "canonical"]},
-    "slot": {"type": "string", "pattern": "^[a-z0-9_]{1,32}$"},
-    "saved_at": {"description": "Unix time, seconds, UTC.", "type": "integer", "minimum": 0},
-    "game_version": {"type": "string"},
-    "play_time_s": {"type": "integer", "minimum": 0},
+    "format": {
+      "const": "herencia.save"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "namespace": {
+      "enum": [
+        "sandbox",
+        "canonical"
+      ]
+    },
+    "slot": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+    },
+    "saved_at": {
+      "description": "Unix time, seconds, UTC.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "game_version": {
+      "type": "string"
+    },
+    "play_time_s": {
+      "type": "integer",
+      "minimum": 0
+    },
     "packs": {
       "description": "Pack ID to the pack version loaded when saving.",
       "type": "object",
-      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
-      "additionalProperties": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      }
     },
     "location": {
       "type": "object",
-      "required": ["area"],
+      "required": [
+        "area"
+      ],
       "additionalProperties": false,
       "properties": {
-        "area": {"type": "string", "minLength": 1},
-        "x": {"type": "integer"},
-        "y": {"type": "integer"},
-        "facing": {"enum": ["up", "down", "left", "right"]}
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "facing": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        }
       }
     },
     "state": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "flags": {"$ref": "#/$defs/id_map", "additionalProperties": {"type": "boolean"}},
-        "counters": {"$ref": "#/$defs/id_map", "additionalProperties": {"type": "integer"}},
+        "flags": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "counters": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
         "quests": {
           "$ref": "#/$defs/id_map",
           "additionalProperties": {
             "type": "object",
-            "required": ["status", "stage"],
+            "required": [
+              "status",
+              "stage"
+            ],
             "additionalProperties": false,
             "properties": {
-              "status": {"enum": ["inactive", "active", "completed", "failed"]},
-              "stage": {"type": "string"}
+              "status": {
+                "enum": [
+                  "inactive",
+                  "active",
+                  "completed",
+                  "failed"
+                ]
+              },
+              "stage": {
+                "type": "string"
+              }
             }
           }
         },
@@ -54,38 +127,144 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "discovered": {"type": "boolean"},
-              "parts": {"type": "object", "additionalProperties": {"const": true}}
+              "discovered": {
+                "type": "boolean"
+              },
+              "parts": {
+                "type": "object",
+                "additionalProperties": {
+                  "const": true
+                }
+              }
             }
           }
         },
-        "grants": {"$ref": "#/$defs/id_map", "additionalProperties": {"const": true}},
-        "understanding": {"type": "object", "additionalProperties": {"type": "integer"}},
-        "relationships": {"$ref": "#/$defs/id_map", "additionalProperties": {"type": "integer"}},
-        "reentry": {"type": "integer"},
-        "encounter_outcomes": {"$ref": "#/$defs/id_map", "additionalProperties": {"type": "string"}},
+        "grants": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "const": true
+          }
+        },
+        "understanding": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "relationships": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "reentry": {
+          "type": "integer"
+        },
+        "encounter_outcomes": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "variants": {
           "type": "object",
-          "propertyNames": {"pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+#[A-Za-z0-9_]+$"},
-          "additionalProperties": {"type": "integer", "minimum": 0}
-        },
-        "mastery_scores": {
-          "$ref": "#/$defs/id_map",
-          "additionalProperties": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}}
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+#[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     },
     "systems": {
       "description": "One section per system that stores its own data (learner model, Field Guide, reentry). Each system owns its section's shape.",
       "type": "object",
-      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
-      "additionalProperties": {"type": "object"}
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      },
+      "properties": {
+        "learner": {
+          "$ref": "#/$defs/learner"
+        }
+      }
     }
   },
   "$defs": {
     "id_map": {
       "type": "object",
-      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$", "maxLength": 128}
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+        "maxLength": 128
+      }
+    },
+    "learner": {
+      "description": "LearnerModel section (D-024): evidence per formulation, intent or lexical unit ID.",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "scores",
+              "seen",
+              "ok",
+              "last_ok_s",
+              "contexts"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "scores": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "recognition",
+                    "listening",
+                    "supported_recall",
+                    "independent_recall",
+                    "transfer",
+                    "retention"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "seen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ok": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_ok_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "contexts": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

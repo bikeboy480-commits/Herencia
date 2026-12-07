@@ -35,6 +35,9 @@ var view: Dictionary = {}
 ## Node keys entered, in order, for tests and the debug overlay. IDs only.
 var trace: PackedStringArray = []
 var last_match: Dictionary = {}
+## Set by the owner before submit(): a hint is on screen. Typed answers are reported to
+## `state.learner` (D-024) as supported when true.
+var hint_visible := false
 var warnings: PackedStringArray = []
 
 var _dialogue: Dictionary = {}
@@ -108,6 +111,8 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	for a in accepted:
 		candidates.append(str(a.get("intent", "")))
 	last_match = {"result": "unclear", "intent": ""} if uncertain else matcher.match_text(text, candidates)
+	if state.learner:
+		state.learner.observe_typed(last_match, candidates, str(_dialogue.get("id", "")), hint_visible)
 	var key := _key()
 	if last_match["result"] == "intent":
 		for a in accepted:

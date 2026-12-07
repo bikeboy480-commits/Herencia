@@ -7,7 +7,9 @@
 ## - never across negation (both sides must have the same negation tokens);
 ## - never across a minimal pair form or ñ (those letters must match exactly);
 ## - the near-miss must point at a single candidate intent.
-## Result: {result: "intent" | "no_match" | "unclear", intent: String}. "unclear" also
+## Result: {result: "intent" | "no_match" | "unclear", intent: String}; an "intent" result
+## also carries `formulation`, the ID of the first formulation of that intent whose text
+## (after slot expansion and normalization) equals the input, for the LearnerModel. "unclear" also
 ## carries `near` (the intent it resembled) for logs and tests; it is never accepted.
 ## The Python validator still skips `unclear` match tests; porting this rule there is T-6.
 class_name IntentMatcher
@@ -19,6 +21,8 @@ const MAX_EXPANSIONS := 500
 var _table: Dictionary = {}
 ## intent id -> Array of normalized surfaces
 var _surfaces: Dictionary = {}
+## intent id -> {normalized surface: formulation id}
+var _formulation_of: Dictionary = {}
 var _protected: Dictionary = {}
 
 
@@ -30,15 +34,19 @@ func _init(registry: ContentRegistry = null) -> void:
 func build(intents: Dictionary, minimal_pairs: Array) -> void:
 	_table.clear()
 	_surfaces.clear()
+	_formulation_of.clear()
 	_protected = SpanishText.protected_forms(minimal_pairs)
 	for intent_id in intents:
 		var list: Array = []
+		var forms: Dictionary = {}
+		_formulation_of[intent_id] = forms
 		for fm in intents[intent_id].get("formulations", []):
 			for surface in expand(str(fm.get("text", "")), fm.get("slots", [])):
 				var key := SpanishText.normalize(surface, _protected)
 				if key == "" or key in list:
 					continue
 				list.append(key)
+				forms[key] = str(fm.get("id", ""))
 				var ids: Array = _table.get_or_add(key, [])
 				if not intent_id in ids:
 					ids.append(intent_id)
@@ -60,7 +68,7 @@ func match_text(input: String, candidates: Array = []) -> Dictionary:
 		if id in pool:
 			hits.append(id)
 	if hits.size() == 1:
-		return {"result": "intent", "intent": hits[0]}
+		return {"result": "intent", "intent": hits[0], "formulation": _formulation_of[hits[0]].get(key, "")}
 	if hits.size() > 1:
 		# The validator rejects ambiguous formulations; treat a leak as uncertain, never a guess.
 		return {"result": "unclear", "intent": "", "near": ""}

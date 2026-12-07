@@ -340,6 +340,12 @@ func _keep(id: String, defined, namespaces: Dictionary, counts: Dictionary) -> S
 	return new_id
 
 
+## For a system's load function: the current ID for a saved ID, or "" to drop it (retired,
+## or no longer in `defined` although its namespace is loaded). `defined` null: no check.
+func keep_id(id: String, defined) -> String:
+	return _keep(id, defined, _loaded_namespaces(), {})
+
+
 func _remap(src: Dictionary, defined, namespaces: Dictionary, counts: Dictionary) -> Dictionary:
 	var out := {}
 	for k in src:
@@ -363,9 +369,6 @@ func migrate_state(st: Dictionary) -> Dictionary:
 	out["grants"] = _remap(st.get("grants", {}), null, ns, counts)
 	out["relationships"] = _remap(st.get("relationships", {}), registry.characters, ns, counts)
 	out["encounter_outcomes"] = _remap(st.get("encounter_outcomes", {}), registry.encounters, ns, counts)
-	var targets := registry.intents.duplicate()
-	targets.merge(registry.units)
-	out["mastery_scores"] = _remap(st.get("mastery_scores", {}), targets, ns, counts)
 	var variants := {}
 	for k in st.get("variants", {}):
 		var key := str(k)

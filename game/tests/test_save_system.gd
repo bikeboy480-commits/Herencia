@@ -52,13 +52,19 @@ func test_save_and_load_round_trip() -> String:
 	st.apply([{"op": "set_flag", "flag": "pdp.flag.met_vendor", "value": true},
 		{"op": "add_counter", "counter": "pdp.ctr.coins", "amount": -2, "grant": "pdp.grant.compra_pan"},
 		{"op": "unlock_guide", "entry": "pdp.fg.criatura_a", "part": "orig1"}])
-	st.mastery_scores["pdp.int.greet"] = {"recognition": 0.75}
+	var learner := LearnerModel.new(reg)
+	st.learner = learner
+	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
+	learner.observe_typed({"result": "intent", "intent": "pdp.int.greet", "formulation": "pdp.frm.greet_hola"}, [], "pdp.dlg.tienda", false)
 	saves.location = {"area": "testing_village", "x": 100, "y": 200, "facing": "up"}
 	saves.play_time_s = 61.5
 	if not saves.save("1"):
 		return "save failed %s" % saves.errors
 	var st2 := GameState.new(reg)
 	var loads := _system(st2)
+	var learner2 := LearnerModel.new(reg)
+	st2.learner = learner2
+	loads.register_system(LearnerModel.SYSTEM_ID, learner2.to_dict, learner2.load_dict)
 	if not loads.load_slot("1"):
 		return "load failed %s" % loads.errors
 	var msg := ""
@@ -66,7 +72,9 @@ func test_save_and_load_round_trip() -> String:
 		msg += "state lost; "
 	if not st2.check({"op": "guide_unlocked", "entry": "pdp.fg.criatura_a", "part": "orig1"}):
 		msg += "guide lost; "
-	if st2.mastery_scores.get("pdp.int.greet", {}).get("recognition") != 0.75:
+	if learner2.score("pdp.frm.greet_hola", "independent_recall") != learner.score("pdp.frm.greet_hola", "independent_recall") \
+			or learner2.score("pdp.frm.greet_hola", "independent_recall") <= 0.0 \
+			or not st2.check({"op": "mastery", "target": "pdp.int.greet", "skill": "supported_recall", "at_least": 0.2}):
 		msg += "mastery lost; "
 	if loads.location.get("area") != "testing_village" or int(loads.location.get("x")) != 100 or loads.location.get("facing") != "up":
 		msg += "location %s; " % loads.location
@@ -167,9 +175,16 @@ func test_content_migrations() -> String:
 	var r := _migrating_registry()
 	var st := GameState.new(r)
 	var saves := _system(st)
+	var learner := LearnerModel.new(r)
+	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
 	if not saves.load_data(_vector("migration_v1.json")):
 		return "load failed %s" % saves.errors
 	var msg := ""
+	if learner.score("pdp.int.greet", "independent_recall") != 0.5 or learner.items.has("pdp.frm.greet_gone") \
+			or not learner.items.has("zzz.int.kept"):
+		msg += "learner items %s; " % [learner.items.keys()]
+	elif learner.items["pdp.int.greet"]["contexts"] != ["pdp.dlg.tienda", "pdp.dlg.guia"]:
+		msg += "learner contexts %s; " % [learner.items["pdp.int.greet"]["contexts"]]
 	if not st.flags.get("pdp.flag.met_vendor", false):
 		msg += "chained rename not applied; "
 	for gone in ["pdp.flag.old_met", "pdp.flag.older", "pdp.flag.gone", "pdp.flag.removed"]:

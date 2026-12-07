@@ -34,7 +34,9 @@ def test_format_0_is_not_format_1():
     (("state", "flags"), {"NotAnId": True}),
     (("state", "flags"), {"pdp.flag.x": "yes"}),
     (("state", "quests"), {"pdp.qst.pan": {"status": "done", "stage": "a"}}),
-    (("state", "mastery_scores"), {"pdp.int.greet": {"recognition": 2}}),
+    (("state", "mastery_scores"), {"pdp.int.greet": {"recognition": 0.5}}),
+    (("systems", "learner"), {"items": {"pdp.int.greet": {"scores": {"recognition": 2}, "seen": 1, "ok": 1, "last_ok_s": 0, "contexts": []}}}),
+    (("systems", "learner"), {"items": {"pdp.int.greet": {"scores": {"guessing": 0.5}, "seen": 1, "ok": 1, "last_ok_s": 0, "contexts": []}}}),
     (("state", "text"), {"pdp.str.x": "words"}),
     (("location",), {"area": "a", "facing": "north"}),
 ])

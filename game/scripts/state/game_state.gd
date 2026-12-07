@@ -9,7 +9,7 @@
 ## - Quests advance in update_quests(), run after every batch of effects.
 ## - Encounter-only conditions (`meter`, `observed`) read `encounter`, a context the
 ##   EncounterRunner will fill; outside an encounter they are false.
-## - `mastery` reads `mastery_scores` until the LearnerModel exists (empty means 0).
+## - `mastery` reads `learner` (a LearnerModel, D-024); without one every score is 0.
 ## Logs and errors carry IDs only, never content text.
 class_name GameState
 extends RefCounted
@@ -32,8 +32,8 @@ var reentry := 0
 var encounter_outcomes: Dictionary = {}
 ## Dialogue line variation memory: "<dialogue>#<node>" -> last variant index.
 var variants: Dictionary = {}
-## target id -> {skill: score 0..1}. Placeholder until the LearnerModel exists.
-var mastery_scores: Dictionary = {}
+## LearnerModel for `mastery` conditions. Owned and saved separately (its own save section).
+var learner: LearnerModel
 ## Set by the EncounterRunner during an encounter: {meters: {}, observed: {}}.
 var encounter: Dictionary = {}
 var errors: PackedStringArray = []
@@ -56,7 +56,6 @@ func reset() -> void:
 	encounter_outcomes.clear()
 	variants.clear()
 	encounter.clear()
-	mastery_scores.clear()
 	errors.clear()
 	reentry = 0
 	if registry == null:
@@ -114,7 +113,7 @@ func check(cond) -> bool:
 		"relationship":
 			return compare(int(relationships.get(cond.get("character"), 0)), str(cond.get("cmp")), int(cond.get("value", 0)))
 		"mastery":
-			var score := float(mastery_scores.get(cond.get("target"), {}).get(cond.get("skill"), 0.0))
+			var score := learner.score(str(cond.get("target")), str(cond.get("skill"))) if learner else 0.0
 			return score >= float(cond.get("at_least", 0.0))
 		"meter":
 			if encounter.is_empty():
@@ -291,7 +290,6 @@ func to_dict() -> Dictionary:
 		"grants": grants.duplicate(), "understanding": understanding.duplicate(),
 		"relationships": relationships.duplicate(), "reentry": reentry,
 		"encounter_outcomes": encounter_outcomes.duplicate(), "variants": variants.duplicate(),
-		"mastery_scores": mastery_scores.duplicate(true),
 	}
 
 
@@ -311,5 +309,4 @@ func from_dict(d: Dictionary) -> bool:
 	reentry = int(d.get("reentry", 0))
 	encounter_outcomes = d.get("encounter_outcomes", {}).duplicate()
 	variants = d.get("variants", {}).duplicate()
-	mastery_scores = d.get("mastery_scores", {}).duplicate(true)
 	return true

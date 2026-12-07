@@ -15,6 +15,10 @@ const DEFAULTS := {
 	"encounter_profiles": {
 		"default": {"start": {"tension": 1, "mutual_understanding": 0, "lucidity": 0}, "max": 5, "dream": false},
 	},
+	## LearnerModel (D-024): share of the gap to 1 gained on a success, share of the score lost
+	## on a clear miss, play time between successes that counts as retention, and how many
+	## distinct contexts are remembered per target for transfer.
+	"learner": {"gain": 0.25, "loss": 0.1, "retention_gap_s": 1800, "max_contexts": 8},
 }
 
 
