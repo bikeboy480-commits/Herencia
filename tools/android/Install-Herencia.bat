@@ -40,12 +40,30 @@ if not "%STATE%"=="device" (
 )
 
 echo Installing on the phone. This takes about half a minute...
-"%ADB%" install -r "%APK%"
-if errorlevel 1 (
-  echo.
-  echo The install failed. Take a photo of this window and send it to Claude.
-  goto done
-)
+set "LOG=%TEMP%\herencia-install.txt"
+"%ADB%" install -r "%APK%" > "%LOG%" 2>&1
+type "%LOG%"
+findstr /c:"INSTALL_FAILED_UPDATE_INCOMPATIBLE" "%LOG%" >nul && goto reinstall
+findstr /c:"Success" "%LOG%" >nul && goto installed
+goto failed
+
+:reinstall
+echo.
+echo The game on the phone was signed with an older test key, so it must be removed first.
+echo Removing it resets the village save on the phone.
+choice /c YN /m "Remove the old version and install the new one"
+if errorlevel 2 goto done
+"%ADB%" uninstall %PKG%
+"%ADB%" install "%APK%" > "%LOG%" 2>&1
+type "%LOG%"
+findstr /c:"Success" "%LOG%" >nul && goto installed
+
+:failed
+echo.
+echo The install failed. Take a photo of this window and send it to Claude.
+goto done
+
+:installed
 "%ADB%" shell monkey -p %PKG% 1 >nul 2>&1
 echo.
 for /f "tokens=*" %%V in ('call "%ADB%" shell dumpsys package %PKG% ^| findstr versionName') do echo Installed %%V

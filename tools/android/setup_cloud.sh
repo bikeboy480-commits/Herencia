@@ -43,4 +43,12 @@ if grep -q '^export/android/android_sdk_path' "$SETTINGS"; then
 else
   echo "export/android/android_sdk_path = \"$SDK_DIR\"" >> "$SETTINGS"
 fi
+# Pinned test key: every build is signed with tools/android/herencia-test.keystore so a new
+# APK installs over the previous one (a fresh debug key per machine would block updates).
+KS="$REPO/tools/android/herencia-test.keystore"
+for kv in "debug_keystore = \"$KS\"" 'debug_keystore_user = "androiddebugkey"' 'debug_keystore_pass = "android"'; do
+  key="${kv%% =*}"
+  sed -i "/^export\/android\/$key = /d" "$SETTINGS"
+  echo "export/android/$kv" >> "$SETTINGS"
+done
 echo "Android export ready: Godot $GODOT_VERSION, SDK tools in $SDK_DIR"

@@ -9,7 +9,7 @@ Spoiler-safe. The test APK holds only the noncanonical testing village (`pueblo_
 1. Download the new APK from the Claude thread into Downloads.
 2. Plug in and unlock the phone, then double-click `Install-Herencia.bat`.
 
-It finds adb, picks the newest `herencia-pueblo-de-pruebas-*.apk` in Downloads, installs it over the old one (save kept), opens the game and shows the installed version. If the phone is not found it says what to tap. The phone needs USB debugging on (already set on Matt's Pixel 9). The Claude app's file viewer cannot install APKs, and Claude's remote sessions may be blocked from running adb, so the double-click file is the reliable route.
+It finds adb, picks the newest `herencia-pueblo-de-pruebas-*.apk` in Downloads, installs it over the old one (save kept), opens the game and shows the installed version. If the phone is not found it says what to tap. If the phone has a build signed with a different key it offers to remove the old one first (that resets the village save). The phone needs USB debugging on (already set on Matt's Pixel 9). The Claude app's file viewer cannot install APKs, and Claude's remote sessions may be blocked from running adb, so the double-click file is the reliable route.
 
 **Without a PC:**
 
@@ -29,6 +29,10 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 - Typed Spanish: the keyboard opens when the field appears (tap the field if it does not). Type and press Done or "Decir". Long-press a letter for accents and ñ, or add a Spanish keyboard.
 - "Pistas" and "Salir" at the bottom of the panel toggle hints and leave the conversation.
 - Menu (top right, or the Android back button outside a conversation): hints, large text, keyboard autocorrect, music and sound volume, touch controls, test data overlay, reset the village. The bottom of the menu shows the screen size, scale and safe area: include it in a screenshot when reporting a layout problem.
+
+## Signing key
+
+Every test APK is signed with the pinned key `tools/android/herencia-test.keystore` (debug-style, alias `androiddebugkey`, password `android`, certificate SHA-256 `aa72bd4c...e181ab9b`). `setup_cloud.sh` points Godot at it and `build_apk.sh` refuses an APK signed with anything else, so each build installs over the previous one. Builds up to 0.1.1 used a per-machine key and need one uninstall. It is a test key only, never a store key.
 
 ## Device test checklist
 
