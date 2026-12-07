@@ -6,7 +6,7 @@ Spoiler-safe: prints pack IDs, counts and pass or fail only.
 Checks:
 - every content pack manifest in the APK (assets/content/<pack>/manifest.json) is public
   (no sealed pack), and the set of packs matches BUILD_MANIFEST.json in the APK. With
-  --profile android_art_review, the sealed packs that profile names (D-025) may be present,
+  --profile android_art_review, the sealed packs that profile names (D-027) may be present,
   and only as art: manifest, sprites/*.json and assets/sprites/ images
 - no file under assets/content belongs to a folder without a manifest
 - the packs extracted from the APK pass the validator in strict mode. Images ship as Godot

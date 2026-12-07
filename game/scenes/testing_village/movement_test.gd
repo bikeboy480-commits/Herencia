@@ -4,8 +4,8 @@
 ## through DialogueRunner and DialoguePanel. Typed replies are matched to authored intents.
 ## The two test creatures start encounters (EncounterRunner) in the same panel.
 ## Controls: arrows or WASD move, E talks and continues, Up/Down pick a reply, Enter says a
-## typed reply, Esc leaves a conversation (or quits), F1 toggles hints, F4 resets the
-## village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
+## typed reply, Esc leaves a conversation (or quits), F1 toggles hints, G opens the Field
+## Guide, F4 resets the village state, F2 toggles camera smoothing, F3 toggles the debug overlay, 1/2/3 set the
 ## window to 1x/2x/3x. M and N step the music and SFX volume, J steps through the music cues.
 ## Sound: AudioDirector plays placeholder cues from config/audio.json (D-020).
 ## Touch (phones; D-022): floating stick on the left, "Hablar" button, tap a character to
@@ -59,7 +59,7 @@ const LAYOUT := [
 	"########################################",
 ]
 
-## Art review (D-025): creature sprites no character uses (in practice, a sealed art pack in
+## Art review (D-027): creature sprites no character uses (in practice, a sealed art pack in
 ## the art review build) walk loops starting at these tiles, east of the river. In other
 ## builds there are none and nothing is placed.
 const REVIEW_TILES := [Vector2i(23, 13), Vector2i(28, 13), Vector2i(33, 13)]
@@ -99,6 +99,8 @@ var _notice_until := 0
 var settings: UiSettings
 var saves: SaveSystem
 var learner: LearnerModel
+var guide: FieldGuide
+var guide_screen: FieldGuideScreen
 ## Saves folder. Tests point it at a temp folder.
 var saves_root := SaveSystem.ROOT
 var touch: TouchControls
@@ -130,6 +132,8 @@ func _ready() -> void:
 	learner.clock = func() -> float: return saves.play_time_s
 	state.learner = learner
 	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
+	guide = FieldGuide.new(registry, state)
+	saves.register_system(FieldGuide.SYSTEM_ID, guide.to_dict, guide.load_dict)
 	audio = AudioDirector.new()
 	add_child(audio)
 	audio.set_area(AREA_ID)
@@ -202,6 +206,11 @@ func _ready() -> void:
 	menu_layer.layer = 20
 	add_child(menu_layer)
 	menu_layer.add_child(menu)
+	guide_screen = FieldGuideScreen.new(guide)
+	guide_screen.closed.connect(func():
+		audio.play_sfx("sfx.ui.cancel")
+		_sync_touch())
+	menu_layer.add_child(guide_screen)
 
 	var dbg := CanvasLayer.new()
 	dbg.layer = 100
@@ -270,6 +279,10 @@ func _match_summary() -> String:
 ## Esc and F1 work even while the reply field has focus, so they are read before the GUI.
 ## The menu takes keys first while it is open.
 func _input(event: InputEvent) -> void:
+	if guide_screen.visible and (event is InputEventKey or event is InputEventMouseButton):
+		if guide_screen.handle_key(event):
+			get_viewport().set_input_as_handled()
+		return
 	if menu.visible and event is InputEventKey:
 		if menu.handle_key(event):
 			get_viewport().set_input_as_handled()
@@ -314,9 +327,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_notice("Hints %s" % ("on" if panel.hints_enabled else "off"), 2000)
 		KEY_TAB:
 			open_menu()
+		KEY_G:
+			open_guide()
 		KEY_F4:
 			state.reset()
 			learner.reset()
+			guide.reset()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 		KEY_M:
@@ -448,7 +464,7 @@ func _footsteps() -> void:
 
 
 func _sync_touch() -> void:
-	touch.set_active(not panel.is_open() and not menu.visible and not camera.is_holding())
+	touch.set_active(not panel.is_open() and not menu.visible and not guide_screen.visible and not camera.is_holding())
 
 
 ## The closest cast member within TALK_RANGE of the player, or null.
@@ -463,6 +479,8 @@ func nearest_in_range() -> PlayerController:
 
 ## Touch routing: menu first, then the dialogue panel, then the field controls.
 func route_touch(event: InputEvent) -> bool:
+	if guide_screen.visible:
+		return guide_screen.handle_touch(event)
 	if menu.visible:
 		return menu.handle_touch(event)
 	if panel.is_open() and panel.handle_touch(event):
@@ -502,6 +520,7 @@ func _refresh_menu() -> void:
 		"sfx": "Efectos: %d%%" % roundi(audio.volumes.get("sfx", 0) * 100),
 		"touch_controls": "Controles táctiles: %s" % yes.call("touch_controls"),
 		"debug": "Datos de prueba: %s" % yes.call("debug"),
+		"guide": "Guía de campo" + (" (%d con novedades)" % guide.new_count() if guide.new_count() > 0 else ""),
 		"save": "Guardar partida",
 		"load": "Cargar partida" if saves.has_slot(SAVE_SLOT) else "Cargar partida (vacío)",
 		"reset": "Reiniciar el pueblo",
@@ -523,6 +542,9 @@ func _on_menu(id: String) -> void:
 			apply_settings()
 		"music", "sfx":
 			audio.cycle_volume(id)
+		"guide":
+			open_guide()
+			return
 		"save":
 			_set_notice("Partida guardada" if save_game() else "No se pudo guardar", 2000)
 			menu.close()
@@ -536,6 +558,7 @@ func _on_menu(id: String) -> void:
 			end_conversation()
 			state.reset()
 			learner.reset()
+			guide.reset()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 			menu.close()
@@ -544,6 +567,16 @@ func _on_menu(id: String) -> void:
 			menu.close()
 			return
 	_refresh_menu()
+
+
+## Opens the Field Guide screen (menu row, or G on desktop).
+func open_guide() -> void:
+	menu.close()
+	if panel.is_open():
+		return
+	guide_screen.open()
+	_sync_touch()
+	audio.play_sfx("sfx.ui.confirm")
 
 
 ## Saves the village state and where the player stands to the sandbox slot.
@@ -577,7 +610,9 @@ func load_game() -> bool:
 ## Android back: leaves a conversation, closes the menu, or opens it.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if menu != null and menu.visible:
+		if guide_screen != null and guide_screen.visible:
+			guide_screen.close()
+		elif menu != null and menu.visible:
 			menu.close()
 		elif panel != null and panel.is_open():
 			end_conversation()

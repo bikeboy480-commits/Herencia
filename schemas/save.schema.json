@@ -190,6 +190,9 @@
       "properties": {
         "learner": {
           "$ref": "#/$defs/learner"
+        },
+        "field_guide": {
+          "$ref": "#/$defs/field_guide"
         }
       }
     }
@@ -261,6 +264,28 @@
                   "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "field_guide": {
+      "description": "FieldGuide section (D-025): parts the player has looked at, per entry ID.",
+      "type": "object",
+      "required": [
+        "seen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seen": {
+          "$ref": "#/$defs/id_map",
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z0-9_]+$"
+            },
+            "additionalProperties": {
+              "const": true
             }
           }
         }

@@ -11,7 +11,7 @@ Rules:
   profile is an error, not a silent skip, so a wrong profile cannot slip through.
   One exception: an art review profile may name sealed packs in SEALED_ART_REVIEW. Such a
   pack must be art only (manifest, sprites/ documents and assets/sprites/ images); anything
-  else in it fails the build. Matt approved this per build (D-025).
+  else in it fails the build. Matt approved this per build (D-027).
 - Godot import files (*.import) are not copied; Godot re-imports in game/.
 - The output folder is cleared first and gets BUILD_MANIFEST.json (IDs, versions,
   classification, visibility, file count and a content hash per pack).
@@ -38,7 +38,7 @@ PROFILES = {
     # public protagonist art. Never sealed content.
     "android_test": ["pueblo_de_pruebas", "core_art"],
     # Phone art review build: the test build plus named sealed art-only packs, so Matt can
-    # review new sprites at game scale (D-025). The scene places them; no story content.
+    # review new sprites at game scale (D-027). The scene places them; no story content.
     "android_art_review": ["pueblo_de_pruebas", "core_art", "field_01"],
 }
 

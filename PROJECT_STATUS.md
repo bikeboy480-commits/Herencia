@@ -31,6 +31,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
+| M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -46,6 +47,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-6 | Review draft Spanish in the sample pack | Done | PR 21 merged at `d06a5dc7`; `content/pueblo_de_pruebas` 0.4.0, 15 lexical units, 8 intents, 33 draft formulations, 33 matcher cases; [post-merge CI passed](https://github.com/bikeboy480-commits/Herencia/actions/runs/47570990074). Native-speaker verification and C-6-specific hands-on language acceptance remain separate follow-ups. | None |
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
+| C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
 
 ## Needs Claude
 
@@ -58,7 +60,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24 merged, APK 0.1.2 passed on the Pixel 9 | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
-| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem merged (PR 27). T-11b learner mastery: PR 28 | None (M3 done) |
+| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide: PR 29 | None (M3 done) |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -82,6 +84,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-07: Canonical Creature Art 0.1 (C-9) passed Matt's phone art review on the Pixel 9: APK 0.1.3 art review build (PR 30, D-027), sealed art-only pack `field_01` with 3 sprites walking loops in the testing village. Normal test builds still refuse sealed packs.
+- 2026-12-07: PR 28 merged: T-11b learner mastery (LearnerModel, D-024). Godot tests 118, pytest 194.
 - 2026-12-07: PR 27 merged: T-11a SaveSystem (save slots, format and content migrations, save and load in the testing village menu). Godot tests 111, pytest 192.
 - 2026-12-07: Matt decided canonical saves: three manual slots plus an autosave on area change and after encounters (D-023).
 - 2026-12-07: PR 24 merged: compact typing view (T-13), pinned test signing key, double-click Windows installer. APK 0.1.2 passed on the Pixel 9.
@@ -110,7 +114,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 28: T-11b learner mastery (LearnerModel).
+- PR 30: art review build (D-027), APK 0.1.3.
+- PR 29: T-11c player Field Guide (runtime and screen).
 - PR 26: art handbook link in the README (ChatGPT).
 - PR 23: superseded by PR 25 (merged); can be closed.
 - PR 20: Suno music import tool (separate; not needed for the phone test).

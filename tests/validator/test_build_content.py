@@ -103,7 +103,7 @@ def test_verify_apk_rejects_missing_images(tmp_path):
         verify_apk.verify(_apk(tmp_path, {"pueblo_de_pruebas": p}, with_imports=False))
 
 
-# Art review profile (D-025): named sealed packs may ship, only as art.
+# Art review profile (D-027): named sealed packs may ship, only as art.
 
 def _art_pack(root: Path, name: str, pid: str = "field_01", extra: str = "") -> Path:
     d = root / name

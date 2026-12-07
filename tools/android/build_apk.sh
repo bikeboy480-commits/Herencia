@@ -6,7 +6,7 @@
 # Needs tools/android/setup_cloud.sh (or Android export set up in the Godot editor) and the
 # content repo checked out beside this one (../herencia-content) for the protagonist art.
 # Usage: tools/android/build_apk.sh       (KEEP_CONTENT=1 keeps game/content afterwards)
-#        PROFILE=android_art_review tools/android/build_apk.sh   (art review build, D-025:
+#        PROFILE=android_art_review tools/android/build_apk.sh   (art review build, D-027:
 #        adds the sealed art-only packs that profile names; APK name ends in -art-review)
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"

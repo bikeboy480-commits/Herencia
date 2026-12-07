@@ -68,7 +68,7 @@ tools/android/build_apk.sh       # build/herencia-pueblo-de-pruebas-<version>-de
 
 The script assembles content (`tools/build_content.py --profile android_test`), imports, exports with the `Android` preset in `game/export_presets.cfg`, verifies the APK (`tools/verify_apk.py`), checks the signature and writes a SHA-256 file. `game/content/` is removed afterwards (set `KEEP_CONTENT=1` to keep it; while it exists, editor runs load packs from it first).
 
-Art review build (D-025): `PROFILE=android_art_review tools/android/build_apk.sh` adds the sealed art-only packs that profile names and writes `herencia-pueblo-de-pruebas-<version>-art-review-debug.apk`. Their creature sprites walk loops east of the river in the testing village. Only with Matt's approval for that art.
+Art review build (D-027): `PROFILE=android_art_review tools/android/build_apk.sh` adds the sealed art-only packs that profile names and writes `herencia-pueblo-de-pruebas-<version>-art-review-debug.apk`. Their creature sprites walk loops east of the river in the testing village. Only with Matt's approval for that art.
 
 From the Godot editor: install the 4.7.2 export templates, set the Android SDK path and debug keystore in Editor Settings, run `python tools/build_content.py`, then Project > Export > Android.
 

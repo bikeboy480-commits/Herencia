@@ -24,6 +24,7 @@ const TEST_FILES := [
 	"res://tests/test_touch_controls.gd",
 	"res://tests/test_save_system.gd",
 	"res://tests/test_learner_model.gd",
+	"res://tests/test_field_guide.gd",
 ]
 
 

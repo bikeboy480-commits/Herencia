@@ -229,7 +229,7 @@ func _spawn_with(roots: Array) -> Node:
 
 
 func test_no_review_walkers_without_review_art() -> String:
-	# Creatures that characters use are cast members, not review sprites (D-025).
+	# Creatures that characters use are cast members, not review sprites (D-027).
 	var s := _spawn()
 	var n: int = s.review_walkers.size()
 	s.queue_free()

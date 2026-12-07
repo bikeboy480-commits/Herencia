@@ -1,6 +1,6 @@
 ## A non-controllable character that walks a fixed square loop (right, down, left, up) and
 ## pauses at each corner, so every facing and the walk cycle can be seen. Used by the art
-## review build to show sprites at game scale (D-025). Walks through walls and characters.
+## review build to show sprites at game scale (D-027). Walks through walls and characters.
 class_name PatrolWalker
 extends PlayerController
 
