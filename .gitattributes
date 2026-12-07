@@ -4,3 +4,4 @@
 *.wav binary
 *.ttf binary
 *.otf binary
+*.bat text eol=crlf
