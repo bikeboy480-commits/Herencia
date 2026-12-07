@@ -4,6 +4,15 @@ Spoiler-safe. The test APK holds only the noncanonical testing village (`pueblo_
 
 ## Install on a phone (Matt)
 
+**Usual way (Windows PC with Android Studio, phone on USB):** keep `tools/android/Install-Herencia.bat` on the PC (also in project files `android/`). For each build:
+
+1. Download the new APK from the Claude thread into Downloads.
+2. Plug in and unlock the phone, then double-click `Install-Herencia.bat`.
+
+It finds adb, picks the newest `herencia-pueblo-de-pruebas-*.apk` in Downloads, installs it over the old one (save kept), opens the game and shows the installed version. If the phone is not found it says what to tap. The phone needs USB debugging on (already set on Matt's Pixel 9). The Claude app's file viewer cannot install APKs, and Claude's remote sessions may be blocked from running adb, so the double-click file is the reliable route.
+
+**Without a PC:**
+
 1. Get the APK onto the phone: download it from the project files (`android/herencia-pueblo-de-pruebas-<version>-debug.apk`) on the phone, or download it on the computer and copy it over (USB, Google Drive or email to yourself). GitHub releases cannot be created from Claude's sessions, so builds are shared as files.
 2. Tap the downloaded file. Android asks to allow installs from that app (browser or Files): allow it, go back and tap Install. If Play Protect warns about an unknown developer, choose "Install anyway": the build is signed with a debug key, not a store key.
 3. Open "Herencia Pruebas". It runs in landscape, fullscreen.

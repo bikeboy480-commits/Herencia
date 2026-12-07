@@ -1,0 +1,54 @@
+@echo off
+setlocal EnableExtensions
+title Install Herencia
+rem Installs the newest Herencia test APK from your Downloads folder on the phone plugged
+rem in by USB, keeping your save, then opens the game. Double-click to run.
+rem Needs adb (Android Studio installs it) and USB debugging allowed on the phone.
+
+set "PKG=dev.herencia.pueblodepruebas"
+set "DL=%USERPROFILE%\Downloads"
+
+set "ADB="
+if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" set "ADB=%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"
+if not defined ADB if exist "%ANDROID_HOME%\platform-tools\adb.exe" set "ADB=%ANDROID_HOME%\platform-tools\adb.exe"
+if not defined ADB for /f "delims=" %%A in ('where adb 2^>nul') do if not defined ADB set "ADB=%%A"
+if not defined ADB (
+  echo Could not find adb. Install Android Studio, or tell Claude this PC has no adb.
+  goto done
+)
+
+set "APK="
+for /f "delims=" %%F in ('dir /b /o-d "%DL%\herencia-pueblo-de-pruebas-*.apk" 2^>nul') do if not defined APK set "APK=%DL%\%%F"
+if not defined APK (
+  echo No Herencia APK in %DL%. Download the APK from the Claude thread first.
+  goto done
+)
+echo Newest APK: %APK%
+echo.
+
+"%ADB%" start-server >nul 2>&1
+set "STATE="
+for /f "delims=" %%S in ('call "%ADB%" get-state 2^>nul') do set "STATE=%%S"
+if not "%STATE%"=="device" (
+  echo The phone was not found.
+  echo  1. Plug the phone in with the USB cable and unlock it.
+  echo  2. If the phone asks "Allow USB debugging?", tap Allow.
+  echo Then double-click this file again.
+  goto done
+)
+
+echo Installing on the phone. This takes about half a minute...
+"%ADB%" install -r "%APK%"
+if errorlevel 1 (
+  echo.
+  echo The install failed. Take a photo of this window and send it to Claude.
+  goto done
+)
+"%ADB%" shell monkey -p %PKG% 1 >nul 2>&1
+echo.
+for /f "tokens=*" %%V in ('call "%ADB%" shell dumpsys package %PKG% ^| findstr versionName') do echo Installed %%V
+echo Done. Herencia is opening on the phone.
+
+:done
+echo.
+pause
