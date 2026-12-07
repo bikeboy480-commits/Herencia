@@ -29,6 +29,7 @@ KIND_SCHEMAS = {
     "match_tests": "match-tests.schema.json",
     "sprites": "sprites.schema.json",
     "tilesets": "tilesets.schema.json",
+    "maps": "maps.schema.json",
 }
 
 

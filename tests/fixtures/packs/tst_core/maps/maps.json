@@ -1,0 +1,32 @@
+{
+  "kind": "maps",
+  "schema_version": "0.1",
+  "maps": [
+    {
+      "id": "tst.map.a",
+      "tileset": "tst.ts.village",
+      "terrain": [
+        "#######",
+        "#..T..#",
+        "#.,,,.#",
+        "#..O..#",
+        "#######"
+      ],
+      "start": "inicio",
+      "spawns": [{"id": "inicio", "cell": [1, 2], "facing": "down"}],
+      "placements": [
+        {"id": "a", "character": "tst.chr.a", "cell": [5, 2], "facing": "left", "dialogue": "tst.dlg.a"},
+        {"id": "b", "character": "tst.chr.b", "cell": [4, 3], "encounter": "tst.enc.a",
+         "conditions": {"op": "flag", "flag": "tst.flag.a", "value": true}}
+      ],
+      "exits": [{"id": "salida", "cell": [6, 2], "to": "tst.map.b", "spawn": "llegada"}]
+    },
+    {
+      "id": "tst.map.b",
+      "terrain": ["....", "...."],
+      "start": "llegada",
+      "spawns": [{"id": "llegada", "cell": [0, 0]}],
+      "exits": [{"id": "vuelta", "cell": [3, 0], "size": [1, 2], "to": "tst.map.a", "spawn": "inicio"}]
+    }
+  ]
+}

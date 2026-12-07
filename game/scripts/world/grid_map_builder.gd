@@ -1,5 +1,5 @@
-## Builds a noncanonical test map from an ASCII layout. Used by the testing village scene
-## and by headless tests.
+## Builds a map from an ASCII layout: map content (build_map, T-11d) or a test layout
+## (build). Used by the testing village scene and by headless tests.
 ## - With a PackTileset (the pack `tilesets` art, AC-ART-08): corner16 terrain from the
 ##   layout, animated water, decals, tileset trees and bushes.
 ## - Without one: generated placeholder art (headless movement tests use this).
@@ -41,6 +41,9 @@ var player_start := Vector2.ZERO
 var npc_spots: Array[Vector2] = []
 ## letter -> feet position, for letters listed in build()'s `spot_letters`.
 var spots: Dictionary = {}
+## build_map(): spawn id -> feet position, placement id -> feet position.
+var spawns: Dictionary = {}
+var placement_cells: Dictionary = {}
 var trees: Array[Node2D] = []
 var arches: Array[Node2D] = []
 var bushes: Array[Node2D] = []
@@ -86,7 +89,7 @@ func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: P
 			var ch := row[x]
 			if tileset == null:
 				ground.set_cell(c, 0, WALL if ch == "#" else (DIRT if ch == "," else GRASS))
-			var feet := Vector2(x * TILE + TILE / 2, (y + 1) * TILE - 6)
+			var feet := feet_of(c)
 			match ch:
 				"T":
 					trees.append(_add_tree(c))
@@ -105,6 +108,32 @@ func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: P
 		_paint_terrain()
 		_scatter_decals()
 	return root
+
+
+## Builds a map from content (schemas/maps.schema.json): terrain rows, then `spawns` and
+## `placement_cells` hold feet positions by local ID.
+func build_map(map_def: Dictionary, pack_tileset: PackTileset = null) -> Node2D:
+	var rows := PackedStringArray()
+	for r in map_def.get("terrain", []):
+		rows.append(str(r))
+	var node := build(rows, "", pack_tileset)
+	for s in map_def.get("spawns", []):
+		spawns[str(s.get("id", ""))] = feet_of(_cell(s.get("cell")))
+	var start := str(map_def.get("start", ""))
+	if spawns.has(start):
+		player_start = spawns[start]
+	for p in map_def.get("placements", []):
+		placement_cells[str(p.get("id", ""))] = feet_of(_cell(p.get("cell")))
+	return node
+
+
+## Feet position (bottom-center anchor, 6 px above the cell's bottom edge) of a cell.
+static func feet_of(c: Vector2i) -> Vector2:
+	return Vector2(c.x * TILE + TILE / 2, (c.y + 1) * TILE - 6)
+
+
+static func _cell(v) -> Vector2i:
+	return Vector2i(int(v[0]), int(v[1])) if v is Array and v.size() == 2 else Vector2i.ZERO
 
 
 func char_at(c: Vector2i) -> String:

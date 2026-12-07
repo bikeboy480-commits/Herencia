@@ -57,6 +57,7 @@ content/<pack_id>/
   match_tests/*.json
   sprites/*.json         see art-asset-contract.md
   tilesets/*.json        see art-asset-contract.md
+  maps/*.json            areas, spawns, exits, character placements (7.9)
   strings/es-MX.json     required if the pack has any text
   strings/en.json        optional
   assets/<category>/...  see art-asset-contract.md
@@ -120,6 +121,7 @@ Format: `<namespace>.<type>.<name>`, lowercase `[a-z0-9_]`, dot separated, at mo
 | `grant` | Grant IDs on effects (6.2) |
 | `str` | String keys |
 | `spr`, `ts` | Sprites, tilesets |
+| `map` | Maps (areas) |
 
 The type segment is a convention; the validator checks the namespace and the referenced object's actual type.
 
@@ -443,6 +445,44 @@ Deterministic intent-matching cases. Write them for every intent you author, inc
 
 See [art-asset-contract.md](art-asset-contract.md) sections 2 to 9 for sheet layout, anchors, footprints, animation, autotiling, layers, import settings, naming and validation.
 
+### 7.9 Maps
+
+A map is one area (D-026). Coordinates are `[column, row]` tile cells from the top left; a character or the player stands on the cell, feet near its bottom edge.
+
+| Field | Meaning |
+|---|---|
+| `id` | Map ID (`<ns>.map.<name>`) |
+| `tileset` | Optional tileset ID; without one the engine draws placeholder terrain |
+| `terrain` | One string per row, all the same length. `#` solid (water with a tileset), `.` grass, `,` path, `T` tree (trunk on this cell, crown on the cell above), `O` bush (solid) |
+| `spawns` | `{id, cell, facing}`: where the player can arrive. 1+ |
+| `start` | Spawn used when the player enters without a named spawn |
+| `placements` | `{id, character, cell, facing, dialogue or encounter, conditions}`: who stands where and what talking to them starts. With `conditions`, the character is there only while they hold |
+| `exits` | `{id, cell, size, to, spawn, conditions}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` |
+
+Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placements must be on walkable cells (`.` or `,`); two placements without conditions may not share a cell. Areas, music and region membership are not tied to maps: the engine audio config names the music per area.
+
+```json herencia:maps
+{
+  "kind": "maps",
+  "schema_version": "0.1",
+  "maps": [
+    {
+      "id": "exm.map.plaza",
+      "tileset": "exm.ts.plaza",
+      "terrain": ["######", "#.T..#", "#.,,.#", "######"],
+      "start": "entrada",
+      "spawns": [{ "id": "entrada", "cell": [1, 2], "facing": "right" }],
+      "placements": [
+        { "id": "vendedor", "character": "exm.chr.vendedor", "cell": [4, 2], "facing": "left", "dialogue": "exm.dlg.puesto" },
+        { "id": "visita", "character": "exm.chr.visita", "cell": [3, 1], "dialogue": "exm.dlg.visita",
+          "conditions": { "op": "flag", "flag": "exm.flag.feria", "value": true } }
+      ],
+      "exits": [{ "id": "a_calle", "cell": [5, 2], "to": "exm.map.calle", "spawn": "desde_plaza" }]
+    }
+  ]
+}
+```
+
 ## 8. Intent matching
 
 The prototype uses authored intents only. No open-ended AI interpretation.
@@ -552,6 +592,7 @@ Validating both repos together lets canonical packs depend on shared packs and c
 - [ ] Encounters offer `retirarse` with a `withdrew` outcome and, where possible, several valid paths.
 - [ ] Field Guide layers stay separate; every part is unlockable.
 - [ ] Quests can start, can progress from every stage and can end.
+- [ ] Maps: every placed character stands on a walkable cell; exits name an existing map and spawn.
 - [ ] Formulations carry formality, register, usage, difficulty and `draft` status; slots list agreed forms.
 - [ ] Match tests cover positive, negative, accent, negation and slot cases.
 - [ ] `python tools/validate.py --strict` is clean, or warnings are explained.
