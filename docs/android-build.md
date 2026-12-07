@@ -38,7 +38,7 @@ Android 7.0 or newer, 64-bit or 32-bit ARM.
 | D-11 | Typing accents works; no autocorrect changes your words (try the menu switch both ways) | |
 | D-12 | Done key and "Decir" both send the reply; hints and "Salir" work | |
 | D-13 | Creature encounters: menu commands, Hablar typing, meters readable | |
-| D-14 | Back button leaves a conversation, then opens and closes the menu | |
+| D-14 | Back leaves a conversation, then opens and closes the menu | In full-screen mode Android needs two edge swipes: the first shows the bars, the second is Back. The ☰ button always works |
 | D-15 | Placeholder music and sounds play; volumes in the menu work | |
 | D-16 | Leaving the app (home button) and coming back resumes without stuck movement | |
 

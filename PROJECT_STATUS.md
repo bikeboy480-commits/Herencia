@@ -53,7 +53,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-4 | Art compatibility testing | Done | PR 22: real terrain, untinted cast, parchment panel; AC-ART-05, 06, 08 tested headless, 09 reviewed in 1x captures; AC-ART-02, 10, 11 need Matt's screens (M-2) | None |
 | T-9 | Android test build | Done | PR 22: touch controls, keyboard handling, text sizes, safe area readout, build and APK checks, APK 0.1.0 | None |
 | T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
-| T-12 | Android back swipe gesture does nothing in game (back key works; likely immersive mode) | P3 | Fix or document | None |
+| T-12 | Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu | P3 | Revisit only if a one-swipe Back is wanted | None |
 | T-13 | Compact typing view: the landscape keyboard covers about two thirds of the screen (prompt and field stay visible) | P3 | Proposal after more typed content exists | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
