@@ -10,12 +10,15 @@ Systems the engine needs before a canonical slice. One PR per system, in this or
 | T-11d | Map placement schema | New content kind for areas: tileset, terrain layers, spawn points, exits, and placements of characters, dialogues and encounters with conditions. Validator checks, loader, and the testing village moves its hardcoded cast table into Pueblo de Pruebas content | None | Planned |
 | T-11e | Waking and dreaming reentry | World mode (waking, dream), Lucidity and reentry readiness kept separate, recovery activities that are always reachable in game, transitions. Needs T-5 (tuning config format) first | T-11a, T-5 | Planned |
 
+## Decided
+
+- **Canonical save slots and autosave** (Matt, 2026-12-07): three manual slots plus one autosave slot, written on area change and after encounters. Built with the first canonical area (needs T-11d). The testing village keeps one manual slot.
+
 ## Decisions for Matt (not blocking)
 
 Placeholders are used until these are decided.
 
-1. **Canonical save slots and autosave.** Recommendation: three manual slots plus one autosave slot written on area change and after encounters. The testing village keeps one manual slot.
-2. **Reentry numbers** (time budget, Lucidity drain, reentry cost) stay in tuning config with placeholder values; the design calls are Matt's and ChatGPT's.
+1. **Reentry numbers** (time budget, Lucidity drain, reentry cost) stay in tuning config with placeholder values; the design calls are Matt's and ChatGPT's.
 
 ## For ChatGPT
 
