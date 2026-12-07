@@ -177,9 +177,13 @@ func test_content_migrations() -> String:
 	var saves := _system(st)
 	var learner := LearnerModel.new(r)
 	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
+	var guide := FieldGuide.new(r, st)
+	saves.register_system(FieldGuide.SYSTEM_ID, guide.to_dict, guide.load_dict)
 	if not saves.load_data(_vector("migration_v1.json")):
 		return "load failed %s" % saves.errors
 	var msg := ""
+	if guide.seen.keys() != ["pdp.fg.criatura_a"]:
+		msg += "guide seen %s; " % [guide.seen.keys()]
 	if learner.score("pdp.int.greet", "independent_recall") != 0.5 or learner.items.has("pdp.frm.greet_gone") \
 			or not learner.items.has("zzz.int.kept"):
 		msg += "learner items %s; " % [learner.items.keys()]
