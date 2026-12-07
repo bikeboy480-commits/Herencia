@@ -57,6 +57,8 @@ var turns := 0
 ## Turns that changed nothing or were not understood; steps hints up.
 var misses := 0
 var last_match: Dictionary = {}
+## Set by the owner before submit(): a hint is on screen (reported to `state.learner`).
+var hint_visible := false
 ## Turn log for tests and the debug overlay: IDs and codes only.
 var trace: PackedStringArray = []
 var warnings: PackedStringArray = []
@@ -142,6 +144,8 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 		if r.get("trigger", {}).has("intent"):
 			candidates.append(str(r["trigger"]["intent"]))
 	last_match = {"result": "unclear", "intent": ""} if uncertain else matcher.match_text(text, candidates)
+	if state.learner:
+		state.learner.observe_typed(last_match, candidates, str(enc.get("id", "")), hint_visible)
 	if last_match["result"] == "intent":
 		for r in _responses():
 			if r.get("trigger", {}).get("intent") == last_match["intent"]:

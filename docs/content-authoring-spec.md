@@ -171,6 +171,8 @@ A condition is an object with an `op`. Conditions never change state. Composites
 
 `cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
 
+Where mastery evidence comes from (D-024): typed answers in input nodes and in encounters after Hablar. An accepted answer raises `supported_recall` for its formulation, intent and the formulation's `lexicon` units, and `independent_recall` too when no hint was on screen. `transfer` grows when an intent succeeds in a new dialogue or encounter, `retention` when it succeeds again after a stretch of play time. A clear miss lowers recall only when the node accepted a single intent; unclear answers never lower anything. `recognition` and `listening` have no evidence source yet, so conditions on them stay false. List `lexicon` refs on formulations so units get credit.
+
 ```json herencia:condition
 {
   "op": "all",

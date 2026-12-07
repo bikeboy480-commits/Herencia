@@ -91,6 +91,7 @@ var _notice := ""
 var _notice_until := 0
 var settings: UiSettings
 var saves: SaveSystem
+var learner: LearnerModel
 ## Saves folder. Tests point it at a temp folder.
 var saves_root := SaveSystem.ROOT
 var touch: TouchControls
@@ -118,6 +119,10 @@ func _ready() -> void:
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
 	saves = SaveSystem.new(state)
 	saves.root = saves_root
+	learner = LearnerModel.new(registry, Tuning.load_section("learner"))
+	learner.clock = func() -> float: return saves.play_time_s
+	state.learner = learner
+	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
 	audio = AudioDirector.new()
 	add_child(audio)
 	audio.set_area(AREA_ID)
@@ -238,10 +243,10 @@ func _process(delta: float) -> void:
 			player.current_column(), "on" if camera.smoothing_speed > 0 else "off", Engine.get_frames_per_second()]
 		hud.text += "\nM music %d%%  N sfx %d%%  J cue: %s" % [roundi(audio.volumes.get("music", 0) * 100),
 			roundi(audio.volumes.get("sfx", 0) * 100), audio.current_cue if audio.current_cue != "" else audio.stinger_cue]
-		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s  puente %s  claro %s" % [
+		hud.text += "\nE talk  F1 hints %s  F4 reset  coins %d  pan %s  last reply: %s  puente %s  claro %s  learned %d" % [
 			"on" if panel.hints_enabled else "off", int(state.counters.get("pdp.ctr.coins", 0)),
 			state.quest_status("pdp.qst.pan"), _match_summary(),
-			state.encounter_outcomes.get("pdp.enc.puente", "-"), state.encounter_outcomes.get("pdp.enc.claro", "-")]
+			state.encounter_outcomes.get("pdp.enc.puente", "-"), state.encounter_outcomes.get("pdp.enc.claro", "-"), learner.count()]
 		if Time.get_ticks_msec() < _notice_until:
 			hud.text += "\n" + _notice
 
@@ -302,6 +307,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_menu()
 		KEY_F4:
 			state.reset()
+			learner.reset()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 		KEY_M:
@@ -394,6 +400,7 @@ func _show(v: Dictionary) -> void:
 
 func _on_submitted(text: String) -> void:
 	var r: RefCounted = active
+	r.hint_visible = not panel.current_hint().is_empty()
 	var v: Dictionary = r.submit(text)
 	match str(r.last_match.get("result", "")):
 		"intent": audio.play_sfx("sfx.answer.correct")
@@ -519,6 +526,7 @@ func _on_menu(id: String) -> void:
 		"reset":
 			end_conversation()
 			state.reset()
+			learner.reset()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 			menu.close()

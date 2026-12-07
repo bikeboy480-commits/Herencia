@@ -23,5 +23,11 @@
       "max": 5,
       "dream": false
     }
+  },
+  "learner": {
+    "gain": 0.25,
+    "loss": 0.1,
+    "retention_gap_s": 1800,
+    "max_contexts": 8
   }
 }
