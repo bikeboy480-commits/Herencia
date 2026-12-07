@@ -1,0 +1,26 @@
+# Canonical gameplay systems (T-11)
+
+Systems the engine needs before a canonical slice. One PR per system, in this order, each with tests and a decision record. Spoiler-safe: this plan names systems and IDs only.
+
+| Step | System | Deliverable | Depends on | Status |
+|---|---|---|---|---|
+| T-11a | SaveSystem with migrations | `SaveSystem`, `schemas/save.schema.json`, D-023, save and load in the testing village menu | None | PR 27 |
+| T-11b | Persistent learner mastery | `LearnerModel`: per formulation, intent and lexical unit evidence (exact, near-miss, hint used, chosen from menu), recognition and production scores with decay rules in tuning config, saved as the `learner` system section. Replaces `GameState.mastery_scores`, which the `mastery` condition reads today | T-11a | Next |
+| T-11c | Player Field Guide | Runtime view of the three layers (original account, player evidence, revised interpretation), partial and contradictory discoveries, guide screen in the testing village. Sealed parts stay redacted in debug views | T-11a | Planned |
+| T-11d | Map placement schema | New content kind for areas: tileset, terrain layers, spawn points, exits, and placements of characters, dialogues and encounters with conditions. Validator checks, loader, and the testing village moves its hardcoded cast table into Pueblo de Pruebas content | None | Planned |
+| T-11e | Waking and dreaming reentry | World mode (waking, dream), Lucidity and reentry readiness kept separate, recovery activities that are always reachable in game, transitions. Needs T-5 (tuning config format) first | T-11a, T-5 | Planned |
+
+## Decided
+
+- **Canonical save slots and autosave** (Matt, 2026-12-07): three manual slots plus one autosave slot, written on area change and after encounters. Built with the first canonical area (needs T-11d). The testing village keeps one manual slot.
+
+## Decisions for Matt (not blocking)
+
+Placeholders are used until these are decided.
+
+1. **Reentry numbers** (time budget, Lucidity drain, reentry cost) stay in tuning config with placeholder values; the design calls are Matt's and ChatGPT's.
+
+## For ChatGPT
+
+- T-11b changes no content schema. The `mastery` condition keeps its shape.
+- T-11d adds a content kind. Its schema and authoring spec section will land before any canonical area is authored; Pueblo de Pruebas will carry the first example.

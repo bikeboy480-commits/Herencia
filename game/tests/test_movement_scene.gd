@@ -15,6 +15,7 @@ func _spawn() -> Node:
 	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
 	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
 	s.settings_path = ""
+	s.saves_root = "user://test_scene_saves"
 	tree.root.add_child(s)
 	return s
 
@@ -188,5 +189,27 @@ func test_conversation_framing_with_npc() -> String:
 	s.toggle_conversation()
 	if s.camera.is_holding() or s.panel.visible or not s.player.controllable:
 		msg += "conversation did not release; "
+	s.queue_free()
+	return msg
+
+
+func test_menu_save_and_load() -> String:
+	var s := _spawn()
+	s.saves.delete_slot(s.SAVE_SLOT)
+	var msg := ""
+	s.player.position = Vector2(200, 300)
+	s.player.facing = "left"
+	s.state.apply([{"op": "set_counter", "counter": "pdp.ctr.coins", "value": 4}])
+	s._on_menu("save")
+	if not s.saves.has_slot(s.SAVE_SLOT):
+		msg += "menu save wrote nothing %s; " % s.saves.errors
+	s.player.position = Vector2(400, 100)
+	s.state.reset()
+	s._on_menu("load")
+	if s.player.position != Vector2(200, 300) or s.player.facing != "left":
+		msg += "player at %s %s; " % [s.player.position, s.player.facing]
+	if s.state.counters.get("pdp.ctr.coins") != 4:
+		msg += "coins %s; " % s.state.counters.get("pdp.ctr.coins")
+	s.saves.delete_slot(s.SAVE_SLOT)
 	s.queue_free()
 	return msg

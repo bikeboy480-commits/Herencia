@@ -58,7 +58,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24 merged, APK 0.1.2 passed on the Pixel 9 | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
-| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1 | Proposals and PRs, one system at a time | None (M3 done) |
+| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem: PR 27 | None (M3 done) |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -82,6 +82,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-07: Matt decided canonical saves: three manual slots plus an autosave on area change and after encounters (D-023).
 - 2026-12-07: PR 24 merged: compact typing view (T-13), pinned test signing key, double-click Windows installer. APK 0.1.2 passed on the Pixel 9.
 - 2026-12-07: PR 22 verified merged (`dbfc4d77`); M-3 complete. General Android playtest passed; retain C-5 and remaining acceptance follow-ups.
 - 2026-12-05: C-6 accepted and PR 21 merged (`d06a5dc7`); pack 0.4.0. [Closeout and runtime follow-ups](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7445590090); [Headquarters acceptance](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7445708758). T-6 remains outstanding.
@@ -108,5 +109,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 23: ChatGPT's status reconciliation; superseded by this update (same corrections, rebased on PR 24).
+- PR 27: T-11a SaveSystem with migrations, save and load in the testing village menu.
+- PR 26: art handbook link in the README (ChatGPT).
+- PR 23: superseded by PR 25 (merged); can be closed.
 - PR 20: Suno music import tool (separate; not needed for the phone test).

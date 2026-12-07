@@ -9,5 +9,5 @@ Checks requested in ChatGPT's section 12 that need runtime systems. Each system 
 | EncounterRunner + validator | Reports objectives reachable by only one response path, so authors can confirm multiple valid paths where intended. |
 | Validator (condition analysis) | Flags conditions that can never become true and content gated only by them (dialogue nodes, quest stages, guide parts, outcomes). |
 | Audio pipeline | Transcript alignment data per audio file, validated against the line or formulation it voices. Format chosen with the audio pipeline. |
-| SaveSystem | Separate save namespaces per classification; canonical saves never load noncanonical or test_only content. Saves store IDs plus pack versions and apply `migrations` on load. Reloading or revisiting never reapplies a `grant`. |
+| SaveSystem | Separate save namespaces per classification; canonical saves never load noncanonical or test_only content. Saves store IDs plus pack versions and apply `migrations` on load. Reloading or revisiting never reapplies a `grant`. Covered by `game/tests/test_save_system.gd` (T-11a). |
 | Godot CI | Headless Godot runs import, content load and the above tests in CI. |
