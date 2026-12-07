@@ -1,6 +1,6 @@
 ## Loads content packs for the runtime: manifests and every document kind the dialogue
 ## runtime needs (state, characters, dialogue, lexicon, quests, field_guide, encounters,
-## strings, match_tests, sprites). The Python validator is the authority on content
+## strings, match_tests, sprites, tilesets). The Python validator is the authority on content
 ## correctness; this loader only reports what it cannot use (bad JSON, duplicate IDs).
 ##
 ## Roots are folders that contain one folder per pack (each with manifest.json).
@@ -50,6 +50,9 @@ var strings: Dictionary = {}
 ## sprite id -> {def: Dictionary, pack: String, dir: String}
 var _sprite_docs: Dictionary = {}
 var _sprite_cache: Dictionary = {}
+## tileset id -> {def: Dictionary, pack: String, dir: String}
+var _tileset_docs: Dictionary = {}
+var _tileset_cache: Dictionary = {}
 var errors: PackedStringArray = []
 
 
@@ -101,23 +104,24 @@ func load_pack(pack_dir: String) -> bool:
 			continue
 		var table: Dictionary = strings.get_or_add(str(doc.get("locale", f.get_basename())), {})
 		table.merge(doc.get("strings", {}), false)
-	var sprites_dir := pack_dir.path_join("sprites")
-	var d := DirAccess.open(sprites_dir)
-	if d != null:
-		for f in d.get_files():
-			if not f.ends_with(".json"):
-				continue
-			var doc = _read_json(sprites_dir.path_join(f))
-			if not doc is Dictionary or doc.get("kind") != "sprites":
-				errors.append("E_DOC %s/sprites/%s" % [pid, f])
-				continue
-			for s in doc.get("sprites", []):
-				var sid := str(s.get("id", ""))
-				if _sprite_docs.has(sid):
-					errors.append("E_DUPLICATE_ID %s" % sid)
-					continue
-				_sprite_docs[sid] = {"def": s, "pack": pid, "dir": pack_dir}
+	_load_art_docs(pid, pack_dir, "sprites", _sprite_docs)
+	_load_art_docs(pid, pack_dir, "tilesets", _tileset_docs)
 	return true
+
+
+## Reads <pack>/<kind>/*.json art documents (sprites, tilesets) into `into` by id.
+func _load_art_docs(pid: String, pack_dir: String, kind: String, into: Dictionary) -> void:
+	for f in _json_files(pack_dir.path_join(kind)):
+		var doc = _read_json(pack_dir.path_join(kind).path_join(f))
+		if not doc is Dictionary or doc.get("kind") != kind:
+			errors.append("E_DOC %s/%s/%s" % [pid, kind, f])
+			continue
+		for s in doc.get(kind, []):
+			var sid := str(s.get("id", ""))
+			if into.has(sid):
+				errors.append("E_DUPLICATE_ID %s" % sid)
+				continue
+			into[sid] = {"def": s, "pack": pid, "dir": pack_dir}
 
 
 func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
@@ -221,6 +225,22 @@ func get_sprite(sprite_id: String) -> SpriteDef:
 	return s
 
 
+## Returns the tileset, or null if it is not loaded or its image cannot be read.
+func get_tileset(tileset_id: String) -> PackTileset:
+	if _tileset_cache.has(tileset_id):
+		return _tileset_cache[tileset_id]
+	if not _tileset_docs.has(tileset_id):
+		return null
+	var entry: Dictionary = _tileset_docs[tileset_id]
+	var tex := _load_texture(str(entry["dir"]).path_join(str(entry["def"].get("image", ""))))
+	if tex == null:
+		errors.append("E_IMAGE_LOAD %s" % tileset_id)
+		return null
+	var t := PackTileset.from_dict(entry["def"], tex)
+	_tileset_cache[tileset_id] = t
+	return t
+
+
 ## Sprite from the registry, or the engine placeholder sheet when it is missing.
 func get_sprite_or_placeholder(sprite_id: String) -> SpriteDef:
 	var s := get_sprite(sprite_id)
@@ -228,8 +248,8 @@ func get_sprite_or_placeholder(sprite_id: String) -> SpriteDef:
 
 
 func summary() -> String:
-	return "content: %d packs, %d sprites, %d characters, %d dialogues, %d intents, %d errors" % [
-		packs.size(), _sprite_docs.size(), characters.size(), dialogues.size(), intents.size(), errors.size()]
+	return "content: %d packs, %d sprites, %d tilesets, %d characters, %d dialogues, %d intents, %d errors" % [
+		packs.size(), _sprite_docs.size(), _tileset_docs.size(), characters.size(), dialogues.size(), intents.size(), errors.size()]
 
 
 static func _load_texture(path: String) -> Texture2D:

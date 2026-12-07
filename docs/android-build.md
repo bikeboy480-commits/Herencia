@@ -1,0 +1,68 @@
+# Android test build
+
+Spoiler-safe. The test APK holds only the noncanonical testing village (`pueblo_de_pruebas`) and the public protagonist art (`core_art`). Sealed packs are refused at build time and checked again in the finished APK. Decision: DECISIONS.md D-022.
+
+## Install on a phone (Matt)
+
+1. Get the APK onto the phone: download it from the project files (`android/herencia-pueblo-de-pruebas-<version>-debug.apk`) on the phone, or download it on the computer and copy it over (USB, Google Drive or email to yourself). GitHub releases cannot be created from Claude's sessions, so builds are shared as files.
+2. Tap the downloaded file. Android asks to allow installs from that app (browser or Files): allow it, go back and tap Install. If Play Protect warns about an unknown developer, choose "Install anyway": the build is signed with a debug key, not a store key.
+3. Open "Herencia Pruebas". It runs in landscape, fullscreen.
+4. To update, install the new APK over the old one. To remove, long-press the icon and uninstall.
+
+Android 7.0 or newer, 64-bit or 32-bit ARM.
+
+## Controls on the phone
+
+- Move: touch and drag anywhere in the left part of the screen (a stick appears under your thumb).
+- Talk: walk next to someone and tap "Hablar" (bottom right), or tap the character.
+- Read: tap the panel to continue.
+- Replies: tap a reply to select it, tap it again to say it. Drag the list or tap the arrows to scroll.
+- Typed Spanish: the keyboard opens when the field appears (tap the field if it does not). Type and press Done or "Decir". Long-press a letter for accents and ñ, or add a Spanish keyboard.
+- "Pistas" and "Salir" at the bottom of the panel toggle hints and leave the conversation.
+- Menu (top right, or the Android back button outside a conversation): hints, large text, keyboard autocorrect, music and sound volume, touch controls, test data overlay, reset the village. The bottom of the menu shows the screen size, scale and safe area: include it in a screenshot when reporting a layout problem.
+
+## Device test checklist
+
+| # | Check | Note |
+|---|---|---|
+| D-01 | Installs and opens in landscape; rotating the phone 180 degrees flips the picture | |
+| D-02 | Picture is sharp (no blur or uneven pixels); black bars on the sides are fine | AC-ART-11 |
+| D-03 | Nothing important sits under the camera cutout or rounded corners | Menu shows the safe area |
+| D-04 | Stick movement feels responsive; doorways and the river crossings do not snag | AC-ART-05 |
+| D-05 | Trees sort in front of and behind the player; bushes and water edges block walking | AC-ART-06 |
+| D-06 | "Hablar" lights up near a character; tapping a character also starts talking | |
+| D-07 | Dialogue text is readable at normal size for a few minutes; compare "Letra grande" | C-5 |
+| D-08 | Accents, ñ, ¿ and ¡ display correctly | |
+| D-09 | Reply selection by tap works without wrong picks; scrolling long replies works | |
+| D-10 | Typing: keyboard opens, the panel moves above it, the prompt and your text stay visible | |
+| D-11 | Typing accents works; no autocorrect changes your words (try the menu switch both ways) | |
+| D-12 | Done key and "Decir" both send the reply; hints and "Salir" work | |
+| D-13 | Creature encounters: menu commands, Hablar typing, meters readable | |
+| D-14 | Back leaves a conversation, then opens and closes the menu | In full-screen mode Android needs two edge swipes: the first shows the bars, the second is Back. The ☰ button always works |
+| D-15 | Placeholder music and sounds play; volumes in the menu work | |
+| D-16 | Leaving the app (home button) and coming back resumes without stuck movement | |
+
+Report the phone model, Android version, the menu's screen line and any check that fails.
+
+## Build it
+
+On Linux (cloud sandbox or CI-like machine), with `herencia-content` checked out beside this repo:
+
+```
+tools/android/setup_cloud.sh     # once: Godot 4.7.2, Android templates, apksigner, editor settings
+tools/android/build_apk.sh       # build/herencia-pueblo-de-pruebas-<version>-debug.apk
+```
+
+The script assembles content (`tools/build_content.py --profile android_test`), imports, exports with the `Android` preset in `game/export_presets.cfg`, verifies the APK (`tools/verify_apk.py`), checks the signature and writes a SHA-256 file. `game/content/` is removed afterwards (set `KEEP_CONTENT=1` to keep it; while it exists, editor runs load packs from it first).
+
+From the Godot editor: install the 4.7.2 export templates, set the Android SDK path and debug keystore in Editor Settings, run `python tools/build_content.py`, then Project > Export > Android.
+
+Release signing, store packaging (AAB) and a final package name are not set up; they wait on Matt's platform and naming decisions.
+
+## Screenshots
+
+`tools/godot/capture_mobile.gd` renders the touch interface at 1x (stick, both text sizes, keyboard lift, menu):
+
+```
+xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_mobile.gd -- /tmp/out
+```

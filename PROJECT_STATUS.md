@@ -9,62 +9,67 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 ## Current milestone
 
-**M1: Engine foundations** (build order steps 1 to 5 from the handoff).
+**M3: Android testing village.** An installable APK of Pueblo de Pruebas for physical phone testing (Matt, 2026-12-05). M1 (engine foundations) is complete and the M2 core playtest passed.
 
-| Step | Item | Status |
-|---|---|---|
-| 1 | Repo skeleton and pack manifest format | Merged (PR 1) |
-| 2 | Schemas: dialogue, encounters, lexicon, Field Guide, quests | Merged (PR 2) |
-| 3 | Validator with spoiler-safe reports | Merged (PR 3) |
-| 4 | Sample Pueblo de Pruebas pack | Merged (PR 4) |
-| 5 | Content Authoring Specification v0.1 | Next (T-1), now unblocked |
-| Art | Asset contract, pixel camera, asset validation | Merged (PR 5) |
+| Item | Status |
+|---|---|
+| Real terrain, cast sprites and parchment panel in the village (T-4) | PR 22 |
+| Touch movement, interaction, dialogue and encounter controls | PR 22 |
+| Typed Spanish with the Android software keyboard | PR 22 |
+| Landscape framing, integer scaling, safe areas | PR 22 (headless); device check M-2 |
+| Departure Mono kept provisionally, 11 px and 22 px sizes to compare | PR 22 |
+| Placeholder music and sound kept | Yes |
+| No sealed canonical content in the build | Checked at build time and in the APK |
+| Debug APK 0.1.1 | Built; project files `android/`; 0.1.0 tested on a Pixel 9 |
 
-CI on `main` is green (validator and Godot jobs).
-
-**Next: M2: Testing village core.** Dialogue panel and core systems (ContentRegistry, GameState, DialogueRunner, EncounterRunner) running the Pueblo de Pruebas pack in Godot, plus compatibility testing of the art direction below.
+CI on `main` is green. Mobile is the primary player target; desktop stays the development target (D-022).
 
 ## Needs Matt
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
+| M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
+| M-3 | Review and merge PR 22 | P1 | Merged PR | None (can merge before or after M-2) |
 
-Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget; who composes the final music (placeholders are generated in code until then, see `docs/sound-direction.md`). Decide whenever ready.
+Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
 ## Needs ChatGPT
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| C-1 | Herencia-48 hex values | Done | Installed at `art/palette/herencia-48.json` (Release 0.1); enforced for sprites and tilesets | None |
-| C-2 | Protagonist walk sheet | Done | Merged in herencia-content PR 2; loads in the movement sandbox. Pack `core_art`, namespace `coreart` (approved), ID `coreart.spr.protagonist`, in `herencia-content` | None |
-| C-3 | Testing village tileset | P1 | Tileset PNG plus `tilesets` definition for `content/pueblo_de_pruebas` (minimum contents: section 12 of `docs/art-asset-contract.md`) | C-1 |
-| C-4 | Dialogue panel art (ink and parchment) | P2 | PNG panel frame per `docs/framing.md` (panel top at or below y = 196) | None |
-| C-5 | Pixel font choice | P2 | Font name and license. License must allow bundling in a game; must cover Spanish accents, ñ, ¿ and ¡ | None |
-| C-6 | Review draft Spanish in the sample pack | P2 | Corrections to the 25 formulations and the new guide strings (`pdp.str.guia_*`, pack 0.2.0 in PR 15) in `content/pueblo_de_pruebas` (status stays `draft` until a native speaker verifies) | None |
-| C-7 | Confirm no semi-transparent pixels in world art | Done | Confirmed in Release 0.1 | None |
+| C-1 | Herencia-48 palette | Done | PR 10 | None |
+| C-2 | Protagonist walk sheet | Done | herencia-content PR 2, glasses revision PR 4 | None |
+| C-3 | Testing village tileset | Done | PR 11; in the village since PR 22 | None |
+| C-4 | Dialogue panel art | Done | PR 17; drawn in the panel since PR 22 | None |
+| C-5 | Pixel font choice | Deferred | Departure Mono provisional; phone test (2026-12-07): 11 px and 22 px both read well | None |
+| C-6 | Review draft Spanish in the sample pack | P2, active | Corrections to `content/pueblo_de_pruebas` 0.3.0 (status stays `draft`), PR to this repo | None |
+| C-7 | Binary alpha in world art | Done | Release 0.1 | None |
+| C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
 
 ## Needs Claude
 
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
-| T-1 | Content Authoring Specification v0.1 | P1 | `docs/content-authoring-spec.md`, written against merged, tested code | None |
-| T-2 | Dialogue panel in the testing village | Done | PR 15 merged: panel per `docs/framing.md`, stand-in art and font, framing tests | Final look waits on C-4 and C-5 |
-| T-3 | Core systems in the testing village | Done | ContentRegistry, GameState, DialogueRunner (PR 15) and EncounterRunner (PR 16) merged | None |
-| T-4 | Art compatibility testing | P2 | Run AC-ART-01 to 12 (`docs/art-asset-contract.md`) and `docs/acceptance-criteria.md` checks with real assets | C-2, C-3 |
-| T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
+| T-4 | Art compatibility testing | Done | PR 22: real terrain, untinted cast, parchment panel; AC-ART-05, 06, 08 tested headless, 09 reviewed in 1x captures; AC-ART-02, 10, 11 need Matt's screens (M-2) | None |
+| T-9 | Android test build | Done | PR 22: touch controls, keyboard handling, text sizes, safe area readout, build and APK checks, APK 0.1.0 | None |
+| T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
+| T-12 | Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu | P3 | Revisit only if a one-swipe Back is wanted | None |
+| T-13 | Compact typing view: the landscape keyboard covers about two thirds of the screen (prompt and field stay visible) | P3 | Proposal after more typed content exists | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
-| T-8 | Sound system and placeholder audio | P2 | PR 19: AudioDirector, cue table `game/config/audio.json`, generated placeholder music and SFX wired into the testing village, `docs/sound-direction.md` (Matt's brief). Needs Matt's merge and a listening playtest | None |
-| T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vectors done in PR 15. Remaining: port the runtime near-miss (`unclear`) rule to the Python validator | None |
+| T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
+| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P3 | Proposals and PRs, one system at a time | M3 done |
+
+Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
 ## Blocked tasks and dependencies
 
-- The palette check is live. Camera clear color is #191D27 (palette entry 1).
-- T-4 waits on C-2 and C-3.
-- Final dialogue panel visuals wait on C-4 and C-5. Not blocking: T-2 starts with placeholders.
+- C-5: Matt found both text sizes readable on the phone; final font choice can proceed whenever ChatGPT and Matt want.
+- Release signing, store packaging and a final package name wait on Matt's naming and platform decisions. Not needed for testing.
+- GitHub releases cannot be created from Claude's sessions; APKs are shared through project files.
 
 ## Art direction (subject to technical compatibility testing)
 
+- Mobile first (phones, landscape); desktop for development.
 - 640x360 native viewport, integer scaling, pixel-aligned rendering.
 - 32x32 tiles. Partial edge tiles permitted.
 - Herencia-48 master palette. Palette check applies to sprites and tiles only (Matt's decision).
@@ -75,6 +80,11 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-07: Phone test on a Pixel 9 (Android 17) passed except the back swipe (T-12). APK 0.1.1 fixes water edges and the bush.
+
+- 2026-12-05: PR 22 opened: Android test build of the testing village (touch, keyboard, real art, sealed-content checks). Debug APK 0.1.0 built in the cloud; Godot tests 99, pytest 180.
+- 2026-12-05: PRs 17, 18, 19 merged (dialogue art, inhabitant sprites, audio placeholders). Music production deferred by Matt.
 
 - 2026-12-05: Matt playtested the testing village (PRs 15 and 16): conversations, typed Spanish, reply menu, hints and both creature encounters work.
 
@@ -94,4 +104,5 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 19: audio system and placeholder sound (T-8).
+- PR 22: Android test build (T-4, T-9).
+- PR 20: Suno music import tool (separate; not needed for the phone test).

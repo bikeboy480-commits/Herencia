@@ -202,6 +202,7 @@ func test_creature_encounter_in_scene() -> String:
 	var s: Node = load("res://scenes/testing_village/movement_test.tscn").instantiate()
 	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
 	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
+	s.settings_path = ""
 	tree.root.add_child(s)
 	await tree.process_frame
 	var npc: PlayerController = null

@@ -14,6 +14,7 @@ func _spawn() -> Node:
 	var s: Node = load(SCENE).instantiate()
 	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
 	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
+	s.settings_path = ""
 	tree.root.add_child(s)
 	return s
 
@@ -34,8 +35,8 @@ func test_layer_stack_and_y_sort() -> String:
 	for n in s.npcs:
 		if n.get_parent() != b.objects:
 			msg += "npc not in Objects; "
-	if b.arches.is_empty():
-		msg += "no Overhead piece in the test map; "
+	if b.arches.is_empty() and b.bushes.is_empty():
+		msg += "no arch or bush in the test map; "
 	s.queue_free()
 	return msg
 
@@ -60,15 +61,99 @@ func test_y_sort_order_around_tree() -> String:
 	return "" if frame_bottom == 4.0 else "frame extends %.0f px below the anchor, want 4" % frame_bottom
 
 
-func test_overhead_covers_arch_doorway() -> String:
+func test_bush_is_solid_and_sorted() -> String:
+	# The tileset bush stands in its cell: y-sorted in Objects, base collision blocks walking.
+	var s := _spawn()
+	await tree.physics_frame
+	var b: GridMapBuilder = s.builder
+	if b.bushes.is_empty():
+		s.queue_free()
+		return "no bush in the village"
+	var bush: Node2D = b.bushes[0]
+	var msg := ""
+	if bush.get_parent() != b.objects or int(bush.position.y) % 32 != 0:
+		msg += "bush not sorted by its base row; "
+	var p: PlayerController = s.player
+	p.position = bush.position + Vector2(16, 40)
+	for i in 60:
+		p.step(Vector2.UP, 1.0 / 60.0)
+		await tree.physics_frame
+	if p.position.y < bush.position.y - 4:
+		msg += "walked through the bush (feet y %.0f, base %.0f); " % [p.position.y, bush.position.y]
+	s.queue_free()
+	return msg
+
+
+func test_shoreline_stops_feet_at_drawn_water() -> String:
+	# Walking down toward the bottom lake: feet stop where the edge tile's water half starts.
+	var s := _spawn()
+	await tree.physics_frame
+	var p: PlayerController = s.player
+	p.position = Vector2(6 * 32 + 16, 22 * 32)
+	for i in 120:
+		p.step(Vector2.DOWN, 1.0 / 60.0)
+		await tree.physics_frame
+	var limit := 24 * 32 + 16  # top of the water half of row 24's edge tiles
+	var msg := "" if p.position.y <= limit + 1 else "feet at y %.0f, past the shoreline at %d" % [p.position.y, limit]
+	s.queue_free()
+	return msg
+
+
+func test_village_uses_pack_tileset() -> String:
 	var s := _spawn()
 	var b: GridMapBuilder = s.builder
-	var arch: Sprite2D = b.arches[0]
-	var cell := Vector2i(arch.position / 32) + Vector2i(0, 1)
-	var walkable: bool = b.ground.get_cell_atlas_coords(cell) != GridMapBuilder.WALL
-	var covers := Rect2(arch.position, Vector2(32, 64)).has_point(b.cell_center(cell))
+	var msg := ""
+	if b.tileset == null or b.tileset.id != "pdp.ts.village":
+		return "village tileset not loaded"
+	if b.terrain_conflicts != 0:
+		msg += "%d cells touch both water and dirt; " % b.terrain_conflicts
+	var solid_ok := true
+	for y in b.size_cells.y:
+		for x in b.size_cells.x:
+			var c := Vector2i(x, y)
+			var solid_tile := b.tileset.is_solid_coords(b.ground.get_cell_atlas_coords(c))
+			if solid_tile != b.is_solid(c):
+				solid_ok = false
+	if not solid_ok:
+		msg += "ground collision does not match the layout; "
+	for k in ["reeds", "wildflowers", "tuft", "trail_stones"]:
+		if int(b.decals.get(k, 0)) == 0:
+			msg += "no %s decals; " % k
+	for t in b.trees:
+		var spr: Sprite2D = t.get_node("Sprite")
+		if not spr.texture is AtlasTexture or spr.texture.get_size() != Vector2(32, 64):
+			msg += "tree %s not drawn from the tileset; " % t.name
+			break
+	for n in s.npcs:
+		if not n.sprite_def.is_placeholder and n.sprite.modulate != Color.WHITE:
+			msg += "%s tinted; " % n.name
+		if n.sprite_def.is_placeholder:
+			msg += "%s uses the placeholder sheet; " % n.name
 	s.queue_free()
-	return "" if walkable and covers else "arch walkable=%s covers=%s" % [walkable, covers]
+	return msg
+
+
+func test_water_blocks_and_crossing_is_open() -> String:
+	var s := _spawn()
+	await tree.physics_frame
+	var p: PlayerController = s.player
+	var msg := ""
+	# Walk right along row 4 into the river (columns 19-20): blocked before it.
+	p.position = Vector2(17 * 32 + 16, 5 * 32 - 6)
+	for i in 60:
+		p.step(Vector2.RIGHT, 1.0 / 60.0)
+		await tree.physics_frame
+	if p.position.x > 19 * 32:
+		msg += "walked into the river (x %.0f); " % p.position.x
+	# Row 8 crosses it.
+	p.position = Vector2(17 * 32 + 16, 9 * 32 - 6)
+	for i in 60:
+		p.step(Vector2.RIGHT, 1.0 / 60.0)
+		await tree.physics_frame
+	if p.position.x < 21 * 32:
+		msg += "crossing blocked (x %.0f); " % p.position.x
+	s.queue_free()
+	return msg
 
 
 func test_camera_follows_within_bounds() -> String:

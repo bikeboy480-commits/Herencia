@@ -259,6 +259,7 @@ func _spawn() -> Node:
 	var s: Node = load(SCENE).instantiate()
 	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
 	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
+	s.settings_path = ""
 	tree.root.add_child(s)
 	s.audio.settings_path = SETTINGS
 	return s
