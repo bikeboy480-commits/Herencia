@@ -94,4 +94,3 @@ Cases in `match_tests/*.json` run against exact matching after normalization, wi
 - Deterministic encounter outcome tests (needs the EncounterRunner).
 - Multiple valid paths to an objective (needs condition analysis).
 - Encounter outcome coverage against tuning thresholds (needs the tuning config format).
-- Save migration round trips (needs SaveSystem).

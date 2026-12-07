@@ -56,6 +56,7 @@ func reset() -> void:
 	encounter_outcomes.clear()
 	variants.clear()
 	encounter.clear()
+	mastery_scores.clear()
 	errors.clear()
 	reentry = 0
 	if registry == null:
@@ -290,6 +291,7 @@ func to_dict() -> Dictionary:
 		"grants": grants.duplicate(), "understanding": understanding.duplicate(),
 		"relationships": relationships.duplicate(), "reentry": reentry,
 		"encounter_outcomes": encounter_outcomes.duplicate(), "variants": variants.duplicate(),
+		"mastery_scores": mastery_scores.duplicate(true),
 	}
 
 
@@ -309,4 +311,5 @@ func from_dict(d: Dictionary) -> bool:
 	reentry = int(d.get("reentry", 0))
 	encounter_outcomes = d.get("encounter_outcomes", {}).duplicate()
 	variants = d.get("variants", {}).duplicate()
+	mastery_scores = d.get("mastery_scores", {}).duplicate(true)
 	return true

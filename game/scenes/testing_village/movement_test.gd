@@ -59,6 +59,9 @@ const LAYOUT := [
 	"########################################",
 ]
 
+## Save slot the menu uses. The sandbox has one slot in its own namespace (D-023).
+const SAVE_SLOT := "1"
+
 ## Extra content roots, mainly for tests. Empty uses ContentRegistry.default_roots().
 var content_roots: PackedStringArray = []
 ## Interface settings file. Empty: defaults only, nothing saved (tests and captures).
@@ -87,6 +90,9 @@ var _dialogue_music := ""
 var _notice := ""
 var _notice_until := 0
 var settings: UiSettings
+var saves: SaveSystem
+## Saves folder. Tests point it at a temp folder.
+var saves_root := SaveSystem.ROOT
 var touch: TouchControls
 var menu: PauseMenu
 
@@ -110,6 +116,8 @@ func _ready() -> void:
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
+	saves = SaveSystem.new(state)
+	saves.root = saves_root
 	audio = AudioDirector.new()
 	add_child(audio)
 	audio.set_area(AREA_ID)
@@ -207,7 +215,8 @@ func apply_settings() -> void:
 	hud.visible = settings.get_flag("debug")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	saves.play_time_s += delta
 	_footsteps()
 	var safe := ScreenMetrics.safe_view_rect()
 	if safe != touch.safe:
@@ -477,10 +486,12 @@ func _refresh_menu() -> void:
 		"sfx": "Efectos: %d%%" % roundi(audio.volumes.get("sfx", 0) * 100),
 		"touch_controls": "Controles táctiles: %s" % yes.call("touch_controls"),
 		"debug": "Datos de prueba: %s" % yes.call("debug"),
+		"save": "Guardar partida",
+		"load": "Cargar partida" if saves.has_slot(SAVE_SLOT) else "Cargar partida (vacío)",
 		"reset": "Reiniciar el pueblo",
 		"close": "Volver",
 	}
-	menu.info = "%s\nHerencia %s, Pueblo de Pruebas (no canónico)" % [ScreenMetrics.report(),
+	menu.info = "%s\nHerencia %s, Pueblo de Pruebas" % [ScreenMetrics.report(),
 		ProjectSettings.get_setting("application/config/version", "dev")]
 	menu.queue_redraw()
 
@@ -496,6 +507,15 @@ func _on_menu(id: String) -> void:
 			apply_settings()
 		"music", "sfx":
 			audio.cycle_volume(id)
+		"save":
+			_set_notice("Partida guardada" if save_game() else "No se pudo guardar", 2000)
+			menu.close()
+			return
+		"load":
+			if saves.has_slot(SAVE_SLOT):
+				_set_notice("Partida cargada" if load_game() else "No se pudo cargar", 2000)
+				menu.close()
+				return
 		"reset":
 			end_conversation()
 			state.reset()
@@ -507,6 +527,34 @@ func _on_menu(id: String) -> void:
 			menu.close()
 			return
 	_refresh_menu()
+
+
+## Saves the village state and where the player stands to the sandbox slot.
+func save_game() -> bool:
+	saves.location = {"area": AREA_ID, "x": roundi(player.position.x), "y": roundi(player.position.y),
+		"facing": player.facing}
+	var ok := saves.save(SAVE_SLOT)
+	if not ok:
+		push_warning("save: %s" % ", ".join(saves.errors))
+	return ok
+
+
+## Loads the sandbox slot: state, then the player's spot when it is in this area.
+func load_game() -> bool:
+	end_conversation()
+	if not saves.load_slot(SAVE_SLOT):
+		push_warning("load: %s" % ", ".join(saves.errors))
+		return false
+	if not saves.warnings.is_empty():
+		push_warning("load: %s" % ", ".join(saves.warnings))
+	var loc := saves.location
+	if loc.get("area") == AREA_ID and loc.has("x") and loc.has("y"):
+		player.position = Vector2(int(loc["x"]), int(loc["y"]))
+		player.facing = str(loc.get("facing", "down"))
+		player.step(Vector2.ZERO, 0.0)
+		camera.snap_now()
+	_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
+	return true
 
 
 ## Android back: leaves a conversation, closes the menu, or opens it.

@@ -1,0 +1,14 @@
+{
+	"namespace": "sandbox",
+	"packs": {"pueblo_de_pruebas": "0.2.0"},
+	"flags": {"pdp.flag.met_vendor": true},
+	"counters": {"pdp.ctr.coins": 9},
+	"quests": {},
+	"guide": {},
+	"grants": {},
+	"understanding": {},
+	"relationships": {},
+	"reentry": 0,
+	"encounter_outcomes": {},
+	"variants": {}
+}

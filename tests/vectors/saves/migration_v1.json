@@ -1,0 +1,25 @@
+{
+	"format": "herencia.save",
+	"format_version": 1,
+	"namespace": "sandbox",
+	"slot": "1",
+	"saved_at": 1796688000,
+	"game_version": "0.1.2",
+	"play_time_s": 754,
+	"packs": {"pueblo_de_pruebas": "0.3.0", "zzz_absent": "1.0.0"},
+	"location": {"area": "testing_village", "x": 144, "y": 336, "facing": "left"},
+	"state": {
+		"flags": {"pdp.flag.old_met": true, "pdp.flag.gone": true, "pdp.flag.removed": true, "zzz.flag.kept": true},
+		"counters": {"pdp.ctr.coins": 7},
+		"quests": {"pdp.qst.pan": {"status": "active", "stage": "stage_that_was_cut"}},
+		"guide": {"pdp.fg.criatura_a": {"discovered": true, "parts": {"orig1": true}}},
+		"grants": {"pdp.grant.compra_pan": true, "pdp.grant.qst_pan": true},
+		"understanding": {"expresion": 2},
+		"relationships": {"pdp.chr.vecino": 1},
+		"reentry": 0,
+		"encounter_outcomes": {"pdp.enc.puente": "paso"},
+		"variants": {"pdp.dlg.tienda#saludo": 1, "pdp.dlg.old_dialogue#start": 0},
+		"mastery_scores": {"pdp.int.greet": {"recognition": 0.5}}
+	},
+	"systems": {"zzz_future_system": {"value": 3}}
+}
