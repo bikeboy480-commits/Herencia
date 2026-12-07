@@ -1,5 +1,5 @@
 ## Pause menu for phones and desktop: settings, save and load, reset and a device line (screen, scale, safe
-## area) for test reports. Rows are 22 px tall for touch. Tap a row, or Up/Down and Enter.
+## area) for test reports. Rows are 20 px tall for touch. Tap a row, or Up/Down and Enter.
 ## The owner fills `labels` (id -> text), routes touches and keys, and handles `activated`.
 class_name PauseMenu
 extends Control
@@ -8,8 +8,8 @@ signal activated(id: String)
 
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const BOX := Rect2i(150, 14, 340, 332)
-const ROW_H := 22
-const ITEMS := ["hints", "large_text", "no_autocorrect", "music", "sfx", "touch_controls", "debug", "save", "load", "reset", "close"]
+const ROW_H := 20
+const ITEMS := ["hints", "large_text", "no_autocorrect", "music", "sfx", "touch_controls", "debug", "guide", "save", "load", "reset", "close"]
 const C_FILL := Color("#f8ebc5")
 const C_BORDER := Color("#50392c")
 const C_INK := Color("#191d27")

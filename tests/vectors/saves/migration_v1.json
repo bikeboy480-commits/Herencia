@@ -22,6 +22,7 @@
 	},
 	"systems": {
 		"zzz_future_system": {"value": 3},
+		"field_guide": {"seen": {"pdp.fg.criatura_a": {"orig1": true}, "pdp.fg.gone": {"a": true}}},
 		"learner": {"items": {
 			"pdp.int.greet": {"scores": {"independent_recall": 0.5, "supported_recall": 0.5}, "seen": 2, "ok": 2, "last_ok_s": 300, "contexts": ["pdp.dlg.tienda", "pdp.dlg.old_dialogue"]},
 			"pdp.frm.greet_gone": {"scores": {"supported_recall": 0.25}, "seen": 1, "ok": 1, "last_ok_s": 200, "contexts": []},
