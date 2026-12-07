@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 title Install Herencia
-rem Installs the newest Herencia test APK from your Downloads folder on the phone plugged
+rem Installs the newest Herencia test APK (from this file's folder, else Downloads) on the phone plugged
 rem in by USB, keeping your save, then opens the game. Double-click to run.
 rem Needs adb (Android Studio installs it) and USB debugging allowed on the phone.
 
@@ -18,6 +18,8 @@ if not defined ADB (
 )
 
 set "APK="
+rem Newest APK beside this file first, then in Downloads.
+for /f "delims=" %%F in ('dir /b /o-d "%~dp0herencia-pueblo-de-pruebas-*.apk" 2^>nul') do if not defined APK set "APK=%~dp0%%F"
 for /f "delims=" %%F in ('dir /b /o-d "%DL%\herencia-pueblo-de-pruebas-*.apk" 2^>nul') do if not defined APK set "APK=%DL%\%%F"
 if not defined APK (
   echo No Herencia APK in %DL%. Download the APK from the Claude thread first.
