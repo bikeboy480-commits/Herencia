@@ -4,7 +4,7 @@ Systems the engine needs before a canonical slice. One PR per system, in this or
 
 | Step | System | Deliverable | Depends on | Status |
 |---|---|---|---|---|
-| T-11a | SaveSystem with migrations | `SaveSystem`, `schemas/save.schema.json`, D-023, save and load in the testing village menu | None | PR open |
+| T-11a | SaveSystem with migrations | `SaveSystem`, `schemas/save.schema.json`, D-023, save and load in the testing village menu | None | PR 27 |
 | T-11b | Persistent learner mastery | `LearnerModel`: per formulation, intent and lexical unit evidence (exact, near-miss, hint used, chosen from menu), recognition and production scores with decay rules in tuning config, saved as the `learner` system section. Replaces `GameState.mastery_scores`, which the `mastery` condition reads today | T-11a | Next |
 | T-11c | Player Field Guide | Runtime view of the three layers (original account, player evidence, revised interpretation), partial and contradictory discoveries, guide screen in the testing village. Sealed parts stay redacted in debug views | T-11a | Planned |
 | T-11d | Map placement schema | New content kind for areas: tileset, terrain layers, spawn points, exits, and placements of characters, dialogues and encounters with conditions. Validator checks, loader, and the testing village moves its hardcoded cast table into Pueblo de Pruebas content | None | Planned |
