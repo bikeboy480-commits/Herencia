@@ -193,6 +193,9 @@
         },
         "field_guide": {
           "$ref": "#/$defs/field_guide"
+        },
+        "world": {
+          "$ref": "#/$defs/world"
         }
       }
     }
@@ -288,6 +291,45 @@
               "const": true
             }
           }
+        }
+      }
+    },
+    "world": {
+      "description": "WorldCycle section (D-029). Reentry readiness itself is state.reentry.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "day",
+        "hours_used",
+        "lucidity",
+        "last_wake"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "waking",
+            "dream"
+          ]
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hours_used": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lucidity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_wake": {
+          "enum": [
+            "",
+            "voluntary",
+            "forced"
+          ]
         }
       }
     }

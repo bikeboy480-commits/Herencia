@@ -238,3 +238,32 @@ func test_creature_encounter_in_scene() -> String:
 		msg += "outcome %s; " % s.state.encounter_outcomes
 	s.queue_free()
 	return msg
+
+
+func test_dream_encounter_uses_and_returns_world_lucidity() -> String:
+	var g := _mini_registry()
+	var st := GameState.new(g)
+	var w := WorldCycle.new(st, {}, {"lucidity_start": 3, "lucidity_max": 5}, {"start": 10, "threshold": 6, "cost": 6, "after_forced_wake": 0})
+	st.world = w
+	var r := EncounterRunner.new(g, st, null, PROFILES)
+	var msg := ""
+	w.sleep()
+	r.start("t.enc.e")
+	if int(r.meters["lucidity"]) != 3:
+		msg += "encounter lucidity %d, want the dream's 3; " % r.meters["lucidity"]
+	r.meters["lucidity"] = 2
+	r.abort()
+	if w.lucidity != 2 or not w.is_dreaming():
+		msg += "aborted encounter did not hand back lucidity: %d %s; " % [w.lucidity, w.mode]
+	w.lucidity = 1
+	r.start("t.enc.e")
+	_cmd(r, "observar")
+	_read(r)
+	if w.is_dreaming() or w.last_wake != "forced" or w.readiness() != 0:
+		msg += "lucidity 0 did not force a wake: %s %s %d; " % [w.mode, w.last_wake, w.readiness()]
+	# Awake: a dream profile falls back to its own start value.
+	r.start("t.enc.e")
+	if int(r.meters["lucidity"]) != 1:
+		msg += "awake dream encounter lucidity %d; " % r.meters["lucidity"]
+	r.abort()
+	return msg

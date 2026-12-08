@@ -22,7 +22,9 @@
 ## Ending applies outcome effects, evidence (unlock_guide) and relationship deltas (once per
 ## encounter outcome, through a synthetic grant) and records the outcome in GameState.
 ## Meters start and clamp per tuning profile (game/config/tuning.json `encounter_profiles`).
-## A `dream` profile ends the encounter by waking when lucidity reaches 0.
+## A `dream` profile ends the encounter by waking when lucidity reaches 0. In a dream
+## (state.world, D-029) its lucidity starts at the dream's Lucidity and is handed back when the
+## encounter ends, aborted or not; 0 wakes the player.
 ## Engine notices are stand-in UI text until a UI strings table exists (D-018).
 class_name EncounterRunner
 extends RefCounted
@@ -104,6 +106,8 @@ func start(encounter_id: String) -> Dictionary:
 	meters = {}
 	for m in METERS:
 		meters[m] = int(_profile.get("start", {}).get(m, 0))
+	if _is_dream() and state.world and state.world.lucidity_for_encounter() >= 0:
+		meters["lucidity"] = clampi(state.world.lucidity_for_encounter(), 0, int(_profile.get("max", 5)))
 	state.encounter = {"meters": meters, "observed": observed}
 	trace.append("start %s" % encounter_id)
 	if enc.has("intro"):
@@ -230,6 +234,10 @@ func _respond(r: Dictionary) -> Dictionary:
 	return _next()
 
 
+func _is_dream() -> bool:
+	return bool(_profile.get("dream", false))
+
+
 func _apply_deltas(d: Dictionary) -> void:
 	var cap := int(_profile.get("max", 5))
 	for m in METERS:
@@ -337,6 +345,8 @@ func status_text() -> String:
 
 func _finish() -> Dictionary:
 	_queue.clear()
+	if not enc.is_empty() and not state.encounter.is_empty() and _is_dream() and state.world:
+		state.world.lucidity_from_encounter(int(meters.get("lucidity", 0)))
 	state.encounter = {}
 	view = {"kind": "end", "node": "%s#end" % enc.get("id", ""), "speaker": "", "speaker_name": "", "text": "", "outcome": outcome}
 	return view

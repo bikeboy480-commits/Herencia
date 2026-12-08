@@ -40,6 +40,7 @@ def test_format_0_is_not_format_1():
     (("state", "text"), {"pdp.str.x": "words"}),
     (("location",), {"area": "a", "facing": "north"}),
     (("systems", "field_guide"), {"seen": {"pdp.fg.x": {"part": False}}}),
+    (("systems", "world"), {"mode": "asleep", "day": 1, "hours_used": 0, "lucidity": 0, "last_wake": ""}),
 ])
 def test_rejects(path, value):
     doc = json.loads((VECTORS / "migration_v1.json").read_text(encoding="utf-8"))
