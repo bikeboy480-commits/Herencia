@@ -121,6 +121,8 @@ def to_text(result, redact: bool) -> str:
                          + f"  text refs missing en: {p.get('text_refs_missing_en', 0)}")
         if p.get("assets"):
             lines.append("  assets: " + " ".join(f"{k}={v}" for k, v in p["assets"].items()))
+        if p.get("curriculum_inventory"):
+            lines.append("  curriculum inventory: " + " ".join(f"{k}={v}" for k, v in p["curriculum_inventory"].items()))
         if p.get("match_tests"):
             lines.append("  match_tests: " + " ".join(f"{k}={v}" for k, v in p["match_tests"].items()))
     if d["issues"]:

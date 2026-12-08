@@ -18,6 +18,8 @@ FOLDER_KINDS = {
     "sprites": "sprites",
     "tilesets": "tilesets",
     "maps": "maps",
+    "world": "world",
+    "curriculum": "curriculum",
 }
 IGNORED_FOLDERS = {"assets"}
 

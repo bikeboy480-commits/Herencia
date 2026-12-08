@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia curriculum inventory",
+  "description": "Curriculum Manager intake: stages, competencies, and an inventory of lexical units and intents with planning targets, by ID. Stages are planning labels, never gates: the engine does not read this file. Contract: docs/content-authoring-spec.md section 7.11.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "curriculum"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "band": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$",
+            "description": "Planning band label, e.g. P0 to P5 from docs/curriculum-architecture.md."
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "competencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "stage",
+          "items"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Planning label, e.g. interaction_initiation, repair_mediation."
+          },
+          "stage": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Stage where the competency is first practiced."
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "description": "Inventory refs (lexical units or intents) that serve this competency."
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "type",
+          "stage",
+          "tier"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Lexical unit or intent ID. May be undefined while status is planned."
+          },
+          "type": {
+            "enum": [
+              "unit",
+              "intent"
+            ]
+          },
+          "stage": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Stage of first exposure."
+          },
+          "tier": {
+            "enum": [
+              "core",
+              "familiar",
+              "receptive"
+            ],
+            "description": "core: active core; familiar: active in familiar domains; receptive: enrichment, never required."
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "authored"
+            ],
+            "default": "planned"
+          },
+          "targets": {
+            "type": "array",
+            "description": "Planning mastery targets against LearnerModel skills (D-024). Informational only: never a gate.",
+            "items": {
+              "type": "object",
+              "required": [
+                "skill",
+                "score"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "skill": {
+                  "$ref": "common.schema.json#/$defs/mastery_skill"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "by_stage": {
+                  "$ref": "common.schema.json#/$defs/id",
+                  "description": "Stage by which the target is hoped for. Default: the item's stage."
+                }
+              }
+            }
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    }
+  }
+}
