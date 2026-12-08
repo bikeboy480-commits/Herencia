@@ -59,6 +59,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
+| E_WORLD_REALM | World catalog: specimen region or parent region in another realm |
+| E_WORLD_MAP_REGION | World catalog: a map listed by two regions |
+| E_WORLD_CYCLE | World catalog: region is its own parent |
+| E_CURRICULUM_ORDER / E_CURRICULUM_DUPLICATE / E_CURRICULUM_ITEM | Curriculum inventory: duplicate stage order, ref listed twice, competency item not in the inventory |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
@@ -76,6 +80,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_NEGATION | Negation words and the `negated` flag disagree |
 | W_ASSET_MISSING | Referenced asset file not found |
 | W_STRAY_FILE | File outside the known pack layout |
+| W_DISCOVERY_SPECIMEN | Specimen discovery without a specimen |
+| W_CURRICULUM_STATUS / W_CURRICULUM_ORDER / W_CURRICULUM_TIER | Planned ref already defined; target stage before first stage; production target on a receptive item |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.

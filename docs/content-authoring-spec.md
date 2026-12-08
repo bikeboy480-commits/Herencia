@@ -58,6 +58,8 @@ content/<pack_id>/
   sprites/*.json         see art-asset-contract.md
   tilesets/*.json        see art-asset-contract.md
   maps/*.json            areas, spawns, exits, character placements (7.9)
+  world/*.json           world catalog: regions, locations, inhabitants, specimens, discoveries (7.10)
+  curriculum/*.json      curriculum inventory: stages, competencies, inventory, targets (7.11)
   strings/es-MX.json     required if the pack has any text
   strings/en.json        optional
   assets/<category>/...  see art-asset-contract.md
@@ -479,6 +481,75 @@ Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placement
       ],
       "exits": [{ "id": "a_calle", "cell": [5, 2], "to": "exm.map.calle", "spawn": "desde_plaza" }]
     }
+  ]
+}
+```
+
+### 7.10 World catalog
+
+Intake format for the World Architect (D-030). A catalog of IDs and relationships, not runtime content: the engine does not read it yet, so nothing here changes gameplay. Entries can be listed before any map, character or art exists (`status: planned`) and gain links (`maps`, `map`, `character`, `guide_entry`, `encounters`, `sprite`) as content is authored. Every link given must resolve. `name` is an optional text key; without it, nothing needs a string. All groups are optional and share the pack's ID space.
+
+| Group | Required | Optional |
+|---|---|---|
+| `regions` | `id`, `realm` (`waking`, `dream`) | `parent` (region, same realm), `maps`, `name`, `status`, `tags` |
+| `locations` | `id`, `region`, `type` (`settlement`, `building`, `landmark`, `wild`, `route`, `other`) | `map`, `name`, `status`, `tags` |
+| `inhabitants` | `id`, `home` (location or region), `role` (free label) | `character`, `recurring`, `name`, `status`, `tags` |
+| `specimens` | `id`, `category` (`creature`, `wildlife`, `flora`, `fungi`, `other`), `realm` (`waking`, `dream`, `both`), `regions` | `guide_entry`, `encounters`, `sprite`, `name`, `status`, `tags` |
+| `discoveries` | `id`, `location`, `type` (`view`, `lore`, `specimen`, `item`, `shortcut`, `other`) | `specimen`, `optional` (default true), `name`, `status`, `tags` |
+
+`status` is `planned` (default meaning: counted, not yet written), `draft` or `approved`. Validator rules: a specimen's regions must be in its realm unless it is `both` (`E_WORLD_REALM`), a parent region must be in the same realm, a map belongs to at most one region (`E_WORLD_MAP_REGION`), and a `specimen` discovery should name its specimen (`W_DISCOVERY_SPECIMEN`). The validator report counts each group per pack. Sealed packs are redacted as usual.
+
+```json herencia:world
+{
+  "kind": "world",
+  "schema_version": "0.1",
+  "regions": [
+    { "id": "exm.reg.valle", "realm": "waking", "status": "draft", "maps": ["exm.map.plaza"] },
+    { "id": "exm.reg.niebla", "realm": "dream" }
+  ],
+  "locations": [
+    { "id": "exm.loc.plaza", "region": "exm.reg.valle", "type": "settlement", "map": "exm.map.plaza" }
+  ],
+  "inhabitants": [
+    { "id": "exm.inh.vendedor", "character": "exm.chr.vendedor", "home": "exm.loc.plaza", "role": "merchant", "recurring": true }
+  ],
+  "specimens": [
+    { "id": "exm.spc.colibri", "category": "wildlife", "realm": "waking", "regions": ["exm.reg.valle"], "status": "planned" },
+    { "id": "exm.spc.flor", "category": "flora", "realm": "both", "regions": ["exm.reg.valle", "exm.reg.niebla"] }
+  ],
+  "discoveries": [
+    { "id": "exm.dsc.mirador", "location": "exm.loc.plaza", "type": "view" }
+  ]
+}
+```
+
+### 7.11 Curriculum inventory
+
+Intake format for the Curriculum Manager (D-030). Stages are planning labels, never gates: the engine does not read this file, and no condition can refer to a stage, competency or target. Progression stays on world facts (section 5).
+
+- `stages`: `{id, order, band, name}`. `order` is unique; `band` is a free label such as `P0` to `P5` from the Curriculum Architecture proposal (PR 33) once accepted.
+- `inventory`: one row per lexical unit or intent: `{ref, type, stage, tier, status, targets}`. `ref` is the lexicon ID; it may be undefined while `status` is `planned` (the default), must resolve once `authored`, and must have the declared `type` (`unit` or `intent`). A ref appears once. `tier` is `core`, `familiar` or `receptive` (receptive items are never required).
+- `targets`: planning mastery targets against the LearnerModel skills of D-024 (`recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`), `score` 0 to 1 on the same scale the engine keeps, optional `by_stage`. Informational only. Recognition and listening have no evidence source yet (section 5).
+- `competencies`: `{id, domain, stage, items}`. `domain` is a free label; `items` are inventory refs.
+
+Validator rules: `E_CURRICULUM_ORDER` (duplicate stage order), `E_CURRICULUM_DUPLICATE` (ref listed twice), `E_CURRICULUM_ITEM` (competency item not in the inventory), `E_REF_MISSING` (authored ref undefined), `E_REF_TYPE`, `W_CURRICULUM_STATUS` (planned ref already defined), `W_CURRICULUM_ORDER` (target stage before the first stage), `W_CURRICULUM_TIER` (production target on a receptive item). The report shows inventory counts by tier and status, so coverage can be discussed in counts.
+
+```json herencia:curriculum
+{
+  "kind": "curriculum",
+  "schema_version": "0.1",
+  "stages": [
+    { "id": "exm.stg.p0", "order": 0, "band": "P0" },
+    { "id": "exm.stg.p1", "order": 1, "band": "P1" }
+  ],
+  "competencies": [
+    { "id": "exm.cmp.saludar", "domain": "interaction_initiation", "stage": "exm.stg.p0", "items": ["exm.int.saludar", "exm.lex.hola"] }
+  ],
+  "inventory": [
+    { "ref": "exm.int.saludar", "type": "intent", "stage": "exm.stg.p0", "tier": "core", "status": "authored",
+      "targets": [{ "skill": "supported_recall", "score": 0.6 }, { "skill": "independent_recall", "score": 0.5, "by_stage": "exm.stg.p1" }] },
+    { "ref": "exm.lex.hola", "type": "unit", "stage": "exm.stg.p0", "tier": "core", "status": "authored" },
+    { "ref": "exm.int.repetir", "type": "intent", "stage": "exm.stg.p1", "tier": "core" }
   ]
 }
 ```

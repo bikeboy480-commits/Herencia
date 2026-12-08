@@ -1,0 +1,26 @@
+{
+  "kind": "world",
+  "schema_version": "0.1",
+  "regions": [
+    { "id": "tst.reg.valley", "realm": "waking", "status": "draft", "maps": ["tst.map.a"] },
+    { "id": "tst.reg.grove", "realm": "waking", "parent": "tst.reg.valley", "maps": ["tst.map.b"] },
+    { "id": "tst.reg.mist", "realm": "dream" }
+  ],
+  "locations": [
+    { "id": "tst.loc.square", "region": "tst.reg.valley", "type": "settlement", "map": "tst.map.a" },
+    { "id": "tst.loc.pond", "region": "tst.reg.grove", "type": "wild" }
+  ],
+  "inhabitants": [
+    { "id": "tst.inh.a", "character": "tst.chr.a", "home": "tst.loc.square", "role": "resident", "recurring": true },
+    { "id": "tst.inh.planned", "home": "tst.reg.mist", "role": "guide" }
+  ],
+  "specimens": [
+    { "id": "tst.spc.a", "category": "creature", "realm": "waking", "regions": ["tst.reg.grove"],
+      "guide_entry": "tst.fg.a", "encounters": ["tst.enc.a"], "status": "approved" },
+    { "id": "tst.spc.b", "category": "flora", "realm": "both", "regions": ["tst.reg.valley", "tst.reg.mist"] }
+  ],
+  "discoveries": [
+    { "id": "tst.dsc.a", "location": "tst.loc.pond", "type": "specimen", "specimen": "tst.spc.a" },
+    { "id": "tst.dsc.b", "location": "tst.loc.square", "type": "view" }
+  ]
+}
