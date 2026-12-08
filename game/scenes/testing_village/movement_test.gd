@@ -74,6 +74,11 @@ var guide_screen: FieldGuideScreen
 var saves_root := SaveSystem.ROOT
 var touch: TouchControls
 var menu: PauseMenu
+## Map the player is on and its built node (exits and travel replace them, D-032).
+var map_id := MAP_ID
+var map_node: Node2D
+var movement_tuning: Dictionary = {}
+var _exit_armed := false
 
 
 func _ready() -> void:
@@ -86,16 +91,7 @@ func _ready() -> void:
 	if def.is_placeholder:
 		push_warning("%s not loaded; using the placeholder sheet. Check out herencia-content beside this repo." % PLAYER_SPRITE)
 	var movement := Tuning.load_section("movement")
-
-	builder = GridMapBuilder.new()
-	map_def = registry.maps.get(MAP_ID, {})
-	if map_def.is_empty():
-		push_warning("%s not loaded; the village is empty." % MAP_ID)
-		map_def = {"terrain": ["#####", "#...#", "#####"], "spawns": [{"id": "inicio", "cell": [2, 1]}], "start": "inicio"}
-	var ts := registry.get_tileset(str(map_def.get("tileset", "")))
-	if ts == null and map_def.has("tileset"):
-		push_warning("%s not loaded; using placeholder terrain." % map_def["tileset"])
-	add_child(builder.build_map(map_def, ts))
+	movement_tuning = movement
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
@@ -117,33 +113,7 @@ func _ready() -> void:
 	player = PlayerController.new()
 	player.name = "Player"
 	player.setup(def, movement)
-	player.position = builder.player_start
-	builder.objects.add_child(player)
-
-	var placements: Array = map_def.get("placements", [])
-	for i in placements.size():
-		var entry: Dictionary = placements[i].duplicate()
-		entry["facing"] = str(entry.get("facing", "down"))
-		var cdef: Dictionary = registry.characters.get(entry["character"], {})
-		var npc := PlayerController.new()
-		npc.name = str(entry["id"]).capitalize()
-		npc.setup(registry.get_sprite_or_placeholder(str(cdef.get("sprite", ""))), movement)
-		if npc.sprite_def.is_placeholder:
-			npc.sprite.modulate = PLACEHOLDER_TINTS[i % PLACEHOLDER_TINTS.size()]
-		npc.controllable = false
-		npc.collision_layer = 2
-		npc.collision_mask = 0
-		npc.position = builder.placement_cells[entry["id"]]
-		npc.facing = entry["facing"]
-		npc.step(Vector2.ZERO, 0.0)
-		builder.objects.add_child(npc)
-		npcs.append(npc)
-		cast_of[npc] = entry
-		if cdef.is_empty():
-			push_warning("%s not loaded; its spot stays silent." % entry["character"])
-	refresh_placements()
-
-	_place_review_sprites(movement)
+	_build_area(MAP_ID, "")
 
 	camera = PixelCamera2D.new()
 	camera.name = "Camera"
@@ -202,6 +172,106 @@ func _ready() -> void:
 	apply_settings()
 
 
+## Builds map `id` (T-11d content) with the player at spawn `spawn` (or the map's start) and
+## its placements. Replaces the current map. The village gets the art review walkers.
+func _build_area(id: String, spawn: String) -> void:
+	if map_node != null:
+		builder.objects.remove_child(player)
+		map_node.queue_free()
+		remove_child(map_node)
+	npcs.clear()
+	cast_of.clear()
+	review_walkers.clear()
+	_exit_armed = false
+	map_id = id
+	builder = GridMapBuilder.new()
+	map_def = registry.maps.get(id, {})
+	if map_def.is_empty():
+		push_warning("%s not loaded; the area is empty." % id)
+		map_def = {"terrain": ["#####", "#...#", "#####"], "spawns": [{"id": "inicio", "cell": [2, 1]}], "start": "inicio"}
+	var ts := registry.get_tileset(str(map_def.get("tileset", "")))
+	if ts == null and map_def.has("tileset"):
+		push_warning("%s not loaded; using placeholder terrain." % map_def["tileset"])
+	map_node = builder.build_map(map_def, ts)
+	add_child(map_node)
+	move_child(map_node, 0)
+	player.position = builder.spawns.get(spawn, builder.player_start)
+	builder.objects.add_child(player)
+	var movement := movement_tuning
+	var placements: Array = map_def.get("placements", [])
+	for i in placements.size():
+		var entry: Dictionary = placements[i].duplicate()
+		entry["facing"] = str(entry.get("facing", "down"))
+		var cdef: Dictionary = registry.characters.get(entry["character"], {})
+		var npc := PlayerController.new()
+		npc.name = str(entry["id"]).capitalize()
+		npc.setup(registry.get_sprite_or_placeholder(str(cdef.get("sprite", ""))), movement)
+		if npc.sprite_def.is_placeholder:
+			npc.sprite.modulate = PLACEHOLDER_TINTS[i % PLACEHOLDER_TINTS.size()]
+		npc.controllable = false
+		npc.collision_layer = 2
+		npc.collision_mask = 0
+		npc.position = builder.placement_cells[entry["id"]]
+		npc.facing = entry["facing"]
+		npc.step(Vector2.ZERO, 0.0)
+		builder.objects.add_child(npc)
+		npcs.append(npc)
+		cast_of[npc] = entry
+		if cdef.is_empty():
+			push_warning("%s not loaded; its spot stays silent." % entry["character"])
+	refresh_placements()
+	if id == MAP_ID:
+		_place_review_sprites(movement)
+	if camera != null:
+		camera.bounds = builder.bounds()
+		camera.snap_now()
+
+
+## Realm of a map: "waking" (default) or "dream".
+func realm_of(id: String) -> String:
+	return str(registry.maps.get(id, {}).get("realm", WorldCycle.WAKING))
+
+
+## Moves the player to spawn `spawn` of map `to` (exits, travel, sleep, wake, end of story).
+func travel(to: String, spawn: String) -> bool:
+	if not registry.maps.has(to):
+		push_warning("travel: %s not loaded" % to)
+		return false
+	_build_area(to, spawn)
+	audio.play_sfx("sfx.ui.confirm")
+	return true
+
+
+## A map change content asked for, taken after a conversation or encounter ends.
+func take_pending_travel() -> bool:
+	var t := state.take_travel()
+	if t.is_empty():
+		return false
+	return travel(str(t.get("map", "")), str(t.get("spawn", "")))
+
+
+## The exit under the player's feet whose conditions hold, or {}. Exits only lead to maps of
+## the same realm (the validator checks it; this guards old saves and test content).
+func exit_here() -> Dictionary:
+	var c := builder.cell_of(player.position)
+	for e in map_def.get("exits", []):
+		var size: Array = e.get("size", [1, 1])
+		var r := Rect2i(Vector2i(int(e["cell"][0]), int(e["cell"][1])), Vector2i(int(size[0]), int(size[1])))
+		if r.has_point(c) and state.check(e.get("conditions")) and realm_of(str(e.get("to"))) == realm_of(map_id):
+			return e
+	return {}
+
+
+func _check_exits() -> void:
+	if not player.controllable or panel.is_open() or menu.visible or guide_screen.visible:
+		return
+	var e := exit_here()
+	if e.is_empty():
+		_exit_armed = true  # arriving on an exit cell does not bounce the player back
+	elif _exit_armed:
+		travel(str(e["to"]), str(e["spawn"]))
+
+
 ## Applies saved interface settings to the panel, touch controls and debug overlay.
 func apply_settings() -> void:
 	panel.touch_mode = settings.get_flag("touch_controls") or OS.has_feature("mobile")
@@ -218,6 +288,7 @@ func apply_settings() -> void:
 func _process(delta: float) -> void:
 	saves.play_time_s += delta
 	_footsteps()
+	_check_exits()
 	var safe := ScreenMetrics.safe_view_rect()
 	if safe != touch.safe:
 		touch.safe = safe
@@ -312,7 +383,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			learner.reset()
 			guide.reset()
 			world.reset()
-			refresh_placements()
+			_go_home()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 		KEY_M:
@@ -540,7 +611,7 @@ func _on_menu(id: String) -> void:
 			learner.reset()
 			guide.reset()
 			world.reset()
-			refresh_placements()
+			_go_home()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 			menu.close()
@@ -553,6 +624,14 @@ func _on_menu(id: String) -> void:
 
 ## Shows the characters whose placement conditions hold and hides the rest (hidden ones
 ## cannot be talked to and do not block). Runs after conversations, loads and resets.
+## After a reset: back to the village (if elsewhere) with placements re-checked.
+func _go_home() -> void:
+	if map_id != MAP_ID:
+		_build_area(MAP_ID, "")
+	else:
+		refresh_placements()
+
+
 func refresh_placements() -> void:
 	for n in npcs:
 		var on := state.check(cast_of[n].get("conditions"))
@@ -572,7 +651,7 @@ func open_guide() -> void:
 
 ## Saves the village state and where the player stands to the sandbox slot.
 func save_game() -> bool:
-	saves.location = {"area": MAP_ID, "x": roundi(player.position.x), "y": roundi(player.position.y),
+	saves.location = {"area": map_id, "x": roundi(player.position.x), "y": roundi(player.position.y),
 		"facing": player.facing}
 	var ok := saves.save(SAVE_SLOT)
 	if not ok:
@@ -580,7 +659,7 @@ func save_game() -> bool:
 	return ok
 
 
-## Loads the sandbox slot: state, then the player's spot when it is in this area.
+## Loads the sandbox slot: state, then the saved map and the player's spot on it.
 func load_game() -> bool:
 	end_conversation()
 	if not saves.load_slot(SAVE_SLOT):
@@ -589,7 +668,10 @@ func load_game() -> bool:
 	if not saves.warnings.is_empty():
 		push_warning("load: %s" % ", ".join(saves.warnings))
 	var loc := saves.location
-	if loc.get("area") == MAP_ID and loc.has("x") and loc.has("y"):
+	var area := str(loc.get("area", ""))
+	if area != map_id and registry.maps.has(area):
+		_build_area(area, "")
+	if area == map_id and loc.has("x") and loc.has("y"):
 		player.position = Vector2(int(loc["x"]), int(loc["y"]))
 		player.facing = str(loc.get("facing", "down"))
 		player.step(Vector2.ZERO, 0.0)
@@ -633,6 +715,7 @@ func end_conversation() -> void:
 		talking_to.facing = entry.get("facing", "down")
 		talking_to.step(Vector2.ZERO, 0.0)
 		talking_to = null
+	take_pending_travel()
 
 
 ## Creature sprites that no loaded character uses, sorted by ID (spoiler-safe: IDs only).

@@ -36,6 +36,12 @@ var variants: Dictionary = {}
 var learner: LearnerModel
 ## WorldCycle (D-029) for dream encounters' Lucidity. Owned and saved separately.
 var world: WorldCycle
+## True once a `complete_story` effect ran: the ending was reached and play continues as
+## post-ending free play (D-034). Saved with the state.
+var story_complete := false
+## A map change content asked for ({map, spawn}): `travel`, `sleep`, `wake`, `complete_story`
+## effects and WorldCycle wakes. The scene takes it (take_travel) when the conversation ends.
+var pending_travel: Dictionary = {}
 ## Set by the EncounterRunner during an encounter: {meters: {}, observed: {}}.
 var encounter: Dictionary = {}
 var errors: PackedStringArray = []
@@ -60,6 +66,8 @@ func reset() -> void:
 	encounter.clear()
 	errors.clear()
 	reentry = 0
+	story_complete = false
+	pending_travel = {}
 	if registry == null:
 		return
 	var canonical := false
@@ -123,6 +131,13 @@ func check(cond) -> bool:
 			return compare(int(encounter.get("meters", {}).get(cond.get("meter"), 0)), str(cond.get("cmp")), int(cond.get("value", 0)))
 		"observed":
 			return encounter.get("observed", {}).has(cond.get("observation"))
+		"world_mode":
+			var mode := world.mode if world else WorldCycle.WAKING
+			return mode == str(cond.get("mode"))
+		"day":
+			return compare(world.day if world else 1, str(cond.get("cmp")), int(cond.get("value", 1)))
+		"story_complete":
+			return story_complete == bool(cond.get("value", true))
 	errors.append("E_CONDITION_OP %s" % cond.get("op", ""))
 	return false
 
@@ -175,7 +190,21 @@ func _apply_one(e: Dictionary) -> void:
 			var g: Dictionary = guide.get_or_add(str(e.get("entry")), {"discovered": false, "parts": {}})
 			g["discovered"] = true
 			if e.has("part"):
-				g["parts"][str(e.get("part"))] = true
+				var part := str(e.get("part"))
+				if bool(e.get("quiet", false)) and not g["parts"].has(part):
+					g.get_or_add("quiet", {})[part] = true
+				g["parts"][part] = true
+		"travel":
+			pending_travel = _dest(e.get("to"))
+		"complete_story":
+			story_complete = true
+			pending_travel = _dest(e.get("to"))
+		"sleep":
+			if world:
+				world.sleep_to(_dest(e.get("dream")), _dest(e.get("morning")))
+		"wake":
+			if world:
+				world.wake(false)
 		"grant_understanding":
 			var d := str(e.get("domain"))
 			understanding[d] = int(understanding.get(d, 0)) + int(e.get("amount", 0))
@@ -186,6 +215,19 @@ func _apply_one(e: Dictionary) -> void:
 			reentry += int(e.get("amount", 0))
 		_:
 			errors.append("E_EFFECT_OP %s" % e.get("op", ""))
+
+
+static func _dest(d) -> Dictionary:
+	if d is Dictionary:
+		return {"map": str(d.get("map", "")), "spawn": str(d.get("spawn", ""))}
+	return {}
+
+
+## Returns and clears the pending map change ({} when none).
+func take_travel() -> Dictionary:
+	var t := pending_travel
+	pending_travel = {}
+	return t
 
 
 func _clamp_counter(id: String, v: int) -> int:
@@ -292,6 +334,7 @@ func to_dict() -> Dictionary:
 		"grants": grants.duplicate(), "understanding": understanding.duplicate(),
 		"relationships": relationships.duplicate(), "reentry": reentry,
 		"encounter_outcomes": encounter_outcomes.duplicate(), "variants": variants.duplicate(),
+		"story_complete": story_complete,
 	}
 
 
@@ -311,4 +354,5 @@ func from_dict(d: Dictionary) -> bool:
 	reentry = int(d.get("reentry", 0))
 	encounter_outcomes = d.get("encounter_outcomes", {}).duplicate()
 	variants = d.get("variants", {}).duplicate()
+	story_complete = bool(d.get("story_complete", false))
 	return true

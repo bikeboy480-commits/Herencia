@@ -25,4 +25,4 @@ Placeholders are used until these are decided.
 - T-11b changes no content schema. The `mastery` condition keeps its shape. Evidence rules are in the authoring spec, section 5.
 - T-11c changes no content schema. Guide screen labels (layer titles such as "Relato original", topic and category names) are stand-ins; ChatGPT may propose final wording. Entries with `illustrations` will need the art drawn on the page (follow-up once a pack has guide art).
 - Proposal for later (needs ChatGPT's view): an optional `intent` on dialogue reply options, so picking a reply can count as `recognition` evidence. Until then `recognition` and `listening` stay at 0.
-- T-11d adds the `maps` content kind: authoring spec section 7.9, example in Pueblo de Pruebas `maps/village.json`. Canonical areas can be authored with it now. Runtime exit transitions land with the first multi-area content.
+- T-11d adds the `maps` content kind: authoring spec section 7.9, example in Pueblo de Pruebas `maps/village.json`. Canonical areas can be authored with it now. Runtime exits, map `realm`, and the `travel`, `sleep`, `wake` effects with `world_mode` and `day` conditions landed with T-15 (D-032).

@@ -32,6 +32,9 @@ var hours_used := 0.0
 var lucidity := 0
 ## How the last dream ended: "", "voluntary" or "forced".
 var last_wake := ""
+## Where the player wakes after a dream: {map, spawn}, set by the `sleep` effect. Waking
+## (voluntary or forced) asks the scene to travel there through state.pending_travel.
+var return_to: Dictionary = {}
 
 
 func _init(st: GameState, day_section: Dictionary = {}, dream_section: Dictionary = {}, reentry_section: Dictionary = {}) -> void:
@@ -52,6 +55,7 @@ func reset() -> void:
 	hours_used = 0.0
 	lucidity = 0
 	last_wake = ""
+	return_to = {}
 	state.reentry = clampi(int(reentry_tuning["start"]), 0, int(reentry_tuning["max"]))
 
 
@@ -108,6 +112,21 @@ func wake(forced: bool = false) -> void:
 	if forced:
 		_set_readiness(mini(state.reentry, int(reentry_tuning["after_forced_wake"])))
 	lucidity = 0
+	if not return_to.is_empty():
+		state.pending_travel = return_to.duplicate()
+	return_to = {}
+
+
+## The `sleep` effect (D-032): ends the day and asks the scene to travel to `dream` when the
+## night brings a dream (waking later returns to `morning`), otherwise straight to `morning`.
+func sleep_to(dream: Dictionary, morning: Dictionary) -> String:
+	var result := sleep()
+	if result == DREAM:
+		return_to = morning.duplicate()
+		state.pending_travel = dream.duplicate()
+	elif result != "":
+		state.pending_travel = morning.duplicate()
+	return result
 
 
 ## Lucidity a dream encounter starts with, or -1 outside a dream (use the profile's start).
@@ -139,10 +158,19 @@ func summary() -> String:
 # --- Saves (SaveSystem section "world") -------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"mode": mode, "day": day, "hours_used": hours_used, "lucidity": lucidity, "last_wake": last_wake}
+	var d := {"mode": mode, "day": day, "hours_used": hours_used, "lucidity": lucidity, "last_wake": last_wake}
+	if not return_to.is_empty():
+		d["return_to"] = return_to.duplicate()
+	return d
 
 
-func load_dict(d: Dictionary, _saves: SaveSystem) -> void:
+func load_dict(d: Dictionary, saves: SaveSystem) -> void:
+	return_to = {}
+	var rt = d.get("return_to")
+	if rt is Dictionary and rt.has("map") and rt.has("spawn"):
+		var mid := saves.migrate_id(str(rt["map"])) if saves else str(rt["map"])
+		if mid != "":
+			return_to = {"map": mid, "spawn": str(rt["spawn"])}
 	mode = DREAM if d.get("mode") == DREAM else WAKING
 	day = maxi(int(d.get("day", 1)), 1)
 	hours_used = clampf(float(d.get("hours_used", 0.0)), 0.0, float(day_tuning["activity_hours"]))

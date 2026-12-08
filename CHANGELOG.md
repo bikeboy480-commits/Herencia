@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Engine features (T-16): map exits and realm transitions with `travel`, `sleep`, `wake` effects and `world_mode`, `day` conditions (D-032); encounter `ally_hint` (D-033); `complete_story` effect and `story_complete` condition for post-ending free play (D-034); quiet Field Guide unlocks (D-035); critical-path validator rules `E_CRITICAL_GATE` (D-036).
 - Production feasibility report `tools/feasibility.py` (D-031): counts per category against a budget, counts only. `docs/feasibility.md`.
 - World catalog and curriculum inventory intake kinds with validator checks and spec sections 7.10 and 7.11 (D-030).
 - Tuning config format (T-5, D-028): `schemas/tuning.schema.json` for `game/config/tuning.json` (movement, encounter profiles, learner, day, dream, reentry), checked by pytest; the validator warns when an encounter names an unknown tuning profile (`W_TUNING_PROFILE`).

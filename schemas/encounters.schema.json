@@ -347,6 +347,26 @@
           },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
+          },
+          "ally_hint": {
+            "type": "object",
+            "required": [
+              "character",
+              "text"
+            ],
+            "additionalProperties": false,
+            "description": "One line from an ally at encounter start, before the intro, when `conditions` hold (for example the ally is present).",
+            "properties": {
+              "character": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "text": {
+                "$ref": "common.schema.json#/$defs/text_key"
+              },
+              "conditions": {
+                "$ref": "common.schema.json#/$defs/condition"
+              }
+            }
           }
         }
       },

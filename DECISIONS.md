@@ -97,3 +97,18 @@ Proposed. Two planning content kinds give the World Architect and Curriculum Man
 
 ## D-031 Production feasibility report
 Proposed. `tools/feasibility.py` checks scope in counts only: it runs the validator over the packs, counts every ID type plus breakdowns (regions per realm, specimens per category and realm, recurring inhabitants, discoveries per type, curriculum inventory per type and tier), splits authored from planned catalog rows, and compares them with a `herencia.budget` JSON of category targets (short, covered, over, gap). It never prints IDs or text, so sealed packs can be counted. Targets are scope decisions for Headquarters and Matt; the tool only measures. Format: `docs/feasibility.md`.
+
+## D-032 Waking and dream map transitions
+Proposed (D-029 follow-up). Maps have a `realm` (`waking` default, `dream`). The testing village scene now plays any map: exits move the player when their conditions hold (not on the arrival cell until the player steps off) and only between maps of one realm (validator `E_MAP_REALM`). Content crosses realms with effects: `sleep {dream, morning}` ends the day through `WorldCycle`; a dream sends the player to `dream` and remembers `morning` (`world.return_to`, saved), a dreamless night goes straight to `morning`. `wake` and a forced wake (Lucidity 0) return to `morning`. `travel {to}` moves the player within content. Map changes apply when the conversation or encounter ends (`GameState.pending_travel`). New conditions `world_mode` and `day`. Saves record the current map; loading rebuilds it. Autosave on area change still waits for the canonical slot layout (D-023).
+
+## D-033 Ally hint at encounter start
+Proposed. Implements Matt's decision (2026-12-08: no party; a present ally gives one hint at encounter start). Encounters may have `ally_hint {character, text, conditions}`. When the conditions hold at start, the ally's line is shown first, before the intro, under the ally's name. It changes no meter and never repeats within the encounter. Presence is authored as a condition (for example a flag); no party system.
+
+## D-034 Post-ending free play
+Proposed. Implements Matt's decision that post-game exploration is required. Effect `complete_story {to}` sets `story_complete` (saved in the state section) and moves the player to where free play starts; play continues from any later save. Condition `story_complete` lets content change after the ending. Ending scenes themselves are content.
+
+## D-035 Quiet Field Guide parts
+Proposed. `unlock_guide` with `quiet: true`, or an entry with `quiet: true`, unlocks without the "new" marker, so a hidden discovery does not announce itself. Quiet parts are saved in the state's guide section; a part unlocked loudly first stays loud.
+
+## D-036 Critical-path validator rules
+Proposed. Quests and exits marked `critical` are the main path. Their conditions may not read learner mastery or the Field Guide, and an `encounter_outcome` must be accompanied, in its `any` (or the stage's `next` list), by every outcome of that encounter, so no main-path step depends on mastery, specimens or encounter success (`E_CRITICAL_GATE`). Side content is unrestricted. Spec section 5.2.

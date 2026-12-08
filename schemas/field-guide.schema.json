@@ -246,6 +246,11 @@
           },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
+          },
+          "quiet": {
+            "type": "boolean",
+            "default": false,
+            "description": "Parts of this entry never show the new marker."
           }
         }
       },

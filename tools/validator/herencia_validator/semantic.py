@@ -115,6 +115,7 @@ class Validator:
         self.inventory_checks = []   # (item, ctx, ptr)
         self.competency_items = []   # (ref, ctx, ptr)
         self.region_maps: dict[str, str] = {}
+        self.realm_checks = []       # (map id, expected realm or None, source map id or None, ctx, ptr)
         palette, scope, self.palette_status = None, (), "not_configured"
         if self.palette_path is not None and self.palette_path.is_file():
             try:
@@ -146,6 +147,7 @@ class Validator:
                     self._walk(pack, doc)
         self._resolve_refs()
         self._check_curriculum()
+        self._check_realms()
         self._check_ambiguity()
         self._check_calls()
         self._run_match_tests()
@@ -450,6 +452,44 @@ class Validator:
                     self.local("guide_part", e["entry"], e["part"], ctx, p + "/part")
             elif op == "adjust_relationship":
                 self.ref(("character",), e["character"], ctx, p + "/character")
+            elif op in ("travel", "complete_story"):
+                self.destination(e["to"], ctx, p + "/to")
+            elif op == "sleep":
+                self.destination(e["dream"], ctx, p + "/dream", realm="dream")
+                self.destination(e["morning"], ctx, p + "/morning", realm="waking")
+
+    def destination(self, dest, ctx, ptr, realm=None, source=None):
+        self.ref(("map",), dest["map"], ctx, ptr + "/map")
+        self.local("map_spawn", dest["map"], dest["spawn"], ctx, ptr + "/spawn")
+        if realm or source:
+            self.realm_checks.append((dest["map"], realm, source, ctx, ptr + "/map"))
+
+    def critical(self, c, ctx, ptr, cover=None):
+        """Main-path conditions: no mastery, Field Guide or success-only encounter gates (D-036)."""
+        op = c["op"]
+        if op in ("all", "any", "not"):
+            subs = c["of"] if op != "not" else [c["condition"]]
+            here = {}
+            if op == "any":
+                for sub in subs:
+                    if sub["op"] == "encounter_outcome":
+                        here.setdefault(sub["encounter"], set()).add(sub["outcome"])
+            for i, sub in enumerate(subs):
+                self.critical(sub, ctx, f"{ptr}/of/{i}" if op != "not" else f"{ptr}/condition", here)
+        elif op == "mastery":
+            self.err("E_CRITICAL_GATE", ctx, ptr, "main-path condition reads learner mastery")
+        elif op == "guide_unlocked":
+            self.err("E_CRITICAL_GATE", ctx, ptr, "main-path condition reads the Field Guide")
+        elif op == "encounter_outcome":
+            enc = self.defs.get(c["encounter"])
+            if enc is None or enc.type != "encounter":
+                return
+            ids = {o.get("id") for o in enc.data.get("outcomes", [])}
+            covered = (cover or {}).get(c["encounter"], {c["outcome"]})
+            if not ids <= covered:
+                self.err("E_CRITICAL_GATE", ctx, ptr,
+                         "main-path condition passes on only {n} of {total} outcomes of {id}",
+                         n=len(ids & covered), total=len(ids), id=Id(c["encounter"]))
 
     def _walk(self, pack: Pack, doc):
         d, f = doc.data, doc.rel
@@ -582,8 +622,11 @@ class Validator:
                 cell_ok([e["cell"][0] + max(w, 1) - 1, e["cell"][1] + max(h, 1) - 1], ep + "/size", need_walkable=False)
                 self.ref(("map",), e["to"], ctx, ep + "/to")
                 self.local("map_spawn", e["to"], e["spawn"], ctx, ep + "/spawn")
+                self.realm_checks.append((e["to"], None, m["id"], ctx, ep + "/to"))
                 if "conditions" in e:
                     self.condition(e["conditions"], ctx, ep + "/conditions")
+                    if e.get("critical"):
+                        self.critical(e["conditions"], ctx, ep + "/conditions")
 
     def _walk_dialogue(self, pack, f, d):
         for i, dlg in enumerate(d["dialogues"]):
@@ -680,6 +723,15 @@ class Validator:
             self.text(enc.get("intro"), ctx, base + "/intro")
             for j, pid in enumerate(enc.get("participants", [])):
                 self.ref(("character",), pid, ctx, f"{base}/participants/{j}")
+            if "ally_hint" in enc:
+                ah, ap = enc["ally_hint"], base + "/ally_hint"
+                self.ref(("character",), ah["character"], ctx, ap + "/character")
+                self.text(ah["text"], ctx, ap + "/text")
+                if "conditions" in ah:
+                    # Checked before the encounter starts: no meters or observations yet.
+                    self.condition(ah["conditions"], Ctx(pack, f, enc["id"]), ap + "/conditions")
+                if ah["character"] in enc.get("participants", []):
+                    self.warn("W_ALLY_IS_PARTICIPANT", ctx, ap + "/character", "ally is also a participant")
             for group in ("observations", "responses", "outcomes"):
                 seen = set()
                 for j, it in enumerate(enc.get(group, [])):
@@ -915,9 +967,12 @@ class Validator:
             base = pointer("quests", i)
             ctx = Ctx(pack, f, q["id"])
             self.text(q["title"], ctx, base + "/title")
+            crit = q.get("critical", False)
             if "start_when" in q:
                 self.condition(q["start_when"], ctx, base + "/start_when")
                 self.quest_starters.add(q["id"])
+                if crit:
+                    self.critical(q["start_when"], ctx, base + "/start_when")
             self.effects(q.get("on_complete"), ctx, base + "/on_complete")
             stages, edges = {}, defaultdict(list)
             for j, s in enumerate(q["stages"]):
@@ -937,8 +992,17 @@ class Validator:
                     obj_seen.add(o["id"])
                     self.text(o["text"], ctx, f"{sp}/objectives/{k}/text")
                     self.condition(o["complete_when"], ctx, f"{sp}/objectives/{k}/complete_when")
+                    if crit:
+                        self.critical(o["complete_when"], ctx, f"{sp}/objectives/{k}/complete_when")
+                # Transitions of one stage act as alternatives: together they may cover every outcome.
+                branch_cover = {}
+                for n in s.get("next", []):
+                    if n["when"]["op"] == "encounter_outcome":
+                        branch_cover.setdefault(n["when"]["encounter"], set()).add(n["when"]["outcome"])
                 for k, n in enumerate(s.get("next", [])):
                     self.condition(n["when"], ctx, f"{sp}/next/{k}/when")
+                    if crit:
+                        self.critical(n["when"], ctx, f"{sp}/next/{k}/when", branch_cover)
                     if n["stage"] not in stages:
                         self.err("E_LOCAL_MISSING", ctx, f"{sp}/next/{k}/stage", "stage {loc} is not defined",
                                  loc=Local(n["stage"]))
@@ -1066,6 +1130,19 @@ class Validator:
                          id=Id(key))
             if key not in en:
                 self.missing_en[ctx.pack.id] += 1
+
+    def _check_realms(self):
+        def realm(mid):
+            d = self.defs.get(mid)
+            return d.data.get("realm", "waking") if d is not None and d.type == "map" else None
+
+        for mid, want, source, ctx, ptr in self.realm_checks:
+            got = realm(mid)
+            if want is None:
+                want = realm(source)
+            if got is not None and want is not None and got != want:
+                self.err("E_MAP_REALM", ctx, ptr, "map {id} is in the {got} realm, expected {want}",
+                         id=Id(mid), got=got, want=want)
 
     def _check_ambiguity(self):
         """Formulations of different intents must never normalize to the same text."""

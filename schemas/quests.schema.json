@@ -122,6 +122,11 @@
           },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
+          },
+          "critical": {
+            "type": "boolean",
+            "default": false,
+            "description": "Main-path quest: its conditions follow the critical-path rules (spec section 5.2)."
           }
         }
       },
