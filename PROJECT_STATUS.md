@@ -64,7 +64,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
 | T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide merged (PR 29). T-11d maps: PR 31 | None (M3 done) |
 | T-14 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | P2 | PR 37 | None |
-| T-15 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, waking and dream map transitions with mode and day conditions | P2 | PR, stacked on PR 32 | PR 32 |
+| T-15 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, waking and dream map transitions with mode and day conditions | P2 | PR 39, stacked on PR 32 | PR 32 |
 | T-16 | Production feasibility report: content counts per category against target budgets, counts only | P2 | PR 37 (with T-14) | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -89,7 +89,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-08: Head start for the specialist tracks: intake formats for World and Curriculum (T-14), decided engine features (T-15) and a feasibility count report (T-16). T-14 and T-16: PR 37.
+- 2026-12-08: Head start for the specialist tracks: intake formats for World and Curriculum (T-14), decided engine features (T-15) and a feasibility count report (T-16). T-14 and T-16: PR 37. T-15: PR 39 (stacked on PR 32).
 - 2026-12-08: Org change (Matt): plot, world and curriculum are separate disciplines reconciled by Headquarters. Specialist briefs in `docs/team-roles.md`.
 - 2026-12-07: Canonical Creature Art 0.1 (C-9) passed Matt's phone art review on the Pixel 9: APK 0.1.3 art review build (PR 30, D-027), sealed art-only pack `field_01` with 3 sprites walking loops in the testing village. Normal test builds still refuse sealed packs.
 - 2026-12-07: PR 29 merged: T-11c player Field Guide (runtime and screen, D-025). Godot tests 125, pytest 195.
