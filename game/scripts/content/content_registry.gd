@@ -27,6 +27,7 @@ const KIND_LISTS := {
 	"field_guide": ["entries"],
 	"encounters": ["encounters"],
 	"match_tests": ["cases"],
+	"maps": ["maps"],
 }
 
 ## pack id -> {manifest: Dictionary, dir: String}
@@ -41,6 +42,7 @@ var intents: Dictionary = {}
 var quests: Dictionary = {}
 var guide_entries: Dictionary = {}
 var encounters: Dictionary = {}
+var maps: Dictionary = {}
 ## Arrays of minimal pair form lists, e.g. [["si", "sí"]].
 var minimal_pairs: Array = []
 ## Match test documents: [{pack, file, cases}].
@@ -144,6 +146,8 @@ func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
 			_add_all(pid, doc.get("entries", []), guide_entries)
 		"encounters":
 			_add_all(pid, doc.get("encounters", []), encounters)
+		"maps":
+			_add_all(pid, doc.get("maps", []), maps)
 		"match_tests":
 			match_tests.append({"pack": pid, "file": file, "cases": doc.get("cases", [])})
 

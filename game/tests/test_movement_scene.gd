@@ -215,6 +215,37 @@ func test_menu_save_and_load() -> String:
 	return msg
 
 
+func test_cast_comes_from_map_content() -> String:
+	var s := _spawn()
+	var m: Dictionary = s.registry.maps.get(s.MAP_ID, {})
+	var msg := ""
+	if m.is_empty():
+		s.queue_free()
+		return "map not loaded"
+	if s.npcs.size() != m.get("placements", []).size():
+		msg += "npcs %d placements %d; " % [s.npcs.size(), m["placements"].size()]
+	for n in s.npcs:
+		var p: Dictionary = s.cast_of[n]
+		if n.position != GridMapBuilder.feet_of(Vector2i(p["cell"][0], p["cell"][1])):
+			msg += "%s at %s; " % [p["id"], n.position]
+	var spawn: Array = m["spawns"][0]["cell"]
+	if s.player.position != GridMapBuilder.feet_of(Vector2i(spawn[0], spawn[1])):
+		msg += "player start %s; " % s.player.position
+	# A placement whose conditions fail is hidden, cannot be talked to and does not block.
+	var npc: PlayerController = s.npcs[0]
+	s.cast_of[npc]["conditions"] = {"op": "flag", "flag": "pdp.flag.bought_bread", "value": true}
+	s.refresh_placements()
+	s.player.position = npc.position + Vector2(40, 0)
+	if npc.visible or npc.collision_layer != 0 or s.nearest_in_range() == npc:
+		msg += "conditional placement still present; "
+	s.state.apply([{"op": "set_flag", "flag": "pdp.flag.bought_bread", "value": true}])
+	s.refresh_placements()
+	if not npc.visible or s.nearest_in_range() != npc:
+		msg += "placement did not appear when its condition held; "
+	s.queue_free()
+	return msg
+
+
 func _spawn_with(roots: Array) -> Node:
 	var s: Node = load(SCENE).instantiate()
 	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()

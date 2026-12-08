@@ -18,7 +18,7 @@ DEF_TYPE_LABELS = {
     "flag": "flags", "counter": "counters", "character": "characters", "dialogue": "dialogues",
     "encounter": "encounters", "unit": "lexical_units", "intent": "intents",
     "formulation": "formulations", "minimal_pair": "minimal_pairs", "guide_entry": "guide_entries",
-    "quest": "quests", "sprite": "sprites", "tileset": "tilesets",
+    "quest": "quests", "sprite": "sprites", "tileset": "tilesets", "map": "maps",
 }
 
 
@@ -273,6 +273,9 @@ class Validator:
         elif k == "tilesets":
             for i, it in items("tilesets"):
                 self._define("tileset", it.get("id"), pack, f, pointer("tilesets", i), it)
+        elif k == "maps":
+            for i, it in items("maps"):
+                self._define("map", it.get("id"), pack, f, pointer("maps", i), it)
         elif k == "characters":
             for i, it in items("characters"):
                 self._define("character", it.get("id"), pack, f, pointer("characters", i), it)
@@ -480,6 +483,79 @@ class Validator:
             ctx, ptr = Ctx(pack, f, t["id"]), pointer("tilesets", i)
             self.asset(t["image"], ctx, ptr + "/image")
             self.art.check_tileset(t, ctx, ptr)
+
+    def _walk_maps(self, pack, f, d):
+        walkable = ".,"
+        for i, m in enumerate(d["maps"]):
+            base = pointer("maps", i)
+            ctx = Ctx(pack, f, m["id"])
+            if "tileset" in m:
+                self.ref(("tileset",), m["tileset"], ctx, base + "/tileset")
+            rows = m["terrain"]
+            width = len(rows[0])
+            for r, row in enumerate(rows):
+                if len(row) != width:
+                    self.err("E_MAP_SHAPE", ctx, f"{base}/terrain/{r}", "row is {n} cells wide, expected {w}",
+                             n=len(row), w=width)
+            for r, row in enumerate(rows):
+                for c, ch in enumerate(row):
+                    if ch == "T" and r == 0:
+                        self.warn("W_MAP_TREE_CROWN", ctx, f"{base}/terrain/{r}",
+                                  "tree at column {c} has its crown outside the map", c=c)
+
+            def cell_ok(cell, ptr, need_walkable=True):
+                x, y = cell
+                if y >= len(rows) or x >= len(rows[y]):
+                    self.err("E_MAP_BOUNDS", ctx, ptr, "cell is outside the map")
+                    return False
+                if need_walkable and rows[y][x] not in walkable:
+                    self.err("E_MAP_BLOCKED", ctx, ptr, "cell is not walkable")
+                    return False
+                return True
+
+            seen, occupied = set(), {}
+            for group in ("spawns", "placements", "exits"):
+                for j, it in enumerate(m.get(group, [])):
+                    if it["id"] in seen:
+                        self.err("E_LOCAL_DUPLICATE", ctx, f"{base}/{group}/{j}/id",
+                                 "{loc} is defined twice in this map", loc=Local(it["id"]))
+                    seen.add(it["id"])
+            spawns = {s["id"] for s in m["spawns"]}
+            if m["start"] not in spawns:
+                self.err("E_LOCAL_MISSING", ctx, base + "/start", "start spawn {loc} is not defined",
+                         loc=Local(m["start"]))
+            for j, s in enumerate(m["spawns"]):
+                cell_ok(s["cell"], f"{base}/spawns/{j}/cell")
+            for j, p in enumerate(m.get("placements", [])):
+                pp = f"{base}/placements/{j}"
+                self.ref(("character",), p["character"], ctx, pp + "/character")
+                if "dialogue" in p:
+                    self.ref(("dialogue",), p["dialogue"], ctx, pp + "/dialogue")
+                if "encounter" in p:
+                    self.ref(("encounter",), p["encounter"], ctx, pp + "/encounter")
+                if "conditions" in p:
+                    self.condition(p["conditions"], ctx, pp + "/conditions")
+                if cell_ok(p["cell"], pp + "/cell"):
+                    key = tuple(p["cell"])
+                    if key in occupied and "conditions" not in p and "conditions" not in occupied[key]:
+                        self.err("E_MAP_OVERLAP", ctx, pp + "/cell", "cell is already used by {loc}",
+                                 loc=Local(occupied[key]["id"]))
+                    occupied.setdefault(key, p)
+            for j, s in enumerate(m["spawns"]):
+                if tuple(s["cell"]) in occupied:
+                    self.warn("W_MAP_SPAWN_OCCUPIED", ctx, f"{base}/spawns/{j}/cell",
+                              "spawn shares a cell with placement {loc}", loc=Local(occupied[tuple(s["cell"])]["id"]))
+            for j, e in enumerate(m.get("exits", [])):
+                ep = f"{base}/exits/{j}"
+                w, h = e.get("size", [1, 1])
+                if w < 1 or h < 1:
+                    self.err("E_MAP_BOUNDS", ctx, ep + "/size", "exit size must be at least 1x1")
+                cell_ok(e["cell"], ep + "/cell", need_walkable=False)
+                cell_ok([e["cell"][0] + max(w, 1) - 1, e["cell"][1] + max(h, 1) - 1], ep + "/size", need_walkable=False)
+                self.ref(("map",), e["to"], ctx, ep + "/to")
+                self.local("map_spawn", e["to"], e["spawn"], ctx, ep + "/spawn")
+                if "conditions" in e:
+                    self.condition(e["conditions"], ctx, ep + "/conditions")
 
     def _walk_dialogue(self, pack, f, d):
         for i, dlg in enumerate(d["dialogues"]):
@@ -811,6 +887,9 @@ class Validator:
                 names = {p.get("id") for g in ("original", "evidence", "revised", "illustrations", "manifestations")
                          for p in data.get(g, [])}
                 what = "part"
+            elif kind == "map_spawn" and target.type == "map":
+                names = {s.get("id") for s in data.get("spawns", [])}
+                what = "spawn"
             elif kind == "enc_outcome" and target.type == "encounter":
                 names = {o.get("id") for o in data.get("outcomes", [])}
                 what = "outcome"
