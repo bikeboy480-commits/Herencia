@@ -1,6 +1,6 @@
 # Production feasibility report
 
-`tools/feasibility.py` counts content per category across packs and compares the counts with a target budget, so a scope proposal can be checked in counts only (T-16, D-031). It prints category names and numbers, never IDs, names or text, so sealed packs are safe to count.
+`tools/feasibility.py` counts content per category across packs and compares the counts with a target budget, so a scope proposal can be checked in counts only (T-17, D-031). It prints category names and numbers, never IDs, names or text, so sealed packs are safe to count.
 
 ```
 python tools/feasibility.py                              # counts in ./content and ../herencia-content/content
