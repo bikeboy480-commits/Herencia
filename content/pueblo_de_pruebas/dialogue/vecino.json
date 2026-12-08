@@ -48,12 +48,22 @@
             {
               "op": "unlock_guide",
               "entry": "pdp.fg.criatura_a",
+              "part": "art_original"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
               "part": "orig2"
             },
             {
               "op": "unlock_guide",
               "entry": "pdp.fg.criatura_b",
               "part": "orig1"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "art_original"
             }
           ],
           "next": "fin"
