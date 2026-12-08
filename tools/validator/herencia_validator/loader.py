@@ -17,6 +17,7 @@ FOLDER_KINDS = {
     "match_tests": "match_tests",
     "sprites": "sprites",
     "tilesets": "tilesets",
+    "maps": "maps",
 }
 IGNORED_FOLDERS = {"assets"}
 

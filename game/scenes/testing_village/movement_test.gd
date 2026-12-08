@@ -14,50 +14,17 @@
 extends Node2D
 
 const PLAYER_SPRITE := "coreart.spr.protagonist"
-const TILESET := "pdp.ts.village"
 const TALK_RANGE := 64.0
-## Area ID for the music (contexts.areas in config/audio.json).
+## Area ID for the music (contexts.areas in config/audio.json). Save files use MAP_ID.
 const AREA_ID := "testing_village"
 ## Walk sheet columns where a foot lands (art contract: step A and step B).
 const STEP_COLUMNS := [1, 2]
-## Who stands where. Map placement has no content schema yet (characters carry no position),
-## so the sandbox scene owns it. Letters match LAYOUT. Tint tells placeholder sheets apart
-## when a character's sprite is missing (real sprites draw untinted).
-const CAST := {
-	"V": {"character": "pdp.chr.vendedora", "dialogue": "pdp.dlg.tienda", "tint": Color("#ffc8b4"), "facing": "down"},
-	"C": {"character": "pdp.chr.vecino", "dialogue": "pdp.dlg.vecino", "tint": Color("#b4c8ff"), "facing": "left"},
-	"G": {"character": "pdp.chr.guia", "dialogue": "pdp.dlg.guia", "tint": Color("#fff0a0"), "facing": "down"},
-	"A": {"character": "pdp.chr.criatura_a", "encounter": "pdp.enc.puente", "tint": Color("#c8a0ff"), "facing": "down"},
-	"B": {"character": "pdp.chr.criatura_b", "encounter": "pdp.enc.claro", "tint": Color("#a0ffc8"), "facing": "left"},
-}
-const LAYOUT := [
-	"########################################",
-	"#..................##..................#",
-	"#..................##..................#",
-	"#....T.............##..........###.....#",
-	"#..........T.......##.........#####....#",
-	"#.............G....##..........###.....#",
-	"#..................##.....A............#",
-	"#....T.....................T...........#",
-	"#..,,,,,,,,,,,,,........O..............#",
-	"#..........,...........................#",
-	"#...P......,....T..##..................#",
-	"#.....V....,.......##.........T........#",
-	"#..........,.......##..................#",
-	"#.......TT.,.......##..................#",
-	"#..........,.......##..................#",
-	"#..........,.........................T.#",
-	"#..........,...........................#",
-	"#..........,.................C.........#",
-	"#..................##..........T.......#",
-	"#..................##..................#",
-	"#..................##.....T...B........#",
-	"#...........T......##.............###..#",
-	"#..................##............####..#",
-	"#....T.............##..................#",
-	"#..................##..................#",
-	"########################################",
-]
+## The map this scene plays (Pueblo de Pruebas map content, T-11d). Characters, their
+## dialogue or encounter, and the player's start come from it.
+const MAP_ID := "pdp.map.village"
+## Tints that tell placeholder sheets apart when a character's sprite is missing (real
+## sprites draw untinted), by placement order.
+const PLACEHOLDER_TINTS := [Color("#ffc8b4"), Color("#b4c8ff"), Color("#fff0a0"), Color("#c8a0ff"), Color("#a0ffc8")]
 
 ## Save slot the menu uses. The sandbox has one slot in its own namespace (D-023).
 const SAVE_SLOT := "1"
@@ -68,6 +35,7 @@ var content_roots: PackedStringArray = []
 var settings_path := UiSettings.PATH
 var registry: ContentRegistry
 var builder: GridMapBuilder
+var map_def: Dictionary = {}
 var player: PlayerController
 var npcs: Array[PlayerController] = []
 ## npc node -> CAST entry
@@ -112,10 +80,14 @@ func _ready() -> void:
 	var movement := Tuning.load_section("movement")
 
 	builder = GridMapBuilder.new()
-	var ts := registry.get_tileset(TILESET)
-	if ts == null:
-		push_warning("%s not loaded; using placeholder terrain." % TILESET)
-	add_child(builder.build(PackedStringArray(LAYOUT), "".join(CAST.keys()), ts))
+	map_def = registry.maps.get(MAP_ID, {})
+	if map_def.is_empty():
+		push_warning("%s not loaded; the village is empty." % MAP_ID)
+		map_def = {"terrain": ["#####", "#...#", "#####"], "spawns": [{"id": "inicio", "cell": [2, 1]}], "start": "inicio"}
+	var ts := registry.get_tileset(str(map_def.get("tileset", "")))
+	if ts == null and map_def.has("tileset"):
+		push_warning("%s not loaded; using placeholder terrain." % map_def["tileset"])
+	add_child(builder.build_map(map_def, ts))
 	state = GameState.new(registry)
 	runner = DialogueRunner.new(registry, state)
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
@@ -137,20 +109,20 @@ func _ready() -> void:
 	player.position = builder.player_start
 	builder.objects.add_child(player)
 
-	for letter in CAST:
-		if not builder.spots.has(letter):
-			continue
-		var entry: Dictionary = CAST[letter]
+	var placements: Array = map_def.get("placements", [])
+	for i in placements.size():
+		var entry: Dictionary = placements[i].duplicate()
+		entry["facing"] = str(entry.get("facing", "down"))
 		var cdef: Dictionary = registry.characters.get(entry["character"], {})
 		var npc := PlayerController.new()
-		npc.name = str(entry["character"]).get_slice(".", 2).capitalize()
+		npc.name = str(entry["id"]).capitalize()
 		npc.setup(registry.get_sprite_or_placeholder(str(cdef.get("sprite", ""))), movement)
 		if npc.sprite_def.is_placeholder:
-			npc.sprite.modulate = entry["tint"]
+			npc.sprite.modulate = PLACEHOLDER_TINTS[i % PLACEHOLDER_TINTS.size()]
 		npc.controllable = false
 		npc.collision_layer = 2
 		npc.collision_mask = 0
-		npc.position = builder.spots[letter]
+		npc.position = builder.placement_cells[entry["id"]]
 		npc.facing = entry["facing"]
 		npc.step(Vector2.ZERO, 0.0)
 		builder.objects.add_child(npc)
@@ -158,6 +130,7 @@ func _ready() -> void:
 		cast_of[npc] = entry
 		if cdef.is_empty():
 			push_warning("%s not loaded; its spot stays silent." % entry["character"])
+	refresh_placements()
 
 	camera = PixelCamera2D.new()
 	camera.name = "Camera"
@@ -324,6 +297,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			state.reset()
 			learner.reset()
 			guide.reset()
+			refresh_placements()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 		KEY_M:
@@ -462,7 +436,7 @@ func _sync_touch() -> void:
 func nearest_in_range() -> PlayerController:
 	var nearest: PlayerController = null
 	for n in npcs:
-		if n.position.distance_to(player.position) <= TALK_RANGE and (nearest == null
+		if n.visible and n.position.distance_to(player.position) <= TALK_RANGE and (nearest == null
 				or n.position.distance_to(player.position) < nearest.position.distance_to(player.position)):
 			nearest = n
 	return nearest
@@ -483,7 +457,7 @@ func route_touch(event: InputEvent) -> bool:
 func _on_world_tapped(pos: Vector2) -> void:
 	var world := get_viewport().get_canvas_transform().affine_inverse() * pos
 	for n in npcs:
-		if Rect2(n.global_position - Vector2(24, 60), Vector2(48, 64)).has_point(world):
+		if n.visible and Rect2(n.global_position - Vector2(24, 60), Vector2(48, 64)).has_point(world):
 			if n == nearest_in_range():
 				toggle_conversation()
 			else:
@@ -550,6 +524,7 @@ func _on_menu(id: String) -> void:
 			state.reset()
 			learner.reset()
 			guide.reset()
+			refresh_placements()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
 			menu.close()
@@ -558,6 +533,15 @@ func _on_menu(id: String) -> void:
 			menu.close()
 			return
 	_refresh_menu()
+
+
+## Shows the characters whose placement conditions hold and hides the rest (hidden ones
+## cannot be talked to and do not block). Runs after conversations, loads and resets.
+func refresh_placements() -> void:
+	for n in npcs:
+		var on := state.check(cast_of[n].get("conditions"))
+		n.visible = on
+		n.collision_layer = 2 if on else 0
 
 
 ## Opens the Field Guide screen (menu row, or G on desktop).
@@ -572,7 +556,7 @@ func open_guide() -> void:
 
 ## Saves the village state and where the player stands to the sandbox slot.
 func save_game() -> bool:
-	saves.location = {"area": AREA_ID, "x": roundi(player.position.x), "y": roundi(player.position.y),
+	saves.location = {"area": MAP_ID, "x": roundi(player.position.x), "y": roundi(player.position.y),
 		"facing": player.facing}
 	var ok := saves.save(SAVE_SLOT)
 	if not ok:
@@ -589,12 +573,13 @@ func load_game() -> bool:
 	if not saves.warnings.is_empty():
 		push_warning("load: %s" % ", ".join(saves.warnings))
 	var loc := saves.location
-	if loc.get("area") == AREA_ID and loc.has("x") and loc.has("y"):
+	if loc.get("area") == MAP_ID and loc.has("x") and loc.has("y"):
 		player.position = Vector2(int(loc["x"]), int(loc["y"]))
 		player.facing = str(loc.get("facing", "down"))
 		player.step(Vector2.ZERO, 0.0)
 		camera.snap_now()
 	_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
+	refresh_placements()
 	return true
 
 
@@ -623,6 +608,7 @@ func end_conversation() -> void:
 	_enc_sounded = false
 	audio.set_override("")
 	panel.close()
+	refresh_placements()
 	camera.end_conversation()
 	player.controllable = true
 	_sync_touch()
