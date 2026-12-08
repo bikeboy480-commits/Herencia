@@ -209,6 +209,11 @@ func sprite_ids() -> PackedStringArray:
 	return PackedStringArray(_sprite_docs.keys())
 
 
+## The sprite's class ("character", "creature", ...), or "" if it is not loaded.
+func sprite_class(sprite_id: String) -> String:
+	return str(_sprite_docs.get(sprite_id, {}).get("def", {}).get("class", ""))
+
+
 func pack_of(sprite_id: String) -> String:
 	return _sprite_docs.get(sprite_id, {}).get("pack", "")
 

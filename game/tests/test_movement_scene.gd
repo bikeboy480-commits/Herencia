@@ -244,3 +244,52 @@ func test_cast_comes_from_map_content() -> String:
 		msg += "placement did not appear when its condition held; "
 	s.queue_free()
 	return msg
+
+
+func _spawn_with(roots: Array) -> Node:
+	var s: Node = load(SCENE).instantiate()
+	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
+	var r := PackedStringArray()
+	for x in roots:
+		r.append(repo.path_join(x))
+	s.content_roots = r
+	s.settings_path = ""
+	s.saves_root = "user://test_scene_saves"
+	tree.root.add_child(s)
+	return s
+
+
+func test_no_review_walkers_without_review_art() -> String:
+	# Creatures that characters use are cast members, not review sprites (D-027).
+	var s := _spawn()
+	var n: int = s.review_walkers.size()
+	s.queue_free()
+	return "" if n == 0 else "%d review walkers in a normal build" % n
+
+
+func test_review_sprites_walk_loops() -> String:
+	var s := _spawn_with(["tests/fixtures/packs", "content", "tests/fixtures/review_packs"])
+	var msg := ""
+	if s.review_sprite_ids() != PackedStringArray(["rev.spr.r01"]):
+		msg += "review ids %s; " % [s.review_sprite_ids()]
+	if s.review_walkers.size() != 1:
+		s.queue_free()
+		return msg + "%d walkers" % s.review_walkers.size()
+	var w: PatrolWalker = s.review_walkers[0]
+	if w.get_parent() != s.builder.objects:
+		msg += "walker not in Objects; "
+	if w in s.npcs:
+		msg += "walker is talkable; "
+	var start := w.position
+	var facings := {}
+	for i in 600:
+		w.tick(1.0 / 60.0)
+		facings[w.facing] = true
+	if facings.size() != 4:
+		msg += "facings seen %s; " % [facings.keys()]
+	for i in 1200:
+		w.tick(1.0 / 60.0)
+	if w.position.distance_to(start) > 100.0:
+		msg += "walker left its loop; "
+	s.queue_free()
+	return msg
