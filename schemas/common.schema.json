@@ -116,7 +116,10 @@
             "relationship",
             "mastery",
             "meter",
-            "observed"
+            "observed",
+            "world_mode",
+            "day",
+            "story_complete"
           ]
         }
       },
@@ -600,6 +603,102 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "world_mode"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "mode"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "world_mode"
+              },
+              "mode": {
+                "enum": [
+                  "waking",
+                  "dream"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "day"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "cmp",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "day"
+              },
+              "cmp": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "story_complete"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "story_complete"
+              },
+              "value": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          }
         }
       ]
     },
@@ -626,7 +725,11 @@
             "unlock_guide",
             "grant_understanding",
             "adjust_relationship",
-            "adjust_reentry"
+            "adjust_reentry",
+            "travel",
+            "sleep",
+            "wake",
+            "complete_story"
           ]
         }
       },
@@ -820,6 +923,11 @@
               },
               "part": {
                 "$ref": "common.schema.json#/$defs/local_id"
+              },
+              "quiet": {
+                "type": "boolean",
+                "default": false,
+                "description": "Unlock without the Field Guide's new marker."
               }
             }
           }
@@ -925,6 +1033,117 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "travel"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "travel"
+              },
+              "to": {
+                "$ref": "common.schema.json#/$defs/destination"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "sleep"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "dream",
+              "morning"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "sleep"
+              },
+              "dream": {
+                "$ref": "common.schema.json#/$defs/destination",
+                "description": "Where the player arrives when the night brings a dream."
+              },
+              "morning": {
+                "$ref": "common.schema.json#/$defs/destination",
+                "description": "Where the player wakes: the next morning without a dream, or after the dream ends."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "wake"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "wake"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "complete_story"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "complete_story"
+              },
+              "to": {
+                "$ref": "common.schema.json#/$defs/destination",
+                "description": "Where post-ending free play starts."
+              }
+            }
+          }
         }
       ]
     },
@@ -995,6 +1214,22 @@
         "h": {
           "type": "integer",
           "minimum": 1
+        }
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": [
+        "map",
+        "spawn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "spawn": {
+          "$ref": "common.schema.json#/$defs/local_id"
         }
       }
     }

@@ -5,6 +5,9 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Engine features (T-16): map exits and realm transitions with `travel`, `sleep`, `wake` effects and `world_mode`, `day` conditions (D-032); encounter `ally_hint` (D-033); `complete_story` effect and `story_complete` condition for post-ending free play (D-034); quiet Field Guide unlocks (D-035); critical-path validator rules `E_CRITICAL_GATE` (D-036).
+- Production feasibility report `tools/feasibility.py` (D-031): counts per category against a budget, counts only. `docs/feasibility.md`.
+- World catalog and curriculum inventory intake kinds with validator checks and spec sections 7.10 and 7.11 (D-030).
 - Tuning config format (T-5, D-028): `schemas/tuning.schema.json` for `game/config/tuning.json` (movement, encounter profiles, learner, day, dream, reentry), checked by pytest; the validator warns when an encounter names an unknown tuning profile (`W_TUNING_PROFILE`).
 - `WorldCycle` (T-11e, D-029): waking days with an activity-hour budget, reentry readiness restored by in-game activity, sleep into a dream when ready, dream Lucidity carried through dream encounters, forced and voluntary wakes, saved as the `world` save section. New `dream` encounter profile. Placeholder numbers.
 - Art review build (D-027): `android_art_review` profile ships named sealed art-only packs; review creature sprites walk loops in the testing village (`PatrolWalker`). APK 0.1.3 (version code 4).

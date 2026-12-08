@@ -58,6 +58,8 @@ content/<pack_id>/
   sprites/*.json         see art-asset-contract.md
   tilesets/*.json        see art-asset-contract.md
   maps/*.json            areas, spawns, exits, character placements (7.9)
+  world/*.json           world catalog: regions, locations, inhabitants, specimens, discoveries (7.10)
+  curriculum/*.json      curriculum inventory: stages, competencies, inventory, targets (7.11)
   strings/es-MX.json     required if the pack has any text
   strings/en.json        optional
   assets/<category>/...  see art-asset-contract.md
@@ -170,6 +172,9 @@ A condition is an object with an `op`. Conditions never change state. Composites
 | `mastery` | `target` (unit, intent or formulation), `skill`, `at_least` (0 to 1) | LearnerModel score for that skill is at least `at_least` |
 | `meter` | `meter`: `tension`, `mutual_understanding`, `lucidity`; `cmp`, `value` | **Encounter only.** Current encounter meter compares true |
 | `observed` | `observation` | **Encounter only.** That observation has been made in this encounter |
+| `world_mode` | `mode`: `waking`, `dream` | The player is awake or dreaming (D-032) |
+| `day` | `cmp`, `value` (1+) | The waking day number compares true. Day 1 is the first day; each sleep starts the next |
+| `story_complete` | optional `value` (default true) | The ending was reached (`complete_story`, D-034) |
 
 `cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
 
@@ -187,6 +192,16 @@ Where mastery evidence comes from (D-024): typed answers in input nodes and in e
 
 Guidance: gate on facts the player caused (flags, outcomes, guide parts), not on counts of attempts. Use `mastery` only for adaptive extras such as hints or bonus lines, never to block progress.
 
+### 5.2 Critical path
+
+Mark main-path quests with `"critical": true` (section 7.5) and main-path exits likewise (section 7.9). Their conditions (`start_when`, objective `complete_when`, stage `next` conditions, exit `conditions`) are checked by the validator (D-036), error `E_CRITICAL_GATE`:
+
+- no `mastery` condition, anywhere in the tree (also under `not`);
+- no `guide_unlocked` condition (no specimen or Field Guide gates);
+- no success-only encounter gates: an `encounter_outcome` must sit in an `any` whose `encounter_outcome` siblings name every outcome of that encounter. The `next` transitions of one stage count together, so one branch per outcome is fine.
+
+Side content stays free to use any condition.
+
 ## 6. Effects
 
 Effects are lists of objects with an `op`, applied in order.
@@ -198,10 +213,14 @@ Effects are lists of objects with an `op`, applied in order.
 | `add_counter` | `counter`, `amount`, `grant` | Adds to a counter once per grant |
 | `set_quest_status` | `quest`, `status`: `active`, `completed`, `failed` | `active` starts an inactive quest at its `start` stage; otherwise no change |
 | `set_quest_stage` | `quest`, `stage` | Moves an active or inactive quest to that stage |
-| `unlock_guide` | `entry`, optional `part` | Discovers the entry, and unlocks the part if given |
+| `unlock_guide` | `entry`, optional `part`, optional `quiet` | Discovers the entry, and unlocks the part if given. With `quiet: true` the part shows no "new" marker (D-035) |
 | `grant_understanding` | `domain`, `amount` (1+), `grant` | Raises Understanding once per grant |
 | `adjust_relationship` | `character`, `amount`, `grant` | Changes a relationship score once per grant |
 | `adjust_reentry` | `amount`, `grant` | Changes dream reentry readiness once per grant |
+| `travel` | `to`: `{map, spawn}` | Moves the player there when the conversation or encounter ends (D-032) |
+| `sleep` | `dream`, `morning`: `{map, spawn}` | Ends the waking day. If the night brings a dream (reentry readiness, D-029), the player travels to `dream` (a `dream` realm map) and later wakes at `morning`; otherwise straight to `morning` (a `waking` map) |
+| `wake` | none | Ends the dream on purpose and returns to the `morning` spot. Lucidity 0 in a dream encounter does the same (forced wake) |
+| `complete_story` | `to`: `{map, spawn}` | Records that the ending was reached (saved) and moves the player to where post-ending free play starts (D-034) |
 
 ### 6.1 Idempotency
 
@@ -209,6 +228,10 @@ Every effect is safe to apply twice. `set_*` and `unlock_guide` are naturally id
 
 ```json herencia:effect
 { "op": "add_counter", "counter": "pdp.ctr.coins", "amount": -2, "grant": "pdp.grant.compra_pan" }
+```
+
+```json herencia:effect
+{ "op": "sleep", "dream": { "map": "exm.map.niebla", "spawn": "llegada" }, "morning": { "map": "exm.map.casa", "spawn": "cama" } }
 ```
 
 Consequence for authors: a repeatable reward needs a different design (a flag-gated branch, or a new grant per occurrence). Ask before relying on repeats.
@@ -299,6 +322,7 @@ Encounters are turn-based communication challenges, not combat. The six progress
 | `on_unclear` | `reply` only. **Required** for spoken and mixed encounters. No deltas allowed: uncertain recognition is never penalized |
 | `on_unmatched` | `reply`, optional `deltas` (an unrelated answer may raise tension) |
 | `hints` | As in dialogue |
+| `ally_hint` | Optional `{ character, text, conditions }`: one line from an ally, spoken before the intro when `conditions` hold (for example a flag that the ally is with the player). It changes no meter. Conditions cannot read meters or observations. Warning if the ally is also a participant (D-033) |
 | `outcomes` | 1+; see below |
 
 `deltas` holds integer changes to `tension`, `mutual_understanding` and `lucidity`.
@@ -361,13 +385,13 @@ An entry (`id`, `category`: `fauna`, `flora`, `fungi`, `place`, `other`; `name`;
 
 Topics: `habitat`, `appearance`, `behavior`, `diet`, `approach`, `ecology`, `other`.
 
-Also: `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
+Also: `quiet` (entry-level: its parts never show the "new" marker, D-035; per unlock use `unlock_guide` with `quiet`), `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
 
 Every part and illustration unlocks independently, through `unlock_guide` effects or outcome `evidence`. A part that nothing unlocks is a warning. Partial discovery, contradiction and uncertainty are expected; a revised part may coexist with a contradicting original part forever. The schema deliberately has no field that explains the realm or settles why things manifest.
 
 ### 7.5 Quests
 
-`id`, `title`, `start` (stage), `stages` (1+), optional `start_when`, `on_complete`, `tags`.
+`id`, `title`, `start` (stage), `stages` (1+), optional `start_when`, `on_complete`, `critical` (main path, section 5.2), `tags`.
 
 | Stage field | Rule |
 |---|---|
@@ -457,7 +481,8 @@ A map is one area (D-026). Coordinates are `[column, row]` tile cells from the t
 | `spawns` | `{id, cell, facing}`: where the player can arrive. 1+ |
 | `start` | Spawn used when the player enters without a named spawn |
 | `placements` | `{id, character, cell, facing, dialogue or encounter, conditions}`: who stands where and what talking to them starts. With `conditions`, the character is there only while they hold |
-| `exits` | `{id, cell, size, to, spawn, conditions}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` |
+| `realm` | `waking` (default) or `dream`. Exits connect maps of the same realm (`E_MAP_REALM`); crossing realms happens through `sleep` and `wake` (section 6, D-032) |
+| `exits` | `{id, cell, size, to, spawn, conditions, critical}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` while `conditions` hold. Arriving on an exit cell does not trigger it until the player steps off. `critical` marks a main-path exit (section 5.2) |
 
 Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placements must be on walkable cells (`.` or `,`); two placements without conditions may not share a cell. Areas, music and region membership are not tied to maps: the engine audio config names the music per area.
 
@@ -479,6 +504,75 @@ Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placement
       ],
       "exits": [{ "id": "a_calle", "cell": [5, 2], "to": "exm.map.calle", "spawn": "desde_plaza" }]
     }
+  ]
+}
+```
+
+### 7.10 World catalog
+
+Intake format for the World Architect (D-030). A catalog of IDs and relationships, not runtime content: the engine does not read it yet, so nothing here changes gameplay. Entries can be listed before any map, character or art exists (`status: planned`) and gain links (`maps`, `map`, `character`, `guide_entry`, `encounters`, `sprite`) as content is authored. Every link given must resolve. `name` is an optional text key; without it, nothing needs a string. All groups are optional and share the pack's ID space.
+
+| Group | Required | Optional |
+|---|---|---|
+| `regions` | `id`, `realm` (`waking`, `dream`) | `parent` (region, same realm), `maps`, `name`, `status`, `tags` |
+| `locations` | `id`, `region`, `type` (`settlement`, `building`, `landmark`, `wild`, `route`, `other`) | `map`, `name`, `status`, `tags` |
+| `inhabitants` | `id`, `home` (location or region), `role` (free label) | `character`, `recurring`, `name`, `status`, `tags` |
+| `specimens` | `id`, `category` (`creature`, `wildlife`, `flora`, `fungi`, `other`), `realm` (`waking`, `dream`, `both`), `regions` | `guide_entry`, `encounters`, `sprite`, `name`, `status`, `tags` |
+| `discoveries` | `id`, `location`, `type` (`view`, `lore`, `specimen`, `item`, `shortcut`, `other`) | `specimen`, `optional` (default true), `name`, `status`, `tags` |
+
+`status` is `planned` (default meaning: counted, not yet written), `draft` or `approved`. Validator rules: a specimen's regions must be in its realm unless it is `both` (`E_WORLD_REALM`), a parent region must be in the same realm, a map belongs to at most one region (`E_WORLD_MAP_REGION`), and a `specimen` discovery should name its specimen (`W_DISCOVERY_SPECIMEN`). The validator report counts each group per pack. Sealed packs are redacted as usual.
+
+```json herencia:world
+{
+  "kind": "world",
+  "schema_version": "0.1",
+  "regions": [
+    { "id": "exm.reg.valle", "realm": "waking", "status": "draft", "maps": ["exm.map.plaza"] },
+    { "id": "exm.reg.niebla", "realm": "dream" }
+  ],
+  "locations": [
+    { "id": "exm.loc.plaza", "region": "exm.reg.valle", "type": "settlement", "map": "exm.map.plaza" }
+  ],
+  "inhabitants": [
+    { "id": "exm.inh.vendedor", "character": "exm.chr.vendedor", "home": "exm.loc.plaza", "role": "merchant", "recurring": true }
+  ],
+  "specimens": [
+    { "id": "exm.spc.colibri", "category": "wildlife", "realm": "waking", "regions": ["exm.reg.valle"], "status": "planned" },
+    { "id": "exm.spc.flor", "category": "flora", "realm": "both", "regions": ["exm.reg.valle", "exm.reg.niebla"] }
+  ],
+  "discoveries": [
+    { "id": "exm.dsc.mirador", "location": "exm.loc.plaza", "type": "view" }
+  ]
+}
+```
+
+### 7.11 Curriculum inventory
+
+Intake format for the Curriculum Manager (D-030). Stages are planning labels, never gates: the engine does not read this file, and no condition can refer to a stage, competency or target. Progression stays on world facts (section 5).
+
+- `stages`: `{id, order, band, name}`. `order` is unique; `band` is a free label such as `P0` to `P5` from the Curriculum Architecture proposal (PR 33) once accepted.
+- `inventory`: one row per lexical unit or intent: `{ref, type, stage, tier, status, targets}`. `ref` is the lexicon ID; it may be undefined while `status` is `planned` (the default), must resolve once `authored`, and must have the declared `type` (`unit` or `intent`). A ref appears once. `tier` is `core`, `familiar` or `receptive` (receptive items are never required).
+- `targets`: planning mastery targets against the LearnerModel skills of D-024 (`recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`), `score` 0 to 1 on the same scale the engine keeps, optional `by_stage`. Informational only. Recognition and listening have no evidence source yet (section 5).
+- `competencies`: `{id, domain, stage, items}`. `domain` is a free label; `items` are inventory refs.
+
+Validator rules: `E_CURRICULUM_ORDER` (duplicate stage order), `E_CURRICULUM_DUPLICATE` (ref listed twice), `E_CURRICULUM_ITEM` (competency item not in the inventory), `E_REF_MISSING` (authored ref undefined), `E_REF_TYPE`, `W_CURRICULUM_STATUS` (planned ref already defined), `W_CURRICULUM_ORDER` (target stage before the first stage), `W_CURRICULUM_TIER` (production target on a receptive item). The report shows inventory counts by tier and status, so coverage can be discussed in counts.
+
+```json herencia:curriculum
+{
+  "kind": "curriculum",
+  "schema_version": "0.1",
+  "stages": [
+    { "id": "exm.stg.p0", "order": 0, "band": "P0" },
+    { "id": "exm.stg.p1", "order": 1, "band": "P1" }
+  ],
+  "competencies": [
+    { "id": "exm.cmp.saludar", "domain": "interaction_initiation", "stage": "exm.stg.p0", "items": ["exm.int.saludar", "exm.lex.hola"] }
+  ],
+  "inventory": [
+    { "ref": "exm.int.saludar", "type": "intent", "stage": "exm.stg.p0", "tier": "core", "status": "authored",
+      "targets": [{ "skill": "supported_recall", "score": 0.6 }, { "skill": "independent_recall", "score": 0.5, "by_stage": "exm.stg.p1" }] },
+    { "ref": "exm.lex.hola", "type": "unit", "stage": "exm.stg.p0", "tier": "core", "status": "authored" },
+    { "ref": "exm.int.repetir", "type": "intent", "stage": "exm.stg.p1", "tier": "core" }
   ]
 }
 ```

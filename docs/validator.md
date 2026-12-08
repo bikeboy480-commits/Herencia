@@ -61,6 +61,12 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_MAP_SHAPE / E_MAP_BOUNDS | Map rows of different widths, or a cell or exit outside the map |
 | E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell, or two unconditional placements on one cell |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
+| E_WORLD_REALM | World catalog: specimen region or parent region in another realm |
+| E_WORLD_MAP_REGION | World catalog: a map listed by two regions |
+| E_WORLD_CYCLE | World catalog: region is its own parent |
+| E_CURRICULUM_ORDER / E_CURRICULUM_DUPLICATE / E_CURRICULUM_ITEM | Curriculum inventory: duplicate stage order, ref listed twice, competency item not in the inventory |
+| E_CRITICAL_GATE | Main-path quest or exit condition reads mastery or the Field Guide, or passes on only some outcomes of an encounter (spec 5.2) |
+| E_MAP_REALM | Exit between realms, or a `sleep` destination in the wrong realm |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
@@ -78,6 +84,9 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_NEGATION | Negation words and the `negated` flag disagree |
 | W_ASSET_MISSING | Referenced asset file not found |
 | W_STRAY_FILE | File outside the known pack layout |
+| W_DISCOVERY_SPECIMEN | Specimen discovery without a specimen |
+| W_CURRICULUM_STATUS / W_CURRICULUM_ORDER / W_CURRICULUM_TIER | Planned ref already defined; target stage before first stage; production target on a receptive item |
+| W_ALLY_IS_PARTICIPANT | Encounter ally hint names a participant |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
 | W_TUNING_PROFILE | Encounter names a tuning profile the engine tuning (`game/config/tuning.json`) does not define |
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |

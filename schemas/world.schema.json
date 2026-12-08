@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia world catalog",
+  "description": "World Architect intake: regions, locations, inhabitants, specimens and discovery points, by ID. A catalog, not runtime content: the engine does not read it yet. Contract: docs/content-authoring-spec.md section 7.10.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "world"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "realm"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key",
+            "description": "Optional until the entry has display text."
+          },
+          "status": {
+            "description": "Planning status. `planned` entries are counted against budgets before any content exists.",
+            "enum": [
+              "planned",
+              "draft",
+              "approved"
+            ]
+          },
+          "realm": {
+            "enum": [
+              "waking",
+              "dream"
+            ],
+            "description": "Which world the region belongs to."
+          },
+          "parent": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Enclosing region ID, same realm."
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true,
+            "description": "Map IDs (kind maps) that make up this region, once authored."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "region",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key",
+            "description": "Optional until the entry has display text."
+          },
+          "status": {
+            "description": "Planning status. `planned` entries are counted against budgets before any content exists.",
+            "enum": [
+              "planned",
+              "draft",
+              "approved"
+            ]
+          },
+          "region": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "settlement",
+              "building",
+              "landmark",
+              "wild",
+              "route",
+              "other"
+            ]
+          },
+          "map": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Map ID once authored."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "inhabitants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "home",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key",
+            "description": "Optional until the entry has display text."
+          },
+          "status": {
+            "description": "Planning status. `planned` entries are counted against budgets before any content exists.",
+            "enum": [
+              "planned",
+              "draft",
+              "approved"
+            ]
+          },
+          "character": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Character ID (kind characters) once authored."
+          },
+          "home": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Location or region ID."
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Free planning label, e.g. resident, merchant, guide."
+          },
+          "recurring": {
+            "type": "boolean",
+            "default": false
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "specimens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "realm",
+          "regions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key",
+            "description": "Optional until the entry has display text."
+          },
+          "status": {
+            "description": "Planning status. `planned` entries are counted against budgets before any content exists.",
+            "enum": [
+              "planned",
+              "draft",
+              "approved"
+            ]
+          },
+          "category": {
+            "enum": [
+              "creature",
+              "wildlife",
+              "flora",
+              "fungi",
+              "other"
+            ]
+          },
+          "realm": {
+            "enum": [
+              "waking",
+              "dream",
+              "both"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "description": "Region IDs where the specimen can be found."
+          },
+          "guide_entry": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Field Guide entry ID once authored."
+          },
+          "encounters": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true,
+            "description": "Encounter IDs once authored."
+          },
+          "sprite": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Sprite ID once authored."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "location",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text_key",
+            "description": "Optional until the entry has display text."
+          },
+          "status": {
+            "description": "Planning status. `planned` entries are counted against budgets before any content exists.",
+            "enum": [
+              "planned",
+              "draft",
+              "approved"
+            ]
+          },
+          "location": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "view",
+              "lore",
+              "specimen",
+              "item",
+              "shortcut",
+              "other"
+            ]
+          },
+          "specimen": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Specimen ID for type specimen."
+          },
+          "optional": {
+            "type": "boolean",
+            "default": true,
+            "description": "Discoveries are side content unless explicitly false."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    }
+  }
+}

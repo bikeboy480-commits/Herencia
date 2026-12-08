@@ -8,6 +8,8 @@ JSON Schema (draft 2020-12) for schema set `0.1`.
 | `common.schema.json` | Shared definitions: IDs, text keys, conditions, effects, enums |
 | `state.schema.json` | `state/*.json` flags and counters |
 | `maps.schema.json` | `maps/*.json` areas: terrain, spawns, exits, character placements |
+| `world.schema.json` | `world/*.json` world catalog intake (planning, not read by the engine) |
+| `curriculum.schema.json` | `curriculum/*.json` curriculum inventory intake (planning, not read by the engine) |
 | `save.schema.json` | Save files written by the engine (`user://saves/`), not content. See D-023 |
 | `characters.schema.json` | `characters/*.json` |
 | `strings.schema.json` | `strings/<locale>.json` |

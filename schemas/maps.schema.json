@@ -3,21 +3,38 @@
   "title": "Herencia maps",
   "description": "Areas: terrain grid, spawn points, exits and placements of characters with their dialogue or encounter. Coordinates are [column, row] tile cells. Contract: docs/content-authoring-spec.md section 7.7.",
   "type": "object",
-  "required": ["kind", "schema_version", "maps"],
+  "required": [
+    "kind",
+    "schema_version",
+    "maps"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "kind": { "const": "maps" },
-    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "maps"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
     "maps": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "terrain", "spawns", "start"],
+        "required": [
+          "id",
+          "terrain",
+          "spawns",
+          "start"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
           "tileset": {
             "description": "Tileset ID. Without one the engine draws placeholder terrain.",
             "$ref": "common.schema.json#/$defs/id"
@@ -27,7 +44,10 @@
             "type": "array",
             "minItems": 1,
             "maxItems": 256,
-            "items": { "type": "string", "pattern": "^[#.,TO]{1,256}$" }
+            "items": {
+              "type": "string",
+              "pattern": "^[#.,TO]{1,256}$"
+            }
           },
           "start": {
             "description": "Spawn used when the player enters without a named spawn.",
@@ -38,12 +58,21 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "cell"],
+              "required": [
+                "id",
+                "cell"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "$ref": "common.schema.json#/$defs/local_id" },
-                "cell": { "$ref": "common.schema.json#/$defs/grid_cell" },
-                "facing": { "$ref": "#/$defs/facing" }
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "cell": {
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "facing": {
+                  "$ref": "#/$defs/facing"
+                }
               }
             }
           },
@@ -51,13 +80,25 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "character", "cell"],
+              "required": [
+                "id",
+                "character",
+                "cell"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "$ref": "common.schema.json#/$defs/local_id" },
-                "character": { "$ref": "common.schema.json#/$defs/id" },
-                "cell": { "$ref": "common.schema.json#/$defs/grid_cell" },
-                "facing": { "$ref": "#/$defs/facing" },
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "character": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "cell": {
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "facing": {
+                  "$ref": "#/$defs/facing"
+                },
                 "dialogue": {
                   "description": "Dialogue played when the player talks to this character.",
                   "$ref": "common.schema.json#/$defs/id"
@@ -70,36 +111,80 @@
                   "description": "The character is present only while this holds.",
                   "$ref": "common.schema.json#/$defs/condition"
                 },
-                "tags": { "$ref": "common.schema.json#/$defs/tags" }
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
               },
-              "not": { "required": ["dialogue", "encounter"] }
+              "not": {
+                "required": [
+                  "dialogue",
+                  "encounter"
+                ]
+              }
             }
           },
           "exits": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "cell", "to", "spawn"],
+              "required": [
+                "id",
+                "cell",
+                "to",
+                "spawn"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "$ref": "common.schema.json#/$defs/local_id" },
-                "cell": { "$ref": "common.schema.json#/$defs/grid_cell" },
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "cell": {
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
                 "size": {
                   "description": "[columns, rows] covered from `cell`. Default [1, 1].",
                   "$ref": "common.schema.json#/$defs/grid_cell"
                 },
-                "to": { "$ref": "common.schema.json#/$defs/id" },
-                "spawn": { "$ref": "common.schema.json#/$defs/local_id" },
-                "conditions": { "$ref": "common.schema.json#/$defs/condition" }
+                "to": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "spawn": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "conditions": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "critical": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "On the main path: its conditions follow the critical-path rules (spec section 5.2)."
+                }
               }
             }
           },
-          "tags": { "$ref": "common.schema.json#/$defs/tags" }
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          },
+          "realm": {
+            "enum": [
+              "waking",
+              "dream"
+            ],
+            "default": "waking",
+            "description": "Exits connect maps of the same realm; sleep and wake effects cross realms."
+          }
         }
       }
     }
   },
   "$defs": {
-    "facing": { "enum": ["up", "down", "left", "right"] }
+    "facing": {
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ]
+    }
   }
 }

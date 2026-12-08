@@ -12,7 +12,8 @@
 ## - Illustrations unlock like parts (unlock_guide with the illustration ID as `part`).
 ## - Manifestations are conditions; active_manifestations() evaluates them for world code.
 ## - Parts the player has not looked at yet are `new` until mark_seen(). The seen set is this
-##   system's save section ("field_guide").
+##   system's save section ("field_guide"). Quiet parts (D-035: entry `quiet`, or unlocked by
+##   `unlock_guide` with `quiet`) are never `new`, so a hidden discovery shows no marker.
 ## - debug_summary() reports counts per entry; entry IDs of sealed packs are hashed the way the
 ##   validator does ("sealed:" + 10 hex of sha256).
 class_name FieldGuide
@@ -90,7 +91,7 @@ func entry_view(entry_id: String) -> Dictionary:
 				locked[layer] += 1
 				continue
 			var v := {"id": pid, "topic": str(p.get("topic", "other")), "text": registry.text(str(p.get("text", ""))),
-				"new": not seen.get(entry_id, {}).has(pid)}
+				"new": _is_new(entry_id, pid)}
 			match layer:
 				"evidence":
 					v["source"] = str(p.get("source", "other"))
@@ -169,9 +170,18 @@ func _counts(e: Dictionary) -> Array:
 			var pid := str(p.get("id", ""))
 			if is_unlocked(id, pid):
 				unlocked += 1
-				if not seen.get(id, {}).has(pid):
+				if _is_new(id, pid):
 					fresh += 1
 	return [unlocked, total, fresh]
+
+
+## Unlocked, not looked at, and not quiet.
+func _is_new(entry_id: String, part_id: String) -> bool:
+	if seen.get(entry_id, {}).has(part_id):
+		return false
+	if bool(registry.guide_entries.get(entry_id, {}).get("quiet", false)):
+		return false
+	return not state.guide.get(entry_id, {}).get("quiet", {}).has(part_id)
 
 
 func _unlocked_only(entry_id: String, ids: Array) -> Array:
