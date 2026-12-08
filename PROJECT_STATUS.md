@@ -63,7 +63,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
 | T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide merged (PR 29). T-11d maps: PR 31 | None (M3 done) |
-| T-14 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | P2 | PR (this change) | None |
+| T-14 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | P2 | PR 37 | None |
 | T-15 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, waking and dream map transitions with mode and day conditions | P2 | PR, stacked on PR 32 | PR 32 |
 | T-16 | Production feasibility report: content counts per category against target budgets, counts only | P2 | PR, stacked on T-14 | T-14 |
 
