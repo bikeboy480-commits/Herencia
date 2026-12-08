@@ -5,6 +5,8 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Tuning config format (T-5, D-028): `schemas/tuning.schema.json` for `game/config/tuning.json` (movement, encounter profiles, learner, day, dream, reentry), checked by pytest; the validator warns when an encounter names an unknown tuning profile (`W_TUNING_PROFILE`).
+- `WorldCycle` (T-11e, D-029): waking days with an activity-hour budget, reentry readiness restored by in-game activity, sleep into a dream when ready, dream Lucidity carried through dream encounters, forced and voluntary wakes, saved as the `world` save section. New `dream` encounter profile. Placeholder numbers.
 - Art review build (D-027): `android_art_review` profile ships named sealed art-only packs; review creature sprites walk loops in the testing village (`PatrolWalker`). APK 0.1.3 (version code 4).
 - Maps content kind (T-11d, D-026): `schemas/maps.schema.json` (terrain rows, spawns, start, character placements with dialogue or encounter and conditions, exits), validator checks (`E_MAP_SHAPE`, `E_MAP_BOUNDS`, `E_MAP_BLOCKED`, `E_MAP_OVERLAP`, spawn and reference checks), `ContentRegistry.maps`, `GridMapBuilder.build_map`. The testing village now builds from Pueblo de Pruebas 0.5.0 `maps/village.json`; the cast table left the scene. Authoring spec section 7.9.
 - Player Field Guide (T-11c, D-025): `FieldGuide` runtime (discovered entries, three separate layers, links shown only between unlocked parts, contested and supported original parts, locked counts, illustrations, manifestation checks, new-part marks saved as the `field_guide` save section, sealed-safe debug summary) and `FieldGuideScreen` in the testing village (menu row and G).

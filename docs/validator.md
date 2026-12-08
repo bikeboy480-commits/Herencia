@@ -58,6 +58,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_SLOT | Slot used but not declared, declared but unused, or declared twice |
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
+| E_MAP_SHAPE / E_MAP_BOUNDS | Map rows of different widths, or a cell or exit outside the map |
+| E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell, or two unconditional placements on one cell |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
@@ -77,6 +79,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_ASSET_MISSING | Referenced asset file not found |
 | W_STRAY_FILE | File outside the known pack layout |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
+| W_TUNING_PROFILE | Encounter names a tuning profile the engine tuning (`game/config/tuning.json`) does not define |
+| W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
 

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia engine tuning",
+  "description": "game/config/tuning.json (T-5, D-028). Every gameplay number lives here, never in content. Values are placeholders until Matt and ChatGPT tune them in playtests. Missing keys fall back to engine defaults (game/scripts/config/tuning.gd).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["movement", "encounter_profiles", "learner", "day", "dream", "reentry"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "movement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "walk_speed_px_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "corner_assist_px": { "type": "integer", "minimum": 0, "maximum": 31 },
+        "turn_in_place_ms": { "type": "number", "minimum": 0, "maximum": 2000 }
+      }
+    },
+    "encounter_profiles": {
+      "description": "Named by encounters' tuning_profile. `default` is required.",
+      "type": "object",
+      "required": ["default"],
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "max"],
+        "properties": {
+          "start": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tension": { "type": "integer", "minimum": 0 },
+              "mutual_understanding": { "type": "integer", "minimum": 0 },
+              "lucidity": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "max": { "type": "integer", "minimum": 1, "maximum": 99 },
+          "dream": {
+            "description": "Dream encounter: lucidity is the dream's Lucidity, carried in and out of the encounter; 0 wakes the player.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "learner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "loss": { "type": "number", "minimum": 0, "maximum": 1 },
+        "retention_gap_s": { "type": "number", "minimum": 0 },
+        "max_contexts": { "type": "integer", "minimum": 1, "maximum": 64 }
+      }
+    },
+    "day": {
+      "description": "Waking day time budget, in activity hours.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "activity_hours": { "type": "number", "exclusiveMinimum": 0, "maximum": 24 }
+      }
+    },
+    "dream": {
+      "description": "Lucidity: dream stability for one night's dream.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lucidity_start": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "lucidity_max": { "type": "integer", "minimum": 1, "maximum": 99 }
+      }
+    },
+    "reentry": {
+      "description": "Reentry readiness: restored by in-game activity, never by real-world time.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "start": { "type": "integer", "minimum": 0 },
+        "threshold": { "description": "Readiness needed to dream when sleeping.", "type": "integer", "minimum": 0 },
+        "cost": { "description": "Readiness spent on entering a dream.", "type": "integer", "minimum": 0 },
+        "per_hour": { "description": "Readiness gained per waking activity hour, by activity kind; `default` for any other.", "type": "object", "required": ["default"], "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "additionalProperties": { "type": "number", "minimum": 0 } },
+        "night_without_dream": { "description": "Readiness gained by a night's sleep without a dream.", "type": "integer", "minimum": 0 },
+        "after_forced_wake": { "description": "Readiness is set no higher than this after Lucidity runs out.", "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
