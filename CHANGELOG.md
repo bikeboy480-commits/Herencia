@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Production feasibility report `tools/feasibility.py` (D-031): counts per category against a budget, counts only. `docs/feasibility.md`.
 - World catalog and curriculum inventory intake kinds with validator checks and spec sections 7.10 and 7.11 (D-030).
 - Art review build (D-027): `android_art_review` profile ships named sealed art-only packs; review creature sprites walk loops in the testing village (`PatrolWalker`). APK 0.1.3 (version code 4).
 - Maps content kind (T-11d, D-026): `schemas/maps.schema.json` (terrain rows, spawns, start, character placements with dialogue or encounter and conditions, exits), validator checks (`E_MAP_SHAPE`, `E_MAP_BOUNDS`, `E_MAP_BLOCKED`, `E_MAP_OVERLAP`, spawn and reference checks), `ContentRegistry.maps`, `GridMapBuilder.build_map`. The testing village now builds from Pueblo de Pruebas 0.5.0 `maps/village.json`; the cast table left the scene. Authoring spec section 7.9.
