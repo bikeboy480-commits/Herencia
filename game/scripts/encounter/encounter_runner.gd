@@ -25,6 +25,8 @@
 ## A `dream` profile ends the encounter by waking when lucidity reaches 0. In a dream
 ## (state.world, D-029) its lucidity starts at the dream's Lucidity and is handed back when the
 ## encounter ends, aborted or not; 0 wakes the player.
+## An `ally_hint` (D-033) whose conditions hold is shown once at the start, before the intro,
+## spoken by the ally. It changes no meter.
 ## Engine notices are stand-in UI text until a UI strings table exists (D-018).
 class_name EncounterRunner
 extends RefCounted
@@ -110,6 +112,10 @@ func start(encounter_id: String) -> Dictionary:
 		meters["lucidity"] = clampi(state.world.lucidity_for_encounter(), 0, int(_profile.get("max", 5)))
 	state.encounter = {"meters": meters, "observed": observed}
 	trace.append("start %s" % encounter_id)
+	var ally: Dictionary = enc.get("ally_hint", {})
+	if not ally.is_empty() and state.check(ally.get("conditions")):
+		trace.append("ally_hint %s" % ally.get("character", ""))
+		_queue.append({"text": registry.text(str(ally.get("text", ""))), "speaker": str(ally.get("character", ""))})
 	if enc.has("intro"):
 		_queue.append(registry.text(str(enc["intro"])))
 	return _next()
@@ -293,7 +299,13 @@ func _end_with(oc: Dictionary) -> void:
 func _next() -> Dictionary:
 	if not _queue.is_empty():
 		view = _base("line")
-		view["text"] = _queue.pop_front()
+		var item = _queue.pop_front()
+		if item is Dictionary:  # a line from someone other than the participant (ally hint)
+			view["text"] = item["text"]
+			view["speaker"] = item["speaker"]
+			view["speaker_name"] = registry.character_name(item["speaker"])
+		else:
+			view["text"] = item
 		return view
 	if _ending:
 		return _finish()

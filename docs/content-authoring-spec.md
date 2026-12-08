@@ -170,6 +170,9 @@ A condition is an object with an `op`. Conditions never change state. Composites
 | `mastery` | `target` (unit, intent or formulation), `skill`, `at_least` (0 to 1) | LearnerModel score for that skill is at least `at_least` |
 | `meter` | `meter`: `tension`, `mutual_understanding`, `lucidity`; `cmp`, `value` | **Encounter only.** Current encounter meter compares true |
 | `observed` | `observation` | **Encounter only.** That observation has been made in this encounter |
+| `world_mode` | `mode`: `waking`, `dream` | The player is awake or dreaming (D-032) |
+| `day` | `cmp`, `value` (1+) | The waking day number compares true. Day 1 is the first day; each sleep starts the next |
+| `story_complete` | optional `value` (default true) | The ending was reached (`complete_story`, D-034) |
 
 `cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
 
@@ -187,6 +190,16 @@ Where mastery evidence comes from (D-024): typed answers in input nodes and in e
 
 Guidance: gate on facts the player caused (flags, outcomes, guide parts), not on counts of attempts. Use `mastery` only for adaptive extras such as hints or bonus lines, never to block progress.
 
+### 5.2 Critical path
+
+Mark main-path quests with `"critical": true` (section 7.5) and main-path exits likewise (section 7.9). Their conditions (`start_when`, objective `complete_when`, stage `next` conditions, exit `conditions`) are checked by the validator (D-036), error `E_CRITICAL_GATE`:
+
+- no `mastery` condition, anywhere in the tree (also under `not`);
+- no `guide_unlocked` condition (no specimen or Field Guide gates);
+- no success-only encounter gates: an `encounter_outcome` must sit in an `any` whose `encounter_outcome` siblings name every outcome of that encounter. The `next` transitions of one stage count together, so one branch per outcome is fine.
+
+Side content stays free to use any condition.
+
 ## 6. Effects
 
 Effects are lists of objects with an `op`, applied in order.
@@ -198,10 +211,14 @@ Effects are lists of objects with an `op`, applied in order.
 | `add_counter` | `counter`, `amount`, `grant` | Adds to a counter once per grant |
 | `set_quest_status` | `quest`, `status`: `active`, `completed`, `failed` | `active` starts an inactive quest at its `start` stage; otherwise no change |
 | `set_quest_stage` | `quest`, `stage` | Moves an active or inactive quest to that stage |
-| `unlock_guide` | `entry`, optional `part` | Discovers the entry, and unlocks the part if given |
+| `unlock_guide` | `entry`, optional `part`, optional `quiet` | Discovers the entry, and unlocks the part if given. With `quiet: true` the part shows no "new" marker (D-035) |
 | `grant_understanding` | `domain`, `amount` (1+), `grant` | Raises Understanding once per grant |
 | `adjust_relationship` | `character`, `amount`, `grant` | Changes a relationship score once per grant |
 | `adjust_reentry` | `amount`, `grant` | Changes dream reentry readiness once per grant |
+| `travel` | `to`: `{map, spawn}` | Moves the player there when the conversation or encounter ends (D-032) |
+| `sleep` | `dream`, `morning`: `{map, spawn}` | Ends the waking day. If the night brings a dream (reentry readiness, D-029), the player travels to `dream` (a `dream` realm map) and later wakes at `morning`; otherwise straight to `morning` (a `waking` map) |
+| `wake` | none | Ends the dream on purpose and returns to the `morning` spot. Lucidity 0 in a dream encounter does the same (forced wake) |
+| `complete_story` | `to`: `{map, spawn}` | Records that the ending was reached (saved) and moves the player to where post-ending free play starts (D-034) |
 
 ### 6.1 Idempotency
 
@@ -209,6 +226,10 @@ Every effect is safe to apply twice. `set_*` and `unlock_guide` are naturally id
 
 ```json herencia:effect
 { "op": "add_counter", "counter": "pdp.ctr.coins", "amount": -2, "grant": "pdp.grant.compra_pan" }
+```
+
+```json herencia:effect
+{ "op": "sleep", "dream": { "map": "exm.map.niebla", "spawn": "llegada" }, "morning": { "map": "exm.map.casa", "spawn": "cama" } }
 ```
 
 Consequence for authors: a repeatable reward needs a different design (a flag-gated branch, or a new grant per occurrence). Ask before relying on repeats.
@@ -299,6 +320,7 @@ Encounters are turn-based communication challenges, not combat. The six progress
 | `on_unclear` | `reply` only. **Required** for spoken and mixed encounters. No deltas allowed: uncertain recognition is never penalized |
 | `on_unmatched` | `reply`, optional `deltas` (an unrelated answer may raise tension) |
 | `hints` | As in dialogue |
+| `ally_hint` | Optional `{ character, text, conditions }`: one line from an ally, spoken before the intro when `conditions` hold (for example a flag that the ally is with the player). It changes no meter. Conditions cannot read meters or observations. Warning if the ally is also a participant (D-033) |
 | `outcomes` | 1+; see below |
 
 `deltas` holds integer changes to `tension`, `mutual_understanding` and `lucidity`.
@@ -361,13 +383,13 @@ An entry (`id`, `category`: `fauna`, `flora`, `fungi`, `place`, `other`; `name`;
 
 Topics: `habitat`, `appearance`, `behavior`, `diet`, `approach`, `ecology`, `other`.
 
-Also: `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
+Also: `quiet` (entry-level: its parts never show the "new" marker, D-035; per unlock use `unlock_guide` with `quiet`), `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
 
 Every part and illustration unlocks independently, through `unlock_guide` effects or outcome `evidence`. A part that nothing unlocks is a warning. Partial discovery, contradiction and uncertainty are expected; a revised part may coexist with a contradicting original part forever. The schema deliberately has no field that explains the realm or settles why things manifest.
 
 ### 7.5 Quests
 
-`id`, `title`, `start` (stage), `stages` (1+), optional `start_when`, `on_complete`, `tags`.
+`id`, `title`, `start` (stage), `stages` (1+), optional `start_when`, `on_complete`, `critical` (main path, section 5.2), `tags`.
 
 | Stage field | Rule |
 |---|---|
@@ -457,7 +479,8 @@ A map is one area (D-026). Coordinates are `[column, row]` tile cells from the t
 | `spawns` | `{id, cell, facing}`: where the player can arrive. 1+ |
 | `start` | Spawn used when the player enters without a named spawn |
 | `placements` | `{id, character, cell, facing, dialogue or encounter, conditions}`: who stands where and what talking to them starts. With `conditions`, the character is there only while they hold |
-| `exits` | `{id, cell, size, to, spawn, conditions}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` |
+| `realm` | `waking` (default) or `dream`. Exits connect maps of the same realm (`E_MAP_REALM`); crossing realms happens through `sleep` and `wake` (section 6, D-032) |
+| `exits` | `{id, cell, size, to, spawn, conditions, critical}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` while `conditions` hold. Arriving on an exit cell does not trigger it until the player steps off. `critical` marks a main-path exit (section 5.2) |
 
 Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placements must be on walkable cells (`.` or `,`); two placements without conditions may not share a cell. Areas, music and region membership are not tied to maps: the engine audio config names the music per area.
 

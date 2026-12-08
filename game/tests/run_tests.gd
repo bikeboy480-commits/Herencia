@@ -26,6 +26,7 @@ const TEST_FILES := [
 	"res://tests/test_learner_model.gd",
 	"res://tests/test_field_guide.gd",
 	"res://tests/test_world_cycle.gd",
+	"res://tests/test_engine_features.gd",
 ]
 
 
