@@ -1,5 +1,7 @@
 # Technical decisions
 
+Standing creative governance, specialist mandates and approved scope principles are maintained in [COLLABORATION.md](COLLABORATION.md). See the [December 8 role and scope decision](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7529804782). Technical decision IDs below remain unchanged.
+
 Each entry: decision, reason, status. Status is Accepted (agreed by Matt, Claude and ChatGPT), Proposed (Claude's call, open to review) or Open (needs Matt).
 
 ## D-001 Engine: Godot 4, GDScript
