@@ -30,6 +30,8 @@ KIND_SCHEMAS = {
     "sprites": "sprites.schema.json",
     "tilesets": "tilesets.schema.json",
     "maps": "maps.schema.json",
+    "world": "world.schema.json",
+    "curriculum": "curriculum.schema.json",
 }
 
 

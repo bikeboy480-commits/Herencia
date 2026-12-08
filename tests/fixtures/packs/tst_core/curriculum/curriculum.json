@@ -1,0 +1,24 @@
+{
+  "kind": "curriculum",
+  "schema_version": "0.1",
+  "stages": [
+    { "id": "tst.stg.p0", "order": 0, "band": "P0" },
+    { "id": "tst.stg.p1", "order": 1, "band": "P1" }
+  ],
+  "competencies": [
+    { "id": "tst.cmp.open", "domain": "interaction_initiation", "stage": "tst.stg.p0",
+      "items": ["tst.int.greet", "tst.lex.hola"] },
+    { "id": "tst.cmp.confirm", "domain": "repair_mediation", "stage": "tst.stg.p1",
+      "items": ["tst.int.affirm", "tst.int.planned_repeat"] }
+  ],
+  "inventory": [
+    { "ref": "tst.int.greet", "type": "intent", "stage": "tst.stg.p0", "tier": "core", "status": "authored",
+      "targets": [ { "skill": "supported_recall", "score": 0.6 },
+                   { "skill": "independent_recall", "score": 0.5, "by_stage": "tst.stg.p1" } ] },
+    { "ref": "tst.lex.hola", "type": "unit", "stage": "tst.stg.p0", "tier": "core", "status": "authored" },
+    { "ref": "tst.int.affirm", "type": "intent", "stage": "tst.stg.p1", "tier": "familiar", "status": "authored" },
+    { "ref": "tst.int.planned_repeat", "type": "intent", "stage": "tst.stg.p1", "tier": "core",
+      "targets": [ { "skill": "recognition", "score": 0.7 } ] },
+    { "ref": "tst.lex.planned_word", "type": "unit", "stage": "tst.stg.p1", "tier": "receptive" }
+  ]
+}

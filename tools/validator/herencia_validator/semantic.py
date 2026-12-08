@@ -19,7 +19,13 @@ DEF_TYPE_LABELS = {
     "encounter": "encounters", "unit": "lexical_units", "intent": "intents",
     "formulation": "formulations", "minimal_pair": "minimal_pairs", "guide_entry": "guide_entries",
     "quest": "quests", "sprite": "sprites", "tileset": "tilesets", "map": "maps",
+    "region": "regions", "location": "locations", "inhabitant": "inhabitants", "specimen": "specimens",
+    "discovery": "discoveries", "stage": "curriculum_stages", "competency": "competencies",
 }
+
+WORLD_GROUPS = (("regions", "region"), ("locations", "location"), ("inhabitants", "inhabitant"),
+                ("specimens", "specimen"), ("discoveries", "discovery"))
+PRODUCTION_SKILLS = ("supported_recall", "independent_recall")
 
 
 @dataclass
@@ -105,6 +111,10 @@ class Validator:
         self.fragment_calls = []     # (dialogue_id, ctx, ptr)
         self.match_stats: dict[str, Counter] = defaultdict(Counter)
         self.asset_refs: dict[str, set[str]] = defaultdict(set)
+        self.inventory: dict[tuple[str, str], tuple] = {}  # (type, ref) -> (ctx, ptr, item)
+        self.inventory_checks = []   # (item, ctx, ptr)
+        self.competency_items = []   # (ref, ctx, ptr)
+        self.region_maps: dict[str, str] = {}
         self.realm_checks = []       # (map id, expected realm or None, source map id or None, ctx, ptr)
         palette, scope, self.palette_status = None, (), "not_configured"
         if self.palette_path is not None and self.palette_path.is_file():
@@ -136,6 +146,7 @@ class Validator:
                 if doc.schema_ok:
                     self._walk(pack, doc)
         self._resolve_refs()
+        self._check_curriculum()
         self._check_realms()
         self._check_ambiguity()
         self._check_calls()
@@ -286,6 +297,15 @@ class Validator:
         elif k == "maps":
             for i, it in items("maps"):
                 self._define("map", it.get("id"), pack, f, pointer("maps", i), it)
+        elif k == "world":
+            for key, typ in WORLD_GROUPS:
+                for i, it in items(key):
+                    self._define(typ, it.get("id"), pack, f, pointer(key, i), it)
+        elif k == "curriculum":
+            for i, it in items("stages"):
+                self._define("stage", it.get("id"), pack, f, pointer("stages", i), it)
+            for i, it in items("competencies"):
+                self._define("competency", it.get("id"), pack, f, pointer("competencies", i), it)
         elif k == "characters":
             for i, it in items("characters"):
                 self._define("character", it.get("id"), pack, f, pointer("characters", i), it)
@@ -782,6 +802,123 @@ class Validator:
                 self.warn("W_NO_WITHDRAW_OUTCOME", ctx, base + "/outcomes",
                           "retirarse is available but no outcome has safety withdrew")
 
+    def _walk_world(self, pack, f, d):
+        def realm_of(region_id):
+            r = self.defs.get(region_id)
+            return r.data.get("realm") if r is not None and r.type == "region" else None
+
+        for i, r in enumerate(d.get("regions", [])):
+            base, ctx = pointer("regions", i), Ctx(pack, f, r["id"])
+            self.text(r.get("name"), ctx, base + "/name")
+            if "parent" in r:
+                self.ref(("region",), r["parent"], ctx, base + "/parent")
+                if r["parent"] == r["id"]:
+                    self.err("E_WORLD_CYCLE", ctx, base + "/parent", "region is its own parent")
+                elif realm_of(r["parent"]) not in (None, r["realm"]):
+                    self.err("E_WORLD_REALM", ctx, base + "/parent", "parent region {id} is in another realm",
+                             id=Id(r["parent"]))
+            for j, m in enumerate(r.get("maps", [])):
+                self.ref(("map",), m, ctx, f"{base}/maps/{j}")
+                other = self.region_maps.setdefault(m, r["id"])
+                if other != r["id"]:
+                    self.err("E_WORLD_MAP_REGION", ctx, f"{base}/maps/{j}", "map {id} already belongs to region {other}",
+                             id=Id(m), other=Id(other))
+        for i, loc in enumerate(d.get("locations", [])):
+            base, ctx = pointer("locations", i), Ctx(pack, f, loc["id"])
+            self.text(loc.get("name"), ctx, base + "/name")
+            self.ref(("region",), loc["region"], ctx, base + "/region")
+            if "map" in loc:
+                self.ref(("map",), loc["map"], ctx, base + "/map")
+        for i, inh in enumerate(d.get("inhabitants", [])):
+            base, ctx = pointer("inhabitants", i), Ctx(pack, f, inh["id"])
+            self.text(inh.get("name"), ctx, base + "/name")
+            self.ref(("location", "region"), inh["home"], ctx, base + "/home")
+            if "character" in inh:
+                self.ref(("character",), inh["character"], ctx, base + "/character")
+        for i, sp in enumerate(d.get("specimens", [])):
+            base, ctx = pointer("specimens", i), Ctx(pack, f, sp["id"])
+            self.text(sp.get("name"), ctx, base + "/name")
+            for j, rid in enumerate(sp["regions"]):
+                self.ref(("region",), rid, ctx, f"{base}/regions/{j}")
+                realm = realm_of(rid)
+                if sp["realm"] != "both" and realm not in (None, sp["realm"]):
+                    self.err("E_WORLD_REALM", ctx, f"{base}/regions/{j}",
+                             "region {id} is in the {realm} realm, specimen is {mine}", id=Id(rid), realm=realm,
+                             mine=sp["realm"])
+            if "guide_entry" in sp:
+                self.ref(("guide_entry",), sp["guide_entry"], ctx, base + "/guide_entry")
+            for j, e in enumerate(sp.get("encounters", [])):
+                self.ref(("encounter",), e, ctx, f"{base}/encounters/{j}")
+            if "sprite" in sp:
+                self.ref(("sprite",), sp["sprite"], ctx, base + "/sprite")
+        for i, ds in enumerate(d.get("discoveries", [])):
+            base, ctx = pointer("discoveries", i), Ctx(pack, f, ds["id"])
+            self.text(ds.get("name"), ctx, base + "/name")
+            self.ref(("location",), ds["location"], ctx, base + "/location")
+            if "specimen" in ds:
+                self.ref(("specimen",), ds["specimen"], ctx, base + "/specimen")
+            elif ds["type"] == "specimen":
+                self.warn("W_DISCOVERY_SPECIMEN", ctx, base, "specimen discovery names no specimen")
+
+    def _walk_curriculum(self, pack, f, d):
+        orders = {}
+        for i, st in enumerate(d.get("stages", [])):
+            base, ctx = pointer("stages", i), Ctx(pack, f, st["id"])
+            self.text(st.get("name"), ctx, base + "/name")
+            if st["order"] in orders:
+                self.err("E_CURRICULUM_ORDER", ctx, base + "/order", "stage order is already used by {other}",
+                         other=Id(orders[st["order"]]))
+            orders.setdefault(st["order"], st["id"])
+        for i, item in enumerate(d.get("inventory", [])):
+            base, ctx = pointer("inventory", i), Ctx(pack, f, item["ref"])
+            self.ref(("stage",), item["stage"], ctx, base + "/stage")
+            key = (item["type"], item["ref"])
+            if key in self.inventory:
+                self.err("E_CURRICULUM_DUPLICATE", ctx, base + "/ref", "{id} is already in the inventory",
+                         id=Id(item["ref"]))
+            else:
+                self.inventory[key] = (ctx, base, item)
+            self.inventory_checks.append((item, ctx, base))
+            for j, t in enumerate(item.get("targets", [])):
+                if "by_stage" in t:
+                    self.ref(("stage",), t["by_stage"], ctx, f"{base}/targets/{j}/by_stage")
+                if item["tier"] == "receptive" and t["skill"] in PRODUCTION_SKILLS:
+                    self.warn("W_CURRICULUM_TIER", ctx, f"{base}/targets/{j}/skill",
+                              "receptive item has a production target")
+        for i, c in enumerate(d.get("competencies", [])):
+            base, ctx = pointer("competencies", i), Ctx(pack, f, c["id"])
+            self.text(c.get("name"), ctx, base + "/name")
+            self.ref(("stage",), c["stage"], ctx, base + "/stage")
+            for j, r in enumerate(c["items"]):
+                self.competency_items.append((r, ctx, f"{base}/items/{j}"))
+
+    def _check_curriculum(self):
+        type_names = {"unit": "lexical unit", "intent": "intent"}
+        for item, ctx, base in self.inventory_checks:
+            ident, want = item["ref"], item["type"]
+            target = self.defs.get(ident)
+            self.used_ids.add(ident)
+            stage = self.defs.get(item["stage"])
+            for j, t in enumerate(item.get("targets", [])):
+                by = self.defs.get(t.get("by_stage", ""))
+                if stage and by and stage.type == by.type == "stage" and by.data["order"] < stage.data["order"]:
+                    self.warn("W_CURRICULUM_ORDER", ctx, f"{base}/targets/{j}/by_stage",
+                              "target stage comes before the item's first stage")
+            if target is None:
+                if item.get("status", "planned") == "authored":
+                    self.err("E_REF_MISSING", ctx, base + "/ref", "{id} is not defined", id=Id(ident))
+                continue
+            if target.type != want:
+                self.err("E_REF_TYPE", ctx, base + "/ref", "{id} is a {actual}, expected {expected}", id=Id(ident),
+                         actual=target.type, expected=type_names[want])
+            elif item.get("status", "planned") == "planned":
+                self.warn("W_CURRICULUM_STATUS", ctx, base + "/status", "{id} is defined; set status authored",
+                          id=Id(ident))
+        refs = {r for (_, r) in self.inventory}
+        for r, ctx, ptr in self.competency_items:
+            if r not in refs:
+                self.err("E_CURRICULUM_ITEM", ctx, ptr, "{id} is not in the curriculum inventory", id=Id(r))
+
     def _walk_field_guide(self, pack, f, d):
         numbers = {}
         for i, e in enumerate(d["entries"]):
@@ -1115,6 +1252,12 @@ class Validator:
             }
             if self.art.stats.get(p.id):
                 out[p.id]["assets"] = self.art.stats[p.id]
+            inv = Counter()
+            for (_, _), (ctx, _, item) in self.inventory.items():
+                if ctx.pack is p:
+                    inv[f"{item['tier']}.{item.get('status', 'planned')}"] += 1
+            if inv:
+                out[p.id]["curriculum_inventory"] = dict(sorted(inv.items()))
             if self.match_stats.get(p.id):
                 out[p.id]["match_tests"] = dict(sorted(self.match_stats[p.id].items()))
         return out
