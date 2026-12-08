@@ -1,8 +1,10 @@
 # Project status
 
-Last updated: 2026-12-07 by Claude (technical director), with ChatGPT's (Headquarters) reconciliation from PR 23.
+Last updated: 2026-12-08 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
+
+Team roles: plot, world and curriculum develop independently and Headquarters reconciles them (Matt, 2026-12-08). Briefs for each specialist: [docs/team-roles.md](docs/team-roles.md).
 
 Priority: **P1** blocks the current milestone. **P2** needed this milestone. **P3** later.
 Needs Matt lists only items that require Matt's decision, approval or action. Routine implementation choices stay with the owner.
@@ -31,6 +33,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
+| M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -46,6 +49,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-6 | Review draft Spanish in the sample pack | Done | PR 21 merged at `d06a5dc7`; `content/pueblo_de_pruebas` 0.4.0, 15 lexical units, 8 intents, 33 draft formulations, 33 matcher cases; [post-merge CI passed](https://github.com/bikeboy480-commits/Herencia/actions/runs/47570990074). Native-speaker verification and C-6-specific hands-on language acceptance remain separate follow-ups. | None |
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
+| C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
 
 ## Needs Claude
 
@@ -83,6 +87,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 ## Recently completed work
 
 - 2026-12-08: PR 31 merged: T-11d maps content kind; the testing village is built from Pueblo de Pruebas map content (pack 0.5.0). Godot tests 126, pytest 210.
+- 2026-12-08: Org change (Matt): plot, world and curriculum are separate disciplines reconciled by Headquarters. Specialist briefs in `docs/team-roles.md`.
+- 2026-12-07: Canonical Creature Art 0.1 (C-9) passed Matt's phone art review on the Pixel 9: APK 0.1.3 art review build (PR 30, D-027), sealed art-only pack `field_01` with 3 sprites walking loops in the testing village. Normal test builds still refuse sealed packs.
 - 2026-12-07: PR 29 merged: T-11c player Field Guide (runtime and screen, D-025). Godot tests 125, pytest 195.
 - 2026-12-07: PR 28 merged: T-11b learner mastery (LearnerModel, D-024). Godot tests 118, pytest 194.
 - 2026-12-07: PR 27 merged: T-11a SaveSystem (save slots, format and content migrations, save and load in the testing village menu). Godot tests 111, pytest 192.
