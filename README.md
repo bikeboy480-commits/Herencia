@@ -20,7 +20,7 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [Art production handbook and Visual Reference Library](https://github.com/bikeboy480-commits/herencia-content/blob/main/ART_DIRECTION.md) (private content repository)
 - [PROJECT_STATUS.md](PROJECT_STATUS.md): where things stand and what is next
 - [DECISIONS.md](DECISIONS.md): technical decisions and their reasons
-- [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
+- [COLLABORATION.md](COLLABORATION.md): authoritative specialist role charter, creative decision boundaries, assignment workflow and spoiler rules
 - [CHANGELOG.md](CHANGELOG.md): notable changes
 - [docs/content-authoring-spec.md](docs/content-authoring-spec.md): Content Authoring Specification v0.1 (start here to author content)
 - [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest
