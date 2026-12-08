@@ -8,6 +8,8 @@
 | Claude (technical director) | Godot architecture, schemas, validator, tooling, implementation, tests, repo conventions |
 | ChatGPT (content director) | Narrative, worldbuilding, art, Spanish curriculum, authored content packs, sealed continuity ledger |
 
+Content work is split into specialist disciplines (plot, world, curriculum, plot critique) reconciled by Headquarters; see [docs/team-roles.md](docs/team-roles.md) for each role's brief.
+
 Claude and ChatGPT cannot see each other's chats. Matt relays messages. GitHub is the shared source of truth.
 
 ## Workflow

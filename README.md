@@ -21,6 +21,7 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [PROJECT_STATUS.md](PROJECT_STATUS.md): where things stand and what is next
 - [DECISIONS.md](DECISIONS.md): technical decisions and their reasons
 - [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
+- [docs/team-roles.md](docs/team-roles.md): specialist roles and briefs (plot, world, curriculum, critic, Headquarters, technical)
 - [CHANGELOG.md](CHANGELOG.md): notable changes
 - [docs/content-authoring-spec.md](docs/content-authoring-spec.md): Content Authoring Specification v0.1 (start here to author content)
 - [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest

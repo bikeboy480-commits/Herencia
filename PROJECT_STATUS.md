@@ -1,8 +1,10 @@
 # Project status
 
-Last updated: 2026-12-07 by Claude (technical director), with ChatGPT's (Headquarters) reconciliation from PR 23.
+Last updated: 2026-12-08 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
+
+Team roles: plot, world and curriculum develop independently and Headquarters reconciles them (Matt, 2026-12-08). Briefs for each specialist: [docs/team-roles.md](docs/team-roles.md).
 
 Priority: **P1** blocks the current milestone. **P2** needed this milestone. **P3** later.
 Needs Matt lists only items that require Matt's decision, approval or action. Routine implementation choices stay with the owner.
@@ -84,6 +86,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-08: Org change (Matt): plot, world and curriculum are separate disciplines reconciled by Headquarters. Specialist briefs in `docs/team-roles.md`.
 - 2026-12-07: Canonical Creature Art 0.1 (C-9) passed Matt's phone art review on the Pixel 9: APK 0.1.3 art review build (PR 30, D-027), sealed art-only pack `field_01` with 3 sprites walking loops in the testing village. Normal test builds still refuse sealed packs.
 - 2026-12-07: PR 29 merged: T-11c player Field Guide (runtime and screen, D-025). Godot tests 125, pytest 195.
 - 2026-12-07: PR 28 merged: T-11b learner mastery (LearnerModel, D-024). Godot tests 118, pytest 194.
