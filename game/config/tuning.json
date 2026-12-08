@@ -22,6 +22,15 @@
       },
       "max": 5,
       "dream": false
+    },
+    "dream": {
+      "start": {
+        "tension": 1,
+        "mutual_understanding": 0,
+        "lucidity": 5
+      },
+      "max": 5,
+      "dream": true
     }
   },
   "learner": {
@@ -29,5 +38,25 @@
     "loss": 0.1,
     "retention_gap_s": 1800,
     "max_contexts": 8
+  },
+  "day": {
+    "activity_hours": 8
+  },
+  "dream": {
+    "lucidity_start": 5,
+    "lucidity_max": 5
+  },
+  "reentry": {
+    "max": 10,
+    "start": 10,
+    "threshold": 6,
+    "cost": 6,
+    "per_hour": {
+      "default": 1,
+      "practice": 2,
+      "rest": 1
+    },
+    "night_without_dream": 4,
+    "after_forced_wake": 0
   }
 }

@@ -677,7 +677,8 @@ Not yet available (accepted as criteria for later systems, see [acceptance-crite
 - Encounter outcome simulation tests and checks for multiple valid paths.
 - Condition satisfiability checks (the validator checks structure and references, not whether a condition can ever become true).
 - Audio transcript alignment.
-- Tuning profiles: only names exist. Meter values in conditions and deltas are provisional until profiles are defined.
+- Tuning values are placeholders (`game/config/tuning.json`, D-028). Encounter profiles available now: `default`, `observation`, `dream` (Lucidity carried from the night's dream, 0 wakes the player). The validator warns on an unknown profile.
+- No condition reads the world mode, day or time left yet (D-029); propose one if content needs it.
 - Time of day and the daily time budget: no condition or effect yet.
 - Items and inventory: no schema yet. Use flags or counters for now.
 

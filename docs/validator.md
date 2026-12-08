@@ -58,6 +58,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_SLOT | Slot used but not declared, declared but unused, or declared twice |
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
+| E_MAP_SHAPE / E_MAP_BOUNDS | Map rows of different widths, or a cell or exit outside the map |
+| E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell, or two unconditional placements on one cell |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
 | E_WORLD_REALM | World catalog: specimen region or parent region in another realm |
 | E_WORLD_MAP_REGION | World catalog: a map listed by two regions |
@@ -83,6 +85,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_DISCOVERY_SPECIMEN | Specimen discovery without a specimen |
 | W_CURRICULUM_STATUS / W_CURRICULUM_ORDER / W_CURRICULUM_TIER | Planned ref already defined; target stage before first stage; production target on a receptive item |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
+| W_TUNING_PROFILE | Encounter names a tuning profile the engine tuning (`game/config/tuning.json`) does not define |
+| W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
 

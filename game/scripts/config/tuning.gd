@@ -1,5 +1,5 @@
 ## Tuning values from res://config/tuning.json (DECISIONS.md D-013: tuning lives in config).
-## Provisional format until T-5 defines the tuning config schema. Missing keys use DEFAULTS.
+## Format: schemas/tuning.schema.json (T-5, D-028). Missing keys use DEFAULTS.
 class_name Tuning
 extends RefCounted
 
@@ -19,6 +19,12 @@ const DEFAULTS := {
 	## on a clear miss, play time between successes that counts as retention, and how many
 	## distinct contexts are remembered per target for transfer.
 	"learner": {"gain": 0.25, "loss": 0.1, "retention_gap_s": 1800, "max_contexts": 8},
+	## WorldCycle (D-029): waking day budget, dream Lucidity and reentry readiness.
+	## Placeholders until playtests (schemas/tuning.schema.json describes each key).
+	"day": {"activity_hours": 8},
+	"dream": {"lucidity_start": 5, "lucidity_max": 5},
+	"reentry": {"max": 10, "start": 10, "threshold": 6, "cost": 6, "per_hour": {"default": 1},
+		"night_without_dream": 4, "after_forced_wake": 0},
 }
 
 

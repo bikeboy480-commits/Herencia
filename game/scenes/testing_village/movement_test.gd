@@ -68,6 +68,7 @@ var settings: UiSettings
 var saves: SaveSystem
 var learner: LearnerModel
 var guide: FieldGuide
+var world: WorldCycle
 var guide_screen: FieldGuideScreen
 ## Saves folder. Tests point it at a temp folder.
 var saves_root := SaveSystem.ROOT
@@ -105,6 +106,9 @@ func _ready() -> void:
 	state.learner = learner
 	saves.register_system(LearnerModel.SYSTEM_ID, learner.to_dict, learner.load_dict)
 	guide = FieldGuide.new(registry, state)
+	world = WorldCycle.new(state, Tuning.load_section("day"), Tuning.load_section("dream"), Tuning.load_section("reentry"))
+	state.world = world
+	saves.register_system(WorldCycle.SYSTEM_ID, world.to_dict, world.load_dict)
 	saves.register_system(FieldGuide.SYSTEM_ID, guide.to_dict, guide.load_dict)
 	audio = AudioDirector.new()
 	add_child(audio)
@@ -238,6 +242,7 @@ func _process(delta: float) -> void:
 			"on" if panel.hints_enabled else "off", int(state.counters.get("pdp.ctr.coins", 0)),
 			state.quest_status("pdp.qst.pan"), _match_summary(),
 			state.encounter_outcomes.get("pdp.enc.puente", "-"), state.encounter_outcomes.get("pdp.enc.claro", "-"), learner.count()]
+		hud.text += "\n" + world.summary()
 		if Time.get_ticks_msec() < _notice_until:
 			hud.text += "\n" + _notice
 
@@ -306,6 +311,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			state.reset()
 			learner.reset()
 			guide.reset()
+			world.reset()
 			refresh_placements()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)
@@ -533,6 +539,7 @@ func _on_menu(id: String) -> void:
 			state.reset()
 			learner.reset()
 			guide.reset()
+			world.reset()
 			refresh_placements()
 			_last_coins = int(state.counters.get("pdp.ctr.coins", 0))
 			_set_notice("Village state reset (%s namespace)" % state.save_namespace, 2000)

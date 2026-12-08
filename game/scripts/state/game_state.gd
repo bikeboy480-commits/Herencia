@@ -34,6 +34,8 @@ var encounter_outcomes: Dictionary = {}
 var variants: Dictionary = {}
 ## LearnerModel for `mastery` conditions. Owned and saved separately (its own save section).
 var learner: LearnerModel
+## WorldCycle (D-029) for dream encounters' Lucidity. Owned and saved separately.
+var world: WorldCycle
 ## Set by the EncounterRunner during an encounter: {meters: {}, observed: {}}.
 var encounter: Dictionary = {}
 var errors: PackedStringArray = []

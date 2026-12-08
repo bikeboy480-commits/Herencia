@@ -63,9 +63,17 @@ class Result:
 
 
 class Validator:
-    def __init__(self, schema_dir: Path, palette_path: Path | None = None):
+    def __init__(self, schema_dir: Path, palette_path: Path | None = None, tuning_path: Path | None = None):
         self.schemas = SchemaSet(schema_dir)
         self.palette_path = palette_path
+        # Engine tuning (T-5): encounter profile names that content may use. None: not checked.
+        tuning_path = tuning_path or Path(schema_dir).parent / "game" / "config" / "tuning.json"
+        self.tuning_profiles = None
+        try:
+            import json
+            self.tuning_profiles = set(json.loads(tuning_path.read_text(encoding="utf-8"))["encounter_profiles"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
 
     # ------------------------------------------------------------------ helpers
     def _issue(self, severity, code, pack, file, ptr, owner, template, **args):
@@ -665,6 +673,10 @@ class Validator:
             base = pointer("encounters", i)
             ctx = Ctx(pack, f, enc["id"], encounter=enc)
             commands = set(enc["commands"])
+            prof = enc.get("tuning_profile", "default")
+            if self.tuning_profiles is not None and prof not in self.tuning_profiles:
+                self.warn("W_TUNING_PROFILE", ctx, base + "/tuning_profile",
+                          "tuning profile {p} is not defined in the engine tuning", p=Local(prof))
             self.text(enc.get("intro"), ctx, base + "/intro")
             for j, pid in enumerate(enc.get("participants", [])):
                 self.ref(("character",), pid, ctx, f"{base}/participants/{j}")
