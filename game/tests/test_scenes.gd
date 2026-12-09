@@ -310,3 +310,34 @@ func test_staging_rechecks_conditional_objects() -> String:
 	s.end_conversation()
 	s.queue_free()
 	return msg
+
+
+## D-044: a repeating `step` trigger plays again each time the player steps back onto it.
+func test_repeating_step_trigger_rearms_off_its_cells() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	for t in s.map_def["triggers"]:
+		if t["id"] == "paso":
+			t["once"] = false
+	var plays := 0
+	for i in 3:
+		s.player.position = GridMapBuilder.feet_of(Vector2i(4, 3))
+		s._check_step_triggers()
+		if s.panel.is_open():
+			plays += 1
+		s.end_conversation()
+		s.player.position = GridMapBuilder.feet_of(Vector2i(3, 3))
+		s._check_step_triggers()
+	if plays != 3:
+		msg += "repeating step trigger played %d of 3; " % plays
+	s.player.position = GridMapBuilder.feet_of(Vector2i(4, 3))
+	s._check_step_triggers()
+	s.end_conversation()
+	s._last_cell = Vector2i(-1, -1)
+	s._check_step_triggers()
+	if s.panel.is_open():
+		msg += "replayed while standing on it; "
+	s.queue_free()
+	return msg
