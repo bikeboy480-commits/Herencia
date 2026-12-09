@@ -294,6 +294,66 @@
           "type": "end"
         }
       ]
+    },
+    {
+      "id": "tst.dlg.rest",
+      "start": "b1",
+      "nodes": [
+        {
+          "id": "b1",
+          "type": "branch",
+          "branches": [
+            {
+              "if": {
+                "op": "reentry_ready"
+              },
+              "next": "listo"
+            }
+          ],
+          "else": "descansa"
+        },
+        {
+          "id": "descansa",
+          "type": "effects",
+          "effects": [
+            {
+              "op": "spend_time",
+              "hours": 2,
+              "kind": "rest"
+            }
+          ],
+          "next": "b2"
+        },
+        {
+          "id": "b2",
+          "type": "branch",
+          "branches": [
+            {
+              "if": {
+                "op": "reentry_ready"
+              },
+              "next": "listo"
+            }
+          ],
+          "else": "otra"
+        },
+        {
+          "id": "otra",
+          "type": "line",
+          "text": "tst.str.rest_more",
+          "next": "e"
+        },
+        {
+          "id": "listo",
+          "type": "line",
+          "text": "tst.str.rest_ready",
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
     }
   ]
 }

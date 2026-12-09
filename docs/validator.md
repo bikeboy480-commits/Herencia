@@ -93,6 +93,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_ALLY_IS_PARTICIPANT | Encounter ally hint names a participant |
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
 | W_TUNING_PROFILE | Encounter names a tuning profile the engine tuning (`game/config/tuning.json`) does not define |
+| W_TIME_KIND | `spend_time` names an activity `kind` with no `reentry.per_hour` rate in the engine tuning; the default rate applies (D-044) |
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 | W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
 | W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter or tile |

@@ -991,8 +991,13 @@ func _play_stage(actions: Array) -> void:
 		if not staging:
 			return  # the conversation ended meanwhile
 		await _stage_action(a)
+		# A fade hides the change: state set earlier in the scene (prepared props, a character
+		# leaving) shows when the screen is dark, not only when the conversation ends (D-044).
+		if str(a.get("do", "")) == "fade" and staging:
+			refresh_placements()
 	if not staging:
 		return
+	refresh_placements()
 	staging = false
 	if runner.view.get("kind") == "stage":
 		_show(runner.resume())

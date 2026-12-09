@@ -238,3 +238,75 @@ func test_canonical_slots_and_autosave() -> String:
 		s.saves.delete_slot(slot)
 	s.queue_free()
 	return msg
+
+
+## D-044: from the worst readiness state (a forced wake), a repeatable home activity that uses
+## waking hours restores readiness until the next sleep brings a dream. No language, no grants.
+func test_repeatable_rest_restores_reentry_after_forced_wake() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	s.state.reentry = int(s.world.reentry_tuning["max"])
+	s.world.sleep()
+	s.world.wake(true)
+	if s.world.can_dream() or s.state.check({"op": "reentry_ready"}):
+		msg += "forced wake left readiness %d; " % s.world.readiness()
+	s.player.position = GridMapBuilder.feet_of(Vector2i(2, 3))
+	var spot := _object(s, "descanso")
+	if s.nearest_object() != spot:
+		msg += "rest spot not in range; "
+	var uses := 0
+	while not s.world.can_dream() and uses < 12:
+		s.toggle_conversation()
+		if not s.panel.is_open():
+			msg += "rest did not open; "
+			break
+		s.end_conversation()
+		uses += 1
+	if not s.world.can_dream():
+		msg += "not ready after %d uses (%d); " % [uses, s.world.readiness()]
+	if uses < 2:
+		msg += "one use was enough (%d): not a repeatable path test; " % uses
+	if s.world.hours_left() <= 0.0 and not s.world.can_dream():
+		msg += "day ran out first; "
+	s.toggle_conversation()
+	if s.runner.view.get("node", "").get_slice("#", 1) != "listo":
+		msg += "ready feedback not shown: %s; " % s.runner.view.get("node", "")
+	s.end_conversation()
+	s.state.apply([{"op": "sleep", "dream": {"map": "tst.map.c", "spawn": "llegada"}, "morning": {"map": "tst.map.c", "spawn": "llegada"}}])
+	if not s.world.is_dreaming():
+		msg += "sleep after recovery did not dream; "
+	s.queue_free()
+	return msg
+
+
+## Shipped tuning: one waking day of the `rest` activity always lifts readiness from the
+## forced-wake floor to the dream threshold (D-044 invariant; numbers stay placeholders).
+func test_shipped_tuning_recovers_within_one_day() -> String:
+	var r := Tuning.load_section("reentry")
+	var hours := float(Tuning.load_section("day")["activity_hours"])
+	var rate := float(r["per_hour"].get("rest", r["per_hour"].get("default", 0)))
+	var best := int(r["after_forced_wake"]) + int(floor(rate * hours))
+	if best < int(r["threshold"]):
+		return "rest for a whole day reaches %d, threshold %d" % [best, int(r["threshold"])]
+	return ""
+
+
+## D-044: conditional props and characters follow state set during a scene when a staging
+## fade or the stage node finishes, so a witnessed change does not wait for the end.
+func test_staging_rechecks_conditional_objects() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.flags[FLAG] = true
+	s.travel("tst.map.c", "llegada")
+	var nota := _object(s, "nota")
+	if not s.staging or nota.visible:
+		msg += "scene did not start with the note hidden; "
+	s.state.counters[CTR] = 1
+	await _frames()
+	if not s.panel.is_open() or not nota.visible:
+		msg += "note not shown after staging (open %s); " % s.panel.is_open()
+	s.end_conversation()
+	s.queue_free()
+	return msg

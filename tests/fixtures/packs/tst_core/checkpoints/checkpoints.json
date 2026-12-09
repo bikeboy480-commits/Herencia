@@ -49,6 +49,10 @@
         {
           "map": "tst.map.c",
           "placement": "c1"
+        },
+        {
+          "map": "tst.map.c",
+          "object": "descanso"
         }
       ],
       "return_to": {

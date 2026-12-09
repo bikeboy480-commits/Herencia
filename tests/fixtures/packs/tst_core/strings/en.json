@@ -14,6 +14,8 @@
     "tst.str.closed_1": "TEXT_EN_CLOSED_1",
     "tst.str.slots_prompt": "TEXT_EN_SLOTS_PROMPT",
     "tst.str.slots_amiga": "TEXT_EN_SLOTS_AMIGA",
-    "tst.str.slots_other": "TEXT_EN_SLOTS_OTHER"
+    "tst.str.slots_other": "TEXT_EN_SLOTS_OTHER",
+    "tst.str.rest_more": "TEXT_EN_REST_MORE",
+    "tst.str.rest_ready": "TEXT_EN_REST_READY"
   }
 }

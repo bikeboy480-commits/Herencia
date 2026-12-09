@@ -5,7 +5,7 @@ that every listed target can be reached and that the safe return point can be re
     python tools/reachability.py [--reveal] [--json] [paths...]
 
 Each checkpoint (`checkpoints/*.json`, spec section 7.12) names a state (flags, counters,
-quest stages, encounter outcomes, relationships, story_complete, world mode, day) and a start
+quest stages, encounter outcomes, relationships, story_complete, world mode, day, reentry_ready) and a start
 point. Under that fixed state the tool:
 - floods the walkable cells of each map from the spawn the player arrives at (terrain `.`
   and `,`, minus solid authored ground tiles, object tiles with collision, solid objects and
@@ -60,6 +60,7 @@ class State:
         self.story_complete = bool(data.get("story_complete", False))
         self.mode = data.get("world_mode", "waking")
         self.day = int(data.get("day", 1))
+        self.reentry_ready = bool(data.get("reentry_ready", False))
 
     @staticmethod
     def compare(a, cmp, b):
@@ -94,6 +95,8 @@ class State:
             return self.mode == c["mode"]
         if op == "day":
             return self.compare(self.day, c["cmp"], c.get("value", 1))
+        if op == "reentry_ready":
+            return self.reentry_ready == c.get("value", True)
         return False  # mastery, guide_unlocked, understanding, meter, observed: runtime only
 
 

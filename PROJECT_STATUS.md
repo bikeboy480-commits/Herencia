@@ -67,9 +67,10 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-15 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | Done | PR 37 merged | None |
 | T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | Done | PR 39 merged | None |
 | T-17 | Production feasibility report: content counts per category against target budgets, counts only | Done | PR 37 merged | None |
-| T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | P1 | `docs/storyboard-vocabulary.md`, this thread's PR | None |
-| T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | P1 | Same PR | None |
+| T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | Done | `docs/storyboard-vocabulary.md`, PR 41 merged | None |
+| T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | Done | PR 41 merged | None |
 | T-20 | HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement | P2 | Later PRs | First slice storyboard |
+| T-21 | Gate B technical review and conversion plan for SB-001, IR-001, AR-001 (HQ issue 9 comment 7564116233): sealed plan TD-001 in herencia-content; repeatable waking recovery `spend_time` and `reentry_ready` (D-044, TD-IR3) | P1 | This PR plus the TD-001 content PR | HQ consolidation of World, Curriculum and TD reviews |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 

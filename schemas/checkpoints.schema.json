@@ -162,6 +162,10 @@
         "day": {
           "type": "integer",
           "minimum": 1
+        },
+        "reentry_ready": {
+          "type": "boolean",
+          "description": "Whether reentry readiness is at the threshold (D-044). Default false."
         }
       }
     }
