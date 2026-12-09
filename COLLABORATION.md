@@ -6,16 +6,18 @@
 |---|---|
 | Matt | Creative direction, final decisions, priorities, playtesting |
 | Claude (technical director) | Godot architecture, schemas, validator, tooling, implementation, tests, repo conventions |
-| ChatGPT (content director) | Narrative, worldbuilding, art, Spanish curriculum, authored content packs, sealed continuity ledger |
+| ChatGPT (content director / Headquarters) | Creative direction, continuity, specialist coordination, priorities, authored-content acceptance and technical handoffs |
 
-Content work is split into specialist disciplines (plot, world, curriculum, plot critique) reconciled by Headquarters; see [docs/team-roles.md](docs/team-roles.md) for each role's brief.
+The authoritative [team roles and specialist charter](docs/team-roles.md) defines Plot Architect, World Architect, Curriculum Manager, Plot Critic, Art Director / Art Studio and Dialogue & Encounter Author, as well as Headquarters and Technical Director. It records responsibility boundaries, deliverables and first-slice production gates. Matt retains final authority.
 
-Claude and ChatGPT cannot see each other's chats. Matt relays messages. GitHub is the shared source of truth.
+Claude and ChatGPT cannot see each other's chats. GitHub is the shared source of truth; use the [coordination issue](https://github.com/bikeboy480-commits/Herencia/issues/9) and linked PRs for durable cross-specialist handoffs.
 
 ## Workflow
 
 - `main` is stable. Work happens on feature branches and lands through pull requests.
-- Keep PRs small and reviewable. One topic per PR.
+- Keep PRs small and reviewable. One topic per PR. Reuse existing assignment branches and record source revisions, verification and outstanding acceptance.
+- Authorized work includes applicable QA, validation, submission, readback and handoff. Do not repeat completed assignments, request routine approvals or substitute plans for deliverables.
+- Planning registers can precede storyboard acceptance; production depends on accepted requirements, applicable validated authoring contracts and review gates. See the specialist charter.
 - Schema changes bump the schema version and update the validator and its tests in the same PR.
 - Raise discrepancies instead of inventing fields. If content needs something the schema lacks, open an issue or relay a request.
 - Never commit credentials.
@@ -24,7 +26,7 @@ Claude and ChatGPT cannot see each other's chats. Matt relays messages. GitHub i
 
 Matt plays the game without knowing all of its content.
 
-- No plot reveals, hidden locations, encounter solutions, sealed content or narrative text in code, docs, commit messages, PR titles or bodies, issue text, test fixtures or tool output.
+- No plot reveals, hidden locations, encounter solutions, sealed content or narrative text in engine code/docs, routine reports, commit messages, PR titles or bodies, issue text, test fixtures or tool output. Canonical creative details belong in sealed content-repository planning references or sealed runtime packs.
 - Tools report IDs, counts, reachability and errors. They never print content strings.
 - Sealed packs use opaque IDs and spoiler-safe file names. The validator redacts sealed IDs and paths by default.
 - Test fixtures use placeholder IDs and placeholder text.
