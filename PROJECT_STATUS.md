@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-08 by Claude (technical director).
+Last updated: 2026-12-09 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
 
@@ -66,6 +66,9 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-15 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | Done | PR 37 merged | None |
 | T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | P2 | PR 39 | None |
 | T-17 | Production feasibility report: content counts per category against target budgets, counts only | Done | PR 37 merged | None |
+| T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | P1 | `docs/storyboard-vocabulary.md`, this thread's PR | None |
+| T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | P1 | Same PR | None |
+| T-20 | HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement | P2 | Later PRs | First slice storyboard |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 

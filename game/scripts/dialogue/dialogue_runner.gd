@@ -6,7 +6,7 @@
 ## (branch, effects, call, jump, end inside a fragment) run automatically.
 ##
 ## view = {
-##   kind: "line" | "choice" | "input" | "encounter" | "end",
+##   kind: "line" | "choice" | "input" | "encounter" | "stage" | "view" | "end",
 ##   node: "<dialogue id>#<node id>",
 ##   speaker: character id or "", speaker_name: display name or "",
 ##   text: display text (line text, choice or input prompt),
@@ -21,6 +21,11 @@
 ## chosen. `on_unclear` never costs anything (no effects of its own are added by the engine).
 ## An `encounter` node returns view {kind: "encounter", encounter: id}: the owner runs it with
 ## EncounterRunner and then calls resume(), which continues at the node's `next`.
+## A `stage` node (D-039) returns view {kind: "stage", actions}: the owner plays the staging
+## actions on the current map and then calls resume(). A `view` node returns view
+## {kind: "view", image (absolute path or ""), title, text, text_en}: a full-screen illustration
+## or readable; advance() continues. An input answer with `slots` (D-040) is taken only when
+## the matched surface used those slot values.
 class_name DialogueRunner
 extends RefCounted
 
@@ -79,9 +84,9 @@ func start(dialogue_id: String) -> Dictionary:
 	return _goto(str(_dialogue["start"]))
 
 
-## Continue past a line.
+## Continue past a line or a view.
 func advance() -> Dictionary:
-	if view.get("kind") != "line":
+	if view.get("kind") != "line" and view.get("kind") != "view":
 		return view
 	return _goto(str(_node.get("next", "")))
 
@@ -116,7 +121,7 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	var key := _key()
 	if last_match["result"] == "intent":
 		for a in accepted:
-			if a.get("intent") == last_match["intent"]:
+			if a.get("intent") == last_match["intent"] and _slots_fit(a.get("slots", {}), last_match.get("slots", {})):
 				state.apply(a.get("effects", []))
 				return _goto(str(a.get("next", "")))
 	_attempts[key] = int(_attempts.get(key, 0)) + 1
@@ -124,9 +129,9 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	return _goto(target)
 
 
-## Continue after an `encounter` view, once the owner has run the encounter.
+## Continue after an `encounter` or `stage` view, once the owner has run it.
 func resume() -> Dictionary:
-	if view.get("kind") != "encounter":
+	if view.get("kind") != "encounter" and view.get("kind") != "stage":
 		return view
 	return _goto(str(_node.get("next", "")))
 
@@ -134,6 +139,13 @@ func resume() -> Dictionary:
 ## Leave the conversation now (the player walked away). State changes so far are kept.
 func abort() -> Dictionary:
 	return _finish()
+
+
+static func _slots_fit(wanted: Dictionary, got: Dictionary) -> bool:
+	for name in wanted:
+		if str(got.get(name, "")) != str(wanted[name]):
+			return false
+	return true
 
 
 func _key() -> String:
@@ -181,6 +193,13 @@ func _goto(node_id: String) -> Dictionary:
 					return _finish()
 				_dialogue = target
 				node_id = str(target.get("start", ""))
+			"stage":
+				# The owner plays the actions on the map, then calls resume().
+				view = _base_view("stage", "")
+				view["actions"] = n.get("actions", []).duplicate(true)
+				return view
+			"view":
+				return _show_view()
 			"encounter":
 				# The owner runs the encounter (EncounterRunner), then calls resume().
 				view = _base_view("encounter", "")
@@ -222,6 +241,19 @@ func _show_line() -> Dictionary:
 	view["text"] = registry.text(str(keys[idx]))
 	view["variant"] = idx
 	_last_line = {"speaker": speaker, "text": view["text"]}
+	return view
+
+
+func _show_view() -> Dictionary:
+	view = _base_view("view", "")
+	var img := str(_node.get("image", ""))
+	view["image"] = ""
+	if img != "":
+		var pack: Dictionary = registry.packs.get(str(_dialogue.get("_pack", "")), {})
+		view["image"] = str(pack.get("dir", "")).path_join(img) if not pack.is_empty() else ""
+	view["title"] = registry.text(str(_node["title"])) if _node.has("title") else ""
+	view["text"] = registry.text(str(_node["text"])) if _node.has("text") else ""
+	view["text_en"] = registry.text(str(_node["text"]), "en") if _node.has("text") else ""
 	return view
 
 

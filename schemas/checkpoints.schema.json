@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia stage checkpoints",
+  "description": "Test-only planning data (D-043): named story states and what must be reachable in each. The engine never reads them; tools/reachability.py walks the maps under each state. Contract: docs/content-authoring-spec.md section 7.12.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "checkpoints"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "checkpoints"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start",
+          "reach"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "start": {
+            "description": "Where the player stands at this checkpoint.",
+            "$ref": "common.schema.json#/$defs/destination"
+          },
+          "reach": {
+            "description": "Targets that must be reachable from `start` under `state`: a map, or a spawn, character placement or object on it.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/target"
+            }
+          },
+          "return_to": {
+            "description": "A safe point (for example lodging or a reentry spot) that must be reachable again from every map reached.",
+            "$ref": "common.schema.json#/$defs/destination"
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": [
+        "map"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "spawn": {
+          "$ref": "common.schema.json#/$defs/local_id"
+        },
+        "placement": {
+          "$ref": "common.schema.json#/$defs/local_id"
+        },
+        "object": {
+          "$ref": "common.schema.json#/$defs/local_id"
+        }
+      },
+      "maxProperties": 2
+    },
+    "state": {
+      "description": "State values that differ from the declared defaults. Anything not listed is at its default (quests inactive, no outcomes, guide locked, waking day 1).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flags": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "counters": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "quests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "inactive",
+                  "active",
+                  "completed",
+                  "failed"
+                ]
+              },
+              "stage": {
+                "$ref": "common.schema.json#/$defs/local_id"
+              }
+            }
+          }
+        },
+        "encounter_outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/local_id"
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "story_complete": {
+          "type": "boolean"
+        },
+        "world_mode": {
+          "enum": [
+            "waking",
+            "dream"
+          ]
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

@@ -140,6 +140,160 @@
           "type": "end"
         }
       ]
+    },
+    {
+      "id": "tst.dlg.sign",
+      "start": "v1",
+      "nodes": [
+        {
+          "id": "v1",
+          "type": "view",
+          "title": "tst.str.sign_title",
+          "text": "tst.str.sign_text",
+          "image": "assets/guide/fg_a_0.png",
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tst.dlg.scene",
+      "start": "s1",
+      "nodes": [
+        {
+          "id": "s1",
+          "type": "stage",
+          "actions": [
+            {
+              "do": "face",
+              "who": "player",
+              "facing": "down"
+            },
+            {
+              "do": "move",
+              "who": "c1",
+              "to": [
+                5,
+                2
+              ]
+            },
+            {
+              "do": "place",
+              "who": "player",
+              "to": [
+                2,
+                3
+              ]
+            },
+            {
+              "do": "fade",
+              "color": "black",
+              "seconds": 0.2
+            },
+            {
+              "do": "wait",
+              "seconds": 0.1
+            },
+            {
+              "do": "fade",
+              "color": "clear"
+            }
+          ],
+          "next": "l1"
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "speaker": "tst.chr.a",
+          "text": "tst.str.scene_1",
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tst.dlg.closed",
+      "start": "l1",
+      "nodes": [
+        {
+          "id": "l1",
+          "type": "line",
+          "text": "tst.str.closed_1",
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tst.dlg.slots",
+      "start": "i1",
+      "participants": [
+        "tst.chr.a"
+      ],
+      "nodes": [
+        {
+          "id": "i1",
+          "type": "input",
+          "speaker": "tst.chr.a",
+          "prompt": "tst.str.slots_prompt",
+          "accept": [
+            {
+              "intent": "tst.int.greet",
+              "slots": {
+                "name": "amiga"
+              },
+              "next": "la"
+            },
+            {
+              "intent": "tst.int.greet",
+              "next": "lo"
+            }
+          ],
+          "on_unclear": "i1",
+          "on_unmatched": "i1"
+        },
+        {
+          "id": "la",
+          "type": "line",
+          "speaker": "tst.chr.a",
+          "text": "tst.str.slots_amiga",
+          "next": "e",
+          "effects": [
+            {
+              "op": "set_counter",
+              "counter": "tst.ctr.a",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "lo",
+          "type": "line",
+          "speaker": "tst.chr.a",
+          "text": "tst.str.slots_other",
+          "next": "e",
+          "effects": [
+            {
+              "op": "set_counter",
+              "counter": "tst.ctr.a",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
     }
   ]
 }

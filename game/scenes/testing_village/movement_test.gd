@@ -33,6 +33,11 @@ const REVIEW_TILES := [Vector2i(23, 13), Vector2i(28, 13), Vector2i(33, 13)]
 
 ## Save slot the menu uses. The sandbox has one slot in its own namespace (D-023).
 const SAVE_SLOT := "1"
+## Canonical saves (D-042, Matt 2026-12-07): three manual slots plus an autosave slot.
+const CANONICAL_SLOTS := ["1", "2", "3"]
+const AUTOSAVE_SLOT := "auto"
+## How close the player's feet must be to an object's cells to inspect it (pixels).
+const INSPECT_RANGE := 40.0
 
 ## Extra content roots, mainly for tests. Empty uses ContentRegistry.default_roots().
 var content_roots: PackedStringArray = []
@@ -79,6 +84,31 @@ var map_id := MAP_ID
 var map_node: Node2D
 var movement_tuning: Dictionary = {}
 var _exit_armed := false
+## Inspectable map objects (D-037): marker node at the object's base cell -> object entry.
+var map_objects: Array[Node2D] = []
+var object_of: Dictionary = {}
+## marker -> {node: Node2D or null, body: StaticBody2D or null, cells: Array[Vector2i], detail: tile id}
+var object_parts: Dictionary = {}
+## The object being inspected, or null.
+var inspecting: Node2D
+## Scene triggers (D-038): "<map>.<trigger>" -> false while a repeating trigger waits for its
+## conditions to fail before it can fire again.
+var _trigger_armed: Dictionary = {}
+var _last_cell := Vector2i(-1, -1)
+## Staging (D-039): actions run instantly (tests and captures) instead of animating.
+var staging_instant := false
+var staging := false
+var readable: ReadableView
+var fade: ColorRect
+## Manual save slots the menu offers and whether the autosave slot is written (D-042).
+## Canonical: three slots plus autosave; the sandbox keeps its single slot.
+var save_slots: PackedStringArray = [SAVE_SLOT]
+var autosave_enabled := false
+## "" (main menu), "save" or "load": the menu is listing slots.
+var _menu_mode := ""
+var _encounter_finished := false
+## The next trigger check counts as an arrival (after a load or reset).
+var _arrived_pending := false
 
 
 func _ready() -> void:
@@ -146,7 +176,19 @@ func _ready() -> void:
 	touch.menu_pressed.connect(open_menu)
 	touch.world_tapped.connect(_on_world_tapped)
 	ui.add_child(touch)
+	fade = ColorRect.new()
+	fade.name = "Fade"
+	fade.color = Color(0, 0, 0, 0)
+	fade.size = Vector2(640, 360)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(fade)
 	ui.add_child(panel)
+	readable = ReadableView.new()
+	readable.advanced.connect(func():
+		audio.play_sfx("sfx.ui.confirm")
+		readable.close()
+		_show(active.advance()))
+	ui.add_child(readable)
 	menu = PauseMenu.new()
 	menu.activated.connect(_on_menu)
 	var menu_layer := CanvasLayer.new()
@@ -169,7 +211,11 @@ func _ready() -> void:
 	hud.add_theme_color_override("font_outline_color", Color("#191d27"))
 	hud.add_theme_constant_override("outline_size", 2)
 	dbg.add_child(hud)
+	if state.save_namespace == "canonical":
+		save_slots = PackedStringArray(CANONICAL_SLOTS)
+		autosave_enabled = true
 	apply_settings()
+	run_triggers(true)
 
 
 ## Builds map `id` (T-11d content) with the player at spawn `spawn` (or the map's start) and
@@ -182,6 +228,12 @@ func _build_area(id: String, spawn: String) -> void:
 	npcs.clear()
 	cast_of.clear()
 	review_walkers.clear()
+	map_objects.clear()
+	object_of.clear()
+	object_parts.clear()
+	inspecting = null
+	_trigger_armed.clear()
+	_last_cell = Vector2i(-1, -1)
 	_exit_armed = false
 	map_id = id
 	builder = GridMapBuilder.new()
@@ -219,6 +271,7 @@ func _build_area(id: String, spawn: String) -> void:
 		cast_of[npc] = entry
 		if cdef.is_empty():
 			push_warning("%s not loaded; its spot stays silent." % entry["character"])
+	_build_objects()
 	refresh_placements()
 	if id == MAP_ID:
 		_place_review_sprites(movement)
@@ -239,6 +292,8 @@ func travel(to: String, spawn: String) -> bool:
 		return false
 	_build_area(to, spawn)
 	audio.play_sfx("sfx.ui.confirm")
+	autosave()
+	run_triggers(true)
 	return true
 
 
@@ -262,14 +317,35 @@ func exit_here() -> Dictionary:
 	return {}
 
 
+## The exit under the player's feet whose conditions fail and that has a `closed_dialogue`
+## (a known closed route, D-037), or {}.
+func closed_exit_here() -> Dictionary:
+	var c := builder.cell_of(player.position)
+	for e in map_def.get("exits", []):
+		var size: Array = e.get("size", [1, 1])
+		var r := Rect2i(Vector2i(int(e["cell"][0]), int(e["cell"][1])), Vector2i(int(size[0]), int(size[1])))
+		if r.has_point(c) and e.has("closed_dialogue") and not state.check(e.get("conditions")):
+			return e
+	return {}
+
+
+func _busy() -> bool:
+	return not player.controllable or panel.is_open() or menu.visible or guide_screen.visible \
+		or readable.visible or staging
+
+
 func _check_exits() -> void:
-	if not player.controllable or panel.is_open() or menu.visible or guide_screen.visible:
+	if _busy():
 		return
 	var e := exit_here()
-	if e.is_empty():
+	var closed := closed_exit_here() if e.is_empty() else {}
+	if e.is_empty() and closed.is_empty():
 		_exit_armed = true  # arriving on an exit cell does not bounce the player back
-	elif _exit_armed:
+	elif _exit_armed and not e.is_empty():
 		travel(str(e["to"]), str(e["spawn"]))
+	elif _exit_armed:
+		_exit_armed = false  # tell once per visit to the closed exit
+		start_interaction(str(closed["closed_dialogue"]), "", [player])
 
 
 ## Applies saved interface settings to the panel, touch controls and debug overlay.
@@ -289,12 +365,13 @@ func _process(delta: float) -> void:
 	saves.play_time_s += delta
 	_footsteps()
 	_check_exits()
+	_check_step_triggers()
 	var safe := ScreenMetrics.safe_view_rect()
 	if safe != touch.safe:
 		touch.safe = safe
 		touch.queue_redraw()
 	_sync_touch()
-	var in_range := nearest_in_range() != null
+	var in_range := nearest_in_range() != null or nearest_object() != null
 	if in_range != touch.talk_ready:
 		touch.talk_ready = in_range
 		touch.queue_redraw()
@@ -328,6 +405,13 @@ func _match_summary() -> String:
 ## Esc and F1 work even while the reply field has focus, so they are read before the GUI.
 ## The menu takes keys first while it is open.
 func _input(event: InputEvent) -> void:
+	if readable.visible and event is InputEventKey:
+		if event.pressed and event.physical_keycode == KEY_ESCAPE:
+			end_conversation()
+		else:
+			readable.handle_key(event)
+		get_viewport().set_input_as_handled()
+		return
 	if guide_screen.visible and (event is InputEventKey or event is InputEventMouseButton):
 		if guide_screen.handle_key(event):
 			get_viewport().set_input_as_handled()
@@ -423,30 +507,47 @@ func _set_notice(text: String, ms: int) -> void:
 	_notice_until = Time.get_ticks_msec() + ms
 
 
-## Opens a conversation with the nearest cast member in range, or closes the open one.
-## Returns the framing result ({} when nobody is in range). The panel opens only when both
-## frames fit above it (AC-ART-12) and the character has a dialogue that can start.
+## Opens a conversation with the nearest cast member in range (or inspects the nearest map
+## object, D-037), or closes the open one. Returns the framing result ({} when nothing is in
+## range). The panel opens only when both frames fit above it (AC-ART-12) and the character
+## or object has a dialogue or encounter that can start.
 func toggle_conversation() -> Dictionary:
-	if panel.is_open() or camera.is_holding():
+	if panel.is_open() or readable.visible or camera.is_holding():
 		end_conversation()
 		return {}
 	var nearest := nearest_in_range()
 	if nearest == null:
-		return {}
+		var obj := nearest_object()
+		if obj == null:
+			return {}
+		var oe: Dictionary = object_of[obj]
+		var r0 := start_interaction(str(oe.get("dialogue", "")), str(oe.get("encounter", "")), [player, obj])
+		if not r0.is_empty():
+			inspecting = obj
+		return r0
 	var entry: Dictionary = cast_of.get(nearest, {})
-	var dialogue_id := str(entry.get("dialogue", ""))
-	var encounter_id := str(entry.get("encounter", ""))
+	var r := start_interaction(str(entry.get("dialogue", "")), str(entry.get("encounter", "")), [player, nearest], nearest)
+	return r
+
+
+## Starts a dialogue (or, without one, an encounter) framed on `focus` (Node2D list). `npc`
+## turns to face the player. Used by talking, inspecting, closed exits and scene triggers.
+## Returns the framing result, or {} when neither can start.
+func start_interaction(dialogue_id: String, encounter_id: String, focus: Array, npc: PlayerController = null) -> Dictionary:
 	if not (runner.can_start(dialogue_id) or encounter_runner.can_start(encounter_id)):
 		return {}
-	var r := camera.begin_conversation([player, nearest])
+	var r := camera.begin_conversation(focus)
 	if not r["fits"]:
 		camera.end_conversation()
 		return r
 	player.controllable = false
 	player.step(Vector2.ZERO, 0.0)
-	player.face_toward(nearest.global_position)
-	nearest.face_toward(player.global_position)
-	talking_to = nearest
+	if focus.size() > 1:
+		player.face_toward((focus[1] as Node2D).global_position)
+	if npc != null:
+		npc.face_toward(player.global_position)
+		talking_to = npc
+	_encounter_finished = false
 	audio.play_sfx("sfx.ui.confirm")
 	if runner.can_start(dialogue_id):
 		active = runner
@@ -470,6 +571,17 @@ func _show(v: Dictionary) -> void:
 		active = runner
 		v = runner.resume()
 	_encounter_sounds()
+	if v.get("kind") == "stage":
+		panel.visible = false
+		staging = true
+		_play_stage.call_deferred(v.get("actions", []))
+		return
+	if v.get("kind") == "view":
+		panel.visible = false
+		readable.large_text = settings.get_flag("large_text")
+		readable.show_view(v)
+		_sync_touch()
+		return
 	if not panel.show_view(v):
 		end_conversation()
 
@@ -495,6 +607,7 @@ func _encounter_sounds() -> void:
 		audio.set_override(audio.context_cue("encounter"))
 	elif _enc_sounded and encounter_runner.outcome != "":
 		_enc_sounded = false
+		_encounter_finished = true
 		var result: Dictionary = {}
 		for oc in encounter_runner.enc.get("outcomes", []):
 			if oc.get("id") == encounter_runner.outcome:
@@ -515,7 +628,8 @@ func _footsteps() -> void:
 
 
 func _sync_touch() -> void:
-	touch.set_active(not panel.is_open() and not menu.visible and not guide_screen.visible and not camera.is_holding())
+	touch.set_active(not panel.is_open() and not menu.visible and not guide_screen.visible and not camera.is_holding()
+		and not readable.visible and not staging)
 
 
 ## The closest cast member within TALK_RANGE of the player, or null.
@@ -530,6 +644,10 @@ func nearest_in_range() -> PlayerController:
 
 ## Touch routing: menu first, then the dialogue panel, then the field controls.
 func route_touch(event: InputEvent) -> bool:
+	if readable.visible:
+		return readable.handle_touch(event)
+	if staging:
+		return true
 	if guide_screen.visible:
 		return guide_screen.handle_touch(event)
 	if menu.visible:
@@ -549,19 +667,49 @@ func _on_world_tapped(pos: Vector2) -> void:
 			else:
 				_set_notice("Acércate para hablar", 1500)
 			return
+	for o in map_objects:
+		if o.visible and Rect2(_object_rect(o)).has_point(world):
+			if o == nearest_object():
+				toggle_conversation()
+			else:
+				_set_notice("Acércate para mirar", 1500)
+			return
 
 
 func open_menu() -> void:
 	if menu.visible:
 		menu.close()
 		return
+	_menu_mode = ""
 	_refresh_menu()
 	menu.open()
 	_sync_touch()
 	audio.play_sfx("sfx.ui.confirm")
 
 
+## Label for a save slot row: its name and whether it holds a save.
+func _slot_label(slot: String) -> String:
+	var name := "Autoguardado" if slot == AUTOSAVE_SLOT else "Ranura %s" % slot
+	return name + ("" if saves.has_slot(slot) else " (vacía)")
+
+
 func _refresh_menu() -> void:
+	if _menu_mode != "":
+		menu.items = []
+		menu.labels = {}
+		var slots: Array = Array(save_slots)
+		if _menu_mode == "load" and autosave_enabled:
+			slots.append(AUTOSAVE_SLOT)
+		for slot in slots:
+			var row := "%s_%s" % [_menu_mode, slot]
+			menu.items.append(row)
+			menu.labels[row] = _slot_label(slot)
+		menu.items.append("back")
+		menu.labels["back"] = "Volver"
+		menu.info = "Guardar partida" if _menu_mode == "save" else "Cargar partida"
+		menu.queue_redraw()
+		return
+	menu.items = PauseMenu.ITEMS.duplicate()
 	var yes := func(k: String) -> String: return "sí" if settings.get_flag(k) else "no"
 	menu.labels = {
 		"hints": "Pistas: %s" % yes.call("hints"),
@@ -584,7 +732,23 @@ func _refresh_menu() -> void:
 
 func _on_menu(id: String) -> void:
 	audio.play_sfx("sfx.ui.confirm")
+	if id.begins_with("save_") or id.begins_with("load_"):
+		var slot := id.substr(5)
+		if id.begins_with("save_"):
+			_set_notice("Partida guardada" if save_game(slot) else "No se pudo guardar", 2000)
+		elif saves.has_slot(slot):
+			_set_notice("Partida cargada" if load_game(slot) else "No se pudo cargar", 2000)
+		else:
+			return
+		_menu_mode = ""
+		menu.close()
+		return
 	match id:
+		"back":
+			_menu_mode = ""
+			menu.selected = 0
+			_refresh_menu()
+			return
 		"hints", "large_text", "touch_controls", "debug":
 			settings.set_flag(id, not settings.get_flag(id))
 			apply_settings()
@@ -597,10 +761,20 @@ func _on_menu(id: String) -> void:
 			open_guide()
 			return
 		"save":
+			if save_slots.size() > 1:
+				_menu_mode = "save"
+				menu.selected = 0
+				_refresh_menu()
+				return
 			_set_notice("Partida guardada" if save_game() else "No se pudo guardar", 2000)
 			menu.close()
 			return
 		"load":
+			if save_slots.size() > 1 or autosave_enabled:
+				_menu_mode = "load"
+				menu.selected = 0
+				_refresh_menu()
+				return
 			if saves.has_slot(SAVE_SLOT):
 				_set_notice("Partida cargada" if load_game() else "No se pudo cargar", 2000)
 				menu.close()
@@ -617,6 +791,7 @@ func _on_menu(id: String) -> void:
 			menu.close()
 			return
 		"close":
+			_menu_mode = ""
 			menu.close()
 			return
 	_refresh_menu()
@@ -626,6 +801,8 @@ func _on_menu(id: String) -> void:
 ## cannot be talked to and do not block). Runs after conversations, loads and resets.
 ## After a reset: back to the village (if elsewhere) with placements re-checked.
 func _go_home() -> void:
+	_arrived_pending = true
+	run_triggers.call_deferred(false)
 	if map_id != MAP_ID:
 		_build_area(MAP_ID, "")
 	else:
@@ -637,6 +814,233 @@ func refresh_placements() -> void:
 		var on := state.check(cast_of[n].get("conditions"))
 		n.visible = on
 		n.collision_layer = 2 if on else 0
+	for o in map_objects:
+		var on := state.check(object_of[o].get("conditions"))
+		o.visible = on
+		var parts: Dictionary = object_parts[o]
+		if parts["node"] != null:
+			(parts["node"] as Node2D).visible = on
+			if parts["node"] is CollisionObject2D:
+				(parts["node"] as CollisionObject2D).collision_layer = 1 if on else 0
+		if parts["body"] != null:
+			(parts["body"] as StaticBody2D).collision_layer = 1 if on else 0
+		if parts["detail"] != "":
+			var c: Vector2i = parts["cells"][0]
+			if on:
+				builder.ground_detail.set_cell(c, PackTileset.SOURCE, builder.tileset.tile_coords(parts["detail"]))
+			else:
+				builder.ground_detail.erase_cell(c)
+
+
+# --- Map objects (D-037) ----------------------------------------------------------------
+
+## Builds the map's inspectable objects: a marker at the base cell, the optional tile and a
+## solid body over the object's cells.
+func _build_objects() -> void:
+	for entry in map_def.get("objects", []):
+		var cell := Vector2i(int(entry["cell"][0]), int(entry["cell"][1]))
+		var size: Array = entry.get("size", [1, 1])
+		var cells: Array[Vector2i] = []
+		for y in int(size[1]):
+			for x in int(size[0]):
+				cells.append(cell + Vector2i(x, y))
+		var marker := Node2D.new()
+		marker.name = "Object_%s" % entry["id"]
+		marker.position = Vector2(cell.x * GridMapBuilder.TILE + int(size[0]) * GridMapBuilder.TILE / 2.0,
+			(cell.y + int(size[1])) * GridMapBuilder.TILE - 6)
+		map_node.add_child(marker)
+		var parts := {"node": null, "body": null, "cells": cells, "detail": ""}
+		var tile := str(entry.get("tile", ""))
+		if tile != "" and builder.tileset != null and builder.tileset.tiles.has(tile):
+			if str(builder.tileset.tiles[tile].get("layer", "")) == "ground_detail":
+				parts["detail"] = tile
+			else:
+				parts["node"] = builder.place_tile(tile, Vector2i(cell.x, cell.y + int(size[1]) - 1))
+		if bool(entry.get("solid", false)):
+			var body := StaticBody2D.new()
+			body.name = "Solid"
+			body.collision_layer = 1
+			body.collision_mask = 0
+			var cs := CollisionShape2D.new()
+			var rs := RectangleShape2D.new()
+			rs.size = Vector2(int(size[0]), int(size[1])) * GridMapBuilder.TILE
+			cs.shape = rs
+			body.position = Vector2(cell * GridMapBuilder.TILE) + rs.size / 2.0
+			body.add_child(cs)
+			map_node.add_child(body)
+			parts["body"] = body
+		map_objects.append(marker)
+		object_of[marker] = entry
+		object_parts[marker] = parts
+
+
+## Pixel rectangle covered by an object's cells.
+func _object_rect(o: Node2D) -> Rect2i:
+	var entry: Dictionary = object_of[o]
+	var size: Array = entry.get("size", [1, 1])
+	return Rect2i(Vector2i(int(entry["cell"][0]), int(entry["cell"][1])) * GridMapBuilder.TILE,
+		Vector2i(int(size[0]), int(size[1])) * GridMapBuilder.TILE)
+
+
+## The closest present object (with a dialogue or encounter) whose cells are within
+## INSPECT_RANGE of the player's feet, or null. Characters in range take precedence.
+func nearest_object() -> Node2D:
+	var best: Node2D = null
+	var best_d := INF
+	for o in map_objects:
+		var entry: Dictionary = object_of[o]
+		if not o.visible or not (entry.has("dialogue") or entry.has("encounter")):
+			continue
+		var r := Rect2(_object_rect(o))
+		var p := player.position
+		var q := Vector2(clampf(p.x, r.position.x, r.end.x), clampf(p.y, r.position.y, r.end.y))
+		var d := p.distance_to(q)
+		if d <= INSPECT_RANGE and d < best_d:
+			best = o
+			best_d = d
+	return best
+
+
+# --- Scene triggers (D-038) -------------------------------------------------------------
+
+func _trigger_key(t: Dictionary) -> String:
+	return "%s.%s" % [map_id, t.get("id", "")]
+
+
+## True when trigger `t` may fire now: conditions hold, a `once` trigger has not started
+## before, a repeating one has seen its conditions fail since it last fired, and its
+## dialogue or encounter can start.
+func trigger_ready(t: Dictionary) -> bool:
+	var key := _trigger_key(t)
+	var holds := state.check(t.get("conditions"))
+	if not holds:
+		_trigger_armed.erase(key)
+		return false
+	if bool(t.get("once", true)) and state.grants.has(key):
+		return false
+	if _trigger_armed.get(key, true) == false:
+		return false
+	return runner.can_start(str(t.get("dialogue", ""))) or encounter_runner.can_start(str(t.get("encounter", "")))
+
+
+## Starts trigger `t`. A `once` trigger is recorded as started in the state's grants (saved),
+## so it never plays again, even if the player leaves the scene early.
+func fire_trigger(t: Dictionary) -> bool:
+	var key := _trigger_key(t)
+	var r := start_interaction(str(t.get("dialogue", "")), str(t.get("encounter", "")), [player])
+	if not r.get("fits", false):
+		return false
+	if bool(t.get("once", true)):
+		state.grants[key] = true
+	else:
+		_trigger_armed[key] = false
+	return true
+
+
+## Plays the first ready trigger: `enter` ones only on arrival, then `ready` ones. Returns
+## true when one started. Nothing starts while the player is busy.
+func run_triggers(arrived: bool) -> bool:
+	if panel == null or _busy() or camera.is_holding():
+		return false
+	if _arrived_pending:
+		arrived = true
+		_arrived_pending = false
+	for kind in (["enter", "ready"] if arrived else ["ready"]):
+		for t in map_def.get("triggers", []):
+			if str(t.get("on", "")) == kind and trigger_ready(t):
+				return fire_trigger(t)
+	return false
+
+
+## `step` triggers fire when the player walks into their cells.
+func _check_step_triggers() -> void:
+	if _busy():
+		return
+	var c := builder.cell_of(player.position)
+	if c == _last_cell:
+		return
+	_last_cell = c
+	for t in map_def.get("triggers", []):
+		if str(t.get("on", "")) != "step":
+			continue
+		var size: Array = t.get("size", [1, 1])
+		var r := Rect2i(Vector2i(int(t["cell"][0]), int(t["cell"][1])), Vector2i(int(size[0]), int(size[1])))
+		if r.has_point(c) and trigger_ready(t):
+			fire_trigger(t)
+			return
+
+
+# --- Staging (D-039) --------------------------------------------------------------------
+
+## The node a staging action moves: the player or a character placement on this map.
+func stage_actor(who: String) -> PlayerController:
+	if who == "player":
+		return player
+	for n in npcs:
+		if str(cast_of[n].get("id", "")) == who:
+			return n
+	return null
+
+
+## Plays staging actions in order, then continues the dialogue. With staging_instant every
+## action jumps to its end state (tests).
+func _play_stage(actions: Array) -> void:
+	staging = true
+	_sync_touch()
+	for a in actions:
+		if not staging:
+			return  # the conversation ended meanwhile
+		await _stage_action(a)
+	if not staging:
+		return
+	staging = false
+	if runner.view.get("kind") == "stage":
+		_show(runner.resume())
+
+
+func _stage_action(a: Dictionary) -> void:
+	var what := str(a.get("do", ""))
+	var actor: PlayerController = null
+	if a.has("who"):
+		actor = stage_actor(str(a["who"]))
+		if actor == null:
+			push_warning("W_STAGE_WHO %s" % a["who"])
+			return
+	match what:
+		"face":
+			actor.facing = str(a.get("facing", "down"))
+			actor.step(Vector2.ZERO, 0.0)
+		"place":
+			actor.position = GridMapBuilder.feet_of(Vector2i(int(a["to"][0]), int(a["to"][1])))
+			actor.step(Vector2.ZERO, 0.0)
+		"move":
+			var goal := GridMapBuilder.feet_of(Vector2i(int(a["to"][0]), int(a["to"][1])))
+			var corner := Vector2(goal.x, actor.position.y)
+			for leg in [corner, goal]:
+				var d: Vector2 = leg - actor.position
+				if d.length() < 0.5:
+					continue
+				actor.facing = ("right" if d.x > 0 else "left") if absf(d.x) > absf(d.y) else ("down" if d.y > 0 else "up")
+				actor.step(Vector2.ZERO, 0.0)
+				if staging_instant:
+					actor.position = leg
+				else:
+					var tw := create_tween()
+					tw.tween_property(actor, "position", leg, d.length() / maxf(actor.walk_speed, 1.0))
+					await tw.finished
+			actor.step(Vector2.ZERO, 0.0)
+		"fade":
+			var target := 1.0 if str(a.get("color", "black")) == "black" else 0.0
+			var secs := float(a.get("seconds", 0.5))
+			if staging_instant or secs <= 0.0:
+				fade.color.a = target
+			else:
+				var tw := create_tween()
+				tw.tween_property(fade, "color:a", target, secs)
+				await tw.finished
+		"wait":
+			if not staging_instant:
+				await get_tree().create_timer(float(a.get("seconds", 0.0))).timeout
 
 
 ## Opens the Field Guide screen (menu row, or G on desktop).
@@ -649,20 +1053,29 @@ func open_guide() -> void:
 	audio.play_sfx("sfx.ui.confirm")
 
 
-## Saves the village state and where the player stands to the sandbox slot.
-func save_game() -> bool:
+## Writes the autosave slot (D-042) when autosave is on: after an area change and after an
+## encounter ends. Never while a conversation or scene is running.
+func autosave() -> bool:
+	if not autosave_enabled or panel == null or panel.is_open() or readable.visible or staging:
+		return false
+	return save_game(AUTOSAVE_SLOT)
+
+
+## Saves the state and where the player stands to `slot` (the sandbox slot by default).
+func save_game(slot: String = SAVE_SLOT) -> bool:
 	saves.location = {"area": map_id, "x": roundi(player.position.x), "y": roundi(player.position.y),
 		"facing": player.facing}
-	var ok := saves.save(SAVE_SLOT)
+	var ok := saves.save(slot)
 	if not ok:
 		push_warning("save: %s" % ", ".join(saves.errors))
 	return ok
 
 
-## Loads the sandbox slot: state, then the saved map and the player's spot on it.
-func load_game() -> bool:
+## Loads `slot` (the sandbox slot by default): state, then the saved map and the player's spot on it.
+func load_game(slot: String = SAVE_SLOT) -> bool:
 	end_conversation()
-	if not saves.load_slot(SAVE_SLOT):
+	_arrived_pending = true
+	if not saves.load_slot(slot):
 		push_warning("load: %s" % ", ".join(saves.errors))
 		return false
 	if not saves.warnings.is_empty():
@@ -701,11 +1114,15 @@ func end_conversation() -> void:
 		encounter_runner.abort()
 	if runner.is_active():
 		runner.abort()
-	if panel.is_open():
+	if panel.is_open() or readable.visible:
 		audio.play_sfx("sfx.ui.cancel")
 	_enc_sounded = false
 	audio.set_override("")
 	panel.close()
+	readable.close()
+	staging = false
+	fade.color.a = 0.0
+	inspecting = null
 	refresh_placements()
 	camera.end_conversation()
 	player.controllable = true
@@ -715,7 +1132,13 @@ func end_conversation() -> void:
 		talking_to.facing = entry.get("facing", "down")
 		talking_to.step(Vector2.ZERO, 0.0)
 		talking_to = null
-	take_pending_travel()
+	var finished := _encounter_finished
+	_encounter_finished = false
+	if not take_pending_travel():
+		if finished:
+			autosave()
+		# After the current handler (load, reset) settles, scenes that are now ready may start.
+		run_triggers.call_deferred(false)
 
 
 ## Creature sprites that no loaded character uses, sorted by ID (spoiler-safe: IDs only).

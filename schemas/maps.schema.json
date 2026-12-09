@@ -158,6 +158,10 @@
                   "type": "boolean",
                   "default": false,
                   "description": "On the main path: its conditions follow the critical-path rules (spec section 5.2)."
+                },
+                "closed_dialogue": {
+                  "description": "Dialogue played when the player steps on this exit while its conditions fail (a known closed route). Without one the exit does nothing.",
+                  "$ref": "common.schema.json#/$defs/id"
                 }
               }
             }
@@ -172,6 +176,171 @@
             ],
             "default": "waking",
             "description": "Exits connect maps of the same realm; sleep and wake effects cross realms."
+          },
+          "objects": {
+            "description": "Inspectable things on the map (D-037): talking to them plays a dialogue or starts an encounter. Optional tile drawn while present.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "cell"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "cell": {
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "size": {
+                  "description": "[columns, rows] covered from `cell`. Default [1, 1].",
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "tile": {
+                  "description": "Tile of the map's tileset drawn at `cell` while the object is present.",
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "solid": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Blocks movement while present."
+                },
+                "dialogue": {
+                  "description": "Dialogue played when the player inspects this object.",
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "encounter": {
+                  "description": "Encounter started when the player inspects this object.",
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "conditions": {
+                  "description": "The object is present only while this holds.",
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              },
+              "not": {
+                "required": [
+                  "dialogue",
+                  "encounter"
+                ]
+              }
+            }
+          },
+          "triggers": {
+            "description": "Scenes that start by themselves (D-038): `enter` when the player arrives on the map, `ready` whenever the player is free on the map, `step` when the player walks into `cell`/`size`. Each plays a dialogue or starts an encounter while `conditions` hold; `once` triggers never play again after they start.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "on": {
+                  "enum": [
+                    "enter",
+                    "ready",
+                    "step"
+                  ]
+                },
+                "cell": {
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "size": {
+                  "description": "[columns, rows] covered from `cell` for `step`. Default [1, 1].",
+                  "$ref": "common.schema.json#/$defs/grid_cell"
+                },
+                "dialogue": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "encounter": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "conditions": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "once": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "dialogue"
+                  ]
+                },
+                {
+                  "required": [
+                    "encounter"
+                  ]
+                }
+              ],
+              "if": {
+                "properties": {
+                  "on": {
+                    "const": "step"
+                  }
+                },
+                "required": [
+                  "on"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cell"
+                ]
+              }
+            }
+          },
+          "tiles": {
+            "description": "Authored tiles from the map's tileset (D-041), drawn on the tile's own layer: ground tiles replace the painted terrain, ground_detail tiles are decals, objects tiles are y-sorted props with their tileset collision, overhead tiles cover characters.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "tile",
+                "cells"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "tile": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "cells": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/grid_cell"
+                  }
+                },
+                "solid": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Ground tiles only: the cells block movement."
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              }
+            }
+          },
+          "auto_decals": {
+            "type": "boolean",
+            "default": true,
+            "description": "Scatter the tileset's decals over open grass and paths. Off for hand-dressed maps."
           }
         }
       }

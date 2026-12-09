@@ -74,7 +74,9 @@
                     "encounter",
                     "jump",
                     "call",
-                    "end"
+                    "end",
+                    "stage",
+                    "view"
                   ]
                 }
               },
@@ -265,6 +267,17 @@
                             },
                             "effects": {
                               "$ref": "common.schema.json#/$defs/effects"
+                            },
+                            "slots": {
+                              "description": "Slot values this answer needs (D-040): slot name -> value ID from the intent's formulations. The answer is taken only when the matched surface used those values.",
+                              "type": "object",
+                              "propertyNames": {
+                                "pattern": "^[a-z0-9_]+$"
+                              },
+                              "additionalProperties": {
+                                "$ref": "common.schema.json#/$defs/local_id"
+                              },
+                              "minProperties": 1
                             }
                           }
                         },
@@ -520,6 +533,152 @@
                       },
                       "tags": {
                         "$ref": "common.schema.json#/$defs/tags"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "stage"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "actions",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "stage"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "actions": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "do"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "do": {
+                              "enum": [
+                                "face",
+                                "move",
+                                "place",
+                                "fade",
+                                "wait"
+                              ]
+                            },
+                            "who": {
+                              "description": "`player` or the local ID of a character placement on the current map.",
+                              "type": "string",
+                              "pattern": "^[a-z0-9_]+$",
+                              "maxLength": 64
+                            },
+                            "facing": {
+                              "enum": [
+                                "up",
+                                "down",
+                                "left",
+                                "right"
+                              ]
+                            },
+                            "to": {
+                              "$ref": "common.schema.json#/$defs/grid_cell"
+                            },
+                            "color": {
+                              "enum": [
+                                "black",
+                                "clear"
+                              ]
+                            },
+                            "seconds": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 10
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "view"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "next"
+                    ],
+                    "additionalProperties": false,
+                    "anyOf": [
+                      {
+                        "required": [
+                          "image"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "text"
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "type": {
+                        "const": "view"
+                      },
+                      "id": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "effects": {
+                        "$ref": "common.schema.json#/$defs/effects"
+                      },
+                      "tags": {
+                        "$ref": "common.schema.json#/$defs/tags"
+                      },
+                      "next": {
+                        "$ref": "common.schema.json#/$defs/local_id"
+                      },
+                      "image": {
+                        "description": "Full-screen illustration.",
+                        "$ref": "common.schema.json#/$defs/asset_path"
+                      },
+                      "title": {
+                        "$ref": "common.schema.json#/$defs/text_key"
+                      },
+                      "text": {
+                        "description": "Readable text (a document, sign or note). The player can switch to the English scaffold of the same key.",
+                        "$ref": "common.schema.json#/$defs/text_key"
                       }
                     }
                   }

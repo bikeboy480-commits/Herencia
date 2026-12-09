@@ -21,6 +21,7 @@ DEF_TYPE_LABELS = {
     "quest": "quests", "sprite": "sprites", "tileset": "tilesets", "map": "maps",
     "region": "regions", "location": "locations", "inhabitant": "inhabitants", "specimen": "specimens",
     "discovery": "discoveries", "stage": "curriculum_stages", "competency": "competencies",
+    "checkpoint": "checkpoints",
 }
 
 WORLD_GROUPS = (("regions", "region"), ("locations", "location"), ("inhabitants", "inhabitant"),
@@ -306,6 +307,9 @@ class Validator:
                 self._define("stage", it.get("id"), pack, f, pointer("stages", i), it)
             for i, it in items("competencies"):
                 self._define("competency", it.get("id"), pack, f, pointer("competencies", i), it)
+        elif k == "checkpoints":
+            for i, it in items("checkpoints"):
+                self._define("checkpoint", it.get("id"), pack, f, pointer("checkpoints", i), it)
         elif k == "characters":
             for i, it in items("characters"):
                 self._define("character", it.get("id"), pack, f, pointer("characters", i), it)
@@ -571,18 +575,33 @@ class Validator:
                         self.warn("W_MAP_TREE_CROWN", ctx, f"{base}/terrain/{r}",
                                   "tree at column {c} has its crown outside the map", c=c)
 
+            def in_bounds(cell):
+                x, y = cell
+                return y < len(rows) and x < len(rows[y])
+
+            # Cells blocked by authored tiles (D-041): solid ground tiles and object tiles with collision.
+            blocked = self._map_tiles(m, ctx, base, in_bounds)
+
             def cell_ok(cell, ptr, need_walkable=True):
                 x, y = cell
-                if y >= len(rows) or x >= len(rows[y]):
+                if not in_bounds(cell):
                     self.err("E_MAP_BOUNDS", ctx, ptr, "cell is outside the map")
                     return False
-                if need_walkable and rows[y][x] not in walkable:
+                if need_walkable and (rows[y][x] not in walkable or (x, y) in blocked):
                     self.err("E_MAP_BLOCKED", ctx, ptr, "cell is not walkable")
                     return False
                 return True
 
+            def rect_ok(cell, size, ptr, need_walkable=False):
+                w, h = size or [1, 1]
+                if w < 1 or h < 1:
+                    self.err("E_MAP_BOUNDS", ctx, ptr + "/size", "size must be at least 1x1")
+                    return False
+                return (cell_ok(cell, ptr + "/cell", need_walkable)
+                        and cell_ok([cell[0] + w - 1, cell[1] + h - 1], ptr + "/size", need_walkable))
+
             seen, occupied = set(), {}
-            for group in ("spawns", "placements", "exits"):
+            for group in ("spawns", "placements", "exits", "objects", "triggers"):
                 for j, it in enumerate(m.get(group, [])):
                     if it["id"] in seen:
                         self.err("E_LOCAL_DUPLICATE", ctx, f"{base}/{group}/{j}/id",
@@ -609,17 +628,51 @@ class Validator:
                         self.err("E_MAP_OVERLAP", ctx, pp + "/cell", "cell is already used by {loc}",
                                  loc=Local(occupied[key]["id"]))
                     occupied.setdefault(key, p)
+            for j, o in enumerate(m.get("objects", [])):
+                op = f"{base}/objects/{j}"
+                if "dialogue" in o:
+                    self.ref(("dialogue",), o["dialogue"], ctx, op + "/dialogue")
+                if "encounter" in o:
+                    self.ref(("encounter",), o["encounter"], ctx, op + "/encounter")
+                if "conditions" in o:
+                    self.condition(o["conditions"], ctx, op + "/conditions")
+                if "tile" in o:
+                    self._map_tile_ref(m, o["tile"], ctx, op + "/tile")
+                if not ("dialogue" in o or "encounter" in o or "tile" in o):
+                    self.warn("W_MAP_OBJECT_EMPTY", ctx, op, "object has no dialogue, encounter or tile")
+                if rect_ok(o["cell"], o.get("size"), op) and o.get("solid"):
+                    w, h = o.get("size", [1, 1])
+                    for yy in range(o["cell"][1], o["cell"][1] + h):
+                        for xx in range(o["cell"][0], o["cell"][0] + w):
+                            if (xx, yy) in occupied and "conditions" not in o:
+                                self.err("E_MAP_OVERLAP", ctx, op + "/cell", "solid object covers placement {loc}",
+                                         loc=Local(occupied[(xx, yy)]["id"]))
+            for j, t in enumerate(m.get("triggers", [])):
+                tp = f"{base}/triggers/{j}"
+                if "dialogue" in t:
+                    self.ref(("dialogue",), t["dialogue"], ctx, tp + "/dialogue")
+                if "encounter" in t:
+                    self.ref(("encounter",), t["encounter"], ctx, tp + "/encounter")
+                if "conditions" in t:
+                    self.condition(t["conditions"], ctx, tp + "/conditions")
+                if "cell" in t:
+                    if t["on"] != "step":
+                        self.warn("W_TRIGGER_CELL", ctx, tp + "/cell", "cell is only used by step triggers")
+                    rect_ok(t["cell"], t.get("size"), tp)
+                if t["on"] == "ready" and not t.get("once", True) and "conditions" not in t:
+                    self.err("E_TRIGGER_LOOP", ctx, tp, "a repeating ready trigger needs conditions")
             for j, s in enumerate(m["spawns"]):
                 if tuple(s["cell"]) in occupied:
                     self.warn("W_MAP_SPAWN_OCCUPIED", ctx, f"{base}/spawns/{j}/cell",
                               "spawn shares a cell with placement {loc}", loc=Local(occupied[tuple(s["cell"])]["id"]))
             for j, e in enumerate(m.get("exits", [])):
                 ep = f"{base}/exits/{j}"
-                w, h = e.get("size", [1, 1])
-                if w < 1 or h < 1:
-                    self.err("E_MAP_BOUNDS", ctx, ep + "/size", "exit size must be at least 1x1")
-                cell_ok(e["cell"], ep + "/cell", need_walkable=False)
-                cell_ok([e["cell"][0] + max(w, 1) - 1, e["cell"][1] + max(h, 1) - 1], ep + "/size", need_walkable=False)
+                if rect_ok(e["cell"], e.get("size"), ep):
+                    ecells = [(x, y) for x in range(e["cell"][0], e["cell"][0] + e.get("size", [1, 1])[0])
+                              for y in range(e["cell"][1], e["cell"][1] + e.get("size", [1, 1])[1])]
+                    if not any(rows[y][x] in walkable and (x, y) not in blocked for x, y in ecells):
+                        self.warn("W_MAP_EXIT_BLOCKED", ctx, ep + "/cell",
+                                  "no cell of this exit is walkable, so the player can never take it")
                 self.ref(("map",), e["to"], ctx, ep + "/to")
                 self.local("map_spawn", e["to"], e["spawn"], ctx, ep + "/spawn")
                 self.realm_checks.append((e["to"], None, m["id"], ctx, ep + "/to"))
@@ -627,6 +680,47 @@ class Validator:
                     self.condition(e["conditions"], ctx, ep + "/conditions")
                     if e.get("critical"):
                         self.critical(e["conditions"], ctx, ep + "/conditions")
+                if "closed_dialogue" in e:
+                    self.ref(("dialogue",), e["closed_dialogue"], ctx, ep + "/closed_dialogue")
+                    if "conditions" not in e:
+                        self.warn("W_EXIT_NEVER_CLOSED", ctx, ep + "/closed_dialogue",
+                                  "exit has no conditions, so it is never closed")
+
+    def _tileset_tiles(self, m):
+        ts = self.defs.get(m.get("tileset", ""))
+        if ts is None or ts.type != "tileset":
+            return None
+        return {t.get("id"): t for t in ts.data.get("tiles", []) if isinstance(t, dict)}
+
+    def _map_tile_ref(self, m, tile_id, ctx, ptr):
+        tiles = self._tileset_tiles(m)
+        if "tileset" not in m:
+            self.err("E_MAP_TILESET", ctx, ptr, "tiles need a map tileset")
+        elif tiles is not None and tile_id not in tiles:
+            self.err("E_LOCAL_MISSING", ctx, ptr, "tile {loc} is not defined in {id}", loc=Local(tile_id),
+                     id=Id(m["tileset"]))
+        return (tiles or {}).get(tile_id)
+
+    def _map_tiles(self, m, ctx, base, in_bounds):
+        blocked = set()
+        for j, t in enumerate(m.get("tiles", [])):
+            tp = f"{base}/tiles/{j}"
+            tdef = self._map_tile_ref(m, t["tile"], ctx, tp + "/tile")
+            layer = tdef.get("layer") if tdef else None
+            if t.get("solid") and tdef and layer != "ground":
+                self.err("E_MAP_TILE_SOLID", ctx, tp + "/solid", "only ground tiles can be solid; {layer} tiles use their tileset collision",
+                         layer=layer)
+            w, h = (tdef or {}).get("size", [1, 1])
+            for k, cell in enumerate(t["cells"]):
+                if not in_bounds(cell):
+                    self.err("E_MAP_BOUNDS", ctx, f"{tp}/cells/{k}", "cell is outside the map")
+                    continue
+                if t.get("solid") and layer == "ground":
+                    blocked.add(tuple(cell))
+                if layer == "objects" and tdef.get("collision"):
+                    for xx in range(cell[0], cell[0] + w):
+                        blocked.add((xx, cell[1]))
+        return blocked
 
     def _walk_dialogue(self, pack, f, d):
         for i, dlg in enumerate(d["dialogues"]):
@@ -674,6 +768,8 @@ class Validator:
                     for k, a in enumerate(n["accept"]):
                         ap = f"{np}/accept/{k}"
                         self.ref(("intent",), a["intent"], ctx, ap + "/intent")
+                        if "slots" in a:
+                            self._accept_slots(a["intent"], a["slots"], ctx, ap + "/slots")
                         if "conditions" in a:
                             self.condition(a["conditions"], ctx, ap + "/conditions")
                         self.effects(a.get("effects"), ctx, ap + "/effects")
@@ -688,6 +784,11 @@ class Validator:
                     targets.append((n["else"], np + "/else"))
                 elif t == "encounter":
                     self.ref(("encounter",), n["encounter"], ctx, np + "/encounter")
+                elif t == "stage":
+                    self._stage_actions(n["actions"], ctx, np + "/actions")
+                elif t == "view":
+                    self.asset(n.get("image"), ctx, np + "/image")
+                    self.text(n.get("title"), ctx, np + "/title")
                 elif t == "jump":
                     self.ref(("dialogue",), n["dialogue"], ctx, np + "/dialogue")
                 elif t == "call":
@@ -710,6 +811,65 @@ class Validator:
             exits = [n for n in dlg["nodes"] if n["id"] in reach and n["type"] in ("end", "jump")]
             if not exits:
                 self.warn("W_NO_EXIT", ctx, base, "no end or jump node is reachable from start")
+
+    STAGE_NEEDS = {"face": ("who", "facing"), "move": ("who", "to"), "place": ("who", "to"),
+                   "fade": ("color",), "wait": ("seconds",)}
+
+    def _stage_actions(self, actions, ctx, ptr):
+        """Staging actions (D-039): each `do` needs its own fields and no others."""
+        for k, a in enumerate(actions):
+            need = self.STAGE_NEEDS[a["do"]]
+            for key in need:
+                if key not in a:
+                    self.err("E_STAGE_ACTION", ctx, f"{ptr}/{k}", "{do} needs {key}", do=a["do"], key=key)
+            for key in a:
+                if key != "do" and key not in need and not (a["do"] == "fade" and key == "seconds"):
+                    self.warn("W_STAGE_FIELD", ctx, f"{ptr}/{k}/{key}", "{key} is ignored by {do}", key=key, do=a["do"])
+
+    def _accept_slots(self, intent_id, wanted, ctx, ptr):
+        """Answer routing by slot value (D-040): every named value must exist in the intent's formulations."""
+        it = self.defs.get(intent_id)
+        if it is None or it.type != "intent":
+            return
+        have = defaultdict(set)
+        for fm in it.data.get("formulations", []):
+            for sl in fm.get("slots", []):
+                for v in sl.get("values", []):
+                    if "value" in v:
+                        have[sl["name"]].add(v["value"])
+        for name, value in wanted.items():
+            if value not in have.get(name, set()):
+                self.err("E_SLOT_VALUE", ctx, f"{ptr}/{name}", "slot {loc} has no value {value} in {id}",
+                         loc=Local(name), value=Local(value), id=Id(intent_id))
+
+    def _walk_checkpoints(self, pack, f, d):
+        """Stage checkpoints (D-043): every reference must resolve; reachability is tools/reachability.py."""
+        for i, cp in enumerate(d["checkpoints"]):
+            base = pointer("checkpoints", i)
+            ctx = Ctx(pack, f, cp["id"])
+            st = cp.get("state", {})
+            for fid in st.get("flags", {}):
+                self.ref(("flag",), fid, ctx, f"{base}/state/flags/{fid}")
+            for cid in st.get("counters", {}):
+                self.ref(("counter",), cid, ctx, f"{base}/state/counters/{cid}")
+            for qid, q in st.get("quests", {}).items():
+                self.ref(("quest",), qid, ctx, f"{base}/state/quests/{qid}")
+                if "stage" in q:
+                    self.local("quest_stage", qid, q["stage"], ctx, f"{base}/state/quests/{qid}/stage")
+            for eid, oc in st.get("encounter_outcomes", {}).items():
+                self.ref(("encounter",), eid, ctx, f"{base}/state/encounter_outcomes/{eid}")
+                self.local("enc_outcome", eid, oc, ctx, f"{base}/state/encounter_outcomes/{eid}")
+            for cid in st.get("relationships", {}):
+                self.ref(("character",), cid, ctx, f"{base}/state/relationships/{cid}")
+            self.destination(cp["start"], ctx, base + "/start")
+            if "return_to" in cp:
+                self.destination(cp["return_to"], ctx, base + "/return_to")
+            for j, t in enumerate(cp["reach"]):
+                tp = f"{base}/reach/{j}"
+                self.ref(("map",), t["map"], ctx, tp + "/map")
+                for key, kind in (("spawn", "map_spawn"), ("placement", "map_placement"), ("object", "map_object")):
+                    if key in t:
+                        self.local(kind, t["map"], t[key], ctx, f"{tp}/{key}")
 
     def _walk_encounters(self, pack, f, d):
         for i, enc in enumerate(d["encounters"]):
@@ -1059,6 +1219,9 @@ class Validator:
                     if declared.count(name) > 1 and declared.index(name) != k:
                         self.err("E_SLOT", fctx, f"{fp}/slots/{k}", "slot {loc} is declared twice", loc=Local(name))
                 for k, s in enumerate(fm.get("slots", [])):
+                    vids = [v["value"] for v in s["values"] if "value" in v]
+                    for vid in sorted({x for x in vids if vids.count(x) > 1}):
+                        self.err("E_SLOT", fctx, f"{fp}/slots/{k}", "value {loc} is listed twice", loc=Local(vid))
                     for m, v in enumerate(s["values"]):
                         for n, u in enumerate(v.get("lexicon", [])):
                             self.ref(("unit",), u, fctx, f"{fp}/slots/{k}/values/{m}/lexicon/{n}")
@@ -1103,6 +1266,9 @@ class Validator:
             elif kind == "map_spawn" and target.type == "map":
                 names = {s.get("id") for s in data.get("spawns", [])}
                 what = "spawn"
+            elif kind in ("map_placement", "map_object") and target.type == "map":
+                names = {p.get("id") for p in data.get("placements" if kind == "map_placement" else "objects", [])}
+                what = "placement" if kind == "map_placement" else "object"
             elif kind == "enc_outcome" and target.type == "encounter":
                 names = {o.get("id") for o in data.get("outcomes", [])}
                 what = "outcome"

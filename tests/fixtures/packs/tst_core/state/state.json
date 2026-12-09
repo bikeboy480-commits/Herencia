@@ -1,6 +1,6 @@
 {
   "kind": "state",
   "schema_version": "0.1",
-  "flags": [{ "id": "tst.flag.a" }],
+  "flags": [{ "id": "tst.flag.a" }, { "id": "tst.flag.scene" }],
   "counters": [{ "id": "tst.ctr.a", "default": 0, "min": 0, "max": 10 }]
 }

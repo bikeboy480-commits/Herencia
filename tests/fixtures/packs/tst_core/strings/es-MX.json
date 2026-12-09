@@ -32,6 +32,13 @@
     "tst.str.qst_a_obj1": "TEXTO_ES_026",
     "tst.str.dlg_a_6": "TEXTO_ES_DLG_A_6",
     "tst.str.hint_1": "TEXTO_ES_HINT_1",
-    "tst.str.hint_2": "TEXTO_ES_HINT_2"
+    "tst.str.hint_2": "TEXTO_ES_HINT_2",
+    "tst.str.sign_title": "TEXTO_ES_SIGN_TITLE",
+    "tst.str.sign_text": "TEXTO_ES_SIGN_TEXT",
+    "tst.str.scene_1": "TEXTO_ES_SCENE_1",
+    "tst.str.closed_1": "TEXTO_ES_CLOSED_1",
+    "tst.str.slots_prompt": "TEXTO_ES_SLOTS_PROMPT",
+    "tst.str.slots_amiga": "TEXTO_ES_SLOTS_AMIGA",
+    "tst.str.slots_other": "TEXTO_ES_SLOTS_OTHER"
   }
 }

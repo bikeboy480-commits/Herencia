@@ -2,9 +2,33 @@
   "kind": "lexicon",
   "schema_version": "0.1",
   "units": [
-    { "id": "tst.lex.hola", "lemma": "hola", "pos": "interjection", "gloss": "tst.str.lex_hola", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft" },
-    { "id": "tst.lex.si", "lemma": "sí", "pos": "adverb", "gloss": "tst.str.lex_si", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft" },
-    { "id": "tst.lex.no", "lemma": "no", "pos": "adverb", "gloss": "tst.str.lex_no", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft" }
+    {
+      "id": "tst.lex.hola",
+      "lemma": "hola",
+      "pos": "interjection",
+      "gloss": "tst.str.lex_hola",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "tst.lex.si",
+      "lemma": "sí",
+      "pos": "adverb",
+      "gloss": "tst.str.lex_si",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "tst.lex.no",
+      "lemma": "no",
+      "pos": "adverb",
+      "gloss": "tst.str.lex_no",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft"
+    }
   ],
   "intents": [
     {
@@ -12,9 +36,46 @@
       "meaning": "tst.str.int_greet",
       "function": "greeting",
       "formulations": [
-        { "id": "tst.frm.greet_a", "text": "Hola", "formality": "neutral", "register": "neutral", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft", "lexicon": ["tst.lex.hola"] },
-        { "id": "tst.frm.greet_b", "text": "Hola, {name}", "formality": "informal", "register": "colloquial", "usage": "mx_common", "difficulty": 1, "review_status": "draft",
-          "slots": [{ "name": "name", "values": [{ "text": "amigo", "gender": "m", "number": "sg" }, { "text": "amiga", "gender": "f", "number": "sg" }] }] }
+        {
+          "id": "tst.frm.greet_a",
+          "text": "Hola",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "tst.lex.hola"
+          ]
+        },
+        {
+          "id": "tst.frm.greet_b",
+          "text": "Hola, {name}",
+          "formality": "informal",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "name",
+              "values": [
+                {
+                  "text": "amigo",
+                  "gender": "m",
+                  "number": "sg",
+                  "value": "amigo"
+                },
+                {
+                  "text": "amiga",
+                  "gender": "f",
+                  "number": "sg",
+                  "value": "amiga"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -22,7 +83,18 @@
       "meaning": "tst.str.int_affirm",
       "function": "agreement",
       "formulations": [
-        { "id": "tst.frm.affirm_a", "text": "Sí", "formality": "neutral", "register": "neutral", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft", "lexicon": ["tst.lex.si"] }
+        {
+          "id": "tst.frm.affirm_a",
+          "text": "Sí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "tst.lex.si"
+          ]
+        }
       ]
     },
     {
@@ -30,7 +102,15 @@
       "meaning": "tst.str.int_condition",
       "function": "condition",
       "formulations": [
-        { "id": "tst.frm.condition_a", "text": "Si", "formality": "neutral", "register": "neutral", "usage": "pan_hispanic", "difficulty": 2, "review_status": "draft" }
+        {
+          "id": "tst.frm.condition_a",
+          "text": "Si",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        }
       ]
     },
     {
@@ -38,9 +118,29 @@
       "meaning": "tst.str.int_deny",
       "function": "refusal",
       "formulations": [
-        { "id": "tst.frm.deny_a", "text": "No, gracias", "formality": "neutral", "register": "polite", "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft", "negated": true, "lexicon": ["tst.lex.no"] }
+        {
+          "id": "tst.frm.deny_a",
+          "text": "No, gracias",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true,
+          "lexicon": [
+            "tst.lex.no"
+          ]
+        }
       ]
     }
   ],
-  "minimal_pairs": [{ "id": "tst.mp.si", "forms": ["si", "sí"] }]
+  "minimal_pairs": [
+    {
+      "id": "tst.mp.si",
+      "forms": [
+        "si",
+        "sí"
+      ]
+    }
+  ]
 }

@@ -56,7 +56,7 @@ def test_critical_exit(ws):
 
 def test_exit_across_realms(ws):
     ws.edit(MAPS, lambda d: d["maps"][1].update(realm="dream"))
-    assert len(codes_of(ws, "E_MAP_REALM")) == 2  # both directions
+    assert len(codes_of(ws, "E_MAP_REALM")) == 4  # both directions, to map a and to map c
 
 
 def _add_effects(ws, effects):
@@ -67,6 +67,7 @@ def test_sleep_destinations_must_match_realms(ws):
     def fn(d):
         d["maps"][1].update(realm="dream", exits=[])
         d["maps"][0]["exits"] = []
+        d["maps"][2]["exits"] = []
     ws.edit(MAPS, fn)
     _add_effects(ws, [{"op": "sleep", "dream": {"map": "tst.map.b", "spawn": "llegada"},
                        "morning": {"map": "tst.map.a", "spawn": "inicio"}}])

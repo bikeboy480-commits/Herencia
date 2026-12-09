@@ -11,6 +11,9 @@
 ## also carries `formulation`, the ID of the first formulation of that intent whose text
 ## (after slot expansion and normalization) equals the input, for the LearnerModel. "unclear" also
 ## carries `near` (the intent it resembled) for logs and tests; it is never accepted.
+## An "intent" result also carries `slots`: slot name -> value ID (`value` in the lexicon) of
+## the slot values that produced the matched surface, for answer routing (D-040). Values
+## without an ID are left out.
 ## The Python validator still skips `unclear` match tests; porting this rule there is T-6.
 class_name IntentMatcher
 extends RefCounted
@@ -23,6 +26,8 @@ var _table: Dictionary = {}
 var _surfaces: Dictionary = {}
 ## intent id -> {normalized surface: formulation id}
 var _formulation_of: Dictionary = {}
+## intent id -> {normalized surface: {slot name: value id}}
+var _slots_of: Dictionary = {}
 var _protected: Dictionary = {}
 
 
@@ -35,18 +40,23 @@ func build(intents: Dictionary, minimal_pairs: Array) -> void:
 	_table.clear()
 	_surfaces.clear()
 	_formulation_of.clear()
+	_slots_of.clear()
 	_protected = SpanishText.protected_forms(minimal_pairs)
 	for intent_id in intents:
 		var list: Array = []
 		var forms: Dictionary = {}
+		var picks: Dictionary = {}
 		_formulation_of[intent_id] = forms
+		_slots_of[intent_id] = picks
 		for fm in intents[intent_id].get("formulations", []):
-			for surface in expand(str(fm.get("text", "")), fm.get("slots", [])):
-				var key := SpanishText.normalize(surface, _protected)
+			for ex in expand_with_slots(str(fm.get("text", "")), fm.get("slots", [])):
+				var key := SpanishText.normalize(str(ex["text"]), _protected)
 				if key == "" or key in list:
 					continue
 				list.append(key)
 				forms[key] = str(fm.get("id", ""))
+				if not ex["slots"].is_empty():
+					picks[key] = ex["slots"]
 				var ids: Array = _table.get_or_add(key, [])
 				if not intent_id in ids:
 					ids.append(intent_id)
@@ -68,7 +78,8 @@ func match_text(input: String, candidates: Array = []) -> Dictionary:
 		if id in pool:
 			hits.append(id)
 	if hits.size() == 1:
-		return {"result": "intent", "intent": hits[0], "formulation": _formulation_of[hits[0]].get(key, "")}
+		return {"result": "intent", "intent": hits[0], "formulation": _formulation_of[hits[0]].get(key, ""),
+			"slots": _slots_of[hits[0]].get(key, {}).duplicate()}
 	if hits.size() > 1:
 		# The validator rejects ambiguous formulations; treat a leak as uncertain, never a guess.
 		return {"result": "unclear", "intent": "", "near": ""}
@@ -133,6 +144,28 @@ static func _distance(a: String, b: String, cap: int) -> int:
 			return cap + 1
 		prev = cur
 	return prev[b.length()]
+
+
+## Like expand(), with the value IDs used: [{text, slots: {slot name: value id}}].
+static func expand_with_slots(text: String, slots: Array) -> Array:
+	var out: Array = [{"text": text, "slots": {}}]
+	for slot in slots:
+		var name := str(slot.get("name", ""))
+		var token := "{%s}" % name
+		var next: Array = []
+		for t in out:
+			if not token in t["text"]:
+				next.append(t)
+				continue
+			for v in slot.get("values", []):
+				var picks: Dictionary = t["slots"].duplicate()
+				if v.has("value"):
+					picks[name] = str(v["value"])
+				next.append({"text": str(t["text"]).replace(token, str(v.get("text", ""))), "slots": picks})
+				if next.size() >= MAX_EXPANSIONS:
+					break
+		out = next
+	return out
 
 
 ## Every surface text a formulation allows, with `{slot}` replaced by each listed value.

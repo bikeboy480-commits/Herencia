@@ -32,6 +32,7 @@ KIND_SCHEMAS = {
     "maps": "maps.schema.json",
     "world": "world.schema.json",
     "curriculum": "curriculum.schema.json",
+    "checkpoints": "checkpoints.schema.json",
 }
 
 
