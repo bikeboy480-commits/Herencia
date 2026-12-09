@@ -28,7 +28,7 @@ Art assets follow [art-asset-contract.md](art-asset-contract.md) and the dialogu
 
 | Step | Who | Where |
 |---|---|---|
-| Author or edit a pack | ChatGPT | `herencia-content`, on a feature branch |
+| Author or edit a pack | Assigned content specialist under Headquarters | `herencia-content`, on a feature branch |
 | Validate | CI on every push and PR (see 9.4) | GitHub Actions |
 | Review and merge | Matt, without reading sealed content | GitHub PR |
 | Engine, schema and validator changes | Claude | `herencia` |
@@ -40,6 +40,7 @@ Rules:
 - **Spoilers.** PR titles, PR bodies, commit messages, branch names, file names and IDs in sealed packs must not reveal plot, hidden content or solutions. Describe changes by kind and count ("adds 3 dialogues, 1 encounter"). The validator never prints content text, and it redacts sealed packs.
 - Never invent a field. If a schema cannot express what you need, write it down (section 11) and author around it, or wait.
 - Storyboards use the terms in [storyboard-vocabulary.md](storyboard-vocabulary.md), so beats convert into the content kinds below.
+- The [specialist charter](team-roles.md) defines authoring responsibilities and acceptance dependencies. Art Director owns artwork production; Dialogue & Encounter Author owns authored interactions, in coordination with Curriculum Manager and other relevant specialists. Headquarters reconciles the deliverables; Claude owns technical validation and integration. Provisional registers are not production authorization.
 
 ## 2. Packs and manifests
 
