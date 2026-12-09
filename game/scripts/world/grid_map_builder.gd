@@ -54,6 +54,12 @@ var layout_rows: PackedStringArray = []
 var terrain_conflicts := 0
 ## Decal tile id -> count placed.
 var decals: Dictionary = {}
+## Scatter tileset decals (maps turn it off with `auto_decals: false`).
+var auto_decals := true
+## Cells made solid by authored ground tiles (D-041).
+var solid_cells: Dictionary = {}
+## Authored tiles placed, by layer -> count (D-041).
+var tiles_placed: Dictionary = {}
 
 
 func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: PackTileset = null) -> Node2D:
@@ -106,7 +112,8 @@ func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: P
 						spots[ch] = feet
 	if tileset != null:
 		_paint_terrain()
-		_scatter_decals()
+		if auto_decals:
+			_scatter_decals()
 	return root
 
 
@@ -116,7 +123,12 @@ func build_map(map_def: Dictionary, pack_tileset: PackTileset = null) -> Node2D:
 	var rows := PackedStringArray()
 	for r in map_def.get("terrain", []):
 		rows.append(str(r))
+	auto_decals = bool(map_def.get("auto_decals", true))
 	var node := build(rows, "", pack_tileset)
+	if tileset != null:
+		for entry in map_def.get("tiles", []):
+			for c in entry.get("cells", []):
+				place_tile(str(entry.get("tile", "")), _cell(c), bool(entry.get("solid", false)))
 	for s in map_def.get("spawns", []):
 		spawns[str(s.get("id", ""))] = feet_of(_cell(s.get("cell")))
 	var start := str(map_def.get("start", ""))
@@ -143,7 +155,68 @@ func char_at(c: Vector2i) -> String:
 
 
 func is_solid(c: Vector2i) -> bool:
-	return char_at(c) == "#"
+	return char_at(c) == "#" or solid_cells.has(c)
+
+
+## Draws tileset tile `tile_id` with its base at cell `c`, on the tile's own layer (D-041):
+## ground replaces the painted terrain (optionally solid), ground_detail is a decal, objects
+## is a y-sorted prop with the tile's collision, overhead covers characters. Returns the node
+## created for objects and overhead tiles (null for the tile layers or an unknown tile).
+func place_tile(tile_id: String, c: Vector2i, solid := false) -> Node2D:
+	if tileset == null or not tileset.tiles.has(tile_id):
+		return null
+	var layer := str(tileset.tiles[tile_id].get("layer", ""))
+	tiles_placed[layer] = int(tiles_placed.get(layer, 0)) + 1
+	match layer:
+		"ground":
+			ground.set_cell(c, PackTileset.SOURCE, tileset.tile_coords(tile_id))
+			if solid:
+				solid_cells[c] = true
+				var body := StaticBody2D.new()
+				body.name = "Solid_%d_%d" % [c.x, c.y]
+				body.collision_layer = 1
+				body.collision_mask = 0
+				body.position = cell_center(c)
+				var cs := CollisionShape2D.new()
+				var rs := RectangleShape2D.new()
+				rs.size = Vector2(TILE, TILE)
+				cs.shape = rs
+				body.add_child(cs)
+				root.add_child(body)
+		"ground_detail":
+			ground_detail.set_cell(c, PackTileset.SOURCE, tileset.tile_coords(tile_id))
+		"objects":
+			var r := tileset.region(tile_id)
+			var body := StaticBody2D.new()
+			body.name = "Prop_%s_%d_%d" % [tile_id, c.x, c.y]
+			body.collision_layer = 1
+			body.collision_mask = 0
+			body.position = Vector2(c.x * TILE, (c.y + 1) * TILE)
+			var spr := Sprite2D.new()
+			spr.name = "Sprite"
+			spr.centered = false
+			spr.texture = tileset.atlas_texture(tile_id)
+			spr.offset = Vector2(0, -r.size.y)
+			body.add_child(spr)
+			for rect in tileset.collision_rects(tile_id):
+				var cs := CollisionShape2D.new()
+				var rs := RectangleShape2D.new()
+				rs.size = Vector2(rect.size)
+				cs.shape = rs
+				cs.position = Vector2(rect.position) + Vector2(rect.size) / 2.0 - Vector2(0, r.size.y)
+				body.add_child(cs)
+			objects.add_child(body)
+			return body
+		"overhead":
+			var r := tileset.region(tile_id)
+			var spr := Sprite2D.new()
+			spr.name = "Over_%s_%d_%d" % [tile_id, c.x, c.y]
+			spr.centered = false
+			spr.texture = tileset.atlas_texture(tile_id)
+			spr.position = Vector2(c.x * TILE, (c.y + 1) * TILE - r.size.y)
+			overhead.add_child(spr)
+			return spr
+	return null
 
 
 ## Footstep surface of a cell: "path" on dirt, "grass" elsewhere.

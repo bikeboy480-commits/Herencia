@@ -55,11 +55,11 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_RANGE | Counter min, max or default inconsistent |
 | E_MINIMAL_PAIR | Minimal pair forms differ by more than accents |
 | E_AMBIGUOUS_FORMULATION | Formulations of different intents normalize to the same input |
-| E_SLOT | Slot used but not declared, declared but unused, or declared twice |
+| E_SLOT | Slot used but not declared, declared but unused, or declared twice; a slot value ID listed twice |
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
 | E_MAP_SHAPE / E_MAP_BOUNDS | Map rows of different widths, or a cell or exit outside the map |
-| E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell, or two unconditional placements on one cell |
+| E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell (terrain or solid authored tile), two unconditional placements on one cell, or a solid object over an unconditional placement |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
 | E_WORLD_REALM | World catalog: specimen region or parent region in another realm |
 | E_WORLD_MAP_REGION | World catalog: a map listed by two regions |
@@ -67,6 +67,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_CURRICULUM_ORDER / E_CURRICULUM_DUPLICATE / E_CURRICULUM_ITEM | Curriculum inventory: duplicate stage order, ref listed twice, competency item not in the inventory |
 | E_CRITICAL_GATE | Main-path quest or exit condition reads mastery or the Field Guide, or passes on only some outcomes of an encounter (spec 5.2) |
 | E_MAP_REALM | Exit between realms, or a `sleep` destination in the wrong realm |
+| E_MAP_TILESET / E_MAP_TILE_SOLID | Map uses tiles (authored `tiles` or an object `tile`) without a tileset, or marks a non-ground tile solid (D-041) |
+| E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
+| E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
+| E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
@@ -90,6 +94,11 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_PARTIAL | Unused and unlock checks skipped because of schema errors |
 | W_TUNING_PROFILE | Encounter names a tuning profile the engine tuning (`game/config/tuning.json`) does not define |
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
+| W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
+| W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter or tile |
+| W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
+| W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
+| W_STAGE_FIELD | Staging action field its `do` ignores |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
 

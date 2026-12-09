@@ -39,6 +39,7 @@ Rules:
 - One pack per folder: `content/<pack_id>/`. Keep PRs to one pack or one topic.
 - **Spoilers.** PR titles, PR bodies, commit messages, branch names, file names and IDs in sealed packs must not reveal plot, hidden content or solutions. Describe changes by kind and count ("adds 3 dialogues, 1 encounter"). The validator never prints content text, and it redacts sealed packs.
 - Never invent a field. If a schema cannot express what you need, write it down (section 11) and author around it, or wait.
+- Storyboards use the terms in [storyboard-vocabulary.md](storyboard-vocabulary.md), so beats convert into the content kinds below.
 
 ## 2. Packs and manifests
 
@@ -57,9 +58,10 @@ content/<pack_id>/
   match_tests/*.json
   sprites/*.json         see art-asset-contract.md
   tilesets/*.json        see art-asset-contract.md
-  maps/*.json            areas, spawns, exits, character placements (7.9)
+  maps/*.json            areas, spawns, exits, placements, objects, triggers, tiles (7.9)
   world/*.json           world catalog: regions, locations, inhabitants, specimens, discoveries (7.10)
   curriculum/*.json      curriculum inventory: stages, competencies, inventory, targets (7.11)
+  checkpoints/*.json     stage checkpoints for the reachability tool, test-only (7.12)
   strings/es-MX.json     required if the pack has any text
   strings/en.json        optional
   assets/<category>/...  see art-asset-contract.md
@@ -269,6 +271,8 @@ A dialogue is a graph of nodes with a `start` node. Optional on the dialogue: `c
 | `branch` | `branches` (each `if`, `next`), `else` | First branch whose `if` is true, else `else` |
 | `effects` | `effects`, `next` | Applies effects |
 | `encounter` | `encounter`, `next` | Runs an encounter, then continues |
+| `stage` | `actions`, `next` | Plays staging actions on the current map (D-039), then continues |
+| `view` | `next`, and `image` or `text` | Full-screen illustration and/or readable text (D-039), then continues |
 | `call` | `dialogue`, `next` | Runs a fragment, then continues at `next` |
 | `jump` | `dialogue` | Continues in another dialogue (no return) |
 | `end` | | Ends the dialogue, or returns from a fragment |
@@ -282,6 +286,9 @@ Rules:
 - **Variation.** `variants` lists extra string keys; `text` is the first variant. `variant_mode` is `cycle` (default) or `random_no_repeat`.
 - **Hints** are optional and tiered (`tier` 1 gentle to 3 explicit). They are shown only when the player enables hints and must never be required to progress.
 - Every node should be reachable from `start`, and an `end` or `jump` should be reachable (warnings otherwise).
+- **Slot routing (D-040).** An `accept` entry may add `slots`: slot name to value ID (`value` on the slot values in the lexicon, section 7.6). It is taken only when the typed answer used those values; list it before a plain entry for the same intent, which then catches the other values. Unknown names or values are `E_SLOT_VALUE`.
+- **Staging (D-039).** `actions` run in order. `do` is one of: `face` (`who`, `facing`), `move` (`who`, `to`: walks in a straight line, columns first, then rows; no pathfinding or collision), `place` (`who`, `to`: jumps there), `fade` (`color` `black` or `clear`, optional `seconds`, default 0.5), `wait` (`seconds`, up to 10). `who` is `player` or the local ID of a character placement on the map where the dialogue plays. Moved characters stay where staging left them until the map is rebuilt (travel, load). A missing field is `E_STAGE_ACTION`. A fade left on black clears when the conversation ends.
+- **Views (D-039).** `image` is a pack asset (for example `assets/guide/...` or `assets/ui/...`), drawn at the largest whole-number scale that fits. `text` is a string key shown as a readable (a sign, note or document) with an optional `title`; the player can switch to the English scaffold of the same key at any time, and that is never scored.
 
 ```json herencia:dialogue
 {
@@ -294,9 +301,17 @@ Rules:
       "participants": ["pdp.chr.vendedora"],
       "nodes": [
         { "id": "pide", "type": "input", "speaker": "pdp.chr.vendedora",
-          "accept": [{ "intent": "pdp.int.request_item", "next": "fin" }],
+          "accept": [{ "intent": "pdp.int.request_item", "slots": { "item": "pan" }, "next": "cartel" },
+                     { "intent": "pdp.int.request_item", "next": "fin" }],
           "on_unclear": "aclara", "on_unmatched": "mande",
           "hints": [{ "id": "h1", "text": "pdp.str.hint_pedido_1", "tier": 1 }] },
+        { "id": "cartel", "type": "view", "title": "pdp.str.cartel_titulo", "text": "pdp.str.cartel_texto", "next": "camina" },
+        { "id": "camina", "type": "stage", "next": "fin", "actions": [
+          { "do": "face", "who": "player", "facing": "up" },
+          { "do": "move", "who": "vendedora", "to": [4, 2] },
+          { "do": "fade", "color": "black", "seconds": 0.5 },
+          { "do": "wait", "seconds": 0.5 },
+          { "do": "fade", "color": "clear" }] },
         { "id": "aclara", "type": "call", "dialogue": "pdp.dlg.aclarar", "next": "pide" },
         { "id": "mande", "type": "line", "speaker": "pdp.chr.vendedora", "text": "pdp.str.tienda_mande", "next": "pide" },
         { "id": "fin", "type": "end" }
@@ -415,7 +430,7 @@ Three separate objects, as agreed:
 
 `review_status` is `draft`, `reviewed` or `native_verified`. All new Spanish starts as `draft`. Only a real native speaker's review may set `native_verified`.
 
-**Slots** are controlled templates. Write `{name}` in `text` and list every allowed value with its own agreement data (`gender` `m`, `f`, `n`; `number` `sg`, `pl`; optional `lexicon`). There is no automatic agreement in v1: if articles or adjectives must agree, list the agreed forms as separate values or separate formulations.
+**Slots** are controlled templates. Write `{name}` in `text` and list every allowed value with its own agreement data (`gender` `m`, `f`, `n`; `number` `sg`, `pl`; optional `lexicon`). There is no automatic agreement in v1: if articles or adjectives must agree, list the agreed forms as separate values or separate formulations. Give a value a `value` ID (local-ID style, unique within its slot) when the answer should lead somewhere specific: `input` nodes route on it (section 7.2, D-040). Agreed forms of one item share one `value` ID across formulations, so "el pan" and "un pan" both route as `pan`.
 
 ```json herencia:lexicon
 {
@@ -430,8 +445,8 @@ Three separate objects, as agreed:
         { "id": "exm.frm.i01_a", "text": "Quiero {item}, por favor", "formality": "neutral", "register": "polite",
           "usage": "pan_hispanic", "difficulty": 2, "review_status": "draft",
           "slots": [{ "name": "item", "values": [
-            { "text": "el pan", "gender": "m", "number": "sg" },
-            { "text": "las tortillas", "gender": "f", "number": "pl" }
+            { "text": "el pan", "gender": "m", "number": "sg", "value": "pan" },
+            { "text": "las tortillas", "gender": "f", "number": "pl", "value": "tortillas" }
           ] }] }
       ]
     }
@@ -482,9 +497,13 @@ A map is one area (D-026). Coordinates are `[column, row]` tile cells from the t
 | `start` | Spawn used when the player enters without a named spawn |
 | `placements` | `{id, character, cell, facing, dialogue or encounter, conditions}`: who stands where and what talking to them starts. With `conditions`, the character is there only while they hold |
 | `realm` | `waking` (default) or `dream`. Exits connect maps of the same realm (`E_MAP_REALM`); crossing realms happens through `sleep` and `wake` (section 6, D-032) |
-| `exits` | `{id, cell, size, to, spawn, conditions, critical}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` while `conditions` hold. Arriving on an exit cell does not trigger it until the player steps off. `critical` marks a main-path exit (section 5.2) |
+| `exits` | `{id, cell, size, to, spawn, conditions, critical, closed_dialogue}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` while `conditions` hold. Arriving on an exit cell does not trigger it until the player steps off. `critical` marks a main-path exit (section 5.2). `closed_dialogue` plays once per visit when the player steps on the exit while its conditions fail: a known closed route says so (D-037) |
+| `objects` | `{id, cell, size, tile, solid, dialogue or encounter, conditions}`: things the player inspects (D-037). Talking near the object's cells starts its dialogue or encounter. `tile` (a tile of the map's tileset) is drawn while the object is present; `solid` blocks movement. With `conditions`, the object is there only while they hold |
+| `triggers` | `{id, on, cell, size, dialogue or encounter, conditions, once}`: scenes that start by themselves (D-038). `on` is `enter` (when the player arrives on the map, also after a load), `ready` (whenever the player is free on the map: after arriving, after any conversation, after a load) or `step` (when the player walks into `cell`/`size`). `once` (default true) triggers never play again after they start, even if the player leaves early (saved). A repeating trigger waits for its conditions to fail before it can fire again |
+| `tiles` | `{tile, cells, solid}`: authored tiles of the map's tileset on the tile's own layer (D-041): `ground` replaces the painted terrain (`solid` makes the cells block), `ground_detail` is a decal, `objects` is a y-sorted prop with its tileset collision (base at the cell, taller tiles reach up), `overhead` covers characters |
+| `auto_decals` | Default true: scatter the tileset's decals on open grass and paths. Turn off for hand-dressed maps |
 
-Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placements must be on walkable cells (`.` or `,`); two placements without conditions may not share a cell. Areas, music and region membership are not tied to maps: the engine audio config names the music per area.
+Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placements must be on walkable cells (`.` or `,`, not under a solid authored tile); two placements without conditions may not share a cell. Spawn, placement, exit, object and trigger IDs share one namespace per map. An exit needs at least one walkable cell (`W_MAP_EXIT_BLOCKED`): the player has to stand on it. Only one trigger plays at a time, the first ready one in list order (`enter` before `ready`). Areas, music and region membership are not tied to maps: the engine audio config names the music per area.
 
 ```json herencia:maps
 {
@@ -502,7 +521,20 @@ Facing is `up`, `down`, `left` or `right` (default `down`). Spawns and placement
         { "id": "visita", "character": "exm.chr.visita", "cell": [3, 1], "dialogue": "exm.dlg.visita",
           "conditions": { "op": "flag", "flag": "exm.flag.feria", "value": true } }
       ],
-      "exits": [{ "id": "a_calle", "cell": [5, 2], "to": "exm.map.calle", "spawn": "desde_plaza" }]
+      "objects": [
+        { "id": "cartel", "cell": [2, 1], "tile": "letrero", "solid": true, "dialogue": "exm.dlg.cartel" }
+      ],
+      "triggers": [
+        { "id": "llegada", "on": "enter", "dialogue": "exm.dlg.llegada" },
+        { "id": "aviso", "on": "step", "cell": [3, 2], "dialogue": "exm.dlg.aviso",
+          "conditions": { "op": "quest_stage", "quest": "exm.qst.feria", "stage": "buscar" } }
+      ],
+      "tiles": [{ "tile": "toldo", "cells": [[4, 1]] }],
+      "exits": [
+        { "id": "a_calle", "cell": [5, 2], "to": "exm.map.calle", "spawn": "desde_plaza",
+          "conditions": { "op": "flag", "flag": "exm.flag.calle_abierta", "value": true },
+          "closed_dialogue": "exm.dlg.calle_cerrada" }
+      ]
     }
   ]
 }
@@ -573,6 +605,36 @@ Validator rules: `E_CURRICULUM_ORDER` (duplicate stage order), `E_CURRICULUM_DUP
       "targets": [{ "skill": "supported_recall", "score": 0.6 }, { "skill": "independent_recall", "score": 0.5, "by_stage": "exm.stg.p1" }] },
     { "ref": "exm.lex.hola", "type": "unit", "stage": "exm.stg.p0", "tier": "core", "status": "authored" },
     { "ref": "exm.int.repetir", "type": "intent", "stage": "exm.stg.p1", "tier": "core" }
+  ]
+}
+```
+
+### 7.12 Stage checkpoints
+
+Test-only planning data (D-043) in `checkpoints/*.json`. The engine never reads it and builds leave it out. Each checkpoint names a story state and what must be reachable in it, and `python tools/reachability.py` walks the maps under that state.
+
+| Field | Meaning |
+|---|---|
+| `id` | Checkpoint ID (`<ns>.cp.<name>`) |
+| `state` | Values that differ from the defaults: `flags`, `counters`, `quests` (`{status, stage}`), `encounter_outcomes`, `relationships`, `story_complete`, `world_mode`, `day`. Everything else is at its default |
+| `start` | `{map, spawn}` where the player stands |
+| `reach` | Targets that must be reachable: `{map}`, or `{map, spawn}`, `{map, placement}` (within talking range) or `{map, object}` (within inspecting range) |
+| `return_to` | Optional `{map, spawn}` safe point (lodging, a reentry spot) that must be reachable again from every map reached |
+
+The tool floods walkable cells (blocked by solid tiles, solid objects and characters that are present), follows exits whose conditions hold, and reports `E_REACH_MAP`, `E_REACH_SPAWN`, `E_REACH_PLACEMENT`, `E_REACH_OBJECT`, `E_REACH_ABSENT` (the target is not present in that state), `E_REACH_INERT` (an object with nothing to inspect) and `E_REACH_RETURN`. Conditions on learner mastery, the Field Guide or encounter meters read as false. It does not search combinations: list one checkpoint per state that matters (each main-path stage, after withdrawal or refusal, after a forced wake, after the ending). Output carries checkpoint and target IDs and codes only; sealed IDs are hashed unless `--reveal`.
+
+```json herencia:checkpoints
+{
+  "kind": "checkpoints",
+  "schema_version": "0.1",
+  "checkpoints": [
+    {
+      "id": "exm.cp.feria_buscar",
+      "state": { "quests": { "exm.qst.feria": { "status": "active", "stage": "buscar" } } },
+      "start": { "map": "exm.map.plaza", "spawn": "entrada" },
+      "reach": [{ "map": "exm.map.plaza", "placement": "vendedor" }, { "map": "exm.map.calle" }],
+      "return_to": { "map": "exm.map.plaza", "spawn": "entrada" }
+    }
   ]
 }
 ```
@@ -701,7 +763,8 @@ Not yet available (accepted as criteria for later systems, see [acceptance-crite
 - Condition satisfiability checks (the validator checks structure and references, not whether a condition can ever become true).
 - Audio transcript alignment.
 - Tuning values are placeholders (`game/config/tuning.json`, D-028). Encounter profiles available now: `default`, `observation`, `dream` (Lucidity carried from the night's dream, 0 wakes the player). The validator warns on an unknown profile.
-- No condition reads the world mode, day or time left yet (D-029); propose one if content needs it.
+- `world_mode` and `day` conditions exist (D-032); nothing reads the hours left in a day yet.
+- Staging is minimal (D-039): no camera pans, emotes, character animation beyond walking direction, or pathfinding around obstacles. Request what a storyboard needs.
 - Time of day and the daily time budget: no condition or effect yet.
 - Items and inventory: no schema yet. Use flags or counters for now.
 

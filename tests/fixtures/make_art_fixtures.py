@@ -44,7 +44,8 @@ def character_sheet():
 
 
 def tileset():
-    """256x128 atlas: corner16 block at (0,0), tree 1x2 at (4,0), water 2 frames at (5,0), grass variant (7,0)."""
+    """256x128 atlas: corner16 block at (0,0), tree 1x2 at (4,0), water 2 frames at (5,0), grass variant (7,0),
+    overhead canopy (5,1), pebble decal (6,1)."""
     img = Image.new("RGBA", (256, 128), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for mask in range(16):
@@ -57,6 +58,9 @@ def tileset():
     d.rectangle([192, 0, 223, 31], fill=WATER_B)
     d.rectangle([224, 0, 255, 31], fill=GRASS)
     d.point((240, 16), fill=INK)
+    d.rectangle([160 + 2, 32 + 2, 160 + 29, 32 + 20], fill=HEAD)   # overhead canopy
+    d.rectangle([192 + 10, 32 + 12, 192 + 13, 32 + 15], fill=INK)  # pebbles
+    d.rectangle([192 + 20, 32 + 20, 192 + 22, 32 + 22], fill=TRUNK)
     return img
 
 

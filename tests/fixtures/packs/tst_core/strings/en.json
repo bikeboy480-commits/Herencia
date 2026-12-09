@@ -7,6 +7,13 @@
     "tst.str.chr_b": "TEXT_EN_001",
     "tst.str.lex_hola": "TEXT_EN_002",
     "tst.str.lex_si": "TEXT_EN_003",
-    "tst.str.lex_no": "TEXT_EN_004"
+    "tst.str.lex_no": "TEXT_EN_004",
+    "tst.str.sign_title": "TEXT_EN_SIGN_TITLE",
+    "tst.str.sign_text": "TEXT_EN_SIGN_TEXT",
+    "tst.str.scene_1": "TEXT_EN_SCENE_1",
+    "tst.str.closed_1": "TEXT_EN_CLOSED_1",
+    "tst.str.slots_prompt": "TEXT_EN_SLOTS_PROMPT",
+    "tst.str.slots_amiga": "TEXT_EN_SLOTS_AMIGA",
+    "tst.str.slots_other": "TEXT_EN_SLOTS_OTHER"
   }
 }

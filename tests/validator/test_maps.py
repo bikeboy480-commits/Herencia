@@ -39,13 +39,13 @@ def test_spawn_on_bush(ws):
 def test_two_unconditional_placements_on_one_cell(ws):
     def fn(d):
         m0(d)["placements"][1].pop("conditions")
-        m0(d)["placements"][1]["cell"] = [5, 2]
+        m0(d)["placements"][1]["cell"] = [5, 1]
     ws.edit(MAP, fn)
     assert "E_MAP_OVERLAP" in ws.codes()
 
 
 def test_conditional_placements_may_share_a_cell(ws):
-    ws.edit(MAP, lambda d: m0(d)["placements"][1].update(cell=[5, 2]))
+    ws.edit(MAP, lambda d: m0(d)["placements"][1].update(cell=[5, 1]))
     assert "E_MAP_OVERLAP" not in ws.codes()
 
 

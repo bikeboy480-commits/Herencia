@@ -17,6 +17,8 @@ const C_SELECT := Color("#e5c6a0")
 const C_DIM := Color("#76513b")
 
 var font: Font
+## Rows shown, in order. ITEMS by default; the owner may list others (for example save slots).
+var items: Array = ITEMS.duplicate()
 var labels: Dictionary = {}
 var info := ""
 var selected := 0
@@ -48,10 +50,10 @@ func handle_touch(event: InputEvent) -> bool:
 	if not visible:
 		return false
 	if event is InputEventScreenTouch and not event.pressed:
-		for i in ITEMS.size():
+		for i in items.size():
 			if row_rect(i).has_point(Vector2i(event.position)):
 				selected = i
-				activated.emit(ITEMS[i])
+				activated.emit(items[i])
 				queue_redraw()
 				return true
 		if not Rect2(BOX).has_point(event.position):
@@ -64,12 +66,12 @@ func handle_key(event: InputEventKey) -> bool:
 		return false
 	match event.physical_keycode:
 		KEY_UP, KEY_W:
-			selected = posmod(selected - 1, ITEMS.size())
+			selected = posmod(selected - 1, items.size())
 		KEY_DOWN, KEY_S:
-			selected = posmod(selected + 1, ITEMS.size())
+			selected = posmod(selected + 1, items.size())
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E:
 			if not event.echo:
-				activated.emit(ITEMS[selected])
+				activated.emit(items[selected])
 		KEY_ESCAPE, KEY_TAB:
 			activated.emit("close")
 	queue_redraw()
@@ -85,12 +87,12 @@ func _draw() -> void:
 	draw_rect(b.grow(-2), C_FILL)
 	draw_rect(b.grow(-4), C_DIM, false, 1.0)
 	_text(BOX.position.x + 14, BOX.position.y + 10, "Menú", C_BORDER)
-	for i in ITEMS.size():
+	for i in items.size():
 		var r := row_rect(i)
 		if i == selected:
 			draw_rect(Rect2(r), C_SELECT)
-		_text(r.position.x + 6, r.position.y + 5, str(labels.get(ITEMS[i], ITEMS[i])), C_INK)
-	var y := row_rect(ITEMS.size()).position.y + 4
+		_text(r.position.x + 6, r.position.y + 5, str(labels.get(items[i], items[i])), C_INK)
+	var y := row_rect(items.size()).position.y + 4
 	for line in _wrap(info, BOX.size.x - 28):
 		_text(BOX.position.x + 14, y, line, C_DIM)
 		y += 13

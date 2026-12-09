@@ -23,14 +23,14 @@ def test_counts_split_authored_and_planned(ws):
     assert cats["regions.dream"]["planned"] == 1
     assert cats["specimens.creature"]["authored"] == 1
     assert cats["inventory.core"] == {"authored": 2, "planned": 1}
-    assert cats["maps"]["authored"] == 2
+    assert cats["maps"]["authored"] == 3
 
 
 def test_budget_rows_and_status(ws, tmp_path):
     budget = feasibility.load_budget(write_budget(tmp_path, {"maps": 4, "regions": 3, "specimens": 1, "quests": 0}))
     rows = {r["category"]: r for r in feasibility.report(feasibility.count([ws.root])[0], budget)}
-    assert rows["maps"] == {"category": "maps", "authored": 2, "planned": 0, "target": 4, "authored_pct": 50,
-                            "status": "short", "gap": 2}
+    assert rows["maps"] == {"category": "maps", "authored": 3, "planned": 0, "target": 4, "authored_pct": 75,
+                            "status": "short", "gap": 1}
     assert rows["regions"]["status"] == "covered"
     assert rows["specimens"]["status"] == "over" and rows["specimens"]["gap"] == -1
     assert rows["quests"]["authored_pct"] is None

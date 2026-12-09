@@ -210,6 +210,10 @@
                                 "$ref": "common.schema.json#/$defs/id"
                               },
                               "uniqueItems": true
+                            },
+                            "value": {
+                              "description": "Stable ID of this value for answer routing (D-040).",
+                              "$ref": "common.schema.json#/$defs/local_id"
                             }
                           }
                         },

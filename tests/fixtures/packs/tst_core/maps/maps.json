@@ -8,25 +8,242 @@
       "terrain": [
         "#######",
         "#..T..#",
-        "#.,,,.#",
+        "#.,,,.,",
         "#..O..#",
         "#######"
       ],
       "start": "inicio",
-      "spawns": [{"id": "inicio", "cell": [1, 2], "facing": "down"}],
-      "placements": [
-        {"id": "a", "character": "tst.chr.a", "cell": [5, 2], "facing": "left", "dialogue": "tst.dlg.a"},
-        {"id": "b", "character": "tst.chr.b", "cell": [4, 3], "encounter": "tst.enc.a",
-         "conditions": {"op": "flag", "flag": "tst.flag.a", "value": true}}
+      "spawns": [
+        {
+          "id": "inicio",
+          "cell": [
+            1,
+            2
+          ],
+          "facing": "down"
+        }
       ],
-      "exits": [{"id": "salida", "cell": [6, 2], "to": "tst.map.b", "spawn": "llegada"}]
+      "placements": [
+        {
+          "id": "a",
+          "character": "tst.chr.a",
+          "cell": [
+            5,
+            1
+          ],
+          "facing": "left",
+          "dialogue": "tst.dlg.a"
+        },
+        {
+          "id": "b",
+          "character": "tst.chr.b",
+          "cell": [
+            4,
+            3
+          ],
+          "encounter": "tst.enc.a",
+          "conditions": {
+            "op": "flag",
+            "flag": "tst.flag.a",
+            "value": true
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "salida",
+          "cell": [
+            6,
+            2
+          ],
+          "to": "tst.map.b",
+          "spawn": "llegada"
+        }
+      ]
     },
     {
       "id": "tst.map.b",
-      "terrain": ["....", "...."],
+      "terrain": [
+        "....",
+        "...."
+      ],
       "start": "llegada",
-      "spawns": [{"id": "llegada", "cell": [0, 0]}],
-      "exits": [{"id": "vuelta", "cell": [3, 0], "size": [1, 2], "to": "tst.map.a", "spawn": "inicio"}]
+      "spawns": [
+        {
+          "id": "llegada",
+          "cell": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "desde_c",
+          "cell": [
+            1,
+            1
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "vuelta",
+          "cell": [
+            3,
+            0
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "to": "tst.map.a",
+          "spawn": "inicio"
+        },
+        {
+          "id": "a_c",
+          "cell": [
+            0,
+            1
+          ],
+          "to": "tst.map.c",
+          "spawn": "llegada",
+          "conditions": {
+            "op": "flag",
+            "flag": "tst.flag.scene",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tst.map.c",
+      "tileset": "tst.ts.village",
+      "auto_decals": false,
+      "terrain": [
+        "########",
+        "#......#",
+        ",.,,,,.#",
+        "#......,",
+        "#......#",
+        "########"
+      ],
+      "start": "llegada",
+      "spawns": [
+        {
+          "id": "llegada",
+          "cell": [
+            1,
+            2
+          ],
+          "facing": "right"
+        }
+      ],
+      "placements": [
+        {
+          "id": "c1",
+          "character": "tst.chr.a",
+          "cell": [
+            6,
+            3
+          ],
+          "facing": "left",
+          "dialogue": "tst.dlg.slots"
+        }
+      ],
+      "objects": [
+        {
+          "id": "letrero",
+          "cell": [
+            3,
+            1
+          ],
+          "tile": "tree_a",
+          "solid": true,
+          "dialogue": "tst.dlg.sign"
+        },
+        {
+          "id": "nota",
+          "cell": [
+            5,
+            4
+          ],
+          "tile": "pebbles",
+          "dialogue": "tst.dlg.sign",
+          "conditions": {
+            "op": "counter",
+            "counter": "tst.ctr.a",
+            "cmp": ">=",
+            "value": 1
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "al_llegar",
+          "on": "enter",
+          "dialogue": "tst.dlg.scene"
+        },
+        {
+          "id": "paso",
+          "on": "step",
+          "cell": [
+            4,
+            3
+          ],
+          "dialogue": "tst.dlg.closed"
+        }
+      ],
+      "tiles": [
+        {
+          "tile": "grass_var_a",
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "solid": true
+        },
+        {
+          "tile": "canopy",
+          "cells": [
+            [
+              6,
+              1
+            ]
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "vuelta",
+          "cell": [
+            0,
+            2
+          ],
+          "to": "tst.map.b",
+          "spawn": "desde_c"
+        },
+        {
+          "id": "cerrada",
+          "cell": [
+            7,
+            3
+          ],
+          "to": "tst.map.a",
+          "spawn": "inicio",
+          "closed_dialogue": "tst.dlg.closed",
+          "conditions": {
+            "op": "counter",
+            "counter": "tst.ctr.a",
+            "cmp": ">=",
+            "value": 1
+          }
+        }
+      ]
     }
   ]
 }

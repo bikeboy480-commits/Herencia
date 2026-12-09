@@ -1,0 +1,240 @@
+extends RefCounted
+## First-slice authoring features (D-037 to D-042): inspectable objects, scene triggers,
+## closed exits, staging, readable and image views, slot routing, authored tiles, canonical
+## save slots and autosave. Uses the tst_core fixture's map tst.map.c. IDs and counts only.
+
+const SCENE := "res://scenes/testing_village/movement_test.tscn"
+const FLAG := "tst.flag.scene"
+const CTR := "tst.ctr.a"
+
+var reg: ContentRegistry
+var tree: SceneTree
+
+
+func setup(t: SceneTree) -> void:
+	tree = t
+	reg = ContentRegistry.new()
+	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
+	reg.load_pack(repo.path_join("tests/fixtures/packs/tst_core"))
+
+
+func _spawn() -> Node:
+	var s: Node = load(SCENE).instantiate()
+	var repo := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
+	s.content_roots = PackedStringArray([repo.path_join("tests/fixtures/packs"), repo.path_join("content")])
+	s.settings_path = ""
+	s.saves_root = "user://test_scene_saves"
+	s.staging_instant = true
+	tree.root.add_child(s)
+	return s
+
+
+func _frames(n := 3) -> void:
+	for i in n:
+		await tree.process_frame
+
+
+func _object(s: Node, id: String) -> Node2D:
+	for o in s.map_objects:
+		if s.object_of[o]["id"] == id:
+			return o
+	return null
+
+
+func _npc(s: Node, id: String) -> PlayerController:
+	for n in s.npcs:
+		if s.cast_of[n]["id"] == id:
+			return n
+	return null
+
+
+func test_matcher_reports_slot_values() -> String:
+	var m := IntentMatcher.new(reg)
+	var r := m.match_text("hola, amiga")
+	if r.get("result") != "intent" or r.get("slots", {}).get("name") != "amiga":
+		return "slots %s" % r.get("slots")
+	if not m.match_text("hola").get("slots", {"x": 1}).is_empty():
+		return "plain greeting should have no slots"
+	return ""
+
+
+func test_answers_route_by_slot_value() -> String:
+	var msg := ""
+	for case in [["hola amiga", 2], ["hola amigo", 3], ["hola", 3]]:
+		var st := GameState.new(reg)
+		var r := DialogueRunner.new(reg, st)
+		r.start("tst.dlg.slots")
+		r.submit(case[0])
+		if int(st.counters.get(CTR, 0)) != case[1]:
+			msg += "%d: counter %d; " % [case[1], st.counters.get(CTR, 0)]
+	return msg
+
+
+func test_stage_and_view_nodes_in_the_runner() -> String:
+	var msg := ""
+	var r := DialogueRunner.new(reg, GameState.new(reg))
+	var v := r.start("tst.dlg.scene")
+	if v.get("kind") != "stage" or v.get("actions", []).size() != 6:
+		msg += "stage view %s; " % v.get("kind")
+	if r.advance().get("kind") != "stage":
+		msg += "advance passed a stage; "
+	if r.resume().get("kind") != "line":
+		msg += "resume did not continue; "
+	v = r.start("tst.dlg.sign")
+	if v.get("kind") != "view" or not str(v.get("image", "")).ends_with("assets/guide/fg_a_0.png"):
+		msg += "view image %s; " % v.get("image")
+	if v.get("text", "") == "" or v.get("text_en", "") == "" or v["text"] == v["text_en"] or v.get("title", "") == "":
+		msg += "view text missing or not bilingual; "
+	if r.advance().get("kind") != "end":
+		msg += "advance past a view; "
+	return msg
+
+
+func test_enter_trigger_plays_staging_once() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.flags[FLAG] = true
+	s.travel("tst.map.c", "llegada")
+	if not s.staging or s.panel.is_open():
+		msg += "arrival scene did not start staging; "
+	await _frames()
+	var c1 := _npc(s, "c1")
+	if c1.position != GridMapBuilder.feet_of(Vector2i(5, 2)) or s.player.position != GridMapBuilder.feet_of(Vector2i(2, 3)):
+		msg += "staging end positions; "
+	if s.player.facing != "down" or s.fade.color.a != 0.0:
+		msg += "facing %s fade %.1f; " % [s.player.facing, s.fade.color.a]
+	if s.staging or not s.panel.is_open() or s.runner.view.get("kind") != "line":
+		msg += "dialogue did not continue after staging; "
+	if not s.state.grants.has("tst.map.c.al_llegar"):
+		msg += "once trigger not recorded; "
+	s.end_conversation()
+	await _frames(1)
+	s.travel("tst.map.b", "desde_c")
+	s.travel("tst.map.c", "llegada")
+	if s.panel.is_open() or s.staging:
+		msg += "once trigger played twice; "
+	s.queue_free()
+	return msg
+
+
+func test_step_trigger_and_closed_exit() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	s._check_exits()
+	s.player.position = GridMapBuilder.feet_of(Vector2i(4, 3))
+	s._check_step_triggers()
+	if not s.panel.is_open() or s.runner.view.get("node", "").get_slice("#", 0) != "tst.dlg.closed":
+		msg += "step trigger did not play; "
+	s.end_conversation()
+	# The closed exit tells its dialogue once per visit and does not move the player.
+	s.player.position = GridMapBuilder.feet_of(Vector2i(6, 3))
+	s._check_exits()
+	s.player.position = GridMapBuilder.feet_of(Vector2i(7, 3))
+	s._check_exits()
+	if s.map_id != "tst.map.c" or not s.panel.is_open():
+		msg += "closed exit: map %s open %s; " % [s.map_id, s.panel.is_open()]
+	s.end_conversation()
+	s._check_exits()
+	if s.panel.is_open():
+		msg += "closed exit repeated without stepping off; "
+	s.state.counters[CTR] = 1
+	s.player.position = GridMapBuilder.feet_of(Vector2i(6, 3))
+	s._check_exits()
+	s.player.position = GridMapBuilder.feet_of(Vector2i(7, 3))
+	s._check_exits()
+	if s.map_id != "tst.map.a":
+		msg += "open exit did not travel: %s; " % s.map_id
+	s.queue_free()
+	return msg
+
+
+func test_inspect_object_shows_readable_view() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	var sign := _object(s, "letrero")
+	var nota := _object(s, "nota")
+	if sign == null or nota == null or not sign.visible or nota.visible:
+		msg += "object presence; "
+	if s.object_parts[sign]["body"] == null or s.object_parts[sign]["node"] == null:
+		msg += "solid sign without body or tile; "
+	s.player.position = GridMapBuilder.feet_of(Vector2i(3, 2))
+	if s.nearest_object() != sign:
+		msg += "sign not in range; "
+	s.toggle_conversation()
+	if not s.readable.visible or s.panel.visible or not s.readable.has_text() or s.readable.texture == null:
+		msg += "readable view not shown; "
+	var es: String = s.readable.shown_text()
+	s.readable.toggle_language()
+	if s.readable.shown_text() == es or not s.readable.english:
+		msg += "language toggle; "
+	s.readable.advanced.emit()
+	if s.readable.visible or s.panel.is_open() or s.runner.is_active():
+		msg += "view did not end the dialogue; "
+	s.end_conversation()
+	s.state.counters[CTR] = 1
+	s.refresh_placements()
+	if not nota.visible or s.builder.ground_detail.get_cell_source_id(Vector2i(5, 4)) == -1:
+		msg += "conditional object not shown; "
+	s.state.counters[CTR] = 0
+	s.refresh_placements()
+	if nota.visible or s.builder.ground_detail.get_cell_source_id(Vector2i(5, 4)) != -1:
+		msg += "conditional object not hidden; "
+	s.queue_free()
+	return msg
+
+
+func test_authored_tiles_are_placed() -> String:
+	var s := _spawn()
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	var b: GridMapBuilder = s.builder
+	var msg := ""
+	if b.tiles_placed.get("ground", 0) != 2 or b.tiles_placed.get("overhead", 0) != 1:
+		msg += "tiles placed %s; " % b.tiles_placed
+	if not b.is_solid(Vector2i(1, 4)) or b.is_solid(Vector2i(3, 4)):
+		msg += "solid ground tiles; "
+	if b.overhead.get_child_count() < 1 or b.decals.size() != 0:
+		msg += "overhead %d decals %d; " % [b.overhead.get_child_count(), b.decals.size()]
+	s.queue_free()
+	return msg
+
+
+func test_canonical_slots_and_autosave() -> String:
+	var s := _spawn()
+	var msg := ""
+	s.save_slots = PackedStringArray(s.CANONICAL_SLOTS)
+	s.autosave_enabled = true
+	for slot in ["1", "2", "3", "auto"]:
+		s.saves.delete_slot(slot)
+	s.travel("tst.map.b", "llegada")
+	if not s.saves.has_slot("auto"):
+		msg += "no autosave on area change; "
+	s.open_menu()
+	s._on_menu("save")
+	if s.menu.items != ["save_1", "save_2", "save_3", "back"]:
+		msg += "save rows %s; " % [s.menu.items]
+	s._on_menu("save_2")
+	if not s.saves.has_slot("2") or s.saves.has_slot("1") or s.menu.visible:
+		msg += "slot 2 save; "
+	s.travel("pdp.map.village", "")
+	s.open_menu()
+	s._on_menu("load")
+	if not "load_auto" in s.menu.items:
+		msg += "load rows %s; " % [s.menu.items]
+	s._on_menu("load_2")
+	if s.map_id != "tst.map.b":
+		msg += "loaded into %s; " % s.map_id
+	s.open_menu()
+	s._on_menu("load")
+	s._on_menu("back")
+	if s.menu.items != PauseMenu.ITEMS:
+		msg += "back to main menu; "
+	s.menu.close()
+	for slot in ["1", "2", "3", "auto"]:
+		s.saves.delete_slot(slot)
+	s.queue_free()
+	return msg

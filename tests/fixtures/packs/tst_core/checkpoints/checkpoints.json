@@ -1,0 +1,60 @@
+{
+  "kind": "checkpoints",
+  "schema_version": "0.1",
+  "checkpoints": [
+    {
+      "id": "tst.cp.start",
+      "start": {
+        "map": "tst.map.a",
+        "spawn": "inicio"
+      },
+      "reach": [
+        {
+          "map": "tst.map.a",
+          "placement": "a"
+        },
+        {
+          "map": "tst.map.b",
+          "spawn": "llegada"
+        }
+      ],
+      "return_to": {
+        "map": "tst.map.a",
+        "spawn": "inicio"
+      }
+    },
+    {
+      "id": "tst.cp.open",
+      "state": {
+        "flags": {
+          "tst.flag.scene": true
+        },
+        "counters": {
+          "tst.ctr.a": 1
+        }
+      },
+      "start": {
+        "map": "tst.map.a",
+        "spawn": "inicio"
+      },
+      "reach": [
+        {
+          "map": "tst.map.c",
+          "object": "letrero"
+        },
+        {
+          "map": "tst.map.c",
+          "object": "nota"
+        },
+        {
+          "map": "tst.map.c",
+          "placement": "c1"
+        }
+      ],
+      "return_to": {
+        "map": "tst.map.a",
+        "spawn": "inicio"
+      }
+    }
+  ]
+}

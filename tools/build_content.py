@@ -13,6 +13,8 @@ Rules:
   pack must be art only (manifest, sprites/ documents and assets/sprites/ images); anything
   else in it fails the build. Matt approved this per build (D-027).
 - Godot import files (*.import) are not copied; Godot re-imports in game/.
+- Planning folders the engine never reads (PLANNING_FOLDERS: world and curriculum catalogs,
+  stage checkpoints) are not copied (D-030, D-043).
 - The output folder is cleared first and gets BUILD_MANIFEST.json (IDs, versions,
   classification, visibility, file count and a content hash per pack).
 - The assembled folder is validated with the validator in strict mode.
@@ -50,6 +52,7 @@ ART_ONLY_TOP = {"manifest.json", "sprites", "assets"}
 
 DEFAULT_ROOTS = [REPO / "content", REPO.parent / "herencia-content" / "content"]
 SKIP_SUFFIXES = (".import",)
+PLANNING_FOLDERS = {"world", "curriculum", "checkpoints"}
 
 
 class BuildError(Exception):
@@ -132,6 +135,8 @@ def assemble(pack_ids: list[str], roots: list[Path], out: Path, sealed_ok: set[s
         m = read_manifest(src)
         dest = out / src.name
         for f in pack_files(src):
+            if f.relative_to(src).parts[0] in PLANNING_FOLDERS:
+                continue
             target = dest / f.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, target)
