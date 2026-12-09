@@ -11,7 +11,7 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 ## Current milestone
 
-**M3: Android testing village: initial milestone complete.** Debug APKs built and initial physical phone testing passed; PR 22 merged at `dbfc4d77`, PR 24 (compact typing view) merged. M1 (engine foundations) is complete and the M2 core playtest passed. Next technical milestone: T-11 canonical gameplay systems, with remaining art and device acceptance follow-ups tracked separately.
+**M3: Android testing village: initial milestone complete.** Debug APKs built and initial physical phone testing passed; PR 22 merged at `dbfc4d77`, PR 24 (compact typing view) merged. M1 (engine foundations) is complete and the M2 core playtest passed. T-11 canonical gameplay systems and the T-16 engine features are complete, with remaining art and device acceptance follow-ups tracked separately.
 
 | Item | Status |
 |---|---|
@@ -60,11 +60,12 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
 | T-12 | Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu | P3 | Revisit only if a one-swipe Back is wanted | None |
 | T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24 merged, APK 0.1.2 passed on the Pixel 9 | None |
-| T-5 | Tuning config format | P1, PR 32 | `schemas/tuning.schema.json`, D-028 | None |
+| T-5 | Tuning config format | Done | PR 32: `schemas/tuning.schema.json`, D-028. Values are placeholders | None |
 | T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
-| T-11 | Before a canonical slice: map placement schema, SaveSystem with migrations, persistent learner mastery, player Field Guide, waking and dreaming reentry | P1, active | Plan in `docs/canonical-systems.md` (T-11a to T-11e). T-11a SaveSystem (PR 27) and T-11b learner mastery (PR 28) merged. T-11c Field Guide merged (PR 29). T-11d maps merged (PR 31). T-5 and T-11e world cycle: PR 32 | None (M3 done) |
+| T-11 | Canonical gameplay systems: SaveSystem, learner mastery, player Field Guide, maps content kind, world cycle (Lucidity, reentry) | Done | PRs 27, 28, 29, 31, 32 (D-023 to D-026, D-028, D-029); plan `docs/canonical-systems.md` | None |
+| T-14 | Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT), guide illustrations and large text. Map exits, transitions and mode or day conditions are covered by T-16 | P3 | One PR each | Content that needs them |
 | T-15 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | Done | PR 37 merged | None |
-| T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | P2 | PR 39 | None |
+| T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | Done | PR 39 merged | None |
 | T-17 | Production feasibility report: content counts per category against target budgets, counts only | Done | PR 37 merged | None |
 | T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | P1 | `docs/storyboard-vocabulary.md`, this thread's PR | None |
 | T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | P1 | Same PR | None |
@@ -92,7 +93,8 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-08: Head start for the specialist tracks: intake formats for World and Curriculum (T-15), decided engine features (T-16) and a feasibility count report (T-17). T-15 and T-17: PR 37 merged. T-16: PR 39.
+- 2026-12-08: PR 32 merged: T-5 tuning config format and T-11e world cycle. T-11 complete. Godot tests 134, pytest 230.
+- 2026-12-08: Head start for the specialist tracks: intake formats for World and Curriculum (T-15), decided engine features (T-16) and a feasibility count report (T-17). T-15 and T-17: PR 37 merged. T-16: PR 39 merged.
 - 2026-12-08: PR 31 merged: T-11d maps content kind; the testing village is built from Pueblo de Pruebas map content (pack 0.5.0). Godot tests 126, pytest 210.
 - 2026-12-08: Org change (Matt): plot, world and curriculum are separate disciplines reconciled by Headquarters. Specialist briefs in `docs/team-roles.md`.
 - 2026-12-07: Canonical Creature Art 0.1 (C-9) passed Matt's phone art review on the Pixel 9: APK 0.1.3 art review build (PR 30, D-027), sealed art-only pack `field_01` with 3 sprites walking loops in the testing village. Normal test builds still refuse sealed packs.
@@ -126,7 +128,6 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Open pull requests
 
-- PR 32: T-5 tuning config format and T-11e world cycle (Lucidity, reentry).
 - PR 26: art handbook link in the README (ChatGPT).
 - PR 23: superseded by PR 25 (merged); can be closed.
 - PR 20: Suno music import tool (separate; not needed for the phone test).
