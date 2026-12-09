@@ -27,6 +27,11 @@
               "op": "unlock_guide",
               "entry": "pdp.fg.criatura_a",
               "part": "ev1"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_a",
+              "part": "art_player"
             }
           ]
         },
@@ -203,6 +208,11 @@
               "op": "unlock_guide",
               "entry": "pdp.fg.criatura_b",
               "part": "ev1"
+            },
+            {
+              "op": "unlock_guide",
+              "entry": "pdp.fg.criatura_b",
+              "part": "art_player"
             }
           ]
         },
