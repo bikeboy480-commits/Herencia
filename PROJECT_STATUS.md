@@ -58,22 +58,27 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-4 | Art compatibility testing | Done | PR 22: real terrain, untinted cast, parchment panel; AC-ART-05, 06, 08 tested headless, 09 reviewed in 1x captures; AC-ART-02, 10, 11 need Matt's screens (M-2) | None |
 | T-9 | Android test build | Done | PR 22: touch controls, keyboard handling, text sizes, safe area readout, build and APK checks, APK 0.1.0 | None |
 | T-10 | Fix issues from the phone test | Done | Water edges and bush solid (PR 22, APK 0.1.1) | None |
-| T-12 | Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu | P3 | Revisit only if a one-swipe Back is wanted | None |
 | T-13 | Compact typing view: a short panel sits just above the phone keyboard (name, meters, Salir and Pistas, end of the prompt with scroll back, field and Decir, hint). Also: pinned test signing key and a double-click Windows installer (`tools/android/Install-Herencia.bat`) | Done | PR 24 merged, APK 0.1.2 passed on the Pixel 9 | None |
 | T-5 | Tuning config format | Done | PR 32: `schemas/tuning.schema.json`, D-028. Values are placeholders | None |
-| T-6 | Port the near-miss (`unclear`) rule to the Python validator | P3 | Validator change and tests | None |
 | T-11 | Canonical gameplay systems: SaveSystem, learner mastery, player Field Guide, maps content kind, world cycle (Lucidity, reentry) | Done | PRs 27, 28, 29, 31, 32 (D-023 to D-026, D-028, D-029); plan `docs/canonical-systems.md` | None |
-| T-14 | Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16 | P3 | One PR each | Content that needs them |
 | T-15 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | Done | PR 37 merged | None |
 | T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | Done | PR 39 merged | None |
 | T-17 | Production feasibility report: content counts per category against target budgets, counts only | Done | PR 37 merged | None |
 | T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | Done | PR 41 merged 2026-12-09 | None |
 | T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | Done | PR 41 merged 2026-12-09 | None |
-| T-20 | HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement | P2 | Later PRs | First slice storyboard |
 | T-21 | Gate B technical review and conversion plan for SB-001, IR-001, AR-001 (HQ issue 9 comment 7564116233): sealed plan TD-001 in herencia-content; repeatable waking recovery `spend_time` and `reentry_ready` (D-044, TD-IR3) | Done | Engine PR 44 merged 2026-12-10; TD-001 plus v0.1.1 addendum in herencia-content PR 22. Waiting only on HQ's Gate B decision, not on Claude | None |
 | T-22 | Review batch 2026-12-10: World Gate B dispositions (content 14), CM-003 (content 13), planned world and curriculum catalogs (content 17, 18), charter links (content 12); Field Guide illustration drawing (engine issue 36) | Done | Reviews posted 2026-12-10 on content PRs 12, 13, 14, 17, 18 and issue 9; Field Guide illustrations in PR 45 (merged) | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
+
+## Backlog
+
+Claude's engine follow-ups, done when content needs them. Not waiting on anyone and not part of the current milestone; an item moves back to Needs Claude when it becomes active.
+
+- **T-6** (P3): Port the near-miss (`unclear`) rule to the Python validator. Deliverable: Validator change and tests. Depends on: None.
+- **T-12** (P3): Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu. Deliverable: Revisit only if a one-swipe Back is wanted. Depends on: None.
+- **T-14** (P3): Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16. Deliverable: One PR each. Depends on: Content that needs them.
+- **T-20** (P2): HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement. Deliverable: Later PRs. Depends on: First slice storyboard.
 
 ## Blocked tasks and dependencies
 
