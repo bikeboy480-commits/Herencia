@@ -431,3 +431,21 @@ def test_walkable_legend_letter_is_walkable(ws):
     ws.edit(MAP, walk_letter)
     assert ws.codes() == []
     assert all(v == [] for v in _reach(ws).values())
+
+
+# --- English glosses for the tester switch (D-050) -----------------------------------------
+
+def _no_en(ws):
+    return {i.args["id"] for i in ws.run().issues if i.code == "W_STRING_NO_EN"}
+
+
+def test_canonical_string_without_en_warns(ws):
+    assert _no_en(ws) == set()  # test_only packs are not checked
+    _canonical(ws)
+    en = json.loads((ws.root / "tst_core" / "strings" / "en.json").read_text(encoding="utf-8"))["strings"]
+    es = json.loads((ws.root / "tst_core" / "strings" / "es-MX.json").read_text(encoding="utf-8"))["strings"]
+    before = _no_en(ws)
+    assert before == set(es) - set(en)
+    key = next(iter(set(es) & set(en)))
+    ws.edit("strings/en.json", lambda d: d["strings"].pop(key))
+    assert _no_en(ws) == before | {key}

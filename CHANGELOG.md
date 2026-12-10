@@ -5,7 +5,8 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
-- Batch 03 typed-pilot checks: every canonical match test case runs through the runtime matcher (covers the `unclear` cases the Python validator skips); T07 typed check (leaving at a canonical typed input, or an uncertain or unmatched answer, records no evidence and changes no state). Pueblo de Pruebas 0.5.0 shop prompts gain "Elegir" menus with the same meanings, so the spoiler-free phone build exercises the compact fallback. Test APK 0.1.5 (code 6).
+- Batch 03 typed-pilot checks: every canonical match test case runs through the runtime matcher (covers the `unclear` cases the Python validator skips); T07 typed check (leaving at a canonical typed input, or an uncertain or unmatched answer, records no evidence and changes no state). Pueblo de Pruebas 0.5.0 shop prompts gain "Elegir" menus with the same meanings, so the spoiler-free phone build exercises the compact fallback. Version 0.1.7 (code 8; 0.1.5 and 0.1.6 were test builds of this branch).
+- Tester English switch (D-050): test builds only (debug exports); pause menu row shows every menu label and content line in English, `[no EN]` marks missing glosses; validator warning `W_STRING_NO_EN` for canonical packs.
 - Compact keyboard fallback (D-048): Salir and Elegir stay in the field row when the compact typing view drops its header; validator warnings `W_INPUT_NO_MENU` and `W_INPUT_UNTESTED` for canonical typed inputs; slice test T03 runs every canonical input.
 - Per-map terrain legend (D-049): map `legend` paints tileset terrains by character with corner16 joins and hard edges; solid legend characters; validator `E_MAP_LEGEND`, `E_MAP_TERRAIN`.
 - Dialogue `locale` (D-047): home-language scenes show their text in English. First-slice smoke tests `game/tests/test_slice.gd` (run when herencia-content is beside the repo).

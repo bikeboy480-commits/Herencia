@@ -165,11 +165,11 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	if last_match["result"] == "unclear":
 		trace.append("say unclear")
 		# Uncertain recognition is never penalized: reply only, no deltas, no outcome check.
-		_queue.append(registry.text(str(enc.get("on_unclear", {}).get("reply", ""))) if enc.has("on_unclear") else TXT_NO_EFFECT)
+		_queue.append(registry.text(str(enc.get("on_unclear", {}).get("reply", ""))) if enc.has("on_unclear") else TesterLanguage.ui(TXT_NO_EFFECT))
 		return _next()
 	trace.append("say no_match")
 	var um: Dictionary = enc.get("on_unmatched", {})
-	_queue.append(registry.text(str(um["reply"])) if um.has("reply") else TXT_NO_EFFECT)
+	_queue.append(registry.text(str(um["reply"])) if um.has("reply") else TesterLanguage.ui(TXT_NO_EFFECT))
 	_apply_deltas(um.get("deltas", {}))
 	_check_outcomes()
 	return _next()
@@ -210,7 +210,7 @@ func _turn_command(cmd: String) -> Dictionary:
 				return _next()
 	misses += 1
 	trace.append("%s -> none" % cmd)
-	_queue.append(TXT_NOTHING_NEW if cmd in ["observar", "escuchar"] else TXT_NO_EFFECT)
+	_queue.append(TesterLanguage.ui(TXT_NOTHING_NEW if cmd in ["observar", "escuchar"] else TXT_NO_EFFECT))
 	return _next()
 
 
@@ -235,7 +235,7 @@ func _respond(r: Dictionary) -> Dictionary:
 				return _next()
 		warnings.append("E_RESOLVE %s" % r["resolve"])
 	if not r.has("reply") and r.get("deltas", {}).is_empty() and r.get("effects", []).is_empty():
-		_queue.append(TXT_NO_EFFECT)
+		_queue.append(TesterLanguage.ui(TXT_NO_EFFECT))
 	_check_outcomes()
 	return _next()
 
@@ -257,7 +257,7 @@ func _check_outcomes() -> void:
 	if bool(_profile.get("dream", false)) and int(meters["lucidity"]) <= 0:
 		trace.append("woke")
 		_ending = true
-		_queue.append(TXT_WOKE)
+		_queue.append(TesterLanguage.ui(TXT_WOKE))
 		return
 	var best: Dictionary = {}
 	for oc in enc.get("outcomes", []):
@@ -289,9 +289,9 @@ func _end_with(oc: Dictionary) -> void:
 		_queue.append(registry.text(str(oc["text"])))
 	else:
 		match str(res.get("safety", "")):
-			"withdrew": _queue.append(TXT_WITHDREW)
-			"escalated": _queue.append(TXT_ESCALATED)
-			_: _queue.append(TXT_DONE)
+			"withdrew": _queue.append(TesterLanguage.ui(TXT_WITHDREW))
+			"escalated": _queue.append(TesterLanguage.ui(TXT_ESCALATED))
+			_: _queue.append(TesterLanguage.ui(TXT_DONE))
 
 
 # --- Views -------------------------------------------------------------------------------
@@ -310,20 +310,20 @@ func _next() -> Dictionary:
 	if _ending:
 		return _finish()
 	view = _base("choice")
-	view["text"] = TXT_TURN
+	view["text"] = TesterLanguage.ui(TXT_TURN)
 	var opts: Array = []
 	var cmds: Array = enc.get("commands", [])
 	for i in cmds.size():
 		if cmds[i] == "hablar" and not can_speak():
 			continue
-		opts.append({"index": i, "text": COMMAND_LABELS.get(cmds[i], str(cmds[i]))})
+		opts.append({"index": i, "text": TesterLanguage.ui(COMMAND_LABELS.get(cmds[i], str(cmds[i])))})
 	view["options"] = opts
 	return view
 
 
 func _show_input() -> Dictionary:
 	view = _base("input")
-	view["text"] = TXT_SPEAK
+	view["text"] = TesterLanguage.ui(TXT_SPEAK)
 	var hints: Array = []
 	for h in enc.get("hints", []):
 		if state.check(h.get("conditions")):
@@ -351,7 +351,7 @@ func status_text() -> String:
 		shown.append("lucidity")
 	var parts := PackedStringArray()
 	for m in shown:
-		parts.append("%s %d" % [METER_LABELS[m], int(meters.get(m, 0))])
+		parts.append("%s %d" % [TesterLanguage.ui(METER_LABELS[m]), int(meters.get(m, 0))])
 	return "  ".join(parts)
 
 

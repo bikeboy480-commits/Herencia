@@ -360,6 +360,8 @@ func apply_settings() -> void:
 	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.queue_redraw()
 	hud.visible = settings.get_flag("debug")
+	TesterLanguage.english = settings.get_flag("tester_english") and TesterLanguage.available()
+	panel.input.placeholder_text = TesterLanguage.ui("Escribe en español...")
 
 
 func _process(delta: float) -> void:
@@ -669,14 +671,14 @@ func _on_world_tapped(pos: Vector2) -> void:
 			if n == nearest_in_range():
 				toggle_conversation()
 			else:
-				_set_notice("Acércate para hablar", 1500)
+				_set_notice(TesterLanguage.ui("Acércate para hablar"), 1500)
 			return
 	for o in map_objects:
 		if o.visible and Rect2(_object_rect(o)).has_point(world):
 			if o == nearest_object():
 				toggle_conversation()
 			else:
-				_set_notice("Acércate para mirar", 1500)
+				_set_notice(TesterLanguage.ui("Acércate para mirar"), 1500)
 			return
 
 
@@ -691,10 +693,18 @@ func open_menu() -> void:
 	audio.play_sfx("sfx.ui.confirm")
 
 
+## Main pause menu rows: PauseMenu.ITEMS, plus the tester English switch in test builds.
+static func main_menu_items() -> Array:
+	var items: Array = PauseMenu.ITEMS.duplicate()
+	if TesterLanguage.available():
+		items.insert(items.find("debug") + 1, PauseMenu.TESTER_ITEM)
+	return items
+
+
 ## Label for a save slot row: its name and whether it holds a save.
 func _slot_label(slot: String) -> String:
-	var name := "Autoguardado" if slot == AUTOSAVE_SLOT else "Ranura %s" % slot
-	return name + ("" if saves.has_slot(slot) else " (vacía)")
+	var name := TesterLanguage.ui("Autoguardado") if slot == AUTOSAVE_SLOT else TesterLanguage.ui("Ranura %s") % slot
+	return name + ("" if saves.has_slot(slot) else TesterLanguage.ui(" (vacía)"))
 
 
 func _refresh_menu() -> void:
@@ -709,25 +719,26 @@ func _refresh_menu() -> void:
 			menu.items.append(row)
 			menu.labels[row] = _slot_label(slot)
 		menu.items.append("back")
-		menu.labels["back"] = "Volver"
-		menu.info = "Guardar partida" if _menu_mode == "save" else "Cargar partida"
+		menu.labels["back"] = TesterLanguage.ui("Volver")
+		menu.info = TesterLanguage.ui("Guardar partida") if _menu_mode == "save" else TesterLanguage.ui("Cargar partida")
 		menu.queue_redraw()
 		return
-	menu.items = PauseMenu.ITEMS.duplicate()
-	var yes := func(k: String) -> String: return "sí" if settings.get_flag(k) else "no"
+	menu.items = main_menu_items()
+	var yes := func(k: String) -> String: return TesterLanguage.ui("sí") if settings.get_flag(k) else TesterLanguage.ui("no")
 	menu.labels = {
-		"hints": "Pistas: %s" % yes.call("hints"),
-		"large_text": "Letra grande: %s" % yes.call("large_text"),
-		"no_autocorrect": "Autocorrección del teclado: %s" % ("no" if settings.get_flag("no_autocorrect") else "sí"),
-		"music": "Música: %d%%" % roundi(audio.volumes.get("music", 0) * 100),
-		"sfx": "Efectos: %d%%" % roundi(audio.volumes.get("sfx", 0) * 100),
-		"touch_controls": "Controles táctiles: %s" % yes.call("touch_controls"),
-		"debug": "Datos de prueba: %s" % yes.call("debug"),
-		"guide": "Guía de campo" + (" (%d con novedades)" % guide.new_count() if guide.new_count() > 0 else ""),
-		"save": "Guardar partida",
-		"load": "Cargar partida" if saves.has_slot(SAVE_SLOT) else "Cargar partida (vacío)",
-		"reset": "Reiniciar el pueblo",
-		"close": "Volver",
+		"hints": TesterLanguage.ui("Pistas: %s") % yes.call("hints"),
+		"large_text": TesterLanguage.ui("Letra grande: %s") % yes.call("large_text"),
+		"no_autocorrect": TesterLanguage.ui("Autocorrección del teclado: %s") % (TesterLanguage.ui("no") if settings.get_flag("no_autocorrect") else TesterLanguage.ui("sí")),
+		"music": TesterLanguage.ui("Música: %d%%") % roundi(audio.volumes.get("music", 0) * 100),
+		"sfx": TesterLanguage.ui("Efectos: %d%%") % roundi(audio.volumes.get("sfx", 0) * 100),
+		"touch_controls": TesterLanguage.ui("Controles táctiles: %s") % yes.call("touch_controls"),
+		"debug": TesterLanguage.ui("Datos de prueba: %s") % yes.call("debug"),
+		PauseMenu.TESTER_ITEM: TesterLanguage.menu_label(),
+		"guide": TesterLanguage.ui("Guía de campo") + (TesterLanguage.ui(" (%d con novedades)") % guide.new_count() if guide.new_count() > 0 else ""),
+		"save": TesterLanguage.ui("Guardar partida"),
+		"load": TesterLanguage.ui("Cargar partida") if saves.has_slot(SAVE_SLOT) else TesterLanguage.ui("Cargar partida (vacío)"),
+		"reset": TesterLanguage.ui("Reiniciar el pueblo"),
+		"close": TesterLanguage.ui("Volver"),
 	}
 	menu.info = "%s\nHerencia %s, Pueblo de Pruebas" % [ScreenMetrics.report(),
 		ProjectSettings.get_setting("application/config/version", "dev")]
@@ -739,9 +750,9 @@ func _on_menu(id: String) -> void:
 	if id.begins_with("save_") or id.begins_with("load_"):
 		var slot := id.substr(5)
 		if id.begins_with("save_"):
-			_set_notice("Partida guardada" if save_game(slot) else "No se pudo guardar", 2000)
+			_set_notice(TesterLanguage.ui("Partida guardada") if save_game(slot) else TesterLanguage.ui("No se pudo guardar"), 2000)
 		elif saves.has_slot(slot):
-			_set_notice("Partida cargada" if load_game(slot) else "No se pudo cargar", 2000)
+			_set_notice(TesterLanguage.ui("Partida cargada") if load_game(slot) else TesterLanguage.ui("No se pudo cargar"), 2000)
 		else:
 			return
 		_menu_mode = ""
@@ -753,7 +764,7 @@ func _on_menu(id: String) -> void:
 			menu.selected = 0
 			_refresh_menu()
 			return
-		"hints", "large_text", "touch_controls", "debug":
+		"hints", "large_text", "touch_controls", "debug", PauseMenu.TESTER_ITEM:
 			settings.set_flag(id, not settings.get_flag(id))
 			apply_settings()
 		"no_autocorrect":
@@ -770,7 +781,7 @@ func _on_menu(id: String) -> void:
 				menu.selected = 0
 				_refresh_menu()
 				return
-			_set_notice("Partida guardada" if save_game() else "No se pudo guardar", 2000)
+			_set_notice(TesterLanguage.ui("Partida guardada") if save_game() else TesterLanguage.ui("No se pudo guardar"), 2000)
 			menu.close()
 			return
 		"load":
@@ -780,7 +791,7 @@ func _on_menu(id: String) -> void:
 				_refresh_menu()
 				return
 			if saves.has_slot(SAVE_SLOT):
-				_set_notice("Partida cargada" if load_game() else "No se pudo cargar", 2000)
+				_set_notice(TesterLanguage.ui("Partida cargada") if load_game() else TesterLanguage.ui("No se pudo cargar"), 2000)
 				menu.close()
 				return
 		"reset":

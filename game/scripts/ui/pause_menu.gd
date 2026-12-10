@@ -8,8 +8,10 @@ signal activated(id: String)
 
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const BOX := Rect2i(150, 14, 340, 332)
-const ROW_H := 20
+const ROW_H := 19
 const ITEMS := ["hints", "large_text", "no_autocorrect", "music", "sfx", "touch_controls", "debug", "guide", "save", "load", "reset", "close"]
+## Test builds add this row after "debug" (D-050, TesterLanguage.available()).
+const TESTER_ITEM := "tester_english"
 const C_FILL := Color("#f8ebc5")
 const C_BORDER := Color("#50392c")
 const C_INK := Color("#191d27")
@@ -86,7 +88,7 @@ func _draw() -> void:
 	draw_rect(b, C_BORDER)
 	draw_rect(b.grow(-2), C_FILL)
 	draw_rect(b.grow(-4), C_DIM, false, 1.0)
-	_text(BOX.position.x + 14, BOX.position.y + 10, "Menú", C_BORDER)
+	_text(BOX.position.x + 14, BOX.position.y + 10, TesterLanguage.ui("Menú"), C_BORDER)
 	for i in items.size():
 		var r := row_rect(i)
 		if i == selected:

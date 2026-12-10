@@ -162,7 +162,7 @@ func _init() -> void:
 	box.content_margin_bottom = 0
 	for s in ["normal", "focus", "read_only"]:
 		input.add_theme_stylebox_override(s, box)
-	input.placeholder_text = "Escribe en español..."
+	input.placeholder_text = TesterLanguage.ui("Escribe en español...")
 	input.max_length = 120
 	input.context_menu_enabled = false
 	input.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
@@ -264,7 +264,7 @@ func set_no_autocorrect(on: bool) -> void:
 
 ## The "Decir" button left of the field (touch mode and the compact view).
 func say_button_rect() -> Rect2i:
-	var w := _w_at("Decir", font_size) + 12
+	var w := _w_at(TesterLanguage.ui("Decir"), font_size) + 12
 	return Rect2i(panel_rect.end.x - PAD - ARROW_W - w, reply_y - 1, w, row + 2)
 
 
@@ -439,9 +439,9 @@ func footer_buttons() -> Dictionary:
 
 func _button_label(id: String) -> String:
 	match id:
-		"exit": return "Salir"
-		"hints": return "Pistas: sí" if hints_enabled else "Pistas: no"
-		"menu": return "Elegir"
+		"exit": return TesterLanguage.ui("Salir")
+		"hints": return TesterLanguage.ui("Pistas: sí") if hints_enabled else TesterLanguage.ui("Pistas: no")
+		"menu": return TesterLanguage.ui("Elegir")
 	return id
 
 
@@ -775,10 +775,10 @@ func _draw() -> void:
 			var b := say_button_rect()
 			draw_rect(Rect2(b), C_INNER)
 			draw_rect(Rect2(b), C_BORDER, false, 1.0)
-			_body(b.position.x + 6, b.position.y + 1, "Decir", C_INK)
+			_body(b.position.x + 6, b.position.y + 1, TesterLanguage.ui("Decir"), C_INK)
 	var hint := current_hint()
 	if last and not hint.is_empty():
-		_body(x, hint_y, "Pista: " + str(hint["text"]), C_HINT)
+		_body(x, hint_y, TesterLanguage.ui("Pista: ") + str(hint["text"]), C_HINT)
 	_text(x, footer_y, _footer(last), C_DIM)
 	if touch_mode:
 		var fb := footer_buttons()
@@ -825,38 +825,38 @@ func _draw_compact(x: int) -> void:
 	var sb := say_button_rect()
 	draw_rect(Rect2(sb), C_INNER)
 	draw_rect(Rect2(sb), C_BORDER, false, 1.0)
-	_body(sb.position.x + 6, sb.position.y + 1, "Decir", C_INK)
+	_body(sb.position.x + 6, sb.position.y + 1, TesterLanguage.ui("Decir"), C_INK)
 	var hint := current_hint()
 	if not hint.is_empty():
-		_body(x, hint_y, "Pista: " + str(hint["text"]), C_HINT)
+		_body(x, hint_y, TesterLanguage.ui("Pista: ") + str(hint["text"]), C_HINT)
 
 
 func _footer(last: bool) -> String:
 	if touch_mode:
 		return _touch_footer(last)
 	if not last:
-		return "E: seguir"
+		return TesterLanguage.ui("E: seguir")
 	match str(view.get("kind")):
 		"line":
-			return "E: seguir"
+			return TesterLanguage.ui("E: seguir")
 		"choice":
-			return "↑↓: elegir   E: aceptar"
+			return TesterLanguage.ui("↑↓: elegir   E: aceptar")
 		"input":
 			var h := ""
 			if not view.get("hints", []).is_empty():
-				h = "   F1: ocultar pistas" if hints_enabled else "   F1: pistas"
-			return "Enter: decir" + h + "   Esc: salir"
+				h = TesterLanguage.ui("   F1: ocultar pistas") if hints_enabled else TesterLanguage.ui("   F1: pistas")
+			return TesterLanguage.ui("Enter: decir") + h + TesterLanguage.ui("   Esc: salir")
 	return ""
 
 
 func _touch_footer(last: bool) -> String:
 	if not last:
-		return "Toca para seguir"
+		return TesterLanguage.ui("Toca para seguir")
 	match str(view.get("kind")):
 		"line":
-			return "Toca para seguir"
+			return TesterLanguage.ui("Toca para seguir")
 		"choice":
-			return "Toca una respuesta y tócala otra vez para decirla"
+			return TesterLanguage.ui("Toca una respuesta y tócala otra vez para decirla")
 		"input":
-			return "Toca el campo para escribir"
+			return TesterLanguage.ui("Toca el campo para escribir")
 	return ""

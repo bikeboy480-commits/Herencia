@@ -156,7 +156,7 @@ func _build_lines(v: Dictionary) -> void:
 		return
 	var width := PAGE.size.x
 	_add(str(v["name"]), C_INK, 0, width)
-	var head: String = CATEGORIES.get(v["category"], "Otro")
+	var head: String = TesterLanguage.ui(CATEGORIES.get(v["category"], "Otro"))
 	if int(v["number"]) >= 0:
 		head = "Nº %02d · %s" % [int(v["number"]), head]
 	_add(head, C_DIM, 0, width)
@@ -172,29 +172,29 @@ func _build_lines(v: Dictionary) -> void:
 		if parts.is_empty() and locked == 0:
 			continue
 		lines.append({"text": "", "color": C_INK, "indent": 0})
-		_add(LAYER_TITLES[layer], C_BORDER, 0, width)
+		_add(TesterLanguage.ui(LAYER_TITLES[layer]), C_BORDER, 0, width)
 		for p in parts:
 			var tag := ""
 			match layer:
 				"original":
 					if p["contested"] and p["supported"]:
-						tag = " (en duda y apoyado)"
+						tag = TesterLanguage.ui(" (en duda y apoyado)")
 					elif p["contested"]:
-						tag = " (en duda)"
+						tag = TesterLanguage.ui(" (en duda)")
 					elif p["supported"]:
-						tag = " (apoyado)"
+						tag = TesterLanguage.ui(" (apoyado)")
 				"evidence":
 					if not p["contradicts"].is_empty():
-						tag = " (contradice el relato)"
+						tag = TesterLanguage.ui(" (contradice el relato)")
 					elif not p["supports"].is_empty():
-						tag = " (apoya el relato)"
+						tag = TesterLanguage.ui(" (apoya el relato)")
 			var mark := "* " if p["new"] else "- "
-			_add("%s%s: %s%s" % [mark, TOPICS.get(p["topic"], "Otro"), p["text"], tag], C_NEW if p["new"] else C_INK, 8, width)
+			_add("%s%s: %s%s" % [mark, TesterLanguage.ui(TOPICS.get(p["topic"], "Otro")), p["text"], tag], C_NEW if p["new"] else C_INK, 8, width)
 		if locked > 0:
-			_add("  (%d por descubrir)" % locked, C_DIM, 8, width)
+			_add(TesterLanguage.ui("  (%d por descubrir)") % locked, C_DIM, 8, width)
 	if plate == null and not v["illustrations"].is_empty():
 		lines.append({"text": "", "color": C_INK, "indent": 0})
-		_add("Ilustraciones: %d" % v["illustrations"].size(), C_DIM, 0, width)
+		_add(TesterLanguage.ui("Ilustraciones: %d") % v["illustrations"].size(), C_DIM, 0, width)
 
 
 ## Text rows the plate occupies (whole rows, so scrolling stays line based).
@@ -256,13 +256,13 @@ func _draw() -> void:
 	draw_rect(b, C_BORDER)
 	draw_rect(b.grow(-2), C_FILL)
 	draw_rect(b.grow(-4), C_DIM, false, 1.0)
-	_text(BOX.position.x + 12, BOX.position.y + 10, "Guía de campo", C_BORDER)
+	_text(BOX.position.x + 12, BOX.position.y + 10, TesterLanguage.ui("Guía de campo"), C_BORDER)
 	var cr := close_rect()
 	draw_rect(Rect2(cr), C_SELECT)
-	_text(cr.position.x + 8, cr.position.y + 4, "Cerrar", C_INK)
+	_text(cr.position.x + 8, cr.position.y + 4, TesterLanguage.ui("Cerrar"), C_INK)
 	draw_line(Vector2(PAGE.position.x - 6, LIST.position.y), Vector2(PAGE.position.x - 6, LIST.end.y), C_DIM)
 	if list.is_empty():
-		_text(PAGE.position.x, PAGE.position.y, "Aún no hay entradas.", C_DIM)
+		_text(PAGE.position.x, PAGE.position.y, TesterLanguage.ui("Aún no hay entradas."), C_DIM)
 		return
 	for i in list.size():
 		var r := row_rect(i)
