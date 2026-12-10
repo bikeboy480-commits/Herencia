@@ -9,6 +9,11 @@
 ## is visible in play instead of silently staying Spanish.
 ##
 ## Typed input is unaffected: the player still types Spanish and matching is unchanged.
+##
+## Player menu language (D-051, all builds): EN is also the player-facing English UI table.
+## Menus start in English (beginner onramp, HQ issue 9 comment 7597489454); the player may
+## switch them to Spanish in the pause menu (`menus_spanish`). That setting covers engine
+## labels only, never content: dialogue shows its authored locale (D-047).
 class_name TesterLanguage
 extends RefCounted
 
@@ -113,22 +118,35 @@ const EN := {
 
 ## The switch. Read through active(); set from UiSettings "tester_english".
 static var english := false
+## Player setting (D-051): engine labels in Spanish instead of the default English.
+static var menus_spanish := false
+## Tests only: behave like a release export (the tester switch is neither offered nor honoured).
+static var simulate_release := false
 
 
 ## True in test (debug) builds only. Release exports never offer or honour the switch.
 static func available() -> bool:
-	return OS.is_debug_build()
+	return OS.is_debug_build() and not simulate_release
 
 
 static func active() -> bool:
 	return english and available()
 
 
-## Engine UI text: `es` as is, or its English while the switch is on.
+## Engine UI text. English by default (D-051) and always while the tester switch is on; the
+## Spanish stand-in when the player chose Spanish menus. A label without English is marked
+## only for testers; players get the Spanish rather than a marker.
 static func ui(es: String) -> String:
-	if not active():
+	if active():
+		return str(EN[es]) if EN.has(es) else MISSING + es
+	if menus_spanish:
 		return es
-	return str(EN[es]) if EN.has(es) else MISSING + es
+	return str(EN.get(es, es))
+
+
+## Pause menu label for the player's menu language row, written in the language it shows.
+static func menu_language_label() -> String:
+	return "Menús: español" if menus_spanish else "Menus: English"
 
 
 ## Pause menu label for the switch itself. Always English: it is for testers who need it.

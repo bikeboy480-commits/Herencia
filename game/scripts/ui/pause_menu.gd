@@ -9,7 +9,7 @@ signal activated(id: String)
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const BOX := Rect2i(150, 14, 340, 332)
 const ROW_H := 19
-const ITEMS := ["hints", "large_text", "no_autocorrect", "music", "sfx", "touch_controls", "debug", "guide", "save", "load", "reset", "close"]
+const ITEMS := ["menus_spanish", "hints", "large_text", "no_autocorrect", "music", "sfx", "touch_controls", "debug", "guide", "save", "load", "reset", "close"]
 ## Test builds add this row after "debug" (D-050, TesterLanguage.available()).
 const TESTER_ITEM := "tester_english"
 const C_FILL := Color("#f8ebc5")

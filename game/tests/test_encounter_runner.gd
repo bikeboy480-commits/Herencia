@@ -90,7 +90,7 @@ func test_calm_before_observing_and_unclear_cost_nothing() -> String:
 	r.start("pdp.enc.puente")
 	_read(r)
 	_cmd(r, "calmar")
-	var msg := "" if _read(r) == [EncounterRunner.TXT_NO_EFFECT] and r.meters["tension"] == 1 else "calm without observing changed something; "
+	var msg := "" if _read(r) == [TesterLanguage.ui(EncounterRunner.TXT_NO_EFFECT)] and r.meters["tension"] == 1 else "calm without observing changed something; "
 	_say(r, "Hola", true)
 	if _read(r) != [reg.text("pdp.str.puente_unclear")] or r.meters["tension"] != 1 or r.meters["mutual_understanding"] != 0:
 		msg += "uncertain recognition cost something; "
@@ -100,7 +100,7 @@ func test_calm_before_observing_and_unclear_cost_nothing() -> String:
 	_read(r)
 	_cmd(r, "observar"); _read(r)
 	_cmd(r, "observar")
-	if _read(r) != [EncounterRunner.TXT_NOTHING_NEW]:
+	if _read(r) != [TesterLanguage.ui(EncounterRunner.TXT_NOTHING_NEW)]:
 		msg += "observing twice did not say nothing new; "
 	_cmd(r, "escuchar")
 	if _read(r) != [reg.text("pdp.str.puente_obs_sonido")]:
@@ -117,13 +117,13 @@ func test_bridge_escalation_and_withdrawal() -> String:
 	var msg := "" if r.view["kind"] == "choice" and r.meters["tension"] == 2 else "first miss: %s %d; " % [r.view["kind"], r.meters["tension"]]
 	_say(r, "quiero el agua")
 	var lines := _read(r)
-	if r.view.get("outcome") != "escalada" or lines.back() != EncounterRunner.TXT_ESCALATED:
+	if r.view.get("outcome") != "escalada" or lines.back() != TesterLanguage.ui(EncounterRunner.TXT_ESCALATED):
 		msg += "escalation %s %s; " % [r.view, lines]
 	r.start("pdp.enc.puente")
 	_read(r)
 	_cmd(r, "retirarse")
 	lines = _read(r)
-	if r.view.get("outcome") != "retirada" or lines != [EncounterRunner.TXT_WITHDREW]:
+	if r.view.get("outcome") != "retirada" or lines != [TesterLanguage.ui(EncounterRunner.TXT_WITHDREW)]:
 		msg += "withdrawal %s %s; " % [r.view, lines]
 	if not st.check({"op": "encounter_outcome", "encounter": "pdp.enc.puente", "outcome": "retirada"}):
 		msg += "most recent outcome not retirada; "
@@ -142,7 +142,7 @@ func test_clearing_nonverbal_identification() -> String:
 	if _read(r) != [reg.text("pdp.str.claro_obs_canto")]:
 		msg += "listen; "
 	_cmd(r, "objeto")
-	if _read(r) != [EncounterRunner.TXT_NO_EFFECT]:
+	if _read(r) != [TesterLanguage.ui(EncounterRunner.TXT_NO_EFFECT)]:
 		msg += "object without response; "
 	_cmd(r, "observar"); _read(r)
 	if r.view["kind"] != "choice":
@@ -177,7 +177,7 @@ func test_withdraw_fallback_dream_wake_and_dialogue_handoff() -> String:
 	var r := EncounterRunner.new(g, st, null, PROFILES)
 	var msg := ""
 	r.start("t.enc.e")
-	if r.status_text() != "Lucidez 1":
+	if r.status_text() != TesterLanguage.ui("Lucidez") + " 1":
 		msg += "dream status '%s'; " % r.status_text()
 	_cmd(r, "retirarse")
 	_read(r)
@@ -186,7 +186,7 @@ func test_withdraw_fallback_dream_wake_and_dialogue_handoff() -> String:
 	r.start("t.enc.e")
 	_cmd(r, "observar")
 	var lines := _read(r)
-	if lines.back() != EncounterRunner.TXT_WOKE or r.view.get("outcome") != "":
+	if lines.back() != TesterLanguage.ui(EncounterRunner.TXT_WOKE) or r.view.get("outcome") != "":
 		msg += "lucidity 0 did not wake: %s %s; " % [lines, r.view]
 	var d := DialogueRunner.new(g, st)
 	d.start("t.dlg.d")
@@ -228,7 +228,7 @@ func test_creature_encounter_in_scene() -> String:
 		elif p.view["kind"] == "choice":
 			var i := -1
 			for k in p.view["options"].size():
-				if p.view["options"][k]["text"] == "Observar":
+				if p.view["options"][k]["text"] == TesterLanguage.ui("Observar"):
 					i = k
 			p.select(i)
 			p.chosen.emit(p.view["options"][i]["index"])

@@ -361,6 +361,7 @@ func apply_settings() -> void:
 	touch.queue_redraw()
 	hud.visible = settings.get_flag("debug")
 	TesterLanguage.english = settings.get_flag("tester_english") and TesterLanguage.available()
+	TesterLanguage.menus_spanish = settings.get_flag("menus_spanish")
 	panel.input.placeholder_text = TesterLanguage.ui("Escribe en español...")
 
 
@@ -734,6 +735,7 @@ func _refresh_menu() -> void:
 		"touch_controls": TesterLanguage.ui("Controles táctiles: %s") % yes.call("touch_controls"),
 		"debug": TesterLanguage.ui("Datos de prueba: %s") % yes.call("debug"),
 		PauseMenu.TESTER_ITEM: TesterLanguage.menu_label(),
+		"menus_spanish": TesterLanguage.menu_language_label(),
 		"guide": TesterLanguage.ui("Guía de campo") + (TesterLanguage.ui(" (%d con novedades)") % guide.new_count() if guide.new_count() > 0 else ""),
 		"save": TesterLanguage.ui("Guardar partida"),
 		"load": TesterLanguage.ui("Cargar partida") if saves.has_slot(SAVE_SLOT) else TesterLanguage.ui("Cargar partida (vacío)"),
@@ -764,7 +766,7 @@ func _on_menu(id: String) -> void:
 			menu.selected = 0
 			_refresh_menu()
 			return
-		"hints", "large_text", "touch_controls", "debug", PauseMenu.TESTER_ITEM:
+		"hints", "large_text", "touch_controls", "debug", PauseMenu.TESTER_ITEM, "menus_spanish":
 			settings.set_flag(id, not settings.get_flag(id))
 			apply_settings()
 		"no_autocorrect":
