@@ -39,6 +39,9 @@ const EN := {
 	"Toca para seguir": "Tap to continue",
 	"Toca una respuesta y tócala otra vez para decirla": "Tap a reply, then tap it again to say it",
 	"Toca el campo para escribir": "Tap the field to type",
+	"Inglés: sí": "English: on",
+	"Inglés: no": "English: off",
+	"   F2: inglés": "   F2: English",
 	# Encounters
 	"Observar": "Observe",
 	"Escuchar": "Listen",
