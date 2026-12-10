@@ -187,6 +187,20 @@ func text(key: String, locale: String = LOCALE) -> String:
 	return str(t) if t != null else "[%s]" % key
 
 
+## Player-facing English meaning of a content string (D-052): the pack's `en` text for a
+## line shown in `locale`, or "" when there is nothing to add (home-language locale, the tester
+## switch already shows English, or the key has no English). Never affects matching.
+func gloss(key: String, locale: String = LOCALE) -> String:
+	if key == "" or locale.begins_with("en") or TesterLanguage.active():
+		return ""
+	var e = strings.get("en", {}).get(key)
+	if e == null:
+		return ""
+	var t := str(e)
+	var shown = strings.get(locale, {}).get(key)
+	return "" if shown != null and str(shown).strip_edges().to_lower() == t.strip_edges().to_lower() else t
+
+
 func character_name(character_id: String, locale: String = LOCALE) -> String:
 	var c: Dictionary = characters.get(character_id, {})
 	return text(str(c["name"]), locale) if c.has("name") else ""
