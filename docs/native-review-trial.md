@@ -1,6 +1,10 @@
 # Native Mexican Spanish reviewer | HQ-07 trial brief v0.1
 
-2026-12-09. Spoiler-free, noncanonical C-6 source. Prepared under HQ authorization (engine issue #9 comment 7560973731). No hiring, payment, outreach or native verification has occurred; this is the material for a proposed paid trial after Matt approves terms. Native review is required before production lock, not before storyboarding.
+2026-12-09. Spoiler-free, noncanonical C-6 source.
+
+**STATUS: optional / deferred.** Matt's 2026-12-10 decision (engine #9 comment 7595694647) removes external native-language review as a production, merge, slice-acceptance or release gate. Do not recruit, contact, hire or pay reviewers. This document is retained as a historical trial reference for optional future feedback only. Current acceptance is CM internal linguistic/semantic review, Dialogue revision, TD strict validation, actual matcher/route tests and playtest. Prior statements below about mandatory review or next outreach decisions are superseded; no native_verified claim without actual review.
+
+Historical brief: Prepared under HQ authorization (engine issue #9 comment 7560973731). No hiring, payment, outreach or native verification has occurred; this is the material for a proposed paid trial after Matt approves terms. External native review is no longer required before production lock or any other gate.
 
 ## 1. Role and sourcing
 
@@ -78,7 +82,7 @@ Output template: reviewer code | source revision | item ID | context | dispositi
 
 ## 5. Production workflow
 
-Curriculum Manager reviews responses and adjudicates disagreements, consulting a second region-informed reviewer when needed. Implement approved wording only in later authoring work with technical director and actual matcher regression fixtures. An actual native speaker must review the final text/formulations in context before native-verified status; if materially revised, return to draft/review. Record reviewed ID/version, reviewer, date and disposition, not merely candidate credentials. Internal review, native verification, validator pass and learner playtest are separate. C-6 remains completed internal review; actual native verification and hands-on language acceptance remain outstanding. Track effort (items reviewed, meaningful corrections, time with consent, rework) for production benchmarking; no invented rates or release promises. 
+Curriculum Manager reviews responses and adjudicates disagreements, consulting a second region-informed reviewer when needed. Implement approved wording only in later authoring work with technical director and actual matcher regression fixtures. If external feedback is later commissioned, an actual native speaker must review the final text/formulations in context before native-verified status; if materially revised, return to draft/review. Record reviewed ID/version, reviewer, date and disposition, not merely candidate credentials. Internal review, native verification, validator pass and learner playtest are separate. C-6 remains completed internal review; actual native verification and hands-on language acceptance remain outstanding. Track effort (items reviewed, meaningful corrections, time with consent, rework) for production benchmarking; no invented rates or release promises. 
 
 ## 6. HQ-07 sourcing checkpoint (2026-12-10)
 
@@ -93,4 +97,4 @@ Gate B authorization engine #9 comment 7592878045: source actual prospective nat
 
 Prioritize the UV referral for the lead reviewer, Magda as an individually identifiable alternative subject to confirmation, and Alejandra or Bertha as possible independent regional/conversational reviewers. Jorge L. (Preply, Xalapa) appeared relevant but the opened profile explicitly said not accepting new students; do not rely on that as an available lead. No current rate or slot asserted, no payment arrangement, no contact sent. Obtain agreement on editorial scope, price, confidentiality and lawful sharing, then run the existing noncanonical trial and document the actual result. Do not require free work or misrepresent editorial work as a language lesson; use platform-compliant contact and terms. For first slice review additionally ask about ordinary transit/address language, small-town neighbor register, tool and location terms, respectful requests/decline, contextual rephrase and English scaffold accuracy. Review actual canonical draft items only after appropriate confidentiality and approval; no automatic native-verified status from hiring or credentials alone.
 
-**Next decision:** HQ/Matt to authorize initial nonbinding outreach and approve paid trial terms before engagement; no hiring/payment implied by Gate B. All project Spanish remains draft.
+**Current disposition:** deferred unless Matt explicitly requests external feedback later. No outreach, engagement or payment authorized. Internal review and tested behavior govern acceptance; do not claim native verification.
