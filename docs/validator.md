@@ -54,7 +54,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_DEAD_END / E_NO_TERMINAL | Quest stage with no way forward, or quest with no ending |
 | E_RANGE | Counter min, max or default inconsistent |
 | E_MINIMAL_PAIR | Minimal pair forms differ by more than accents |
-| E_AMBIGUOUS_FORMULATION | Formulations of different intents normalize to the same input |
+| E_INPUT_MENU | An input's `menu` names a node that is not a `choice` (D-045) |
+| E_AMBIGUOUS_FORMULATION | Formulations of different intents normalize to the same input, and one loaded pack can see both intents (D-046) |
 | E_SLOT | Slot used but not declared, declared but unused, or declared twice; a slot value ID listed twice |
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |

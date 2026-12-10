@@ -747,6 +747,7 @@ class Validator:
                     self.err("E_LOCAL_DUPLICATE", ctx, f"{base}/nodes/{j}/id", "node {loc} is defined twice",
                              loc=Local(n["id"]))
                 nodes.setdefault(n["id"], j)
+            menu_checks = []
             for j, n in enumerate(dlg["nodes"]):
                 np = f"{base}/nodes/{j}"
                 t = n["type"]
@@ -786,6 +787,9 @@ class Validator:
                         targets.append((a["next"], ap + "/next"))
                     targets.append((n["on_unclear"], np + "/on_unclear"))
                     targets.append((n["on_unmatched"], np + "/on_unmatched"))
+                    if "menu" in n:
+                        targets.append((n["menu"], np + "/menu"))
+                        menu_checks.append((n["menu"], np + "/menu"))
                 elif t == "branch":
                     for k, b in enumerate(n["branches"]):
                         bp = f"{np}/branches/{k}"
@@ -809,6 +813,9 @@ class Validator:
                         self.err("E_LOCAL_MISSING", ctx, tp, "node {loc} is not defined", loc=Local(tgt))
                     else:
                         edges[n["id"]].append(tgt)
+            for tgt, tp in menu_checks:
+                if tgt in nodes and dlg["nodes"][nodes[tgt]]["type"] != "choice":
+                    self.err("E_INPUT_MENU", ctx, tp, "menu {loc} must be a choice node", loc=Local(tgt))
             if dlg["start"] not in nodes:
                 self.err("E_LOCAL_MISSING", ctx, base + "/start", "start node {loc} is not defined",
                          loc=Local(dlg["start"]))
@@ -1321,21 +1328,36 @@ class Validator:
                          id=Id(mid), got=got, want=want)
 
     def _check_ambiguity(self):
-        """Formulations of different intents must never normalize to the same text."""
+        """Formulations of different intents must never normalize to the same text when one pack
+        can see both intents (D-045). A dialogue or encounter only offers intents its own pack can
+        see (itself and its dependencies, E_REF_SCOPE), so packs that no loaded pack sees together,
+        such as a sandbox pack and an unrelated canonical pack, never compete at one prompt."""
         protected = normalize.protected_forms(self.minimal_pair_forms)
-        seen = {}
+        scopes = [vis | {pid} for pid, vis in self.visible.items()]
+
+        def co_visible(a, b):
+            if a == b:
+                return True
+            if a not in self.visible or b not in self.visible:
+                return True  # manifest problems: stay strict
+            return any(a in s and b in s for s in scopes)
+
+        seen = defaultdict(list)  # normalized text -> [(formulation, intent, pack)]
         for fid, intent, text, ctx, ptr in self.formulation_texts:
             key = normalize.normalize(text, protected)
-            prev = seen.get(key)
-            if prev is None:
-                seen[key] = (fid, intent)
-            elif prev[1] != intent:
-                self.err("E_AMBIGUOUS_FORMULATION", ctx, ptr + "/text",
-                         "matches the same normalized input as {other} of intent {intent}",
-                         other=Id(prev[0]), intent=Id(prev[1]))
-            else:
-                self.warn("W_DUPLICATE_FORMULATION", ctx, ptr + "/text",
-                          "duplicates {other} after normalization", other=Id(prev[0]))
+            pid = ctx.pack.id
+            for prev_fid, prev_intent, prev_pid in seen[key]:
+                if not co_visible(pid, prev_pid):
+                    continue
+                if prev_intent != intent:
+                    self.err("E_AMBIGUOUS_FORMULATION", ctx, ptr + "/text",
+                             "matches the same normalized input as {other} of intent {intent}",
+                             other=Id(prev_fid), intent=Id(prev_intent))
+                else:
+                    self.warn("W_DUPLICATE_FORMULATION", ctx, ptr + "/text",
+                              "duplicates {other} after normalization", other=Id(prev_fid))
+                break
+            seen[key].append((fid, intent, pid))
 
     def _check_calls(self):
         for did, ctx, ptr in self.fragment_calls:

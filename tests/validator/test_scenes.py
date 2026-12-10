@@ -302,3 +302,38 @@ def test_reentry_ready_reads_the_checkpoint_state(ws):
     assert _reach(ws)["tst.cp.open"] == ["E_REACH_ABSENT"]
     ws.edit(CPS, lambda d: d["checkpoints"][1]["state"].update(reentry_ready=True))
     assert _reach(ws)["tst.cp.open"] == []
+
+
+# --- "choose instead" (D-045) -------------------------------------------------------------
+
+def _input_node(d):
+    return next(n for n in dlg(d, "tst.dlg.a")["nodes"] if n["id"] == "n2")
+
+
+def test_input_menu_is_valid(ws):
+    assert _input_node(json.loads((ws.root / "tst_core" / DLG).read_text(encoding="utf-8")))["menu"] == "n5"
+    assert ws.codes() == []
+
+
+def test_input_menu_must_exist(ws):
+    ws.edit(DLG, lambda d: _input_node(d).update(menu="nada"))
+    assert "E_LOCAL_MISSING" in ws.codes()
+
+
+def test_input_menu_must_be_a_choice(ws):
+    ws.edit(DLG, lambda d: _input_node(d).update(menu="n3"))
+    assert ws.codes() == ["E_INPUT_MENU"]
+
+
+def test_closed_target_must_stay_shut(ws):
+    def shut(d):
+        d["checkpoints"][0]["reach"].append({"map": "tst.map.c", "closed": True})
+    ws.edit(CPS, shut)
+    assert _reach(ws)["tst.cp.start"] == []
+    ws.edit(CPS, lambda d: d["checkpoints"][1]["reach"].append({"map": "tst.map.c", "closed": True}))
+    assert _reach(ws)["tst.cp.open"] == ["E_REACH_OPEN"]
+
+
+def test_dialogue_locale_is_es_or_en(ws):
+    ws.edit(DLG, lambda d: dlg(d, "tst.dlg.closed").update(locale="fr"))
+    assert "E_SCHEMA" in ws.codes()

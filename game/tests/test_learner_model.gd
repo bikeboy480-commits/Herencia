@@ -38,7 +38,7 @@ func test_independent_and_supported_recall() -> String:
 	return msg
 
 
-func test_unclear_never_lowers_and_ambiguous_miss_is_ignored() -> String:
+func test_unclear_and_misses_never_lower() -> String:
 	var l := LearnerModel.new(reg)
 	l.observe_typed(_hit("pdp.int.greet", "pdp.frm.greet_hola"), [], "pdp.dlg.tienda", false)
 	var before := l.score("pdp.int.greet", "independent_recall")
@@ -49,9 +49,11 @@ func test_unclear_never_lowers_and_ambiguous_miss_is_ignored() -> String:
 	l.observe_typed({"result": "no_match", "intent": ""}, ["pdp.int.greet", "pdp.int.thanks"], "pdp.dlg.tienda", false)
 	if l.score("pdp.int.greet", "independent_recall") != before or l.items.has("pdp.int.thanks"):
 		msg += "miss with two candidates changed something; "
+	# D-045: a clear miss at a single-intent prompt is not evidence either (it may be a valid
+	# answer the lexicon does not list).
 	l.observe_typed({"result": "no_match", "intent": ""}, ["pdp.int.greet"], "pdp.dlg.tienda", false)
-	if l.score("pdp.int.greet", "independent_recall") >= before:
-		msg += "clear miss did not lower independent recall; "
+	if l.score("pdp.int.greet", "independent_recall") != before or int(l.items["pdp.int.greet"]["seen"]) != 1:
+		msg += "single-intent miss changed the learner; "
 	if l.score("pdp.frm.greet_hola", "independent_recall") != before:
 		msg += "miss reached the formulation; "
 	return msg
@@ -88,7 +90,7 @@ func test_scores_stay_in_range() -> String:
 		l.observe_typed({"result": "no_match"}, ["pdp.int.thanks"], "", false)
 	var a := l.score("pdp.int.greet", "independent_recall")
 	var b := l.score("pdp.int.thanks", "independent_recall")
-	if a > 1.0 or a < 0.99 or b != 0.0:
+	if a > 1.0 or a < 0.99 or b != 0.0 or l.items.has("pdp.int.thanks"):
 		return "scores %s %s" % [a, b]
 	if l.items["pdp.int.greet"]["contexts"].size() != 8:
 		return "contexts not capped: %d" % l.items["pdp.int.greet"]["contexts"].size()

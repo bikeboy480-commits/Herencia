@@ -44,6 +44,7 @@
           ],
           "on_unclear": "n4",
           "on_unmatched": "n4",
+          "menu": "n5",
           "hints": [
             {
               "id": "h1",
@@ -219,6 +220,7 @@
     },
     {
       "id": "tst.dlg.closed",
+      "locale": "en",
       "start": "l1",
       "nodes": [
         {
@@ -347,6 +349,34 @@
           "id": "listo",
           "type": "line",
           "text": "tst.str.rest_ready",
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tst.dlg.wrap",
+      "start": "c1",
+      "nodes": [
+        {
+          "id": "c1",
+          "type": "call",
+          "dialogue": "tst.dlg.clarify",
+          "next": "x1"
+        },
+        {
+          "id": "x1",
+          "type": "effects",
+          "effects": [
+            {
+              "op": "set_flag",
+              "flag": "tst.flag.a",
+              "value": true
+            }
+          ],
           "next": "e"
         },
         {

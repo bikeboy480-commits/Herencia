@@ -341,3 +341,67 @@ func test_repeating_step_trigger_rearms_off_its_cells() -> String:
 		msg += "replayed while standing on it; "
 	s.queue_free()
 	return msg
+
+
+## D-045: "Elegir" leaves typing for the input's choice menu without recording anything, and
+## the panel offers the button only on inputs that have a menu.
+func test_choose_instead_goes_to_the_menu() -> String:
+	var msg := ""
+	var st := GameState.new(reg)
+	st.learner = LearnerModel.new(reg)
+	var r := DialogueRunner.new(reg, st)
+	r.start("tst.dlg.a")
+	r.advance()
+	if r.view.get("kind") != "input" or not r.view.get("menu", false):
+		return "input view without menu flag: %s" % r.view
+	var v := r.choose_instead()
+	if v.get("kind") != "choice" or str(v.get("node", "")).get_slice("#", 1) != "n5":
+		msg += "choose_instead went to %s; " % v.get("node", "")
+	if not st.learner.items.is_empty() or r.choose_instead() != v:
+		msg += "choose_instead recorded evidence or acted outside an input; "
+	var s := _spawn()
+	s.panel.touch_mode = true
+	s.start_interaction("tst.dlg.a", "", [s.player])
+	s.panel.advanced.emit()
+	if not s.panel.footer_buttons().has("menu"):
+		msg += "no Elegir button on an input with a menu; "
+	s.panel.menu_requested.emit()
+	if s.runner.view.get("kind") != "choice" or s.panel.footer_buttons().has("menu"):
+		msg += "Elegir did not open the menu; "
+	s.end_conversation()
+	s.start_interaction("tst.dlg.slots", "", [s.player])
+	if s.runner.view.get("kind") != "input" or s.panel.footer_buttons().has("menu") or s.choose_instead():
+		msg += "Elegir offered on an input without a menu; "
+	s.end_conversation()
+	s.queue_free()
+	return msg
+
+
+## Wrapper contract (DB-001): leaving inside a called fragment ends the conversation; the
+## caller's commit after the fragment never runs. Only a normal return reaches it.
+func test_leaving_a_fragment_never_commits_the_caller() -> String:
+	var msg := ""
+	var st := GameState.new(reg)
+	var r := DialogueRunner.new(reg, st)
+	r.start("tst.dlg.wrap")
+	if r.view.get("kind") != "line":
+		return "fragment line not shown: %s" % r.view
+	r.abort()
+	if st.flags.get("tst.flag.a", false) or r.is_active():
+		msg += "abort inside the fragment committed or stayed active; "
+	r.start("tst.dlg.wrap")
+	r.advance()
+	if not st.flags.get("tst.flag.a", false) or r.is_active():
+		msg += "normal return did not commit; "
+	return msg
+
+
+## D-047: a dialogue with `locale: en` shows its text in English; others stay in Spanish.
+func test_dialogue_locale_selects_display_language() -> String:
+	var st := GameState.new(reg)
+	var r := DialogueRunner.new(reg, st)
+	var en: Dictionary = r.start("tst.dlg.closed")
+	var es: Dictionary = r.start("tst.dlg.wrap")
+	if en.get("text") != reg.text("tst.str.closed_1", "en") or es.get("text") != reg.text("tst.str.dlg_a_3"):
+		return "locale: en %s es %s" % [en.get("text") == reg.text("tst.str.closed_1", "en"), es.get("text") == reg.text("tst.str.dlg_a_3")]
+	return ""

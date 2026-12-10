@@ -2,7 +2,7 @@
 
 For the Plot Architect, World Architect, Curriculum Manager and Headquarters. It lists the engine terms a first-slice storyboard should use, so each beat converts into content without rework. It is not an implementation spec: field-level rules live in the [Content Authoring Specification](content-authoring-spec.md), which wins where the two differ. Spoiler-free: examples use placeholder IDs (`exm.*`).
 
-Status column: **available** means merged on `main` (D-037 to D-043 merged in PR 41); **this PR** means added with D-044 and usable once merged; **request** means not supported yet (ask Claude through Headquarters with the need, not a solution).
+Status column: **available** means merged on `main` (D-037 to D-043 merged in PR 41); **this PR** means added with D-045 to D-047 and usable once merged; **request** means not supported yet (ask Claude through Headquarters with the need, not a solution).
 
 ## 1. What a storyboard records per beat
 
@@ -39,7 +39,7 @@ One row (or card) per beat. Story text stays in the sealed storyboard; the colum
 | Realm | waking or dream; crossing realms only through sleep and wake | available (D-032) |
 | Travel | Content moves the player to a map and spawn (after the conversation ends) | available (D-032) |
 | Sleep / wake / forced wake | Sleep ends the day and dreams if reentry readiness allows; wake and forced wake (Lucidity 0) return to the saved morning point | available (D-029, D-032) |
-| Recovery activity | A repeatable in-game activity (rest, tidy, sketch) that spends waking hours and restores reentry readiness; "ready to return" feedback without numbers | this PR (D-044) |
+| Recovery activity | A repeatable in-game activity (rest, tidy, sketch) that spends waking hours and restores reentry readiness; "ready to return" feedback without numbers | available (D-044) |
 | Authored tiles | Ground, decal, prop and overhead tiles placed by hand on a map | available (D-041) |
 | Map visibility (atlas, discovered areas) | Player-facing map of visited places | request |
 
@@ -60,6 +60,8 @@ One row (or card) per beat. Story text stays in the sealed storyboard; the colum
 |---|---|---|
 | Dialogue | Lines, choices, typed Spanish input with clarification and retry, branches, effects | available (spec 7.2) |
 | Input routing by item | One intent with slot values that lead to different results (which item, how many) | available (D-040) |
+| Home-language scene | A dialogue shown in English (the US opening), with no Spanish task | this PR (D-047) |
+| Choose instead | From typed input, "Elegir" returns to the same meanings as a menu; misses never lower learner scores | this PR (D-045) |
 | Encounter | Turn-based exchange with meters, observation, commands, outcomes; spoken, nonverbal or observation | available (D-019, spec 7.3) |
 | Ally hint | A present ally speaks one hint at the start of an encounter; presence is a condition | available (D-033) |
 | Withdrawal | `retirarse` always valid; an outcome with safety `withdrew` | available |
