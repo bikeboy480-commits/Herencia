@@ -308,7 +308,7 @@ func _paint_legend() -> void:
 					kinds.append(k)
 			var coords := _terrain_full(str(own.get("terrain", "")))
 			if kinds.size() == 1:
-				coords = _terrain_full(kinds[0])
+				coords = _terrain_variant(kinds[0], c)
 			elif kinds.size() == 2:
 				var a: String = kinds[0]
 				var b: String = kinds[1]
@@ -341,6 +341,23 @@ func _terrain_full(terrain: String) -> Vector2i:
 		if b.get("upper") == terrain:
 			return tileset.block_coords(b, 15)
 	return Vector2i.ZERO
+
+
+## A full tile of `terrain` for cell `c`: weighted variants (tiles that set `weight`) are
+## picked deterministically per cell; otherwise the first full tile.
+func _terrain_variant(terrain: String, c: Vector2i) -> Vector2i:
+	var vs := tileset.full_variants(terrain)
+	if vs.size() < 2:
+		return _terrain_full(terrain)
+	var total := 0.0
+	for v in vs:
+		total += float(v["weight"])
+	var roll := float(_hash(c) % 1000) / 1000.0 * total
+	for v in vs:
+		roll -= float(v["weight"])
+		if roll < 0.0:
+			return v["coords"]
+	return vs[-1]["coords"]
 
 
 ## Legend char of a cell (edge cells extend past the map), "" when it has none.
