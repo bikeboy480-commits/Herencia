@@ -29,7 +29,7 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [docs/schemas.md](docs/schemas.md): schema reference
 - [docs/validator.md](docs/validator.md): validator usage and check codes
 - [docs/art-asset-contract.md](docs/art-asset-contract.md): sprite, tile, camera and asset rules
-- [docs/character-art-recipe.md](docs/character-art-recipe.md): how to make townsfolk sprites with PixelLab
+- [docs/character-art-recipe.md](docs/character-art-recipe.md): how to make character sprites with PixelLab, or import them from ChatGPT
 - [docs/art-review.md](docs/art-review.md): art quality metrics, rating calibration and spoiler-safe review of sealed art
 
 ## Requirements

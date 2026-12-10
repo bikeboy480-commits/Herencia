@@ -1,4 +1,4 @@
-# Character art recipe (PixelLab)
+# Character art recipe (PixelLab and ChatGPT)
 
 How the three villagers Matt rated 5 out of 5 on 2026-12-10 were made. Proposed as the standard method for townsfolk. Tested on four standing-and-walking humans only: not yet on creatures, portraits, tiles or characters who carry something.
 
@@ -17,7 +17,30 @@ PixelLab's terms (updated 2026-10-30) give the user ownership of the output and 
 
 ## Starting from ChatGPT art
 
-ChatGPT's image of a sprite sheet is a picture of pixel art, not pixel art: one tested on 2026-12-10 had about 49,000 colors and no clean pixel grid. Sampled down to 46 px tall and mapped to Herencia-48 it passed every metric, but the face lost its glasses and both front-view steps led with the same foot. Use these sheets as concept art or as a style reference, or clean them up by hand after converting.
+Use this for important characters and for anyone who carries something: the prop stays steady, which PixelLab does not manage while walking. Workflow found by Matt (2026-12-10):
+
+1. Describe the character and have ChatGPT make one full-size image. Settle the design there.
+2. Have it reduce that design to game proportions, then expand it to a sheet: 4 rows (front, left, right, back) of 3 poses (standing, step A, step B).
+3. Import it. The result is still a picture of pixel art, with tens of thousands of colors and no pixel grid.
+
+```
+python tools/import_sheet.py picture.png out.png --fix auto --preview preview.png
+```
+
+This samples the picture down to 48x64 frames (46 px tall unless `--height` says otherwise), snaps it to Herencia-48, sets the feet on the baseline, and checks two mistakes ChatGPT makes often:
+
+| Check | Mistake | What `--fix auto` does |
+|---|---|---|
+| `swapped_sides` | Something carried on one side is on the wrong arm in the side views | Mirrors both side rows and trades them |
+| `limp_front`, `limp_left`, `limp_right`, `limp_back` | The same foot leads both steps | Rebuilds step B's legs from step A. The upper body stays |
+
+`--fix sides` and `--fix steps` force a fix. `--eyes X1,X2,Y X1,X2,Y X1,X2,Y` redraws eyes lost in the three front frames. `--check` tests a finished 144x256 sheet without writing anything. Output never contains file names or descriptions.
+
+The checks read shapes and shading, so they can miss things or be wrong. They do not see faces, hands or small details: look at every frame at 5x or larger. Mirroring the side rows also mirrors details that are not carried, such as a hair streak or a closure.
+
+Add this to the ChatGPT prompt for the sheet:
+
+> Before drawing the sheet, write down which side of the body each asymmetric detail is on (hair streak, bag, carried item), from the character's point of view. Keep it on that side in every view. When they face left we see their left side; when they face right we see their right side. In each row, the second and third frames must be opposite steps: the left foot leads in one, the right foot leads in the other. Arms swing opposite to the legs. Make the eyes large, dark and simple so they survive at 46 pixels tall. Leave at least one full head of empty space between rows.
 
 ## What did not work
 
