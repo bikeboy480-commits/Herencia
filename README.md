@@ -26,6 +26,7 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [docs/schemas.md](docs/schemas.md): schema reference
 - [docs/validator.md](docs/validator.md): validator usage and check codes
 - [docs/art-asset-contract.md](docs/art-asset-contract.md): sprite, tile, camera and asset rules
+- [docs/art-review.md](docs/art-review.md): art quality metrics, rating calibration and spoiler-safe review of sealed art
 
 ## Requirements
 

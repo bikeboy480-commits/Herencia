@@ -29,6 +29,7 @@ CI on `main` is green (validator and Godot jobs).
 | # | Action | Priority | Deliverable | Depends on |
 |---|---|---|---|---|
 | M-1 | Relay Claude's art message to ChatGPT, if not already sent. | P1 | `messages/to-chatgpt-art-asset-contract.md` (project files) delivered | None |
+| M-2 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-9 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; platform; age rating; act and chapter numbering; time budget; who composes the final music (placeholders are generated in code until then, see `docs/sound-direction.md`). Decide whenever ready.
 
@@ -55,6 +56,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-7 | Field movement in the testing village | Done | PR 12 merged: player movement, collision, walk cycle, movement sandbox scene; AC-ART-01, 05, 06 tested headless | None |
 | T-5 | Tuning config format | P3 | Config schema for time budget, Lucidity, reentry, tension | None |
 | T-8 | Sound system and placeholder audio | P2 | PR 19: AudioDirector, cue table `game/config/audio.json`, generated placeholder music and SFX wired into the testing village, `docs/sound-direction.md` (Matt's brief). Needs Matt's merge and a listening playtest | None |
+| T-9 | Art quality review and calibration | P2 | `tools/art_review.py`, `docs/art-review.md`, Claude's blind ratings of the 7 public assets. Needs Matt's merge, then M-2 | None |
 | T-6 | GDScript matcher test vectors shared with `normalize.py` | P3 | Shared vectors done in PR 15. Remaining: port the runtime near-miss (`unclear`) rule to the Python validator | None |
 
 ## Blocked tasks and dependencies
