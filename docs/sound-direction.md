@@ -1,8 +1,8 @@
 # Sound direction
 
-Source: Matt's Sound Direction Brief (2026-12-04), redrafted 2026-12-10 (D-052) from Matt's Spotify saves since December 2022 and his verdicts on a Spanish-language listening list ([docs/music/listening-list.md](music/listening-list.md), data in [docs/music/taste-matrix.csv](music/taste-matrix.csv)). This is the reference for all Herencia music and sound effects. Spoiler-free: it describes sound only.
+Source: Matt's Sound Direction Brief (2026-12-04), redrafted 2026-12-10 (D-053) from Matt's Spotify saves since December 2022 and his verdicts on a Spanish-language listening list ([docs/music/listening-list.md](music/listening-list.md), data in [docs/music/taste-matrix.csv](music/taste-matrix.csv)). This is the reference for all Herencia music and sound effects. Spoiler-free: it describes sound only.
 
-Status: draft for Matt's review. Production music is still deferred until the story is mostly complete (Matt, 2026-12-05). Everything in the game today is a generated placeholder (see "Engine implementation" below).
+Status: approved by Matt (2026-12-10). Production music is still deferred until the story is mostly complete (Matt, 2026-12-05). Everything in the game today is a generated placeholder (see "Engine implementation" below).
 
 Reference tracks describe mood and arrangement only. Nothing may be sampled, copied or closely imitated from them.
 
