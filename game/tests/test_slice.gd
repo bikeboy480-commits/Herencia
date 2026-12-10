@@ -169,3 +169,128 @@ func test_t07_interruptions_never_commit_or_lose_state() -> String:
 		msg += "prepared props shown %d; " % shown
 	s.queue_free()
 	return msg
+
+
+## T03 (D-048): every typed input in a canonical dialogue is an offered branch. For each one:
+## "Elegir" reaches its menu choice without recording anything; each match test case that
+## expects one of its accepted intents routes to that accept entry's next node; an uncertain
+## recognition result goes to on_unclear; gibberish goes to on_unmatched. Reports node keys
+## and case IDs only. Passes trivially (with a count) while no canonical input exists yet.
+func test_t03_canonical_typed_inputs() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	var inputs := 0
+	var cases_run := 0
+	for did in reg.dialogues:
+		var d: Dictionary = reg.dialogues[did]
+		if reg.classification_of_pack(str(d.get("_pack", ""))) != "canonical":
+			continue
+		var nodes: Dictionary = d.get("_nodes", {})
+		for nid in nodes:
+			var n: Dictionary = nodes[nid]
+			if n.get("type") != "input":
+				continue
+			inputs += 1
+			var key := "%s#%s" % [did, nid]
+			if not n.has("menu"):
+				msg += "%s: no menu; " % key
+				continue
+			var intents: Array = []
+			for a in n.get("accept", []):
+				intents.append(str(a.get("intent", "")))
+			# Elegir: menu choice, nothing recorded.
+			var r := _runner_at(s, d, nid)
+			var v := r.choose_instead()
+			if v.get("kind") != "choice" or not str(v.get("node", "")).ends_with("#" + str(n["menu"])):
+				msg += "%s: Elegir went to %s; " % [key, v.get("node", "")]
+			if not s.state.learner.items.is_empty():
+				msg += "%s: Elegir recorded evidence; " % key
+			# Uncertain recognition and gibberish.
+			r = _runner_at(s, d, nid)
+			r.submit("xq", true)
+			if not r.trace.has("%s#%s" % [did, n["on_unclear"]]):
+				msg += "%s: uncertain did not reach on_unclear; " % key
+			r = _runner_at(s, d, nid)
+			r.submit("qqqq zzzz")
+			if not r.trace.has("%s#%s" % [did, n["on_unmatched"]]):
+				msg += "%s: gibberish did not reach on_unmatched; " % key
+			# Match tests for the accepted intents route to their entries.
+			var covered := {}
+			for doc in reg.match_tests:
+				for c in doc["cases"]:
+					var want := str(c["expect"].get("intent", ""))
+					if not intents.has(want):
+						continue
+					var entry: Dictionary = n["accept"][intents.find(want)]
+					if entry.has("slots") or entry.has("conditions"):
+						covered[want] = true
+						continue  # slot or condition routing: covered by the dialogue's own trace tests
+					r = _runner_at(s, d, nid)
+					r.submit(str(c["input"]))
+					cases_run += 1
+					if not r.trace.has("%s#%s" % [did, entry["next"]]):
+						msg += "%s: case %s did not route; " % [key, c["id"]]
+					covered[want] = true
+			for want in intents:
+				if not covered.has(want):
+					msg += "%s: no match test for an accepted intent; " % key
+	print("  T03: %d canonical inputs, %d routed cases" % [inputs, cases_run])
+	s.queue_free()
+	return msg
+
+
+## A runner on a canonical input node with a fresh learner (test-only entry point).
+func _runner_at(s: Node, d: Dictionary, node_id: String) -> DialogueRunner:
+	s.state.learner = LearnerModel.new(s.registry)
+	var r := DialogueRunner.new(s.registry, s.state)
+	r._dialogue = d
+	r._goto(node_id)
+	return r
+
+
+## T07 (Batch 02 wiring): leaving inside the called fragments (w03 -> d004, w06 -> d005)
+## commits nothing; finishing them commits once. Re-talking after a commit adds nothing.
+func test_t07_fragment_cancel_never_commits() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var msg := ""
+	s.travel("sl1.map.calle", "llegada")
+	s.state.flags["sl1.flag.f01"] = true
+	s.state.flags["sl1.flag.f02"] = true
+	s.state.update_quests()
+	for pair in [["sl1.dlg.w03", "sl1.dlg.d004", 3], ["sl1.dlg.w06", "sl1.dlg.d005", 4]]:
+		var entered := false
+		s.start_interaction(pair[0], "", [s.player])
+		for i in 20:
+			await _frames(2)
+			var v: Dictionary = s.runner.view
+			if str(v.get("node", "")).begins_with(pair[1] + "#"):
+				entered = true
+				break
+			if v.get("kind") == "line":
+				s.panel.advanced.emit()
+			elif v.get("kind") == "choice":
+				s.panel.chosen.emit(int(v["options"][0]["index"]))
+			else:
+				break
+		s.end_conversation()
+		await _frames(3)
+		if not entered:
+			msg += "%s did not reach its fragment; " % pair[0]
+		if _f(s, pair[2]):
+			msg += "leaving %s committed f%02d; " % [pair[1], pair[2]]
+		s.start_interaction(pair[0], "", [s.player])
+		await _drive(s)
+		if not _f(s, pair[2]):
+			msg += "finishing %s did not commit f%02d; " % [pair[0], pair[2]]
+		var grants: int = s.state.grants.size()
+		s.start_interaction(pair[0], "", [s.player])
+		await _drive(s)
+		if s.state.grants.size() != grants:
+			msg += "re-talk to %s granted again; " % pair[0]
+	s.queue_free()
+	return msg

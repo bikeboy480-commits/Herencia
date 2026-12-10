@@ -337,3 +337,97 @@ def test_closed_target_must_stay_shut(ws):
 def test_dialogue_locale_is_es_or_en(ws):
     ws.edit(DLG, lambda d: dlg(d, "tst.dlg.closed").update(locale="fr"))
     assert "E_SCHEMA" in ws.codes()
+
+
+# --- canonical typed inputs (D-048) ------------------------------------------------------
+
+def _canonical(ws):
+    ws.edit("manifest.json", lambda d: d.update(classification="canonical"))
+
+
+def test_canonical_input_with_menu_and_tests_is_clean(ws):
+    _canonical(ws)
+    a_nodes = {i.pointer for i in ws.run().issues if i.code == "W_INPUT_NO_MENU"}
+    ws.edit(DLG, lambda d: _input_node(d).pop("menu"))
+    b_nodes = {i.pointer for i in ws.run().issues if i.code == "W_INPUT_NO_MENU"}
+    assert len(b_nodes - a_nodes) == 1  # tst.dlg.a n2 was clean while it had its menu
+
+
+def test_canonical_input_without_menu_warns(ws):
+    _canonical(ws)
+    before = sum(1 for i in ws.run().issues if i.code == "W_INPUT_NO_MENU")
+    ws.edit(DLG, lambda d: _input_node(d).pop("menu"))
+    after = sum(1 for i in ws.run().issues if i.code == "W_INPUT_NO_MENU")
+    assert after == before + 1
+
+
+def test_canonical_untested_accept_warns(ws):
+    _canonical(ws)
+    assert "W_INPUT_UNTESTED" not in ws.codes()
+    ws.edit("match_tests/greetings.json",
+            lambda d: d.update(cases=[c for c in d["cases"] if c["expect"].get("intent") != "tst.int.deny"]))
+    assert "W_INPUT_UNTESTED" in ws.codes()
+
+
+def test_noncanonical_inputs_need_neither(ws):
+    ws.edit(DLG, lambda d: _input_node(d).pop("menu"))
+    codes = ws.codes()
+    assert "W_INPUT_NO_MENU" not in codes and "W_INPUT_UNTESTED" not in codes
+
+
+# --- per-map terrain legend (D-049) -------------------------------------------------------
+
+LEGEND = [{"char": ".", "terrain": "grass"}, {"char": ",", "terrain": "dirt"},
+          {"char": "#", "terrain": "water"}, {"char": "k", "terrain": "grass", "solid": True}]
+
+
+def test_legend_map_is_clean(ws):
+    ws.edit(MAP, lambda d: mc(d).update(legend=LEGEND))
+    assert ws.codes() == []
+
+
+def test_legend_needs_a_tileset(ws):
+    ws.edit(MAP, lambda d: d["maps"][1].update(legend=LEGEND))
+    assert "E_MAP_TILESET" in ws.codes()
+
+
+def test_legend_terrain_must_be_in_the_tileset(ws):
+    ws.edit(MAP, lambda d: mc(d).update(legend=LEGEND + [{"char": "p", "terrain": "paving"}]))
+    assert ws.codes() == ["E_MAP_TERRAIN"]
+
+
+def test_legend_char_defined_twice(ws):
+    ws.edit(MAP, lambda d: mc(d).update(legend=LEGEND + [{"char": "k", "terrain": "dirt"}]))
+    assert "E_LOCAL_DUPLICATE" in ws.codes()
+
+
+def test_terrain_letters_need_a_legend(ws):
+    def letters(d):
+        mc(d)["terrain"][1] = "#....q.#"
+    ws.edit(MAP, letters)
+    assert ws.codes() == ["E_MAP_LEGEND"]
+    ws.edit(MAP, lambda d: mc(d).update(legend=LEGEND))
+    assert ws.codes() == ["E_MAP_LEGEND"]
+    ws.edit(MAP, lambda d: mc(d)["legend"].append({"char": "q", "terrain": "dirt"}))
+    assert ws.codes() == []
+
+
+def test_solid_legend_char_blocks_spawns_and_reachability(ws):
+    def solid_spawn(d):
+        mc(d).update(legend=LEGEND)
+        row = list(mc(d)["terrain"][2])
+        row[1] = "k"
+        mc(d)["terrain"][2] = "".join(row)
+    ws.edit(MAP, solid_spawn)
+    assert "E_MAP_BLOCKED" in ws.codes()
+
+
+def test_walkable_legend_letter_is_walkable(ws):
+    def walk_letter(d):
+        mc(d).update(legend=LEGEND + [{"char": "m", "terrain": "dirt"}])
+        row = list(mc(d)["terrain"][2])
+        row[1] = "m"
+        mc(d)["terrain"][2] = "".join(row)
+    ws.edit(MAP, walk_letter)
+    assert ws.codes() == []
+    assert all(v == [] for v in _reach(ws).values())

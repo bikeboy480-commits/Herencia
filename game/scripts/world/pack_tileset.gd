@@ -65,6 +65,18 @@ func full_tile(terrain: String) -> Dictionary:
 	return {}
 
 
+## Full-cell ground tiles of `terrain` to pick from: the first one (weight 1 unless it sets
+## one) plus every other tile of that terrain that sets `weight`. [{coords, weight}].
+func full_variants(terrain: String) -> Array:
+	var out: Array = []
+	for e in tiles.values():
+		if e.get("terrain") != terrain or e.get("layer") != "ground":
+			continue
+		if out.is_empty() or e.has("weight"):
+			out.append({"coords": _origin(e), "weight": float(e.get("weight", 1.0))})
+	return out
+
+
 func tile_coords(tile_id: String) -> Vector2i:
 	return _origin(tiles.get(tile_id, {}))
 

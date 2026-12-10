@@ -40,13 +40,47 @@
             "$ref": "common.schema.json#/$defs/id"
           },
           "terrain": {
-            "description": "One string per row, all the same length. Legend: '#' solid (water with a tileset), '.' grass, ',' path, 'T' tree (trunk on this cell, crown above), 'O' bush (solid).",
+            "description": "One string per row, all the same length. Legend: '#' solid (water with a tileset), '.' grass, ',' path, 'T' tree (trunk on this cell, crown above), 'O' bush (solid). With a map `legend` (D-049), '#', '.', ',' and lowercase letters name tileset terrains instead.",
             "type": "array",
             "minItems": 1,
             "maxItems": 256,
             "items": {
               "type": "string",
-              "pattern": "^[#.,TO]{1,256}$"
+              "pattern": "^[#.,TOa-z]{1,256}$"
+            }
+          },
+          "legend": {
+            "description": "Per-map terrain legend (D-049): which tileset terrain each terrain character paints. Later entries draw over earlier ones where a corner16 block joins them (either direction); terrains without a block meet at hard cell edges. '#' is always solid; `solid` makes another character block too. Needs a map tileset. 'T' and 'O' keep their prop meaning.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "char",
+                "terrain"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "char": {
+                  "type": "string",
+                  "pattern": "^[#.,a-z]$"
+                },
+                "terrain": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "solid": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Cells with this character block movement."
+                },
+                "surface": {
+                  "enum": [
+                    "grass",
+                    "path"
+                  ],
+                  "description": "Footstep sound surface. Default: path for ',' and grass otherwise."
+                }
+              }
             }
           },
           "start": {

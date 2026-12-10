@@ -7,8 +7,8 @@ that every listed target can be reached and that the safe return point can be re
 Each checkpoint (`checkpoints/*.json`, spec section 7.12) names a state (flags, counters,
 quest stages, encounter outcomes, relationships, story_complete, world mode, day, reentry_ready) and a start
 point. Under that fixed state the tool:
-- floods the walkable cells of each map from the spawn the player arrives at (terrain `.`
-  and `,`, minus solid authored ground tiles, object tiles with collision, solid objects and
+- floods the walkable cells of each map from the spawn the player arrives at (terrain `.`, `,`
+  and non-solid legend characters (D-049), minus solid authored ground tiles, object tiles with collision, solid objects and
   characters that are present);
 - follows exits whose conditions hold and whose cells touch the flooded area, within one realm;
 - checks each target: a map is reached, a spawn's cell is flooded, a present placement has a
@@ -36,14 +36,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "validator"))
 
 from herencia_validator.report import _hash  # noqa: E402
-from herencia_validator.semantic import Validator  # noqa: E402
+from herencia_validator.semantic import Validator, map_walkable_chars  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_ROOTS = [REPO / "content", REPO.parent / "herencia-content" / "content"]
 TILE = 32
 TALK_RANGE = 64.0     # movement_test.gd TALK_RANGE
 INSPECT_RANGE = 40.0  # movement_test.gd INSPECT_RANGE
-WALKABLE = ".,"
 
 
 class State:
@@ -120,7 +119,8 @@ class Walker:
 
     def walkable(self, m, st: State) -> set:
         rows = m["terrain"]
-        cells = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch in WALKABLE}
+        walkable = map_walkable_chars(m)
+        cells = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch in walkable}
         tiles = self.tiles_of(m)
         for t in m.get("tiles", []):
             tdef = tiles.get(t["tile"], {})
