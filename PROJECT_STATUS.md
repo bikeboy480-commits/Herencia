@@ -40,6 +40,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 3 (`docs/art-review.md`). Rounds 1 and 2 done 2026-12-10; round 2 (PixelLab villagers, engine PR 58) did not meet the trust bar (Spearman 0.50, needs 0.6) | P3 | More assets that show nothing sealed, good and bad, in `art/review/calibration/`; rate them in the sheet after Claude has | None |
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
+| M-12 | Merge Batch 04 closeout in order: [content PR 42](https://github.com/bikeboy480-commits/herencia-content/pull/42) (Dialogue, after CM review; still a draft, Dialogue marks it ready), [content PR 44](https://github.com/bikeboy480-commits/herencia-content/pull/44) (TD wiring, stacked on 42), [engine PR 59](https://github.com/bikeboy480-commits/Herencia/pull/59) (slice tests, any time); then [content PR 41](https://github.com/bikeboy480-commits/herencia-content/pull/41) (CM audit) after its review | P1 | Merged PRs | CM review of content 42 |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
@@ -85,7 +86,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-26 | Tester English switch for test builds (Matt): English for every menu label and content line, `[no EN]` marks missing glosses, validator `W_STRING_NO_EN` (D-050); beginner onramp question raised to HQ (C-10) | Done | Engine PR 52 | None |
 | T-30 | Test runner: a script error fails the test that raised it (before, a crashed test counted as passed); one exposed test fixed | Done | Engine PR 57 merged 2026-12-10, CI 183 passed | None |
 | T-31 | Pueblo de Pruebas 0.6.0: three PixelLab villagers walk loops in the testing village, `docs/character-art-recipe.md`, art calibration round 2 | Done | Engine PR 58 merged 2026-12-10 (stricter runner: Godot 184, pytest 355). Rides in the next phone build. Not talkable yet: dialogue needs ChatGPT (C-11) | None |
-| T-28 | Production Batch 04 TD work (HQ issue 9 comment 7600142676): verify home locale fix on the real route (done, content PR 40 reviewed); English meaning help on Spanish lines, choices, inputs and encounter lines (D-052, engine PR 55 merged); wire B09 to B12 fragments, observations and payoff when Dialogue submits | P1 | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600447547); B09 to B12 wiring PR next | Dialogue B09 to B12 PR |
+| T-28 | Production Batch 04 TD work: home locale verified (content 40), D-052 English meaning help (engine 55), d007 wired before the w17 commit (content 44) with B10 and D-052 route tests (engine 59) | Done | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7601588961) | None |
+| T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -117,6 +119,8 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-10: Batch 04 closeout TD: content PR 44 (d007 wiring, stacked on 42), engine PR 59 (B10 and D-052 route tests); reviews on content 41 and 42. Godot 185, pytest 355, 13/13 checkpoints.
 
 - 2026-12-10: Engine PR 57 merged (test runner fails tests on script errors, T-30) and engine PR 58 merged (Pueblo de Pruebas 0.6.0, three PixelLab villagers, T-31). Godot tests 184, pytest 355. Next phone build includes the villagers. Next free D-054, T-32, C-12, M-13.
 - 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053 (taken by the sound direction redraft, PR 56; next free D-054).
