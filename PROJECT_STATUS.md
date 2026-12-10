@@ -37,6 +37,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
 | M-7 | Phone check of test APK 0.1.5 (spoiler-free test village; shop "Elegir" and compact keyboard fallback, D-048) | P2 | APK in project files `android/`; short checklist in the Claude thread | None |
 | M-8 | Merge Batch 03 TD PRs: engine PR 51, content PR 35 (independent of each other). Art archive PRs content 25 and 28 are safe in any order | P2 | Merged PRs | None |
+| M-9 | Merge engine PR 52 (tester English switch, D-050). Independent of PR 51. The switch rides in the next test APK | P2 | Merged PR | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -53,6 +54,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
 | C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
+| C-10 | HQ with Curriculum: decide the beginner onramp for day one (UI language, which home scenes use `locale: en`, ramp into Spanish). Raised by Matt | P1 | Decision on issue 9 ([TD comment](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7596696273)) | None |
 
 ## Needs Claude
 
@@ -74,6 +76,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-23 | Gate B production (HQ issue 9 comment 7592878045): D-045 neutral unmatched input and "Elegir", D-046 scoped ambiguity for the shared language pack, D-047 dialogue display language, checkpoint `closed` targets, slice smoke tests; sealed `sl1` four-map blockout with wrappers, quest/state and 13 checkpoints (herencia-content PR 22) | Done | Engine PR 47 and herencia-content PRs 24 and 22 merged 2026-12-10 | None |
 | T-24 | Production Batch 02 TD work (HQ issue 9 comment 7594356280): compact keyboard fallback and canonical typed-input checks with T03 (D-048), per-map terrain legend (D-049), B01 art wired into `calle` and `bosque` with the shared two-cell prop footprint, Batch 02 fragment calls with cancel tests, art integration contract (TD-001 section 12), cp_01 and Dialogue coordination, reachability and slice regression rerun | Done | Engine PR 49 and herencia-content PRs 27 and 29 merged 2026-12-10 | None |
 | T-25 | Production Batch 03 TD work (HQ issue 9 comment 7595650231): runtime check of all canonical match cases (cp_01 92/92), typed cancel check, shop "Elegir" menus and spoiler-free APK 0.1.5; `bosque` floor trim and understory cells; first typed pilot recommended and trialled; interior art allocation confirmed. Next: integration PR (cp_01 dependency, typed pilot, interior tiles, B06 to B08 wiring) when Dialogue and Art deliver | P1 | Engine PR 51, content PR 35; [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7596213383) | Dialogue typed-pilot PR, Art interior kit |
+| T-26 | Tester English switch for test builds (Matt): English for every menu label and content line, `[no EN]` marks missing glosses, validator `W_STRING_NO_EN` (D-050); beginner onramp question raised to HQ (C-10) | Done | Engine PR 52 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
