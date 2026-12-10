@@ -67,11 +67,11 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-15 | Intake formats for World and Curriculum: world catalog and curriculum inventory kinds, validator checks, spec sections 7.10 and 7.11 (D-030) | Done | PR 37 merged | None |
 | T-16 | Decided engine features: ally hint at encounter start, post-ending free play, quiet Field Guide parts, critical-path validator rules, map exits and waking and dream transitions with mode and day conditions (covers the runtime parts of T-14) | Done | PR 39 merged | None |
 | T-17 | Production feasibility report: content counts per category against target budgets, counts only | Done | PR 37 merged | None |
-| T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | Done | `docs/storyboard-vocabulary.md`, PR 41 merged | None |
-| T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | Done | PR 41 merged | None |
+| T-18 | HQ-09 storyboard technical vocabulary (first slice, Gate A) | Done | PR 41 merged 2026-12-09 | None |
+| T-19 | HQ-06a first-slice engine work (Gate B): inspectable objects and closed exits (D-037), scene triggers (D-038), staging and view nodes (D-039), slot routing (D-040), authored map tiles (D-041), canonical 3 slots + autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043) | Done | PR 41 merged 2026-12-09 | None |
 | T-20 | HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement | P2 | Later PRs | First slice storyboard |
-| T-21 | Gate B technical review and conversion plan for SB-001, IR-001, AR-001 (HQ issue 9 comment 7564116233): sealed plan TD-001 in herencia-content; repeatable waking recovery `spend_time` and `reentry_ready` (D-044, TD-IR3) | P1 | Engine PR 44 plus herencia-content PR 22 (TD-001) | HQ consolidation of World, Curriculum and TD reviews |
-| T-22 | Review batch 2026-12-10: World Gate B dispositions (content 14), CM-003 (content 13), planned world and curriculum catalogs (content 17, 18), charter links (content 12); Field Guide illustration drawing (engine issue 36) | P1 | This PR (illustrations) plus GitHub review comments and a TD-001 addendum in content PR 22 | None |
+| T-21 | Gate B technical review and conversion plan for SB-001, IR-001, AR-001 (HQ issue 9 comment 7564116233): sealed plan TD-001 in herencia-content; repeatable waking recovery `spend_time` and `reentry_ready` (D-044, TD-IR3) | Done | Engine PR 44 merged 2026-12-10; TD-001 plus v0.1.1 addendum in herencia-content PR 22. Waiting only on HQ's Gate B decision, not on Claude | None |
+| T-22 | Review batch 2026-12-10: World Gate B dispositions (content 14), CM-003 (content 13), planned world and curriculum catalogs (content 17, 18), charter links (content 12); Field Guide illustration drawing (engine issue 36) | Done | Reviews posted 2026-12-10 on content PRs 12, 13, 14, 17, 18 and issue 9; Field Guide illustrations in PR 45 (merged) | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -95,7 +95,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-10: PR 44 merged (D-044 repeatable waking recovery, TD-IR3 closed). Field Guide draws unlocked illustrations (T-22). Godot tests 156, pytest 318.
+- 2026-12-10: PR 44 merged (D-044 repeatable waking recovery, TD-IR3 closed). PR 45 merged: Field Guide draws unlocked illustrations. Review batch T-22 returned: World Gate B (content 14), CM-003 (13), catalogs (17, 18), charter links (12). No reviews are waiting on Claude. Godot tests 156, pytest 318.
 - 2026-12-08: PR 32 merged: T-5 tuning config format and T-11e world cycle. T-11 complete. Godot tests 134, pytest 230.
 - 2026-12-08: Head start for the specialist tracks: intake formats for World and Curriculum (T-15), decided engine features (T-16) and a feasibility count report (T-17). T-15 and T-17: PR 37 merged. T-16: PR 39 merged.
 - 2026-12-08: PR 31 merged: T-11d maps content kind; the testing village is built from Pueblo de Pruebas map content (pack 0.5.0). Godot tests 126, pytest 210.
