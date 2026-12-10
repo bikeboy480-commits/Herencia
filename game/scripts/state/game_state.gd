@@ -138,6 +138,8 @@ func check(cond) -> bool:
 			return compare(world.day if world else 1, str(cond.get("cmp")), int(cond.get("value", 1)))
 		"story_complete":
 			return story_complete == bool(cond.get("value", true))
+		"reentry_ready":
+			return (world.can_dream() if world else false) == bool(cond.get("value", true))
 	errors.append("E_CONDITION_OP %s" % cond.get("op", ""))
 	return false
 
@@ -205,6 +207,10 @@ func _apply_one(e: Dictionary) -> void:
 		"wake":
 			if world:
 				world.wake(false)
+		"spend_time":
+			# Repeatable by design (D-044): each use spends waking hours, bounded by the day.
+			if world:
+				world.spend_time(float(e.get("hours", 0)), str(e.get("kind", "default")))
 		"grant_understanding":
 			var d := str(e.get("domain"))
 			understanding[d] = int(understanding.get(d, 0)) + int(e.get("amount", 0))

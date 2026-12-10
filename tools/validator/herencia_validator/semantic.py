@@ -70,10 +70,14 @@ class Validator:
         # Engine tuning (T-5): encounter profile names that content may use. None: not checked.
         tuning_path = tuning_path or Path(schema_dir).parent / "game" / "config" / "tuning.json"
         self.tuning_profiles = None
+        # Activity kinds with their own reentry rate (D-044). None: not checked.
+        self.tuning_time_kinds = None
         try:
             import json
-            self.tuning_profiles = set(json.loads(tuning_path.read_text(encoding="utf-8"))["encounter_profiles"])
-        except (OSError, ValueError, KeyError, TypeError):
+            tuning = json.loads(tuning_path.read_text(encoding="utf-8"))
+            self.tuning_profiles = set(tuning["encounter_profiles"])
+            self.tuning_time_kinds = set(tuning.get("reentry", {}).get("per_hour", {}))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
     # ------------------------------------------------------------------ helpers
@@ -461,6 +465,12 @@ class Validator:
             elif op == "sleep":
                 self.destination(e["dream"], ctx, p + "/dream", realm="dream")
                 self.destination(e["morning"], ctx, p + "/morning", realm="waking")
+            elif op == "spend_time":
+                kind = e.get("kind")
+                if kind is not None and self.tuning_time_kinds is not None and kind not in self.tuning_time_kinds:
+                    self.warn("W_TIME_KIND", ctx, p + "/kind",
+                              "activity kind {k} has no reentry rate in the engine tuning; the default rate applies",
+                              k=Local(kind))
 
     def destination(self, dest, ctx, ptr, realm=None, source=None):
         self.ref(("map",), dest["map"], ctx, ptr + "/map")

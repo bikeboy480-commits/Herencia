@@ -234,7 +234,7 @@ def test_fixture_checkpoints_pass(ws):
 
 def test_closed_exit_makes_a_map_unreachable(ws):
     ws.edit(CPS, lambda d: d["checkpoints"][1]["state"]["flags"].update({"tst.flag.scene": False}))
-    assert _reach(ws)["tst.cp.open"] == ["E_REACH_MAP"] * 3
+    assert _reach(ws)["tst.cp.open"] == ["E_REACH_MAP"] * 4
 
 
 def test_absent_placement_is_reported(ws):
@@ -260,7 +260,7 @@ def test_return_path_is_checked(ws):
 def test_runtime_only_conditions_read_false(ws):
     ws.edit(MAP, lambda d: d["maps"][1]["exits"][1].update(
         conditions={"op": "mastery", "target": "tst.int.greet", "skill": "supported_recall", "at_least": 0.1}))
-    assert _reach(ws)["tst.cp.open"] == ["E_REACH_MAP"] * 3
+    assert _reach(ws)["tst.cp.open"] == ["E_REACH_MAP"] * 4
 
 
 def test_reachability_report_hashes_sealed_ids(ws, capsys):
@@ -271,3 +271,34 @@ def test_reachability_report_hashes_sealed_ids(ws, capsys):
     assert "tst." not in out and "sealed:" in out and "E_REACH_MAP" in out
     assert reachability.main([str(ws.root), "--reveal", "--json"]) == 1
     assert "tst.cp.open" in capsys.readouterr().out
+
+
+# --- waking recovery (D-044) -------------------------------------------------------------
+
+def test_spend_time_and_reentry_ready_are_valid(ws):
+    rest = dlg(json.loads((ws.root / "tst_core" / DLG).read_text(encoding="utf-8")), "tst.dlg.rest")
+    assert [e["op"] for n in rest["nodes"] for e in n.get("effects", [])] == ["spend_time"]
+    assert ws.codes() == []
+
+
+def test_spend_time_needs_whole_hours(ws):
+    ws.edit(DLG, lambda d: dlg(d, "tst.dlg.rest")["nodes"][1]["effects"][0].update(hours=0))
+    assert "E_SCHEMA" in ws.codes()
+
+
+def test_spend_time_takes_no_grant(ws):
+    ws.edit(DLG, lambda d: dlg(d, "tst.dlg.rest")["nodes"][1]["effects"][0].update(grant="tst.grant.rest"))
+    assert "E_SCHEMA" in ws.codes()
+
+
+def test_unknown_activity_kind_warns(ws):
+    ws.edit(DLG, lambda d: dlg(d, "tst.dlg.rest")["nodes"][1]["effects"][0].update(kind="siesta_larga"))
+    assert ws.codes() == ["W_TIME_KIND"]
+
+
+def test_reentry_ready_reads_the_checkpoint_state(ws):
+    gate = {"op": "reentry_ready"}
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(conditions=gate))
+    assert _reach(ws)["tst.cp.open"] == ["E_REACH_ABSENT"]
+    ws.edit(CPS, lambda d: d["checkpoints"][1]["state"].update(reentry_ready=True))
+    assert _reach(ws)["tst.cp.open"] == []

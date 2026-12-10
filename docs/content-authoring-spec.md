@@ -178,6 +178,7 @@ A condition is an object with an `op`. Conditions never change state. Composites
 | `world_mode` | `mode`: `waking`, `dream` | The player is awake or dreaming (D-032) |
 | `day` | `cmp`, `value` (1+) | The waking day number compares true. Day 1 is the first day; each sleep starts the next |
 | `story_complete` | optional `value` (default true) | The ending was reached (`complete_story`, D-034) |
+| `reentry_ready` | optional `value` (default true) | Reentry readiness is at the tuning threshold, so the next sleep brings a dream (D-044). Use it for "ready to return" feedback; the numbers stay in tuning |
 
 `cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
 
@@ -222,6 +223,7 @@ Effects are lists of objects with an `op`, applied in order.
 | `adjust_reentry` | `amount`, `grant` | Changes dream reentry readiness once per grant |
 | `travel` | `to`: `{map, spawn}` | Moves the player there when the conversation or encounter ends (D-032) |
 | `sleep` | `dream`, `morning`: `{map, spawn}` | Ends the waking day. If the night brings a dream (reentry readiness, D-029), the player travels to `dream` (a `dream` realm map) and later wakes at `morning`; otherwise straight to `morning` (a `waking` map) |
+| `spend_time` | `hours` (1 to 24), optional `kind` | Spends waking hours on an in-game activity and restores reentry readiness at the tuning rate for `kind` (`reentry.per_hour`, default rate if absent). Does nothing while dreaming or when the day has fewer hours left. Repeatable by design, no grant (D-044) |
 | `wake` | none | Ends the dream on purpose and returns to the `morning` spot. Lucidity 0 in a dream encounter does the same (forced wake) |
 | `complete_story` | `to`: `{map, spawn}` | Records that the ending was reached (saved) and moves the player to where post-ending free play starts (D-034) |
 
@@ -238,6 +240,8 @@ Every effect is safe to apply twice. `set_*` and `unlock_guide` are naturally id
 ```
 
 Consequence for authors: a repeatable reward needs a different design (a flag-gated branch, or a new grant per occurrence). Ask before relying on repeats.
+
+The one deliberate exception is `spend_time` (D-044): it is the repeatable waking activity, and the day's hour budget bounds it, not a grant. `adjust_reentry` stays one-time, so never use it as the recovery path. A reliable recovery spot is an object (a bed, a desk, a garden bench) whose dialogue branches on `reentry_ready`, applies `spend_time` when not ready, and says when the player is ready to sleep; the engine tests that one waking day of `rest` always lifts readiness from the forced-wake floor to the threshold.
 
 ### 6.2 State declarations
 
@@ -288,7 +292,7 @@ Rules:
 - **Hints** are optional and tiered (`tier` 1 gentle to 3 explicit). They are shown only when the player enables hints and must never be required to progress.
 - Every node should be reachable from `start`, and an `end` or `jump` should be reachable (warnings otherwise).
 - **Slot routing (D-040).** An `accept` entry may add `slots`: slot name to value ID (`value` on the slot values in the lexicon, section 7.6). It is taken only when the typed answer used those values; list it before a plain entry for the same intent, which then catches the other values. Unknown names or values are `E_SLOT_VALUE`.
-- **Staging (D-039).** `actions` run in order. `do` is one of: `face` (`who`, `facing`), `move` (`who`, `to`: walks in a straight line, columns first, then rows; no pathfinding or collision), `place` (`who`, `to`: jumps there), `fade` (`color` `black` or `clear`, optional `seconds`, default 0.5), `wait` (`seconds`, up to 10). `who` is `player` or the local ID of a character placement on the map where the dialogue plays. Moved characters stay where staging left them until the map is rebuilt (travel, load). A missing field is `E_STAGE_ACTION`. A fade left on black clears when the conversation ends.
+- **Staging (D-039).** `actions` run in order. `do` is one of: `face` (`who`, `facing`), `move` (`who`, `to`: walks in a straight line, columns first, then rows; no pathfinding or collision), `place` (`who`, `to`: jumps there), `fade` (`color` `black` or `clear`, optional `seconds`, default 0.5), `wait` (`seconds`, up to 10). `who` is `player` or the local ID of a character placement on the map where the dialogue plays. Moved characters stay where staging left them until the map is rebuilt (travel, load). A missing field is `E_STAGE_ACTION`. A fade left on black clears when the conversation ends. Placement and object conditions are re-checked after each `fade` and when the stage node ends (D-044): set the state in an earlier `effects` node, then fade to black and back, and the prepared props or a departing character change while the screen is dark.
 - **Views (D-039).** `image` is a pack asset (for example `assets/guide/...` or `assets/ui/...`), drawn at the largest whole-number scale that fits. `text` is a string key shown as a readable (a sign, note or document) with an optional `title`; the player can switch to the English scaffold of the same key at any time, and that is never scored.
 
 ```json herencia:dialogue
@@ -500,7 +504,7 @@ A map is one area (D-026). Coordinates are `[column, row]` tile cells from the t
 | `realm` | `waking` (default) or `dream`. Exits connect maps of the same realm (`E_MAP_REALM`); crossing realms happens through `sleep` and `wake` (section 6, D-032) |
 | `exits` | `{id, cell, size, to, spawn, conditions, critical, closed_dialogue}`: stepping into the `size` rectangle (default 1x1) moves the player to spawn `spawn` of map `to` while `conditions` hold. Arriving on an exit cell does not trigger it until the player steps off. `critical` marks a main-path exit (section 5.2). `closed_dialogue` plays once per visit when the player steps on the exit while its conditions fail: a known closed route says so (D-037) |
 | `objects` | `{id, cell, size, tile, solid, dialogue or encounter, conditions}`: things the player inspects (D-037). Talking near the object's cells starts its dialogue or encounter. `tile` (a tile of the map's tileset) is drawn while the object is present; `solid` blocks movement. With `conditions`, the object is there only while they hold |
-| `triggers` | `{id, on, cell, size, dialogue or encounter, conditions, once}`: scenes that start by themselves (D-038). `on` is `enter` (when the player arrives on the map, also after a load), `ready` (whenever the player is free on the map: after arriving, after any conversation, after a load) or `step` (when the player walks into `cell`/`size`). `once` (default true) triggers never play again after they start, even if the player leaves early (saved). A repeating trigger waits for its conditions to fail before it can fire again |
+| `triggers` | `{id, on, cell, size, dialogue or encounter, conditions, once}`: scenes that start by themselves (D-038). `on` is `enter` (when the player arrives on the map, also after a load), `ready` (whenever the player is free on the map: after arriving, after any conversation, after a load) or `step` (when the player walks into `cell`/`size`). `once` (default true) triggers never play again after they start, even if the player leaves early (saved). A repeating trigger waits for its conditions to fail before it can fire again; a repeating `step` trigger also rearms when the player steps off its cells (D-044), so a hazard or wrong turn answers every time |
 | `tiles` | `{tile, cells, solid}`: authored tiles of the map's tileset on the tile's own layer (D-041): `ground` replaces the painted terrain (`solid` makes the cells block), `ground_detail` is a decal, `objects` is a y-sorted prop with its tileset collision (base at the cell, taller tiles reach up), `overhead` covers characters |
 | `auto_decals` | Default true: scatter the tileset's decals on open grass and paths. Turn off for hand-dressed maps |
 
@@ -764,9 +768,9 @@ Not yet available (accepted as criteria for later systems, see [acceptance-crite
 - Condition satisfiability checks (the validator checks structure and references, not whether a condition can ever become true).
 - Audio transcript alignment.
 - Tuning values are placeholders (`game/config/tuning.json`, D-028). Encounter profiles available now: `default`, `observation`, `dream` (Lucidity carried from the night's dream, 0 wakes the player). The validator warns on an unknown profile.
-- `world_mode` and `day` conditions exist (D-032); nothing reads the hours left in a day yet.
+- `world_mode`, `day` and `reentry_ready` conditions exist (D-032, D-044); no condition reads the hours left in a day yet.
 - Staging is minimal (D-039): no camera pans, emotes, character animation beyond walking direction, or pathfinding around obstacles. Request what a storyboard needs.
-- Time of day and the daily time budget: no condition or effect yet.
+- Time of day: no condition yet. The daily hour budget is spent only by `spend_time` (D-044).
 - Items and inventory: no schema yet. Use flags or counters for now.
 
 To request a change, send Claude (through Matt or a GitHub issue in `herencia`) the need, an example using placeholder IDs, and which pack is blocked. Do not include spoilers. Schema changes ship with a schema version bump, validator support and tests in the same PR, and this spec is updated with them.

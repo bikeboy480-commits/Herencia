@@ -965,7 +965,13 @@ func _check_step_triggers() -> void:
 			continue
 		var size: Array = t.get("size", [1, 1])
 		var r := Rect2i(Vector2i(int(t["cell"][0]), int(t["cell"][1])), Vector2i(int(size[0]), int(size[1])))
-		if r.has_point(c) and trigger_ready(t):
+		if not r.has_point(c):
+			# A repeating step trigger rearms once the player is off its cells (D-044), so a
+			# known hazard or wrong turn answers every time it is tried.
+			if not bool(t.get("once", true)):
+				_trigger_armed.erase(_trigger_key(t))
+			continue
+		if trigger_ready(t):
 			fire_trigger(t)
 			return
 
@@ -991,8 +997,13 @@ func _play_stage(actions: Array) -> void:
 		if not staging:
 			return  # the conversation ended meanwhile
 		await _stage_action(a)
+		# A fade hides the change: state set earlier in the scene (prepared props, a character
+		# leaving) shows when the screen is dark, not only when the conversation ends (D-044).
+		if str(a.get("do", "")) == "fade" and staging:
+			refresh_placements()
 	if not staging:
 		return
+	refresh_placements()
 	staging = false
 	if runner.view.get("kind") == "stage":
 		_show(runner.resume())

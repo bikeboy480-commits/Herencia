@@ -119,7 +119,8 @@
             "observed",
             "world_mode",
             "day",
-            "story_complete"
+            "story_complete",
+            "reentry_ready"
           ]
         }
       },
@@ -699,6 +700,34 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "reentry_ready"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "reentry_ready"
+              },
+              "value": {
+                "type": "boolean",
+                "default": true,
+                "description": "True: reentry readiness is at the tuning threshold, so the next sleep brings a dream (D-044)."
+              }
+            }
+          }
         }
       ]
     },
@@ -729,7 +758,8 @@
             "travel",
             "sleep",
             "wake",
-            "complete_story"
+            "complete_story",
+            "spend_time"
           ]
         }
       },
@@ -1141,6 +1171,40 @@
               "to": {
                 "$ref": "common.schema.json#/$defs/destination",
                 "description": "Where post-ending free play starts."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "spend_time"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "op",
+              "hours"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "spend_time"
+              },
+              "hours": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24,
+                "description": "Waking hours the activity uses. Nothing happens if the day has fewer left or the player is dreaming (D-044)."
+              },
+              "kind": {
+                "$ref": "common.schema.json#/$defs/local_id",
+                "description": "Activity kind for the tuning rate reentry.per_hour (default rate if absent)."
               }
             }
           }

@@ -39,6 +39,8 @@
     "tst.str.closed_1": "TEXTO_ES_CLOSED_1",
     "tst.str.slots_prompt": "TEXTO_ES_SLOTS_PROMPT",
     "tst.str.slots_amiga": "TEXTO_ES_SLOTS_AMIGA",
-    "tst.str.slots_other": "TEXTO_ES_SLOTS_OTHER"
+    "tst.str.slots_other": "TEXTO_ES_SLOTS_OTHER",
+    "tst.str.rest_more": "TEXTO_ES_037",
+    "tst.str.rest_ready": "TEXTO_ES_038"
   }
 }
