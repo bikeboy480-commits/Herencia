@@ -405,7 +405,7 @@ An entry (`id`, `category`: `fauna`, `flora`, `fungi`, `place`, `other`; `name`;
 
 Topics: `habitat`, `appearance`, `behavior`, `diet`, `approach`, `ecology`, `other`.
 
-Also: `quiet` (entry-level: its parts never show the "new" marker, D-035; per unlock use `unlock_guide` with `quiet`), `illustrations` (`id`, `asset`, optional `layer` `original` or `player`), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
+Also: `quiet` (entry-level: its parts never show the "new" marker, D-035; per unlock use `unlock_guide` with `quiet`), `illustrations` (`id`, `asset`, optional `layer` `original` or `player`); the Guide screen draws the most advanced unlocked plate, `player` over `original` because a player plate already contains the original drawing, at 1:1 below the entry heading, centered in the 406x300 page and scrolling with the text; export plates at 352x264 to match the pilot), `manifestations` (`id`, `when`: waking-world changes, stated as conditions only), `vocabulary` (unit or intent IDs), `encounters`, `tags`.
 
 Every part and illustration unlocks independently, through `unlock_guide` effects or outcome `evidence`. A part that nothing unlocks is a warning. Partial discovery, contradiction and uncertainty are expected; a revised part may coexist with a contradicting original part forever. The schema deliberately has no field that explains the realm or settles why things manifest.
 

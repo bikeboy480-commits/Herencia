@@ -167,3 +167,84 @@ func test_screen_lists_selects_and_scrolls() -> String:
 		msg += "close button; "
 	screen.free()
 	return msg
+
+
+## Unlocks an entry with all text parts plus the given illustration IDs, opens the screen on it.
+func _screen_with(art: Array) -> Array:
+	var st := GameState.new(reg)
+	var g := FieldGuide.new(reg, st)
+	var id := ""
+	for eid in reg.guide_entries:
+		if not reg.guide_entries[eid].get("illustrations", []).is_empty():
+			id = eid
+			break
+	st.apply([{"op": "unlock_guide", "entry": id}])
+	for layer in FieldGuide.LAYERS:
+		for p in reg.guide_entries[id].get(layer, []):
+			st.apply([{"op": "unlock_guide", "entry": id, "part": str(p["id"])}])
+	for a in art:
+		st.apply([{"op": "unlock_guide", "entry": id, "part": a}])
+	var screen := FieldGuideScreen.new(g)
+	screen.open()
+	for i in screen.list.size():
+		if screen.list[i]["id"] == id:
+			screen._select(i)
+	return [screen, id]
+
+
+func _asset_of(id: String, art_id: String) -> String:
+	for il in reg.guide_entries[id]["illustrations"]:
+		if il["id"] == art_id:
+			return str(il["asset"]).get_file()
+	return ""
+
+
+func test_screen_draws_most_advanced_plate() -> String:
+	var msg := ""
+	# No illustration unlocked: no plate, no reserved rows.
+	var r: Array = _screen_with([])
+	var s: FieldGuideScreen = r[0]
+	if s.plate != null or s.plate_line != -1:
+		msg += "plate without unlock; "
+	var plain := s.lines.size()
+	s.free()
+	# Both unlock orders end on the player plate; original alone shows the original.
+	for order in [["art_original"], ["art_original", "art_player"], ["art_player", "art_original"], ["art_player"]]:
+		r = _screen_with(order)
+		s = r[0]
+		var want := _asset_of(r[1], "art_player" if "art_player" in order else "art_original")
+		if s.plate == null:
+			msg += "%s: no plate; " % [order]
+			s.free()
+			continue
+		if s._textures.keys()[0].get_file() != want:
+			msg += "%s: wrong plate; " % [order]
+		if s.plate.get_width() != 352 or s.plate.get_height() != 264:
+			msg += "plate size %s; " % s.plate.get_size()
+		var rect := s.plate_rect()
+		if int(rect.position.x) != 235:
+			msg += "plate x %d; " % int(rect.position.x)
+		if s.lines.size() != plain + 1 + s.plate_rows() or s.plate_rows() * FieldGuideScreen.LINE_H < 264:
+			msg += "%s: rows %d lines %d vs %d; " % [order, s.plate_rows(), s.lines.size(), plain]
+		s.free()
+	# Scroll bounds and clipping: the visible part always stays inside PAGE and maps 1:1.
+	r = _screen_with(["art_player"])
+	s = r[0]
+	if s.max_scroll() <= 0:
+		msg += "page with plate does not scroll; "
+	var page := Rect2(FieldGuideScreen.PAGE)
+	for sc in range(0, s.max_scroll() + 1):
+		s.scroll = sc
+		var pv := s.plate_visible()
+		if pv.is_empty():
+			continue
+		if not page.encloses(pv[0]) or pv[0].size != pv[1].size:
+			msg += "clip at scroll %d; " % sc
+		if pv[1].position.x < 0 or pv[1].position.y < 0 or pv[1].end.y > 264:
+			msg += "region at scroll %d; " % sc
+	# At the bottom, the last text line is on screen.
+	s.scroll = s.max_scroll()
+	if s.scroll + s.visible_lines() < s.lines.size():
+		msg += "last line unreachable; "
+	s.free()
+	return msg
