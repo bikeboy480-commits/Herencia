@@ -37,7 +37,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
 | M-7 | Phone check of test APK 0.1.5 (spoiler-free test village; shop "Elegir" and compact keyboard fallback, D-048) | P2 | APK in project files `android/`; short checklist in the Claude thread | None |
 | M-8 | Merge Batch 03 TD PRs: engine PR 51, content PR 35 (independent of each other). Art archive PRs content 25 and 28 are safe in any order | P2 | Merged PRs | None |
-| M-9 | Merge engine PR 52 (tester English switch, D-050). Independent of PR 51. The switch rides in the next test APK | P2 | Merged PR | None |
+| M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
