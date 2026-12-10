@@ -30,6 +30,8 @@ const PLACEHOLDER_TINTS := [Color("#ffc8b4"), Color("#b4c8ff"), Color("#fff0a0")
 ## the art review build) walk loops starting at these tiles, east of the river. In other
 ## builds there are none and nothing is placed.
 const REVIEW_TILES := [Vector2i(23, 13), Vector2i(28, 13), Vector2i(33, 13)]
+## Start tiles of the loops that the village pack's unused villager sprites walk.
+const VILLAGER_TILES := [Vector2i(7, 4), Vector2i(13, 11), Vector2i(13, 18)]
 
 ## Save slot the menu uses. The sandbox has one slot in its own namespace (D-023).
 const SAVE_SLOT := "1"
@@ -48,7 +50,7 @@ var builder: GridMapBuilder
 var map_def: Dictionary = {}
 var player: PlayerController
 var npcs: Array[PlayerController] = []
-## Art review walkers (not talkable).
+## Art review walkers and walking villagers (not talkable).
 var review_walkers: Array[PatrolWalker] = []
 ## npc node -> CAST entry
 var cast_of: Dictionary = {}
@@ -1192,19 +1194,38 @@ func review_sprite_ids() -> PackedStringArray:
 	return PackedStringArray(ids)
 
 
+## Character sprites of the village's own pack that no character uses, sorted by ID. Other
+## packs are left out, so unused canonical or sealed characters never show up here.
+func villager_sprite_ids() -> PackedStringArray:
+	var used := {}
+	for cdef in registry.characters.values():
+		used[str(cdef.get("sprite", ""))] = true
+	var prefix := MAP_ID.get_slice(".", 0) + "."
+	var ids: Array = []
+	for sid in registry.sprite_ids():
+		if str(sid).begins_with(prefix) and registry.sprite_class(sid) == "character" and not used.has(sid):
+			ids.append(sid)
+	ids.sort()
+	return PackedStringArray(ids)
+
+
 func _place_review_sprites(movement: Dictionary) -> void:
-	var ids := review_sprite_ids()
-	for i in mini(ids.size(), REVIEW_TILES.size()):
+	_place_walkers(review_sprite_ids(), REVIEW_TILES, "Review", movement)
+	_place_walkers(villager_sprite_ids(), VILLAGER_TILES, "Villager", movement)
+
+
+func _place_walkers(ids: PackedStringArray, tiles: Array, label: String, movement: Dictionary) -> void:
+	for i in mini(ids.size(), tiles.size()):
 		var def := registry.get_sprite(ids[i])
 		if def == null:
 			continue
 		var w := PatrolWalker.new()
-		w.name = "Review%d" % (i + 1)
+		w.name = "%s%d" % [label, i + 1]
 		w.setup(def, movement)
 		w.walk_speed = minf(w.walk_speed, 48.0)
-		var t: Vector2i = REVIEW_TILES[i]
+		var t: Vector2i = tiles[i]
 		w.position = GridMapBuilder.feet_of(t)
 		builder.objects.add_child(w)
 		review_walkers.append(w)
-	if ids.size() > REVIEW_TILES.size():
-		push_warning("art review: %d sprites, %d placed" % [ids.size(), REVIEW_TILES.size()])
+	if ids.size() > tiles.size():
+		push_warning("%s walkers: %d sprites, %d placed" % [label, ids.size(), tiles.size()])

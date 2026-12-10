@@ -52,6 +52,30 @@
     "overall": 4,
     "tags": [],
     "note": "Coherent terrain set that tiles cleanly; transitions look natural in the preview."
+   },
+   "file:pixellab_baker": {
+    "overall": 4,
+    "tags": [],
+    "note": "Natural arm swing, clean shapes. Leaner and flatter than the townsfolk. Not blind: Matt saw this rating before giving his."
+   },
+   "file:pixellab_elder": {
+    "overall": 4,
+    "tags": [
+     "inconsistent_frames"
+    ],
+    "note": "Best style match of the set. Skirt hem goes ragged and the leading foot smears in the side-view steps."
+   },
+   "file:pixellab_boy": {
+    "overall": 4,
+    "tags": [],
+    "note": "Clear limbs and a lively walk in every direction. Torso is a little thin from the side."
+   },
+   "file:pixellab_smith": {
+    "overall": 3,
+    "tags": [
+     "inconsistent_frames"
+    ],
+    "note": "Good front and sides. From behind, the bun and the apron are missing, and one trouser leg changes color in the front walk."
    }
   },
   "matt": {
@@ -102,6 +126,23 @@
      "noisy_artifacts",
      "too_plain"
     ]
+   },
+   "file:pixellab_baker": {
+    "overall": 4,
+    "tags": [],
+    "note": "Matt answered '4 or 5' in chat after seeing Claude's 4. Recorded as 4."
+   },
+   "file:pixellab_elder": {
+    "overall": 5,
+    "tags": []
+   },
+   "file:pixellab_boy": {
+    "overall": 5,
+    "tags": []
+   },
+   "file:pixellab_smith": {
+    "overall": 5,
+    "tags": []
    }
   }
  }
