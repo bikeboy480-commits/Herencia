@@ -85,6 +85,11 @@
     "pdp.str.guia_info_tienda": "Saluda a la vendedora, pide un pan y dale las gracias. También puedes preguntar cuánto cuesta.",
     "pdp.str.guia_info_acentos": "Aquí casi siempre puedes escribir sin acentos. Algunas palabras cambian de significado con el acento. Por ejemplo, «sí» sirve para aceptar y «si» para poner una condición.",
     "pdp.str.guia_info_larga": "Muy bien. La respuesta larga ocupó dos líneas y la lista se movió para que se viera completa.",
-    "pdp.str.guia_despedida": "¡Que te vaya bien!"
+    "pdp.str.guia_despedida": "¡Que te vaya bien!",
+    "pdp.str.tienda_op_saludo": "Buenos días.",
+    "pdp.str.tienda_op_no": "No, gracias.",
+    "pdp.str.tienda_op_pan": "Un pan, por favor.",
+    "pdp.str.tienda_op_precio": "¿Cuánto cuesta?",
+    "pdp.str.tienda_op_repite": "¿Me lo repite, por favor?"
   }
 }
