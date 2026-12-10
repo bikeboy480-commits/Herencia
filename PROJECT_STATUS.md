@@ -39,6 +39,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-8 | Merge Batch 03 integration in order: engine PR 54 (any time); content PRs 30, 33, 34, 35, 36 merged; next content 37 (TD integration), then 31 (typed pilot, now based on main). Engine PR 51 already merged. Content 25 and 28 any time | P1 | Merged PRs | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
+| M-11 | Review the redrafted sound direction (`docs/sound-direction.md`, D-052): place Rosalía's *LUX* | P3 | Approve or edit the draft | T-28 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -90,6 +91,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 - **T-14** (P3): Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16. Deliverable: One PR each. Depends on: Content that needs them.
 - **T-20** (P2): HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement. Deliverable: Later PRs. Depends on: First slice storyboard.
 | T-27 | Art quality review and calibration | P2 | `tools/art_review.py`, `docs/art-review.md`, Claude's blind ratings of the 7 public assets. Needs Matt's merge, then M-10 | None |
+| T-28 | Music side quest: sound direction redraft from Matt's taste (D-052), listening list and taste matrix in `docs/music/` | P3 | Draft done on branch `claude/music-778db5`, waiting for M-11 | None |
 
 ## Blocked tasks and dependencies
 
