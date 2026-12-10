@@ -15,6 +15,8 @@ var values := {
 	"debug": not OS.has_feature("mobile"),
 	## Tester English switch (D-050). Only honoured in test builds (TesterLanguage.available()).
 	"tester_english": false,
+	## Player menu language (D-051): false = English menus (default), true = Spanish menus.
+	"menus_spanish": false,
 }
 
 

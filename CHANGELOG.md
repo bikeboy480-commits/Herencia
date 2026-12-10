@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Player menu language (D-051): engine labels English by default in all builds, optional saved Spanish menus from the pause menu; content keeps its own locale. `tools/locale_report.py` audits display locale per map including called fragments. Slice tests for the Batch 03 wiring: d006 fragment cancel (T07), observation encounter wiring with quiet Guide parts (T09), typed pilot cancel then menu commits once (T07).
 - Batch 03 typed-pilot checks: every canonical match test case runs through the runtime matcher (covers the `unclear` cases the Python validator skips); T07 typed check (leaving at a canonical typed input, or an uncertain or unmatched answer, records no evidence and changes no state). Pueblo de Pruebas 0.5.0 shop prompts gain "Elegir" menus with the same meanings, so the spoiler-free phone build exercises the compact fallback. Version 0.1.7 (code 8; 0.1.5 and 0.1.6 were test builds of this branch).
 - Tester English switch (D-050): test builds only (debug exports); pause menu row shows every menu label and content line in English, `[no EN]` marks missing glosses; validator warning `W_STRING_NO_EN` for canonical packs.
 - Compact keyboard fallback (D-048): Salir and Elegir stay in the field row when the compact typing view drops its header; validator warnings `W_INPUT_NO_MENU` and `W_INPUT_UNTESTED` for canonical typed inputs; slice test T03 runs every canonical input.
