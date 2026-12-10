@@ -38,7 +38,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-7 | Phone check of test APK (spoiler-free test village; shop "Elegir", compact keyboard fallback D-048, Tester English D-050) | Done | Passed 2026-12-10 on the Pixel 9 with APK 0.1.6 (main plus PR 51 branch): all 7 checks, no `[no EN]` markers | None |
 | M-8 | Merge content PR 31 (typed pilot) | Done | Merged 2026-12-10 with Batch 03 | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
-| M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
+| M-10 | Art calibration round 3 (`docs/art-review.md`). Rounds 1 and 2 done 2026-12-10; round 2 (PixelLab villagers, engine PR 58) did not meet the trust bar (Spearman 0.50, needs 0.6) | P3 | More assets that show nothing sealed, good and bad, in `art/review/calibration/`; rate them in the sheet after Claude has | None |
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
@@ -57,6 +57,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
 | C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
+| C-11 | Dialogue for the three testing village villagers (`pdp.spr.anciana`, `pdp.spr.herrera`, `pdp.spr.muchacho`, pack `pueblo_de_pruebas` 0.6.0): a character, placement and short conversation each, so they become talkable | P3 | Pueblo de Pruebas PR (engine repo); [request on issue 9](https://github.com/bikeboy480-commits/Herencia/issues/9) | None |
 | C-10 | HQ with Curriculum: decide the beginner onramp for day one (UI language, which home scenes use `locale: en`, ramp into Spanish). Raised by Matt | P1 | Decision on issue 9 ([TD comment](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7596696273)) | None |
 
 ## Needs Claude
@@ -79,7 +80,11 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-23 | Gate B production (HQ issue 9 comment 7592878045): D-045 neutral unmatched input and "Elegir", D-046 scoped ambiguity for the shared language pack, D-047 dialogue display language, checkpoint `closed` targets, slice smoke tests; sealed `sl1` four-map blockout with wrappers, quest/state and 13 checkpoints (herencia-content PR 22) | Done | Engine PR 47 and herencia-content PRs 24 and 22 merged 2026-12-10 | None |
 | T-24 | Production Batch 02 TD work (HQ issue 9 comment 7594356280): compact keyboard fallback and canonical typed-input checks with T03 (D-048), per-map terrain legend (D-049), B01 art wired into `calle` and `bosque` with the shared two-cell prop footprint, Batch 02 fragment calls with cancel tests, art integration contract (TD-001 section 12), cp_01 and Dialogue coordination, reachability and slice regression rerun | Done | Engine PR 49 and herencia-content PRs 27 and 29 merged 2026-12-10 | None |
 | T-25 | Production Batch 03 TD work and integration (HQ issue 9 comments 7595650231, 7597489454): runtime match coverage, typed cancel checks, shop "Elegir"; interiors, B06 to B08 wiring and observation encounter integrated; typed pilot verified; D-051 English menus by default with optional Spanish; locale audit tool | Done | Engine PRs 51 (merged) and 54, content PR 37 (PR 35 merged at its earlier head); [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7597822462). All merged; home locale fix is content PR 40 | None |
+| T-27 | Art quality review and calibration | Done | Engine PR 53 merged: `tools/art_review.py`, `docs/art-review.md`, blind ratings | None |
+| T-29 | Music side quest: sound direction redraft from Matt's taste (D-053), listening list and taste matrix in `docs/music/` | Done | Engine PR 56 merged, approved by Matt 2026-12-10 (M-12) | None |
 | T-26 | Tester English switch for test builds (Matt): English for every menu label and content line, `[no EN]` marks missing glosses, validator `W_STRING_NO_EN` (D-050); beginner onramp question raised to HQ (C-10) | Done | Engine PR 52 | None |
+| T-30 | Test runner: a script error fails the test that raised it (before, a crashed test counted as passed); one exposed test fixed | Done | Engine PR 57 merged 2026-12-10, CI 183 passed | None |
+| T-31 | Pueblo de Pruebas 0.6.0: three PixelLab villagers walk loops in the testing village, `docs/character-art-recipe.md`, art calibration round 2 | Done | Engine PR 58 merged 2026-12-10 (stricter runner: Godot 184, pytest 355). Rides in the next phone build. Not talkable yet: dialogue needs ChatGPT (C-11) | None |
 | T-28 | Production Batch 04 TD work (HQ issue 9 comment 7600142676): verify home locale fix on the real route (done, content PR 40 reviewed); English meaning help on Spanish lines, choices, inputs and encounter lines (D-052, engine PR 55 merged); wire B09 to B12 fragments, observations and payoff when Dialogue submits | P1 | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600447547); B09 to B12 wiring PR next | Dialogue B09 to B12 PR |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -92,8 +97,6 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 - **T-12** (P3): Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu. Deliverable: Revisit only if a one-swipe Back is wanted. Depends on: None.
 - **T-14** (P3): Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16. Deliverable: One PR each. Depends on: Content that needs them.
 - **T-20** (P2): HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement. Deliverable: Later PRs. Depends on: First slice storyboard.
-| T-27 | Art quality review and calibration | P2 | `tools/art_review.py`, `docs/art-review.md`, Claude's blind ratings of the 7 public assets. Needs Matt's merge, then M-10 | None |
-| T-29 | Music side quest: sound direction redraft from Matt's taste (D-053), listening list and taste matrix in `docs/music/` | Done | Branch `claude/music-778db5`, approved by Matt 2026-12-10 (M-12) | None |
 
 ## Blocked tasks and dependencies
 
@@ -115,6 +118,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-10: Engine PR 57 merged (test runner fails tests on script errors, T-30) and engine PR 58 merged (Pueblo de Pruebas 0.6.0, three PixelLab villagers, T-31). Godot tests 184, pytest 355. Next phone build includes the villagers. Next free D-054, T-32, C-12, M-13.
 - 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053 (taken by the sound direction redraft, PR 56; next free D-054).
 
 - 2026-12-10: Production Batch 02 TD work T-24 delivered in PRs (D-048 compact keyboard fallback and typed-input checks, D-049 terrain legend, B01 art wired, Batch 02 fragment calls). Godot tests 166, pytest 337. Next free decision D-050.
