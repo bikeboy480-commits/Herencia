@@ -10,6 +10,9 @@ const Q := "sl1.qst.q01"
 var tree: SceneTree
 var roots: PackedStringArray
 var available := false
+## D-052 coverage collected by _drive: Spanish views checked, node keys lacking English meaning.
+var gloss_checked := 0
+var gloss_missing := PackedStringArray()
 
 
 func setup(t: SceneTree) -> void:
@@ -20,9 +23,9 @@ func setup(t: SceneTree) -> void:
 	roots = PackedStringArray([content, repo.path_join("content")])
 
 
-func _spawn() -> Node:
+func _spawn(canonical_only := false) -> Node:
 	var s: Node = load(SCENE).instantiate()
-	s.content_roots = roots
+	s.content_roots = PackedStringArray([roots[0]]) if canonical_only else roots
 	s.settings_path = ""
 	s.saves_root = "user://test_slice_saves"
 	s.staging_instant = true
@@ -57,6 +60,7 @@ func _drive(s: Node, picks: Array = []) -> void:
 				return
 			continue
 		var v: Dictionary = s.runner.view
+		_check_gloss(s, v)
 		match str(v.get("kind")):
 			"line":
 				s.panel.advanced.emit()
@@ -69,12 +73,39 @@ func _drive(s: Node, picks: Array = []) -> void:
 				return
 
 
+## D-052 U02/U04: a Spanish line, prompt or option the player sees must offer English meaning
+## (unless its English is the same text). Home-language views must offer none.
+func _check_gloss(s: Node, v: Dictionary) -> void:
+	if not str(v.get("kind")) in ["line", "choice"]:
+		return
+	var spanish := not str(s.runner._dialogue.get("locale", ContentRegistry.LOCALE)).begins_with("en")
+	var en: Dictionary = s.registry.strings.get("en", {})
+	var texts := [[str(v.get("text", "")), str(v.get("text_en", ""))]]
+	for o in v.get("options", []):
+		texts.append([str(o.get("text", "")), str(o.get("text_en", ""))])
+	for t in texts:
+		if t[0] == "":
+			continue
+		gloss_checked += 1
+		var same := false
+		for e in en.values():
+			if str(e).strip_edges().to_lower() == t[0].strip_edges().to_lower():
+				same = true
+				break
+		if spanish and t[1] == "" and not same:
+			gloss_missing.append(str(v["node"]))
+		elif not spanish and t[1] != "":
+			gloss_missing.append("%s(home)" % v["node"])
+
+
 func test_t01_critical_route_menu_only() -> String:
 	if not available:
 		print("  (skipped: herencia-content sl1 not checked out)")
 		return ""
 	var s := _spawn()
 	var msg := ""
+	gloss_checked = 0
+	gloss_missing.clear()
 	s.travel("sl1.map.casa_us", "inicio")
 	s.state.update_quests()
 	if _stage(s) != "active:s01":
@@ -118,6 +149,9 @@ func test_t01_critical_route_menu_only() -> String:
 		msg += "B16 reentry: map %s stage %s; " % [s.map_id, _stage(s)]
 	if s.state.grants.size() > 6:
 		msg += "unexpected grants %d; " % s.state.grants.size()
+	print("  T01 D-052: %d displayed texts checked, %d without English meaning" % [gloss_checked, gloss_missing.size()])
+	if not gloss_missing.is_empty():
+		msg += "no English meaning at %s; " % ", ".join(gloss_missing.slice(0, 5))
 	s.queue_free()
 	return msg
 
@@ -636,5 +670,163 @@ func test_d052_home_english_then_first_spanish_has_meaning() -> String:
 	if r.view.get("kind") == "line" and str(r.view.get("text_en", "")) == "":
 		msg += "e001 first line has no English meaning; "
 	r.abort()
+	s.queue_free()
+	return msg
+
+
+func _object_visible(s: Node, id: String) -> int:
+	for o in s.map_objects:
+		if str(s.object_of[o].get("id", "")) == id:
+			return 1 if o.visible else 0
+	return -1
+
+
+## Plays the open conversation with an explicit pick per choice node key ("<dialogue>#<node>":
+## option index); other choices take the first option. Stops when `stop_at` (a node key prefix)
+## is entered. Returns the node keys seen.
+func _play(s: Node, picks: Dictionary, stop_at := "") -> PackedStringArray:
+	var seen := PackedStringArray()
+	for i in 80:
+		await _frames(2)
+		if s.staging:
+			continue
+		if not s.runner.is_active() or not (s.panel.is_open() or s.readable.visible):
+			await _frames(2)
+			if not s.runner.is_active() and not s.staging:
+				break
+			continue
+		var v: Dictionary = s.runner.view
+		var node := str(v.get("node", ""))
+		seen.append(node)
+		if stop_at != "" and node.begins_with(stop_at):
+			break
+		match str(v.get("kind")):
+			"line": s.panel.advanced.emit()
+			"view": s.readable.advanced.emit()
+			"choice":
+				var want: int = picks.get(node, int(v["options"][0]["index"]))
+				var shown := false
+				for o in v["options"]:
+					shown = shown or int(o["index"]) == want
+				s.panel.chosen.emit(want if shown else int(v["options"][0]["index"]))
+			_: break
+	return seen
+
+
+## Batch 04 integration (DB-004 TD section, HQ 7601326985): w17's positive option calls the B10
+## fragment d007 before the existing commit. Leaving inside d007 or declining at w17 leaves f07
+## unset; every complete d007 route (both handovers, inaccurate report then recap, voluntary
+## recap, repeated recap) returns to w17, sets f07 once, swaps the props, and the ack sets f08;
+## re-talking replays the ack without the fragment or a new grant; the state survives save and
+## load. Every Spanish line and option of d007 offers English meaning (D-052).
+func test_b10_d007_wiring_cancel_commit_once() -> String:
+	if not available:
+		return ""
+	# Canonical packs only, so saves are allowed (no mixed canonical and sandbox content).
+	var s := _spawn(true)
+	var reg: ContentRegistry = s.registry
+	if not reg.dialogues.has("sl1.dlg.d007"):
+		s.queue_free()
+		print("  (skipped: d007 not in this content checkout)")
+		return ""
+	var msg := ""
+	const W := "sl1.dlg.w17"
+	const D := "sl1.dlg.d007"
+	var calls := false
+	for n in reg.dialogues[W].get("nodes", []):
+		if n.get("type") == "call" and n.get("dialogue") == D and n.get("next") == "commit":
+			calls = true
+	if not calls:
+		msg += "w17 does not call d007 before commit; "
+	for n in range(1, 7):
+		s.state.flags["sl1.flag.f%02d" % n] = true
+	s.travel("sl1.map.bosque", "llegada")
+	s.state.update_quests()
+	await _frames(3)
+	var props_before := [_object_visible(s, "preparado"), _object_visible(s, "sin_preparar")]
+	# Leave inside the fragment.
+	s.start_interaction(W, "", [s.player])
+	var seen := await _play(s, {}, D + "#")
+	s.end_conversation()
+	await _frames(3)
+	if not Array(seen).any(func(k): return k.begins_with(D + "#")):
+		msg += "positive option did not enter d007; "
+	if _f(s, 7) or _f(s, 8):
+		msg += "leaving d007 committed; "
+	# Decline at w17.
+	s.start_interaction(W, "", [s.player])
+	seen = await _play(s, {W + "#pide": 1})
+	if _f(s, 7) or Array(seen).any(func(k): return k.begins_with(D + "#")):
+		msg += "declining committed or entered d007; "
+	# Each complete route through d007, on a fresh state each time.
+	var d7: Dictionary = reg.dialogues[D]
+	var choice_node := ""
+	for n in d7.get("nodes", []):
+		if n.get("type") == "choice":
+			choice_node = "%s#%s" % [D, n["id"]]
+	var routes := [[0], [1], [2, 0], [3, 1], [3, 2, 0]]
+	var grants_once := -1
+	for route in routes:
+		s.state.flags["sl1.flag.f07"] = false
+		s.state.flags["sl1.flag.f08"] = false
+		var before: int = s.state.grants.size()
+		var queue: Array = route.duplicate()
+		s.start_interaction(W, "", [s.player])
+		for i in 80:
+			await _frames(2)
+			if s.staging:
+				continue
+			if not s.runner.is_active() or not (s.panel.is_open() or s.readable.visible):
+				await _frames(2)
+				if not s.runner.is_active() and not s.staging:
+					break
+				continue
+			var v: Dictionary = s.runner.view
+			var node := str(v.get("node", ""))
+			if node.begins_with(D + "#") and v.get("kind") in ["line", "choice"]:
+				if str(v.get("text_en", "")) == "" and str(v.get("text", "")) != "":
+					msg += "%s no English meaning; " % node
+				for o in v.get("options", []):
+					if str(o.get("text_en", "")) == "":
+						msg += "%s option %d no English meaning; " % [node, o["index"]]
+			match str(v.get("kind")):
+				"line": s.panel.advanced.emit()
+				"view": s.readable.advanced.emit()
+				"choice":
+					var pick := int(v["options"][0]["index"])
+					if node == choice_node and not queue.is_empty():
+						pick = queue.pop_front()
+					s.panel.chosen.emit(pick)
+				_: break
+		await _frames(3)
+		if not _f(s, 7) or not _f(s, 8):
+			msg += "route %s: f07 %s f08 %s; " % [route, _f(s, 7), _f(s, 8)]
+		if not queue.is_empty():
+			msg += "route %s not fully taken; " % [route]
+		var added: int = s.state.grants.size() - before
+		if grants_once < 0:
+			grants_once = added
+		elif added != grants_once:
+			msg += "route %s granted %d, first route %d; " % [route, added, grants_once]
+	var props_after := [_object_visible(s, "preparado"), _object_visible(s, "sin_preparar")]
+	if props_after == props_before or -1 in props_after:
+		msg += "props did not swap (%s -> %s); " % [props_before, props_after]
+	# Re-talk: ack only, no fragment, no new grant.
+	var grants: int = s.state.grants.size()
+	s.start_interaction(W, "", [s.player])
+	seen = await _play(s, {})
+	if Array(seen).any(func(k): return k.begins_with(D + "#")) or s.state.grants.size() != grants:
+		msg += "re-talk after commit replayed d007 or granted; "
+	# Save and load keep it.
+	if not s.save_game("2"):
+		msg += "save failed; "
+	s.state.flags["sl1.flag.f07"] = false
+	s.state.flags["sl1.flag.f08"] = false
+	if not s.load_game("2") or not _f(s, 7) or not _f(s, 8):
+		msg += "save/load lost f07/f08; "
+	await _frames(3)
+	if [_object_visible(s, "preparado"), _object_visible(s, "sin_preparar")] != props_after:
+		msg += "props after reload differ; "
+	print("  B10: %d complete d007 routes, grants per commit %d" % [routes.size(), grants_once])
 	s.queue_free()
 	return msg
