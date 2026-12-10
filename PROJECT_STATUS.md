@@ -34,7 +34,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
-| M-6 | Merge Production Batch 02 in order: engine PR 49, content PR 18 (curriculum catalog), content PR 27 (Dialogue B03 to B05), then content PR 29 (TD art wiring) | P1 | engine PR 49 first; all CI green | None |
+| M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -70,7 +70,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-21 | Gate B technical review and conversion plan for SB-001, IR-001, AR-001 (HQ issue 9 comment 7564116233): sealed plan TD-001 in herencia-content; repeatable waking recovery `spend_time` and `reentry_ready` (D-044, TD-IR3) | Done | Engine PR 44 merged 2026-12-10; TD-001 plus v0.1.1 addendum in herencia-content PR 22. Waiting only on HQ's Gate B decision, not on Claude | None |
 | T-22 | Review batch 2026-12-10: World Gate B dispositions (content 14), CM-003 (content 13), planned world and curriculum catalogs (content 17, 18), charter links (content 12); Field Guide illustration drawing (engine issue 36) | Done | Reviews posted 2026-12-10 on content PRs 12, 13, 14, 17, 18 and issue 9; Field Guide illustrations in PR 45 (merged) | None |
 | T-23 | Gate B production (HQ issue 9 comment 7592878045): D-045 neutral unmatched input and "Elegir", D-046 scoped ambiguity for the shared language pack, D-047 dialogue display language, checkpoint `closed` targets, slice smoke tests; sealed `sl1` four-map blockout with wrappers, quest/state and 13 checkpoints (herencia-content PR 22) | Done | Engine PR 47 and herencia-content PRs 24 and 22 merged 2026-12-10 | None |
-| T-24 | Production Batch 02 TD work (HQ issue 9 comment 7594356280): compact keyboard fallback and canonical typed-input checks with T03 (D-048), per-map terrain legend (D-049), B01 art wired into `calle` and `bosque` with the shared two-cell prop footprint, Batch 02 fragment calls with cancel tests, art integration contract (TD-001 section 12), cp_01 and Dialogue coordination, reachability and slice regression rerun | Done | Engine PR 49 and herencia-content PR 29; merge pending (M-6) | None |
+| T-24 | Production Batch 02 TD work (HQ issue 9 comment 7594356280): compact keyboard fallback and canonical typed-input checks with T03 (D-048), per-map terrain legend (D-049), B01 art wired into `calle` and `bosque` with the shared two-cell prop footprint, Batch 02 fragment calls with cancel tests, art integration contract (TD-001 section 12), cp_01 and Dialogue coordination, reachability and slice regression rerun | Done | Engine PR 49 and herencia-content PRs 27 and 29 merged 2026-12-10 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
