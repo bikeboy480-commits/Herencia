@@ -670,8 +670,8 @@ So `¡Buenos DÍAS!` matches `buenos dias`, but `año` never matches `ano`, and 
 
 | Rule | Code |
 |---|---|
-| Two formulations of different intents may not normalize to the same text | `E_AMBIGUOUS_FORMULATION` |
-| Duplicate formulations within one intent | `W_DUPLICATE_FORMULATION` |
+| Two formulations of different intents may not normalize to the same text when one pack can see both intents (the same pack, or both in one pack's dependency closure, D-046). Unrelated packs, such as the sandbox and a canonical language pack, may share a surface | `E_AMBIGUOUS_FORMULATION` |
+| Duplicate formulations within one intent (same scope rule) | `W_DUPLICATE_FORMULATION` |
 | Minimal pair forms must differ only by accents | `E_MINIMAL_PAIR` |
 | Every `{slot}` used is declared, every declared slot is used | `E_SLOT` |
 | The `negated` flag matches the presence of `no`, `nunca`, `jamás`, `tampoco`, `ni` | `W_NEGATION` |

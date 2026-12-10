@@ -425,3 +425,41 @@ def test_outcome_without_condition_needs_resolve(ws):
     assert "W_OUTCOME_UNREACHABLE" in ws.codes()
     ws.edit(ENC, lambda d: d["encounters"][0]["responses"][1].update(resolve="left"))
     assert "W_OUTCOME_UNREACHABLE" not in ws.codes()
+
+
+# Ambiguity is checked only between intents one pack can see together (D-045)
+
+def _other_pack(ws, name, ns, deps, classification="test_only"):
+    ws.write("manifest.json", {"format": "herencia.pack", "id": name, "namespace": ns, "version": "0.1.0",
+                               "schema_version": "0.1", "classification": classification,
+                               "visibility": "public", "dependencies": deps}, pack=name)
+    ws.write("lexicon/lexicon.json", {"kind": "lexicon", "schema_version": "0.1", "intents": [
+        {"id": f"{ns}.int.saludo", "meaning": f"{ns}.str.saludo", "function": "greeting", "formulations": [
+            {"id": f"{ns}.frm.saludo", "text": "¡Hola!", "formality": "neutral", "register": "neutral",
+             "usage": "pan_hispanic", "difficulty": 1, "review_status": "draft"}]}]}, pack=name)
+    for loc in ("es-MX", "en"):
+        ws.write(f"strings/{loc}.json", {"kind": "strings", "schema_version": "0.1", "locale": loc,
+                                         "strings": {f"{ns}.str.saludo": "TEXTO"}}, pack=name)
+
+
+def _amb(ws):
+    return [i.pack for i in ws.run().issues if i.code == "E_AMBIGUOUS_FORMULATION"]
+
+
+def test_unrelated_packs_may_share_a_surface(ws):
+    _other_pack(ws, "otr_core", "otr", [], classification="canonical")
+    assert _amb(ws) == []
+
+
+def test_dependent_pack_may_not_share_a_surface(ws):
+    _other_pack(ws, "otr_core", "otr", [{"id": "tst_core", "version": ">=0.1.0"}])
+    assert _amb(ws)
+
+
+def test_pack_seeing_both_makes_them_compete(ws):
+    _other_pack(ws, "otr_core", "otr", [], classification="canonical")
+    ws.write("manifest.json", {"format": "herencia.pack", "id": "mix_core", "namespace": "mix", "version": "0.1.0",
+                               "schema_version": "0.1", "classification": "test_only", "visibility": "public",
+                               "dependencies": [{"id": "tst_core", "version": ">=0.1.0"},
+                                                {"id": "otr_core", "version": ">=0.1.0"}]}, pack="mix_core")
+    assert _amb(ws)

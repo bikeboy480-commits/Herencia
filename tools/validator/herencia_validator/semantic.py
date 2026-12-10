@@ -1321,21 +1321,36 @@ class Validator:
                          id=Id(mid), got=got, want=want)
 
     def _check_ambiguity(self):
-        """Formulations of different intents must never normalize to the same text."""
+        """Formulations of different intents must never normalize to the same text when one pack
+        can see both intents (D-045). A dialogue or encounter only offers intents its own pack can
+        see (itself and its dependencies, E_REF_SCOPE), so packs that no loaded pack sees together,
+        such as a sandbox pack and an unrelated canonical pack, never compete at one prompt."""
         protected = normalize.protected_forms(self.minimal_pair_forms)
-        seen = {}
+        scopes = [vis | {pid} for pid, vis in self.visible.items()]
+
+        def co_visible(a, b):
+            if a == b:
+                return True
+            if a not in self.visible or b not in self.visible:
+                return True  # manifest problems: stay strict
+            return any(a in s and b in s for s in scopes)
+
+        seen = defaultdict(list)  # normalized text -> [(formulation, intent, pack)]
         for fid, intent, text, ctx, ptr in self.formulation_texts:
             key = normalize.normalize(text, protected)
-            prev = seen.get(key)
-            if prev is None:
-                seen[key] = (fid, intent)
-            elif prev[1] != intent:
-                self.err("E_AMBIGUOUS_FORMULATION", ctx, ptr + "/text",
-                         "matches the same normalized input as {other} of intent {intent}",
-                         other=Id(prev[0]), intent=Id(prev[1]))
-            else:
-                self.warn("W_DUPLICATE_FORMULATION", ctx, ptr + "/text",
-                          "duplicates {other} after normalization", other=Id(prev[0]))
+            pid = ctx.pack.id
+            for prev_fid, prev_intent, prev_pid in seen[key]:
+                if not co_visible(pid, prev_pid):
+                    continue
+                if prev_intent != intent:
+                    self.err("E_AMBIGUOUS_FORMULATION", ctx, ptr + "/text",
+                             "matches the same normalized input as {other} of intent {intent}",
+                             other=Id(prev_fid), intent=Id(prev_intent))
+                else:
+                    self.warn("W_DUPLICATE_FORMULATION", ctx, ptr + "/text",
+                              "duplicates {other} after normalization", other=Id(prev_fid))
+                break
+            seen[key].append((fid, intent, pid))
 
     def _check_calls(self):
         for did, ctx, ptr in self.fragment_calls:
