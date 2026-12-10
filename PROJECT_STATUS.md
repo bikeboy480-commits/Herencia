@@ -35,7 +35,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
-| M-7 | Phone check of test APK 0.1.5 (spoiler-free test village; shop "Elegir" and compact keyboard fallback, D-048) | P2 | APK in project files `android/`; short checklist in the Claude thread | None |
+| M-7 | Phone check of test APK (spoiler-free test village; shop "Elegir", compact keyboard fallback D-048, Tester English D-050) | Done | Passed 2026-12-10 on the Pixel 9 with APK 0.1.6 (main plus PR 51 branch): all 7 checks, no `[no EN]` markers | None |
 | M-8 | Merge Batch 03 TD PRs: engine PR 51, content PR 35 (independent of each other). Art archive PRs content 25 and 28 are safe in any order | P2 | Merged PRs | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 
