@@ -40,6 +40,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
+| M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -92,6 +93,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 - **T-14** (P3): Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16. Deliverable: One PR each. Depends on: Content that needs them.
 - **T-20** (P2): HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement. Deliverable: Later PRs. Depends on: First slice storyboard.
 | T-27 | Art quality review and calibration | P2 | `tools/art_review.py`, `docs/art-review.md`, Claude's blind ratings of the 7 public assets. Needs Matt's merge, then M-10 | None |
+| T-29 | Music side quest: sound direction redraft from Matt's taste (D-053), listening list and taste matrix in `docs/music/` | Done | Branch `claude/music-778db5`, approved by Matt 2026-12-10 (M-12) | None |
 
 ## Blocked tasks and dependencies
 
@@ -113,7 +115,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053.
+- 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053 (taken by the sound direction redraft, PR 56; next free D-054).
 
 - 2026-12-10: Production Batch 02 TD work T-24 delivered in PRs (D-048 compact keyboard fallback and typed-input checks, D-049 terrain legend, B01 art wired, Batch 02 fragment calls). Godot tests 166, pytest 337. Next free decision D-050.
 - 2026-12-10: Gate B production T-23 landed: engine PR 47 (D-045 choose instead, D-046 scoped ambiguity, D-047 display language, closed checkpoint targets, slice smoke tests), content PR 24 (Dialogue slice pack) and content PR 22 (sl1 four-map blockout, 13 checkpoints, pack ownership). Godot tests 161, pytest 326. Next free decision D-048.
