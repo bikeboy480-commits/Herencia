@@ -259,10 +259,40 @@ func _spawn_with(roots: Array) -> Node:
 	return s
 
 
+func _walkers(s: Node, label: String) -> Array:
+	return s.review_walkers.filter(func(w): return str(w.name).begins_with(label))
+
+
+func test_unused_village_sprites_walk_as_villagers() -> String:
+	var s := _spawn()
+	var msg := ""
+	var ids: PackedStringArray = s.villager_sprite_ids()
+	if ids != PackedStringArray(["pdp.spr.anciana", "pdp.spr.herrera", "pdp.spr.muchacho"]):
+		msg += "villager ids %s; " % [ids]
+	var ws := _walkers(s, "Villager")
+	if ws.size() != ids.size():
+		msg += "%d villagers; " % ws.size()
+	for w in ws:
+		if w in s.npcs:
+			msg += "%s is talkable; " % w.name
+		var start: Vector2 = w.position
+		var facings := {}
+		for i in 900:
+			w.tick(1.0 / 60.0)
+			facings[w.facing] = true
+			if not s.builder.bounds().has_point(w.position) or w.position.distance_to(start) > 100.0:
+				msg += "%s left its loop; " % w.name
+				break
+		if facings.size() != 4:
+			msg += "%s facings %s; " % [w.name, facings.keys()]
+	s.queue_free()
+	return msg
+
+
 func test_no_review_walkers_without_review_art() -> String:
 	# Creatures that characters use are cast members, not review sprites (D-027).
 	var s := _spawn()
-	var n: int = s.review_walkers.size()
+	var n: int = _walkers(s, "Review").size()
 	s.queue_free()
 	return "" if n == 0 else "%d review walkers in a normal build" % n
 
@@ -272,10 +302,11 @@ func test_review_sprites_walk_loops() -> String:
 	var msg := ""
 	if s.review_sprite_ids() != PackedStringArray(["rev.spr.r01"]):
 		msg += "review ids %s; " % [s.review_sprite_ids()]
-	if s.review_walkers.size() != 1:
+	var found := _walkers(s, "Review")
+	if found.size() != 1:
 		s.queue_free()
-		return msg + "%d walkers" % s.review_walkers.size()
-	var w: PatrolWalker = s.review_walkers[0]
+		return msg + "%d walkers" % found.size()
+	var w: PatrolWalker = found[0]
 	if w.get_parent() != s.builder.objects:
 		msg += "walker not in Objects; "
 	if w in s.npcs:

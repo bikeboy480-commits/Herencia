@@ -78,3 +78,13 @@ What Claude learned about Matt's taste:
 - **Stiff means the arms don't move.** The protagonist's legs walk, but the upper body is frozen and only bobs. `walk_upper_motion` was added after this round. It flags exactly the three assets Matt tagged `stiff_animation` (both creatures and the protagonist) and none of the others.
 
 Next round: at least 5 more assets in `art/review/calibration/`, including earlier drafts Matt rejected. Claude rates them first, applying the lessons above.
+
+### Round 2 (2026-12-10): PixelLab villagers
+
+Three new blind ratings: elder (Claude 4, Matt 5), boy (4, 5), smith (3, 5). Over the 10 blind assets so far: within one point on 80%, exact on 30%, Spearman 0.50, no opposite calls. **Bar not met:** rank correlation is below 0.6. The baker (4, "4 or 5" recorded as 4) is left out of these numbers because Matt saw Claude's rating first; `--agreement` includes it.
+
+What Claude learned:
+
+- **The round 1 correction was wrong.** Claude is not simply too generous. Claude bunches ratings in the middle, and Matt uses the whole scale: work he dislikes gets a 1, and work he likes gets a 5. Do not shift the scale down a point.
+- **Small flaws seen only at 6x do not cost points.** Claude marked the smith down to 3 for a missing bun and apron in the back view and a trouser leg that changes color. Matt gave a 5. Report flaws like these as notes for a fix, not as a lower rating.
+- **Belonging to the cast matters a lot.** The three villagers matched to `pdp.spr.vendedora` got 5s. The baker, matched to a different sprite, got "4 or 5".

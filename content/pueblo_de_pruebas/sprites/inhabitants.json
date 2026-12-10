@@ -256,6 +256,159 @@
           "loop": true
         }
       }
+    },
+    {
+      "id": "pdp.spr.anciana",
+      "class": "character",
+      "image": "assets/sprites/characters/anciana.png",
+      "frame_size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        60
+      ],
+      "footprint": {
+        "x": -10,
+        "y": -10,
+        "w": 20,
+        "h": 10
+      },
+      "animations": {
+        "idle": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            0
+          ],
+          "frame_ms": 1000,
+          "loop": true
+        },
+        "walk": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "frame_ms": 133,
+          "advance_px": 16,
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "pdp.spr.muchacho",
+      "class": "character",
+      "image": "assets/sprites/characters/muchacho.png",
+      "frame_size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        60
+      ],
+      "footprint": {
+        "x": -10,
+        "y": -10,
+        "w": 20,
+        "h": 10
+      },
+      "animations": {
+        "idle": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            0
+          ],
+          "frame_ms": 1000,
+          "loop": true
+        },
+        "walk": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "frame_ms": 133,
+          "advance_px": 16,
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "pdp.spr.herrera",
+      "class": "character",
+      "image": "assets/sprites/characters/herrera.png",
+      "frame_size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        60
+      ],
+      "footprint": {
+        "x": -10,
+        "y": -10,
+        "w": 20,
+        "h": 10
+      },
+      "animations": {
+        "idle": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            0
+          ],
+          "frame_ms": 1000,
+          "loop": true
+        },
+        "walk": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "sequence": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "frame_ms": 133,
+          "advance_px": 16,
+          "loop": true
+        }
+      }
     }
   ]
 }
