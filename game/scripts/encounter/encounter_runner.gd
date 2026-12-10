@@ -27,6 +27,8 @@
 ## encounter ends, aborted or not; 0 wakes the player.
 ## An `ally_hint` (D-033) whose conditions hold is shown once at the start, before the intro,
 ## spoken by the ally. It changes no meter.
+## Authored lines and hints carry `text_en`, their English meaning (D-052, "" when none);
+## engine notices and the turn menu are UI text in the menu language and carry none.
 ## Engine notices are stand-in UI text until a UI strings table exists (D-018).
 class_name EncounterRunner
 extends RefCounted
@@ -115,9 +117,11 @@ func start(encounter_id: String) -> Dictionary:
 	var ally: Dictionary = enc.get("ally_hint", {})
 	if not ally.is_empty() and state.check(ally.get("conditions")):
 		trace.append("ally_hint %s" % ally.get("character", ""))
-		_queue.append({"text": registry.text(str(ally.get("text", ""))), "speaker": str(ally.get("character", ""))})
+		var line := _c(str(ally.get("text", "")))
+		line["speaker"] = str(ally.get("character", ""))
+		_queue.append(line)
 	if enc.has("intro"):
-		_queue.append(registry.text(str(enc["intro"])))
+		_queue.append(_c(str(enc["intro"])))
 	return _next()
 
 
@@ -165,11 +169,11 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	if last_match["result"] == "unclear":
 		trace.append("say unclear")
 		# Uncertain recognition is never penalized: reply only, no deltas, no outcome check.
-		_queue.append(registry.text(str(enc.get("on_unclear", {}).get("reply", ""))) if enc.has("on_unclear") else TesterLanguage.ui(TXT_NO_EFFECT))
+		_queue.append(_c(str(enc.get("on_unclear", {}).get("reply", ""))) if enc.has("on_unclear") else TesterLanguage.ui(TXT_NO_EFFECT))
 		return _next()
 	trace.append("say no_match")
 	var um: Dictionary = enc.get("on_unmatched", {})
-	_queue.append(registry.text(str(um["reply"])) if um.has("reply") else TesterLanguage.ui(TXT_NO_EFFECT))
+	_queue.append(_c(str(um["reply"])) if um.has("reply") else TesterLanguage.ui(TXT_NO_EFFECT))
 	_apply_deltas(um.get("deltas", {}))
 	_check_outcomes()
 	return _next()
@@ -193,7 +197,7 @@ func _turn_command(cmd: String) -> Dictionary:
 				continue
 			observed[str(o["id"])] = true
 			trace.append("%s -> %s" % [cmd, o["id"]])
-			_queue.append(registry.text(str(o.get("text", ""))))
+			_queue.append(_c(str(o.get("text", ""))))
 			_apply_deltas(o.get("deltas", {}))
 			state.apply(o.get("effects", []))
 			_check_outcomes()
@@ -225,7 +229,7 @@ func _responses() -> Array:
 
 func _respond(r: Dictionary) -> Dictionary:
 	if r.has("reply"):
-		_queue.append(registry.text(str(r["reply"])))
+		_queue.append(_c(str(r["reply"])))
 	_apply_deltas(r.get("deltas", {}))
 	state.apply(r.get("effects", []))
 	if r.has("resolve"):
@@ -286,7 +290,7 @@ func _end_with(oc: Dictionary) -> void:
 			"amount": int(rel.get("delta", 0)), "grant": "%s#%s#rel:%s" % [eid, outcome, rel.get("character")]})
 	state.apply(effects)
 	if oc.has("text"):
-		_queue.append(registry.text(str(oc["text"])))
+		_queue.append(_c(str(oc["text"])))
 	else:
 		match str(res.get("safety", "")):
 			"withdrew": _queue.append(TesterLanguage.ui(TXT_WITHDREW))
@@ -300,11 +304,13 @@ func _next() -> Dictionary:
 	if not _queue.is_empty():
 		view = _base("line")
 		var item = _queue.pop_front()
-		if item is Dictionary:  # a line from someone other than the participant (ally hint)
+		if item is Dictionary:  # authored content, maybe from someone other than the participant
 			view["text"] = item["text"]
-			view["speaker"] = item["speaker"]
-			view["speaker_name"] = registry.character_name(item["speaker"])
-		else:
+			view["text_en"] = item["text_en"]
+			if item.has("speaker"):  # ally hint
+				view["speaker"] = item["speaker"]
+				view["speaker_name"] = registry.character_name(item["speaker"])
+		else:  # engine notice (UI text, already in the menu language)
 			view["text"] = item
 		return view
 	if _ending:
@@ -327,11 +333,17 @@ func _show_input() -> Dictionary:
 	var hints: Array = []
 	for h in enc.get("hints", []):
 		if state.check(h.get("conditions")):
-			hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": registry.text(str(h.get("text", "")))})
+			var k := str(h.get("text", ""))
+			hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": registry.text(k), "text_en": registry.gloss(k)})
 	hints.sort_custom(func(a, b): return a["tier"] < b["tier"])
 	view["hints"] = hints
 	view["attempts"] = misses
 	return view
+
+
+## An authored line for the queue: display text and its English meaning (D-052).
+func _c(key: String) -> Dictionary:
+	return {"text": registry.text(key), "text_en": registry.gloss(key)}
 
 
 func _base(kind: String) -> Dictionary:

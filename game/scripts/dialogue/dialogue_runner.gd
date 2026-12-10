@@ -13,7 +13,12 @@
 ##   options: [{index, text}]            choice only; options whose conditions fail are hidden
 ##   hints: [{id, tier, text}]           input only; sorted by tier, the panel decides display
 ##   attempts: int                       input only; failed tries at this node this conversation
+##   text_en: English meaning of `text` (D-052), options[].text_en, hints[].text_en
 ## }
+## English meaning (D-052): line, choice and input views of Spanish-locale dialogues carry the
+## pack's `en` text beside the Spanish (the selected variant; an inherited prompt keeps the
+## English of the line it repeats). "" when the dialogue is in the home language, the tester
+## switch is on, or there is no English. Showing it is the panel's choice and records nothing.
 ## An input node without its own `prompt` repeats the last line shown, so the question stays
 ## on screen while the player types.
 ##
@@ -50,7 +55,7 @@ var _node: Dictionary = {}
 ## Return stack for `call`: [{dialogue: Dictionary, next: String}]
 var _stack: Array = []
 var _attempts: Dictionary = {}
-var _last_line := {"speaker": "", "text": ""}
+var _last_line := {"speaker": "", "text": "", "text_en": ""}
 
 
 func _init(reg: ContentRegistry, st: GameState, m: IntentMatcher = null) -> void:
@@ -74,7 +79,7 @@ func start(dialogue_id: String) -> Dictionary:
 	warnings.clear()
 	_stack.clear()
 	_attempts.clear()
-	_last_line = {"speaker": "", "text": ""}
+	_last_line = {"speaker": "", "text": "", "text_en": ""}
 	last_match = {}
 	_node = {}
 	if not can_start(dialogue_id):
@@ -232,6 +237,11 @@ func _t(key: String) -> String:
 	return registry.text(key, str(_dialogue.get("locale", ContentRegistry.LOCALE)))
 
 
+## English meaning of a key shown in this dialogue's locale (D-052), or "".
+func _g(key: String) -> String:
+	return registry.gloss(key, str(_dialogue.get("locale", ContentRegistry.LOCALE)))
+
+
 func _base_view(kind: String, speaker: String) -> Dictionary:
 	return {"kind": kind, "node": _key(), "speaker": speaker, "speaker_name": registry.character_name(speaker, str(_dialogue.get("locale", ContentRegistry.LOCALE))) if speaker != "" else ""}
 
@@ -253,8 +263,9 @@ func _show_line() -> Dictionary:
 	var speaker := str(_node.get("speaker", ""))
 	view = _base_view("line", speaker)
 	view["text"] = _t(str(keys[idx]))
+	view["text_en"] = _g(str(keys[idx]))
 	view["variant"] = idx
-	_last_line = {"speaker": speaker, "text": view["text"]}
+	_last_line = {"speaker": speaker, "text": view["text"], "text_en": view["text_en"]}
 	return view
 
 
@@ -273,12 +284,13 @@ func _show_view() -> Dictionary:
 
 func _show_choice() -> Dictionary:
 	view = _base_view("choice", _last_line["speaker"])
-	view["text"] = _t(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	_prompt()
 	var opts: Array = []
 	var all: Array = _node.get("options", [])
 	for i in all.size():
 		if state.check(all[i].get("conditions")):
-			opts.append({"index": i, "text": _t(str(all[i].get("text", "")))})
+			var k := str(all[i].get("text", ""))
+			opts.append({"index": i, "text": _t(k), "text_en": _g(k)})
 	view["options"] = opts
 	return view
 
@@ -286,15 +298,26 @@ func _show_choice() -> Dictionary:
 func _show_input() -> Dictionary:
 	var speaker := str(_node.get("speaker", _last_line["speaker"]))
 	view = _base_view("input", speaker)
-	view["text"] = _t(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	_prompt()
 	var hints: Array = []
 	for h in _node.get("hints", []):
-		hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": _t(str(h.get("text", "")))})
+		var k := str(h.get("text", ""))
+		hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": _t(k), "text_en": _g(k)})
 	hints.sort_custom(func(a, b): return a["tier"] < b["tier"])
 	view["hints"] = hints
 	view["attempts"] = int(_attempts.get(_key(), 0))
 	view["menu"] = _node.has("menu")
 	return view
+
+
+## Choice and input prompt: the node's own `prompt`, else the last line shown (and its English).
+func _prompt() -> void:
+	if _node.has("prompt"):
+		view["text"] = _t(str(_node["prompt"]))
+		view["text_en"] = _g(str(_node["prompt"]))
+	else:
+		view["text"] = _last_line["text"]
+		view["text_en"] = _last_line["text_en"]
 
 
 func _finish() -> Dictionary:

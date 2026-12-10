@@ -174,6 +174,7 @@ func _ready() -> void:
 	panel.exit_requested.connect(end_conversation)
 	panel.menu_requested.connect(choose_instead)
 	panel.hints_toggled.connect(func(on: bool): settings.set_flag("hints", on))
+	panel.english_toggled.connect(func(on: bool): settings.set_flag("english_help", on))
 	touch = TouchControls.new()
 	touch.interact_pressed.connect(func(): toggle_conversation())
 	touch.menu_pressed.connect(open_menu)
@@ -356,6 +357,7 @@ func apply_settings() -> void:
 	panel.touch_mode = settings.get_flag("touch_controls") or OS.has_feature("mobile")
 	panel.set_large_text(settings.get_flag("large_text"))
 	panel.hints_enabled = settings.get_flag("hints")
+	panel.english_help = settings.get_flag("english_help")
 	panel.set_no_autocorrect(settings.get_flag("no_autocorrect"))
 	panel.queue_redraw()
 	touch.show_controls = settings.get_flag("touch_controls")
@@ -437,6 +439,10 @@ func _input(event: InputEvent) -> void:
 			settings.set_flag("hints", panel.hints_enabled)
 			panel.queue_redraw()
 			get_viewport().set_input_as_handled()
+		KEY_F2:
+			if panel.has_gloss():
+				panel.toggle_english()
+				get_viewport().set_input_as_handled()
 		KEY_TAB:
 			if choose_instead():
 				get_viewport().set_input_as_handled()
@@ -597,7 +603,7 @@ func _show(v: Dictionary) -> void:
 
 func _on_submitted(text: String) -> void:
 	var r: RefCounted = active
-	r.hint_visible = not panel.current_hint().is_empty()
+	r.hint_visible = not panel.current_hint().is_empty() or panel.english_shown()
 	var v: Dictionary = r.submit(text)
 	match str(r.last_match.get("result", "")):
 		"intent": audio.play_sfx("sfx.answer.correct")

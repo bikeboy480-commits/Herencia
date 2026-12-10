@@ -17,6 +17,8 @@ var values := {
 	"tester_english": false,
 	## Player menu language (D-051): false = English menus (default), true = Spanish menus.
 	"menus_spanish": false,
+	## English meaning under Spanish dialogue (D-052). Player assistance in every build.
+	"english_help": false,
 }
 
 
