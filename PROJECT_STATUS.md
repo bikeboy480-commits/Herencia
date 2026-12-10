@@ -36,7 +36,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
 | M-7 | Phone check of test APK (spoiler-free test village; shop "Elegir", compact keyboard fallback D-048, Tester English D-050) | Done | Passed 2026-12-10 on the Pixel 9 with APK 0.1.6 (main plus PR 51 branch): all 7 checks, no `[no EN]` markers | None |
-| M-8 | Merge Batch 03 integration in order: engine PR 54 (any time); content PRs 30, 33, 34, 35, 36 merged; next content 37 (TD integration), then 31 (typed pilot, now based on main). Engine PR 51 already merged. Content 25 and 28 any time | P1 | Merged PRs | None |
+| M-8 | Merge content PR 31 (typed pilot, based on main, TD-verified). Engine 51 and 54 and content 30, 33 to 37 are merged. Content 25 and 28 any time | P1 | Merged PR | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
 
