@@ -28,6 +28,7 @@ const TEST_FILES := [
 	"res://tests/test_world_cycle.gd",
 	"res://tests/test_engine_features.gd",
 	"res://tests/test_scenes.gd",
+	"res://tests/test_slice.gd",
 ]
 
 
