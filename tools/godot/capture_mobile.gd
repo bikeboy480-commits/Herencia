@@ -88,13 +88,20 @@ func _run() -> void:
 		scene.end_conversation()
 	scene.open_menu()
 	await _shot(out, "menu")
-	# Field Guide with every part of every sample entry unlocked, one part left unseen.
+	# Field Guide with every part and illustration of every sample entry unlocked, one part
+	# left unseen: the top of the page (plate) and the page scrolled to its text.
 	for id in scene.registry.guide_entries:
 		var e: Dictionary = scene.registry.guide_entries[id]
 		scene.state.apply([{"op": "unlock_guide", "entry": id}])
 		for layer in FieldGuide.LAYERS:
 			for p in e.get(layer, []):
 				scene.state.apply([{"op": "unlock_guide", "entry": id, "part": str(p["id"])}])
+		for il in e.get("illustrations", []):
+			scene.state.apply([{"op": "unlock_guide", "entry": id, "part": str(il["id"])}])
 	scene.open_guide()
 	await _shot(out, "field_guide")
+	var gs: FieldGuideScreen = scene.guide_screen
+	gs.scroll = mini(gs.plate_line + gs.plate_rows() - 3, gs.max_scroll()) if gs.plate != null else gs.max_scroll()
+	gs.queue_redraw()
+	await _shot(out, "field_guide_scrolled")
 	quit()

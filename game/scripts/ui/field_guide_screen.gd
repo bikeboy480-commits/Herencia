@@ -3,6 +3,9 @@
 ## menu. UI labels are hardcoded Spanish stand-ins until a UI strings table exists (D-018).
 ## Touch: tap an entry, drag the page to scroll, tap "Cerrar" or outside to close.
 ## Keys: Up/Down pick an entry, PgUp/PgDn or W/S scroll the page, Esc or G closes.
+## Illustrations (T-14, engine #36): the most advanced unlocked plate of the entry (a `player`
+## plate already contains the original drawing) is drawn 1:1 below the entry heading, centered in
+## PAGE, scrolling with the text and clipped to PAGE. It reserves whole text rows.
 ## The owner routes touches (handle_touch) and keys (handle_key) while it is visible.
 class_name FieldGuideScreen
 extends Control
@@ -34,6 +37,11 @@ var selected := 0
 var scroll := 0
 ## Page lines for the selected entry: [{text, color, indent}]
 var lines: Array = []
+## Illustration plate of the selected entry, null when none is unlocked or it did not load.
+var plate: Texture2D
+## Page line where the plate starts; it covers plate_rows() lines.
+var plate_line := -1
+var _textures := {}
 var _drag_from := -1.0
 var _drag_scroll := 0
 
@@ -80,6 +88,8 @@ func _select(i: int) -> void:
 	selected = i
 	scroll = 0
 	lines.clear()
+	plate = null
+	plate_line = -1
 	if not list.is_empty():
 		var id := str(list[i]["id"])
 		_build_lines(guide.entry_view(id))
@@ -150,6 +160,12 @@ func _build_lines(v: Dictionary) -> void:
 	if int(v["number"]) >= 0:
 		head = "Nº %02d · %s" % [int(v["number"]), head]
 	_add(head, C_DIM, 0, width)
+	plate = _plate_texture(str(v["id"]), v["illustrations"])
+	if plate != null:
+		lines.append({"text": "", "color": C_INK, "indent": 0})
+		plate_line = lines.size()
+		for i in plate_rows():
+			lines.append({"text": "", "color": C_INK, "indent": 0})
 	for layer in FieldGuide.LAYERS:
 		var parts: Array = v["layers"][layer]
 		var locked := int(v["locked"][layer])
@@ -176,9 +192,53 @@ func _build_lines(v: Dictionary) -> void:
 			_add("%s%s: %s%s" % [mark, TOPICS.get(p["topic"], "Otro"), p["text"], tag], C_NEW if p["new"] else C_INK, 8, width)
 		if locked > 0:
 			_add("  (%d por descubrir)" % locked, C_DIM, 8, width)
-	if not v["illustrations"].is_empty():
+	if plate == null and not v["illustrations"].is_empty():
 		lines.append({"text": "", "color": C_INK, "indent": 0})
 		_add("Ilustraciones: %d" % v["illustrations"].size(), C_DIM, 0, width)
+
+
+## Text rows the plate occupies (whole rows, so scrolling stays line based).
+func plate_rows() -> int:
+	return ceili(float(plate.get_height()) / LINE_H) if plate != null else 0
+
+
+## Where the plate is drawn at the current scroll, before clipping: centered in PAGE.
+func plate_rect() -> Rect2:
+	if plate == null:
+		return Rect2()
+	var x := PAGE.position.x + (PAGE.size.x - plate.get_width()) / 2
+	var y := PAGE.position.y + (plate_line - scroll) * LINE_H
+	return Rect2(x, y, plate.get_width(), plate.get_height())
+
+
+## The visible part of the plate: the screen rectangle and the matching texture region.
+func plate_visible() -> Array:
+	var dst := plate_rect()
+	var clip := dst.intersection(Rect2(PAGE))
+	if plate == null or clip.size.x <= 0 or clip.size.y <= 0:
+		return []
+	return [clip, Rect2(clip.position - dst.position, clip.size)]
+
+
+## Most advanced unlocked illustration: the last unlocked `player` plate, else the last
+## `original` one. Assets resolve against the entry's pack directory.
+func _plate_texture(entry_id: String, pics: Array) -> Texture2D:
+	var pick := {}
+	for il in pics:
+		if il["layer"] == "player" or pick.is_empty() or pick["layer"] != "player":
+			pick = il
+	if pick.is_empty() or str(pick["asset"]) == "":
+		return null
+	var e: Dictionary = guide.registry.guide_entries.get(entry_id, {})
+	var pack: Dictionary = guide.registry.packs.get(str(e.get("_pack", "")), {})
+	if pack.is_empty():
+		return null
+	var path := str(pack["dir"]).path_join(str(pick["asset"]))
+	if not _textures.has(path):
+		_textures[path] = ContentRegistry._load_texture(path)
+		if _textures[path] == null:
+			push_warning("guide illustration did not load")
+	return _textures[path]
 
 
 func _add(text: String, color: Color, indent: int, width: int) -> void:
@@ -217,6 +277,9 @@ func _draw() -> void:
 		label = _clip(("* " if e["new"] else "") + label, r.size.x - cw - 14)
 		_text(r.position.x + 4, r.position.y + 5, label, C_NEW if e["new"] else C_INK)
 		_text(r.end.x - cw - 4, r.position.y + 5, count, C_DIM)
+	var pv := plate_visible()
+	if not pv.is_empty():
+		draw_texture_rect_region(plate, pv[0], pv[1])
 	for j in visible_lines():
 		var k := scroll + j
 		if k >= lines.size():
