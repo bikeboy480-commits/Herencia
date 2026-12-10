@@ -79,9 +79,13 @@
         },
         "object": {
           "$ref": "common.schema.json#/$defs/local_id"
+        },
+        "closed": {
+          "type": "boolean",
+          "description": "True: the target must NOT be reachable in this state (a known closed route). Reported as E_REACH_OPEN when it is."
         }
       },
-      "maxProperties": 2
+      "maxProperties": 3
     },
     "state": {
       "description": "State values that differ from the declared defaults. Anything not listed is at its default (quests inactive, no outcomes, guide locked, waking day 1).",

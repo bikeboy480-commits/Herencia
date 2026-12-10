@@ -624,10 +624,10 @@ Test-only planning data (D-043) in `checkpoints/*.json`. The engine never reads 
 | `id` | Checkpoint ID (`<ns>.cp.<name>`) |
 | `state` | Values that differ from the defaults: `flags`, `counters`, `quests` (`{status, stage}`), `encounter_outcomes`, `relationships`, `story_complete`, `world_mode`, `day`. Everything else is at its default |
 | `start` | `{map, spawn}` where the player stands |
-| `reach` | Targets that must be reachable: `{map}`, or `{map, spawn}`, `{map, placement}` (within talking range) or `{map, object}` (within inspecting range) |
+| `reach` | Targets that must be reachable: `{map}`, or `{map, spawn}`, `{map, placement}` (within talking range) or `{map, object}` (within inspecting range). Add `"closed": true` for a known closed route that must NOT be reachable in that state (`E_REACH_OPEN`) |
 | `return_to` | Optional `{map, spawn}` safe point (lodging, a reentry spot) that must be reachable again from every map reached |
 
-The tool floods walkable cells (blocked by solid tiles, solid objects and characters that are present), follows exits whose conditions hold, and reports `E_REACH_MAP`, `E_REACH_SPAWN`, `E_REACH_PLACEMENT`, `E_REACH_OBJECT`, `E_REACH_ABSENT` (the target is not present in that state), `E_REACH_INERT` (an object with nothing to inspect) and `E_REACH_RETURN`. Conditions on learner mastery, the Field Guide or encounter meters read as false. It does not search combinations: list one checkpoint per state that matters (each main-path stage, after withdrawal or refusal, after a forced wake, after the ending). Output carries checkpoint and target IDs and codes only; sealed IDs are hashed unless `--reveal`.
+The tool floods walkable cells (blocked by solid tiles, solid objects and characters that are present), follows exits whose conditions hold, and reports `E_REACH_MAP`, `E_REACH_SPAWN`, `E_REACH_PLACEMENT`, `E_REACH_OBJECT`, `E_REACH_ABSENT` (the target is not present in that state), `E_REACH_INERT` (an object with nothing to inspect), `E_REACH_RETURN` and `E_REACH_OPEN` (a `closed` target was reachable). Conditions on learner mastery, the Field Guide or encounter meters read as false. It does not search combinations: list one checkpoint per state that matters (each main-path stage, after withdrawal or refusal, after a forced wake, after the ending). Output carries checkpoint and target IDs and codes only; sealed IDs are hashed unless `--reveal`.
 
 ```json herencia:checkpoints
 {

@@ -323,3 +323,12 @@ def test_input_menu_must_exist(ws):
 def test_input_menu_must_be_a_choice(ws):
     ws.edit(DLG, lambda d: _input_node(d).update(menu="n3"))
     assert ws.codes() == ["E_INPUT_MENU"]
+
+
+def test_closed_target_must_stay_shut(ws):
+    def shut(d):
+        d["checkpoints"][0]["reach"].append({"map": "tst.map.c", "closed": True})
+    ws.edit(CPS, shut)
+    assert _reach(ws)["tst.cp.start"] == []
+    ws.edit(CPS, lambda d: d["checkpoints"][1]["reach"].append({"map": "tst.map.c", "closed": True}))
+    assert _reach(ws)["tst.cp.open"] == ["E_REACH_OPEN"]

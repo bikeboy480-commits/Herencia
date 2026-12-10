@@ -241,6 +241,9 @@ def run(paths: list[Path]):
         issues = []
         for j, t in enumerate(cp["reach"]):
             code = walker.target_ok(t, reached, st)
+            if t.get("closed"):
+                # Expected shut in this state (`closed`): reachable is the failure.
+                code = "" if code else "E_REACH_OPEN"
             if code:
                 issues.append({"code": code, "target": j, "map": t["map"],
                                "local": t.get("spawn") or t.get("placement") or t.get("object")})

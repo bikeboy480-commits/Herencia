@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Checkpoint targets may be `closed: true` (must not be reachable; `E_REACH_OPEN`) for known closed routes.
 - Neutral unmatched input and "choose instead" (D-045): misses never lower learner scores; input `menu` (a choice node) with an "Elegir" button and `DialogueRunner.choose_instead()`; validator `E_INPUT_MENU`.
 - Repeatable waking recovery (D-044, Gate B TD-IR3): `spend_time` effect, `reentry_ready` condition, checkpoint state `reentry_ready`, validator warning `W_TIME_KIND`; staging re-checks placement and object conditions after fades; repeating `step` triggers rearm when the player steps off. Additive; schema set stays 0.1.
 - First-slice authoring features (HQ-06a): inspectable map objects and closed-exit dialogue (D-037), scene triggers on arrival, readiness or a step (D-038), dialogue `stage` and `view` nodes with `ReadableView` for illustrations and readables with an English toggle (D-039), answer routing by slot value (D-040), authored map tiles on the ground, detail, objects and overhead layers (D-041), canonical three save slots plus autosave (D-042), stage checkpoints and `tools/reachability.py` (D-043). Planning folders (`world`, `curriculum`, `checkpoints`) are no longer copied into builds. Additive; schema set stays 0.1. Spec sections 7.2, 7.6, 7.9, 7.12.
