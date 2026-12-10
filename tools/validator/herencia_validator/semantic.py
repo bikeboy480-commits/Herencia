@@ -1495,6 +1495,10 @@ class Validator:
                 if pack.id not in partial and key not in self.used_ids:
                     self.warn("W_STRING_UNUSED", pack, pointer("strings", key), "string key {id} is never referenced",
                               file=f, id=Id(key))
+                if (pack.manifest or {}).get("classification") == "canonical" and key not in self.strings.get("en", {}):
+                    self.warn("W_STRING_NO_EN", pack, pointer("strings", key),
+                              "string key {id} has no en text (D-050 tester English shows a marker)",
+                              file=f, id=Id(key))
 
     # ------------------------------------------------------------------ stats
     def _stats(self, packs):

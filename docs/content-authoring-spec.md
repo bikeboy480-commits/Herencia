@@ -64,9 +64,11 @@ content/<pack_id>/
   curriculum/*.json      curriculum inventory: stages, competencies, inventory, targets (7.11)
   checkpoints/*.json     stage checkpoints for the reachability tool, test-only (7.12)
   strings/es-MX.json     required if the pack has any text
-  strings/en.json        optional
+  strings/en.json        optional; canonical packs: every es-MX key (W_STRING_NO_EN, D-050)
   assets/<category>/...  see art-asset-contract.md
 ```
+
+English text in `strings/en.json` serves the hover gloss, home-language scenes (D-047) and the tester English switch (D-050), which shows `[no EN]` before any line that lacks it. Write the English as a plain meaning gloss of the Spanish line.
 
 Any number of files per folder. Each document declares `kind` (equal to its folder) and `"schema_version": "0.1"`. Files elsewhere in the pack are ignored with a warning.
 

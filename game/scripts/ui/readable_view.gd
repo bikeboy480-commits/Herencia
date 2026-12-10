@@ -213,5 +213,5 @@ func _draw() -> void:
 		draw_rect(Rect2(LANG_BUTTON), C_DIM, false, 1.0)
 		draw_string(font, Vector2(LANG_BUTTON.position.x + 4, LANG_BUTTON.position.y + font.get_ascent(FONT_SIZE) + 2),
 			"Español (T)" if english else "English (T)", HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, C_INK)
-	draw_string(font, Vector2(BOX.position.x + PAD, BOX.end.y - 8), "E / toca: continuar",
+	draw_string(font, Vector2(BOX.position.x + PAD, BOX.end.y - 8), TesterLanguage.ui("E / toca: continuar"),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, C_DIM)

@@ -85,6 +85,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_TERMINAL_HAS_NEXT | Terminal quest stage has transitions |
 | W_UNUSED_STATE | Flag or counter never used |
 | W_STRING_UNUSED | es-MX string key never referenced |
+| W_STRING_NO_EN | canonical pack: es-MX string key with no `en` text (D-050: the tester English switch shows a marker) |
 | W_DUPLICATE_FORMULATION | Two formulations of one intent normalize identically |
 | W_NEGATION | Negation words and the `negated` flag disagree |
 | W_ASSET_MISSING | Referenced asset file not found |

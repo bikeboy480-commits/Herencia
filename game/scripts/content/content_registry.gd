@@ -171,8 +171,16 @@ func _add_all(pid: String, items: Array, into: Dictionary) -> void:
 
 
 ## Display text for a string key. Falls back to `en`, then to the key in brackets so a
-## missing string is visible in the sandbox instead of silently blank.
+## missing string is visible in the sandbox instead of silently blank. With the tester English
+## switch on (D-050, test builds only) every key shows its `en` text, or TesterLanguage.MISSING
+## before the text in `locale` when the pack has no English for it.
 func text(key: String, locale: String = LOCALE) -> String:
+	if TesterLanguage.active() and key != "":
+		var e = strings.get("en", {}).get(key)
+		if e != null:
+			return str(e)
+		var s = strings.get(locale, {}).get(key)
+		return TesterLanguage.MISSING + (str(s) if s != null else "[%s]" % key)
 	var t = strings.get(locale, {}).get(key)
 	if t == null:
 		t = strings.get("en", {}).get(key)
