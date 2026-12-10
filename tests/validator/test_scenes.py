@@ -62,6 +62,80 @@ def test_object_reference_must_resolve(ws):
     assert "E_REF_MISSING" in ws.codes()
 
 
+# --- object sprites (D-054) ---------------------------------------------------------------
+
+SPR = "sprites/sprites.json"
+
+
+def _creature(ws, cls="creature"):
+    """Adds sprite tst.spr.cr (class `cls`, animations idle and low) to the fixture pack."""
+    src = ws.root / "tst_core" / "assets" / "sprites" / "characters" / "chr_a.png"
+    folder = {"creature": "creatures", "prop": "props", "character": "characters"}[cls]
+    dst = ws.root / "tst_core" / "assets" / "sprites" / folder / "cr.png"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src, dst)
+    rows = {"down": 0, "left": 1, "right": 2, "up": 3}
+    anims = {"idle": {"row": 0, "sequence": [0], "frame_ms": 1000, "loop": True},
+             "low": {"row": 1, "sequence": [0], "frame_ms": 1000, "loop": True}}
+    if cls == "character":
+        anims = {"idle": {"rows": rows, "sequence": [0], "frame_ms": 1000, "loop": True},
+                 "walk": {"rows": rows, "sequence": [1, 0, 2, 0], "frame_ms": 133, "advance_px": 16, "loop": True}}
+    ws.edit(SPR, lambda d: d["sprites"].append({
+        "id": "tst.spr.cr", "class": cls, "image": f"assets/sprites/{folder}/cr.png",
+        "frame_size": [48, 64], "anchor": [24, 60], "animations": anims}))
+
+
+def test_object_sprite_is_clean(ws):
+    _creature(ws)
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.spr.cr", animation="low", solid=True))
+    assert ws.codes() == []
+
+
+def test_object_sprite_alone_is_not_empty(ws):
+    _creature(ws)
+    ws.edit(MAP, lambda d: mc(d)["objects"].append({"id": "bicho", "cell": [2, 1], "sprite": "tst.spr.cr"}))
+    assert ws.codes() == []
+
+
+def test_object_sprite_must_resolve(ws):
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.spr.none"))
+    assert "E_REF_MISSING" in ws.codes()
+
+
+def test_object_sprite_must_be_a_sprite(ws):
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.dlg.rest"))
+    assert "E_REF_TYPE" in ws.codes()
+
+
+def test_object_sprite_rejects_character_class(ws):
+    _creature(ws, "character")
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.spr.cr"))
+    assert ws.codes() == ["E_MAP_OBJECT_SPRITE"]
+
+
+def test_object_sprite_prop_class_is_accepted(ws):
+    _creature(ws, "prop")
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.spr.cr"))
+    assert ws.codes() == []
+
+
+def test_object_sprite_animation_must_exist(ws):
+    _creature(ws)
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(sprite="tst.spr.cr", animation="nope"))
+    assert ws.codes() == ["E_MAP_OBJECT_SPRITE"]
+
+
+def test_object_tile_and_sprite_are_exclusive(ws):
+    _creature(ws)
+    ws.edit(MAP, lambda d: mc(d)["objects"][0].update(sprite="tst.spr.cr"))
+    assert "E_SCHEMA" in ws.codes()
+
+
+def test_object_animation_needs_a_sprite(ws):
+    ws.edit(MAP, lambda d: mc(d)["objects"][2].update(animation="idle"))
+    assert "E_SCHEMA" in ws.codes()
+
+
 def test_step_trigger_needs_a_cell(ws):
     ws.edit(MAP, lambda d: mc(d)["triggers"][1].pop("cell"))
     assert "E_SCHEMA" in ws.codes()

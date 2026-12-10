@@ -59,12 +59,15 @@ func snap_now() -> void:
 ## still holds a best-effort center; the caller must apply a fallback before opening the panel.
 func begin_conversation(speakers: Array) -> Dictionary:
 	var anchors: Array[Vector2] = []
+	var rects: Array = []
 	for n in speakers:
 		anchors.append((n as Node2D).global_position)
+		# Map objects with a sprite (D-054) carry their frame rectangle relative to the anchor.
+		rects.append((n as Node2D).get_meta("frame_rect") if (n as Node2D).has_meta("frame_rect") else null)
 	var view := Vector2i(get_viewport_rect().size)
 	var preferred: Vector2i = desired_center() if target else Vector2i(global_position.round())
 	last_framing = compute_conversation_center(anchors, preferred, bounds, view, panel_top,
-			panel_clearance, speaker_frame, speaker_anchor)
+			panel_clearance, speaker_frame, speaker_anchor, rects)
 	_held = true
 	_exact = Vector2(last_framing["center"])
 	_initialized = true
@@ -124,18 +127,23 @@ static func _axis(value: int, start: int, length: int, view: int) -> int:
 ## `preferred` as possible, inside the map if it can be, otherwise past the edge.
 static func compute_conversation_center(anchors: Array[Vector2], preferred: Vector2i, map: Rect2i,
 		view: Vector2i, panel_top_y: int = 196, clearance: int = 10,
-		frame: Vector2i = Vector2i(48, 64), anchor: Vector2i = Vector2i(24, 60)) -> Dictionary:
+		frame: Vector2i = Vector2i(48, 64), anchor: Vector2i = Vector2i(24, 60), rects: Array = []) -> Dictionary:
 	var half := view / 2
 	var lo := Vector2i(-2147483647, -2147483647)
 	var hi := Vector2i(2147483647, 2147483647)
-	for a in anchors:
-		var p := Vector2i(a.round())
-		# Screen x of the anchor = p.x - c.x + half.x, which must lie in [anchor.x, view.x - (frame.x - anchor.x)].
-		lo.x = maxi(lo.x, p.x + half.x - (view.x - (frame.x - anchor.x)))
-		hi.x = mini(hi.x, p.x + half.x - anchor.x)
-		# Screen y must lie in [anchor.y, panel_top - clearance - (frame.y - anchor.y)].
-		lo.y = maxi(lo.y, p.y + half.y - (panel_top_y - clearance - (frame.y - anchor.y)))
-		hi.y = mini(hi.y, p.y + half.y - anchor.y)
+	for i in anchors.size():
+		var p := Vector2i(anchors[i].round())
+		# Frame rectangle relative to the anchor: the standard speaker frame, or a per-speaker
+		# rectangle (rects[i], a Rect2i) for larger map object sprites (D-054).
+		var r := Rect2i(-anchor, frame)
+		if i < rects.size() and rects[i] is Rect2i:
+			r = rects[i]
+		# Screen x of the anchor = p.x - c.x + half.x, which must lie in [-r.left, view.x - r.right].
+		lo.x = maxi(lo.x, p.x + half.x - (view.x - r.end.x))
+		hi.x = mini(hi.x, p.x + half.x + r.position.x)
+		# Screen y must lie in [-r.top, panel_top - clearance - r.bottom].
+		lo.y = maxi(lo.y, p.y + half.y - (panel_top_y - clearance - r.end.y))
+		hi.y = mini(hi.y, p.y + half.y + r.position.y)
 	var fits := lo.x <= hi.x and lo.y <= hi.y
 	var out_of_bounds := false
 	var c := Vector2i()

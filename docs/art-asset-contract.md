@@ -85,6 +85,14 @@ A 20 px wide footprint passes a one-tile (32 px) doorway with 6 px clearance on 
 
 `class` is one of `character`, `creature`, `prop`, `effect`. Only `character` is held to the 48x64 frame and `[24, 60]` anchor. Other classes choose a frame size in multiples of 8 px (up to 256) and an anchor, and follow the same sheet rules. Grounded classes (`character`, `creature`) get the idle baseline check.
 
+Static creatures and props on a map are map objects with a `sprite` (D-054):
+
+- The node position (the anchor) is the bottom center of the object's cells, on their bottom edge like object tiles, so a player standing in the same row sorts behind it.
+- Non-directional sheets use `"row"` animations. One animation per pose (for example `idle` and `low`), single frame. The object shows the first frame of its `animation`.
+- Draw facing left when there is a choice; the engine does not mirror object sprites.
+- Collision is the object's `solid` cells, not the sprite `footprint`. Size the object to the ground contact (legs or base), not the full silhouette.
+- Conversation framing keeps the sprite's whole frame rectangle (not 48x64) on screen and above the dialogue panel, with the usual 10 px clearance. Keep frames tight: empty frame rows still count.
+
 ## 4. Terrain atlas and autotiling
 
 ### Atlas [checked]

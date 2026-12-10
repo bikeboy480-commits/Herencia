@@ -187,6 +187,57 @@ func test_inspect_object_shows_readable_view() -> String:
 	return msg
 
 
+## D-054: a map object with a creature sprite draws its chosen pose y-sorted with the player,
+## anchored on the bottom edge of its cells, and conversation framing keeps its whole frame
+## above the panel. Injects a creature sprite (the fixture character sheet, 48x64) and an object.
+func test_object_sprite_is_drawn_and_framed() -> String:
+	var s := _spawn()
+	var msg := ""
+	var src: Dictionary = s.registry._sprite_docs["tst.spr.chr_a"]
+	var d: Dictionary = src["def"].duplicate(true)
+	d["id"] = "tst.spr.cr"
+	d["class"] = "creature"
+	d["animations"] = {"idle": {"row": 0, "sequence": [0], "frame_ms": 1000, "loop": true},
+		"low": {"row": 1, "sequence": [2], "frame_ms": 1000, "loop": true}}
+	s.registry._sprite_docs["tst.spr.cr"] = {"def": d, "pack": src["pack"], "dir": src["dir"]}
+	var m: Dictionary = s.registry.maps["tst.map.c"]
+	m["objects"].append({"id": "bicho", "cell": [5, 1], "size": [2, 1], "sprite": "tst.spr.cr",
+		"animation": "low", "solid": true, "dialogue": "tst.dlg.sign",
+		"conditions": {"op": "flag", "flag": FLAG, "value": false}})
+	s.state.grants["tst.map.c.al_llegar"] = true
+	s.travel("tst.map.c", "llegada")
+	var o := _object(s, "bicho")
+	var spr = s.object_parts[o]["node"] if o != null else null
+	if not spr is Sprite2D:
+		s.queue_free()
+		return "no object sprite"
+	if spr.get_parent() != s.builder.objects or spr.position != Vector2(192, 64):
+		msg += "sprite parent or anchor %s; " % spr.position
+	if spr.frame_coords != Vector2i(2, 1) or spr.offset != Vector2(-24, -60):
+		msg += "pose %s offset %s; " % [spr.frame_coords, spr.offset]
+	if o.get_meta("frame_rect") != Rect2i(Vector2i(-24, -54), Vector2i(48, 64)):
+		msg += "frame rect %s; " % o.get_meta("frame_rect")
+	if not s.builder.objects.y_sort_enabled:
+		msg += "objects not y-sorted; "
+	s.player.position = GridMapBuilder.feet_of(Vector2i(5, 2))
+	if s.nearest_object() != o:
+		msg += "creature not in range; "
+	var f: Dictionary = s.toggle_conversation()
+	if not f.get("fits", false):
+		msg += "framing does not fit; "
+	else:
+		var top_left: Vector2 = spr.global_position + spr.offset - s.camera.global_position + Vector2(320, 180)
+		if top_left.y < 0 or top_left.y + 64 > 196 - 10 or top_left.x < 0 or top_left.x + 48 > 640:
+			msg += "frame off screen at %s; " % top_left
+	s.end_conversation()
+	s.state.flags[FLAG] = true
+	s.refresh_placements()
+	if spr.visible or s.object_parts[o]["body"].collision_layer != 0:
+		msg += "hidden creature still drawn or solid; "
+	s.queue_free()
+	return msg
+
+
 func test_authored_tiles_are_placed() -> String:
 	var s := _spawn()
 	s.state.grants["tst.map.c.al_llegar"] = true

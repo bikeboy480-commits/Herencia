@@ -212,7 +212,7 @@
             "description": "Exits connect maps of the same realm; sleep and wake effects cross realms."
           },
           "objects": {
-            "description": "Inspectable things on the map (D-037): talking to them plays a dialogue or starts an encounter. Optional tile drawn while present.",
+            "description": "Inspectable things on the map (D-037): talking to them plays a dialogue or starts an encounter. Optional tile or sprite (D-054) drawn while present.",
             "type": "array",
             "items": {
               "type": "object",
@@ -234,6 +234,14 @@
                 },
                 "tile": {
                   "description": "Tile of the map's tileset drawn at `cell` while the object is present.",
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "sprite": {
+                  "description": "Pack sprite (kind sprites, class creature or prop) drawn while the object is present, y-sorted with characters, its anchor at the bottom center of the object's cells (D-054). Collision still comes from `solid` and the cells, not the sprite footprint.",
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "animation": {
+                  "description": "Animation of `sprite` to show; its first frame is drawn. Default `idle`.",
                   "$ref": "common.schema.json#/$defs/local_id"
                 },
                 "solid": {
@@ -262,7 +270,24 @@
                   "dialogue",
                   "encounter"
                 ]
-              }
+              },
+              "allOf": [
+                {
+                  "not": {
+                    "required": [
+                      "tile",
+                      "sprite"
+                    ]
+                  }
+                },
+                {
+                  "dependentRequired": {
+                    "animation": [
+                      "sprite"
+                    ]
+                  }
+                }
+              ]
             }
           },
           "triggers": {

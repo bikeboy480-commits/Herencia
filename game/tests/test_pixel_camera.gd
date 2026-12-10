@@ -166,3 +166,28 @@ func test_conversation_holds_then_resumes() -> String:
 		msg = _eq(Vector2i(cam.global_position), Vector2i(1200, 624), "resumed follow")
 	root.queue_free()
 	return msg
+
+
+## D-054: a per-speaker frame rectangle (a large map object sprite) replaces the 48x64 frame
+## for that speaker; the default rectangle gives the same result as before.
+func test_conversation_uses_per_speaker_rects() -> String:
+	var anchors: Array[Vector2] = [Vector2(1000, 640), Vector2(1080, 640)]
+	var preferred := Cam.compute_center(anchors[0], OFF, MAP, VIEW)
+	var plain := Cam.compute_conversation_center(anchors, preferred, MAP, VIEW)
+	var same := Cam.compute_conversation_center(anchors, preferred, MAP, VIEW, 196, 10,
+		Vector2i(48, 64), Vector2i(24, 60), [null, Rect2i(-24, -60, 48, 64)])
+	if plain != same:
+		return "default rect changed framing: %s vs %s" % [plain, same]
+	var big := Rect2i(-64, -92, 128, 96)
+	var f := Cam.compute_conversation_center(anchors, preferred, MAP, VIEW, 196, 10,
+		Vector2i(48, 64), Vector2i(24, 60), [null, big])
+	if not f["fits"]:
+		return "large frame should fit: %s" % f
+	var s: Vector2i = Vector2i(anchors[1]) - (f["center"] as Vector2i) + VIEW / 2
+	if s.y + big.end.y > 186 or s.y + big.position.y < 0:
+		return "large frame lands at screen y %d..%d" % [s.y + big.position.y, s.y + big.end.y]
+	var tall := Cam.compute_conversation_center(anchors, preferred, MAP, VIEW, 196, 10,
+		Vector2i(48, 64), Vector2i(24, 60), [null, Rect2i(-64, -200, 128, 204)])
+	if tall["fits"]:
+		return "a frame taller than the space above the panel cannot fit"
+	return ""

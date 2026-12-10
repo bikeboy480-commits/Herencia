@@ -881,6 +881,8 @@ func _build_objects() -> void:
 				parts["detail"] = tile
 			else:
 				parts["node"] = builder.place_tile(tile, Vector2i(cell.x, cell.y + int(size[1]) - 1))
+		elif entry.has("sprite"):
+			parts["node"] = _object_sprite(entry, marker)
 		if bool(entry.get("solid", false)):
 			var body := StaticBody2D.new()
 			body.name = "Solid"
@@ -897,6 +899,38 @@ func _build_objects() -> void:
 		map_objects.append(marker)
 		object_of[marker] = entry
 		object_parts[marker] = parts
+
+
+## Draws a map object's pack sprite (D-054) on the y-sorted Objects layer: anchor on the bottom
+## edge of the object's cells, centered, first frame of `animation` (default `idle`). The
+## marker gets the sprite's frame rectangle so conversation framing keeps all of it on screen.
+## An unknown sprite draws nothing (the validator reports it).
+func _object_sprite(entry: Dictionary, marker: Node2D) -> Sprite2D:
+	var sid := str(entry["sprite"])
+	if not registry.has_sprite(sid):
+		return null
+	var def := registry.get_sprite(sid)
+	if def == null or def.texture == null:
+		return null
+	var anim: Dictionary = def.animations.get(str(entry.get("animation", "idle")), {})
+	var seq: Array = anim.get("sequence", [0])
+	var row := int(anim.get("row", 0))
+	var size: Array = entry.get("size", [1, 1])
+	var spr := Sprite2D.new()
+	spr.name = "ObjectSprite_%s" % entry["id"]
+	spr.centered = false
+	spr.texture = def.texture
+	var g := def.grid()
+	spr.hframes = g.x
+	spr.vframes = g.y
+	spr.frame_coords = Vector2i(int(seq[0]) if not seq.is_empty() else 0, row)
+	spr.offset = -Vector2(def.anchor)
+	spr.position = Vector2(int(entry["cell"][0]) * GridMapBuilder.TILE + int(size[0]) * GridMapBuilder.TILE / 2,
+		(int(entry["cell"][1]) + int(size[1])) * GridMapBuilder.TILE)
+	builder.objects.add_child(spr)
+	var rel := Vector2i((spr.position - marker.position).round())
+	marker.set_meta("frame_rect", Rect2i(rel - def.anchor, def.frame_size))
+	return spr
 
 
 ## Pixel rectangle covered by an object's cells.
