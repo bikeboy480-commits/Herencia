@@ -38,6 +38,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-7 | Phone check of test APK (spoiler-free test village; shop "Elegir", compact keyboard fallback D-048, Tester English D-050) | Done | Passed 2026-12-10 on the Pixel 9 with APK 0.1.6 (main plus PR 51 branch): all 7 checks, no `[no EN]` markers | None |
 | M-8 | Merge Batch 03 TD PRs: engine PR 51, content PR 35 (independent of each other). Art archive PRs content 25 and 28 are safe in any order | P2 | Merged PRs | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
+| M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -88,6 +89,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 - **T-12** (P3): Android back swipe in full-screen mode: Android uses the first edge swipe to reveal the hidden bars, a second swipe is Back (confirmed in the phone log; game handles Back correctly). The ☰ button is the primary way to open the menu. Deliverable: Revisit only if a one-swipe Back is wanted. Depends on: None.
 - **T-14** (P3): Remaining T-11 follow-ups, as content needs them: reply-option intent for recognition evidence (needs ChatGPT) and large text in the Guide. Guide illustrations: T-22. Map exits, transitions and mode or day conditions are covered by T-16. Deliverable: One PR each. Depends on: Content that needs them.
 - **T-20** (P2): HQ-06b quality follow-ups, staged by need: recognition evidence (reply option intent), T-6, prompt replay and rephrase, audio replay, large text in the Guide, phone load test; slice production measurement. Deliverable: Later PRs. Depends on: First slice storyboard.
+| T-27 | Art quality review and calibration | P2 | `tools/art_review.py`, `docs/art-review.md`, Claude's blind ratings of the 7 public assets. Needs Matt's merge, then M-10 | None |
 
 ## Blocked tasks and dependencies
 

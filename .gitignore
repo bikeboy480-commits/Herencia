@@ -26,3 +26,6 @@ Thumbs.db
 .env
 *.key
 credentials*.json
+
+# Art review sheets (contain embedded art; regenerate with tools/art_review.py --sheet)
+art/review/out/

@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Art review (`tools/art_review.py`, `docs/art-review.md`): spoiler-safe quality metrics for sprites and tilesets (art drawn at 2x, outline gaps, stiff or drifting walk cycles, direction drift, tile seams, outliers against approved art), Matt vs Claude rating agreement with a trust bar, and an HTML rating sheet of public assets. Never blocks CI.
 - Tester English switch (D-050): test builds only (debug exports); pause menu row shows every menu label and content line in English, `[no EN]` marks missing glosses; validator warning `W_STRING_NO_EN` for canonical packs.
 - Compact keyboard fallback (D-048): Salir and Elegir stay in the field row when the compact typing view drops its header; validator warnings `W_INPUT_NO_MENU` and `W_INPUT_UNTESTED` for canonical typed inputs; slice test T03 runs every canonical input.
 - Per-map terrain legend (D-049): map `legend` paints tileset terrains by character with corner16 joins and hard edges; solid legend characters; validator `E_MAP_LEGEND`, `E_MAP_TERRAIN`.
