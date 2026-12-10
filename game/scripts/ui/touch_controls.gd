@@ -176,6 +176,6 @@ func _draw() -> void:
 		ta = 1.0
 	draw_circle(t, TALK_RADIUS, Color(C_FILL, ta * 0.8))
 	draw_circle(t, TALK_RADIUS, Color(C_INK, ta), false, 2.0)
-	var label := "Hablar"
+	var label := TesterLanguage.ui("Hablar")
 	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(font, t + Vector2(-w / 2.0, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(C_INK, ta))

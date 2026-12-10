@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Tester English switch (D-050): test builds only (debug exports); pause menu row shows every menu label and content line in English, `[no EN]` marks missing glosses; validator warning `W_STRING_NO_EN` for canonical packs.
 - Compact keyboard fallback (D-048): Salir and Elegir stay in the field row when the compact typing view drops its header; validator warnings `W_INPUT_NO_MENU` and `W_INPUT_UNTESTED` for canonical typed inputs; slice test T03 runs every canonical input.
 - Per-map terrain legend (D-049): map `legend` paints tileset terrains by character with corner16 joins and hard edges; solid legend characters; validator `E_MAP_LEGEND`, `E_MAP_TERRAIN`.
 - Dialogue `locale` (D-047): home-language scenes show their text in English. First-slice smoke tests `game/tests/test_slice.gd` (run when herencia-content is beside the repo).

@@ -231,7 +231,7 @@ func test_canonical_slots_and_autosave() -> String:
 	s.open_menu()
 	s._on_menu("load")
 	s._on_menu("back")
-	if s.menu.items != PauseMenu.ITEMS:
+	if s.menu.items != s.main_menu_items():
 		msg += "back to main menu; "
 	s.menu.close()
 	for slot in ["1", "2", "3", "auto"]:
