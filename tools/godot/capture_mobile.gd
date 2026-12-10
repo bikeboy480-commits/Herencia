@@ -84,6 +84,14 @@ func _run() -> void:
 		# Pixel 9 (2424x1080, 3x): the keyboard covers about two thirds of the screen.
 		scene.panel.fit_above_keyboard(ScreenMetrics.keyboard_top_for(Vector2i(2424, 1080), 720))
 		await _shot(out, "touch_keyboard_pixel9_%s" % tag)
+		# D-048: a keyboard that leaves no room for the header; Salir and Elegir join Decir.
+		var mv: Dictionary = (scene.panel.view as Dictionary).duplicate()
+		mv["menu"] = true
+		scene.panel.show_view(mv)
+		scene.panel.page = scene.panel.pages.size() - 1
+		scene.panel.input.text = "Buenos dí"
+		scene.panel.fit_above_keyboard(44.0)
+		await _shot(out, "touch_keyboard_tall_%s" % tag)
 		scene.panel.set_process(true)
 		scene.end_conversation()
 	scene.open_menu()

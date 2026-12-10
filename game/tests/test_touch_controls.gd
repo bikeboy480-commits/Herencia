@@ -233,6 +233,65 @@ func test_compact_typing_view() -> String:
 	return msg
 
 
+## D-048: on a keyboard that leaves no room for the header, "Salir" and "Elegir" move into
+## the field row beside "Decir", inside the panel and tappable, at both text sizes and down
+## to keyboards that cover almost the whole screen. Choosing instead reaches the menu.
+func test_compact_fallback_keeps_elegir_and_salir() -> String:
+	var s := _spawn()
+	await tree.process_frame
+	var panel: DialoguePanel = s.panel
+	var msg := ""
+	for large in [false, true]:
+		s.settings.values["large_text"] = large
+		s.apply_settings()
+		for top in [90.0, 60.0, 40.0, 20.0, 0.0]:
+			var tag := "%s top=%d: " % ["large" if large else "normal", top]
+			s.start_interaction("tst.dlg.a", "", [s.player])
+			panel.advanced.emit()
+			if s.runner.view.get("kind") != "input" or not panel.input.visible:
+				msg += tag + "no input; "
+				s.end_conversation()
+				continue
+			panel.fit_above_keyboard(top)
+			var r := panel.panel_rect
+			var fb := panel.footer_buttons()
+			if not fb.has("menu") or not fb.has("exit"):
+				msg += tag + "buttons %s; " % fb.keys()
+			if r.position.y < 2:
+				msg += tag + "panel above the screen %s; " % r
+			var field := Rect2i(Rect2(panel.input.position, panel.input.size))
+			for c in panel.content_rects():
+				if not r.encloses(c):
+					msg += tag + "rect %s outside panel %s; " % [c, r]
+			for id in fb:
+				if (fb[id] as Rect2i).intersects(field) or (fb[id] as Rect2i).intersects(panel.say_button_rect()):
+					msg += tag + "%s overlaps the field or Decir; " % id
+			if field.size.x < 120:
+				msg += tag + "field only %d px; " % field.size.x
+			if not panel.compact_header:
+				var b: Rect2i = fb.get("menu", Rect2i())
+				_tap(s, Vector2(b.get_center()))
+				if s.runner.view.get("kind") != "choice":
+					msg += tag + "Elegir tap did not open the menu; "
+			s.end_conversation()
+		# The dropped-header case must actually occur on the lowest keyboards.
+		s.start_interaction("tst.dlg.a", "", [s.player])
+		panel.advanced.emit()
+		panel.fit_above_keyboard(20.0)
+		if panel.compact_header:
+			msg += "header never dropped (%s); " % ("large" if large else "normal")
+		var exits := [0]
+		var cb := func() -> void: exits[0] += 1
+		panel.exit_requested.connect(cb)
+		_tap(s, Vector2((panel.footer_buttons().get("exit", Rect2i()) as Rect2i).get_center()))
+		panel.exit_requested.disconnect(cb)
+		if exits[0] != 1:
+			msg += "Salir not tappable without the header; "
+		s.end_conversation()
+	s.queue_free()
+	return msg
+
+
 ## In the compact view a prompt longer than the shown lines scrolls back by tap, and Decir
 ## submits from its compact position.
 func test_compact_prompt_scroll_and_say() -> String:

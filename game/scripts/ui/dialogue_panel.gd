@@ -16,6 +16,7 @@
 ##   text    the end of the prompt, as many lines as fit; tap or drag to scroll back
 ##   field   the reply field and "Decir"          hint  one row (when hints are on and it fits)
 ## Rows are dropped in this order when space is short: extra prompt lines, hint, header.
+## Without the header, Salir and Elegir sit in the field row beside Decir (D-048).
 ## The field always stays; one prompt line stays unless the keyboard leaves under about
 ## 70 px (normal) or 90 px (large) of screen.
 ##
@@ -271,6 +272,9 @@ func _layout_input() -> void:
 	var w := panel_rect.size.x - 2 * PAD - marker_w - ARROW_W
 	if touch_mode or compact:
 		w -= say_button_rect().size.x + 6
+	if compact and not compact_header:
+		for b in footer_buttons().values():
+			w -= b.size.x + 4
 	input.position = Vector2(panel_rect.position.x + PAD + marker_w, reply_y - 1)
 	input.size = Vector2(w, row + 2)
 
@@ -404,10 +408,20 @@ func scroll_by(rows: int) -> void:
 
 
 ## Footer buttons in touch mode (header row in the compact view): {id: rect}. "hints" only
-## when the view has hints. None when the compact header is dropped.
+## when the view has hints. When the compact header is dropped, "Salir" and "Elegir" move
+## into the field row left of "Decir" (hints wait for the header), so leaving and choosing
+## instead stay reachable on any keyboard height.
 func footer_buttons() -> Dictionary:
 	var out := {}
 	if compact and not compact_header:
+		var bx := say_button_rect().position.x - 4
+		for id in ["exit", "menu"]:
+			if id == "menu" and (view.get("kind") != "input" or not view.get("menu", false)):
+				continue
+			var bw := _w(_button_label(id)) + 10
+			bx -= bw
+			out[id] = Rect2i(bx, reply_y - 1, bw, row + 2)
+			bx -= 4
 		return out
 	var x := panel_rect.end.x - PAD
 	for id in ["exit", "hints", "menu"]:
@@ -555,6 +569,11 @@ func fit_above_keyboard(keyboard_top: float) -> void:
 
 func _set_compact(on: bool, keyboard_top := 360.0) -> void:
 	var top := floorf(keyboard_top) if on else 360.0
+	if on:
+		# The field row (with Decir, Salir and Elegir) always fits, even over a keyboard
+		# that leaves almost nothing: the panel then overlaps the keyboard's top edge.
+		var min_h := maxi((10 if large_text else 12) + (LARGE_ROW if large_text else ROW) + 2, 2 * FRAME_MARGIN)
+		top = maxf(top, float(min_h + 4))
 	if on == compact and top == _keyboard_top:
 		return
 	compact = on
@@ -604,7 +623,7 @@ func _compact_rects() -> Array:
 	var out: Array = []
 	if compact_header:
 		out.append(Rect2i(x, name_y, text_width(), row))
-		out.append_array(footer_buttons().values())
+	out.append_array(footer_buttons().values())
 	for i in compact_rows:
 		out.append(Rect2i(x, text_y + i * row, text_width(), row))
 	out.append(Rect2i(Rect2(input.position, input.size)))
@@ -795,6 +814,13 @@ func _draw_compact(x: int) -> void:
 		_text(arrow_x, text_y, "▲", C_DIM)
 	if compact_rows > 0 and compact_scroll + compact_rows < prompt_lines.size():
 		_text(arrow_x, text_y + row * (compact_rows - 1), "▼", C_DIM)
+	if not compact_header:
+		var rb := footer_buttons()
+		for id in rb:
+			var b: Rect2i = rb[id]
+			draw_rect(Rect2(b), C_SELECT)
+			draw_rect(Rect2(b), C_BORDER, false, 1.0)
+			_text(b.position.x + 5, b.position.y + (row - ROW) / 2 + 1, _button_label(id), C_INK)
 	_body(x, reply_y, ">", C_NAME)
 	var sb := say_button_rect()
 	draw_rect(Rect2(sb), C_INNER)

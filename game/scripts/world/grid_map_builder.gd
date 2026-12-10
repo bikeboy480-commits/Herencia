@@ -11,7 +11,7 @@
 ##     Objects       Node2D, y-sorted, z 0: trees, characters
 ##     Overhead      Node2D, z 20: pieces that always cover characters
 ##
-## Legend:
+## Legend (a map `legend` (D-049) repaints '#', '.', ',' and lowercase letters as tileset terrains):
 ##   #  solid: wall (placeholder) or water (tileset)     .  grass     ,  dirt path
 ##   T  1x2 tree: base collision at the bottom of the cell, crown on the cell above
 ##   O  placeholder: walkable cell under an Overhead arch; tileset: a solid bush prop
@@ -60,6 +60,9 @@ var auto_decals := true
 var solid_cells: Dictionary = {}
 ## Authored tiles placed, by layer -> count (D-041).
 var tiles_placed: Dictionary = {}
+## Per-map terrain legend (D-049): char -> {terrain, solid, surface, rank}. Empty: the
+## built-in grass, dirt and water painting.
+var legend: Dictionary = {}
 
 
 func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: PackTileset = null) -> Node2D:
@@ -110,7 +113,9 @@ func build(layout: PackedStringArray, spot_letters: String = "", pack_tileset: P
 				_:
 					if ch in spot_letters:
 						spots[ch] = feet
-	if tileset != null:
+	if tileset != null and not legend.is_empty():
+		_paint_legend()
+	elif tileset != null:
 		_paint_terrain()
 		if auto_decals:
 			_scatter_decals()
@@ -124,6 +129,13 @@ func build_map(map_def: Dictionary, pack_tileset: PackTileset = null) -> Node2D:
 	for r in map_def.get("terrain", []):
 		rows.append(str(r))
 	auto_decals = bool(map_def.get("auto_decals", true))
+	legend = {}
+	var legend_list: Array = map_def.get("legend", [])
+	for i in legend_list.size():
+		var e: Dictionary = legend_list[i]
+		legend[str(e.get("char", ""))] = {"terrain": str(e.get("terrain", "")), "rank": i,
+			"solid": str(e.get("char", "")) == "#" or bool(e.get("solid", false)),
+			"surface": str(e.get("surface", "path" if e.get("char") == "," else "grass"))}
 	var node := build(rows, "", pack_tileset)
 	if tileset != null:
 		for entry in map_def.get("tiles", []):
@@ -155,7 +167,8 @@ func char_at(c: Vector2i) -> String:
 
 
 func is_solid(c: Vector2i) -> bool:
-	return char_at(c) == "#" or solid_cells.has(c)
+	var ch := char_at(c)
+	return ch == "#" or solid_cells.has(c) or bool(legend.get(ch, {}).get("solid", false))
 
 
 ## Draws tileset tile `tile_id` with its base at cell `c`, on the tile's own layer (D-041):
@@ -170,19 +183,9 @@ func place_tile(tile_id: String, c: Vector2i, solid := false) -> Node2D:
 	match layer:
 		"ground":
 			ground.set_cell(c, PackTileset.SOURCE, tileset.tile_coords(tile_id))
-			if solid:
+			if solid and not solid_cells.has(c):
 				solid_cells[c] = true
-				var body := StaticBody2D.new()
-				body.name = "Solid_%d_%d" % [c.x, c.y]
-				body.collision_layer = 1
-				body.collision_mask = 0
-				body.position = cell_center(c)
-				var cs := CollisionShape2D.new()
-				var rs := RectangleShape2D.new()
-				rs.size = Vector2(TILE, TILE)
-				cs.shape = rs
-				body.add_child(cs)
-				root.add_child(body)
+				root.add_child(_solid_body(c))
 		"ground_detail":
 			ground_detail.set_cell(c, PackTileset.SOURCE, tileset.tile_coords(tile_id))
 		"objects":
@@ -221,7 +224,10 @@ func place_tile(tile_id: String, c: Vector2i, solid := false) -> Node2D:
 
 ## Footstep surface of a cell: "path" on dirt, "grass" elsewhere.
 func surface_at(c: Vector2i) -> String:
-	return "path" if char_at(c) == "," else "grass"
+	var ch := char_at(c)
+	if legend.has(ch):
+		return str(legend[ch]["surface"])
+	return "path" if ch == "," else "grass"
 
 
 func cell_of(world_pos: Vector2) -> Vector2i:
@@ -278,6 +284,108 @@ func _paint_terrain() -> void:
 				if m["mask"] == 15:
 					coords = _full(str(m["upper"]), coords)
 			ground.set_cell(c, PackTileset.SOURCE, coords)
+
+
+## D-049: paints the legend terrains. A grid vertex shows the terrain of the latest-listed
+## legend entry among its four cells. A cell whose corners show one terrain gets that
+## terrain's full tile; two terrains joined by a corner16 block (in either direction) get the
+## block's tile; anything else gets the cell's own full tile, a hard edge. Solid characters
+## get a full-cell collision body. Legend maps do not scatter decals.
+func _paint_legend() -> void:
+	var rank := {}  # terrain -> highest legend index naming it
+	for ch in legend:
+		var t := str(legend[ch]["terrain"])
+		rank[t] = maxi(int(rank.get(t, -1)), int(legend[ch]["rank"]))
+	for y in size_cells.y:
+		for x in size_cells.x:
+			var c := Vector2i(x, y)
+			var own := _legend_at(c)
+			var corners := [_legend_vertex(c), _legend_vertex(c + Vector2i(1, 0)),
+				_legend_vertex(c + Vector2i(0, 1)), _legend_vertex(c + Vector2i(1, 1))]
+			var kinds: Array = []
+			for k in corners:
+				if not k in kinds:
+					kinds.append(k)
+			var coords := _terrain_full(str(own.get("terrain", "")))
+			if kinds.size() == 1:
+				coords = _terrain_full(kinds[0])
+			elif kinds.size() == 2:
+				var a: String = kinds[0]
+				var b: String = kinds[1]
+				var block := tileset.block_for(a, b)
+				var upper := b
+				if block.is_empty():
+					block = tileset.block_for(b, a)
+					upper = a
+				if not block.is_empty():
+					var mask := 0
+					for i in 4:
+						if corners[i] == upper:
+							mask |= 1 << i
+					coords = tileset.block_coords(block, mask)
+			else:
+				terrain_conflicts += 1
+			ground.set_cell(c, PackTileset.SOURCE, coords)
+			if bool(own.get("solid", false)) and not solid_cells.has(c):
+				solid_cells[c] = true
+				root.add_child(_solid_body(c))
+
+
+## Full-cell tile of a terrain: its full ground tile, else the all-corners tile of a block
+## that draws it as the upper terrain.
+func _terrain_full(terrain: String) -> Vector2i:
+	var t := tileset.full_tile(terrain)
+	if not t.is_empty():
+		return tileset.tile_coords(str(t["id"]))
+	for b in tileset.blocks.values():
+		if b.get("upper") == terrain:
+			return tileset.block_coords(b, 15)
+	return Vector2i.ZERO
+
+
+## Legend char of a cell (edge cells extend past the map), "" when it has none.
+func _legend_char(c: Vector2i) -> String:
+	var cc := Vector2i(clampi(c.x, 0, size_cells.x - 1), clampi(c.y, 0, size_cells.y - 1))
+	var ch := char_at(cc)
+	if legend.has(ch):
+		return ch
+	return _lowest_legend_char()
+
+
+func _legend_at(c: Vector2i) -> Dictionary:
+	return legend.get(_legend_char(c), {})
+
+
+## The terrain a vertex shows: that of the highest-ranked legend char among its four cells.
+func _legend_vertex(v: Vector2i) -> String:
+	var best := ""
+	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		var ch := _legend_char(v + d)
+		if best == "" or int(legend[ch]["rank"]) > int(legend[best]["rank"]):
+			best = ch
+	return str(legend[best]["terrain"]) if best != "" else ""
+
+
+## Props ('T', 'O') stand on the first legend entry's terrain.
+func _lowest_legend_char() -> String:
+	for ch in legend:
+		if int(legend[ch]["rank"]) == 0:
+			return ch
+	return ""
+
+
+func _solid_body(c: Vector2i) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.name = "Solid_%d_%d" % [c.x, c.y]
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.position = cell_center(c)
+	var cs := CollisionShape2D.new()
+	var rs := RectangleShape2D.new()
+	rs.size = Vector2(TILE, TILE)
+	cs.shape = rs
+	body.add_child(cs)
+	return body
 
 
 func _full(terrain: String, fallback: Vector2i) -> Vector2i:

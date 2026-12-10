@@ -38,6 +38,21 @@ class Def:
     data: dict
 
 
+def map_walkable_chars(m) -> set:
+    """Terrain characters the player can walk on (D-049): '.' and ',' plus non-solid legend
+    characters. '#' is always solid; 'T' and 'O' are props."""
+    out = {".", ","}
+    for e in m.get("legend", []) if isinstance(m, dict) else []:
+        ch = e.get("char")
+        if ch == "#":
+            continue
+        if e.get("solid"):
+            out.discard(ch)
+        else:
+            out.add(ch)
+    return out
+
+
 @dataclass
 class Ctx:
     pack: Pack
@@ -113,6 +128,7 @@ class Validator:
         self.formulation_texts = []  # (formulation_id, intent_id, text, ctx, ptr)
         self.minimal_pair_forms = []
         self.match_cases = []        # (case, ctx, ptr)
+        self.canonical_accepts = []  # (intent, ctx, ptr) of canonical input accepts (D-048)
         self.fragment_calls = []     # (dialogue_id, ctx, ptr)
         self.match_stats: dict[str, Counter] = defaultdict(Counter)
         self.asset_refs: dict[str, set[str]] = defaultdict(set)
@@ -156,6 +172,7 @@ class Validator:
         self._check_ambiguity()
         self._check_calls()
         self._run_match_tests()
+        self._check_untested_accepts()
         self._check_unused(packs)
         for pack in packs:
             self.art.check_files(pack, self.asset_refs[pack.id],
@@ -567,13 +584,14 @@ class Validator:
             self.art.check_tileset(t, ctx, ptr)
 
     def _walk_maps(self, pack, f, d):
-        walkable = ".,"
         for i, m in enumerate(d["maps"]):
             base = pointer("maps", i)
             ctx = Ctx(pack, f, m["id"])
             if "tileset" in m:
                 self.ref(("tileset",), m["tileset"], ctx, base + "/tileset")
+            walkable = map_walkable_chars(m)
             rows = m["terrain"]
+            self._map_legend(m, ctx, base, rows)
             width = len(rows[0])
             for r, row in enumerate(rows):
                 if len(row) != width:
@@ -696,6 +714,34 @@ class Validator:
                         self.warn("W_EXIT_NEVER_CLOSED", ctx, ep + "/closed_dialogue",
                                   "exit has no conditions, so it is never closed")
 
+    def _map_legend(self, m, ctx, base, rows):
+        """D-049: legend characters, their tileset terrains and the characters the rows use."""
+        legend = m.get("legend")
+        chars = {}
+        if legend is not None:
+            if "tileset" not in m:
+                self.err("E_MAP_TILESET", ctx, base + "/legend", "a terrain legend needs a map tileset")
+            ts = self.defs.get(m.get("tileset", ""))
+            tdata = ts.data if ts is not None and ts.type == "tileset" else None
+            for j, e in enumerate(legend):
+                lp = f"{base}/legend/{j}"
+                if e["char"] in chars:
+                    self.err("E_LOCAL_DUPLICATE", ctx, lp + "/char", "legend character {c} is defined twice", c=e["char"])
+                chars[e["char"]] = e
+                if tdata is None:
+                    continue
+                full = [t for t in tdata.get("tiles", []) if isinstance(t, dict)
+                        and t.get("terrain") == e["terrain"] and t.get("layer") == "ground"]
+                full += [b for b in tdata.get("blocks", []) if isinstance(b, dict) and b.get("upper") == e["terrain"]]
+                if e["terrain"] not in tdata.get("terrains", []) or not full:
+                    self.err("E_MAP_TERRAIN", ctx, lp + "/terrain",
+                             "terrain {loc} is not a tileset terrain with a full tile in {id}",
+                             loc=Local(e["terrain"]), id=Id(m["tileset"]))
+        missing = sorted({ch for row in rows for ch in row if ch not in "TO" and ch not in chars
+                          and (legend is not None or ch not in "#.,")})
+        for ch in missing:
+            self.err("E_MAP_LEGEND", ctx, base + "/terrain", "terrain character {c} has no legend entry", c=ch)
+
     def _tileset_tiles(self, m):
         ts = self.defs.get(m.get("tileset", ""))
         if ts is None or ts.type != "tileset":
@@ -790,6 +836,15 @@ class Validator:
                     if "menu" in n:
                         targets.append((n["menu"], np + "/menu"))
                         menu_checks.append((n["menu"], np + "/menu"))
+                    if (pack.manifest or {}).get("classification") == "canonical":
+                        # D-048: canonical typed branches are offered beside a menu (CM-B1)
+                        # and every accepted intent needs a match test (T03).
+                        if "menu" not in n:
+                            self.warn("W_INPUT_NO_MENU", ctx, np,
+                                      "input {loc} has no menu: canonical typed inputs need \"choose instead\"",
+                                      loc=Local(n["id"]))
+                        for k, a in enumerate(n["accept"]):
+                            self.canonical_accepts.append((a["intent"], ctx, f"{np}/accept/{k}/intent"))
                 elif t == "branch":
                     for k, b in enumerate(n["branches"]):
                         bp = f"{np}/branches/{k}"
@@ -1395,6 +1450,18 @@ class Validator:
                 self.err("E_MATCH_TEST", ctx, ptr, "case {loc} expected {want}, got {got}", loc=Local(case["id"]),
                          want=Id(want) if "intent" in expect else want,
                          got=Id(got) if got not in ("no_match", "ambiguous") else got)
+
+    def _check_untested_accepts(self):
+        """D-048: a canonical input's accepted intent needs a match test case expecting it."""
+        tested = defaultdict(set)  # intent -> packs holding a case that expects it
+        for case, ctx, _ptr in self.match_cases:
+            if "intent" in case["expect"]:
+                tested[case["expect"]["intent"]].add(ctx.pack.id)
+        for intent, ctx, ptr in self.canonical_accepts:
+            visible = self.visible.get(ctx.pack.id, {ctx.pack.id})
+            if not tested.get(intent, set()) & visible:
+                self.warn("W_INPUT_UNTESTED", ctx, ptr, "accepted intent {id} has no match test case",
+                          id=Id(intent))
 
     def _check_unused(self, packs):
         # Unused checks need every document walked; skip packs with schema failures to avoid noise.
