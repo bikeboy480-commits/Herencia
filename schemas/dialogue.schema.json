@@ -44,6 +44,14 @@
             "default": false,
             "description": "Reusable fragment, entered via 'call' nodes and returning at 'end'."
           },
+          "locale": {
+            "enum": [
+              "es-MX",
+              "en"
+            ],
+            "default": "es-MX",
+            "description": "Locale the dialogue's text is shown in (D-047). `en` for scenes in the player's home language; the scene's Spanish stays available as data. Fragments use their own value."
+          },
           "participants": {
             "type": "array",
             "items": {

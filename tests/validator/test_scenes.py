@@ -332,3 +332,8 @@ def test_closed_target_must_stay_shut(ws):
     assert _reach(ws)["tst.cp.start"] == []
     ws.edit(CPS, lambda d: d["checkpoints"][1]["reach"].append({"map": "tst.map.c", "closed": True}))
     assert _reach(ws)["tst.cp.open"] == ["E_REACH_OPEN"]
+
+
+def test_dialogue_locale_is_es_or_en(ws):
+    ws.edit(DLG, lambda d: dlg(d, "tst.dlg.closed").update(locale="fr"))
+    assert "E_SCHEMA" in ws.codes()

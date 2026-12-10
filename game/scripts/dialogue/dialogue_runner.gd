@@ -226,6 +226,12 @@ func _goto(node_id: String) -> Dictionary:
 	return _finish()
 
 
+## Display text in the dialogue's `locale` (D-047): Spanish by default, `en` for scenes in the
+## player's home language. Fragments use their own dialogue's locale.
+func _t(key: String) -> String:
+	return registry.text(key, str(_dialogue.get("locale", ContentRegistry.LOCALE)))
+
+
 func _base_view(kind: String, speaker: String) -> Dictionary:
 	return {"kind": kind, "node": _key(), "speaker": speaker, "speaker_name": registry.character_name(speaker) if speaker != "" else ""}
 
@@ -246,7 +252,7 @@ func _show_line() -> Dictionary:
 		state.variants[k] = idx
 	var speaker := str(_node.get("speaker", ""))
 	view = _base_view("line", speaker)
-	view["text"] = registry.text(str(keys[idx]))
+	view["text"] = _t(str(keys[idx]))
 	view["variant"] = idx
 	_last_line = {"speaker": speaker, "text": view["text"]}
 	return view
@@ -259,20 +265,20 @@ func _show_view() -> Dictionary:
 	if img != "":
 		var pack: Dictionary = registry.packs.get(str(_dialogue.get("_pack", "")), {})
 		view["image"] = str(pack.get("dir", "")).path_join(img) if not pack.is_empty() else ""
-	view["title"] = registry.text(str(_node["title"])) if _node.has("title") else ""
-	view["text"] = registry.text(str(_node["text"])) if _node.has("text") else ""
+	view["title"] = _t(str(_node["title"])) if _node.has("title") else ""
+	view["text"] = _t(str(_node["text"])) if _node.has("text") else ""
 	view["text_en"] = registry.text(str(_node["text"]), "en") if _node.has("text") else ""
 	return view
 
 
 func _show_choice() -> Dictionary:
 	view = _base_view("choice", _last_line["speaker"])
-	view["text"] = registry.text(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	view["text"] = _t(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
 	var opts: Array = []
 	var all: Array = _node.get("options", [])
 	for i in all.size():
 		if state.check(all[i].get("conditions")):
-			opts.append({"index": i, "text": registry.text(str(all[i].get("text", "")))})
+			opts.append({"index": i, "text": _t(str(all[i].get("text", "")))})
 	view["options"] = opts
 	return view
 
@@ -280,10 +286,10 @@ func _show_choice() -> Dictionary:
 func _show_input() -> Dictionary:
 	var speaker := str(_node.get("speaker", _last_line["speaker"]))
 	view = _base_view("input", speaker)
-	view["text"] = registry.text(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
+	view["text"] = _t(str(_node["prompt"])) if _node.has("prompt") else _last_line["text"]
 	var hints: Array = []
 	for h in _node.get("hints", []):
-		hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": registry.text(str(h.get("text", "")))})
+		hints.append({"id": h.get("id"), "tier": int(h.get("tier", 1)), "text": _t(str(h.get("text", "")))})
 	hints.sort_custom(func(a, b): return a["tier"] < b["tier"])
 	view["hints"] = hints
 	view["attempts"] = int(_attempts.get(_key(), 0))

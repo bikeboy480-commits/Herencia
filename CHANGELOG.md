@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Dialogue `locale` (D-047): home-language scenes show their text in English. First-slice smoke tests `game/tests/test_slice.gd` (run when herencia-content is beside the repo).
 - Checkpoint targets may be `closed: true` (must not be reachable; `E_REACH_OPEN`) for known closed routes.
 - Neutral unmatched input and "choose instead" (D-045): misses never lower learner scores; input `menu` (a choice node) with an "Elegir" button and `DialogueRunner.choose_instead()`; validator `E_INPUT_MENU`.
 - Repeatable waking recovery (D-044, Gate B TD-IR3): `spend_time` effect, `reentry_ready` condition, checkpoint state `reentry_ready`, validator warning `W_TIME_KIND`; staging re-checks placement and object conditions after fades; repeating `step` triggers rearm when the player steps off. Additive; schema set stays 0.1.

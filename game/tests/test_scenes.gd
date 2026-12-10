@@ -394,3 +394,14 @@ func test_leaving_a_fragment_never_commits_the_caller() -> String:
 	if not st.flags.get("tst.flag.a", false) or r.is_active():
 		msg += "normal return did not commit; "
 	return msg
+
+
+## D-047: a dialogue with `locale: en` shows its text in English; others stay in Spanish.
+func test_dialogue_locale_selects_display_language() -> String:
+	var st := GameState.new(reg)
+	var r := DialogueRunner.new(reg, st)
+	var en: Dictionary = r.start("tst.dlg.closed")
+	var es: Dictionary = r.start("tst.dlg.wrap")
+	if en.get("text") != reg.text("tst.str.closed_1", "en") or es.get("text") != reg.text("tst.str.dlg_a_3"):
+		return "locale: en %s es %s" % [en.get("text") == reg.text("tst.str.closed_1", "en"), es.get("text") == reg.text("tst.str.dlg_a_3")]
+	return ""

@@ -220,6 +220,7 @@
     },
     {
       "id": "tst.dlg.closed",
+      "locale": "en",
       "start": "l1",
       "nodes": [
         {
