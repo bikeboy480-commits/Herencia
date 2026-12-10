@@ -1,0 +1,108 @@
+{
+ "format": "herencia.art_ratings",
+ "scale": {
+  "1": "reject",
+  "2": "needs rework",
+  "3": "usable placeholder",
+  "4": "ship with polish",
+  "5": "ship as is"
+ },
+ "raters": {
+  "claude": {
+   "pdp.spr.guia": {
+    "overall": 4,
+    "tags": [],
+    "note": "Clear silhouette and a convincing walk in all four directions; dense detail reads well at 1x."
+   },
+   "pdp.spr.vecino": {
+    "overall": 4,
+    "tags": [],
+    "note": "Consistent with guia; side walk has good weight shift."
+   },
+   "pdp.spr.vendedora": {
+    "overall": 4,
+    "tags": [],
+    "note": "Strong; the carried prop stays consistent across directions."
+   },
+   "pdp.spr.criatura_a": {
+    "overall": 2,
+    "tags": [
+     "stiff_animation",
+     "anatomy",
+     "off_style"
+    ],
+    "note": "Walk frames are nearly identical to idle. Side-view limbs read as detached blobs. Flat plush shading clashes with the townsfolk."
+   },
+   "pdp.spr.criatura_b": {
+    "overall": 3,
+    "tags": [
+     "stiff_animation",
+     "off_style"
+    ],
+    "note": "Charming and readable, but the walk barely moves and the chunky flat shading does not match the townsfolk."
+   },
+   "coreart.spr.protagonist": {
+    "overall": 3,
+    "tags": [
+     "off_style"
+    ],
+    "note": "Readable with a decent walk, but flatter shading and a simpler face than the townsfolk, so the lead looks less finished than background characters."
+   },
+   "pdp.ts.village": {
+    "overall": 4,
+    "tags": [],
+    "note": "Coherent terrain set that tiles cleanly; transitions look natural in the preview."
+   }
+  },
+  "matt": {
+   "pdp.spr.vendedora": {
+    "overall": 4,
+    "tags": [
+     "noisy_artifacts"
+    ]
+   },
+   "pdp.spr.vecino": {
+    "overall": 4,
+    "tags": [
+     "noisy_artifacts"
+    ]
+   },
+   "pdp.spr.guia": {
+    "overall": 3,
+    "tags": [],
+    "note": "The left arm doubles while walking. Its raised at a 45 and also straight down"
+   },
+   "pdp.spr.criatura_a": {
+    "overall": 1,
+    "tags": [
+     "off_style",
+     "anatomy",
+     "too_plain"
+    ],
+    "note": "This is the embarassing one"
+   },
+   "pdp.spr.criatura_b": {
+    "overall": 1,
+    "tags": [
+     "anatomy",
+     "stiff_animation",
+     "too_plain"
+    ]
+   },
+   "pdp.ts.village": {
+    "overall": 3,
+    "tags": [
+     "too_plain"
+    ]
+   },
+   "coreart.spr.protagonist": {
+    "overall": 3,
+    "tags": [
+     "stiff_animation",
+     "noisy_artifacts",
+     "too_plain"
+    ]
+   }
+  }
+ }
+}
