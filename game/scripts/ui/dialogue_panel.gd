@@ -23,10 +23,18 @@
 ## Layout in viewport pixels (640x360), fixed at the tallest (three-reply) size:
 ##   panel  x 8..632, y 196..356 (top edge exactly at the framing limit, y = 196)
 ##   name   one row (encounter meters right-aligned)
-##   text   two rows (pages of two wrapped lines)
+##   text   two rows (pages of two wrapped lines; a line view showing English also uses the
+##           reply rows, D-052)
 ##   replies three rows, single column, wrapped at word boundaries, scrolled so the
 ##           selected reply is fully visible; or the typed-input field for `input` nodes
 ##   hint   one row (when hints are on)        footer  one row of controls
+##
+## English meaning (D-052): when the view carries `text_en` (Spanish lines, prompts and
+## options), an "English" button (touch, and the compact header or field row) and F2 (owner)
+## toggle english_help. On, the English follows the Spanish it explains, in C_GLOSS: prompt
+## lines after the Spanish lines (paged like them), each option's English rows under its
+## Spanish rows (same option, same index). The Spanish always stays. The setting sticks across
+## views; toggling keeps the typed reply and the selection, and records nothing.
 ##
 ## Drive it with show_view(runner.view). It emits `advanced`, `chosen(index)` and
 ## `submitted(text)`; the owner calls the runner and passes the next view back.
@@ -48,6 +56,8 @@ signal exit_requested
 signal menu_requested
 ## Hints were toggled from the footer.
 signal hints_toggled(on: bool)
+## English meaning was toggled (D-052).
+signal english_toggled(on: bool)
 
 const PANEL := Rect2i(8, 196, 624, 160)
 const PAD := 10
@@ -86,10 +96,18 @@ const C_NAME := Color("#743b3b")
 const C_DIM := Color("#76513b")
 const C_SELECT := Color("#e5c6a0")
 const C_HINT := Color("#235461")
+const C_GLOSS := Color("#2f5d8a")
 
 var font: Font
 var frame: Texture2D
 var hints_enabled := false
+## Show the English meaning under Spanish text (D-052). Player choice, kept by the owner.
+var english_help := false
+## Index in prompt_lines (all pages) of the first English line, or -1 when none is shown.
+var gloss_from := -1
+## Text rows per page for the current view: text_lines, or a line view showing English also
+## uses the empty reply rows, so a sentence and its English usually share one page.
+var page_lines := TEXT_LINES
 var large_text := false
 ## Touch affordances (tap labels, footer buttons). On by default on phones and tablets.
 var touch_mode := false
@@ -286,11 +304,18 @@ func show_view(v: Dictionary) -> bool:
 		close()
 		return false
 	var lines := wrap_text(str(v.get("text", "")), wrap_width())
+	gloss_from = -1
+	if english_help and str(v.get("text_en", "")) != "":
+		gloss_from = lines.size()
+		lines.append_array(wrap_text(str(v["text_en"]), wrap_width()))
 	prompt_lines = lines
 	_compact_pinned = true
+	page_lines = text_lines
+	if gloss_from >= 0 and v.get("kind") == "line":
+		page_lines += reply_rows_shown
 	pages = []
-	for i in range(0, maxi(lines.size(), 1), text_lines):
-		pages.append(lines.slice(i, i + text_lines))
+	for i in range(0, maxi(lines.size(), 1), page_lines):
+		pages.append(lines.slice(i, i + page_lines))
 	page = 0
 	selected = 0
 	scroll = 0
@@ -300,8 +325,11 @@ func show_view(v: Dictionary) -> bool:
 		for i in opts.size():
 			var first := true
 			for line in wrap_text(str(opts[i]["text"]), wrap_width() - marker_w):
-				reply_rows.append({"option": i, "text": line, "first": first})
+				reply_rows.append({"option": i, "text": line, "first": first, "gloss": false})
 				first = false
+			if english_help and str(opts[i].get("text_en", "")) != "":
+				for line in wrap_text(str(opts[i]["text_en"]), wrap_width() - marker_w):
+					reply_rows.append({"option": i, "text": line, "first": false, "gloss": true})
 	input.text = ""
 	_last_input = ""
 	visible = true
@@ -312,6 +340,56 @@ func show_view(v: Dictionary) -> bool:
 		_set_compact(false)
 	queue_redraw()
 	return true
+
+
+## True when the view has English meaning to offer (the button and F2 are shown).
+func has_gloss() -> bool:
+	if view.is_empty() or not view.get("kind") in ["line", "choice", "input"]:
+		return false
+	if str(view.get("text_en", "")) != "":
+		return true
+	for o in view.get("options", []):
+		if str(o.get("text_en", "")) != "":
+			return true
+	return false
+
+
+## English meaning is on screen for this view (typed answers then count as supported).
+func english_shown() -> bool:
+	return english_help and has_gloss()
+
+
+## Turns the English meaning on or off and redraws the current view in place: the typed reply,
+## the selection and the reply scroll are kept. Turning it on shows the page where the English
+## starts (the Spanish is on that page or the one before). Records nothing.
+func set_english_help(on: bool) -> void:
+	if on == english_help:
+		return
+	english_help = on
+	english_toggled.emit(on)
+	if view.is_empty():
+		return
+	var typed_text := input.text
+	var keep_sel := selected
+	var was_last := on_last_page()
+	var keep_page := page
+	show_view(view)
+	if gloss_from >= 0:
+		page = mini(gloss_from / page_lines, pages.size() - 1)
+	else:
+		page = pages.size() - 1 if was_last else mini(keep_page, pages.size() - 1)
+	select(keep_sel)
+	input.text = typed_text
+	_last_input = typed_text
+	input.caret_column = typed_text.length()
+	_update_input()
+	if compact and input.visible:
+		_apply_layout()
+	queue_redraw()
+
+
+func toggle_english() -> void:
+	set_english_help(not english_help)
 
 
 func close() -> void:
@@ -415,8 +493,10 @@ func footer_buttons() -> Dictionary:
 	var out := {}
 	if compact and not compact_header:
 		var bx := say_button_rect().position.x - 4
-		for id in ["exit", "menu"]:
+		for id in ["exit", "menu", "english"]:
 			if id == "menu" and (view.get("kind") != "input" or not view.get("menu", false)):
+				continue
+			if id == "english" and not has_gloss():
 				continue
 			var bw := _w(_button_label(id)) + 10
 			bx -= bw
@@ -424,8 +504,10 @@ func footer_buttons() -> Dictionary:
 			bx -= 4
 		return out
 	var x := panel_rect.end.x - PAD
-	for id in ["exit", "hints", "menu"]:
+	for id in ["exit", "hints", "menu", "english"]:
 		if id == "hints" and (view.get("kind") != "input" or view.get("hints", []).is_empty()):
+			continue
+		if id == "english" and not has_gloss():
 			continue
 		if id == "menu" and (view.get("kind") != "input" or not view.get("menu", false)):
 			continue
@@ -442,6 +524,7 @@ func _button_label(id: String) -> String:
 		"exit": return TesterLanguage.ui("Salir")
 		"hints": return TesterLanguage.ui("Pistas: sí") if hints_enabled else TesterLanguage.ui("Pistas: no")
 		"menu": return TesterLanguage.ui("Elegir")
+		"english": return TesterLanguage.ui("Inglés: sí") if english_help else TesterLanguage.ui("Inglés: no")
 	return id
 
 
@@ -488,6 +571,8 @@ func tap(pos: Vector2) -> bool:
 				exit_requested.emit()
 			elif id == "menu":
 				menu_requested.emit()
+			elif id == "english":
+				toggle_english()
 			else:
 				hints_enabled = not hints_enabled
 				hints_toggled.emit(hints_enabled)
@@ -752,10 +837,10 @@ func _draw() -> void:
 	if not pages.is_empty():
 		var lines: Array = pages[page]
 		for i in lines.size():
-			_body(x, text_y + i * row, lines[i], C_INK)
+			_body(x, text_y + i * row, lines[i], _line_color(page * page_lines + i))
 	var last := on_last_page()
 	if not last:
-		_text(panel_rect.end.x - PAD - 7, text_y + row * (text_lines - 1), "▼", C_NAME)
+		_text(panel_rect.end.x - PAD - 7, text_y + row * (page_lines - 1), "▼", C_NAME)
 	if last and view.get("kind") == "choice":
 		for rr in visible_reply_rows():
 			var r: Rect2i = rr["rect"]
@@ -764,7 +849,7 @@ func _draw() -> void:
 				draw_rect(Rect2(r.position.x - 2, r.position.y, r.size.x + 4 - ARROW_W, row), C_SELECT)
 			if is_sel and rr["first"]:
 				_body(r.position.x, r.position.y, ">", C_NAME)
-			_body(r.position.x + marker_w, r.position.y, rr["text"], C_INK)
+			_body(r.position.x + marker_w, r.position.y, rr["text"], C_GLOSS if rr.get("gloss", false) else C_INK)
 		if scroll > 0:
 			_text(panel_rect.end.x - PAD - 7, reply_y, "▲", C_DIM)
 		if scroll + reply_rows_shown < reply_rows.size():
@@ -809,7 +894,7 @@ func _draw_compact(x: int) -> void:
 	for i in compact_rows:
 		var li := compact_scroll + i
 		if li < prompt_lines.size():
-			_body(x, text_y + i * row, prompt_lines[li], C_INK)
+			_body(x, text_y + i * row, prompt_lines[li], _line_color(li))
 	if compact_rows > 0 and compact_scroll > 0:
 		_text(arrow_x, text_y, "▲", C_DIM)
 	if compact_rows > 0 and compact_scroll + compact_rows < prompt_lines.size():
@@ -831,9 +916,18 @@ func _draw_compact(x: int) -> void:
 		_body(x, hint_y, TesterLanguage.ui("Pista: ") + str(hint["text"]), C_HINT)
 
 
+## Ink for prompt line `i` (all pages): English meaning lines in C_GLOSS.
+func _line_color(i: int) -> Color:
+	return C_GLOSS if gloss_from >= 0 and i >= gloss_from else C_INK
+
+
 func _footer(last: bool) -> String:
 	if touch_mode:
 		return _touch_footer(last)
+	return _key_footer(last) + (TesterLanguage.ui("   F2: inglés") if has_gloss() else "")
+
+
+func _key_footer(last: bool) -> String:
 	if not last:
 		return TesterLanguage.ui("E: seguir")
 	match str(view.get("kind")):

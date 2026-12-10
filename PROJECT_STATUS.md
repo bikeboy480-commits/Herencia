@@ -39,7 +39,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-8 | Merge content PR 31 (typed pilot) | Done | Merged 2026-12-10 with Batch 03 | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 2 (`docs/art-review.md`). Round 1 done 2026-12-10. | P2 | 5+ earlier ChatGPT drafts that show nothing sealed, good and bad, added to `art/review/calibration/`; then rate them in the sheet after Claude has | T-27 |
-| M-11 | Merge Batch 04 TD work in order: [content PR 40](https://github.com/bikeboy480-commits/herencia-content/pull/40) (home locale English, TD-verified), then [engine PR 55](https://github.com/bikeboy480-commits/Herencia/pull/55) (English meaning help, D-052) | P1 | Merged PRs | None |
+| M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
@@ -80,7 +80,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-24 | Production Batch 02 TD work (HQ issue 9 comment 7594356280): compact keyboard fallback and canonical typed-input checks with T03 (D-048), per-map terrain legend (D-049), B01 art wired into `calle` and `bosque` with the shared two-cell prop footprint, Batch 02 fragment calls with cancel tests, art integration contract (TD-001 section 12), cp_01 and Dialogue coordination, reachability and slice regression rerun | Done | Engine PR 49 and herencia-content PRs 27 and 29 merged 2026-12-10 | None |
 | T-25 | Production Batch 03 TD work and integration (HQ issue 9 comments 7595650231, 7597489454): runtime match coverage, typed cancel checks, shop "Elegir"; interiors, B06 to B08 wiring and observation encounter integrated; typed pilot verified; D-051 English menus by default with optional Spanish; locale audit tool | Done | Engine PRs 51 (merged) and 54, content PR 37 (PR 35 merged at its earlier head); [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7597822462). All merged; home locale fix is content PR 40 | None |
 | T-26 | Tester English switch for test builds (Matt): English for every menu label and content line, `[no EN]` marks missing glosses, validator `W_STRING_NO_EN` (D-050); beginner onramp question raised to HQ (C-10) | Done | Engine PR 52 | None |
-| T-28 | Production Batch 04 TD work (HQ issue 9 comment 7600142676): verify home locale fix on the real route (done, content PR 40 reviewed); English meaning help on Spanish lines, choices, inputs and encounter lines (D-052, done in engine PR 55); wire B09 to B12 fragments, observations and payoff when Dialogue submits | P1 | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600447547); B09 to B12 wiring PR next | Dialogue B09 to B12 PR |
+| T-28 | Production Batch 04 TD work (HQ issue 9 comment 7600142676): verify home locale fix on the real route (done, content PR 40 reviewed); English meaning help on Spanish lines, choices, inputs and encounter lines (D-052, engine PR 55 merged); wire B09 to B12 fragments, observations and payoff when Dialogue submits | P1 | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600447547); B09 to B12 wiring PR next | Dialogue B09 to B12 PR |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -115,7 +115,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
-- 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053.
+- 2026-12-10: Batch 04 TD first pass: content PR 40 verified (US home 5/5 English, tester switch off), engine PR 55 D-052 English meaning help. Godot tests 183, pytest 355, reachability 13/13. Next free decision D-053 (taken by the sound direction redraft, PR 56; next free D-054).
 
 - 2026-12-10: Production Batch 02 TD work T-24 delivered in PRs (D-048 compact keyboard fallback and typed-input checks, D-049 terrain legend, B01 art wired, Batch 02 fragment calls). Godot tests 166, pytest 337. Next free decision D-050.
 - 2026-12-10: Gate B production T-23 landed: engine PR 47 (D-045 choose instead, D-046 scoped ambiguity, D-047 display language, closed checkpoint targets, slice smoke tests), content PR 24 (Dialogue slice pack) and content PR 22 (sl1 four-map blockout, 13 checkpoints, pack ownership). Godot tests 161, pytest 326. Next free decision D-048.

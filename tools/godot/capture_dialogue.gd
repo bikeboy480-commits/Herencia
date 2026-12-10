@@ -60,4 +60,26 @@ func _run() -> void:
 	await _shot(out, "bridge_menu")
 	scene.panel.chosen.emit(0)
 	await _shot(out, "bridge_observation")
+	scene.end_conversation()
+	# English meaning help (D-052): keyboard layout, then touch, then large text.
+	scene.panel.english_help = true
+	_talk(scene, "pdp.chr.guia")
+	await _shot(out, "english_guide_line")
+	while not scene.panel.on_last_page():
+		_press(scene, KEY_E)
+	await _shot(out, "english_guide_replies")
+	scene.end_conversation()
+	scene.panel.touch_mode = true
+	_talk(scene, "pdp.chr.vendedora")
+	await _shot(out, "english_shop_line_touch")
+	_press(scene, KEY_E)
+	scene.panel.input.text = "Buenos dí"
+	await _shot(out, "english_shop_typing_touch")
+	scene.end_conversation()
+	scene.panel.set_large_text(true)
+	_talk(scene, "pdp.chr.vendedora")
+	await _shot(out, "english_shop_line_large")
+	scene.end_conversation()
+	_talk(scene, "pdp.chr.criatura_a")
+	await _shot(out, "english_bridge_intro")
 	quit()

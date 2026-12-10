@@ -533,3 +533,108 @@ func _reach_input(s: Node, wid: String, fid: String, input_id: String) -> bool:
 			_:
 				return false
 	return false
+
+
+## Batch 04 (HQ 7600142676), tester switch OFF, default English menus: everything the player
+## sees on the US home map (wrapper and called fragment lines, choices, the notice view and the
+## optional inspectable) is English and offers no gloss; the first Spanish interaction on the
+## street (B03) offers English meaning (D-052) on its first Spanish line and before its first
+## choice; encounter lines carry English meaning. Reports counts and IDs only.
+func test_d052_home_english_then_first_spanish_has_meaning() -> String:
+	if not available:
+		return ""
+	TesterLanguage.english = false
+	TesterLanguage.menus_spanish = false
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	var en_values := {}
+	for v in reg.strings.get("en", {}).values():
+		en_values[str(v)] = true
+	s.travel("sl1.map.casa_us", "inicio")
+	s.state.update_quests()
+	var seen := {"line": 0, "choice": 0, "view": 0}
+	var bad := []
+	for d in ["sl1.dlg.d003", "sl1.dlg.w02", "sl1.dlg.w01"]:
+		s.start_interaction(d, "", [s.player])
+		for i in 80:
+			await _frames(2)
+			if s.staging:
+				continue
+			if s.map_id != "sl1.map.casa_us":
+				break
+			if not s.runner.is_active():
+				break
+			var v: Dictionary = s.runner.view
+			var k := str(v.get("kind"))
+			if k in seen:
+				seen[k] += 1
+				var texts := [str(v.get("text", ""))]
+				for o in v.get("options", []):
+					texts.append(str(o.get("text", "")))
+					if str(o.get("text_en", "")) != "":
+						bad.append("%s gloss" % v["node"])
+				if k != "view" and str(v.get("text_en", "")) != "":
+					bad.append("%s gloss" % v["node"])
+				for t in texts:
+					if t != "" and not en_values.has(t):
+						bad.append("%s not en" % v["node"])
+			match k:
+				"line": s.panel.advanced.emit()
+				"view": s.readable.advanced.emit()
+				"choice": s.panel.chosen.emit(int(v["options"][0]["index"]))
+				_: break
+		if s.runner.is_active() and s.map_id == "sl1.map.casa_us":
+			s.end_conversation()
+	print("  home views %s" % seen)
+	if seen["line"] == 0 or seen["choice"] == 0 or seen["view"] == 0:
+		msg += "home route coverage %s; " % seen
+	if not bad.is_empty():
+		msg += "home not English: %s; " % ", ".join(bad.slice(0, 5))
+	if s.map_id != "sl1.map.calle":
+		msg += "w01 did not reach the street (%s); " % s.map_id
+	# First Spanish interaction on the street.
+	await _frames(4)
+	if s.runner.is_active():
+		s.end_conversation()
+	s.player.controllable = true
+	s.start_interaction("sl1.dlg.w03", "", [s.player])
+	var first_spanish := ""
+	var choice_ok := false
+	for i in 60:
+		await _frames(2)
+		if s.staging:
+			continue
+		if not s.runner.is_active():
+			break
+		var v: Dictionary = s.runner.view
+		var k := str(v.get("kind"))
+		if k == "line" and first_spanish == "" and str(v.get("text_en", "")) != "":
+			first_spanish = str(v["node"])
+			if not s.panel.has_gloss():
+				msg += "panel offers no English at %s; " % v["node"]
+		if k == "choice":
+			var all_glossed := true
+			for o in v.get("options", []):
+				if str(o.get("text_en", "")) == "" and en_values.has(str(o.get("text", ""))) == false:
+					all_glossed = false
+			choice_ok = s.panel.has_gloss() and all_glossed
+			break
+		match k:
+			"line": s.panel.advanced.emit()
+			"view": s.readable.advanced.emit()
+			_: break
+	if first_spanish == "":
+		msg += "no Spanish line with English meaning before the first B03 choice; "
+	elif not choice_ok:
+		msg += "first B03 choice lacks English meaning; "
+	if s.runner.is_active():
+		s.end_conversation()
+	# Encounter lines (nonverbal cues included) carry English meaning.
+	var r: EncounterRunner = s.encounter_runner
+	r.start("sl1.enc.e001")
+	if r.view.get("kind") == "line" and str(r.view.get("text_en", "")) == "":
+		msg += "e001 first line has no English meaning; "
+	r.abort()
+	s.queue_free()
+	return msg
