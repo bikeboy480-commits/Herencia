@@ -289,6 +289,10 @@
                       "on_unmatched": {
                         "$ref": "common.schema.json#/$defs/local_id"
                       },
+                      "menu": {
+                        "$ref": "common.schema.json#/$defs/local_id",
+                        "description": "Optional choice node in this dialogue. The player can leave typing for it at any time with \"Elegir\" (D-045); list the same meanings there."
+                      },
                       "hints": {
                         "$ref": "common.schema.json#/$defs/hints"
                       }

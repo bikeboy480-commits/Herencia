@@ -182,7 +182,7 @@ A condition is an object with an `op`. Conditions never change state. Composites
 
 `cmp` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. Understanding domains (provisional): `observacion`, `escucha`, `expresion`, `interpretacion`. Mastery skills: `recognition`, `listening`, `supported_recall`, `independent_recall`, `transfer`, `retention`.
 
-Where mastery evidence comes from (D-024): typed answers in input nodes and in encounters after Hablar. An accepted answer raises `supported_recall` for its formulation, intent and the formulation's `lexicon` units, and `independent_recall` too when no hint was on screen. `transfer` grows when an intent succeeds in a new dialogue or encounter, `retention` when it succeeds again after a stretch of play time. A clear miss lowers recall only when the node accepted a single intent; unclear answers never lower anything. `recognition` and `listening` have no evidence source yet, so conditions on them stay false. List `lexicon` refs on formulations so units get credit.
+Where mastery evidence comes from (D-024): typed answers in input nodes and in encounters after Hablar. An accepted answer raises `supported_recall` for its formulation, intent and the formulation's `lexicon` units, and `independent_recall` too when no hint was on screen. `transfer` grows when an intent succeeds in a new dialogue or encounter, `retention` when it succeeds again after a stretch of play time. Misses and unclear answers never lower anything (D-045): a non-match may be a valid answer the lexicon does not list. `recognition` and `listening` have no evidence source yet, so conditions on them stay false. List `lexicon` refs on formulations so units get credit.
 
 ```json herencia:condition
 {
@@ -272,7 +272,7 @@ A dialogue is a graph of nodes with a `start` node. Optional on the dialogue: `c
 |---|---|---|
 | `line` | `text`, `next` | Shows a line. Optional `speaker`, `variants`, `variant_mode`, `audio` |
 | `choice` | `options` (each `text`, `next`) | Player picks an option. An option whose `conditions` are false is hidden |
-| `input` | `accept`, `on_unclear`, `on_unmatched` | Player answers in Spanish (8). Optional `speaker`, `prompt`, `hints` |
+| `input` | `accept`, `on_unclear`, `on_unmatched` | Player answers in Spanish (8). Optional `speaker`, `prompt`, `hints`, `menu` (a `choice` node: "Elegir", D-045) |
 | `branch` | `branches` (each `if`, `next`), `else` | First branch whose `if` is true, else `else` |
 | `effects` | `effects`, `next` | Applies effects |
 | `encounter` | `encounter`, `next` | Runs an encounter, then continues |
@@ -287,6 +287,7 @@ Every node may also carry `effects` (applied on entering the node) and `tags`.
 Rules:
 
 - **`input` routing.** `accept` lists intents and where each leads. `on_unclear` is where an uncertain match goes: it must lead to clarification and must never cost the player anything. `on_unmatched` is for clear input that matches no accepted intent (a gentle "¿Mande?" and a retry is typical). An `accept` entry whose `conditions` are false counts as not accepted.
+- **Choose instead (D-045).** `menu` names a `choice` node in the same dialogue (`E_INPUT_MENU` otherwise). While the input is open the player can press "Elegir" (Tab on a keyboard) to leave typing for that menu at any time; nothing is recorded. List the same meanings there, so typing is never required. Required-result exchanges stay menu-first (choice, then an optional typed branch); `menu` lets the typed branch hand back without typing a wrong answer first.
 - **Fragments.** Mark reusable exchanges (clarifications, shared greetings) `"fragment": true` and reach them with `call`. A fragment ends at `end`, which returns to the caller.
 - **Variation.** `variants` lists extra string keys; `text` is the first variant. `variant_mode` is `cycle` (default) or `random_no_repeat`.
 - **Hints** are optional and tiered (`tier` 1 gentle to 3 explicit). They are shown only when the player enables hints and must never be required to progress.

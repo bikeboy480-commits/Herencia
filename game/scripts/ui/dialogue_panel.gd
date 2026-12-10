@@ -43,6 +43,8 @@ signal cursor_moved
 signal typed(ch: String)
 ## The footer "Salir" button was tapped.
 signal exit_requested
+## The player left typing for the input's choice menu (D-045, "Elegir").
+signal menu_requested
 ## Hints were toggled from the footer.
 signal hints_toggled(on: bool)
 
@@ -408,8 +410,10 @@ func footer_buttons() -> Dictionary:
 	if compact and not compact_header:
 		return out
 	var x := panel_rect.end.x - PAD
-	for id in ["exit", "hints"]:
+	for id in ["exit", "hints", "menu"]:
 		if id == "hints" and (view.get("kind") != "input" or view.get("hints", []).is_empty()):
+			continue
+		if id == "menu" and (view.get("kind") != "input" or not view.get("menu", false)):
 			continue
 		var label := _button_label(id)
 		var w := _w(label) + 10
@@ -423,6 +427,7 @@ func _button_label(id: String) -> String:
 	match id:
 		"exit": return "Salir"
 		"hints": return "Pistas: sí" if hints_enabled else "Pistas: no"
+		"menu": return "Elegir"
 	return id
 
 
@@ -467,6 +472,8 @@ func tap(pos: Vector2) -> bool:
 		if fb[id].grow(3).has_point(p):
 			if id == "exit":
 				exit_requested.emit()
+			elif id == "menu":
+				menu_requested.emit()
 			else:
 				hints_enabled = not hints_enabled
 				hints_toggled.emit(hints_enabled)

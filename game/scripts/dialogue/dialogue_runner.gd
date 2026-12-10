@@ -129,6 +129,14 @@ func submit(text: String, uncertain: bool = false) -> Dictionary:
 	return _goto(target)
 
 
+## Leave typing for the input's `menu` choice node (D-045, "Elegir"). Records nothing: no
+## evidence, no attempt. Returns the current view unchanged when the input has no menu.
+func choose_instead() -> Dictionary:
+	if view.get("kind") != "input" or not _node.has("menu"):
+		return view
+	return _goto(str(_node["menu"]))
+
+
 ## Continue after an `encounter` or `stage` view, once the owner has run it.
 func resume() -> Dictionary:
 	if view.get("kind") != "encounter" and view.get("kind") != "stage":
@@ -279,6 +287,7 @@ func _show_input() -> Dictionary:
 	hints.sort_custom(func(a, b): return a["tier"] < b["tier"])
 	view["hints"] = hints
 	view["attempts"] = int(_attempts.get(_key(), 0))
+	view["menu"] = _node.has("menu")
 	return view
 
 

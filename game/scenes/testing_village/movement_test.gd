@@ -170,6 +170,7 @@ func _ready() -> void:
 	panel.cursor_moved.connect(func(): audio.play_sfx("sfx.ui.cursor"))
 	panel.typed.connect(func(ch: String): audio.play_typing(ch))
 	panel.exit_requested.connect(end_conversation)
+	panel.menu_requested.connect(choose_instead)
 	panel.hints_toggled.connect(func(on: bool): settings.set_flag("hints", on))
 	touch = TouchControls.new()
 	touch.interact_pressed.connect(func(): toggle_conversation())
@@ -431,6 +432,9 @@ func _input(event: InputEvent) -> void:
 			settings.set_flag("hints", panel.hints_enabled)
 			panel.queue_redraw()
 			get_viewport().set_input_as_handled()
+		KEY_TAB:
+			if choose_instead():
+				get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1118,6 +1122,16 @@ func _notification(what: int) -> void:
 			open_menu()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and touch != null:
 		touch.release_all()
+
+
+## "Elegir" (D-045): leave typing for the input's choice menu. False when the current view
+## is not an input with a menu.
+func choose_instead() -> bool:
+	if not runner.is_active() or runner.view.get("kind") != "input" or not runner.view.get("menu", false):
+		return false
+	audio.play_sfx("sfx.ui.confirm")
+	_show(runner.choose_instead())
+	return true
 
 
 func end_conversation() -> void:

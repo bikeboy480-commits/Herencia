@@ -747,6 +747,7 @@ class Validator:
                     self.err("E_LOCAL_DUPLICATE", ctx, f"{base}/nodes/{j}/id", "node {loc} is defined twice",
                              loc=Local(n["id"]))
                 nodes.setdefault(n["id"], j)
+            menu_checks = []
             for j, n in enumerate(dlg["nodes"]):
                 np = f"{base}/nodes/{j}"
                 t = n["type"]
@@ -786,6 +787,9 @@ class Validator:
                         targets.append((a["next"], ap + "/next"))
                     targets.append((n["on_unclear"], np + "/on_unclear"))
                     targets.append((n["on_unmatched"], np + "/on_unmatched"))
+                    if "menu" in n:
+                        targets.append((n["menu"], np + "/menu"))
+                        menu_checks.append((n["menu"], np + "/menu"))
                 elif t == "branch":
                     for k, b in enumerate(n["branches"]):
                         bp = f"{np}/branches/{k}"
@@ -809,6 +813,9 @@ class Validator:
                         self.err("E_LOCAL_MISSING", ctx, tp, "node {loc} is not defined", loc=Local(tgt))
                     else:
                         edges[n["id"]].append(tgt)
+            for tgt, tp in menu_checks:
+                if tgt in nodes and dlg["nodes"][nodes[tgt]]["type"] != "choice":
+                    self.err("E_INPUT_MENU", ctx, tp, "menu {loc} must be a choice node", loc=Local(tgt))
             if dlg["start"] not in nodes:
                 self.err("E_LOCAL_MISSING", ctx, base + "/start", "start node {loc} is not defined",
                          loc=Local(dlg["start"]))

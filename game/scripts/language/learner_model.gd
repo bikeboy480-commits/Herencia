@@ -12,9 +12,7 @@
 ##   had not succeeded before, once it has succeeded somewhere else.
 ## - `retention` grows when the intent succeeds again after at least `retention_gap_s` of play
 ##   time. Real-world time never counts.
-## - No match where only one intent was possible: that intent loses a little of the recall
-##   skill being tested. With several possible intents nobody can tell which was attempted, so
-##   nothing changes.
+## - No match never lowers anything (D-045): it may be a valid answer the lexicon does not list.
 ## - Unclear (near miss or uncertain recognition) never lowers anything (handoff rule).
 ## - `recognition` and `listening` have no evidence source yet: reply menus do not name an
 ##   intent and there is no voiced audio. Their scores stay 0.
@@ -62,19 +60,15 @@ func count() -> int:
 	return items.size()
 
 
-## Records one typed answer. `result` is the matcher result; `candidates` the intents the
-## node or encounter accepted; `context` the dialogue or encounter ID; `supported` whether a
-## hint was on screen when the player answered.
-func observe_typed(result: Dictionary, candidates: Array, context: String, supported: bool) -> void:
+## Records one typed answer. `result` is the matcher result; `_candidates` the intents the
+## node or encounter accepted (kept for callers; unused since D-045); `context` the dialogue
+## or encounter ID; `supported` whether a hint was on screen when the player answered.
+func observe_typed(result: Dictionary, _candidates: Array, context: String, supported: bool) -> void:
 	match str(result.get("result", "")):
 		"intent":
 			_success(str(result.get("intent", "")), str(result.get("formulation", "")), context, supported)
-		"no_match":
-			if candidates.size() == 1:
-				var t := _item(str(candidates[0]))
-				t["seen"] = int(t["seen"]) + 1
-				_lower(t, "supported_recall" if supported else "independent_recall")
-		# "unclear" never changes anything.
+		# "no_match" and "unclear" never change anything (D-045): an evaluator non-match may be a
+		# valid answer the lexicon does not list, so it is not evidence against the learner.
 
 
 func _success(intent: String, formulation: String, context: String, supported: bool) -> void:
