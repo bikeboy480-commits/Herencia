@@ -233,7 +233,7 @@ func _t(key: String) -> String:
 
 
 func _base_view(kind: String, speaker: String) -> Dictionary:
-	return {"kind": kind, "node": _key(), "speaker": speaker, "speaker_name": registry.character_name(speaker) if speaker != "" else ""}
+	return {"kind": kind, "node": _key(), "speaker": speaker, "speaker_name": registry.character_name(speaker, str(_dialogue.get("locale", ContentRegistry.LOCALE))) if speaker != "" else ""}
 
 
 func _show_line() -> Dictionary:

@@ -23,8 +23,9 @@ func _spawn() -> Node:
 func test_ui_labels_follow_the_switch() -> String:
 	var msg := ""
 	TesterLanguage.english = false
+	TesterLanguage.menus_spanish = true
 	if TesterLanguage.ui("Guardar partida") != "Guardar partida":
-		msg += "off should keep Spanish; "
+		msg += "off with Spanish menus should keep Spanish; "
 	TesterLanguage.english = true
 	if not TesterLanguage.available():
 		TesterLanguage.english = false
@@ -34,6 +35,7 @@ func test_ui_labels_follow_the_switch() -> String:
 	if TesterLanguage.ui("zz sin traducción") != TesterLanguage.MISSING + "zz sin traducción":
 		msg += "missing English should be marked; "
 	TesterLanguage.english = false
+	TesterLanguage.menus_spanish = false
 	return msg
 
 
@@ -61,8 +63,8 @@ func test_menu_row_switches_ui_and_dialogue() -> String:
 	s.open_menu()
 	if not PauseMenu.TESTER_ITEM in s.menu.items:
 		msg += "test build menu lacks the switch row; "
-	if s.menu.labels.get("save") != "Guardar partida":
-		msg += "default should be Spanish; "
+	if s.menu.labels.get("save") != "Save game":
+		msg += "default menus should be English (D-051); "
 	s._on_menu(PauseMenu.TESTER_ITEM)
 	if not TesterLanguage.active():
 		msg += "row did not turn the switch on; "
@@ -89,3 +91,65 @@ func test_menu_row_switches_ui_and_dialogue() -> String:
 	s.menu.close()
 	s.queue_free()
 	return msg
+
+
+## D-051 player menu language: English menus by default in every build, Spanish by choice from
+## the pause menu (saved), labels only; content keeps its authored locale. In a simulated
+## release build the tester switch is not offered or honoured but the menu language is.
+func test_player_menu_language_default_english_and_spanish_option() -> String:
+	var msg := ""
+	TesterLanguage.english = false
+	TesterLanguage.menus_spanish = false
+	TesterLanguage.simulate_release = true
+	var s := _spawn()
+	await tree.process_frame
+	s.open_menu()
+	if PauseMenu.TESTER_ITEM in s.menu.items:
+		msg += "release build lists the tester switch; "
+	if not "menus_spanish" in s.menu.items:
+		msg += "menu language row missing; "
+	if s.menu.labels.get("save") != "Save game" or s.menu.labels.get("menus_spanish") != "Menus: English":
+		msg += "release default not English: %s; " % s.menu.labels.get("save")
+	if s.panel.input.placeholder_text != "Type in Spanish...":
+		msg += "placeholder %s; " % s.panel.input.placeholder_text
+	if s.panel._button_label("exit") != "Leave":
+		msg += "panel button %s; " % s.panel._button_label("exit")
+	# Content is not translated by the menu language.
+	var es: Dictionary = s.registry.strings.get("es-MX", {})
+	for key in es:
+		if s.registry.text(key) != str(es[key]):
+			msg += "menu language changed content %s; " % key
+			break
+	s._on_menu("menus_spanish")
+	s._refresh_menu()
+	if not s.settings.get_flag("menus_spanish") or s.menu.labels.get("save") != "Guardar partida":
+		msg += "Spanish menus not applied: %s; " % s.menu.labels.get("save")
+	if s.menu.labels.get("menus_spanish") != "Menús: español" or s.panel.input.placeholder_text != "Escribe en español...":
+		msg += "Spanish labels %s / %s; " % [s.menu.labels.get("menus_spanish"), s.panel.input.placeholder_text]
+	s.settings.set_flag("tester_english", true)
+	s.apply_settings()
+	if TesterLanguage.active() or s.registry.text(es.keys()[0]) != str(es.values()[0]):
+		msg += "release honoured the tester switch; "
+	s._on_menu("menus_spanish")
+	s._refresh_menu()
+	if s.menu.labels.get("save") != "Save game":
+		msg += "switching back did not restore English; "
+	s.menu.close()
+	s.queue_free()
+	TesterLanguage.simulate_release = false
+	TesterLanguage.english = false
+	TesterLanguage.menus_spanish = false
+	return msg
+
+
+## D-051 persistence: the menu language is saved in ui_settings.cfg and read back.
+func test_menu_language_persists() -> String:
+	var path := "user://test_ui_settings_d051.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	var a := UiSettings.new().load_file(path)
+	if a.get_flag("menus_spanish"):
+		return "default should be English menus"
+	a.set_flag("menus_spanish", true)
+	var b := UiSettings.new().load_file(path)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	return "" if b.get_flag("menus_spanish") else "menu language not saved"

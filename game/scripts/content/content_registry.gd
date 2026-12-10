@@ -187,9 +187,9 @@ func text(key: String, locale: String = LOCALE) -> String:
 	return str(t) if t != null else "[%s]" % key
 
 
-func character_name(character_id: String) -> String:
+func character_name(character_id: String, locale: String = LOCALE) -> String:
 	var c: Dictionary = characters.get(character_id, {})
-	return text(str(c["name"])) if c.has("name") else ""
+	return text(str(c["name"]), locale) if c.has("name") else ""
 
 
 ## Classification of the pack that defines `id` ("canonical", "noncanonical", "test_only").

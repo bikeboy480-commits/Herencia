@@ -330,7 +330,7 @@ func _runner_at(s: Node, d: Dictionary, node_id: String) -> DialogueRunner:
 	return r
 
 
-## T07 (Batch 02 wiring): leaving inside the called fragments (w03 -> d004, w06 -> d005)
+## T07 (Batch 02/03 wiring): leaving inside the called fragments (w03 -> d004, w06 -> d005, w12 -> d006)
 ## commits nothing; finishing them commits once. Re-talking after a commit adds nothing.
 func test_t07_fragment_cancel_never_commits() -> String:
 	if not available:
@@ -341,7 +341,7 @@ func test_t07_fragment_cancel_never_commits() -> String:
 	s.state.flags["sl1.flag.f01"] = true
 	s.state.flags["sl1.flag.f02"] = true
 	s.state.update_quests()
-	for pair in [["sl1.dlg.w03", "sl1.dlg.d004", 3], ["sl1.dlg.w06", "sl1.dlg.d005", 4]]:
+	for pair in [["sl1.dlg.w03", "sl1.dlg.d004", 3], ["sl1.dlg.w06", "sl1.dlg.d005", 4], ["sl1.dlg.w12", "sl1.dlg.d006", 5]]:
 		var entered := false
 		s.start_interaction(pair[0], "", [s.player])
 		for i in 20:
@@ -373,3 +373,163 @@ func test_t07_fragment_cancel_never_commits() -> String:
 			msg += "re-talk to %s granted again; " % pair[0]
 	s.queue_free()
 	return msg
+
+
+## T09/T02 (Batch 03 wiring): the B07 object starts the nonverbal observation encounter. Each
+## observation quietly unlocks only its own evidence plus the original page (no new marker,
+## D-035); withdrawing keeps what was observed, sets no flag and costs no Lucidity; a revisit
+## completes the rest. The Guide's original page uses the same text key as the B06 view.
+func test_t09_observation_encounter_wiring() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	const E := "sl1.enc.e001"
+	const G := "sl1.fg.f01"
+	var w14: Dictionary = reg.dialogues.get("sl1.dlg.w14", {})
+	var starts := false
+	for n in w14.get("nodes", []):
+		if n.get("type") == "encounter" and n.get("encounter") == E:
+			starts = true
+	if not starts:
+		msg += "w14 does not start the encounter; ";
+	var w08_key := ""
+	for n in reg.dialogues.get("sl1.dlg.w08", {}).get("nodes", []):
+		if n.get("type") == "view":
+			w08_key = str(n.get("text", ""))
+	var entry: Dictionary = reg.guide_entries.get(G, {})
+	if entry.get("original", [{}])[0].get("text", "") != w08_key:
+		msg += "original page key differs from the B06 view; "
+	for n in [1, 2, 3, 4]:
+		s.state.flags["sl1.flag.f%02d" % n] = true
+	s.state.update_quests()
+	var flags_before: Dictionary = s.state.flags.duplicate(true)
+	var luc: int = s.world.lucidity
+	var r: EncounterRunner = s.encounter_runner
+	r.start(E)
+	while r.view.get("kind") == "line":
+		r.advance()
+	r.choose(0)  # observar
+	while r.view.get("kind") == "line":
+		r.advance()
+	if not (s.guide.is_unlocked(G, "p01") and s.guide.is_unlocked(G, "p02")) or s.guide.is_unlocked(G, "p03"):
+		msg += "first observation unlocked the wrong parts; "
+	if s.guide.new_count() != 0:
+		msg += "quiet parts showed a new marker; "
+	r.choose(1)  # retirarse
+	while r.view.get("kind") == "line":
+		r.advance()
+	if r.outcome != "r02":
+		msg += "withdraw outcome %s; " % r.outcome
+	if not s.guide.is_unlocked(G, "p02"):
+		msg += "withdrawing lost the observation; "
+	if s.state.flags != flags_before or s.world.lucidity != luc:
+		msg += "observation changed flags or Lucidity; "
+	r.start(E)
+	for k in 6:
+		while r.view.get("kind") == "line":
+			r.advance()
+		if r.outcome != "" or r.view.get("kind") != "choice":
+			break
+		r.choose(0)
+	if r.outcome != "r01" or not s.guide.is_unlocked(G, "p03"):
+		msg += "revisit did not complete: %s; " % r.outcome
+	if s.state.flags != flags_before:
+		msg += "completing set a flag; "
+	s.queue_free()
+	return msg
+
+
+## T07 for typed input inside a called fragment (Batch 03 pilot): for every canonical input in
+## a fragment, play its wrapper to the input (taking the option that opens it), leave there and
+## check the wrapper's commit did not run; then reach it again, take "Elegir", finish, and check
+## the commit ran once. Wrappers are found by their `call` nodes. Passes with a count while no
+## such input exists.
+func test_t07_typed_pilot_cancel_then_menu_commits_once() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	var checked := 0
+	for fid in reg.dialogues:
+		var f: Dictionary = reg.dialogues[fid]
+		if not f.get("fragment", false) or reg.classification_of_pack(str(f.get("_pack", ""))) != "canonical":
+			continue
+		var input_id := ""
+		for n in f.get("nodes", []):
+			if n.get("type") == "input":
+				input_id = str(n["id"])
+		if input_id == "":
+			continue
+		for wid in reg.dialogues:
+			var calls := false
+			for n in reg.dialogues[wid].get("nodes", []):
+				if n.get("type") == "call" and n.get("dialogue") == fid:
+					calls = true
+			if not calls:
+				continue
+			checked += 1
+			s.travel("sl1.map.calle", "llegada")
+			for k in [1, 2]:
+				s.state.flags["sl1.flag.f%02d" % k] = true
+			s.state.update_quests()
+			var flags0: Dictionary = s.state.flags.duplicate(true)
+			var grants0: int = s.state.grants.size()
+			if not await _reach_input(s, wid, fid, input_id):
+				msg += "%s: input not reached; " % wid
+				continue
+			s.end_conversation()
+			await _frames(3)
+			if s.state.flags != flags0 or s.state.grants.size() != grants0:
+				msg += "%s: leaving at the input committed; " % wid
+			if not await _reach_input(s, wid, fid, input_id):
+				msg += "%s: input not reached again; " % wid
+				continue
+			s.panel.menu_requested.emit()
+			await _drive(s)
+			var changed := 0
+			for key in s.state.flags:
+				if s.state.flags[key] != flags0.get(key, false):
+					changed += 1
+			if changed == 0:
+				msg += "%s: finishing through the menu did not commit; " % wid
+			var after: int = s.state.grants.size()
+			s.start_interaction(wid, "", [s.player])
+			await _drive(s)
+			if s.state.grants.size() != after:
+				msg += "%s: re-talk granted again; " % wid
+	print("  T07 typed pilot: %d wrapper/input pairs" % checked)
+	s.queue_free()
+	return msg
+
+
+func _reach_input(s: Node, wid: String, fid: String, input_id: String) -> bool:
+	s.start_interaction(wid, "", [s.player])
+	for i in 30:
+		await _frames(2)
+		var v: Dictionary = s.runner.view
+		var node := str(v.get("node", ""))
+		if node == "%s#%s" % [fid, input_id] and v.get("kind") == "input":
+			return true
+		match str(v.get("kind")):
+			"line":
+				s.panel.advanced.emit()
+			"choice":
+				var pick := 0
+				var nodes: Dictionary = s.runner._dialogue.get("_nodes", {})
+				var here: Dictionary = nodes.get(node.get_slice("#", 1), {})
+				var opts: Array = here.get("options", [])
+				for k in opts.size():
+					if str(opts[k].get("next", "")) == input_id:
+						pick = k
+				var shown: Array = v["options"]
+				var idx := int(shown[0]["index"])
+				for o in shown:
+					if int(o["index"]) == pick:
+						idx = pick
+				s.panel.chosen.emit(idx)
+			_:
+				return false
+	return false
