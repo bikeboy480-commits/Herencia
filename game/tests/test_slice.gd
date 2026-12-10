@@ -242,6 +242,85 @@ func test_t03_canonical_typed_inputs() -> String:
 	return msg
 
 
+## Batch 03 match coverage: every match test case of every canonical pack, run through the
+## runtime IntentMatcher with the case's own candidates (or, without candidates, the intents of
+## the case's pack and its dependencies). Covers the `unclear` cases the Python validator still
+## skips (T-6), so validator plus runtime account for every case. Reports case IDs only.
+func test_canonical_match_tests_runtime() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var m := IntentMatcher.new(reg)
+	var msg := ""
+	var n := 0
+	var unclear := 0
+	for doc in reg.match_tests:
+		var pid := str(doc["pack"])
+		if reg.classification_of_pack(pid) != "canonical":
+			continue
+		var scope := [pid]
+		for dep in reg.packs.get(pid, {}).get("manifest", {}).get("dependencies", []):
+			scope.append(str(dep.get("id", dep)) if dep is Dictionary else str(dep))
+		var pool: Array = []
+		for iid in reg.intents:
+			if str(reg.intents[iid].get("_pack", "")) in scope:
+				pool.append(iid)
+		for c in doc["cases"]:
+			n += 1
+			var cands: Array = c.get("candidates", pool)
+			var r := m.match_text(str(c["input"]), cands)
+			var exp: Dictionary = c["expect"]
+			var want: String = exp["intent"] if exp.has("intent") else exp["result"]
+			var got: String = r["intent"] if r["result"] == "intent" else r["result"]
+			if want == "unclear":
+				unclear += 1
+			if got != want:
+				msg += "%s: got %s want %s; " % [c["id"], got, want]
+	print("  canonical match tests at runtime: %d cases (%d unclear)" % [n, unclear])
+	s.queue_free()
+	return msg
+
+
+## T07 for typed input (Batch 03 pilot contract): at every canonical typed input, leaving the
+## conversation (Salir or Back) records no evidence and runs no effect of any accept entry, and
+## an uncertain or unmatched answer records no evidence either. Passes with a count while no
+## canonical input exists yet.
+func test_t07_typed_input_cancel_commits_nothing() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	var inputs := 0
+	for did in reg.dialogues:
+		var d: Dictionary = reg.dialogues[did]
+		if reg.classification_of_pack(str(d.get("_pack", ""))) != "canonical":
+			continue
+		var nodes: Dictionary = d.get("_nodes", {})
+		for nid in nodes:
+			if nodes[nid].get("type") != "input":
+				continue
+			inputs += 1
+			var key := "%s#%s" % [did, nid]
+			var flags_before: Dictionary = s.state.flags.duplicate(true)
+			var grants_before: int = s.state.grants.size()
+			var r := _runner_at(s, d, nid)
+			r.abort()
+			if not s.state.learner.items.is_empty():
+				msg += "%s: leaving recorded evidence; " % key
+			if s.state.flags != flags_before or s.state.grants.size() != grants_before:
+				msg += "%s: leaving changed state; " % key
+			for probe in [["xq", true], ["qqqq zzzz", false]]:
+				r = _runner_at(s, d, nid)
+				r.submit(probe[0], probe[1])
+				if not s.state.learner.items.is_empty():
+					msg += "%s: %s answer recorded evidence; " % [key, "uncertain" if probe[1] else "unmatched"]
+	print("  T07 typed: %d canonical inputs" % inputs)
+	s.queue_free()
+	return msg
+
+
 ## A runner on a canonical input node with a fresh learner (test-only entry point).
 func _runner_at(s: Node, d: Dictionary, node_id: String) -> DialogueRunner:
 	s.state.learner = LearnerModel.new(s.registry)

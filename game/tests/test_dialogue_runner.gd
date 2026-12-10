@@ -64,6 +64,38 @@ func test_shop_full_path_with_repair() -> String:
 	return msg
 
 
+## Batch 03: the shop's typed prompts offer the D-045 "Elegir" menu with the same meanings, so
+## the spoiler-free phone build exercises the compact fallback (D-048) and the same contract as
+## the first canonical typed pilot: menu reaches the same outcome, records nothing, no commit
+## before the choice.
+func test_shop_menu_fallback_same_meanings() -> String:
+	var st := GameState.new(reg)
+	var r := _runner(st)
+	var msg := ""
+	r.start("pdp.dlg.tienda")
+	r.advance()
+	msg += _expect(r, "input", "pdp.dlg.tienda#espera_saludo")
+	r.choose_instead()
+	msg += _expect(r, "choice", "pdp.dlg.tienda#elegir_saludo")
+	if not st.learner.items.is_empty():
+		msg += "Elegir recorded evidence; "
+	r.choose(0)
+	if not st.flags.get("pdp.flag.met_vendor", false):
+		msg += "menu greeting did not set met_vendor; "
+	msg += _expect(r, "line", "pdp.dlg.tienda#pregunta")
+	r.advance()
+	msg += _expect(r, "input", "pdp.dlg.tienda#espera_pedido")
+	r.choose_instead()
+	msg += _expect(r, "choice", "pdp.dlg.tienda#elegir_pedido")
+	if st.flags.get("pdp.flag.bought_bread", false):
+		msg += "bought before choosing; "
+	r.choose(0)
+	msg += _expect(r, "line", "pdp.dlg.tienda#entrega")
+	if not st.flags.get("pdp.flag.bought_bread", false):
+		msg += "menu purchase did not commit; "
+	return msg
+
+
 func test_purchase_is_idempotent_on_replay_and_variants_cycle() -> String:
 	var st := GameState.new(reg)
 	var r := _runner(st)

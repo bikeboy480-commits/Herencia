@@ -85,6 +85,11 @@
     "pdp.str.guia_info_tienda": "Say hello to the shopkeeper, ask for a roll, and thank her. You can also ask how much it costs.",
     "pdp.str.guia_info_acentos": "Here, you can usually type without accent marks. Some words change meaning with an accent mark. For example, «sí» means \"yes,\" and «si» means \"if.\"",
     "pdp.str.guia_info_larga": "Good. The long reply took two lines and the list scrolled so it showed in full.",
-    "pdp.str.guia_despedida": "Take care!"
+    "pdp.str.guia_despedida": "Take care!",
+    "pdp.str.tienda_op_saludo": "Good morning.",
+    "pdp.str.tienda_op_no": "No, thank you.",
+    "pdp.str.tienda_op_pan": "A bread roll, please.",
+    "pdp.str.tienda_op_precio": "How much is it?",
+    "pdp.str.tienda_op_repite": "Could you repeat that, please?"
   }
 }
