@@ -57,7 +57,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-7 | Binary alpha in world art | Done | Release 0.1 | None |
 | C-8 | Village inhabitant sprites | Done | PR 18 (pack 0.3.0) | None |
 | C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
-| C-11 | Dialogue for the three testing village villagers (`pdp.spr.anciana`, `pdp.spr.herrera`, `pdp.spr.muchacho`, pack `pueblo_de_pruebas` 0.6.0): a character, placement and short conversation each, so they become talkable | P3 | Pueblo de Pruebas PR (engine repo); [request on issue 9](https://github.com/bikeboy480-commits/Herencia/issues/9) | None |
+| C-11 | Dialogue for the three testing village villagers (`pdp.spr.anciana`, `pdp.spr.herrera`, `pdp.spr.muchacho`, pack `pueblo_de_pruebas` 0.6.0): a character, placement and short conversation each, so they become talkable | P3 | Pueblo de Pruebas PR (engine repo); [request on issue 9](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600865467) | None |
 | C-10 | HQ with Curriculum: decide the beginner onramp for day one (UI language, which home scenes use `locale: en`, ramp into Spanish). Raised by Matt | P1 | Decision on issue 9 ([TD comment](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7596696273)) | None |
 
 ## Needs Claude
