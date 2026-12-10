@@ -249,3 +249,48 @@ func _runner_at(s: Node, d: Dictionary, node_id: String) -> DialogueRunner:
 	r._dialogue = d
 	r._goto(node_id)
 	return r
+
+
+## T07 (Batch 02 wiring): leaving inside the called fragments (w03 -> d004, w06 -> d005)
+## commits nothing; finishing them commits once. Re-talking after a commit adds nothing.
+func test_t07_fragment_cancel_never_commits() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var msg := ""
+	s.travel("sl1.map.calle", "llegada")
+	s.state.flags["sl1.flag.f01"] = true
+	s.state.flags["sl1.flag.f02"] = true
+	s.state.update_quests()
+	for pair in [["sl1.dlg.w03", "sl1.dlg.d004", 3], ["sl1.dlg.w06", "sl1.dlg.d005", 4]]:
+		var entered := false
+		s.start_interaction(pair[0], "", [s.player])
+		for i in 20:
+			await _frames(2)
+			var v: Dictionary = s.runner.view
+			if str(v.get("node", "")).begins_with(pair[1] + "#"):
+				entered = true
+				break
+			if v.get("kind") == "line":
+				s.panel.advanced.emit()
+			elif v.get("kind") == "choice":
+				s.panel.chosen.emit(int(v["options"][0]["index"]))
+			else:
+				break
+		s.end_conversation()
+		await _frames(3)
+		if not entered:
+			msg += "%s did not reach its fragment; " % pair[0]
+		if _f(s, pair[2]):
+			msg += "leaving %s committed f%02d; " % [pair[1], pair[2]]
+		s.start_interaction(pair[0], "", [s.player])
+		await _drive(s)
+		if not _f(s, pair[2]):
+			msg += "finishing %s did not commit f%02d; " % [pair[0], pair[2]]
+		var grants: int = s.state.grants.size()
+		s.start_interaction(pair[0], "", [s.player])
+		await _drive(s)
+		if s.state.grants.size() != grants:
+			msg += "re-talk to %s granted again; " % pair[0]
+	s.queue_free()
+	return msg
