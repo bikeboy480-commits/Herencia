@@ -70,6 +70,7 @@ func test_shop_full_path_with_repair() -> String:
 ## before the choice.
 func test_shop_menu_fallback_same_meanings() -> String:
 	var st := GameState.new(reg)
+	st.learner = LearnerModel.new(reg)
 	var r := _runner(st)
 	var msg := ""
 	r.start("pdp.dlg.tienda")
