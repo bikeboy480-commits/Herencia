@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Herencia"
-config/version="0.1.4"
+config/version="0.1.7"
 run/main_scene="res://scenes/testing_village/movement_test.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7")

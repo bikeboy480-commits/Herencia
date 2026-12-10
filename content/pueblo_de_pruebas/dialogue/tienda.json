@@ -52,7 +52,8 @@
               "text": "pdp.str.hint_saludo",
               "tier": 1
             }
-          ]
+          ],
+          "menu": "elegir_saludo"
         },
         {
           "id": "aclarar_saludo",
@@ -116,7 +117,8 @@
               "text": "pdp.str.hint_pedido_2",
               "tier": 3
             }
-          ]
+          ],
+          "menu": "elegir_pedido"
         },
         {
           "id": "precio",
@@ -137,6 +139,56 @@
           "speaker": "pdp.chr.vendedora",
           "text": "pdp.str.tienda_no_hay",
           "next": "espera_pedido"
+        },
+        {
+          "id": "elegir_saludo",
+          "type": "choice",
+          "options": [
+            {
+              "text": "pdp.str.tienda_op_saludo",
+              "next": "pregunta",
+              "effects": [
+                {
+                  "op": "set_flag",
+                  "flag": "pdp.flag.met_vendor",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "pdp.str.tienda_op_no",
+              "next": "adios"
+            }
+          ]
+        },
+        {
+          "id": "elegir_pedido",
+          "type": "choice",
+          "options": [
+            {
+              "text": "pdp.str.tienda_op_pan",
+              "next": "compra"
+            },
+            {
+              "text": "pdp.str.tienda_op_precio",
+              "next": "precio",
+              "effects": [
+                {
+                  "op": "set_flag",
+                  "flag": "pdp.flag.asked_price",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "pdp.str.tienda_op_repite",
+              "next": "aclarar_pedido"
+            },
+            {
+              "text": "pdp.str.tienda_op_no",
+              "next": "adios"
+            }
+          ]
         },
         {
           "id": "compra",
