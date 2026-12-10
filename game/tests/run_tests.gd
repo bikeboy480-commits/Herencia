@@ -1,8 +1,11 @@
 ## Headless test runner.
 ## godot --headless --path game --script res://tests/run_tests.gd
 ## Each test file is a RefCounted script with methods named test_*. A test fails by
-## returning a non-empty String (the failure message). Tests may await (for example
-## physics frames). Exit code 0 means all passed.
+## returning a non-empty String (the failure message), by returning anything that is not a
+## String, or by raising a script error. The return value alone cannot show a script error:
+## a function declared `-> String` that stops partway returns "", the same as a pass, so
+## ScriptErrorLog listens for the errors themselves. Tests may await (for example physics
+## frames). Exit code 0 means all passed.
 extends SceneTree
 
 const TEST_FILES := [
@@ -34,6 +37,29 @@ const TEST_FILES := [
 ]
 
 
+## Collects GDScript runtime errors, including those in helpers, callbacks and game code that
+## do not stop the test itself. push_error and engine errors are not collected.
+class ScriptErrorLog extends Logger:
+	var _errors: Array[String] = []
+	var _mutex := Mutex.new()  # the engine may log from any thread
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type != ERROR_TYPE_SCRIPT:
+			return
+		_mutex.lock()
+		_errors.append("%s (%s:%d, %s)" % [rationale if rationale != "" else code, file, line, function])
+		_mutex.unlock()
+
+	## Returns the errors since the last call, joined, or "" when there were none.
+	func take() -> String:
+		_mutex.lock()
+		var out := "; ".join(_errors)
+		_errors.clear()
+		_mutex.unlock()
+		return out
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -41,28 +67,48 @@ func _initialize() -> void:
 func _run() -> void:
 	var failed := 0
 	var passed := 0
+	var errors := ScriptErrorLog.new()
+	OS.add_logger(errors)
 	for path in TEST_FILES:
 		var script: GDScript = load(path)
 		if script == null or not script.can_instantiate():
 			failed += 1
 			printerr("FAIL %s: script did not load" % path)
+			errors.take()
 			continue
 		var suite = script.new()
 		if suite.has_method("setup"):
 			suite.setup(self)
+		var setup_error := errors.take()
+		if setup_error != "":
+			failed += 1
+			printerr("FAIL %s::setup: script error: %s" % [path.get_file(), setup_error])
 		for m in suite.get_method_list():
 			var name: String = m["name"]
 			if not name.begins_with("test_"):
 				continue
 			var result = await suite.call(name)
-			if result is String and result != "":
+			var problem := ""
+			if not result is String:
+				problem = "returned %s instead of a String" % type_string(typeof(result))
+			else:
+				problem = result
+			var script_error := errors.take()
+			if script_error != "":
+				problem += ("; " if problem != "" else "") + "script error: " + script_error
+			if problem != "":
 				failed += 1
-				printerr("FAIL %s::%s: %s" % [path.get_file(), name, result])
+				printerr("FAIL %s::%s: %s" % [path.get_file(), name, problem])
 			else:
 				passed += 1
 	# Let freed scenes leave the tree so audio playbacks are released before exit.
 	for i in 3:
 		await process_frame
 	await create_timer(0.3).timeout
+	var late_error := errors.take()
+	if late_error != "":
+		failed += 1
+		printerr("FAIL after the last test: script error: %s" % late_error)
+	OS.remove_logger(errors)
 	print("godot tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed or passed == 0 else 0)
