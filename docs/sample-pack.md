@@ -1,6 +1,6 @@
 # Pueblo de Pruebas sample pack
 
-`content/pueblo_de_pruebas/` is the first validated pack and the foundation of the testing village. Version 0.6.1 (0.6.1 fixes limping walks of two sprites; 0.6.0 adds three villager sprites that walk loops and have no dialogue yet; 0.5.0 adds `maps/village.json`, the testing village map with its start and five placements). Classification `noncanonical`, visibility `public`: solutions are meant to be known. Excluded from player builds. All Spanish is `draft`.
+`content/pueblo_de_pruebas/` is the first validated pack and the foundation of the testing village. Version 0.6.2 (0.6.2 redraws the guide; 0.6.1 fixes limping walks of two sprites; 0.6.0 adds three villager sprites that walk loops and have no dialogue yet; 0.5.0 adds `maps/village.json`, the testing village map with its start and five placements). Classification `noncanonical`, visibility `public`: solutions are meant to be known. Excluded from player builds. All Spanish is `draft`.
 
 ## What it exercises
 

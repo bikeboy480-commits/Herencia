@@ -36,7 +36,7 @@ This samples the picture down to 48x64 frames (46 px tall unless `--height` says
 
 `--fix sides` and `--fix steps` force a fix. `--eyes X1,X2,Y X1,X2,Y X1,X2,Y` redraws eyes lost in the three front frames. `--legs-from ROW` keeps everything above that frame row, for a bag or bottle that hangs below the hips (otherwise it is cut in half). A finished 144x256 sheet can be the source too, and `--check` tests one without writing anything. Output never contains file names or descriptions.
 
-The checks read shapes and shading, so they can miss things or be wrong. They do not see faces, hands or small details: look at every frame at 5x or larger. Mirroring the side rows also mirrors details that are not carried, such as a hair streak or a closure.
+The checks read shapes and shading, so they can miss things or be wrong. They do not see faces, hands or small details: look at every frame at 5x or larger. Glasses and other thin facial details usually need redrawing by hand, and a converted outline may need darkening to `#191d27` to match the cast. Mirroring the side rows also mirrors details that are not carried, such as a hair streak or a closure.
 
 Add this to the ChatGPT prompt for the sheet:
 
