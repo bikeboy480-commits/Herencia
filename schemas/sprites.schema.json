@@ -22,6 +22,10 @@
             "enum": ["character", "creature", "prop", "effect"],
             "description": "character requires the standard 48x64 frame, anchor [24, 60], idle and walk in four directions."
           },
+          "build": {
+            "enum": ["adult", "child"],
+            "description": "character only. Sets the expected visible height: adult 40 to 48 px (default), child 28 to 39 px."
+          },
           "image": {
             "type": "string",
             "pattern": "^assets/sprites/([a-z0-9_]+/)*[a-z0-9_]+\\.png$"

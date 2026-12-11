@@ -17,11 +17,13 @@ from .model import Local
 CHARACTER_FRAME = (48, 64)
 CHARACTER_ANCHOR = (24, 60)
 CHARACTER_HEIGHT = (40, 48)
+CHILD_HEIGHT = (28, 39)
 CHARACTER_REQUIRED = ("idle", "walk")
 DIRECTIONS = ("down", "left", "right", "up")
 TILE = 32
 MAX_IMAGE = 2048
 PALETTE_SIZE = 48
+EXTRA_PALETTE_MAX = 64  # cast palette and other added palettes (docs/art-production-workflow.md)
 
 ASSET_PATH_RE = re.compile(
     r"^assets/((sprites|tilesets|portraits|guide|ui|fx|painted)/([a-z0-9_]+/)*[a-z0-9_]+\.png"
@@ -37,8 +39,11 @@ class PaletteError(ValueError):
     pass
 
 
-def load_palette(path: Path):
-    """Return (rgb set, scope tuple). Raises PaletteError with a spoiler-free reason."""
+def load_palette(path: Path, size: int | None = PALETTE_SIZE):
+    """Return (rgb set, scope tuple). Raises PaletteError with a spoiler-free reason.
+
+    size: exact colour count (the master palette), or None for an added palette of 2 to
+    EXTRA_PALETTE_MAX colours (the game-wide cast palette)."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
@@ -46,14 +51,16 @@ def load_palette(path: Path):
     if not isinstance(data, dict) or data.get("format") != "herencia.palette":
         raise PaletteError("palette format must be herencia.palette")
     colors = data.get("colors")
-    if not isinstance(colors, list) or len(colors) != PALETTE_SIZE:
-        raise PaletteError(f"palette must list exactly {PALETTE_SIZE} colors")
+    if size is not None and (not isinstance(colors, list) or len(colors) != size):
+        raise PaletteError(f"palette must list exactly {size} colors")
+    if size is None and (not isinstance(colors, list) or not 2 <= len(colors) <= EXTRA_PALETTE_MAX):
+        raise PaletteError(f"palette must list 2 to {EXTRA_PALETTE_MAX} colors")
     out = set()
     for c in colors:
         if not isinstance(c, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", c):
             raise PaletteError("palette colors must be #rrggbb strings")
         out.add(tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)))
-    if len(out) != PALETTE_SIZE:
+    if len(out) != len(colors):
         raise PaletteError("palette colors must be unique")
     scope = data.get("applies_to", list(DEFAULT_PALETTE_SCOPE))
     if not isinstance(scope, list) or not all(isinstance(s, str) for s in scope):
@@ -86,10 +93,15 @@ def _fully_opaque(img, box):
 
 
 class ArtChecker:
-    def __init__(self, validator, palette, palette_scope):
+    def __init__(self, validator, palette, palette_scope, extra=()):
+        """palette/palette_scope: the master palette. extra: added (rgb set, scope) palettes.
+        An image passes when all its colours lie inside ONE palette whose scope covers it, so
+        sprites may use Herencia-48 or the cast palette, but not a mix of both."""
         self.v = validator
         self.palette = palette
         self.palette_scope = set(palette_scope or ())
+        self.palettes = ([(palette, self.palette_scope)] if palette is not None else []) + \
+            [(cols, set(scope)) for cols, scope in extra]
         self._images: dict[Path, object] = {}
         self.stats: dict[str, dict] = {}
 
@@ -189,7 +201,7 @@ class ArtChecker:
                              r=r, c=c, got=bbox[3] - 1, want=ay - 1)
                     if name == "idle" and cls == "character" and where == "rows/down":
                         height = bbox[3] - bbox[1]
-                        lo, hi = CHARACTER_HEIGHT
+                        lo, hi = CHILD_HEIGHT if s.get("build") == "child" else CHARACTER_HEIGHT
                         if not lo <= height <= hi:
                             warn("W_SPRITE_HEIGHT", ctx, f"{ap}/{where}",
                                  "visible character height is {got} px, expected {lo} to {hi}",
@@ -298,9 +310,11 @@ class ArtChecker:
             if partial:
                 err("E_IMAGE_ALPHA", pack, "", "{n} pixels are partly transparent; alpha must be 0 or 255",
                     file=rel, n=partial)
-        if self.palette is not None and category in self.palette_scope:
+        scoped = [cols for cols, scope in self.palettes if category in scope]
+        if scoped:
             colors = img.getcolors(maxcolors=w * h) or []
-            off = {c[:3] for _, c in colors if c[3] > 0} - self.palette
+            used = {c[:3] for _, c in colors if c[3] > 0}
+            off = min((used - cols for cols in scoped), key=len)
             if off:
                 n = sum(cnt for cnt, c in colors if c[3] > 0 and c[:3] in off)
                 err("E_IMAGE_PALETTE", pack, "", "{k} colors ({n} pixels) are outside the master palette",

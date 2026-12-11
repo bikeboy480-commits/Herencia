@@ -82,9 +82,11 @@ class Result:
 
 
 class Validator:
-    def __init__(self, schema_dir: Path, palette_path: Path | None = None, tuning_path: Path | None = None):
+    def __init__(self, schema_dir: Path, palette_path: Path | None = None, tuning_path: Path | None = None,
+                 extra_palettes=()):
         self.schemas = SchemaSet(schema_dir)
         self.palette_path = palette_path
+        self.extra_palette_paths = [Path(p) for p in extra_palettes]
         # Engine tuning (T-5): encounter profile names that content may use. None: not checked.
         tuning_path = tuning_path or Path(schema_dir).parent / "game" / "config" / "tuning.json"
         self.tuning_profiles = None
@@ -149,7 +151,16 @@ class Validator:
             except PaletteError as e:
                 self.palette_status = "invalid"
                 self._issue(ERROR, "E_PALETTE", None, self.palette_path.name, "", None, str(e))
-        self.art = ArtChecker(self, palette, scope)
+        extra = []
+        for ep in self.extra_palette_paths:
+            if not ep.is_file():
+                continue
+            try:
+                extra.append(load_palette(ep, size=None))
+            except PaletteError as e:
+                self.palette_status = "invalid"
+                self._issue(ERROR, "E_PALETTE", None, ep.name, "", None, str(e))
+        self.art = ArtChecker(self, palette, scope, extra)
         self.painted = PaintedChecker(self)
 
         packs = [load_pack(p) for p in discover(paths)]

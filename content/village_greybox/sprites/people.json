@@ -1,0 +1,1031 @@
+{
+ "kind": "sprites",
+ "schema_version": "0.1",
+ "sprites": [
+  {
+   "id": "vgb.spr.abuela_0",
+   "class": "character",
+   "image": "assets/sprites/characters/abuela_0.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.abuela_1",
+   "class": "character",
+   "image": "assets/sprites/characters/abuela_1.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.abuela_2",
+   "class": "character",
+   "image": "assets/sprites/characters/abuela_2.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.abuela_3",
+   "class": "character",
+   "image": "assets/sprites/characters/abuela_3.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.abuela_4",
+   "class": "character",
+   "image": "assets/sprites/characters/abuela_4.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.hombre_0",
+   "class": "character",
+   "image": "assets/sprites/characters/hombre_0.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.hombre_1",
+   "class": "character",
+   "image": "assets/sprites/characters/hombre_1.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.hombre_2",
+   "class": "character",
+   "image": "assets/sprites/characters/hombre_2.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.hombre_3",
+   "class": "character",
+   "image": "assets/sprites/characters/hombre_3.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.hombre_4",
+   "class": "character",
+   "image": "assets/sprites/characters/hombre_4.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.mujer_0",
+   "class": "character",
+   "image": "assets/sprites/characters/mujer_0.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.mujer_1",
+   "class": "character",
+   "image": "assets/sprites/characters/mujer_1.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.mujer_2",
+   "class": "character",
+   "image": "assets/sprites/characters/mujer_2.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.mujer_3",
+   "class": "character",
+   "image": "assets/sprites/characters/mujer_3.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.mujer_4",
+   "class": "character",
+   "image": "assets/sprites/characters/mujer_4.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.nino_0",
+   "class": "character",
+   "build": "child",
+   "image": "assets/sprites/characters/nino_0.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.nino_1",
+   "class": "character",
+   "build": "child",
+   "image": "assets/sprites/characters/nino_1.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.nino_2",
+   "class": "character",
+   "build": "child",
+   "image": "assets/sprites/characters/nino_2.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.nino_3",
+   "class": "character",
+   "build": "child",
+   "image": "assets/sprites/characters/nino_3.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.nino_4",
+   "class": "character",
+   "build": "child",
+   "image": "assets/sprites/characters/nino_4.png",
+   "frame_size": [
+    48,
+    64
+   ],
+   "anchor": [
+    24,
+    60
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -10,
+    "w": 20,
+    "h": 10
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 133,
+     "advance_px": 16,
+     "loop": true
+    }
+   }
+  }
+ ]
+}
