@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-10 by Claude (technical director).
+Last updated: 2026-12-11 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
 
