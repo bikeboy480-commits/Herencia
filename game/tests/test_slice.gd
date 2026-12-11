@@ -1040,3 +1040,297 @@ func test_b13_b16_wiring_optional_and_effect_free() -> String:
 	print("  B13-B16: d009 %d routes, d008 4 evidence states x 2, d011 3 options" % routes.size())
 	s.queue_free()
 	return msg
+
+
+# --- Full-route acceptance (HQ 7601326985, Batch 05) ------------------------------------
+
+## Route statistics for the diagnostic report: views and words actually shown.
+var route_stats := {}
+
+
+## A typed answer the pilot accepts: the first visible match test case whose intent is
+## accepted at this input without slot or condition routing. "" when there is none.
+func _typed_answer(s: Node, v: Dictionary) -> String:
+	var key := str(v.get("node", ""))
+	var d: Dictionary = s.registry.dialogues.get(key.get_slice("#", 0), {})
+	var n: Dictionary = d.get("_nodes", {}).get(key.get_slice("#", 1), {})
+	for a in n.get("accept", []):
+		if a.has("slots") or a.has("conditions"):
+			continue
+		for doc in s.registry.match_tests:
+			for c in doc["cases"]:
+				if str(c["expect"].get("result", "intent")) == "intent" and str(c["expect"].get("intent", "")) == str(a.get("intent")):
+					return str(c["input"])
+	return ""
+
+
+## Plays whatever runs now (dialogue, encounter, staging, triggered scenes) to its end.
+## picks: {node key: option index or [indices]}; typed: answer canonical inputs by typing an
+## accepted surface (else "Elegir"). Counts what is shown into route_stats and runs the D-052
+## check. Returns the node keys seen.
+func _run_route(s: Node, picks: Dictionary = {}, typed := false) -> PackedStringArray:
+	var seen := PackedStringArray()
+	var idle := 0
+	for i in 400:
+		await _frames(2)
+		if s.staging:
+			idle = 0
+			continue
+		var r: RefCounted = s.active if s.active != null else s.runner
+		var open: bool = s.panel.is_open() or s.readable.visible
+		if not open or r == null or not r.is_active():
+			idle += 1
+			if idle > 3:
+				break
+			continue
+		idle = 0
+		var v: Dictionary = r.view
+		var node := str(v.get("node", ""))
+		var kind := str(v.get("kind"))
+		seen.append(node)
+		route_stats[kind] = int(route_stats.get(kind, 0)) + 1
+		route_stats["words"] = int(route_stats.get("words", 0)) + str(v.get("text", "")).split(" ", false).size()
+		for o in v.get("options", []):
+			route_stats["words"] += str(o.get("text", "")).split(" ", false).size()
+		if r == s.runner:
+			_check_gloss(s, v)
+		match kind:
+			"line": s.panel.advanced.emit()
+			"view": s.readable.advanced.emit()
+			"choice":
+				var want := int(v["options"][0]["index"])
+				var p = picks.get(node)
+				if p is Array:
+					if not p.is_empty():
+						want = int(p.pop_front())
+				elif p != null:
+					want = int(p)
+				elif typed and r == s.runner:
+					# Typed route: take the option that opens a typed input, when one does.
+					var nodes: Dictionary = s.runner._dialogue.get("_nodes", {})
+					var here: Dictionary = nodes.get(node.get_slice("#", 1), {})
+					for o in v["options"]:
+						var nxt := str(here.get("options", [])[int(o["index"])].get("next", ""))
+						if str(nodes.get(nxt, {}).get("type", "")) == "input":
+							want = int(o["index"])
+				s.panel.chosen.emit(want)
+			"input":
+				var ans := _typed_answer(s, v) if typed and r == s.runner else ""
+				if ans != "":
+					route_stats["typed"] = int(route_stats.get("typed", 0)) + 1
+					s.panel.submitted.emit(ans)
+				elif not s.choose_instead():
+					break
+			_:
+				break
+	await _frames(3)
+	return seen
+
+
+func _talk_route(s: Node, did: String, picks: Dictionary = {}, typed := false) -> PackedStringArray:
+	s.start_interaction(did, "", [s.player])
+	return await _run_route(s, picks, typed)
+
+
+## Every optional interaction, the typed pilot answered by typing, the observation encounter
+## completed, a save and reload in the dream, an early-wake-free main line, the B13/B14/X01/X12
+## options, reentry and completion; then save and reload after completion. Checks stage order,
+## flags, persistent props, Guide parts and that no commit ran twice. Prints a diagnostic route
+## size (views, words, choices) and a reading-and-decision time estimate, never a pass bar.
+func test_full_route_everything_typed_save_reload() -> String:
+	if not available:
+		return ""
+	var s := _spawn(true)
+	if not s.registry.dialogues.has("sl1.dlg.d011"):
+		s.queue_free()
+		return ""
+	var msg := ""
+	route_stats = {}
+	gloss_checked = 0
+	gloss_missing.clear()
+	var stages := PackedStringArray()
+	var note := func():
+		var st := _stage(s)
+		if stages.is_empty() or stages[-1] != st:
+			stages.append(st)
+	s.travel("sl1.map.casa_us", "inicio")
+	s.state.update_quests()
+	await _frames(3)
+	note.call()
+	await _talk_route(s, "sl1.dlg.d003")
+	await _talk_route(s, "sl1.dlg.w01")
+	await _run_route(s)
+	note.call()
+	if s.map_id != "sl1.map.calle":
+		msg += "home did not reach the street (%s); " % s.map_id
+	# Street: optional notice and sign first, then the typed pilot route, then directions.
+	await _talk_route(s, "sl1.dlg.d010")
+	var seen := await _talk_route(s, "sl1.dlg.w03", {}, true)
+	if int(route_stats.get("typed", 0)) == 0:
+		msg += "typed pilot not reached; "
+	note.call()
+	await _talk_route(s, "sl1.dlg.w04")
+	await _talk_route(s, "sl1.dlg.w06")
+	note.call()
+	if not _f(s, 3) or not _f(s, 4):
+		msg += "street flags f03 %s f04 %s; " % [_f(s, 3), _f(s, 4)]
+	s.travel("sl1.map.casa", "puerta")
+	await _run_route(s)
+	await _talk_route(s, "sl1.dlg.w08")
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	note.call()
+	if s.map_id != "sl1.map.bosque":
+		return msg + "first sleep did not reach the dream (%s)" % s.map_id
+	# Save in the dream, change things, reload: state and place come back.
+	if not s.save_game("3"):
+		msg += "dream save failed; "
+	var snap := _fingerprint(s)
+	await _talk_route(s, "sl1.dlg.w12")
+	if not s.load_game("3") or _fingerprint(s) != snap or s.map_id != "sl1.map.bosque":
+		msg += "dream reload did not restore state; "
+	await _run_route(s)
+	await _talk_route(s, "sl1.dlg.w12")
+	note.call()
+	# Observation encounter to completion (observe until resolved), then the second clue.
+	for k in 4:
+		await _talk_route(s, "sl1.dlg.w14")
+		if s.encounter_runner.outcome == "r01" or s.state.encounter_outcomes.get("sl1.enc.e001", "") == "r01":
+			break
+	if not (s.guide.is_unlocked("sl1.fg.f01", "p02") and s.guide.is_unlocked("sl1.fg.f01", "p03")):
+		msg += "observation did not unlock p02 and p03; "
+	await _talk_route(s, "sl1.dlg.w16")
+	var grants_before: int = s.state.grants.size()
+	await _talk_route(s, "sl1.dlg.w17")
+	note.call()
+	await _talk_route(s, "sl1.dlg.w18")
+	await _talk_route(s, "sl1.dlg.w17")  # revisit: d011
+	if s.state.grants.size() != grants_before:
+		msg += "delivery or revisit added grants; "
+	if not _f(s, 7) or not _f(s, 8):
+		msg += "delivery f07 %s f08 %s; " % [_f(s, 7), _f(s, 8)]
+	# Wake (B12), status + B13 reflection with evidence, readable chosen.
+	seen = await _talk_route(s, "sl1.dlg.w20", {"sl1.dlg.d008#n06": 0})
+	seen.append_array(await _run_route(s, {"sl1.dlg.d008#n06": 0}))
+	note.call()
+	if s.map_id != "sl1.map.casa":
+		msg += "wake did not reach home (%s); " % s.map_id
+	if not Array(seen).has("sl1.dlg.d008#n02"):
+		msg += "B13 reflection did not use both evidence parts; "
+	# B14 on the street after the dream, then rest and reentry.
+	s.travel("sl1.map.calle", "puerta")
+	await _run_route(s)
+	seen = await _talk_route(s, "sl1.dlg.w06")
+	if not Array(seen).any(func(k): return k.begins_with("sl1.dlg.d009#")):
+		msg += "B14 not offered after the dream; "
+	s.travel("sl1.map.casa", "puerta")
+	await _run_route(s)
+	var rests := 0
+	while not s.world.can_dream() and rests < 8:
+		await _talk_route(s, "sl1.dlg.w10")
+		rests += 1
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	note.call()
+	if s.map_id != "sl1.map.bosque" or _stage(s) != "completed:s10" or not _f(s, 10):
+		msg += "reentry: map %s stage %s f10 %s; " % [s.map_id, _stage(s), _f(s, 10)]
+	var props := [_object_visible(s, "preparado"), _object_visible(s, "sin_preparar")]
+	if props != [1, 0]:
+		msg += "prepared props after reentry %s; " % [props]
+	# Completed state survives save and load.
+	if not s.save_game("3"):
+		msg += "final save failed; "
+	snap = _fingerprint(s)
+	s.state.flags["sl1.flag.f10"] = false
+	if not s.load_game("3") or _fingerprint(s) != snap:
+		msg += "final reload did not restore state; "
+	var want := PackedStringArray(["active:s01", "active:s03", "active:s04", "active:s05", "active:s06", "active:s07", "active:s08", "active:s09", "completed:s10"])
+	var order_ok := true
+	var last := -1
+	for st in stages:
+		var at := want.find(st)
+		if at < last:
+			order_ok = false
+		last = maxi(last, at)
+	if not order_ok:
+		msg += "stage order %s; " % ", ".join(stages)
+	if not gloss_missing.is_empty():
+		msg += "no English meaning at %s; " % ", ".join(gloss_missing.slice(0, 5))
+	var lines := int(route_stats.get("line", 0)) + int(route_stats.get("view", 0))
+	var choices := int(route_stats.get("choice", 0))
+	var words := int(route_stats.get("words", 0))
+	# Diagnostic only: reading at 60 words a minute (beginner, Spanish plus English help), 5 s
+	# per decision, 2 s per line advance. Walking and exploration are not included.
+	var est := words / 60.0 + (choices * 5.0 + lines * 2.0) / 60.0
+	print("  Full route: stages %s; %d lines/views, %d choices, %d typed, %d words, %d texts checked for English; est. %.0f min reading and deciding (walking not included)" % [
+		" > ".join(stages), lines, choices, int(route_stats.get("typed", 0)), words, gloss_checked, est])
+	s.queue_free()
+	return msg
+
+
+## Early voluntary wake before the delivery (B12 before B10), then recovery: the unfinished
+## status at home, rest until ready, the dream again from its arrival (not reentry), delivery
+## once, a second wake, then reentry and completion. Also a voluntary wake straight after
+## arriving. Nothing is lost, nothing commits twice, and the quest never goes backwards.
+func test_full_route_early_wake_and_recovery() -> String:
+	if not available:
+		return ""
+	var s := _spawn(true)
+	if not s.registry.dialogues.has("sl1.dlg.d011"):
+		s.queue_free()
+		return ""
+	var msg := ""
+	for n in [1, 2, 3, 4]:
+		s.state.flags["sl1.flag.f%02d" % n] = true
+	s.travel("sl1.map.casa", "puerta")
+	s.state.update_quests()
+	await _run_route(s)
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	if s.map_id != "sl1.map.bosque":
+		return "first sleep did not reach the dream"
+	# Wake at once (before any errand).
+	var seen := await _talk_route(s, "sl1.dlg.w20", {"sl1.dlg.d008#n06": 1})
+	seen.append_array(await _run_route(s, {"sl1.dlg.d008#n06": 1}))
+	if s.map_id != "sl1.map.casa" or not Array(seen).has("sl1.dlg.w11#pendiente") or _f(s, 9):
+		msg += "first early wake: map %s; " % s.map_id
+	if not Array(seen).has("sl1.dlg.d008#n05"):
+		msg += "B13 without evidence should take the no-evidence line; "
+	var rests := 0
+	while not s.world.can_dream() and rests < 8:
+		await _talk_route(s, "sl1.dlg.w10")
+		rests += 1
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	if s.map_id != "sl1.map.bosque" or s.state.quests["sl1.qst.q01"].get("stage") == "s09":
+		msg += "second sleep: map %s stage %s; " % [s.map_id, _stage(s)]
+	await _talk_route(s, "sl1.dlg.w12")
+	# Wake again after the errand was taken but before delivery.
+	await _talk_route(s, "sl1.dlg.w20")
+	await _run_route(s)
+	if _f(s, 7) or _stage(s) != "active:s07":
+		msg += "wake before delivery: f07 %s stage %s; " % [_f(s, 7), _stage(s)]
+	rests = 0
+	while not s.world.can_dream() and rests < 8:
+		await _talk_route(s, "sl1.dlg.w10")
+		rests += 1
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	if not _f(s, 5):
+		msg += "errand lost across wakes; "
+	await _talk_route(s, "sl1.dlg.w17")
+	seen = await _talk_route(s, "sl1.dlg.w20")
+	seen.append_array(await _run_route(s))
+	if not Array(seen).has("sl1.dlg.w11#hecho") or _stage(s) != "active:s09":
+		msg += "wake after delivery: stage %s; " % _stage(s)
+	rests = 0
+	while not s.world.can_dream() and rests < 8:
+		await _talk_route(s, "sl1.dlg.w10")
+		rests += 1
+	await _talk_route(s, "sl1.dlg.w09")
+	await _run_route(s)
+	if _stage(s) != "completed:s10" or [_object_visible(s, "preparado"), _object_visible(s, "sin_preparar")] != [1, 0]:
+		msg += "reentry after early wakes: stage %s; " % _stage(s)
+	print("  Early wake: 2 wakes before delivery, 1 after; rests per recovery up to %d" % rests)
+	s.queue_free()
+	return msg
