@@ -92,6 +92,16 @@ Steps 2 and 3 get up to three feedback rounds each. If the corners still do not 
 
 **Round 2 (built):** the wild stretch is rebuilt as a ridge, a shelf and a valley floor with a gorge, a waterfall, a cave, stepping stones, a ford to a sandbank and tall grass. Vines climb both ways, drops go down only, and ground changes walking speed. There is no jump button: pushing against a drop or a gap between stones hops it. The upper ledge also has a drop back to the alley.
 
+## Stage 2 trial: one painted screen (2026-12-11)
+
+Question: can we reach the look of the references at all? Result: the gorge, `game/scenes/benchmark/gorge.tscn`, waiting for Matt's verdict.
+
+- **Method that worked:** draw our own layout as flat shapes, then PixelLab `create_image_pro` at 688x384 with that layout as a labelled reference ("layout and composition only"). It kept every area in place. 25 generations, first try. A `create_image_pixen` draft from words alone cost 1 and was also strong.
+- **No screenshots of other games were uploaded.** They are for comparison only.
+- **Made into a place:** a free-form outline for the feet instead of tiles, near rope and posts cut from the painting so they pass in front, water moved by a shader, mist, and a normal map (0.2 generations) so a lantern lights the rock at night.
+- **Cost:** 26.2 generations.
+- **Known limits:** it breaks three current art rules (48 colors, 32-pixel tiles, one atlas). The sunset glow on the water is painted in, so it stays at night. Joining several paintings into one larger area is not tested.
+
 ## Stage 1 as built
 
 - Map, blocks and creature shapes: `tools/benchmark/build_greybox.py` writes the generated parts of the pack `content/benchmark_01` (public, noncanonical).
