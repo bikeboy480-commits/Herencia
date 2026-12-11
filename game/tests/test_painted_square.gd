@@ -74,3 +74,37 @@ func test_night_comes_and_goes() -> String:
 	if not seen_night or not lit:
 		return "no night, or the windows stayed dark"
 	return "" if day_again else "day did not come back"
+
+
+func test_walkers_animate_their_steps() -> String:
+	var s := _spawn()
+	# Each person's own idle step would reset the walk every frame (the phone build's "floating").
+	for who in [s.player] + s.walkers.map(func(x): return x["who"]):
+		if who.is_processing():
+			s.queue_free()
+			return "a person still runs its own idle step"
+	var w: Dictionary = s.walkers[2]
+	w["wait"] = 0.0
+	var columns := {}
+	for i in 160:
+		s.live(0.05)
+		columns[w["who"].current_column()] = true
+	s.queue_free()
+	return "" if columns.size() >= 2 else "a walking villager shows only one frame"
+
+
+func test_you_cannot_walk_behind_the_shopkeeper_or_into_pots() -> String:
+	var s := _spawn()
+	var keeper: Node2D = s.walkers[0]["who"]
+	s.player.position = keeper.position + Vector2(-30, -3)
+	for i in 40:
+		s._walk(s.player, Vector2.RIGHT, 0.02)
+	var passed: bool = s.player.position.x > keeper.position.x + 10.0
+	s.player.position = Vector2(160, 230)
+	for i in 40:
+		s._walk(s.player, Vector2.UP, 0.05)
+	var in_pot: bool = s.SOLID[2].has_point(s.player.position)
+	s.queue_free()
+	if passed:
+		return "walked behind the shopkeeper"
+	return "walked into the agave pot" if in_pot else ""

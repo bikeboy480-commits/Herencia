@@ -12,22 +12,28 @@ extends Node2D
 const DIR := "res://assets/painted_square/"
 const SIZE := Vector2i(688, 384)
 const PLAYER_SPRITE := "coreart.spr.protagonist"
-## Where feet may go: the sidewalk along the house fronts, the side walk past the orange shop,
-## and the cobbles, minus the two stalls.
-const GROUND := [[4, 200], [132, 202], [134, 208], [186, 210], [192, 201], [404, 201], [406, 224], [458, 224],
-	[460, 205], [640, 205], [684, 208], [684, 380], [572, 380], [572, 336], [324, 336], [324, 380],
-	[244, 380], [244, 252], [4, 248]]
+## Where feet may go: the sidewalk right up to the house fronts, the side walk past the orange
+## shop, and the cobbles, minus the two stalls.
+const GROUND := [[4, 182], [186, 182], [188, 199], [366, 199], [368, 203], [640, 205], [684, 207],
+	[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 252], [4, 248]]
+## Things on the ground that feet cannot stand in: pots and planters, pole and lamp bases, and the
+## shopkeeper's spot between her crates and the sidewalk (first, so tests can find it).
+const SOLID := [Rect2(270, 190, 24, 18), Rect2(0, 176, 64, 36), Rect2(134, 176, 52, 37), Rect2(370, 190, 34, 14), Rect2(406, 196, 56, 28),
+	Rect2(640, 196, 30, 16), Rect2(272, 368, 14, 14), Rect2(106, 240, 12, 12), Rect2(674, 200, 14, 12)]
+## Room each person takes on the ground (half width, half depth), so you walk round people.
+const PERSON := Vector2(12, 7)
 ## Day, dusk, night and dawn, in seconds. One loop is under two minutes so both are easy to see.
 const PHASES := [["day", 35.0], ["dusk", 15.0], ["night", 45.0], ["dawn", 15.0]]
 const NIGHT := Color("#3c4374")
-## Pieces cut from the painting that pass in front of people: file, sort line (y of the base).
-const FRONT := [["front_pole.png", 384.0], ["front_lamp.png", 212.0], ["front_stalls.png", 384.0]]
+## Pieces cut from the painting that stand on the ground and sort with people: file, y of the base.
+## Wires and papel picado hang overhead and are always drawn over people (overhead_wires.png).
+const FRONT := [["front_pole.png", 376.0], ["front_pole_w.png", 248.0], ["front_lamp.png", 210.0], ["front_stalls.png", 384.0]]
 ## Warm lights at night: position, radius in px, strength.
 const LIGHTS := [[Vector2(682, 132), 150.0, 1.1], [Vector2(282, 168), 190.0, 0.9], [Vector2(136, 372), 170.0, 0.8],
 	[Vector2(588, 132), 90.0, 0.5], [Vector2(32, 132), 90.0, 0.5]]
 ## Villagers on their rounds: sprite, tint, speed, then stops [x, y, seconds there].
 const ROUNDS := [
-	["pdp.spr.vendedora", Color.WHITE, 0.0, [[282, 206, 999.0]]],
+	["pdp.spr.vendedora", Color.WHITE, 0.0, [[282, 204, 999.0]]],
 	["pdp.spr.herrera", Color("#ffe0c8"), 0.0, [[446, 318, 999.0]]],
 	["pdp.spr.vecino", Color("#d8e8ff"), 40.0, [[40, 222, 3.0], [300, 216, 4.0], [520, 214, 2.0], [670, 240, 0.0], [600, 300, 3.0], [280, 300, 0.0], [270, 370, 0.0], [260, 260, 0.0]]],
 	["pdp.spr.anciana", Color("#fff0d0"), 26.0, [[600, 270, 5.0], [400, 290, 3.0], [330, 270, 0.0], [490, 222, 6.0], [650, 330, 4.0]]],
@@ -69,6 +75,7 @@ func _ready() -> void:
 		var s := _sprite(load(DIR + f[0]), 0, actors)
 		s.position.y = f[1]
 		s.offset.y = -f[1]
+	_sprite(load(DIR + "overhead_wires.png"), 20, self)
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, Vector2(330, 222), Color.WHITE)
 	player.setup(player.sprite_def, movement)
@@ -125,6 +132,9 @@ func _person(registry: ContentRegistry, sprite: String, at: Vector2, tint: Color
 	who.add_child(shadow)
 	who.move_child(shadow, 0)
 	actors.add_child(who)
+	# Moved only by this scene. Its own per-frame idle step (switched on in its _ready) reset the
+	# walk every frame, so people slid without stepping.
+	who.set_process(false)
 	return who
 
 
@@ -220,11 +230,47 @@ func _round(w: Dictionary, delta: float) -> void:
 	_walk(who, (to - who.position).normalized(), delta)
 
 
-## Moves `who` and keeps the feet inside the outline. Pushing against the edge slides along it.
+## Moves `who` and keeps the feet on open ground: inside the outline, out of pots and posts, and
+## (for the player) out of other people. Pushing against an edge slides along it.
 func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 	who.step(input, delta)
-	if not Geometry2D.is_point_in_polygon(who.position, outline):
-		who.position = nearest_ground(who.position)
+	var p := keep_out(who.position)
+	if who == player:
+		for w in walkers:
+			p = _round_person(p, (w["who"] as Node2D).position)
+		p = keep_out(p)
+	who.position = p
+
+
+func keep_out(p: Vector2) -> Vector2:
+	if not Geometry2D.is_point_in_polygon(p, outline):
+		p = nearest_ground(p)
+	for r: Rect2 in SOLID:
+		if r.has_point(p):
+			var left := p.x - r.position.x
+			var right := r.end.x - p.x
+			var up := p.y - r.position.y
+			var down := r.end.y - p.y
+			var m := minf(minf(left, right), minf(up, down))
+			if m == left:
+				p.x = r.position.x - 0.5
+			elif m == right:
+				p.x = r.end.x + 0.5
+			elif m == up:
+				p.y = r.position.y - 0.5
+			else:
+				p.y = r.end.y + 0.5
+	return p
+
+
+func _round_person(p: Vector2, q: Vector2) -> Vector2:
+	var v := p - q
+	var d := Vector2(v.x / PERSON.x, v.y / PERSON.y).length()
+	if d >= 1.0:
+		return p
+	if d < 0.001:
+		return q + Vector2(0, PERSON.y)
+	return q + v / d
 
 
 func nearest_ground(p: Vector2) -> Vector2:

@@ -18,6 +18,10 @@ Vertical slice (Matt, 2026-12-11): take the main village square to final painted
 
 It is a trial scene, not the content format. Painted maps, outlines and front pieces move into the map schema with validator checks once step 3 shows screens can be joined. Built from the painted gorge benchmark (branch `prototype/benchmark-greybox`), which stays unmerged.
 
+## Phone test 1 (Matt, Pixel 9, 0.2.0-village)
+- 61 fps, low 60, at night with six villagers. "It looks REALLY good."
+- Fixed in 0.2.1: people slid without stepping (each person's own idle step reset the walk every frame); wires drew under people while the pole drew over them (wires and papel picado are now an overhead layer, poles are cut out pixel-exact and sort at their real base); the walk boundary stopped short of the walls (now the house fronts, with pots and post bases as solid spots); you could walk behind the shopkeeper (people are now solid to the player).
+
 ## Known limits
 - A few stray pixels in the painting still need hand clean-up.
 - No normal map yet, so lamps light the ground evenly rather than shaping the walls.
