@@ -1,6 +1,6 @@
 # World production plan
 
-Status: draft for Matt's approval, 2026-12-11. Spoiler-safe: no plot or place names.
+Status: approved by Matt, 2026-12-11 ("I like the plan"). Spoiler-safe: no plot or place names.
 
 The benchmark (`docs/benchmark-scene.md`) showed that a grey-box can feel lived in and that one painted screen can reach the look Matt wants. This plan turns that into how we build the real game, starting with one area.
 

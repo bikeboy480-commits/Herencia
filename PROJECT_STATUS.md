@@ -28,7 +28,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 
 ## New direction for the world: new map art is paused (Matt, 2026-12-11)
 
-The benchmark (`docs/benchmark-scene.md`) is finished as a proof of concept and approved by Matt. Next: `docs/world-production-plan.md` (draft). The first area built to the new quality is the **main village and the road into it**. **New map layouts, tilesets and scenery wait** for that area's sheet. Story, curriculum and dialogue continue, without fixing a region count. Brief for Headquarters: `docs/headquarters-brief-2026-12-11.md`.
+The benchmark (`docs/benchmark-scene.md`) is finished as a proof of concept and approved by Matt. Next: `docs/world-production-plan.md` (approved by Matt). The first area built to the new quality is the **main village and the road into it**. **New map layouts, tilesets and scenery wait** for that area's sheet. Story, curriculum and dialogue continue, without fixing a region count. Brief for Headquarters: `docs/headquarters-brief-2026-12-11.md`.
 
 ## Needs Matt
 
@@ -47,7 +47,7 @@ The benchmark (`docs/benchmark-scene.md`) is finished as a proof of concept and 
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
 | M-12 | Merge Batch 04 closeout in order: [content PR 42](https://github.com/bikeboy480-commits/herencia-content/pull/42) (Dialogue, after CM review; still a draft, Dialogue marks it ready), [content PR 44](https://github.com/bikeboy480-commits/herencia-content/pull/44) (TD wiring, stacked on 42), engine PR 59 (slice tests, merged); then [content PR 41](https://github.com/bikeboy480-commits/herencia-content/pull/41) (CM audit) after its review | P1 | Merged PRs | CM review of content 42 |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
-| M-14 | Approve `docs/world-production-plan.md` and pass the brief to Headquarters | P1 | Yes or changes | None |
+| M-14 | Pass the brief to Headquarters | P1 | Yes or changes | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
