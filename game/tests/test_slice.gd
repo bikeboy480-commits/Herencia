@@ -884,3 +884,159 @@ func test_b10_d007_wiring_cancel_commit_once() -> String:
 	print("  B10: %d complete d007 routes, grants per commit %d" % [routes.size(), grants_once])
 	s.queue_free()
 	return msg
+
+
+## Snapshot of the state a fragment must not change: flags, quest stage, grants, Guide parts.
+func _fingerprint(s: Node) -> String:
+	return JSON.stringify([s.state.flags, s.state.quests, s.state.grants.size(), s.state.guide, s.state.counters], "", true)
+
+
+## Plays `wid` with picks and reports whether it entered `fid` and whether state other than
+## `allowed` flags changed. Also runs the D-052 per-text check on what it shows.
+func _visit(s: Node, wid: String, fid: String, picks: Dictionary) -> Dictionary:
+	gloss_missing.clear()
+	var before := _fingerprint(s)
+	s.start_interaction(wid, "", [s.player])
+	var seen := PackedStringArray()
+	for i in 80:
+		await _frames(2)
+		if s.staging:
+			continue
+		if not s.runner.is_active() or not (s.panel.is_open() or s.readable.visible):
+			await _frames(2)
+			if not s.runner.is_active() and not s.staging:
+				break
+			continue
+		var v: Dictionary = s.runner.view
+		var node := str(v.get("node", ""))
+		seen.append(node)
+		_check_gloss(s, v)
+		match str(v.get("kind")):
+			"line": s.panel.advanced.emit()
+			"view": s.readable.advanced.emit()
+			"choice":
+				var want := int(v["options"][0]["index"])
+				var p = picks.get(node)
+				if p is Array:
+					if not p.is_empty():
+						want = int(p.pop_front())
+				elif p != null:
+					want = int(p)
+				s.panel.chosen.emit(want)
+			_: break
+	await _frames(3)
+	var entered := Array(seen).any(func(k): return k.begins_with(fid + "#"))
+	return {"entered": entered, "same": _fingerprint(s) == before, "seen": seen, "missing": gloss_missing.duplicate()}
+
+
+## Batch 05 wiring (DB-005 TD section, HQ 7601326985): B13 d008 after the waking status in
+## w11, matching the quiet Guide parts the player has (both, one, the other, neither), with the
+## original readable optional; B14 d009 offered from w06 only after the first dream, never
+## before, effect-free on every route; B15 X01 d010 readable on its own inspectable beside the
+## sign (the sign still sets f03); X12 d011 on a revisit to P24 after delivery and ack, never on
+## the first ack; refusal paths stay. Every Spanish text shown offers English meaning (D-052).
+func test_b13_b16_wiring_optional_and_effect_free() -> String:
+	if not available:
+		return ""
+	var s := _spawn(true)
+	var reg: ContentRegistry = s.registry
+	for d in ["sl1.dlg.d008", "sl1.dlg.d009", "sl1.dlg.d010", "sl1.dlg.d011"]:
+		if not reg.dialogues.has(d):
+			s.queue_free()
+			print("  (skipped: %s not in this content checkout)" % d)
+			return ""
+	var msg := ""
+	var r: Dictionary
+	# B14 before the first dream: no offer.
+	for n in [1, 2, 3, 4]:
+		s.state.flags["sl1.flag.f%02d" % n] = true
+	s.travel("sl1.map.calle", "llegada")
+	s.state.update_quests()
+	await _frames(3)
+	if _stage(s) != "active:s05":
+		msg += "setup stage %s; " % _stage(s)
+	r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", {})
+	if r["entered"] or Array(r["seen"]).has("sl1.dlg.w06#ayuda") or not Array(r["seen"]).has("sl1.dlg.w06#bien") or not r["same"]:
+		msg += "before the first dream w06 must skip the offer and say the neutral farewell; "
+	# Offered at every post-dream stage and after completion.
+	for st in [{"status": "active", "stage": "s06"}, {"status": "active", "stage": "s09"}, {"status": "completed", "stage": "s10"}]:
+		s.state.quests["sl1.qst.q01"] = st
+		r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", {})
+		if not r["entered"] or not r["same"]:
+			msg += "q01 %s: d009 entered %s same %s; " % [st["stage"], r["entered"], r["same"]]
+	# After the first dream (s07, awake on the street): offered, effect-free, all routes end.
+	s.state.flags["sl1.flag.f05"] = true
+	s.state.quests["sl1.qst.q01"] = {"status": "active", "stage": "s07"}
+	var routes := [[0], [1, 0], [2, 1, 0], [3, 0]]
+	for route in routes:
+		var picks := {"sl1.dlg.d009#n02": route[0], "sl1.dlg.d009#n06": route.slice(1)}
+		r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", picks)
+		if not r["entered"] or not r["same"]:
+			msg += "d009 route %s entered %s same %s; " % [route, r["entered"], r["same"]]
+		if not Array(r["seen"]).any(func(k): return k == "sl1.dlg.w06#gracias"):
+			msg += "d009 route %s did not return to the thanks line; " % [route]
+		if not r["missing"].is_empty():
+			msg += "no English meaning at %s; " % r["missing"][0]
+	r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", {"sl1.dlg.w06#ayuda": 1})
+	if r["entered"]:
+		msg += "second w06 option entered d009; "
+	# X01: own inspectable beside the sign, readable plus line, no state change; sign still works.
+	var has_obj := false
+	for o in s.map_objects:
+		if str(s.object_of[o].get("id", "")) == "aviso_transporte":
+			has_obj = true
+	if not has_obj:
+		msg += "d010 inspectable missing on the street; "
+	r = await _visit(s, "sl1.dlg.d010", "sl1.dlg.d010", {})
+	if not r["same"] or r["seen"].size() < 2:
+		msg += "d010 changed state or showed %d views; " % r["seen"].size()
+	s.state.flags["sl1.flag.f03"] = false
+	await _visit(s, "sl1.dlg.w04", "", {})
+	if not _f(s, 3):
+		msg += "sign no longer sets f03; "
+	# B13: w11 status then d008, by Guide parts.
+	s.travel("sl1.map.casa", "cama")
+	await _frames(3)
+	for parts in [[], ["p02"], ["p03"], ["p02", "p03"]]:
+		s.state.guide.erase("sl1.fg.f01")
+		for p in parts:
+			s.state.apply([{"op": "unlock_guide", "entry": "sl1.fg.f01", "part": p, "quiet": true}])
+		var want: String = {0: "n05", 1: ("n03" if parts == ["p02"] else "n04"), 2: "n02"}[parts.size()]
+		for pick in [0, 1]:
+			s.state.flags["sl1.flag.f09"] = true
+			var before_guide := JSON.stringify(s.state.guide)
+			r = await _visit(s, "sl1.dlg.w11", "sl1.dlg.d008", {"sl1.dlg.d008#n06": pick})
+			if _f(s, 9):
+				msg += "w11 did not clear f09; "
+			if not r["entered"] or not Array(r["seen"]).has("sl1.dlg.d008#" + want):
+				msg += "d008 with parts %s missed %s; " % [parts, want]
+			if Array(r["seen"]).has("sl1.dlg.d008#n07") != (pick == 0):
+				msg += "d008 readable shown %s for pick %d; " % [Array(r["seen"]).has("sl1.dlg.d008#n07"), pick]
+			if JSON.stringify(s.state.guide) != before_guide:
+				msg += "d008 changed the Guide; "
+			if not r["missing"].is_empty():
+				msg += "no English meaning at %s; " % r["missing"][0]
+	# X12: first ack plays ack, revisit plays d011 (all options end, no state change).
+	s.travel("sl1.map.bosque", "llegada")
+	await _frames(3)
+	s.state.flags["sl1.flag.f07"] = false
+	s.state.flags["sl1.flag.f08"] = false
+	s.state.flags["sl1.flag.f05"] = true
+	r = await _visit(s, "sl1.dlg.w17", "sl1.dlg.d011", {})
+	if r["entered"] or not _f(s, 8):
+		msg += "first delivery chained d011 or missed the ack; "
+	for pick in [0, 1, 2]:
+		r = await _visit(s, "sl1.dlg.w17", "sl1.dlg.d011", {"sl1.dlg.d011#n02": pick})
+		if not r["entered"] or not r["same"]:
+			msg += "d011 option %d entered %s same %s; " % [pick, r["entered"], r["same"]]
+		if not r["missing"].is_empty():
+			msg += "no English meaning at %s; " % r["missing"][0]
+	# Refusal at w17 still commits nothing and never reaches d011.
+	s.state.flags["sl1.flag.f07"] = false
+	s.state.flags["sl1.flag.f08"] = false
+	r = await _visit(s, "sl1.dlg.w17", "sl1.dlg.d011", {"sl1.dlg.w17#pide": 1})
+	if r["entered"] or _f(s, 7):
+		msg += "w17 refusal committed or reached d011; "
+	print("  B13-B16: d009 %d routes, d008 4 evidence states x 2, d011 3 options" % routes.size())
+	s.queue_free()
+	return msg
