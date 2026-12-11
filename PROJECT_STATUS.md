@@ -40,7 +40,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
 | M-7 | Phone check of test APK (spoiler-free test village; shop "Elegir", compact keyboard fallback D-048, Tester English D-050) | Done | Passed 2026-12-10 on the Pixel 9 with APK 0.1.6 (main plus PR 51 branch): all 7 checks, no `[no EN]` markers | None |
-| M-8 | Merge content PR 31 (typed pilot) | Done | Merged 2026-12-10 with Batch 03 | None |
+| M-8 | Merge Batch 03 integration | Done | All merged by 2026-12-11: engine 51, 54; content 25, 28, 30 to 37. Main rechecked: strict 0/0, 13/13 checkpoints, Godot 205 passed, home map fully English | None |
 | M-9 | Merge engine PR 52 (tester English switch, D-050) | Done | Merged 2026-12-10; the switch rides in the next test APK | None |
 | M-10 | Art calibration round 3 (`docs/art-review.md`). Rounds 1 and 2 done 2026-12-10; round 2 (PixelLab villagers, engine PR 58) did not meet the trust bar (Spearman 0.50, needs 0.6) | P3 | More assets that show nothing sealed, good and bad, in `art/review/calibration/`; rate them in the sheet after Claude has | None |
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
