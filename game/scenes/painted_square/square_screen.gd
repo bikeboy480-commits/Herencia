@@ -1,53 +1,23 @@
 ## Painted square, screens 1 and 2 (painted-area standard, steps 2 and 3): the first painted
-## screens of the main village square, joined side by side, walkable on the phone by day and night. The ground is one painting made by
-## PixelLab over the approved layout sketch, held to the village palette. Feet stay inside a
-## free-form outline, a few pieces of the painting pass in front of people, villagers go about a
-## short round, and at night the windows, the shop front and the street lamp glow.
+## screens of the main village square, joined side by side, walkable on the phone by day and night.
+## The ground is one painting made by PixelLab over the approved layout sketch, held to the village
+## palette. Feet stay inside a free-form outline, a few pieces of the painting pass in front of
+## people, villagers go about a short round, and at night the windows, the shop front and the
+## street lamp glow.
 ##
-## A trial scene for Matt to judge the look and the Pixel 9 frame rate, not the content format:
-## painted maps move into the map schema once the joined-screen test passes (step 3). Screen 2
-## sits 656 px to the east: the two paintings share a 32 px strip, painted once and copied, and
-## the join was repainted with PixelLab inpaint so no seam shows. Built from
-## the painted gorge benchmark (branch prototype/benchmark-greybox), which stays unmerged.
+## Everything about the screens comes from content data (painted screens of SECTION, in
+## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
+## solids, lights, spawn and spots. Screen coordinates are local; each screen's origin places it in
+## the section. The villagers' trial rounds stay here until routines get their schema (T-34).
 extends Node2D
 
-const DIR := "res://assets/painted_square/"
-const SIZE := Vector2i(1344, 384)
-## Each painting, where it sits, its night glow and its overhead layer (wires, papel picado).
-const SCREENS := [["screen_01.png", 0, "night_glow.png", "overhead_wires.png"],
-	["screen_02.png", 656, "s2_night_glow.png", "s2_overhead.png"]]
+const SECTION := "vgb.section.square"
 const PLAYER_SPRITE := "coreart.spr.protagonist"
-## Where feet may go: the sidewalk right up to the house fronts, the side walk past the orange
-## shop, and the cobbles, minus the two stalls. The west sidewalk runs a little under the roof
-## of the house below it, so feet tuck behind that roof (front_roof, base 272).
-## Screen 2: the sidewalk below the church forecourt and the turquoise house, and its cobbles.
-## Feet may be in either outline; they overlap across the join.
-const GROUND := [
-	[[4, 182], [186, 182], [188, 199], [366, 199], [368, 203], [640, 205], [684, 207],
-		[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 266], [4, 266]],
-	[[656, 207], [692, 207], [716, 212], [756, 226], [806, 234], [1340, 238], [1340, 380], [656, 380]],
-]
-## Things on the ground that feet cannot stand in: pots and planters, pole and lamp bases, and the
-## shopkeeper's spot between her crates and the sidewalk (first, so tests can find it).
-const SOLID := [Rect2(270, 190, 24, 18), Rect2(0, 176, 64, 36), Rect2(134, 176, 52, 37), Rect2(370, 190, 34, 14), Rect2(406, 196, 56, 28),
-	Rect2(640, 196, 30, 16), Rect2(272, 368, 14, 14), Rect2(106, 240, 12, 12), Rect2(674, 200, 14, 12),
-	Rect2(656, 232, 46, 30), Rect2(822, 240, 12, 12), Rect2(1140, 240, 12, 12), Rect2(1244, 266, 52, 22), Rect2(1203, 372, 14, 12)]
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
 ## Day, dusk, night and dawn, in seconds. One loop is under two minutes so both are easy to see.
 const PHASES := [["day", 35.0], ["dusk", 15.0], ["night", 45.0], ["dawn", 15.0]]
 const NIGHT := Color("#3c4374")
-## Pieces cut from the paintings that stand on the ground and sort with people: file, y of the
-## base, x of the painting.
-## Wires and papel picado hang overhead and are always drawn over people (overhead_wires.png).
-const FRONT := [["front_pole.png", 376.0, 0], ["front_pole_w.png", 248.0, 0], ["front_lamp.png", 210.0, 0],
-	["front_stalls.png", 384.0, 0], ["front_roof.png", 272.0, 0], ["s2_front_posts.png", 251.0, 656],
-	["s2_front_bench.png", 288.0, 656], ["s2_front_rod.png", 384.0, 656]]
-## Warm lights at night: position, radius in px, strength.
-const LIGHTS := [[Vector2(682, 132), 150.0, 1.1], [Vector2(282, 168), 190.0, 0.9], [Vector2(136, 372), 170.0, 0.8],
-	[Vector2(588, 132), 90.0, 0.5], [Vector2(32, 132), 90.0, 0.5], [Vector2(865, 92), 160.0, 1.0],
-	[Vector2(1097, 92), 160.0, 1.0], [Vector2(828, 198), 70.0, 0.6], [Vector2(1300, 200), 150.0, 0.8],
-	[Vector2(733, 120), 90.0, 0.6]]
 ## Villagers on their rounds: sprite, tint, speed, then stops [x, y, seconds there].
 const ROUNDS := [
 	["pdp.spr.vendedora", Color.WHITE, 0.0, [[282, 204, 999.0]]],
@@ -61,7 +31,13 @@ const ROUNDS := [
 	["pdp.spr.muchacho", Color("#ffd0d0"), 48.0, [[700, 260, 1.0], [1320, 260, 0.0], [1300, 370, 2.0], [720, 360, 0.0]]],
 ]
 
+## Built from the screen data, in section coordinates.
 var outlines: Array[PackedVector2Array] = []
+var solids: Array[Rect2] = []
+var size := Vector2i.ZERO
+var start := Vector2.ZERO
+var screens: Array = []
+var registry: ContentRegistry
 var player: PlayerController
 var camera: PixelCamera2D
 var touch: TouchControls
@@ -81,29 +57,28 @@ var _frame_times: Array[float] = []
 
 func _ready() -> void:
 	PlayerController.ensure_input_actions()
-	for g in GROUND:
-		var poly := PackedVector2Array()
-		for p in g:
-			poly.append(Vector2(p[0], p[1]))
-		outlines.append(poly)
+	registry = ContentRegistry.new()
+	registry.load_roots(ContentRegistry.default_roots())
+	screens = registry.section_screens(SECTION)
+	_read_screens()
 	_tint = CanvasModulate.new()
 	add_child(_tint)
-	for sc in SCREENS:
-		_sprite(load(DIR + sc[0]), 0, self).position.x = sc[1]
-	var registry := ContentRegistry.new()
-	registry.load_roots(ContentRegistry.default_roots())
+	for sc in screens:
+		_layer(sc, "image", 0, self)
 	actors = Node2D.new()
 	actors.y_sort_enabled = true
 	actors.z_index = 5
 	add_child(actors)
-	for f in FRONT:
-		var s := _sprite(load(DIR + f[0]), 0, actors)
-		s.position = Vector2(f[2], f[1])
-		s.offset.y = -f[1]
-	for sc in SCREENS:
-		_sprite(load(DIR + sc[3]), 20, self).position.x = sc[1]
+	for sc in screens:
+		for c in sc.get("cutouts", []):
+			var piece := _sprite(registry.pack_texture(sc["_pack"], str(c["image"])), 0, actors)
+			var base := float(c["base_y"])
+			piece.position = _origin(sc) + Vector2(0, base)
+			piece.offset.y = -base
+	for sc in screens:
+		_layer(sc, "overhead", 20, self)
 	var movement := Tuning.load_section("movement")
-	player = _person(registry, PLAYER_SPRITE, Vector2(330, 222), Color.WHITE)
+	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
 	player.setup(player.sprite_def, movement)
 	player.facing = "down"
 	for r in ROUNDS:
@@ -112,7 +87,7 @@ func _ready() -> void:
 	_night()
 	camera = PixelCamera2D.new()
 	camera.target = player
-	camera.bounds = Rect2i(Vector2i.ZERO, SIZE)
+	camera.bounds = Rect2i(Vector2i.ZERO, size)
 	camera.process_priority = 10
 	add_child(camera)
 	camera.make_current()
@@ -131,6 +106,41 @@ func _ready() -> void:
 	readout.add_theme_constant_override("outline_size", 3)
 	readout.position = Vector2(6, 4)
 	ui.add_child(readout)
+
+
+static func _origin(sc: Dictionary) -> Vector2:
+	return Vector2(sc["origin"][0], sc["origin"][1])
+
+
+## Walk outline, solids, size and start, in section coordinates. Someone standing on a solid spot
+## takes the room of a person (24 x 14), as the validator counts it.
+func _read_screens() -> void:
+	for sc in screens:
+		var o := _origin(sc)
+		for g in sc["ground"]:
+			var poly := PackedVector2Array()
+			for p in g:
+				poly.append(o + Vector2(p[0], p[1]))
+			outlines.append(poly)
+		for r in sc.get("solids", []):
+			solids.append(Rect2(o.x + r["x"], o.y + r["y"], r["w"], r["h"]))
+		for sp in sc.get("spots", []):
+			if sp.get("solid", false):
+				solids.append(Rect2(o.x + sp["at"][0] - 12, o.y + sp["at"][1] - 7, 24, 14))
+		var end := Vector2i(o) + Vector2i(sc["size"][0], sc["size"][1])
+		size = Vector2i(maxi(size.x, end.x), maxi(size.y, end.y))
+	for sc in screens:
+		if not sc.get("spawns", []).is_empty():
+			start = _origin(sc) + Vector2(sc["spawns"][0]["at"][0], sc["spawns"][0]["at"][1])
+			break
+
+
+func _layer(sc: Dictionary, key: String, z: int, parent: Node) -> Sprite2D:
+	if not sc.has(key):
+		return null
+	var s := _sprite(registry.pack_texture(sc["_pack"], str(sc[key])), z, parent)
+	s.position = _origin(sc)
+	return s
 
 
 func _sprite(tex: Texture2D, z: int, parent: Node) -> Sprite2D:
@@ -170,12 +180,13 @@ func _person(registry: ContentRegistry, sprite: String, at: Vector2, tint: Color
 func _night() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	for sc in SCREENS:
-		var g := _sprite(load(DIR + sc[2]), 1, self)
-		g.position.x = sc[1]
+	for sc in screens:
+		var g := _layer(sc, "night_glow", 1, self)
+		if g == null:
+			continue
 		g.material = add
 		_glows.append(g)
-	_glow = _glows[0]
+	_glow = _glows[0] if not _glows.is_empty() else null
 	var tex := GradientTexture2D.new()
 	tex.width = 256
 	tex.height = 256
@@ -185,15 +196,16 @@ func _night() -> void:
 	tex.gradient = Gradient.new()
 	tex.gradient.set_color(0, Color(1, 1, 1, 1))
 	tex.gradient.set_color(1, Color(0, 0, 0, 1))
-	for l in LIGHTS:
-		var light := PointLight2D.new()
-		light.texture = tex
-		light.texture_scale = float(l[1]) / 128.0
-		light.color = Color("#ffb84a")
-		light.position = l[0]
-		light.set_meta("strength", l[2])
-		add_child(light)
-		_lights.append(light)
+	for sc in screens:
+		for l in sc.get("lights", []):
+			var light := PointLight2D.new()
+			light.texture = tex
+			light.texture_scale = float(l["radius"]) / 128.0
+			light.color = Color("#ffb84a")
+			light.position = _origin(sc) + Vector2(l["at"][0], l["at"][1])
+			light.set_meta("strength", float(l.get("strength", 1.0)))
+			add_child(light)
+			_lights.append(light)
 
 
 func _process(delta: float) -> void:
@@ -283,7 +295,7 @@ func on_ground(p: Vector2) -> bool:
 func keep_out(p: Vector2) -> Vector2:
 	if not on_ground(p):
 		p = nearest_ground(p)
-	for r: Rect2 in SOLID:
+	for r: Rect2 in solids:
 		if r.has_point(p):
 			var left := p.x - r.position.x
 			var right := r.end.x - p.x

@@ -1,6 +1,6 @@
 ## Loads content packs for the runtime: manifests and every document kind the dialogue
 ## runtime needs (state, characters, dialogue, lexicon, quests, field_guide, encounters,
-## strings, match_tests, sprites, tilesets). The Python validator is the authority on content
+## strings, match_tests, sprites, tilesets, maps, painted screens). The Python validator is the authority on content
 ## correctness; this loader only reports what it cannot use (bad JSON, duplicate IDs).
 ##
 ## Roots are folders that contain one folder per pack (each with manifest.json).
@@ -28,6 +28,7 @@ const KIND_LISTS := {
 	"encounters": ["encounters"],
 	"match_tests": ["cases"],
 	"maps": ["maps"],
+	"painted": ["screens"],
 }
 
 ## pack id -> {manifest: Dictionary, dir: String}
@@ -43,6 +44,9 @@ var quests: Dictionary = {}
 var guide_entries: Dictionary = {}
 var encounters: Dictionary = {}
 var maps: Dictionary = {}
+## Painted screens (docs/painted-area-standard.md), by id. Image paths are pack-relative:
+## load them with pack_texture().
+var painted_screens: Dictionary = {}
 ## Arrays of minimal pair form lists, e.g. [["si", "sí"]].
 var minimal_pairs: Array = []
 ## Match test documents: [{pack, file, cases}].
@@ -148,6 +152,8 @@ func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
 			_add_all(pid, doc.get("encounters", []), encounters)
 		"maps":
 			_add_all(pid, doc.get("maps", []), maps)
+		"painted":
+			_add_all(pid, doc.get("screens", []), painted_screens)
 		"match_tests":
 			match_tests.append({"pack": pid, "file": file, "cases": doc.get("cases", [])})
 
@@ -276,6 +282,27 @@ func get_tileset(tileset_id: String) -> PackTileset:
 func get_sprite_or_placeholder(sprite_id: String) -> SpriteDef:
 	var s := get_sprite(sprite_id)
 	return s if s != null else SpriteDef.placeholder(sprite_id)
+
+
+## The painted screens of one section, in id order.
+func section_screens(section_id: String) -> Array:
+	var ids := painted_screens.keys()
+	ids.sort()
+	var out := []
+	for id in ids:
+		if str(painted_screens[id].get("section", "")) == section_id:
+			out.append(painted_screens[id])
+	return out
+
+
+## An image from a pack, by pack-relative path. Null if it cannot be read.
+func pack_texture(pack_id: String, rel: String) -> Texture2D:
+	if not packs.has(pack_id) or rel == "":
+		return null
+	var tex := _load_texture(str(packs[pack_id]["dir"]).path_join(rel))
+	if tex == null:
+		errors.append("E_IMAGE_LOAD %s" % rel.get_file())
+	return tex
 
 
 func summary() -> String:

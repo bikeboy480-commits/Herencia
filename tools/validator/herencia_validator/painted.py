@@ -1,0 +1,496 @@
+"""World plan and painted screen checks (docs/world-planning-workflow.md, docs/painted-area-standard.md).
+
+Reports carry codes, IDs, counts and pixel coordinates only, never content text or colors.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from .model import Id, Local, pointer
+
+PLAN_GROUPS = (("areas", "area"), ("routes", "route"), ("palettes", "palette"), ("sections", "section"),
+               ("joins", "join"))
+LOCKED_GROUPS = ("shadow", "stone", "ground", "structure")
+MAX_PALETTE = 64
+MAX_LIGHTS = 8
+JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines may disagree
+SPOT_REACH = 20         # a solid spot counts as reachable if open ground this close to it is
+GRID = 2                # reachability grid, pixels per cell
+DONE = ("data", "approved")
+PAINTED_UP = ("painted", "data", "approved")
+ANY_TYPE = ("character", "dialogue", "encounter", "quest", "guide_entry", "region", "location", "inhabitant",
+            "specimen", "discovery", "stage", "competency", "checkpoint", "flag", "unit", "intent")
+
+
+def _rect(r):
+    return (r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])
+
+
+class PaintedChecker:
+    def __init__(self, validator):
+        self.v = validator
+        self.screens: list[tuple] = []   # (screen dict, ctx, ptr)
+        self.sections: list[tuple] = []
+        self.areas: list[tuple] = []
+        self.routes: list[tuple] = []
+        self.palettes: list[tuple] = []
+        self.joins: list[tuple] = []
+        self.play_order: list[tuple] = []
+        self._masks: dict[str, np.ndarray] = {}
+        # Builds drop planning folders (tools/build_content.py), so screen -> section links and
+        # palettes are only checked when a world plan is loaded.
+        self.plan_loaded = False
+        self.slots: dict[str, dict] = {}   # planned screen slots by id
+
+    # ------------------------------------------------------------------ walking (refs only)
+    def walk_plan(self, ctx_for, d):
+        v = self.v
+        self.plan_loaded = True
+        for i, a in enumerate(d.get("areas", [])):
+            ctx, p = ctx_for(a["id"]), pointer("areas", i)
+            self.areas.append((a, ctx, p))
+            for key, types in (("region", ("region",)), ("location", ("location",)), ("palette", ("palette",))):
+                if key in a:
+                    v.ref(types, a[key], ctx, f"{p}/{key}")
+        for i, r in enumerate(d.get("routes", [])):
+            ctx, p = ctx_for(r["id"]), pointer("routes", i)
+            self.routes.append((r, ctx, p))
+            v.ref(("area",), r["from"], ctx, p + "/from")
+            v.ref(("area",), r["to"], ctx, p + "/to")
+            if r["from"] == r["to"]:
+                v.err("E_PLAN_ROUTE", ctx, p + "/to", "route leads back to the area it starts in")
+        for j, aid in enumerate(d.get("play_order", [])):
+            ctx = ctx_for(None)
+            self.play_order.append((aid, ctx, pointer("play_order", j)))
+            v.ref(("area",), aid, ctx, pointer("play_order", j))
+        for i, pal in enumerate(d.get("palettes", [])):
+            ctx, p = ctx_for(pal["id"]), pointer("palettes", i)
+            self.palettes.append((pal, ctx, p))
+            if "base" in pal:
+                v.ref(("palette",), pal["base"], ctx, p + "/base")
+        for i, s in enumerate(d.get("sections", [])):
+            ctx, p = ctx_for(s["id"]), pointer("sections", i)
+            self.sections.append((s, ctx, p))
+            v.ref(("area",), s["area"], ctx, p + "/area")
+            if "palette" in s:
+                v.ref(("palette",), s["palette"], ctx, p + "/palette")
+            for j, link in enumerate(s.get("links", [])):
+                v.ref(("section",), link, ctx, f"{p}/links/{j}")
+            seen = set()
+            for j, lm in enumerate(s.get("landmarks", [])):
+                if lm["id"] in seen:
+                    v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/landmarks/{j}/id", "landmark {loc} is defined twice",
+                          loc=Local(lm["id"]))
+                seen.add(lm["id"])
+                for k, sec in enumerate(lm["visible_from"]):
+                    v.ref(("section",), sec, ctx, f"{p}/landmarks/{j}/visible_from/{k}")
+            for j, slot in enumerate(s.get("screens", [])):
+                if slot["id"] in self.slots:
+                    v.err("E_PLAN_SCREEN", ctx, f"{p}/screens/{j}/id", "screen slot {id} is planned twice",
+                          id=Id(slot["id"]))
+                else:
+                    self.slots[slot["id"]] = {"id": slot["id"], "section": s["id"], "origin": slot["origin"],
+                                              "size": slot.get("size", [688, 384])}
+            for j, need in enumerate(s.get("needs", [])):
+                v.ref(ANY_TYPE, need["ref"], ctx, f"{p}/needs/{j}/ref")
+        for i, jn in enumerate(d.get("joins", [])):
+            ctx, p = ctx_for(jn["id"]), pointer("joins", i)
+            self.joins.append((jn, ctx, p))
+            if jn["a"] == jn["b"]:
+                v.err("E_JOIN_GEOMETRY", ctx, p + "/b", "a screen cannot join itself")
+
+    def walk_painted(self, ctx_for, d):
+        v = self.v
+        for i, s in enumerate(d["screens"]):
+            ctx, p = ctx_for(s["id"]), pointer("screens", i)
+            self.screens.append((s, ctx, p))
+            if "palette" in s:
+                v.ref(("palette",), s["palette"], ctx, p + "/palette")
+            for rel, rp in self._layers(s, p):
+                v.asset(rel, ctx, rp)
+            seen = set()
+            for group in ("spawns", "spots", "exits"):
+                for j, it in enumerate(s.get(group, [])):
+                    if it["id"] in seen:
+                        v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/{group}/{j}/id", "{loc} is defined twice in this screen",
+                              loc=Local(it["id"]))
+                    seen.add(it["id"])
+            for j, sp in enumerate(s.get("spots", [])):
+                if "placement" in sp:
+                    v.ref(ANY_TYPE, sp["placement"], ctx, f"{p}/spots/{j}/placement")
+            for j, e in enumerate(s.get("exits", [])):
+                v.ref(("screen", "map"), e["to"], ctx, f"{p}/exits/{j}/to")
+
+    @staticmethod
+    def _layers(s, p):
+        out = [(s["image"], p + "/image")]
+        for key in ("overhead", "night_glow"):
+            if key in s:
+                out.append((s[key], f"{p}/{key}"))
+        for j, c in enumerate(s.get("cutouts", [])):
+            out.append((c["image"], f"{p}/cutouts/{j}/image"))
+        return out
+
+    # ------------------------------------------------------------------ checks after refs resolve
+    def check(self):
+        if self.plan_loaded:
+            for s, ctx, p in self.screens:
+                target = self.v.defs.get(s["section"])
+                if target is None:
+                    self.v.err("E_REF_MISSING", ctx, p + "/section", "{id} is not defined", id=Id(s["section"]))
+                elif target.type != "section":
+                    self.v.err("E_REF_TYPE", ctx, p + "/section", "{id} is a {actual}, expected {expected}",
+                               id=Id(s["section"]), actual=target.type, expected="section")
+                self.v.used_ids.add(s["section"])
+        for s, ctx, p in self.screens:
+            slot = self.slots.get(s["id"])
+            if slot is not None and (slot["section"] != s["section"] or list(slot["origin"]) != list(s["origin"])
+                                     or list(slot["size"]) != list(s["size"])):
+                self.v.err("E_PLAN_SCREEN", ctx, p, "screen differs from its planned slot (section, origin or size)")
+        self._check_palettes()
+        self._check_areas()
+        self._check_sections()
+        by_section = defaultdict(list)
+        for s, ctx, p in self.screens:
+            self._check_screen(s, ctx, p)
+            by_section[s["section"]].append((s, ctx, p))
+        for sec, items in by_section.items():
+            self._check_reach(sec, items)
+        self._check_placements(by_section)
+        self._check_joins()
+
+    def _def(self, ident, typ):
+        d = self.v.defs.get(ident)
+        return d.data if d is not None and d.type == typ else None
+
+    def _palette_colors(self, pal):
+        cols = [c.lower() for r in pal.get("ramps", []) for c in r.get("colors", [])]
+        return cols
+
+    def _check_palettes(self):
+        v = self.v
+        for pal, ctx, p in self.palettes:
+            cols = self._palette_colors(pal)
+            if len(set(cols)) != len(cols):
+                v.err("E_PALETTE_DUPLICATE", ctx, p + "/ramps", "{n} colors appear more than once",
+                      n=len(cols) - len(set(cols)))
+            if len(set(cols)) > MAX_PALETTE:
+                v.err("E_PALETTE_SIZE", ctx, p + "/ramps", "palette has {n} colors, at most {m}",
+                      n=len(set(cols)), m=MAX_PALETTE)
+            base = self._def(pal.get("base", ""), "palette")
+            if base is None:
+                continue
+            if base.get("base"):
+                v.warn("W_PALETTE_BASE", ctx, p + "/base", "base palette {id} is itself a section palette",
+                       id=Id(pal["base"]))
+            for g in LOCKED_GROUPS:
+                mine = sorted(c.lower() for r in pal["ramps"] if r["group"] == g for c in r["colors"])
+                theirs = sorted(c.lower() for r in base.get("ramps", []) if r.get("group") == g
+                                for c in r.get("colors", []))
+                if mine != theirs:
+                    v.err("E_PALETTE_LOCKED", ctx, p + "/ramps",
+                          "{g} ramps must match base palette {id} exactly", g=g, id=Id(pal["base"]))
+
+    def _check_areas(self):
+        v = self.v
+        if not self.areas:
+            return
+        edges = defaultdict(set)
+        for r, ctx, p in self.routes:
+            edges[r["from"]].add(r["to"])
+            if r.get("two_way", True):
+                edges[r["to"]].add(r["from"])
+        ordered = [aid for aid, _, _ in self.play_order]
+        if not ordered:
+            return
+        for a, ctx, p in self.areas:
+            if a["id"] not in ordered:
+                v.warn("W_PLAN_ORDER", ctx, p, "area is not in the play order")
+        seen, stack = set(), [ordered[0]]
+        while stack:
+            cur = stack.pop()
+            if cur not in seen:
+                seen.add(cur)
+                stack.extend(edges.get(cur, ()))
+        for a, ctx, p in self.areas:
+            if a["id"] not in seen:
+                v.warn("W_PLAN_AREA_UNREACHABLE", ctx, p, "no route reaches this area from the first area")
+
+    def _check_sections(self):
+        v = self.v
+        area_of = {s["id"]: s["area"] for s, _, _ in self.sections}
+        per_area = defaultdict(int)
+        linked = defaultdict(set)
+        for s, ctx, p in self.sections:
+            per_area[s["area"]] += 1
+            for j, link in enumerate(s.get("links", [])):
+                linked[s["id"]].add(link)
+                linked[link].add(s["id"])
+                if link in area_of and area_of[link] != s["area"]:
+                    v.warn("W_PLAN_LINK_AREA", ctx, f"{p}/links/{j}",
+                           "section {id} is in another area; use a route between areas", id=Id(link))
+        screened = {s["section"] for s, _, _ in self.screens}
+        for s, ctx, p in self.sections:
+            if per_area[s["area"]] > 1 and not linked[s["id"]]:
+                v.warn("W_PLAN_SECTION_ISOLATED", ctx, p, "section has no links to the rest of its area")
+            if s["status"] in PAINTED_UP and s["id"] not in screened:
+                v.warn("W_PLAN_NO_SCREENS", ctx, p + "/status", "section is {st} but has no painted screens",
+                       st=s["status"])
+            if "palette" not in s and not (self._def(s["area"], "area") or {}).get("palette"):
+                v.warn("W_PLAN_NO_PALETTE", ctx, p, "neither the section nor its area names a palette")
+
+    def _screen_palette(self, s):
+        pid = s.get("palette")
+        if not pid:
+            sec = self._def(s["section"], "section") or {}
+            pid = sec.get("palette") or (self._def(sec.get("area", ""), "area") or {}).get("palette")
+        pal = self._def(pid or "", "palette")
+        if pal is None:
+            return None
+        return {tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in self._palette_colors(pal)}
+
+    def _check_screen(self, s, ctx, p):
+        v = self.v
+        w, h = s["size"]
+        palette = self._screen_palette(s)
+        if palette is None and self.plan_loaded:
+            v.warn("W_PAINTED_NO_PALETTE", ctx, p, "no palette found for this screen; colors not checked")
+        for rel, rp in self._layers(s, p):
+            img = v.art.image(ctx.pack, rel)
+            if img is None:
+                continue  # missing or unreadable, reported by asset checks
+            if img.size != (w, h):
+                v.err("E_PAINTED_SIZE", ctx, rp, "layer is {iw}x{ih}, screen is {w}x{h}",
+                      iw=img.size[0], ih=img.size[1], w=w, h=h)
+                continue
+            alpha = img.getchannel("A").histogram()
+            if rp.endswith("/image"):
+                if rp == p + "/image" and sum(alpha[:255]):
+                    v.err("E_PAINTED_ALPHA", ctx, rp, "{n} pixels of the ground painting are not opaque",
+                          n=sum(alpha[:255]))
+                elif rp != p + "/image" and sum(alpha[1:255]):
+                    v.err("E_PAINTED_ALPHA", ctx, rp, "{n} pixels are partly transparent; alpha must be 0 or 255",
+                          n=sum(alpha[1:255]))
+            elif rp.endswith("/overhead") and sum(alpha[1:255]):
+                v.err("E_PAINTED_ALPHA", ctx, rp, "{n} pixels are partly transparent; alpha must be 0 or 255",
+                      n=sum(alpha[1:255]))
+            if palette is not None and not rp.endswith("/night_glow"):
+                colors = img.getcolors(maxcolors=w * h) or []
+                off = {c[:3] for _, c in colors if c[3] > 0} - palette
+                if off:
+                    n = sum(cnt for cnt, c in colors if c[3] > 0 and c[:3] in off)
+                    v.err("E_PAINTED_PALETTE", ctx, rp, "{k} colors ({n} pixels) are outside the palette",
+                          k=len(off), n=n)
+
+        def inside(pt):
+            return 0 <= pt[0] <= w and 0 <= pt[1] <= h
+
+        for j, poly in enumerate(s["ground"]):
+            for k, pt in enumerate(poly):
+                if not inside(pt):
+                    v.err("E_PAINTED_BOUNDS", ctx, f"{p}/ground/{j}/{k}", "point is outside the screen")
+        for group, key in (("spawns", "at"), ("spots", "at"), ("lights", "at")):
+            for j, it in enumerate(s.get(group, [])):
+                if not inside(it[key]):
+                    v.err("E_PAINTED_BOUNDS", ctx, f"{p}/{group}/{j}/{key}", "point is outside the screen")
+        for j, c in enumerate(s.get("cutouts", [])):
+            if c["base_y"] > h:
+                v.err("E_PAINTED_BOUNDS", ctx, f"{p}/cutouts/{j}/base_y", "base line is below the screen")
+        if len(s.get("lights", [])) > MAX_LIGHTS:
+            v.warn("W_PAINTED_LIGHTS", ctx, p + "/lights", "{n} lights, the phone budget is {m} per screen",
+                   n=len(s["lights"]), m=MAX_LIGHTS)
+        walk = self.walk_mask(s)
+        for j, sp in enumerate(s.get("spawns", [])):
+            if not self._open(walk, sp["at"]):
+                v.err("E_PAINTED_BLOCKED", ctx, f"{p}/spawns/{j}/at", "spawn is not on open ground")
+        for j, sp in enumerate(s.get("spots", [])):
+            if not sp.get("solid") and not self._open(walk, sp["at"]):
+                v.err("E_PAINTED_BLOCKED", ctx, f"{p}/spots/{j}/at", "spot is not on open ground")
+        for j, e in enumerate(s.get("exits", [])):
+            x0, y0, x1, y1 = _rect(e["rect"])
+            if not walk[max(0, y0):max(0, y1), max(0, x0):max(0, x1)].any():
+                v.err("E_PAINTED_BLOCKED", ctx, f"{p}/exits/{j}/rect", "no open ground inside the exit")
+            target = self.v.defs.get(e["to"])
+            if target is not None and target.type == "screen":
+                if e["spawn"] not in {x["id"] for x in target.data.get("spawns", [])}:
+                    v.err("E_LOCAL_MISSING", ctx, f"{p}/exits/{j}/spawn", "spawn {loc} is not defined in {id}",
+                          loc=Local(e["spawn"]), id=Id(e["to"]))
+            elif target is not None and target.type == "map":
+                self.v.local("map_spawn", e["to"], e["spawn"], ctx, f"{p}/exits/{j}/spawn")
+
+    @staticmethod
+    def _open(mask, pt):
+        x, y = int(pt[0]), int(pt[1])
+        return 0 <= y < mask.shape[0] and 0 <= x < mask.shape[1] and bool(mask[y, x])
+
+    def ground_mask(self, s):
+        w, h = s["size"]
+        img = Image.new("1", (w, h), 0)
+        draw = ImageDraw.Draw(img)
+        for poly in s["ground"]:
+            draw.polygon([tuple(pt) for pt in poly], fill=1)
+        return np.array(img, dtype=bool)
+
+    def walk_mask(self, s):
+        """Open ground: inside the walk outline, outside solids and solid spots. Screen-local pixels."""
+        if s["id"] in self._masks:
+            return self._masks[s["id"]]
+        m = self.ground_mask(s)
+        for r in s.get("solids", []):
+            x0, y0, x1, y1 = _rect(r)
+            m[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = False
+        for sp in s.get("spots", []):
+            if sp.get("solid"):
+                x, y = sp["at"]
+                m[max(0, y - 7):max(0, y + 7), max(0, x - 12):max(0, x + 12)] = False
+        self._masks[s["id"]] = m
+        return m
+
+    # ------------------------------------------------------------------ section reachability
+    def _check_reach(self, section, items):
+        v = self.v
+        x0 = min(s["origin"][0] for s, _, _ in items)
+        y0 = min(s["origin"][1] for s, _, _ in items)
+        x1 = max(s["origin"][0] + s["size"][0] for s, _, _ in items)
+        y1 = max(s["origin"][1] + s["size"][1] for s, _, _ in items)
+        full = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+        for s, _, _ in items:
+            ox, oy = s["origin"][0] - x0, s["origin"][1] - y0
+            m = self.walk_mask(s)
+            full[oy:oy + m.shape[0], ox:ox + m.shape[1]] |= m
+        gh, gw = full.shape[0] // GRID, full.shape[1] // GRID
+        grid = full[:gh * GRID, :gw * GRID].reshape(gh, GRID, gw, GRID).any(axis=(1, 3))
+
+        def cell(s, pt):
+            return (int(pt[1] + s["origin"][1] - y0) // GRID, int(pt[0] + s["origin"][0] - x0) // GRID)
+
+        starts = [(s, sp) for s, _, _ in items for sp in s.get("spawns", [])]
+        if not starts:
+            s, ctx, p = items[0]
+            v.warn("W_PAINTED_NO_SPAWN", ctx, p, "section has no spawn, so reachability is not checked")
+            return
+        s0, sp0 = starts[0]
+        r, c = cell(s0, sp0["at"])
+        if not (0 <= r < gh and 0 <= c < gw and grid[r, c]):
+            return  # blocked spawn already reported
+        reach = np.zeros_like(grid)
+        reach[r, c] = True
+        while True:
+            grown = reach.copy()
+            grown[1:, :] |= reach[:-1, :]
+            grown[:-1, :] |= reach[1:, :]
+            grown[:, 1:] |= reach[:, :-1]
+            grown[:, :-1] |= reach[:, 1:]
+            grown &= grid
+            if (grown == reach).all():
+                break
+            reach = grown
+
+        def reached(s, pt, radius=0):
+            rr, cc = cell(s, pt)
+            k = radius // GRID
+            win = reach[max(0, rr - k):rr + k + 1, max(0, cc - k):cc + k + 1]
+            return bool(win.any())
+
+        for s, ctx, p in items:
+            for j, sp in enumerate(s.get("spawns", [])):
+                if self._open(self.walk_mask(s), sp["at"]) and not reached(s, sp["at"]):
+                    v.err("E_PAINTED_UNREACHABLE", ctx, f"{p}/spawns/{j}", "spawn {loc} cannot be reached",
+                          loc=Local(sp["id"]))
+            for j, sp in enumerate(s.get("spots", [])):
+                if not reached(s, sp["at"], SPOT_REACH if sp.get("solid") else 0):
+                    v.err("E_PAINTED_UNREACHABLE", ctx, f"{p}/spots/{j}", "spot {loc} cannot be reached",
+                          loc=Local(sp["id"]))
+            for j, e in enumerate(s.get("exits", [])):
+                rx0, ry0, rx1, ry1 = _rect(e["rect"])
+                (r0, c0), (r1, c1) = cell(s, (rx0, ry0)), cell(s, (rx1, ry1))
+                if not reach[max(0, r0):r1 + 1, max(0, c0):c1 + 1].any():
+                    v.err("E_PAINTED_UNREACHABLE", ctx, f"{p}/exits/{j}", "exit {loc} cannot be reached",
+                          loc=Local(e["id"]))
+
+    # ------------------------------------------------------------------ plan placements
+    def _check_placements(self, by_section):
+        v = self.v
+        for s, ctx, p in self.sections:
+            spots = {sp.get("placement") for sc, _, _ in by_section.get(s["id"], []) for sp in sc.get("spots", [])}
+            planned = {n["ref"] for n in s.get("needs", [])}
+            if s["status"] in DONE:
+                for j, n in enumerate(s.get("needs", [])):
+                    if n.get("placed", True) and n["ref"] not in spots:
+                        v.err("E_PLAN_UNPLACED", ctx, f"{p}/needs/{j}", "{id} has no spot in this section",
+                              id=Id(n["ref"]))
+            for sc, sctx, sp_ in by_section.get(s["id"], []):
+                for j, spot in enumerate(sc.get("spots", [])):
+                    if "placement" in spot and spot["placement"] not in planned:
+                        v.warn("W_PAINTED_UNPLANNED", sctx, f"{sp_}/spots/{j}/placement",
+                               "{id} is not a need of this section", id=Id(spot["placement"]))
+
+    # ------------------------------------------------------------------ joins
+    def _edge_profile(self, s, edge, overlap, mask=None):
+        """Walkable pixels along the middle line of the shared strip of screen s on the given edge."""
+        m = self.ground_mask(s) if mask is None else mask
+        w, h = s["size"]
+        half = overlap // 2
+        if edge == "east":
+            return m[:, min(w - 1, w - overlap + half)]
+        if edge == "west":
+            return m[:, min(w - 1, half)]
+        if edge == "south":
+            return m[min(h - 1, h - overlap + half), :]
+        return m[min(h - 1, half), :]
+
+    def _check_joins(self):
+        v = self.v
+        opposite = {"east": "west", "west": "east", "north": "south", "south": "north"}
+        for jn, ctx, p in self.joins:
+            ends = []
+            for key in ("a", "b"):
+                painted = self._def(jn[key], "screen")
+                ends.append(painted or self.slots.get(jn[key]))
+                if ends[-1] is None:
+                    v.err("E_REF_MISSING", ctx, f"{p}/{key}", "{id} is neither a painted screen nor a planned slot",
+                          id=Id(jn[key]))
+                elif painted is not None:
+                    v.used_ids.add(jn[key])
+            a, b = ends
+            if a is None or b is None:
+                continue
+            ov = jn.get("overlap", 32)
+            edge = jn["edge"]
+            aw, ah = a["size"]
+            bw, bh = b["size"]
+            if a["section"] == b["section"]:
+                ax, ay = a["origin"]
+                want = {"east": (ax + aw - ov, ay), "west": (ax - bw + ov, ay),
+                        "south": (ax, ay + ah - ov), "north": (ax, ay - bh + ov)}[edge]
+                if tuple(b["origin"]) != want:
+                    v.err("E_JOIN_GEOMETRY", ctx, p, "{b} sits at {got}, the join puts it at {want}",
+                          b=Id(jn["b"]), got=f"{b['origin'][0]},{b['origin'][1]}", want=f"{want[0]},{want[1]}")
+            if "ground" not in a or "ground" not in b:
+                continue  # not painted yet: only the geometry can be checked
+            pa = self._edge_profile(a, edge, ov)
+            pb = self._edge_profile(b, opposite[edge], ov)
+            n = min(len(pa), len(pb))
+            diff = int((pa[:n] != pb[:n]).sum())
+            if diff > JOIN_TOLERANCE:
+                v.err("E_JOIN_WALK", ctx, p, "walk outlines of {a} and {b} disagree on {n} px of the shared edge",
+                      a=Id(jn["a"]), b=Id(jn["b"]), n=diff)
+            if "walk" in jn:
+                want = np.zeros(n, dtype=bool)
+                for lo, hi in jn["walk"]:
+                    want[max(0, lo):max(0, min(n, hi))] = True
+                for side, prof in (("a", pa), ("b", pb)):
+                    d2 = int((prof[:n] != want).sum())
+                    if d2 > JOIN_TOLERANCE:
+                        v.err("E_JOIN_LEDGER", ctx, p + "/walk",
+                              "screen {side} walk outline differs from the ledger on {n} px", side=side, n=d2)
+            length = ah if edge in ("east", "west") else aw
+            for j, ln in enumerate(jn.get("lines", [])):
+                if not 0 <= ln["at"] <= length:
+                    v.err("E_PAINTED_BOUNDS", ctx, f"{p}/lines/{j}/at", "line is outside the shared edge")
+            for j, cr in enumerate(jn.get("crossings", [])):
+                if not 0 <= cr["at"] <= length:
+                    v.err("E_PAINTED_BOUNDS", ctx, f"{p}/crossings/{j}/at", "crossing is outside the shared edge")

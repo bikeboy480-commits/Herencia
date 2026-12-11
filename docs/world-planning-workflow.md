@@ -70,9 +70,9 @@ An area is done when all its sections are approved. A section that changes after
 - **Engine repo** (`herencia`): this workflow, the painted standard, schemas, validator checks, tools, and the Pueblo de Pruebas test area.
 - **Content repo** (`herencia-content`): `world/plan/` (world map, area plans, join ledgers, sketches), area palettes and recipes, and the canonical painted packs. Sealed references stay in `sealed/` and are cited by ID.
 
-## Engine work this implies (not started)
+## Engine work
 
-1. Schemas for the world map, area plan, join ledger and painted screens (outline, cutouts, overhead, lights, spots, exits).
-2. Validator checks from stage 5.
-3. Move screens 01 and 02 of the square from the script into that data, as the first test.
-4. A tool that draws a join-ledger overlay onto layout sketches and checks a finished painting against the ledger.
+1. Done (D-055): schemas for the world plan (areas, routes, palettes, sections, join ledger) and painted screens (layers, outline, solids, cutouts, lights, spots, spawns, exits).
+2. Done (D-055): validator checks from stage 5, listed in [validator.md](validator.md).
+3. Done (D-055): square screens 01 and 02 read from `content/village_greybox/painted/square.json`.
+4. Not started: a tool that draws a join-ledger overlay onto layout sketches and checks a finished painting against the ledger.

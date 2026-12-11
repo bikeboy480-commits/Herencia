@@ -22,7 +22,7 @@
     },
     "asset_path": {
       "type": "string",
-      "pattern": "^assets/((sprites|tilesets|portraits|guide|ui|fx)/([a-z0-9_]+/)*[a-z0-9_]+\\.png|audio/(voice|sfx|music|ambience)/([a-z0-9_]+/)*[a-z0-9_]+\\.(ogg|wav))$",
+      "pattern": "^assets/((sprites|tilesets|portraits|guide|ui|fx|painted)/([a-z0-9_]+/)*[a-z0-9_]+\\.png|audio/(voice|sfx|music|ambience)/([a-z0-9_]+/)*[a-z0-9_]+\\.(ogg|wav))$",
       "description": "Pack-relative asset path. Layout and naming: docs/art-asset-contract.md."
     },
     "tags": {

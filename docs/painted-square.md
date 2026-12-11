@@ -10,8 +10,8 @@ Vertical slice (Matt, 2026-12-11): take the main village square to final painted
 
 ## Step 2 as built
 - Scene: `game/scenes/painted_square/square_screen.tscn`, the main scene of the village app (`dev.herencia.village`, `PROFILE=android_village tools/android/build_apk.sh`). The menu button opens the grey-box village.
-- Art: `game/assets/painted_square/`. `screen_01.png` is the PixelLab painting (create_image_pro, 688x384, palette locked to the village palette, layout reference `docs/painted/screen-01-layout.png`, 25 generations). `front_*.png` are pieces cut from it that pass in front of people (pole, lamp, stalls). `night_glow.png` lights windows, the shop front and the lamp at night.
-- Walking: feet stay inside a free-form outline (`GROUND`), not tiles. Six villagers on short rounds, two standing at their work.
+- Data (D-055, since step 1 of the workflow): both screens are content in `content/village_greybox/painted/square.json` (walk outline, solids, cutouts, lights, spawn, spots), planned in `content/village_greybox/world_plan/main_village.json` (area, palette, section, join ledger), checked by the validator. Art: `content/village_greybox/assets/painted/square/`. `screen_01.png` is the PixelLab painting (create_image_pro, 688x384, palette locked to the village palette, layout reference `docs/painted/screen-01-layout.png`, 25 generations). `front_*.png` are pieces cut from it that pass in front of people (pole, lamp, stalls). `night_glow.png` lights windows, the shop front and the lamp at night.
+- Walking: feet stay inside a free-form outline (the screen's `ground` polygons), not tiles. Six villagers on short rounds, two standing at their work.
 - Day and night loop: 35 s day, 15 s dusk, 45 s night, 15 s dawn. Warm lights at the lamp and shop fronts.
 - Readout: frame rate and its low point over five seconds, top left, for the phone test.
 - Tests: `game/tests/test_painted_square.gd`. Captures: `tools/godot/capture_square_screen.gd`.

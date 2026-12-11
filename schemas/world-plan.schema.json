@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia world plan",
+  "description": "Planning data for the world planning workflow (docs/world-planning-workflow.md): areas, routes between them, play order, palettes, sections and the join ledger. The engine does not read it; the validator checks it against painted screens.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "world_plan"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "realm",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "realm": {
+            "enum": [
+              "waking",
+              "dream"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "sketched",
+              "painted",
+              "data",
+              "approved"
+            ],
+            "description": "Workflow stage reached (docs/world-planning-workflow.md). approved means Matt approved the section in the game."
+          },
+          "region": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "World catalog region this area belongs to, if catalogued."
+          },
+          "location": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "World catalog location this area is, if catalogued."
+          },
+          "palette": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "The area palette. Section palettes narrow it."
+          },
+          "sections_estimate": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "budget_generations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "PixelLab generations planned for this area's art."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "from": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "to": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "road",
+              "path",
+              "door",
+              "stairs",
+              "transit",
+              "dream"
+            ]
+          },
+          "two_way": {
+            "type": "boolean",
+            "default": true
+          },
+          "critical": {
+            "type": "boolean",
+            "default": false,
+            "description": "On the main path."
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "play_order": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true,
+      "description": "Areas in the order the player first reaches them."
+    },
+    "palettes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ramps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "base": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Area palette this section palette narrows. Its shadow, stone, ground and structure ramps must be kept unchanged."
+          },
+          "ramps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "group",
+                "colors"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "enum": [
+                    "shadow",
+                    "stone",
+                    "ground",
+                    "structure",
+                    "foliage",
+                    "water_sky",
+                    "accent",
+                    "light"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "Free label for artists, e.g. clay tile. Not content text."
+                },
+                "colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "area": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "sketched",
+              "painted",
+              "data",
+              "approved"
+            ],
+            "description": "Workflow stage reached (docs/world-planning-workflow.md). approved means Matt approved the section in the game."
+          },
+          "palette": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "uniqueItems": true,
+            "description": "Sections the player can walk to directly from this one."
+          },
+          "landmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "visible_from"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "visible_from": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "$ref": "common.schema.json#/$defs/id",
+                  "description": "Story, encounter, character, specimen, discovery or curriculum ID this section must hold."
+                },
+                "placed": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "false: needed here but not tied to a spot (ambient, dialogue only)."
+                }
+              }
+            }
+          },
+          "screens_estimate": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          },
+          "screens": {
+            "type": "array",
+            "description": "Planned screen slots: where each screen of the section sits before it is painted. A painted screen with the same id must have the same origin and size.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "origin"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "origin": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Top-left in section coordinates, pixels."
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2048
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "default": [
+                    688,
+                    384
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "joins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "a",
+          "b",
+          "edge"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "a": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Screen on one side: a painted screen or a planned screen slot."
+          },
+          "b": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Screen on the other side: a painted screen or a planned screen slot."
+          },
+          "edge": {
+            "enum": [
+              "east",
+              "west",
+              "north",
+              "south"
+            ],
+            "description": "Which edge of a is shared with b."
+          },
+          "overlap": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 32
+          },
+          "first": {
+            "enum": [
+              "a",
+              "b"
+            ],
+            "default": "a",
+            "description": "Screen painted first; the other copies the shared strip."
+          },
+          "walk": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[from, to] in pixels along the shared edge, measured in screen a's local coordinates."
+            },
+            "description": "Walkable stretches across the edge. Both screens' walk outlines must match them."
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "kind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "enum": [
+                    "kerb",
+                    "sidewalk_edge",
+                    "step",
+                    "wall_base",
+                    "wall_top",
+                    "roof_line",
+                    "path_edge",
+                    "water_edge"
+                  ]
+                }
+              }
+            }
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "span",
+                "material"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "span": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[from, to] in pixels along the shared edge, measured in screen a's local coordinates."
+                },
+                "material": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                }
+              }
+            }
+          },
+          "crossings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "kind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "enum": [
+                    "wire",
+                    "string",
+                    "path",
+                    "water",
+                    "rail",
+                    "shadow"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

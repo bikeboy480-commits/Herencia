@@ -1,7 +1,7 @@
 extends RefCounted
-## Painted square, screen 1 (game/scenes/painted_square): the painting and its in-front pieces
-## line up, everyone stays inside the walk outline through a whole day and night, and the night
-## lighting comes on and goes off again.
+## Painted square, screens 1 and 2 (game/scenes/painted_square), loaded from painted-screen data:
+## the painting and its layers line up, everyone stays inside the walk outline through a whole day
+## and night, and the night lighting comes on and goes off again.
 
 const SCENE := "res://scenes/painted_square/square_screen.tscn"
 const STEP := 0.1
@@ -20,13 +20,28 @@ func _spawn() -> Node:
 	return s
 
 
-func test_painting_and_front_pieces_share_one_size() -> String:
-	for f in ["screen_01.png", "night_glow.png", "front_pole.png", "front_lamp.png", "front_stalls.png", "front_roof.png",
-			"screen_02.png", "s2_night_glow.png", "s2_overhead.png", "s2_front_posts.png", "s2_front_bench.png", "s2_front_rod.png"]:
-		var tex: Texture2D = load("res://assets/painted_square/" + f)
-		if tex == null or Vector2i(tex.get_size()) != Vector2i(688, 384):
-			return "%s is not 688x384" % f
-	return ""
+func test_screens_load_from_data_and_layers_share_one_size() -> String:
+	var s := _spawn()
+	var msg := ""
+	if s.screens.size() != 2:
+		msg = "expected 2 painted screens, got %d" % s.screens.size()
+	for sc in s.screens:
+		var want := Vector2i(sc["size"][0], sc["size"][1])
+		var rels: Array = [sc["image"], sc["overhead"], sc["night_glow"]]
+		for c in sc["cutouts"]:
+			rels.append(c["image"])
+		for rel in rels:
+			var tex: Texture2D = s.registry.pack_texture(sc["_pack"], rel)
+			if tex == null or Vector2i(tex.get_size()) != want:
+				msg = "%s is missing or not %s" % [rel.get_file(), want]
+	var size: Vector2i = s.size
+	var lights: int = s._lights.size()
+	s.queue_free()
+	if msg != "":
+		return msg
+	if size != Vector2i(1344, 384):
+		return "section is %s, expected 1344x384" % size
+	return "" if lights == 10 else "expected 10 lights, got %d" % lights
 
 
 func test_everyone_stays_on_the_ground_for_a_whole_day() -> String:
@@ -104,7 +119,7 @@ func test_you_cannot_walk_behind_the_shopkeeper_or_into_pots() -> String:
 	s.player.position = Vector2(160, 230)
 	for i in 40:
 		s._walk(s.player, Vector2.UP, 0.05)
-	var in_pot: bool = s.SOLID[2].has_point(s.player.position)
+	var in_pot: bool = s.solids[2].has_point(s.player.position)
 	s.queue_free()
 	if passed:
 		return "walked behind the shopkeeper"

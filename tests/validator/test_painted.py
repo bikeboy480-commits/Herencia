@@ -1,0 +1,198 @@
+"""World plan and painted screen checks (docs/world-planning-workflow.md)."""
+import json
+
+import pytest
+from PIL import Image
+
+PLAN = "world_plan/plan.json"
+PAINTED = "painted/screens.json"
+C1, C2, C3 = "#202030", "#808080", "#c0a080"   # shadow, ground, structure
+ACCENT = "#c4336f"
+W, H = 96, 64
+
+
+def _png(ws, rel, color=C2, alpha=255, size=(W, H)):
+    path = ws.root / "tst_core" / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+    Image.new("RGBA", size, rgb + (alpha,)).save(path)
+
+
+def _plan():
+    return {
+        "kind": "world_plan", "schema_version": "0.1",
+        "areas": [{"id": "tst.area.town", "realm": "waking", "status": "painted", "palette": "tst.palette.town"},
+                  {"id": "tst.area.road", "realm": "waking", "status": "planned"}],
+        "routes": [{"id": "tst.route.town_road", "from": "tst.area.town", "to": "tst.area.road", "kind": "road"}],
+        "play_order": ["tst.area.town", "tst.area.road"],
+        "palettes": [
+            {"id": "tst.palette.town", "ramps": [{"group": "shadow", "colors": [C1]},
+                                                 {"group": "ground", "colors": [C2]},
+                                                 {"group": "structure", "colors": [C3]}]},
+            {"id": "tst.palette.plaza", "base": "tst.palette.town",
+             "ramps": [{"group": "shadow", "colors": [C1]}, {"group": "ground", "colors": [C2]},
+                       {"group": "structure", "colors": [C3]}, {"group": "accent", "colors": [ACCENT]}]}],
+        "sections": [
+            {"id": "tst.section.plaza", "area": "tst.area.town", "status": "painted", "palette": "tst.palette.plaza",
+             "links": ["tst.section.lane"], "landmarks": [{"id": "tower", "visible_from": ["tst.section.lane"]}],
+             "needs": [{"ref": "tst.chr.a"}]},
+            {"id": "tst.section.lane", "area": "tst.area.town", "status": "planned"}],
+        "joins": [{"id": "tst.join.p1_p2", "a": "tst.screen.p1", "b": "tst.screen.p2", "edge": "east",
+                   "overlap": 32, "walk": [[16, 60]]}],
+    }
+
+
+def _screen(sid, origin, prefix):
+    return {"id": sid, "section": "tst.section.plaza", "origin": origin, "size": [W, H],
+            "image": f"assets/painted/{prefix}_ground.png",
+            "cutouts": [{"image": f"assets/painted/{prefix}_front.png", "base_y": 40}],
+            "ground": [[[0, 16], [96, 16], [96, 60], [0, 60]]],
+            "solids": [], "lights": [{"at": [10, 10], "radius": 40}], "spawns": [], "spots": [], "exits": []}
+
+
+@pytest.fixture
+def pws(ws):
+    for p in ("p1", "p2"):
+        _png(ws, f"assets/painted/{p}_ground.png")
+        _png(ws, f"assets/painted/{p}_front.png", C3, 0)
+    s1 = _screen("tst.screen.p1", [0, 0], "p1")
+    s1["spawns"] = [{"id": "start", "at": [10, 30]}]
+    s1["spots"] = [{"id": "seller", "at": [40, 30], "placement": "tst.chr.a", "solid": True}]
+    s2 = _screen("tst.screen.p2", [64, 0], "p2")
+    s2["exits"] = [{"id": "east", "rect": {"x": 88, "y": 20, "w": 8, "h": 30}, "to": "tst.screen.p1", "spawn": "start"}]
+    ws.write(PLAN, _plan())
+    ws.write(PAINTED, {"kind": "painted", "schema_version": "0.1", "screens": [s1, s2]})
+    return ws
+
+
+def _issues(ws, prefix=("E_PAINTED", "E_JOIN", "E_PLAN", "E_PALETTE", "W_PAINTED", "W_PLAN", "W_PALETTE")):
+    return sorted({i.code for i in ws.run().issues if i.code.startswith(prefix) or i.code in ("E_SCHEMA", "E_REF_MISSING")})
+
+
+def edit(ws, rel, fn):
+    ws.edit(rel, fn)
+    return _issues(ws)
+
+
+def test_clean_plan_and_screens(pws):
+    assert _issues(pws) == []
+
+
+def test_section_palette_must_keep_locked_ramps(pws):
+    assert "E_PALETTE_LOCKED" in edit(pws, PLAN, lambda d: d["palettes"][1]["ramps"][1].update(colors=[ACCENT]))
+
+
+def test_palette_size(pws):
+    many = [f"#0000{i:02x}" for i in range(70)]
+    assert "E_PALETTE_SIZE" in edit(pws, PLAN, lambda d: d["palettes"][1]["ramps"].append({"group": "accent", "colors": many[:12]})
+                                    or [d["palettes"][1]["ramps"].append({"group": "light", "colors": many[k:k + 12]})
+                                        for k in range(12, 70, 12)])
+
+
+def test_off_palette_painting(pws):
+    _png(pws, "assets/painted/p1_ground.png", "#123456")
+    assert "E_PAINTED_PALETTE" in _issues(pws)
+
+
+def test_ground_painting_must_be_opaque(pws):
+    _png(pws, "assets/painted/p1_ground.png", C2, 128)
+    assert "E_PAINTED_ALPHA" in _issues(pws)
+
+
+def test_cutout_needs_binary_alpha(pws):
+    _png(pws, "assets/painted/p1_front.png", C3, 100)
+    assert "E_PAINTED_ALPHA" in _issues(pws)
+
+
+def test_layer_size_must_match(pws):
+    _png(pws, "assets/painted/p2_front.png", C3, 0, size=(90, 64))
+    assert "E_PAINTED_SIZE" in _issues(pws)
+
+
+def test_spawn_off_ground(pws):
+    assert "E_PAINTED_BLOCKED" in edit(pws, PAINTED, lambda d: d["screens"][0]["spawns"][0].update(at=[10, 5]))
+
+
+def test_wall_cuts_off_exit(pws):
+    wall = {"x": 50, "y": 0, "w": 6, "h": 64}
+    codes = edit(pws, PAINTED, lambda d: d["screens"][0]["solids"].append(wall) or d["screens"][1]["solids"].append(
+        {"x": 0, "y": 0, "w": 30, "h": 64}))
+    assert "E_PAINTED_UNREACHABLE" in codes
+
+
+def test_join_geometry(pws):
+    assert "E_JOIN_GEOMETRY" in edit(pws, PAINTED, lambda d: d["screens"][1].update(origin=[70, 0]))
+
+
+def test_join_walk_mismatch(pws):
+    codes = edit(pws, PAINTED, lambda d: d["screens"][1].update(ground=[[[0, 30], [96, 30], [96, 60], [0, 60]]]))
+    assert "E_JOIN_WALK" in codes and "E_JOIN_LEDGER" in codes
+
+
+def test_unplaced_need_once_section_has_data(pws):
+    def fn(d):
+        d["sections"][0]["status"] = "data"
+    assert "E_PLAN_UNPLACED" not in edit(pws, PLAN, fn)
+    assert "E_PLAN_UNPLACED" in edit(pws, PAINTED, lambda d: d["screens"][0]["spots"][0].pop("placement"))
+
+
+def test_spot_for_unplanned_need(pws):
+    assert "W_PAINTED_UNPLANNED" in edit(pws, PLAN, lambda d: d["sections"][0].update(needs=[]))
+
+
+def test_too_many_lights(pws):
+    assert "W_PAINTED_LIGHTS" in edit(pws, PAINTED, lambda d: d["screens"][0].update(
+        lights=[{"at": [5 * i, 5], "radius": 20} for i in range(9)]))
+
+
+def test_unreachable_area_and_isolated_section(pws):
+    def fn(d):
+        d["routes"] = []
+        d["sections"][0]["links"] = []
+    codes = edit(pws, PLAN, fn)
+    assert "W_PLAN_AREA_UNREACHABLE" in codes and "W_PLAN_SECTION_ISOLATED" in codes
+
+
+def test_exit_spawn_must_exist(pws):
+    codes = [i.code for i in pws.run().issues]
+    assert "E_LOCAL_MISSING" not in codes
+    pws.edit(PAINTED, lambda d: d["screens"][1]["exits"][0].update(spawn="nowhere"))
+    assert "E_LOCAL_MISSING" in [i.code for i in pws.run().issues]
+
+
+def test_painted_section_without_screens(pws):
+    assert "W_PLAN_NO_SCREENS" in edit(pws, PLAN, lambda d: d["sections"][1].update(status="painted"))
+
+
+def test_reports_carry_no_colors(pws):
+    _png(pws, "assets/painted/p1_ground.png", "#123456")
+    for i in pws.run().issues:
+        assert "123456" not in json.dumps(i.args) and "123456" not in i.template
+
+
+def test_screen_section_must_exist_when_a_plan_is_loaded(pws):
+    assert "E_REF_MISSING" in edit(pws, PAINTED, lambda d: d["screens"][0].update(section="tst.section.nowhere"))
+
+
+def test_builds_without_plans_skip_section_links(pws):
+    (pws.root / "tst_core" / PLAN).unlink()
+    codes = [i.code for i in pws.run().issues]
+    assert "E_REF_MISSING" not in codes and "W_PAINTED_NO_PALETTE" not in codes
+
+
+def test_painted_screen_must_match_its_planned_slot(pws):
+    def fn(d):
+        d["sections"][0]["screens"] = [{"id": "tst.screen.p1", "origin": [0, 0], "size": [W, H]},
+                                       {"id": "tst.screen.p2", "origin": [64, 0], "size": [W, H]}]
+    assert "E_PLAN_SCREEN" not in edit(pws, PLAN, fn)
+    assert "E_PLAN_SCREEN" in edit(pws, PAINTED, lambda d: d["screens"][1].update(origin=[64, 4]))
+
+
+def test_joins_may_name_planned_slots_before_painting(pws):
+    def fn(d):
+        d["sections"][0]["screens"] = [{"id": "tst.screen.p3", "origin": [128, 0], "size": [W, H]}]
+        d["joins"].append({"id": "tst.join.p2_p3", "a": "tst.screen.p2", "b": "tst.screen.p3", "edge": "east",
+                           "overlap": 32})
+    assert edit(pws, PLAN, fn) == []
+    assert "E_JOIN_GEOMETRY" in edit(pws, PLAN, lambda d: d["sections"][0]["screens"][0].update(origin=[130, 0]))
+    assert "E_REF_MISSING" in edit(pws, PLAN, lambda d: d["joins"][1].update(b="tst.screen.p9"))

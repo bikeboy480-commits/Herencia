@@ -9,6 +9,7 @@ from pathlib import Path
 from . import SUPPORTED_SCHEMA_VERSIONS, normalize, semver
 from .art import ArtChecker, PaletteError, load_palette
 from .loader import Pack, discover, load_pack
+from .painted import PLAN_GROUPS, PaintedChecker
 from .model import ERROR, WARNING, Id, Issue, Local, pointer
 from .schema_check import SchemaSet
 
@@ -22,6 +23,8 @@ DEF_TYPE_LABELS = {
     "region": "regions", "location": "locations", "inhabitant": "inhabitants", "specimen": "specimens",
     "discovery": "discoveries", "stage": "curriculum_stages", "competency": "competencies",
     "checkpoint": "checkpoints",
+    "area": "areas", "route": "routes", "palette": "palettes", "section": "sections", "join": "joins",
+    "screen": "painted_screens",
 }
 
 WORLD_GROUPS = (("regions", "region"), ("locations", "location"), ("inhabitants", "inhabitant"),
@@ -147,6 +150,7 @@ class Validator:
                 self.palette_status = "invalid"
                 self._issue(ERROR, "E_PALETTE", None, self.palette_path.name, "", None, str(e))
         self.art = ArtChecker(self, palette, scope)
+        self.painted = PaintedChecker(self)
 
         packs = [load_pack(p) for p in discover(paths)]
         self.packs = packs
@@ -168,6 +172,7 @@ class Validator:
                 if doc.schema_ok:
                     self._walk(pack, doc)
         self._resolve_refs()
+        self.painted.check()
         self._check_curriculum()
         self._check_realms()
         self._check_ambiguity()
@@ -324,6 +329,13 @@ class Validator:
             for key, typ in WORLD_GROUPS:
                 for i, it in items(key):
                     self._define(typ, it.get("id"), pack, f, pointer(key, i), it)
+        elif k == "world_plan":
+            for key, typ in PLAN_GROUPS:
+                for i, it in items(key):
+                    self._define(typ, it.get("id"), pack, f, pointer(key, i), it)
+        elif k == "painted":
+            for i, it in items("screens"):
+                self._define("screen", it.get("id"), pack, f, pointer("screens", i), it)
         elif k == "curriculum":
             for i, it in items("stages"):
                 self._define("stage", it.get("id"), pack, f, pointer("stages", i), it)
@@ -1095,6 +1107,12 @@ class Validator:
                 self.ref(("specimen",), ds["specimen"], ctx, base + "/specimen")
             elif ds["type"] == "specimen":
                 self.warn("W_DISCOVERY_SPECIMEN", ctx, base, "specimen discovery names no specimen")
+
+    def _walk_world_plan(self, pack, f, d):
+        self.painted.walk_plan(lambda owner: Ctx(pack, f, owner), d)
+
+    def _walk_painted(self, pack, f, d):
+        self.painted.walk_painted(lambda owner: Ctx(pack, f, owner), d)
 
     def _walk_curriculum(self, pack, f, d):
         orders = {}
