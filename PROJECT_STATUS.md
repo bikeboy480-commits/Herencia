@@ -46,7 +46,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
 | M-12 | Merge Batch 04: content PRs 42 (with TD wiring 44) and engine 59 | Done | Merged 2026-12-11. Content PR 41 (CM audit) can merge after its review | None |
 | M-15 | Merge Batch 05: content 43, 58 and engine 65, 67 | Done | Merged 2026-12-11 | None |
-| M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | P2 | Pass or notes | None |
+| M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | Done | Passed 2026-12-11 on the Pixel 9: all checks | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
@@ -131,6 +131,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-11: Spoiler-free APK 0.1.7 (D-052 English help) passed the phone check on the Pixel 9 (M-16).
 - 2026-12-11: First slice authored and wired end to end (content 43 and 58 merged). Full-route acceptance tests in engine PR 67: Godot 208, pytest 368, 13/13 checkpoints. Diagnostic: about 42 min reading and deciding, walking not included.
 
 - 2026-12-11: Main village grey-box built from the HQ-reviewed area sheet (content PR 49): [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village in project files. Center screens median 4, max 9 people; stop to church 13.8 s with no bumps; church on screen from only 20% of town (painting-step decision). Next free D-055, T-35, C-14, M-15.
