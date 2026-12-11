@@ -24,7 +24,7 @@ MAX_IMAGE = 2048
 PALETTE_SIZE = 48
 
 ASSET_PATH_RE = re.compile(
-    r"^assets/((sprites|tilesets|portraits|guide|ui|fx)/([a-z0-9_]+/)*[a-z0-9_]+\.png"
+    r"^assets/((sprites|tilesets|portraits|guide|ui|fx|painted)/([a-z0-9_]+/)*[a-z0-9_]+\.png"
     r"|audio/(voice|sfx|music|ambience)/([a-z0-9_]+/)*[a-z0-9_]+\.(ogg|wav))$")
 BINARY_ALPHA = {"sprites", "tilesets"}
 DEFAULT_PALETTE_SCOPE = ("sprites", "tilesets")

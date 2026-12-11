@@ -21,6 +21,8 @@ FOLDER_KINDS = {
     "world": "world",
     "curriculum": "curriculum",
     "checkpoints": "checkpoints",
+    "world_plan": "world_plan",
+    "painted": "painted",
 }
 IGNORED_FOLDERS = {"assets"}
 

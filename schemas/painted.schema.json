@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia painted screens",
+  "description": "Painted screens (docs/painted-area-standard.md): the painting, its layers, walk outline, solids, lights, spots, spawns and exits. Coordinates are pixels local to the screen; origin places the screen in its section.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "screens"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "painted"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "origin",
+          "size",
+          "image",
+          "ground"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "section": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "origin": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Top-left of the painting in section coordinates."
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "palette": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "Overrides the section palette for this screen."
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Ground painting, opaque."
+          },
+          "overhead": {
+            "type": "string",
+            "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Drawn over people: wires, papel picado, canopies."
+          },
+          "night_glow": {
+            "type": "string",
+            "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Additive glow under people at night. Soft alpha allowed; not palette checked."
+          },
+          "cutouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "image",
+                "base_y"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+                  "description": "Screen-sized layer holding the pieces people pass behind."
+                },
+                "base_y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Ground line of the pieces; people above it are drawn behind."
+                }
+              }
+            }
+          },
+          "ground": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "[x, y] in pixels."
+              }
+            },
+            "description": "Walk outline polygons. Feet may be in any of them."
+          },
+          "solids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/pixel_rect"
+            },
+            "description": "Areas feet may not enter: pots, posts, stalls."
+          },
+          "lights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "radius"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[x, y] in pixels."
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 8,
+                  "maximum": 512
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "default": 1
+                }
+              }
+            }
+          },
+          "spawns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[x, y] in pixels."
+                }
+              }
+            }
+          },
+          "spots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[x, y] in pixels."
+                },
+                "placement": {
+                  "$ref": "common.schema.json#/$defs/id",
+                  "description": "Section need placed here (character, encounter, discovery...)."
+                },
+                "solid": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Someone stands here: feet may not enter the spot itself."
+                }
+              }
+            }
+          },
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "rect",
+                "to",
+                "spawn"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "rect": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect"
+                },
+                "to": {
+                  "$ref": "common.schema.json#/$defs/id",
+                  "description": "Painted screen or map the exit leads to."
+                },
+                "spawn": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                }
+              }
+            }
+          },
+          "tags": {
+            "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    }
+  }
+}

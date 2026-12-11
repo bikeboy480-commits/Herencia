@@ -70,6 +70,11 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_CRITICAL_GATE | Main-path quest or exit condition reads mastery or the Field Guide, or passes on only some outcomes of an encounter (spec 5.2) |
 | E_MAP_REALM | Exit between realms, or a `sleep` destination in the wrong realm |
 | E_MAP_TILESET / E_MAP_TILE_SOLID | Map uses tiles (authored `tiles` or an object `tile`) without a tileset, or marks a non-ground tile solid (D-041) |
+| E_PALETTE_LOCKED / E_PALETTE_SIZE / E_PALETTE_DUPLICATE | World plan palettes: a section palette changes its base's shadow, stone, ground or structure ramps; more than 64 colours; a colour listed twice (D-055) |
+| E_PLAN_ROUTE / E_PLAN_UNPLACED | Route back to its own area; a placed need of a section at status `data` or `approved` has no spot in that section's screens (D-055) |
+| E_PAINTED_SIZE / E_PAINTED_ALPHA / E_PAINTED_PALETTE | Painted screen layer not the screen size, ground painting not opaque or other layers with partial alpha (night glow exempt), colours outside the screen's palette (screen, section, then area) (D-055) |
+| E_PAINTED_BOUNDS / E_PAINTED_BLOCKED / E_PAINTED_UNREACHABLE | Point outside the screen; spawn, spot or exit not on open ground; spawn, spot or exit that cannot be walked to from the section's first spawn across all its screens (D-055) |
+| E_JOIN_GEOMETRY / E_JOIN_WALK / E_JOIN_LEDGER | Join ledger: screen b not placed where the join and overlap put it; the two walk outlines disagree on more than 8 px of the shared edge; either outline differs from the ledger `walk` (D-055) |
 | E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
 | E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
 | E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
@@ -103,6 +108,9 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
 | W_STAGE_FIELD | Staging action field its `do` ignores |
+| W_PLAN_ORDER / W_PLAN_AREA_UNREACHABLE | Area missing from the play order, or no route reaches it from the first area (D-055) |
+| W_PLAN_SECTION_ISOLATED / W_PLAN_LINK_AREA / W_PLAN_NO_SCREENS / W_PLAN_NO_PALETTE | Section without links in a multi-section area, linked to another area's section, at `painted` or later with no screens, or with no palette (D-055) |
+| W_PAINTED_NO_PALETTE / W_PAINTED_NO_SPAWN / W_PAINTED_LIGHTS / W_PAINTED_UNPLANNED / W_PALETTE_BASE | Painted screen colours not checked, section reachability not checked, more than 8 lights on a screen, spot placement not a need of its section, base palette that is itself a section palette (D-055) |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
 
