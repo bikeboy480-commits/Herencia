@@ -45,7 +45,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-10 | Art calibration round 3 (`docs/art-review.md`). Rounds 1 and 2 done 2026-12-10; round 2 (PixelLab villagers, engine PR 58) did not meet the trust bar (Spearman 0.50, needs 0.6) | P3 | More assets that show nothing sealed, good and bad, in `art/review/calibration/`; rate them in the sheet after Claude has | None |
 | M-11 | Merge Batch 04 TD work: content PR 40, engine PR 55 | Done | Merged 2026-12-10 (content `53d4b8e2`, engine `9a0e96d1`) | None |
 | M-12 | Merge Batch 04: content PRs 42 (with TD wiring 44) and engine 59 | Done | Merged 2026-12-11. Content PR 41 (CM audit) can merge after its review | None |
-| M-15 | Merge Batch 05 tests: [engine PR 65](https://github.com/bikeboy480-commits/Herencia/pull/65), then [engine PR 67](https://github.com/bikeboy480-commits/Herencia/pull/67) (full-route acceptance, contains 65). Content 43 and 58 merged | P1 | Merged PRs | None |
+| M-15 | Merge Batch 05: content 43, 58 and engine 65, 67 | Done | Merged 2026-12-11 | None |
 | M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | P2 | Pass or notes | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 
