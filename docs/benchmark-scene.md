@@ -94,7 +94,7 @@ Steps 2 and 3 get up to three feedback rounds each. If the corners still do not 
 
 ## Stage 2 trial: one painted screen (2026-12-11)
 
-Question: can we reach the look of the references at all? Result: the gorge, `game/scenes/benchmark/gorge.tscn`, waiting for Matt's verdict.
+Question: can we reach the look of the references at all? Result: the gorge, `game/scenes/benchmark/gorge.tscn`, approved by Matt the same day: "THATS what were talking about!!!" This is the visual bar for environments.
 
 - **Method that worked:** draw our own layout as flat shapes, then PixelLab `create_image_pro` at 688x384 with that layout as a labelled reference ("layout and composition only"). It kept every area in place. 25 generations, first try. A `create_image_pixen` draft from words alone cost 1 and was also strong.
 - **No screenshots of other games were uploaded.** They are for comparison only.
