@@ -36,6 +36,7 @@ const TEST_FILES := [
 	"res://tests/test_tester_language.gd",
 	"res://tests/test_english_help.gd",
 	"res://tests/test_village_greybox.gd",
+	"res://tests/test_painted_square.gd",
 ]
 
 
