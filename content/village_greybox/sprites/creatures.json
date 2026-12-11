@@ -1,0 +1,210 @@
+{
+ "kind": "sprites",
+ "schema_version": "0.1",
+ "sprites": [
+  {
+   "id": "vgb.spr.colibri",
+   "class": "creature",
+   "image": "assets/sprites/creatures/colibri.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.ave",
+   "class": "creature",
+   "image": "assets/sprites/creatures/ave.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.insecto",
+   "class": "creature",
+   "image": "assets/sprites/creatures/insecto.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.tlacuache",
+   "class": "creature",
+   "image": "assets/sprites/creatures/tlacuache.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  }
+ ]
+}

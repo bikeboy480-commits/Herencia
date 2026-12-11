@@ -1,0 +1,180 @@
+{
+ "kind": "dialogue",
+ "schema_version": "0.1",
+ "dialogues": [
+  {
+   "id": "vgb.dlg.contacto",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "vgb.str.contacto",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "vgb.dlg.rutas",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "vgb.str.rutas",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "vgb.dlg.avisos",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "vgb.str.avisos",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "vgb.dlg.letrero",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "vgb.str.letrero",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "vgb.dlg.hallazgo",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "vgb.str.hallazgo",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "vgb.dlg.voces",
+   "start": "buenos_dias",
+   "nodes": [
+    {
+     "id": "buenos_dias",
+     "type": "line",
+     "text": "vgb.str.buenos_dias",
+     "next": "buenas_tardes"
+    },
+    {
+     "id": "buenas_tardes",
+     "type": "line",
+     "text": "vgb.str.buenas_tardes",
+     "next": "buenas"
+    },
+    {
+     "id": "buenas",
+     "type": "line",
+     "text": "vgb.str.buenas",
+     "next": "con_permiso"
+    },
+    {
+     "id": "con_permiso",
+     "type": "line",
+     "text": "vgb.str.con_permiso",
+     "next": "que_tal"
+    },
+    {
+     "id": "que_tal",
+     "type": "line",
+     "text": "vgb.str.que_tal",
+     "next": "ahorita_no"
+    },
+    {
+     "id": "ahorita_no",
+     "type": "line",
+     "text": "vgb.str.ahorita_no",
+     "next": "buenas_noches"
+    },
+    {
+     "id": "buenas_noches",
+     "type": "line",
+     "text": "vgb.str.buenas_noches",
+     "next": "voz_pan"
+    },
+    {
+     "id": "voz_pan",
+     "type": "line",
+     "text": "vgb.str.voz_pan",
+     "next": "voz_fruta"
+    },
+    {
+     "id": "voz_fruta",
+     "type": "line",
+     "text": "vgb.str.voz_fruta",
+     "next": "voz_cafe"
+    },
+    {
+     "id": "voz_cafe",
+     "type": "line",
+     "text": "vgb.str.voz_cafe",
+     "next": "voz_lluvia"
+    },
+    {
+     "id": "voz_lluvia",
+     "type": "line",
+     "text": "vgb.str.voz_lluvia",
+     "next": "voz_ruta"
+    },
+    {
+     "id": "voz_ruta",
+     "type": "line",
+     "text": "vgb.str.voz_ruta",
+     "next": "voz_paquete"
+    },
+    {
+     "id": "voz_paquete",
+     "type": "line",
+     "text": "vgb.str.voz_paquete",
+     "next": "voz_ninos"
+    },
+    {
+     "id": "voz_ninos",
+     "type": "line",
+     "text": "vgb.str.voz_ninos",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  }
+ ]
+}

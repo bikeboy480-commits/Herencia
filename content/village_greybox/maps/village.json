@@ -1,0 +1,1277 @@
+{
+ "kind": "maps",
+ "schema_version": "0.1",
+ "maps": [
+  {
+   "id": "vgb.map.village",
+   "tileset": "vgb.ts.greybox",
+   "auto_decals": false,
+   "legend": [
+    {
+     "char": "#",
+     "terrain": "water",
+     "surface": "path",
+     "solid": true
+    },
+    {
+     "char": "c",
+     "terrain": "cliff",
+     "surface": "path",
+     "solid": true
+    },
+    {
+     "char": "v",
+     "terrain": "valley",
+     "surface": "path",
+     "solid": true
+    },
+    {
+     "char": "f",
+     "terrain": "forest",
+     "surface": "grass",
+     "solid": true
+    },
+    {
+     "char": "e",
+     "terrain": "hedge",
+     "surface": "grass",
+     "solid": true
+    },
+    {
+     "char": "h",
+     "terrain": "drop",
+     "surface": "path",
+     "solid": true
+    },
+    {
+     "char": ".",
+     "terrain": "grass",
+     "surface": "grass"
+    },
+    {
+     "char": ",",
+     "terrain": "dirt",
+     "surface": "grass"
+    },
+    {
+     "char": "g",
+     "terrain": "gravel",
+     "surface": "grass"
+    },
+    {
+     "char": "a",
+     "terrain": "road",
+     "surface": "path"
+    },
+    {
+     "char": "p",
+     "terrain": "cobbles",
+     "surface": "path"
+    },
+    {
+     "char": "s",
+     "terrain": "stairs",
+     "surface": "path"
+    },
+    {
+     "char": "b",
+     "terrain": "bridge",
+     "surface": "path"
+    },
+    {
+     "char": "m",
+     "terrain": "roof",
+     "surface": "path"
+    },
+    {
+     "char": "d",
+     "terrain": "low_grass",
+     "surface": "grass"
+    },
+    {
+     "char": "t",
+     "terrain": "tall_grass",
+     "surface": "grass"
+    }
+   ],
+   "terrain": [
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffc###cfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffff,,bbbbb,,,ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "fffffffffffffffff,,,bbbbb,,,ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffff,,,fc###c,,,ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffff,,ffc###c,,,ddddddddddddddddddddppppppppppppppppppppccccccccccccffffffffff",
+    "fff.......fffff,,,ffc###c,,,,,,,,,,,,,,,,,,,,,,,ppppppppppppppppppppccccccccccccffffffffff",
+    "fff.......ffff,,,fffc###c,,,,,,,,,,,,,,,,,,,,,,,ppppppppppppppppppppcmmmmmmmmcccff......ff",
+    "fff......,,,ff,,ffffc###cdddddddddddddddddddddddppppppppppppppppppppcmmmmmmmmcccff......ff",
+    "fff......,,,,,,,ffffc###cggeeeeeeeeeeeeeeeeeeeeeppppppppppppppppppppsmmmmmmmmcccff......ff",
+    "fff.......f,,,,fffffc###cggdddddddddgdddddddddddppppppppppppppppppppsmmmmmmmmcccff......ff",
+    "fff.......ff,,,fffffc###cggdddddddddgdddddddddddppppppppppppppppppppcmmmmmmmmcccff......ff",
+    "ffffffffffff,,ffffffc###cggdddddddddgdddddddddddppppppppppppppppppppcmmmmmmmmcccfff,,,ffff",
+    "ffffffffffff,,ffffffc###cggdddddddddgdddddddddddppppppppppppppppppppcmmmmmmmmcccfff,,fffff",
+    "ffffffffffff,,ffffffc###cgggggggggggggggggggggggppppppppppppppppppppcmmmmmmmmcccff,,,fffff",
+    "ffffffffffff,,ffffffc###cgggggggggggggggggggggggppppppppppppppppppppcccchcccccccf,,,ffffff",
+    "ffffffffffff,,ffffffc###cgggggggggggggggggggggggpccccccssssssccccccccccchccccccc,,,fffffff",
+    "ffffffffffff,,ffffffc###cccccccccssccccccccccccccccccccssssssccccccccccchccccccc,,ffffffff",
+    "...........gggggggg.c###cccccccccsscccccccccccccppppppppppppppppppppgggggggggggg,,ffffffff",
+    "..gggggg...gggggggg.c###cccccccccsscccccccccccccppppppppppppppppppppgggggggggggg,fffffffff",
+    "..gggggg...gggggggg.c###cppppppppsspppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "..gggggg...gggggggg.c###cppppppppsspppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    ".gggggggaaaaaaaaaaaabbbbbpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaaaaaaaaaaabbbbbpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaaaaaaaaaaabbbbbpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaaaaaaaaaaabbbbbpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaa..tttt...c###cpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaa..tttt...c###cpppppppppppppppppppppppppppppppppppppppppppedddddddddggffffffffff",
+    "........aaa.........c###ccccccccccccccccccssccccppppppppppppppppppppedddddddddggffffffffff",
+    "........aaa,........c###ccccccccccccccccccssccccppppppppppppppppppppedddddddddggffffffffff",
+    "........aaa.,.......c###cdddddddddddddddddggddddcccccccccsscccccccccddddddddddggffffffffff",
+    "........aaa..,......c###cdddddddddddddddddggddddcccccccccsscccccccccddddddddddggffffffffff",
+    "........aaa...,.....c###cdddddddddddddddddggdddddddddddddgggggggggggggggggggggggffffffffff",
+    ".,,,,,,,aaa...,.....c###cdddddddddddddddddggdddddddddddddgggggggggggggggggggggggffffffffff",
+    ".,,,,,,,aaa...,.....c###cdddddddddddddddddggdddddddddddddddd,,,,,,,,ddddddggddddffffffffff",
+    "........aaa...,.....c###cdddddddddddddddddggdddddddddddddddd,,,,,,,,ddddddggddddffffffffff",
+    "........aaa...,.....c###cdddddddddddddddddggdddddddddddddddd,,,,,,,,ddddddggddddffffffffff",
+    "........aaa...,.....c###cdddddddddddddddddggdddddddddddddddd,,,,,,,,ddddddggddddffffffffff",
+    "..ttttt.aaa...,.....c###cdddddddddddddddddggdddddddddddddddd,,,,,,,,ddddddggddddffffffffff",
+    "..ttttt.aaa...,,....c###cdddddddddddddddddggggggggggggggggggggggggggggggggggddddffffffffff",
+    "..ttttt.aaa.....,,..c###cdddddddddddddddddggggggggggggggggggggggggggggggggggddddffffffffff",
+    "..ttttt.aaa.........c###ccccccccccccccccccccccccccccccccccccccccccccccccccccccccffffffffff",
+    "..ttttt.aaa.........c###cvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvffffffffff",
+    "........aaa.........c###cvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvffffffffff",
+    "........aaa.........c###cvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvffffffffff",
+    "........aaa.........c###cvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvffffffffff"
+   ],
+   "start": "parada",
+   "spawns": [
+    {
+     "id": "parada",
+     "cell": [
+      15,
+      30
+     ],
+     "facing": "right"
+    },
+    {
+     "id": "plaza",
+     "cell": [
+      55,
+      30
+     ],
+     "facing": "up"
+    },
+    {
+     "id": "casa",
+     "cell": [
+      32,
+      23
+     ],
+     "facing": "up"
+    }
+   ],
+   "objects": [
+    {
+     "id": "rutas",
+     "cell": [
+      11,
+      29
+     ],
+     "dialogue": "vgb.dlg.rutas"
+    },
+    {
+     "id": "avisos",
+     "cell": [
+      61,
+      27
+     ],
+     "dialogue": "vgb.dlg.avisos"
+    },
+    {
+     "id": "letrero_camino",
+     "cell": [
+      11,
+      47
+     ],
+     "dialogue": "vgb.dlg.letrero"
+    },
+    {
+     "id": "hallazgo_cafetal",
+     "cell": [
+      18,
+      47
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    },
+    {
+     "id": "hallazgo_claro",
+     "cell": [
+      4,
+      15
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    },
+    {
+     "id": "hallazgo_jardin",
+     "cell": [
+      46,
+      15
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    },
+    {
+     "id": "hallazgo_azotea",
+     "cell": [
+      76,
+      15
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    },
+    {
+     "id": "hallazgo_mirador",
+     "cell": [
+      86,
+      16
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    },
+    {
+     "id": "hallazgo_ladera",
+     "cell": [
+      32,
+      47
+     ],
+     "dialogue": "vgb.dlg.hallazgo"
+    }
+   ],
+   "tiles": [
+    {
+     "tile": "car",
+     "cells": [
+      [
+       3,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "stop",
+     "cells": [
+      [
+       13,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "stop_bench",
+     "cells": [
+      [
+       13,
+       28
+      ]
+     ]
+    },
+    {
+     "tile": "route_board",
+     "cells": [
+      [
+       11,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "parcels",
+     "cells": [
+      [
+       17,
+       27
+      ],
+      [
+       18,
+       27
+      ],
+      [
+       66,
+       46
+      ]
+     ]
+    },
+    {
+     "tile": "lamp",
+     "cells": [
+      [
+       18,
+       29
+      ],
+      [
+       7,
+       29
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       46,
+       35
+      ],
+      [
+       30,
+       24
+      ],
+      [
+       45,
+       24
+      ],
+      [
+       52,
+       23
+      ],
+      [
+       63,
+       23
+      ],
+      [
+       49,
+       37
+      ],
+      [
+       55,
+       31
+      ],
+      [
+       61,
+       31
+      ],
+      [
+       66,
+       35
+      ],
+      [
+       60,
+       43
+      ],
+      [
+       76,
+       47
+      ]
+     ]
+    },
+    {
+     "tile": "plank_house",
+     "cells": [
+      [
+       2,
+       40
+      ],
+      [
+       62,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": "laundry",
+     "cells": [
+      [
+       1,
+       42
+      ],
+      [
+       27,
+       16
+      ],
+      [
+       39,
+       16
+      ],
+      [
+       70,
+       19
+      ]
+     ]
+    },
+    {
+     "tile": "planter",
+     "cells": [
+      [
+       6,
+       41
+      ],
+      [
+       7,
+       42
+      ],
+      [
+       35,
+       20
+      ],
+      [
+       35,
+       21
+      ],
+      [
+       36,
+       18
+      ],
+      [
+       48,
+       29
+      ],
+      [
+       52,
+       29
+      ],
+      [
+       60,
+       36
+      ],
+      [
+       56,
+       36
+      ]
+     ]
+    },
+    {
+     "tile": "banana",
+     "cells": [
+      [
+       0,
+       44
+      ]
+     ]
+    },
+    {
+     "tile": "bamboo",
+     "cells": [
+      [
+       6,
+       39
+      ],
+      [
+       1,
+       37
+      ],
+      [
+       46,
+       21
+      ],
+      [
+       77,
+       45
+      ],
+      [
+       40,
+       39
+      ]
+     ]
+    },
+    {
+     "tile": "posts",
+     "cells": [
+      [
+       7,
+       44
+      ],
+      [
+       7,
+       45
+      ],
+      [
+       7,
+       46
+      ],
+      [
+       7,
+       47
+      ],
+      [
+       7,
+       48
+      ],
+      [
+       7,
+       49
+      ],
+      [
+       7,
+       50
+      ],
+      [
+       7,
+       51
+      ],
+      [
+       7,
+       52
+      ],
+      [
+       11,
+       49
+      ],
+      [
+       11,
+       50
+      ],
+      [
+       11,
+       51
+      ],
+      [
+       11,
+       52
+      ]
+     ]
+    },
+    {
+     "tile": "sign",
+     "cells": [
+      [
+       11,
+       47
+      ]
+     ]
+    },
+    {
+     "tile": "coffee",
+     "cells": [
+      [
+       12,
+       37
+      ],
+      [
+       16,
+       37
+      ],
+      [
+       18,
+       37
+      ],
+      [
+       12,
+       39
+      ],
+      [
+       16,
+       39
+      ],
+      [
+       18,
+       39
+      ],
+      [
+       12,
+       41
+      ],
+      [
+       16,
+       41
+      ],
+      [
+       18,
+       41
+      ],
+      [
+       12,
+       43
+      ],
+      [
+       16,
+       43
+      ],
+      [
+       18,
+       43
+      ],
+      [
+       12,
+       45
+      ],
+      [
+       16,
+       45
+      ],
+      [
+       18,
+       45
+      ],
+      [
+       12,
+       47
+      ],
+      [
+       16,
+       47
+      ],
+      [
+       18,
+       47
+      ],
+      [
+       12,
+       49
+      ],
+      [
+       16,
+       49
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       45,
+       39
+      ],
+      [
+       69,
+       39
+      ],
+      [
+       72,
+       39
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       48,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       54,
+       41
+      ],
+      [
+       45,
+       43
+      ],
+      [
+       48,
+       43
+      ],
+      [
+       51,
+       43
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       57,
+       43
+      ],
+      [
+       69,
+       43
+      ],
+      [
+       72,
+       43
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       48,
+       45
+      ],
+      [
+       51,
+       45
+      ],
+      [
+       54,
+       45
+      ],
+      [
+       57,
+       45
+      ],
+      [
+       69,
+       45
+      ],
+      [
+       72,
+       45
+      ],
+      [
+       27,
+       38
+      ],
+      [
+       31,
+       38
+      ],
+      [
+       35,
+       38
+      ],
+      [
+       38,
+       38
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       38,
+       40
+      ],
+      [
+       27,
+       42
+      ],
+      [
+       31,
+       42
+      ],
+      [
+       35,
+       42
+      ],
+      [
+       38,
+       42
+      ],
+      [
+       27,
+       44
+      ],
+      [
+       31,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       38,
+       44
+      ],
+      [
+       27,
+       46
+      ],
+      [
+       31,
+       46
+      ],
+      [
+       35,
+       46
+      ],
+      [
+       38,
+       46
+      ]
+     ]
+    },
+    {
+     "tile": "tree",
+     "cells": [
+      [
+       15,
+       39
+      ],
+      [
+       11,
+       44
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       2,
+       37
+      ],
+      [
+       4,
+       25
+      ],
+      [
+       17,
+       25
+      ],
+      [
+       1,
+       22
+      ],
+      [
+       14,
+       22
+      ],
+      [
+       6,
+       13
+      ],
+      [
+       10,
+       23
+      ],
+      [
+       28,
+       12
+      ],
+      [
+       34,
+       12
+      ],
+      [
+       41,
+       12
+      ],
+      [
+       49,
+       21
+      ],
+      [
+       65,
+       21
+      ],
+      [
+       49,
+       15
+      ],
+      [
+       65,
+       15
+      ],
+      [
+       82,
+       21
+      ],
+      [
+       86,
+       22
+      ],
+      [
+       77,
+       30
+      ],
+      [
+       80,
+       33
+      ],
+      [
+       47,
+       44
+      ],
+      [
+       53,
+       42
+      ],
+      [
+       59,
+       46
+      ],
+      [
+       69,
+       43
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       28,
+       46
+      ],
+      [
+       34,
+       40
+      ]
+     ]
+    },
+    {
+     "tile": "fern",
+     "cells": [
+      [
+       17,
+       43
+      ],
+      [
+       2,
+       19
+      ],
+      [
+       7,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": "find",
+     "cells": [
+      [
+       18,
+       47
+      ],
+      [
+       4,
+       15
+      ],
+      [
+       46,
+       15
+      ],
+      [
+       76,
+       15
+      ],
+      [
+       86,
+       16
+      ],
+      [
+       32,
+       47
+      ]
+     ]
+    },
+    {
+     "tile": "flowers",
+     "cells": [
+      [
+       13,
+       47
+      ],
+      [
+       6,
+       34
+      ],
+      [
+       2,
+       33
+      ],
+      [
+       35,
+       19
+      ],
+      [
+       45,
+       22
+      ],
+      [
+       46,
+       21
+      ],
+      [
+       44,
+       41
+      ],
+      [
+       44,
+       45
+      ],
+      [
+       73,
+       44
+      ],
+      [
+       76,
+       41
+      ],
+      [
+       56,
+       41
+      ]
+     ]
+    },
+    {
+     "tile": "tracks",
+     "cells": [
+      [
+       6,
+       17
+      ],
+      [
+       7,
+       16
+      ],
+      [
+       8,
+       18
+      ],
+      [
+       83,
+       18
+      ],
+      [
+       84,
+       17
+      ],
+      [
+       85,
+       19
+      ]
+     ]
+    },
+    {
+     "tile": "pharmacy",
+     "cells": [
+      [
+       25,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "store",
+     "cells": [
+      [
+       29,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "produce",
+     "cells": [
+      [
+       35,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "bakery",
+     "cells": [
+      [
+       39,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "print",
+     "cells": [
+      [
+       43,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "awning",
+     "cells": [
+      [
+       35,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "awning_b",
+     "cells": [
+      [
+       39,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "crates",
+     "cells": [
+      [
+       38,
+       29
+      ],
+      [
+       47,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "car_red",
+     "cells": [
+      [
+       27,
+       35
+      ]
+     ]
+    },
+    {
+     "tile": "bench",
+     "cells": [
+      [
+       36,
+       35
+      ],
+      [
+       52,
+       36
+      ],
+      [
+       62,
+       36
+      ]
+     ]
+    },
+    {
+     "tile": "house",
+     "cells": [
+      [
+       27,
+       21
+      ],
+      [
+       41,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": "home",
+     "cells": [
+      [
+       31,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": "house_b",
+     "cells": [
+      [
+       37,
+       21
+      ],
+      [
+       64,
+       30
+      ]
+     ]
+    },
+    {
+     "tile": "mat",
+     "cells": [
+      [
+       32,
+       22
+      ],
+      [
+       33,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": "tank",
+     "cells": [
+      [
+       29,
+       14
+      ],
+      [
+       44,
+       14
+      ],
+      [
+       70,
+       16
+      ],
+      [
+       74,
+       16
+      ],
+      [
+       75,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": "church",
+     "cells": [
+      [
+       54,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": "cafe",
+     "cells": [
+      [
+       49,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "table",
+     "cells": [
+      [
+       53,
+       28
+      ],
+      [
+       53,
+       30
+      ],
+      [
+       54,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": "kiosk",
+     "cells": [
+      [
+       57,
+       33
+      ]
+     ]
+    },
+    {
+     "tile": "notices",
+     "cells": [
+      [
+       61,
+       27
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

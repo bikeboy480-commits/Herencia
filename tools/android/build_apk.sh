@@ -8,6 +8,8 @@
 # Usage: tools/android/build_apk.sh       (KEEP_CONTENT=1 keeps game/content afterwards)
 #        PROFILE=android_art_review tools/android/build_apk.sh   (art review build, D-027:
 #        adds the sealed art-only packs that profile names; APK name ends in -art-review)
+#        PROFILE=android_village tools/android/build_apk.sh   (village grey-box: its own app,
+#        dev.herencia.village, installs beside the test build; see docs/village-greybox.md)
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 GODOT="${GODOT:-$HOME/godot/godot}"
@@ -17,12 +19,18 @@ SUFFIX=""
 [ "$PROFILE" = "android_test" ] || SUFFIX="-${PROFILE#android_}"
 SUFFIX="${SUFFIX//_/-}"
 OUT="$REPO/build/herencia-pueblo-de-pruebas-${VERSION}${SUFFIX}-debug.apk"
+PRESET="Android"
+if [ "$PROFILE" = "android_village" ]; then
+  PRESET="Android Village"
+  VVER="$(sed -n 's/^version\/name="\(.*\)"/\1/p' "$REPO/game/export_presets.cfg" | tail -1)"
+  OUT="$REPO/build/herencia-village-${VVER}-debug.apk"
+fi
 cd "$REPO"
 mkdir -p "$REPO/build"
 python3 tools/build_content.py --profile "$PROFILE"
 "$GODOT" --headless --path game --import >/dev/null 2>&1
 rm -f "$OUT" "$OUT.idsig" "$OUT.sha256"
-"$GODOT" --headless --path game --export-debug Android "$OUT" 2>&1 | grep -E "ERROR|WARNING" | grep -v "adb\|daemon" || true
+"$GODOT" --headless --path game --export-debug "$PRESET" "$OUT" 2>&1 | grep -E "ERROR|WARNING" | grep -v "adb\|daemon" || true
 test -s "$OUT" || { echo "export failed: no APK"; exit 1; }
 python3 tools/verify_apk.py "$OUT" --profile "$PROFILE"
 apksigner verify "$OUT" >/dev/null 2>&1 && echo "signature: ok (debug key)"

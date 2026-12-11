@@ -1,0 +1,1918 @@
+{
+ "_about": "Grey-box trial routines for the main village (docs/village-greybox.md). Not the content format: they move into the map schema with validator checks after Matt plays the layout. Cells are [column, row]; `places` is written by tools/greybox/build_village.py. Steps: game/scripts/movement/routine_actor.gd.",
+ "day_s": 360,
+ "start_hour": 0.15,
+ "lamps_on": 0.6,
+ "lamps_off": 0.96,
+ "walk_speed_px_s": 120,
+ "phases": [
+  {
+   "name": "dusk",
+   "at": 0.55
+  },
+  {
+   "name": "night",
+   "at": 0.72
+  },
+  {
+   "name": "day",
+   "at": 0.97
+  }
+ ],
+ "places": {
+  "stop": [
+   [
+    14,
+    29
+   ],
+   [
+    15,
+    29
+   ],
+   [
+    16,
+    28
+   ]
+  ],
+  "road_south": [
+   [
+    9,
+    52
+   ],
+   [
+    9,
+    45
+   ],
+   [
+    9,
+    38
+   ]
+  ],
+  "street": [
+   [
+    28,
+    32
+   ],
+   [
+    37,
+    32
+   ],
+   [
+    45,
+    32
+   ]
+  ],
+  "shopfront": [
+   [
+    27,
+    30
+   ],
+   [
+    31,
+    30
+   ],
+   [
+    37,
+    30
+   ],
+   [
+    41,
+    30
+   ],
+   [
+    45,
+    30
+   ]
+  ],
+  "square": [
+   [
+    51,
+    35
+   ],
+   [
+    55,
+    34
+   ],
+   [
+    61,
+    33
+   ],
+   [
+    63,
+    27
+   ],
+   [
+    54,
+    27
+   ],
+   [
+    62,
+    29
+   ],
+   [
+    63,
+    35
+   ]
+  ],
+  "play": [
+   [
+    54,
+    32
+   ],
+   [
+    61,
+    34
+   ],
+   [
+    56,
+    35
+   ],
+   [
+    60,
+    29
+   ],
+   [
+    53,
+    34
+   ],
+   [
+    62,
+    31
+   ]
+  ],
+  "lane": [
+   [
+    28,
+    23
+   ],
+   [
+    35,
+    23
+   ],
+   [
+    40,
+    23
+   ],
+   [
+    44,
+    22
+   ]
+  ],
+  "coffee": [
+   [
+    44,
+    40
+   ],
+   [
+    44,
+    44
+   ],
+   [
+    48,
+    46
+   ],
+   [
+    52,
+    42
+   ],
+   [
+    56,
+    44
+   ],
+   [
+    68,
+    42
+   ],
+   [
+    72,
+    46
+   ],
+   [
+    76,
+    44
+   ]
+  ],
+  "terrace": [
+   [
+    50,
+    19
+   ],
+   [
+    64,
+    19
+   ],
+   [
+    57,
+    14
+   ],
+   [
+    50,
+    14
+   ],
+   [
+    64,
+    14
+   ]
+  ]
+ },
+ "maps": {
+  "vgb.map.village": {
+   "actors": [
+    {
+     "id": "transporte",
+     "character": "vgb.chr.transporte",
+     "sprite": "pdp.spr.herrera",
+     "start": [
+      16,
+      28
+     ],
+     "day": [
+      [
+       "look",
+       "down"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "go",
+       [
+        17,
+        28
+       ]
+      ],
+      [
+       "carry",
+       "paquete",
+       "#bd9149"
+      ],
+      [
+       "go",
+       [
+        15,
+        29
+       ]
+      ],
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "carry",
+       ""
+      ],
+      [
+       "say",
+       "vgb.str.voz_ruta"
+      ],
+      [
+       "wait",
+       5
+      ],
+      [
+       "go",
+       [
+        16,
+        27
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "go",
+       [
+        16,
+        28
+       ]
+      ]
+     ],
+     "required": true,
+     "speed": 46,
+     "dialogue": "vgb.dlg.contacto",
+     "tint": "#d8e8ff"
+    },
+    {
+     "id": "jardin",
+     "character": "vgb.chr.jardin",
+     "sprite": "pdp.spr.anciana",
+     "start": [
+      36,
+      21
+     ],
+     "day": [
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "go",
+       [
+        36,
+        19
+       ]
+      ],
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "go",
+       [
+        36,
+        20
+       ]
+      ],
+      [
+       "look",
+       "right"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "go",
+       [
+        36,
+        21
+       ]
+      ]
+     ],
+     "required": true,
+     "speed": 38,
+     "dialogue": "vgb.dlg.contacto",
+     "tint": "#ffe8c8"
+    },
+    {
+     "id": "cafe",
+     "character": "vgb.chr.cafe",
+     "sprite": "pdp.spr.vecino",
+     "start": [
+      51,
+      30
+     ],
+     "day": [
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "carry",
+       "tazas",
+       "#f8ebc5"
+      ],
+      [
+       "go",
+       [
+        54,
+        30
+       ]
+      ],
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       3
+      ],
+      [
+       "say",
+       "vgb.str.voz_cafe"
+      ],
+      [
+       "go",
+       [
+        54,
+        28
+       ]
+      ],
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       3
+      ],
+      [
+       "carry",
+       ""
+      ],
+      [
+       "go",
+       [
+        51,
+        30
+       ]
+      ]
+     ],
+     "speed": 48,
+     "dialogue": "vgb.dlg.contacto",
+     "night": [
+      [
+       "go",
+       [
+        50,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "viajero",
+     "character": "vgb.chr.viajero",
+     "sprite": "pdp.spr.muchacho",
+     "start": [
+      15,
+      27
+     ],
+     "day": [
+      [
+       "wait",
+       8
+      ],
+      [
+       "go",
+       "street"
+      ],
+      [
+       "go",
+       "shopfront"
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "go",
+       "square"
+      ],
+      [
+       "wait",
+       5
+      ],
+      [
+       "go",
+       [
+        13,
+        27
+       ]
+      ],
+      [
+       "wait",
+       10
+      ]
+     ],
+     "speed": 60,
+     "greet": "vgb.str.buenas_tardes",
+     "tint": "#d0d8ff",
+     "night": [
+      [
+       "go",
+       [
+        13,
+        27
+       ]
+      ],
+      [
+       "wait",
+       6
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "reparto",
+     "character": "vgb.chr.reparto",
+     "sprite": "pdp.spr.vendedora",
+     "start": [
+      17,
+      29
+     ],
+     "day": [
+      [
+       "carry",
+       "paquete",
+       "#bd9149"
+      ],
+      [
+       "go",
+       [
+        31,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       2
+      ],
+      [
+       "say",
+       "vgb.str.voz_paquete"
+      ],
+      [
+       "carry",
+       ""
+      ],
+      [
+       "go",
+       [
+        9,
+        50
+       ]
+      ],
+      [
+       "go",
+       [
+        17,
+        29
+       ]
+      ],
+      [
+       "wait",
+       4
+      ]
+     ],
+     "speed": 66,
+     "greet": "vgb.str.con_permiso",
+     "tint": "#ffd8a0",
+     "night": [
+      [
+       "go",
+       [
+        9,
+        52
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "verdulero",
+     "character": "vgb.chr.verdulero",
+     "sprite": "pdp.spr.vecino",
+     "start": [
+      37,
+      30
+     ],
+     "day": [
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "go",
+       [
+        38,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       2
+      ],
+      [
+       "carry",
+       "caja",
+       "#a34d42"
+      ],
+      [
+       "go",
+       [
+        36,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "carry",
+       ""
+      ],
+      [
+       "say",
+       "vgb.str.voz_fruta"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "go",
+       [
+        37,
+        30
+       ]
+      ]
+     ],
+     "speed": 46,
+     "greet": "vgb.str.buenos_dias",
+     "tint": "#fff0b0",
+     "night": [
+      [
+       "go",
+       [
+        37,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "go",
+       [
+        38,
+        30
+       ]
+      ],
+      [
+       "work",
+       4
+      ]
+     ]
+    },
+    {
+     "id": "panadera",
+     "character": "vgb.chr.panadera",
+     "sprite": "pdp.spr.herrera",
+     "start": [
+      41,
+      30
+     ],
+     "day": [
+      [
+       "enter",
+       6
+      ],
+      [
+       "carry",
+       "pan",
+       "#e5c6a0"
+      ],
+      [
+       "go",
+       [
+        52,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       2
+      ],
+      [
+       "carry",
+       ""
+      ],
+      [
+       "say",
+       "vgb.str.voz_pan"
+      ],
+      [
+       "go",
+       [
+        41,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       4
+      ]
+     ],
+     "speed": 52,
+     "greet": "vgb.str.buenas",
+     "tint": "#ffd0f0",
+     "night": [
+      [
+       "go",
+       [
+        41,
+        30
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "clienta",
+     "character": "vgb.chr.clienta",
+     "sprite": "pdp.spr.anciana",
+     "start": [
+      27,
+      30
+     ],
+     "day": [
+      [
+       "go",
+       "shopfront"
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "go",
+       "square"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "go",
+       "shopfront"
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       5
+      ]
+     ],
+     "speed": 40,
+     "greet": "vgb.str.buenas_tardes",
+     "tint": "#e0ffe0",
+     "night": [
+      [
+       "go",
+       [
+        29,
+        22
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "cliente",
+     "character": "vgb.chr.cliente",
+     "sprite": "pdp.spr.muchacho",
+     "start": [
+      45,
+      31
+     ],
+     "day": [
+      [
+       "go",
+       "square"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "go",
+       "shopfront"
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "go",
+       "street"
+      ]
+     ],
+     "speed": 54,
+     "greet": "vgb.str.que_tal",
+     "tint": "#ffe0d0",
+     "night": [
+      [
+       "go",
+       "square"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "say",
+       "vgb.str.buenas_noches"
+      ],
+      [
+       "go",
+       "street"
+      ],
+      [
+       "go",
+       "shopfront"
+      ],
+      [
+       "wait",
+       3
+      ]
+     ]
+    },
+    {
+     "id": "municipal",
+     "character": "vgb.chr.municipal",
+     "sprite": "pdp.spr.guia",
+     "start": [
+      60,
+      29
+     ],
+     "day": [
+      [
+       "go",
+       "square"
+      ],
+      [
+       "look",
+       "down"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "go",
+       "square"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "go",
+       "terrace"
+      ],
+      [
+       "work",
+       5
+      ]
+     ],
+     "speed": 42,
+     "greet": "vgb.str.buenos_dias",
+     "tint": "#d8ffd8"
+    },
+    {
+     "id": "jubilado",
+     "character": "vgb.chr.jubilado",
+     "sprite": "pdp.spr.vecino",
+     "start": [
+      54,
+      36
+     ],
+     "day": [
+      [
+       "look",
+       "left"
+      ],
+      [
+       "wait",
+       12
+      ],
+      [
+       "say",
+       "vgb.str.que_tal"
+      ],
+      [
+       "go",
+       [
+        58,
+        34
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       6
+      ],
+      [
+       "go",
+       [
+        54,
+        36
+       ]
+      ]
+     ],
+     "speed": 34,
+     "greet": "vgb.str.buenas_tardes",
+     "tint": "#e8e8e8",
+     "night": [
+      [
+       "go",
+       [
+        66,
+        31
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "rotulista",
+     "character": "vgb.chr.rotulista",
+     "sprite": "pdp.spr.muchacho",
+     "start": [
+      45,
+      30
+     ],
+     "day": [
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       8
+      ],
+      [
+       "go",
+       [
+        46,
+        30
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "go",
+       [
+        45,
+        30
+       ]
+      ]
+     ],
+     "speed": 44,
+     "greet": "vgb.str.ahorita_no",
+     "tint": "#c8f0ff",
+     "night": [
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "nina",
+     "character": "vgb.chr.nina",
+     "sprite": "pdp.spr.vendedora",
+     "start": [
+      56,
+      30
+     ],
+     "day": [
+      [
+       "go",
+       "play"
+      ],
+      [
+       "go",
+       "play"
+      ],
+      [
+       "say",
+       "vgb.str.voz_ninos"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "speed": 80,
+     "scale": 0.75,
+     "greet": "vgb.str.buenas",
+     "tint": "#ffd0f0",
+     "dusk": [
+      [
+       "go",
+       [
+        66,
+        31
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "nino",
+     "character": "vgb.chr.nino",
+     "sprite": "pdp.spr.muchacho",
+     "start": [
+      60,
+      34
+     ],
+     "day": [
+      [
+       "chase",
+       "nina",
+       9
+      ],
+      [
+       "say",
+       "vgb.str.voz_ninos"
+      ],
+      [
+       "wait",
+       1.2
+      ]
+     ],
+     "speed": 74,
+     "scale": 0.75,
+     "greet": "vgb.str.buenas",
+     "dusk": [
+      [
+       "go",
+       [
+        66,
+        31
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "vecina",
+     "character": "vgb.chr.vecina",
+     "sprite": "pdp.spr.vendedora",
+     "start": [
+      28,
+      22
+     ],
+     "day": [
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "go",
+       [
+        40,
+        22
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "say",
+       "vgb.str.voz_lluvia"
+      ],
+      [
+       "go",
+       [
+        44,
+        22
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       4
+      ],
+      [
+       "go",
+       [
+        28,
+        22
+       ]
+      ]
+     ],
+     "speed": 40,
+     "greet": "vgb.str.buenas",
+     "tint": "#d0ffd0",
+     "night": [
+      [
+       "go",
+       [
+        29,
+        22
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "reparador",
+     "character": "vgb.chr.reparador",
+     "sprite": "pdp.spr.herrera",
+     "start": [
+      43,
+      22
+     ],
+     "day": [
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       10
+      ],
+      [
+       "go",
+       [
+        40,
+        22
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "work",
+       3
+      ],
+      [
+       "go",
+       [
+        43,
+        22
+       ]
+      ]
+     ],
+     "speed": 44,
+     "greet": "vgb.str.ahorita_no",
+     "tint": "#c0c0ff",
+     "night": [
+      [
+       "go",
+       [
+        43,
+        22
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "cafetalero",
+     "character": "vgb.chr.cafetalero",
+     "sprite": "pdp.spr.guia",
+     "start": [
+      44,
+      40
+     ],
+     "day": [
+      [
+       "go",
+       "coffee"
+      ],
+      [
+       "look",
+       "left"
+      ],
+      [
+       "work",
+       6
+      ],
+      [
+       "go",
+       "coffee"
+      ],
+      [
+       "look",
+       "right"
+      ],
+      [
+       "work",
+       5
+      ],
+      [
+       "carry",
+       "costal",
+       "#c69a70"
+      ],
+      [
+       "go",
+       [
+        64,
+        46
+       ]
+      ],
+      [
+       "work",
+       3
+      ],
+      [
+       "carry",
+       ""
+      ]
+     ],
+     "speed": 42,
+     "greet": "vgb.str.buenas_tardes",
+     "tint": "#e0ffc0",
+     "night": [
+      [
+       "go",
+       [
+        64,
+        46
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    },
+    {
+     "id": "paseante",
+     "character": "vgb.chr.paseante",
+     "sprite": "pdp.spr.vendedora",
+     "start": [
+      44,
+      44
+     ],
+     "day": [
+      [
+       "go",
+       [
+        74,
+        44
+       ]
+      ],
+      [
+       "go",
+       [
+        79,
+        30
+       ]
+      ],
+      [
+       "go",
+       [
+        72,
+        38
+       ]
+      ],
+      [
+       "look",
+       "up"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "go",
+       [
+        70,
+        26
+       ]
+      ],
+      [
+       "go",
+       "square"
+      ],
+      [
+       "go",
+       [
+        57,
+        41
+       ]
+      ],
+      [
+       "go",
+       [
+        44,
+        44
+       ]
+      ],
+      [
+       "look",
+       "right"
+      ],
+      [
+       "wait",
+       4
+      ]
+     ],
+     "speed": 50,
+     "greet": "vgb.str.buenas_tardes",
+     "tint": "#fff0d0",
+     "night": [
+      [
+       "go",
+       [
+        64,
+        46
+       ]
+      ],
+      [
+       "enter",
+       99999
+      ]
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "id": "colibri_jardin_0",
+     "character": "vgb.chr.colibri",
+     "kind": "flock",
+     "start": [
+      36,
+      19
+     ],
+     "spots": [
+      [
+       36,
+       19
+      ],
+      [
+       35,
+       22
+      ],
+      [
+       37,
+       23
+      ],
+      [
+       45,
+       23
+      ],
+      [
+       46,
+       22
+      ],
+      [
+       34,
+       23
+      ]
+     ],
+     "notice": 40
+    },
+    {
+     "id": "colibri_jardin_1",
+     "character": "vgb.chr.colibri",
+     "kind": "flock",
+     "start": [
+      35,
+      22
+     ],
+     "spots": [
+      [
+       36,
+       19
+      ],
+      [
+       35,
+       22
+      ],
+      [
+       37,
+       23
+      ],
+      [
+       45,
+       23
+      ],
+      [
+       46,
+       22
+      ],
+      [
+       34,
+       23
+      ]
+     ],
+     "notice": 40
+    },
+    {
+     "id": "colibri_cafe_0",
+     "character": "vgb.chr.colibri",
+     "kind": "flock",
+     "start": [
+      44,
+      41
+     ],
+     "spots": [
+      [
+       44,
+       41
+      ],
+      [
+       44,
+       45
+      ],
+      [
+       56,
+       41
+      ],
+      [
+       73,
+       44
+      ],
+      [
+       76,
+       41
+      ],
+      [
+       72,
+       42
+      ]
+     ],
+     "notice": 40
+    },
+    {
+     "id": "colibri_cafe_1",
+     "character": "vgb.chr.colibri",
+     "kind": "flock",
+     "start": [
+      44,
+      45
+     ],
+     "spots": [
+      [
+       44,
+       41
+      ],
+      [
+       44,
+       45
+      ],
+      [
+       56,
+       41
+      ],
+      [
+       73,
+       44
+      ],
+      [
+       76,
+       41
+      ],
+      [
+       72,
+       42
+      ]
+     ],
+     "notice": 40
+    },
+    {
+     "id": "ave_camino_0",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      4,
+      34
+     ],
+     "spots": [
+      [
+       4,
+       34
+      ],
+      [
+       6,
+       35
+      ],
+      [
+       2,
+       33
+      ],
+      [
+       13,
+       36
+      ],
+      [
+       5,
+       37
+      ],
+      [
+       3,
+       31
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "ave_camino_1",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      6,
+      35
+     ],
+     "spots": [
+      [
+       4,
+       34
+      ],
+      [
+       6,
+       35
+      ],
+      [
+       2,
+       33
+      ],
+      [
+       13,
+       36
+      ],
+      [
+       5,
+       37
+      ],
+      [
+       3,
+       31
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "ave_camino_2",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      2,
+      33
+     ],
+     "spots": [
+      [
+       4,
+       34
+      ],
+      [
+       6,
+       35
+      ],
+      [
+       2,
+       33
+      ],
+      [
+       13,
+       36
+      ],
+      [
+       5,
+       37
+      ],
+      [
+       3,
+       31
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "insecto_0",
+     "character": "vgb.chr.insecto",
+     "kind": "flock",
+     "start": [
+      17,
+      46
+     ],
+     "spots": [
+      [
+       17,
+       46
+      ],
+      [
+       19,
+       45
+      ],
+      [
+       19,
+       48
+      ],
+      [
+       19,
+       44
+      ],
+      [
+       17,
+       49
+      ]
+     ],
+     "notice": 28
+    },
+    {
+     "id": "insecto_1",
+     "character": "vgb.chr.insecto",
+     "kind": "flock",
+     "start": [
+      19,
+      45
+     ],
+     "spots": [
+      [
+       17,
+       46
+      ],
+      [
+       19,
+       45
+      ],
+      [
+       19,
+       48
+      ],
+      [
+       19,
+       44
+      ],
+      [
+       17,
+       49
+      ]
+     ],
+     "notice": 28
+    },
+    {
+     "id": "ave_azotea_0",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      70,
+      18
+     ],
+     "spots": [
+      [
+       70,
+       18
+      ],
+      [
+       73,
+       15
+      ],
+      [
+       75,
+       19
+      ],
+      [
+       71,
+       21
+      ],
+      [
+       76,
+       17
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "ave_azotea_1",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      73,
+      15
+     ],
+     "spots": [
+      [
+       70,
+       18
+      ],
+      [
+       73,
+       15
+      ],
+      [
+       75,
+       19
+      ],
+      [
+       71,
+       21
+      ],
+      [
+       76,
+       17
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "ave_bosque_0",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      83,
+      16
+     ],
+     "spots": [
+      [
+       83,
+       16
+      ],
+      [
+       86,
+       19
+      ],
+      [
+       84,
+       21
+      ],
+      [
+       82,
+       17
+      ],
+      [
+       87,
+       15
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "ave_bosque_1",
+     "character": "vgb.chr.ave",
+     "kind": "flock",
+     "start": [
+      86,
+      19
+     ],
+     "spots": [
+      [
+       83,
+       16
+      ],
+      [
+       86,
+       19
+      ],
+      [
+       84,
+       21
+      ],
+      [
+       82,
+       17
+      ],
+      [
+       87,
+       15
+      ]
+     ],
+     "notice": 56
+    },
+    {
+     "id": "tlacuache",
+     "character": "vgb.chr.tlacuache",
+     "kind": "shy",
+     "start": [
+      84,
+      18
+     ],
+     "spots": [
+      [
+       83,
+       17
+      ],
+      [
+       85,
+       16
+      ],
+      [
+       86,
+       18
+      ],
+      [
+       82,
+       19
+      ],
+      [
+       80,
+       25
+      ],
+      [
+       79,
+       31
+      ]
+     ],
+     "notice": 110,
+     "out": 0.62,
+     "until": 0.95
+    }
+   ]
+  }
+ }
+}

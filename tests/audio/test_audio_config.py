@@ -66,7 +66,7 @@ def _generator():
 def test_generator_covers_every_file():
     gen = _generator()
     names = {f"music/{n}.ogg" for n in gen.MUSIC} | {f"sfx/{n}.ogg" for n in gen.SFX}
-    on_disk = {str(p.relative_to(ROOT / "game/assets/audio/placeholder"))
+    on_disk = {p.relative_to(ROOT / "game/assets/audio/placeholder").as_posix()
                for p in (ROOT / "game/assets/audio/placeholder").rglob("*.ogg")}
     assert names == on_disk
 
