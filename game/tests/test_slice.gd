@@ -475,6 +475,60 @@ func test_t09_observation_encounter_wiring() -> String:
 	return msg
 
 
+## D-054 framing: for every map object with a sprite, from every free cell where talking would
+## inspect it, the conversation fits and the sprite's whole frame (and the player's) is on
+## screen above the panel with 10 px clearance. Counts only; passes while no object has a sprite.
+func test_object_sprites_framed_from_every_inspect_cell() -> String:
+	if not available:
+		return ""
+	var s := _spawn()
+	var reg: ContentRegistry = s.registry
+	var msg := ""
+	var checked := 0
+	for map_id in reg.maps:
+		var objs: Array = reg.maps[map_id].get("objects", []).filter(func(o): return o.has("sprite"))
+		if objs.is_empty():
+			continue
+		for t in reg.maps[map_id].get("triggers", []):
+			s.state.grants["%s.%s" % [map_id, t.get("id", "")]] = true
+		s.travel(map_id, "")
+		await _frames(2)
+		s.end_conversation()
+		for o in s.map_objects:
+			var e: Dictionary = s.object_of[o]
+			if not e.has("sprite") or not o.visible:
+				continue
+			var spr = s.object_parts[o]["node"]
+			if not spr is Sprite2D:
+				msg += "%s.%s sprite not drawn; " % [map_id, e["id"]]
+				continue
+			var c0 := Vector2i(int(e["cell"][0]), int(e["cell"][1]))
+			for y in range(c0.y - 3, c0.y + 4):
+				for x in range(c0.x - 3, c0.x + 6):
+					var c := Vector2i(x, y)
+					if s.builder.is_solid(c) or s._object_rect(o).has_point(c * 32 + Vector2i(16, 16)):
+						continue
+					s.player.position = GridMapBuilder.feet_of(c)
+					if s.nearest_object() != o:
+						continue
+					var f: Dictionary = s.toggle_conversation()
+					checked += 1
+					if not f.get("fits", false):
+						msg += "%s.%s does not fit from %s; " % [map_id, e["id"], c]
+					else:
+						var cam: Vector2 = s.camera.global_position - Vector2(320, 180)
+						var r: Rect2i = o.get_meta("frame_rect")
+						var tl: Vector2 = o.global_position + Vector2(r.position) - cam
+						var pt: Vector2 = s.player.global_position + Vector2(-24, -60) - cam
+						for box in [Rect2(tl, Vector2(r.size)), Rect2(pt, Vector2(48, 64))]:
+							if box.position.x < 0 or box.position.y < 0 or box.end.x > 640 or box.end.y > 186:
+								msg += "%s.%s frame off screen from %s; " % [map_id, e["id"], c]
+					s.end_conversation()
+	print("  object sprite framing: %d inspect cells" % checked)
+	s.queue_free()
+	return msg
+
+
 ## T07 for typed input inside a called fragment (Batch 03 pilot): for every canonical input in
 ## a fragment, play its wrapper to the input (taking the option that opens it), leave there and
 ## check the wrapper's commit did not run; then reach it again, take "Elegir", finish, and check

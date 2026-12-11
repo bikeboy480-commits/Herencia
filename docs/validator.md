@@ -60,6 +60,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_STRING_MISSING / E_STRINGS_TABLE_MISSING | Text key missing from es-MX, or no es-MX table |
 | E_STRINGS_LOCALE | Strings file name differs from its locale |
 | E_MAP_SHAPE / E_MAP_BOUNDS | Map rows of different widths, or a cell or exit outside the map |
+| E_MAP_OBJECT_SPRITE | Map object `sprite` is not a creature or prop sprite, or lacks the named `animation` (default `idle`) (D-054) |
 | E_MAP_BLOCKED / E_MAP_OVERLAP | Spawn or placement on a solid cell (terrain or solid authored tile), two unconditional placements on one cell, or a solid object over an unconditional placement |
 | E_MATCH_TEST | A match test case got a different intent or result than expected |
 | E_WORLD_REALM | World catalog: specimen region or parent region in another realm |
@@ -98,7 +99,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_TIME_KIND | `spend_time` names an activity `kind` with no `reentry.per_hour` rate in the engine tuning; the default rate applies (D-044) |
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 | W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
-| W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter or tile |
+| W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter, tile or sprite |
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
 | W_STAGE_FIELD | Staging action field its `do` ignores |

@@ -119,6 +119,7 @@ class Validator:
         self.defs: dict[str, Def] = {}
         self.strings: dict[str, dict[str, tuple[Pack, str]]] = defaultdict(dict)
         self.refs = []          # (types, id, ctx, ptr)
+        self.object_sprites = []  # (sprite id, animation, ctx, ptr) of map objects (D-054)
         self.text_refs = []     # (key, ctx, ptr)
         self.local_refs = []    # (kind, parent_id, local, ctx, ptr)
         self.grants: dict[str, tuple] = {}
@@ -666,8 +667,11 @@ class Validator:
                     self.condition(o["conditions"], ctx, op + "/conditions")
                 if "tile" in o:
                     self._map_tile_ref(m, o["tile"], ctx, op + "/tile")
-                if not ("dialogue" in o or "encounter" in o or "tile" in o):
-                    self.warn("W_MAP_OBJECT_EMPTY", ctx, op, "object has no dialogue, encounter or tile")
+                if "sprite" in o:
+                    self.ref(("sprite",), o["sprite"], ctx, op + "/sprite")
+                    self.object_sprites.append((o["sprite"], o.get("animation", "idle"), ctx, op))
+                if not ("dialogue" in o or "encounter" in o or "tile" in o or "sprite" in o):
+                    self.warn("W_MAP_OBJECT_EMPTY", ctx, op, "object has no dialogue, encounter, tile or sprite")
                 if rect_ok(o["cell"], o.get("size"), op) and o.get("solid"):
                     w, h = o.get("size", [1, 1])
                     for yy in range(o["cell"][1], o["cell"][1] + h):
@@ -1322,6 +1326,18 @@ class Validator:
             if vis is not None and target.pack.id not in vis:
                 self.err("E_REF_SCOPE", ctx, ptr, "{id} belongs to pack {other} which is not a dependency",
                          id=Id(ident), other=Id(target.pack.id))
+
+        for sid, anim, ctx, ptr in self.object_sprites:
+            target = self.defs.get(sid)
+            if target is None or target.type != "sprite":
+                continue  # reported above
+            cls = target.data.get("class")
+            if cls not in ("creature", "prop"):
+                self.err("E_MAP_OBJECT_SPRITE", ctx, ptr + "/sprite",
+                         "sprite {id} is class {cls}; map objects take creature or prop sprites", id=Id(sid), cls=cls)
+            if anim not in target.data.get("animations", {}):
+                self.err("E_MAP_OBJECT_SPRITE", ctx, ptr + ("/animation" if anim != "idle" else "/sprite"),
+                         "sprite {id} has no animation {anim}", id=Id(sid), anim=Local(anim))
 
         for kind, parent, loc, ctx, ptr in self.local_refs:
             target = self.defs.get(parent)
