@@ -1,0 +1,581 @@
+{
+ "kind": "dialogue",
+ "schema_version": "0.1",
+ "dialogues": [
+  {
+   "id": "bmk.dlg.panadera",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.panadera"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.panadera",
+     "text": "bmk.str.panadera_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.panadera_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.panadera_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.panadera_op2",
+       "next": "r2"
+      },
+      {
+       "id": "op3",
+       "text": "bmk.str.panadera_op3",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.panadera",
+     "text": "bmk.str.panadera_r1",
+     "next": "fin"
+    },
+    {
+     "id": "r2",
+     "type": "line",
+     "speaker": "bmk.chr.panadera",
+     "text": "bmk.str.panadera_r2",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.alfarero",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.alfarero"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.alfarero",
+     "text": "bmk.str.alfarero_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.alfarero_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.alfarero_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.alfarero_op2",
+       "next": "r2"
+      },
+      {
+       "id": "op3",
+       "text": "bmk.str.alfarero_op3",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.alfarero",
+     "text": "bmk.str.alfarero_r1",
+     "next": "fin"
+    },
+    {
+     "id": "r2",
+     "type": "line",
+     "speaker": "bmk.chr.alfarero",
+     "text": "bmk.str.alfarero_r2",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.vecina",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.vecina"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.vecina",
+     "text": "bmk.str.vecina_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.vecina_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.vecina_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.vecina_op2",
+       "next": "r2"
+      },
+      {
+       "id": "op3",
+       "text": "bmk.str.vecina_op3",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.vecina",
+     "text": "bmk.str.vecina_r1",
+     "next": "fin"
+    },
+    {
+     "id": "r2",
+     "type": "line",
+     "speaker": "bmk.chr.vecina",
+     "text": "bmk.str.vecina_r2",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.farolero",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.farolero"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.farolero",
+     "text": "bmk.str.farolero_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.farolero_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.farolero_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.farolero_op2",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.farolero",
+     "text": "bmk.str.farolero_r1",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.monte",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.recolectora"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.monte_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.monte_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.monte_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.monte_op2",
+       "next": "r2"
+      },
+      {
+       "id": "op3",
+       "text": "bmk.str.monte_op3",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.monte_r1",
+     "next": "fin"
+    },
+    {
+     "id": "r2",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.monte_r2",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.puesto",
+   "start": "hola",
+   "participants": [
+    "bmk.chr.recolectora"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.puesto_hola",
+     "next": "menu"
+    },
+    {
+     "id": "menu",
+     "type": "choice",
+     "prompt": "bmk.str.puesto_hola",
+     "options": [
+      {
+       "id": "op1",
+       "text": "bmk.str.puesto_op1",
+       "next": "r1"
+      },
+      {
+       "id": "op2",
+       "text": "bmk.str.puesto_op2",
+       "next": "fin"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.puesto_r1",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.letrero",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "bmk.str.letrero",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.hallazgo",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "bmk.str.hallazgo",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.fogata",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "bmk.str.fogata",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.altar",
+   "start": "a",
+   "nodes": [
+    {
+     "id": "a",
+     "type": "line",
+     "text": "bmk.str.altar",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  },
+  {
+   "id": "bmk.dlg.voces",
+   "start": "v0",
+   "tags": [
+    "ambient"
+   ],
+   "nodes": [
+    {
+     "id": "v0",
+     "type": "line",
+     "speaker": "bmk.chr.verdulera",
+     "text": "bmk.str.voz_grito1",
+     "next": "v1"
+    },
+    {
+     "id": "v1",
+     "type": "line",
+     "speaker": "bmk.chr.verdulera",
+     "text": "bmk.str.voz_caida",
+     "next": "v2"
+    },
+    {
+     "id": "v2",
+     "type": "line",
+     "speaker": "bmk.chr.verdulera",
+     "text": "bmk.str.voz_ladron",
+     "next": "v3"
+    },
+    {
+     "id": "v3",
+     "type": "line",
+     "speaker": "bmk.chr.verdulera",
+     "text": "bmk.str.voz_saludo_v",
+     "next": "v4"
+    },
+    {
+     "id": "v4",
+     "type": "line",
+     "speaker": "bmk.chr.alfarero",
+     "text": "bmk.str.voz_grito2",
+     "next": "v5"
+    },
+    {
+     "id": "v5",
+     "type": "line",
+     "speaker": "bmk.chr.alfarero",
+     "text": "bmk.str.voz_menos2",
+     "next": "v6"
+    },
+    {
+     "id": "v6",
+     "type": "line",
+     "speaker": "bmk.chr.clienta",
+     "text": "bmk.str.voz_menos1",
+     "next": "v7"
+    },
+    {
+     "id": "v7",
+     "type": "line",
+     "speaker": "bmk.chr.clienta",
+     "text": "bmk.str.voz_llevo",
+     "next": "v8"
+    },
+    {
+     "id": "v8",
+     "type": "line",
+     "speaker": "bmk.chr.clienta",
+     "text": "bmk.str.voz_saludo_c",
+     "next": "v9"
+    },
+    {
+     "id": "v9",
+     "type": "line",
+     "speaker": "bmk.chr.cliente",
+     "text": "bmk.str.voz_mirando",
+     "next": "v10"
+    },
+    {
+     "id": "v10",
+     "type": "line",
+     "speaker": "bmk.chr.joven",
+     "text": "bmk.str.voz_prisa",
+     "next": "v11"
+    },
+    {
+     "id": "v11",
+     "type": "line",
+     "speaker": "bmk.chr.nina",
+     "text": "bmk.str.voz_corre1",
+     "next": "v12"
+    },
+    {
+     "id": "v12",
+     "type": "line",
+     "speaker": "bmk.chr.nino",
+     "text": "bmk.str.voz_corre2",
+     "next": "v13"
+    },
+    {
+     "id": "v13",
+     "type": "line",
+     "speaker": "bmk.chr.vecina",
+     "text": "bmk.str.voz_gatos1",
+     "next": "v14"
+    },
+    {
+     "id": "v14",
+     "type": "line",
+     "speaker": "bmk.chr.vecino",
+     "text": "bmk.str.voz_gatos2",
+     "next": "v15"
+    },
+    {
+     "id": "v15",
+     "type": "line",
+     "speaker": "bmk.chr.vecina",
+     "text": "bmk.str.voz_juego1",
+     "next": "v16"
+    },
+    {
+     "id": "v16",
+     "type": "line",
+     "speaker": "bmk.chr.vecino",
+     "text": "bmk.str.voz_juego2",
+     "next": "v17"
+    },
+    {
+     "id": "v17",
+     "type": "line",
+     "speaker": "bmk.chr.panadera",
+     "text": "bmk.str.voz_pan",
+     "next": "v18"
+    },
+    {
+     "id": "v18",
+     "type": "line",
+     "speaker": "bmk.chr.ayudante",
+     "text": "bmk.str.voz_masa",
+     "next": "v19"
+    },
+    {
+     "id": "v19",
+     "type": "line",
+     "speaker": "bmk.chr.farolero",
+     "text": "bmk.str.voz_farol",
+     "next": "v20"
+    },
+    {
+     "id": "v20",
+     "type": "line",
+     "speaker": "bmk.chr.lavandera",
+     "text": "bmk.str.voz_agua",
+     "next": "v21"
+    },
+    {
+     "id": "v21",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.voz_hierba1",
+     "next": "v22"
+    },
+    {
+     "id": "v22",
+     "type": "line",
+     "speaker": "bmk.chr.recolectora",
+     "text": "bmk.str.voz_hierba2",
+     "next": "v23"
+    },
+    {
+     "id": "v23",
+     "type": "line",
+     "speaker": "bmk.chr.cliente",
+     "text": "bmk.str.voz_noche",
+     "next": "a0"
+    },
+    {
+     "id": "a0",
+     "type": "line",
+     "text": "bmk.str.aviso_timida",
+     "next": "a1"
+    },
+    {
+     "id": "a1",
+     "type": "line",
+     "text": "bmk.str.aviso_huye",
+     "next": "a2"
+    },
+    {
+     "id": "a2",
+     "type": "line",
+     "text": "bmk.str.aviso_mirador",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "kind": "sprites",
+ "schema_version": "0.1",
+ "sprites": [
+  {
+   "id": "bmk.spr.ave",
+   "class": "creature",
+   "image": "assets/sprites/creatures/ave.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "bmk.spr.pastador",
+   "class": "creature",
+   "image": "assets/sprites/creatures/pastador.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "bmk.spr.cazador",
+   "class": "creature",
+   "image": "assets/sprites/creatures/cazador.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "bmk.spr.ladron",
+   "class": "creature",
+   "image": "assets/sprites/creatures/ladron.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "bmk.spr.timida",
+   "class": "creature",
+   "image": "assets/sprites/creatures/timida.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    28
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -8,
+    "w": 16,
+    "h": 8
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 110,
+     "advance_px": 10,
+     "loop": true
+    }
+   }
+  }
+ ]
+}

@@ -42,6 +42,8 @@ PROFILES = {
     # Phone art review build: the test build plus named sealed art-only packs, so Matt can
     # review new sprites at game scale (D-027). The scene places them; no story content.
     "android_art_review": ["pueblo_de_pruebas", "core_art", "field_01"],
+    # Grey-box benchmark app (docs/benchmark-scene.md): installs beside the test build.
+    "android_benchmark": ["pueblo_de_pruebas", "benchmark_01", "core_art"],
 }
 
 # Sealed packs a profile may ship, by profile. Each must be art only (see art_only_problems).

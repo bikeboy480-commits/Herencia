@@ -1,0 +1,87 @@
+{
+ "kind": "characters",
+ "schema_version": "0.1",
+ "characters": [
+  {
+   "id": "bmk.chr.panadera",
+   "name": "bmk.str.chr_panadera"
+  },
+  {
+   "id": "bmk.chr.ayudante",
+   "name": "bmk.str.chr_ayudante"
+  },
+  {
+   "id": "bmk.chr.verdulera",
+   "name": "bmk.str.chr_verdulera"
+  },
+  {
+   "id": "bmk.chr.alfarero",
+   "name": "bmk.str.chr_alfarero"
+  },
+  {
+   "id": "bmk.chr.clienta",
+   "name": "bmk.str.chr_clienta"
+  },
+  {
+   "id": "bmk.chr.cliente",
+   "name": "bmk.str.chr_cliente"
+  },
+  {
+   "id": "bmk.chr.joven",
+   "name": "bmk.str.chr_joven"
+  },
+  {
+   "id": "bmk.chr.nina",
+   "name": "bmk.str.chr_nina"
+  },
+  {
+   "id": "bmk.chr.nino",
+   "name": "bmk.str.chr_nino"
+  },
+  {
+   "id": "bmk.chr.vecina",
+   "name": "bmk.str.chr_vecina"
+  },
+  {
+   "id": "bmk.chr.vecino",
+   "name": "bmk.str.chr_vecino"
+  },
+  {
+   "id": "bmk.chr.farolero",
+   "name": "bmk.str.chr_farolero"
+  },
+  {
+   "id": "bmk.chr.recolectora",
+   "name": "bmk.str.chr_recolectora"
+  },
+  {
+   "id": "bmk.chr.lavandera",
+   "name": "bmk.str.chr_lavandera"
+  },
+  {
+   "id": "bmk.chr.ave",
+   "name": "bmk.str.chr_ave",
+   "sprite": "bmk.spr.ave"
+  },
+  {
+   "id": "bmk.chr.pastador",
+   "name": "bmk.str.chr_pastador",
+   "sprite": "bmk.spr.pastador"
+  },
+  {
+   "id": "bmk.chr.cazador",
+   "name": "bmk.str.chr_cazador",
+   "sprite": "bmk.spr.cazador"
+  },
+  {
+   "id": "bmk.chr.ladron",
+   "name": "bmk.str.chr_ladron",
+   "sprite": "bmk.spr.ladron"
+  },
+  {
+   "id": "bmk.chr.timida",
+   "name": "bmk.str.chr_timida",
+   "sprite": "bmk.spr.timida"
+  }
+ ]
+}

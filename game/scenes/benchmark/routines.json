@@ -1,0 +1,309 @@
+{
+ "_about": "Prototype routines for the grey-box benchmark (docs/benchmark-scene.md). Not the content format: they move into the map schema once the scene is approved. Cells are [column, row]. Steps: game/scripts/movement/routine_actor.gd.",
+ "evening_s": 300,
+ "walk_speed_px_s": 96,
+ "phases": [
+  {
+   "name": "dusk",
+   "at": 0.2
+  },
+  {
+   "name": "trade",
+   "at": 0.25
+  },
+  {
+   "name": "night",
+   "at": 0.8
+  }
+ ],
+ "places": {
+  "juego": [[68, 25], [73, 21], [78, 20], [86, 21], [65, 24], [60, 24], [62, 20], [90, 26], [95, 26], [69, 20]],
+  "hierbas": [[24, 14], [29, 16], [26, 22], [24, 26], [28, 10], [30, 24]]
+ },
+ "maps": {
+  "bmk.map.evening": {
+   "actors": [
+    {
+     "id": "panadera",
+     "character": "bmk.chr.panadera",
+     "sprite": "pdp.spr.herrera",
+     "speed": 54,
+     "start": [77, 24],
+     "dialogue": "bmk.dlg.panadera",
+     "day": [["work", 3], ["say", "bmk.str.voz_pan"], ["go", [73, 19]], ["enter", 7], ["carry", "pan", "#e5c6a0"], ["go", [77, 24]], ["look", "down"], ["work", 3], ["carry", ""], ["wait", 4], ["say", "bmk.str.voz_pan"], ["work", 4]]
+    },
+    {
+     "id": "verdulera",
+     "character": "bmk.chr.verdulera",
+     "sprite": "pdp.spr.vendedora",
+     "speed": 50,
+     "start": [74, 24],
+     "greet": "bmk.str.voz_saludo_v",
+     "day": [["look", "down"], ["work", 5], ["say", "bmk.str.voz_grito1"], ["work", 5], ["say", "bmk.str.voz_saludo_v"], ["wait", 3], ["say", "bmk.str.voz_caida"], ["drop", -2, 0], ["signal", "caida"], ["wait", 5], ["look", "left"], ["say", "bmk.str.voz_ladron"], ["go", [78, 20]], ["carry", "caja", "#a34d42"], ["wait", 1.5], ["go", [74, 24]], ["carry", ""]]
+    },
+    {
+     "id": "alfarero",
+     "character": "bmk.chr.alfarero",
+     "sprite": "pdp.spr.vecino",
+     "speed": 50,
+     "start": [81, 21],
+     "dialogue": "bmk.dlg.alfarero",
+     "day": [["look", "down"], ["work", 5], ["say", "bmk.str.voz_grito2"], ["await", "regateo", 14], ["reply", "bmk.str.voz_menos2"], ["signal", "respuesta"], ["work", 4], ["go", [79, 21]], ["work", 3], ["go", [81, 21]]]
+    },
+    {
+     "id": "clienta",
+     "character": "bmk.chr.clienta",
+     "sprite": "pdp.spr.anciana",
+     "speed": 40,
+     "start": [86, 19],
+     "greet": "bmk.str.voz_saludo_c",
+     "tint": "#ffe0d0",
+     "night": [["go", [89, 18]], ["enter", 99999]],
+     "day": [["go", [81, 23]], ["look", "up"], ["wait", 2], ["say", "bmk.str.voz_menos1"], ["signal", "regateo"], ["await", "respuesta", 6], ["wait", 2], ["say", "bmk.str.voz_llevo"], ["carry", "jarro", "#ad7656"], ["go", [74, 26]], ["look", "up"], ["wait", 4], ["go", [89, 18]], ["enter", 14], ["carry", ""], ["go", [77, 26]], ["look", "up"], ["wait", 4]]
+    },
+    {
+     "id": "cliente",
+     "character": "bmk.chr.cliente",
+     "sprite": "pdp.spr.vecino",
+     "speed": 46,
+     "start": [70, 20],
+     "greet": "bmk.str.voz_mirando",
+     "tint": "#d0d8ff",
+     "night": [["say", "bmk.str.voz_noche"], ["go", [97, 18]], ["enter", 99999]],
+     "day": [["go", [59, 26]], ["look", "up"], ["wait", 3], ["go", [74, 26]], ["look", "up"], ["wait", 4], ["say", "bmk.str.voz_mirando"], ["go", [84, 26]], ["look", "up"], ["wait", 3], ["go", [98, 23]], ["look", "up"], ["wait", 4], ["go", [78, 26]], ["look", "up"], ["carry", "pan", "#e5c6a0"], ["wait", 2], ["go", [97, 18]], ["enter", 10], ["carry", ""]]
+    },
+    {
+     "id": "joven",
+     "character": "bmk.chr.joven",
+     "sprite": "pdp.spr.muchacho",
+     "speed": 78,
+     "start": [104, 32],
+     "greet": "bmk.str.voz_prisa",
+     "day": [["go", [94, 27]], ["go", [90, 19]], ["go", [71, 20]], ["wait", 1], ["go", [67, 29]], ["carry", "flores", "#f1c1a0"], ["go", [35, 32]], ["look", "right"], ["work", 5], ["carry", ""], ["wait", 3], ["go", [47, 32]], ["wait", 2], ["carry", "caja", "#bd9149"], ["go", [80, 32]], ["go", [104, 32]], ["wait", 2], ["carry", ""]]
+    },
+    {
+     "id": "nina",
+     "character": "bmk.chr.nina",
+     "sprite": "pdp.spr.vendedora",
+     "speed": 92,
+     "start": [68, 24],
+     "scale": 0.75,
+     "tint": "#ffd0f0",
+     "greet": "bmk.str.voz_corre1",
+     "night": [["go", [91, 25]], ["enter", 99999]],
+     "day": [["go", "juego"], ["go", "juego"], ["say", "bmk.str.voz_corre1"], ["go", "@player"], ["go", "juego"], ["wait", 1]]
+    },
+    {
+     "id": "nino",
+     "character": "bmk.chr.nino",
+     "sprite": "pdp.spr.muchacho",
+     "speed": 84,
+     "start": [72, 21],
+     "scale": 0.75,
+     "greet": "bmk.str.voz_corre2",
+     "night": [["go", [91, 25]], ["enter", 99999]],
+     "day": [["chase", "nina", 9], ["say", "bmk.str.voz_corre2"], ["wait", 1.2]]
+    },
+    {
+     "id": "vecina",
+     "character": "bmk.chr.vecina",
+     "sprite": "pdp.spr.anciana",
+     "speed": 40,
+     "start": [64, 21],
+     "dialogue": "bmk.dlg.vecina",
+     "day": [["look", "right"], ["near", 150, 12], ["say", "bmk.str.voz_gatos1"], ["signal", "gatos"], ["wait", 4], ["work", 3], ["say", "bmk.str.voz_juego1"], ["signal", "turno"], ["wait", 6], ["go", [62, 20]], ["wait", 2], ["go", [64, 21]]]
+    },
+    {
+     "id": "vecino",
+     "character": "bmk.chr.vecino",
+     "sprite": "pdp.spr.vecino",
+     "speed": 40,
+     "start": [67, 21],
+     "greet": "bmk.str.voz_juego2",
+     "day": [["look", "left"], ["await", "gatos", 20], ["wait", 1.5], ["reply", "bmk.str.voz_gatos2"], ["await", "turno", 14], ["reply", "bmk.str.voz_juego2"], ["work", 5]]
+    },
+    {
+     "id": "farolero",
+     "character": "bmk.chr.farolero",
+     "sprite": "pdp.spr.guia",
+     "speed": 54,
+     "start": [73, 33],
+     "dialogue": "bmk.dlg.farolero",
+     "tint": "#ffe8b0",
+     "dusk": [["go", [73, 32]], ["look", "left"], ["work", 1.6], ["lamp", 7], ["go", [49, 32]], ["look", "left"], ["work", 1.6], ["lamp", 9], ["say", "bmk.str.voz_farol"], ["go", [65, 26]], ["look", "left"], ["work", 1.6], ["lamp", 0], ["say", "bmk.str.voz_farol"], ["go", [72, 26]], ["look", "left"], ["work", 1.6], ["lamp", 1], ["go", [58, 20]], ["look", "left"], ["work", 1.6], ["lamp", 6], ["say", "bmk.str.voz_farol"], ["go", [61, 21]], ["look", "left"], ["work", 1.6], ["lamp", 2], ["go", [85, 20]], ["look", "left"], ["work", 1.6], ["lamp", 3], ["say", "bmk.str.voz_farol"], ["go", [87, 20]], ["look", "down"], ["work", 1.6], ["lamp", 4], ["go", [95, 19]], ["look", "right"], ["work", 1.6], ["lamp", 5], ["go", [93, 32]], ["look", "left"], ["work", 1.6], ["lamp", 8], ["go", [70, 20]], ["wait", 4], ["go", [83, 20]], ["wait", 4], ["go", [66, 26]], ["wait", 4]],
+     "night": [["go", [70, 20]], ["look", "down"], ["wait", 5], ["go", [90, 19]], ["wait", 3], ["go", [66, 26]], ["look", "up"], ["wait", 5], ["go", [60, 32]], ["wait", 3]],
+     "day": [["go", [73, 33]], ["look", "up"], ["work", 4], ["go", [78, 33]], ["work", 4], ["go", [66, 32]], ["wait", 2]]
+    },
+    {
+     "id": "recolectora",
+     "character": "bmk.chr.recolectora",
+     "sprite": "pdp.spr.vendedora",
+     "speed": 58,
+     "start": [26, 21],
+     "dialogue": "bmk.dlg.monte",
+     "tint": "#d0ffd0",
+     "trade": [["carry", "hierbas", "#70904e"], ["go", [62, 24]], ["dialogue", "bmk.dlg.puesto"], ["carry", ""], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4]],
+     "day": [["go", "hierbas"], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba1"], ["carry", "hierbas", "#70904e"], ["wait", 1]]
+    },
+    {
+     "id": "lavandera",
+     "character": "bmk.chr.lavandera",
+     "sprite": "pdp.spr.herrera",
+     "speed": 46,
+     "start": [53, 35],
+     "greet": "bmk.str.voz_agua",
+     "tint": "#d8e8ff",
+     "night": [["carry", "ropa", "#dfd4e9"], ["go", [54, 26]], ["enter", 99999]],
+     "day": [["go", [53, 35]], ["look", "left"], ["work", 7], ["say", "bmk.str.voz_agua"], ["work", 5], ["carry", "ropa", "#dfd4e9"], ["go", [52, 34]], ["look", "up"], ["work", 4], ["carry", ""], ["go", [55, 35]], ["look", "right"], ["work", 6]]
+    }
+   ],
+   "creatures": [
+    {
+     "id": "ave_monte_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [5, 24],
+     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "notice": 56
+    },
+    {
+     "id": "ave_monte_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [6, 24],
+     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "notice": 56
+    },
+    {
+     "id": "ave_monte_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [4, 16],
+     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "notice": 56
+    },
+    {
+     "id": "ave_arroyo_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [17, 14],
+     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "notice": 56
+    },
+    {
+     "id": "ave_arroyo_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [15, 18],
+     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "notice": 56
+    },
+    {
+     "id": "ave_arroyo_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [16, 22],
+     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "notice": 56
+    },
+    {
+     "id": "ave_plaza_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [69, 25],
+     "spots": [[69, 25], [74, 20], [87, 20], [60, 23], [80, 26]],
+     "notice": 44
+    },
+    {
+     "id": "ave_plaza_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [68, 24],
+     "spots": [[69, 25], [74, 20], [87, 20], [60, 23], [80, 26]],
+     "notice": 44
+    },
+    {
+     "id": "ave_plaza_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [74, 20],
+     "spots": [[69, 25], [74, 20], [87, 20], [60, 23], [80, 26]],
+     "notice": 44
+    },
+    {
+     "id": "ave_vado_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [36, 21],
+     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
+     "notice": 60
+    },
+    {
+     "id": "ave_vado_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [37, 22],
+     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
+     "notice": 60
+    },
+    {
+     "id": "ave_vado_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [39, 14],
+     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
+     "notice": 60
+    },
+    {
+     "id": "pastador",
+     "character": "bmk.chr.pastador",
+     "kind": "grazer",
+     "start": [24, 22],
+     "spots": [[23, 14], [29, 12], [24, 22], [29, 22], [23, 28], [28, 26]],
+     "notice": 84
+    },
+    {
+     "id": "cazador",
+     "character": "bmk.chr.cazador",
+     "kind": "hunter",
+     "start": [30, 26],
+     "spots": [[30, 26], [27, 28], [29, 25]],
+     "notice": 70,
+     "prey": "pastador"
+    },
+    {
+     "id": "ladron",
+     "character": "bmk.chr.ladron",
+     "kind": "thief",
+     "start": [76, 14],
+     "spots": [[76, 14], [73, 14], [72, 13]],
+     "notice": 40,
+     "run": 165
+    },
+    {
+     "id": "timida",
+     "character": "bmk.chr.timida",
+     "kind": "shy",
+     "start": [59, 7],
+     "spots": [[72, 7], [68, 7], [66, 8], [61, 6], [63, 7]],
+     "notice": 100,
+     "out": 0.15
+    }
+   ]
+  },
+  "bmk.map.bakery": {
+   "actors": [
+    {
+     "id": "ayudante",
+     "character": "bmk.chr.ayudante",
+     "sprite": "pdp.spr.muchacho",
+     "speed": 44,
+     "start": [5, 5],
+     "greet": "bmk.str.voz_masa",
+     "day": [["go", [5, 5]], ["look", "down"], ["work", 6], ["say", "bmk.str.voz_masa"], ["go", [11, 5]], ["carry", "harina", "#e1ded1"], ["wait", 1], ["go", [5, 5]], ["work", 4], ["carry", ""], ["go", [3, 4]], ["look", "up"], ["work", 4]]
+    }
+   ],
+   "creatures": []
+  }
+ }
+}

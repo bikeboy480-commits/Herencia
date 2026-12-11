@@ -1,0 +1,11 @@
+{
+  "format": "herencia.pack",
+  "id": "benchmark_01",
+  "namespace": "bmk",
+  "version": "0.1.0",
+  "schema_version": "0.1",
+  "classification": "noncanonical",
+  "visibility": "public",
+  "dependencies": [{"id": "pueblo_de_pruebas", "version": ">=0.6.0"}],
+  "tags": ["sandbox", "benchmark"]
+}

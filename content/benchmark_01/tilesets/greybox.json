@@ -1,0 +1,641 @@
+{
+ "kind": "tilesets",
+ "schema_version": "0.1",
+ "tilesets": [
+  {
+   "id": "bmk.ts.greybox",
+   "image": "assets/tilesets/greybox.png",
+   "tile_size": 32,
+   "terrains": [
+    "grass",
+    "path",
+    "plaza",
+    "stairs",
+    "bridge",
+    "water",
+    "cliff",
+    "valley",
+    "forest",
+    "wall",
+    "floor"
+   ],
+   "tiles": [
+    {
+     "id": "grass_full",
+     "origin": [
+      0,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "grass"
+    },
+    {
+     "id": "path_full",
+     "origin": [
+      1,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "path"
+    },
+    {
+     "id": "plaza_full",
+     "origin": [
+      2,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "plaza"
+    },
+    {
+     "id": "stairs_full",
+     "origin": [
+      3,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "stairs"
+    },
+    {
+     "id": "bridge_full",
+     "origin": [
+      4,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "bridge"
+    },
+    {
+     "id": "water_full",
+     "origin": [
+      5,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "water"
+    },
+    {
+     "id": "cliff_full",
+     "origin": [
+      6,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "cliff"
+    },
+    {
+     "id": "valley_full",
+     "origin": [
+      7,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "valley"
+    },
+    {
+     "id": "forest_full",
+     "origin": [
+      8,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "forest"
+    },
+    {
+     "id": "wall_full",
+     "origin": [
+      9,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "wall"
+    },
+    {
+     "id": "floor_full",
+     "origin": [
+      10,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "floor"
+    },
+    {
+     "id": "tree",
+     "origin": [
+      11,
+      15
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      3
+     ],
+     "collision": [
+      {
+       "x": 22,
+       "y": 76,
+       "w": 20,
+       "h": 16
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "origin": [
+      8,
+      9
+     ],
+     "layer": "objects",
+     "size": [
+      6,
+      5
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 64,
+       "w": 192,
+       "h": 96
+      }
+     ]
+    },
+    {
+     "id": "store",
+     "origin": [
+      0,
+      9
+     ],
+     "layer": "objects",
+     "size": [
+      8,
+      6
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 64,
+       "w": 256,
+       "h": 128
+      }
+     ]
+    },
+    {
+     "id": "bakery",
+     "origin": [
+      6,
+      1
+     ],
+     "layer": "objects",
+     "size": [
+      8,
+      6
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 64,
+       "w": 256,
+       "h": 96
+      },
+      {
+       "x": 0,
+       "y": 160,
+       "w": 128,
+       "h": 32
+      },
+      {
+       "x": 160,
+       "y": 160,
+       "w": 96,
+       "h": 32
+      }
+     ]
+    },
+    {
+     "id": "granary",
+     "origin": [
+      0,
+      1
+     ],
+     "layer": "objects",
+     "size": [
+      6,
+      8
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 128,
+       "w": 192,
+       "h": 128
+      }
+     ]
+    },
+    {
+     "id": "stall_red",
+     "origin": [
+      0,
+      21
+     ],
+     "layer": "objects",
+     "size": [
+      3,
+      1
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 4,
+       "w": 96,
+       "h": 24
+      }
+     ]
+    },
+    {
+     "id": "stall_blue",
+     "origin": [
+      13,
+      20
+     ],
+     "layer": "objects",
+     "size": [
+      3,
+      1
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 4,
+       "w": 96,
+       "h": 24
+      }
+     ]
+    },
+    {
+     "id": "awning_red",
+     "origin": [
+      8,
+      15
+     ],
+     "layer": "overhead",
+     "size": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "awning_blue",
+     "origin": [
+      5,
+      15
+     ],
+     "layer": "overhead",
+     "size": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "well",
+     "origin": [
+      11,
+      18
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      2
+     ],
+     "collision": [
+      {
+       "x": 2,
+       "y": 26,
+       "w": 60,
+       "h": 36
+      }
+     ]
+    },
+    {
+     "id": "bench",
+     "origin": [
+      3,
+      21
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      1
+     ],
+     "collision": [
+      {
+       "x": 4,
+       "y": 10,
+       "w": 56,
+       "h": 16
+      }
+     ]
+    },
+    {
+     "id": "crates",
+     "origin": [
+      11,
+      21
+     ],
+     "layer": "objects",
+     "collision": [
+      {
+       "x": 1,
+       "y": 4,
+       "w": 30,
+       "h": 27
+      }
+     ]
+    },
+    {
+     "id": "cart",
+     "origin": [
+      6,
+      18
+     ],
+     "layer": "objects",
+     "size": [
+      3,
+      2
+     ],
+     "collision": [
+      {
+       "x": 4,
+       "y": 34,
+       "w": 88,
+       "h": 26
+      }
+     ]
+    },
+    {
+     "id": "lamp",
+     "origin": [
+      13,
+      18
+     ],
+     "layer": "objects",
+     "size": [
+      1,
+      2
+     ],
+     "collision": [
+      {
+       "x": 11,
+       "y": 52,
+       "w": 10,
+       "h": 10
+      }
+     ]
+    },
+    {
+     "id": "arch",
+     "origin": [
+      0,
+      18
+     ],
+     "layer": "overhead",
+     "size": [
+      6,
+      2
+     ]
+    },
+    {
+     "id": "bunting",
+     "origin": [
+      0,
+      20
+     ],
+     "layer": "overhead",
+     "size": [
+      6,
+      1
+     ]
+    },
+    {
+     "id": "laundry",
+     "origin": [
+      6,
+      20
+     ],
+     "layer": "overhead",
+     "size": [
+      4,
+      1
+     ]
+    },
+    {
+     "id": "canopy",
+     "origin": [
+      0,
+      15
+     ],
+     "layer": "overhead",
+     "size": [
+      5,
+      3
+     ]
+    },
+    {
+     "id": "campfire",
+     "origin": [
+      9,
+      21
+     ],
+     "layer": "objects",
+     "collision": [
+      {
+       "x": 4,
+       "y": 10,
+       "w": 24,
+       "h": 18
+      }
+     ]
+    },
+    {
+     "id": "shrine",
+     "origin": [
+      14,
+      18
+     ],
+     "layer": "objects",
+     "size": [
+      1,
+      2
+     ],
+     "collision": [
+      {
+       "x": 2,
+       "y": 36,
+       "w": 28,
+       "h": 26
+      }
+     ]
+    },
+    {
+     "id": "washtub",
+     "origin": [
+      7,
+      21
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      1
+     ],
+     "collision": [
+      {
+       "x": 2,
+       "y": 6,
+       "w": 60,
+       "h": 22
+      }
+     ]
+    },
+    {
+     "id": "sign",
+     "origin": [
+      0,
+      22
+     ],
+     "layer": "objects",
+     "collision": [
+      {
+       "x": 10,
+       "y": 20,
+       "w": 12,
+       "h": 10
+      }
+     ]
+    },
+    {
+     "id": "den",
+     "origin": [
+      5,
+      21
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      1
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 2,
+       "w": 64,
+       "h": 20
+      }
+     ]
+    },
+    {
+     "id": "shrub",
+     "origin": [
+      15,
+      21
+     ],
+     "layer": "objects",
+     "collision": [
+      {
+       "x": 3,
+       "y": 14,
+       "w": 26,
+       "h": 16
+      }
+     ]
+    },
+    {
+     "id": "oven",
+     "origin": [
+      9,
+      18
+     ],
+     "layer": "objects",
+     "size": [
+      2,
+      2
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 24,
+       "w": 64,
+       "h": 38
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "origin": [
+      10,
+      20
+     ],
+     "layer": "objects",
+     "size": [
+      3,
+      1
+     ],
+     "collision": [
+      {
+       "x": 0,
+       "y": 6,
+       "w": 96,
+       "h": 22
+      }
+     ]
+    },
+    {
+     "id": "find",
+     "origin": [
+      12,
+      21
+     ],
+     "layer": "objects",
+     "collision": [
+      {
+       "x": 6,
+       "y": 14,
+       "w": 20,
+       "h": 14
+      }
+     ]
+    },
+    {
+     "id": "tracks",
+     "origin": [
+      1,
+      22
+     ],
+     "layer": "ground_detail"
+    },
+    {
+     "id": "flowers",
+     "origin": [
+      13,
+      21
+     ],
+     "layer": "ground_detail"
+    },
+    {
+     "id": "mat",
+     "origin": [
+      14,
+      21
+     ],
+     "layer": "ground_detail"
+    },
+    {
+     "id": "chewed",
+     "origin": [
+      10,
+      21
+     ],
+     "layer": "ground_detail"
+    }
+   ]
+  }
+ ]
+}
