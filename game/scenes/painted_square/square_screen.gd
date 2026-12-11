@@ -13,9 +13,10 @@ const DIR := "res://assets/painted_square/"
 const SIZE := Vector2i(688, 384)
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 ## Where feet may go: the sidewalk right up to the house fronts, the side walk past the orange
-## shop, and the cobbles, minus the two stalls.
+## shop, and the cobbles, minus the two stalls. The west sidewalk runs a little under the roof
+## of the house below it, so feet tuck behind that roof (front_roof, base 272).
 const GROUND := [[4, 182], [186, 182], [188, 199], [366, 199], [368, 203], [640, 205], [684, 207],
-	[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 252], [4, 248]]
+	[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 266], [4, 266]]
 ## Things on the ground that feet cannot stand in: pots and planters, pole and lamp bases, and the
 ## shopkeeper's spot between her crates and the sidewalk (first, so tests can find it).
 const SOLID := [Rect2(270, 190, 24, 18), Rect2(0, 176, 64, 36), Rect2(134, 176, 52, 37), Rect2(370, 190, 34, 14), Rect2(406, 196, 56, 28),
@@ -27,7 +28,8 @@ const PHASES := [["day", 35.0], ["dusk", 15.0], ["night", 45.0], ["dawn", 15.0]]
 const NIGHT := Color("#3c4374")
 ## Pieces cut from the painting that stand on the ground and sort with people: file, y of the base.
 ## Wires and papel picado hang overhead and are always drawn over people (overhead_wires.png).
-const FRONT := [["front_pole.png", 376.0], ["front_pole_w.png", 248.0], ["front_lamp.png", 210.0], ["front_stalls.png", 384.0]]
+const FRONT := [["front_pole.png", 376.0], ["front_pole_w.png", 248.0], ["front_lamp.png", 210.0], ["front_stalls.png", 384.0],
+	["front_roof.png", 272.0]]
 ## Warm lights at night: position, radius in px, strength.
 const LIGHTS := [[Vector2(682, 132), 150.0, 1.1], [Vector2(282, 168), 190.0, 0.9], [Vector2(136, 372), 170.0, 0.8],
 	[Vector2(588, 132), 90.0, 0.5], [Vector2(32, 132), 90.0, 0.5]]

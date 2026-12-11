@@ -21,7 +21,7 @@ func _spawn() -> Node:
 
 
 func test_painting_and_front_pieces_share_one_size() -> String:
-	for f in ["screen_01.png", "night_glow.png", "front_pole.png", "front_lamp.png", "front_stalls.png"]:
+	for f in ["screen_01.png", "night_glow.png", "front_pole.png", "front_lamp.png", "front_stalls.png", "front_roof.png"]:
 		var tex: Texture2D = load("res://assets/painted_square/" + f)
 		if tex == null or Vector2i(tex.get_size()) != Vector2i(688, 384):
 			return "%s is not 688x384" % f
