@@ -32,6 +32,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 |---|---|---|---|---|
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
+| M-13 | Merge A07 in the game: [engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60) (D-054, map object sprites) first, then [content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47) (A07 sprite placed in B08) | P2 | Merged PRs | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
 | M-6 | Merge Production Batch 02 in order: engine PR 49, content PRs 18, 27, 29 | Done | All merged 2026-12-10; main CI green. Content 26 (shared language) retargeted to main, next to merge | None |
@@ -60,6 +61,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-9 | Canonical Creature Art 0.1 | Done | herencia-content PR 6 (pack `field_01`, sealed, 3 sprites). Strict validation 0 errors, 0 warnings, palette enforced. Matt's phone art review passed 2026-12-07 (APK 0.1.3 art review, D-027) | None |
 | C-11 | Dialogue for the three testing village villagers (`pdp.spr.anciana`, `pdp.spr.herrera`, `pdp.spr.muchacho`, pack `pueblo_de_pruebas` 0.6.0): a character, placement and short conversation each, so they become talkable | P3 | Pueblo de Pruebas PR (engine repo); [request on issue 9](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7600865467) | None |
 | C-10 | HQ with Curriculum: decide the beginner onramp for day one (UI language, which home scenes use `locale: en`, ramp into Spanish). Raised by Matt | P1 | Decision on issue 9 ([TD comment](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7596696273)) | None |
+| C-12 | World and Dialogue: check all existing A07 text (encounter `sl1.enc.e001`, `sl1.dlg.w14` to `w16`, Guide `sl1.fg.f01`, A07 lines in content PRs 42/43) against Matt's constraint: never say it listens, understands or signals; no movement a static sprite cannot show. TD read: current B08 text describes movement | P2 | Content PR with text edits ([plan](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7602035816)) | None |
+| C-13 | Art: draw the Field Guide page for `sl1.fg.f01` from the approved A07 design; suggest a role for Creature X01 (Matt decides) | P2 | Guide art PR in herencia-content; role suggestion on issue 9 ([plan](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7602035816)) | None |
 
 ## Needs Claude
 
@@ -89,6 +92,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-32 | Character sheet importer | P2 | `tools/import_sheet.py`, tests, `docs/character-art-recipe.md`. It found limps in two shipped sheets, `pdp.spr.vecino` and `pdp.spr.guia`, fixed in Pueblo de Pruebas 0.6.1 | None |
 | T-28 | Production Batch 04 TD work: home locale verified (content 40), D-052 English meaning help (engine 55), d007 wired before the w17 commit (content 44) with B10 and D-052 route tests (engine 59) | Done | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7601588961) | None |
 | T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
+| T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
 
@@ -121,6 +125,7 @@ Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
 
+- 2026-12-10: A07 concept approval recorded (content PR 46, merged). TD: [engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60) (D-054) and [content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47); A07 [plan](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7602035816) posted to World, Dialogue and Art (C-12, C-13). Next free D-055, T-33, C-14, M-14.
 - 2026-12-10: Batch 04 closeout TD: content PR 44 (d007 wiring, stacked on 42), engine PR 59 (B10 and D-052 route tests); reviews on content 41 and 42. Godot 185, pytest 355, 13/13 checkpoints.
 
 - 2026-12-10: Engine PR 57 merged (test runner fails tests on script errors, T-30) and engine PR 58 merged (Pueblo de Pruebas 0.6.0, three PixelLab villagers, T-31). Godot tests 184, pytest 355. Next phone build includes the villagers. Next free D-054, T-32, C-12, M-13.
