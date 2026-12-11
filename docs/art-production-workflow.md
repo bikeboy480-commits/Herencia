@@ -25,7 +25,7 @@ Props that never move or get picked up are painted into the screen and are not s
 ## Standards
 
 - The frame, anchor, sheet layout, timing and file rules in [art-asset-contract.md](art-asset-contract.md) stay as they are.
-- **Palette:** an open question for Matt (see the PR). This proposal uses one **character palette** for the whole game, made from the same ramps as the area palettes, so the cast looks the same everywhere and still sits right in every area. Each area's lighting tints characters in the game, not in the art.
+- **Palette (Matt, 2026-12-11):** one **character palette** for the whole game, made from the same ramps as the area palettes, so the cast looks the same everywhere and still sits right in every area. Each area's lighting tints characters in the game, not in the art.
 - **Animation list per kind:** characters walk in 4 directions, with idle and talk as optional rows. Background people walk and idle. Creatures each get a list in their brief.
 - **Variants:** background people are made from 3 to 4 base bodies per area. A variant changes the outfit, hair or colours, never the body, so the crowd looks varied without new walks.
 
@@ -51,4 +51,4 @@ Matt approves every batch until he decides spot checks are enough.
 
 1. A catalog schema and a validator check that each asset in the game is in the catalog.
 2. A contact sheet tool (sheet, scales, area background, GIF).
-3. A character palette built from the area palettes, once Matt decides the palette question.
+3. The game-wide character palette, built from the area palettes' shared ramps.
