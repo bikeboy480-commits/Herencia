@@ -33,7 +33,6 @@ HIP = 0.72            # hips, as a share of the figure's height from the top
 LIGHT_BACKGROUND = 225
 PLANTED = 1.25        # px the planted foot must sit off the hip center to count as leading
 NEAR_FAR = 4          # least luminance difference that tells the near leg from the far leg
-LEG_SHADE = (9.0, 18.0)  # lightness change when near and far legs trade shading
 SIDE_RATIO = 1.5      # how much more of a carried color the near side must show
 SPRITE = {"frame_size": [FW, FH], "animations": {
     "idle": {"rows": {"down": 0, "left": 1, "right": 2, "up": 3}, "sequence": [0]},
@@ -78,16 +77,6 @@ class Snapper:
         if c not in self.cache:
             self.cache[c] = self.lab_snap(lab(c))
         return self.cache[c]
-
-    def shifted(self, c, dl):
-        """The palette color about `dl` lighter (or darker, if negative). Reaches further when
-        the palette has nothing that close, so the shade really changes."""
-        l = lab(c)
-        for k in range(6):
-            out = self.lab_snap((l[0] + dl * (1 + 0.25 * k), l[1], l[2]))
-            if (lab(out)[0] - l[0]) / dl >= 0.5:
-                return out
-        return out
 
 
 # ---------------------------------------------------------------------- finding the figures
@@ -270,16 +259,28 @@ def swap_sides(frames):
         frames[c, RIGHT] = ImageOps.mirror(left[c])
 
 
-def alternate_steps(frames, rows, snap):
-    """Rebuild step B's legs from step A's so the other foot leads. The upper body is kept."""
+def _trade(own, other):
+    """Map each color of one leg to the color at the same rank, dark to light, in the other leg."""
+    own, other = sorted(own, key=quality.lum), sorted(other, key=quality.lum)
+    where = {}
+    for i, p in enumerate(own):
+        where.setdefault(p, []).append(i)
+    return {p: other[min(int((statistics.fmean(i) + 0.5) / len(own) * len(other)), len(other) - 1)]
+            for p, i in where.items()}
+
+
+def alternate_steps(frames, rows, legs_from=None):
+    """Rebuild step B's legs from step A's so the other foot leads. Everything above `legs_from`
+    (a frame row; the hips unless given) is kept, so set it below a bag or bottle that hangs lower."""
     for r in rows:
         a, b = frames[STEP_A, r], frames[STEP_B, r].copy()
-        cut = _hip_row(a)
+        hip = _hip_row(a)
+        cut = hip if legs_from is None else legs_from
         for y in range(cut, FH):
             for x in range(FW):
                 b.putpixel((x, y), (0, 0, 0, 0))
         if r in (FRONT, BACK):  # mirror the legs around the hips
-            both = _hip_center(a, cut) + _hip_center(frames[STEP_B, r], cut)
+            both = _hip_center(a, hip) + _hip_center(frames[STEP_B, r], hip)
             for y in range(cut, FH):
                 for x in range(FW):
                     sx = round(both - x)
@@ -290,16 +291,12 @@ def alternate_steps(frames, rows, snap):
             low = [q for q in legs if q[1] >= cut + (BASELINE - cut) // 3]
             mid = (min(x for x, _, _ in low) + max(x for x, _, _ in low)) / 2
             dark = min((p for _, _, p in legs), key=quality.lum)
-            paint = {p for _, _, p in low} - {dark}  # leg colors; the outline and hems stay
-            tone = {s: [lab(p)[0] for x, _, p in low if (x >= mid) == s and p != dark] for s in (False, True)}
-            if not all(tone.values()):
+            side = {s: [p for x, _, p in low if (x >= mid) == s and p != dark] for s in (False, True)}
+            if not all(side.values()):
                 continue
-            diff = statistics.fmean(tone[True]) - statistics.fmean(tone[False])
-            gap = min(max(abs(diff), LEG_SHADE[0]), LEG_SHADE[1])
+            swap = {s: _trade(side[s], side[not s]) for s in side}  # outline and hems are not in it
             for x, y, p in legs:
-                if p in paint:
-                    p = snap.shifted(p, -gap if (x >= mid) == (diff > 0) else gap) + (255,)
-                b.putpixel((x, y), p)
+                b.putpixel((x, y), swap[x >= mid].get(p, p))
         frames[STEP_B, r] = b
 
 
@@ -347,11 +344,13 @@ def _eye(text):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="herencia-import-sheet", description=__doc__.split("\n")[0])
-    ap.add_argument("source", type=Path, help="picture of the sheet, or a finished 144x256 sheet with --check")
+    ap.add_argument("source", type=Path, help="picture of the sheet, or a finished 144x256 sheet")
     ap.add_argument("out", type=Path, nargs="?", help="where to write the 144x256 sprite sheet (PNG)")
     ap.add_argument("--check", action="store_true", help="only check a finished sheet; writes nothing")
     ap.add_argument("--height", type=int, default=46, help="figure height in game pixels, 40 to 48 (default 46)")
     ap.add_argument("--fix", default="", help="comma list of sides, steps, or auto (fix what the checks find)")
+    ap.add_argument("--legs-from", type=int, metavar="ROW",
+                    help="frame row where the legs start, when something hangs below the hips (default: the hips)")
     ap.add_argument("--eyes", type=_eye, nargs=COLS, metavar="X1,X2,Y",
                     help="redraw the eyes in the three front frames, in frame pixels")
     ap.add_argument("--preview", type=Path, help="also write an enlarged preview on a grass-like background")
@@ -362,6 +361,8 @@ def main(argv=None) -> int:
         ap.error("--fix takes sides, steps or auto")
     if not args.check and args.out is None:
         ap.error("an output path is required unless --check is used")
+    if args.legs_from is not None and not 0 < args.legs_from < BASELINE:
+        ap.error(f"--legs-from must be 1 to {BASELINE - 1}")
     lo, hi = art.CHARACTER_HEIGHT
     if not lo <= args.height <= hi:
         ap.error(f"--height must be {lo} to {hi}")
@@ -370,7 +371,8 @@ def main(argv=None) -> int:
         snap = Snapper(palette)
         with Image.open(args.source) as im:
             img = im.convert("RGBA")
-        frames = split(img) if args.check else shrink(img, snap, args.height)
+        finished = args.check or img.size == (FW * COLS, FH * ROWS)
+        frames = split(img) if finished else shrink(img, snap, args.height)
     except (SheetError, art.PaletteError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -387,7 +389,7 @@ def main(argv=None) -> int:
         print("fixed: sides")
     rows = range(ROWS) if "steps" in fixes else limping_rows(frames) if "auto" in fixes else ()
     if rows:
-        alternate_steps(frames, rows, snap)
+        alternate_steps(frames, rows, args.legs_from)
         print(f"fixed: steps in {len(rows)} rows")
     if args.eyes:
         draw_eyes(frames, args.eyes, palette)

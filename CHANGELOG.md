@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Pueblo de Pruebas 0.6.1: `pdp.spr.vecino` (front, back) and `pdp.spr.guia` (left, right) no longer lead with the same foot on both steps. `tools/import_sheet.py` takes finished sheets and `--legs-from`, and trades leg shades using the colors of the other leg.
 - Character sheet importer (`tools/import_sheet.py`): turns a picture of a sheet into a 48x64 Herencia-48 sprite sheet, and finds and fixes walks that lead with the same foot and carried items that switch sides. `--check` tests finished sheets. Workflow and prompt: `docs/character-art-recipe.md`.
 - Pueblo de Pruebas 0.6.0: three villager sprites made with PixelLab (`pdp.spr.anciana`, `pdp.spr.herrera`, `pdp.spr.muchacho`) walk loops in the testing village. They cannot be talked to yet. Method: `docs/character-art-recipe.md`. Round 2 art calibration ratings in `art/review/ratings.json`.
 - English meaning help (D-052): Spanish lines, prompts and options offer their pack English beside the Spanish (button "English" on touch and in the compact view, F2 on a keyboard; saved player preference, off by default); encounter lines too; answers typed with English shown count as supported. Slice test: US home route fully English with the tester switch off, first street interaction offers English meaning before its first choice.

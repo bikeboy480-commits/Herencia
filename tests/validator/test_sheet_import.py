@@ -97,7 +97,7 @@ def test_limps_are_found_and_fixed(snap):
     frames = si.shrink(picture(limp=True), snap)
     assert si.problems(frames) == ["limp_front", "limp_left", "limp_right", "limp_back"]
     body = [frames[2, r].crop((0, 0, 48, 47)).tobytes() for r in range(4)]
-    si.alternate_steps(frames, si.limping_rows(frames), snap)
+    si.alternate_steps(frames, si.limping_rows(frames))
     assert si.problems(frames) == []
     assert body == [frames[2, r].crop((0, 0, 48, 47)).tobytes() for r in range(4)]
     for r in (1, 2):  # the shirt hem on the hip row keeps its color
@@ -137,3 +137,27 @@ def test_check_reports_a_bad_finished_sheet(tmp_path, snap):
     bad = tmp_path / "bad.png"
     si.assemble(si.shrink(picture(limp=True), snap)).save(bad)
     assert si.main([str(bad), "--check"]) == 1
+
+
+def test_legs_from_keeps_what_hangs_below_the_hips(tmp_path, snap):
+    frames = si.shrink(picture(limp=True), snap)
+    bottle = [(x, y) for x in range(18, 21) for y in range(46, 51)]
+    for c in range(3):
+        for xy in bottle:
+            frames[c, 0].putpixel(xy, (101, 81, 126, 255))
+    src, out = tmp_path / "a.png", tmp_path / "b.png"
+    si.assemble(frames).save(src)
+    assert si.main([str(src), str(out), "--fix", "auto", "--legs-from", "51"]) == 0  # a finished sheet as source
+    with Image.open(out) as im:
+        fixed = si.split(im)
+    purple = [(x, y) for y in range(64) for x in range(48) if fixed[2, 0].getpixel((x, y))[:3] == (101, 81, 126)]
+    assert sorted(purple) == sorted(bottle)
+    assert "limp_front" not in si.problems(fixed)
+
+
+def test_shipped_walks_do_not_limp():
+    sheets = sorted((ROOT / "content" / "pueblo_de_pruebas" / "assets" / "sprites" / "characters").glob("*.png"))
+    assert len(sheets) >= 6
+    for path in sheets:
+        with Image.open(path) as im:
+            assert si.problems(si.split(im)) == [], path.name
