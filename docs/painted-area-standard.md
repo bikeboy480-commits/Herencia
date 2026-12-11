@@ -29,6 +29,11 @@ One standard every painted area meets. Each area then adds its own palette and r
 ## 5. Joining screens
 - Each screen is painted with a 32 px overlap on every shared edge. The neighbour is painted with that strip as its starting reference.
 - No seam may show at 1x on the phone. Checked before any third screen is made.
+- Learned at the first join (step 3, 2026-12-11): a free painting of the neighbour does not line up by itself, and the join can only hide the difference in a narrow strip. So each area fixes these before painting, and every screen follows them:
+  - Ground lines: the y of each sidewalk edge, kerb and step at every shared edge, written down per area and drawn into each layout reference.
+  - Ground materials: one cobble, paving and sidewalk swatch per area (stone size, mortar, ramp), given to every painting as its style reference and checked after.
+  - Cross-edge objects: strings, wires and paths that cross a shared edge are placed in both layouts at the same points.
+  - Fix tools: the shared strip is copied, the next 64 px are repainted to blend, and the stone ramp is matched by palette remap.
 
 ## 6. Day and night
 - Paint in neutral daylight. Dusk and night come from the game's lighting, never painted in.
