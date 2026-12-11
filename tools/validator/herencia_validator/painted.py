@@ -194,30 +194,38 @@ class PaintedChecker:
                     v.err("E_PALETTE_LOCKED", ctx, p + "/ramps",
                           "{g} ramps must match base palette {id} exactly", g=g, id=Id(pal["base"]))
 
+    @staticmethod
+    def _world(ctx):
+        """Canonical, noncanonical and test plans are separate worlds: one never reaches the other."""
+        return (ctx.pack.manifest or {}).get("classification")
+
     def _check_areas(self):
         v = self.v
-        if not self.areas:
-            return
-        edges = defaultdict(set)
-        for r, ctx, p in self.routes:
-            edges[r["from"]].add(r["to"])
-            if r.get("two_way", True):
-                edges[r["to"]].add(r["from"])
-        ordered = [aid for aid, _, _ in self.play_order]
-        if not ordered:
-            return
-        for a, ctx, p in self.areas:
-            if a["id"] not in ordered:
-                v.warn("W_PLAN_ORDER", ctx, p, "area is not in the play order")
-        seen, stack = set(), [ordered[0]]
-        while stack:
-            cur = stack.pop()
-            if cur not in seen:
-                seen.add(cur)
-                stack.extend(edges.get(cur, ()))
-        for a, ctx, p in self.areas:
-            if a["id"] not in seen:
-                v.warn("W_PLAN_AREA_UNREACHABLE", ctx, p, "no route reaches this area from the first area")
+        worlds = {self._world(ctx) for _, ctx, _ in self.areas}
+        for world in worlds:
+            areas = [x for x in self.areas if self._world(x[1]) == world]
+            edges = defaultdict(set)
+            for r, ctx, p in self.routes:
+                if self._world(ctx) != world:
+                    continue
+                edges[r["from"]].add(r["to"])
+                if r.get("two_way", True):
+                    edges[r["to"]].add(r["from"])
+            ordered = [aid for aid, ctx, _ in self.play_order if self._world(ctx) == world]
+            if not ordered:
+                continue
+            for a, ctx, p in areas:
+                if a["id"] not in ordered:
+                    v.warn("W_PLAN_ORDER", ctx, p, "area is not in the play order")
+            seen, stack = set(), [ordered[0]]
+            while stack:
+                cur = stack.pop()
+                if cur not in seen:
+                    seen.add(cur)
+                    stack.extend(edges.get(cur, ()))
+            for a, ctx, p in areas:
+                if a["id"] not in seen:
+                    v.warn("W_PLAN_AREA_UNREACHABLE", ctx, p, "no route reaches this area from the first area")
 
     def _check_sections(self):
         v = self.v
