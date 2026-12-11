@@ -108,7 +108,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
 | W_STAGE_FIELD | Staging action field its `do` ignores |
-| W_PLAN_ORDER / W_PLAN_AREA_UNREACHABLE | Area missing from the play order, or no route reaches it from the first area (D-055) |
+| W_PLAN_ORDER / W_PLAN_AREA_UNREACHABLE | Area missing from the play order, or no route reaches it from the first area. Checked separately for canonical, noncanonical and test_only packs (D-055) |
 | W_PLAN_SECTION_ISOLATED / W_PLAN_LINK_AREA / W_PLAN_NO_SCREENS / W_PLAN_NO_PALETTE | Section without links in a multi-section area, linked to another area's section, at `painted` or later with no screens, or with no palette (D-055) |
 | W_PAINTED_NO_PALETTE / W_PAINTED_NO_SPAWN / W_PAINTED_LIGHTS / W_PAINTED_UNPLANNED / W_PALETTE_BASE | Painted screen colours not checked, section reachability not checked, more than 8 lights on a screen, spot placement not a need of its section, base palette that is itself a section palette (D-055) |
 

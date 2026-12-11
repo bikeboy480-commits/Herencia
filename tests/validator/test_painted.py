@@ -196,3 +196,22 @@ def test_joins_may_name_planned_slots_before_painting(pws):
     assert edit(pws, PLAN, fn) == []
     assert "E_JOIN_GEOMETRY" in edit(pws, PLAN, lambda d: d["sections"][0]["screens"][0].update(origin=[130, 0]))
     assert "E_REF_MISSING" in edit(pws, PLAN, lambda d: d["joins"][1].update(b="tst.screen.p9"))
+
+
+def test_sandbox_and_canonical_plans_are_separate_worlds(pws):
+    pws.add("tst_core", as_name="tst_canon")
+    root = pws.root / "tst_canon"
+    m = json.loads((root / "manifest.json").read_text())
+    m.update(id="tst_canon", namespace="tcn", classification="canonical")
+    (root / "manifest.json").write_text(json.dumps(m))
+    import shutil
+    for d in root.iterdir():
+        if d.is_dir():
+            shutil.rmtree(d)
+    (root / "world_plan").mkdir()
+    (root / "world_plan" / "plan.json").write_text(json.dumps({
+        "kind": "world_plan", "schema_version": "0.1",
+        "areas": [{"id": "tcn.area.village", "realm": "waking", "status": "planned"}],
+        "play_order": ["tcn.area.village"]}))
+    codes = [i.code for i in pws.run().issues]
+    assert "W_PLAN_AREA_UNREACHABLE" not in codes and "W_PLAN_ORDER" not in codes
