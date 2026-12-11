@@ -12,6 +12,7 @@ Everything is a placeholder: flat Herencia-48 colors, hard edges, names written 
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import deque
 from pathlib import Path
@@ -38,6 +39,18 @@ TERRAIN = {
     "f": ("forest", "#1c382f", "#2d5140", True, "grass"),
     "w": ("wall", "#51332d", "#80513d", True, "path"),
     "i": ("floor", "#ad7656", "#80513d", False, "path"),
+    # Heights read by color: the higher the ground, the lighter the grass.
+    "d": ("low_grass", "#466d43", "#70904e", False, "grass"),
+    "u": ("high_grass", "#a0b66a", "#d1d99d", False, "grass"),
+    # Ground that changes how you move (benchmark.gd: TERRAIN_SPEED and hops).
+    "t": ("tall_grass", "#466d43", "#a0b66a", False, "grass"),
+    "l": ("vines", "#2d5140", "#a0b66a", False, "grass"),
+    "h": ("drop", "#737d83", "#e1ded1", True, "path"),
+    "o": ("stone", "#327d80", "#e1ded1", False, "path"),
+    "r": ("shallows", "#8ccdc0", "#c8ebdd", False, "path"),
+    "n": ("sand", "#e5c6a0", "#f1c1a0", False, "path"),
+    "k": ("cave", "#342820", "#50392c", False, "path"),
+    "q": ("waterfall", "#c8ebdd", "#52a6a0", True, "path"),
 }
 
 # --- Props: id -> (cols, rows, layer, fill, label, collision px or None) --------------------
@@ -82,6 +95,7 @@ PROPS = {
     "tracks": (1, 1, "ground_detail", "#50392c", "", None),
     "flowers": (1, 1, "ground_detail", "#f1c1a0", "", None),
     "mat": (1, 1, "ground_detail", "#743b3b", "IN", None),
+    "cave_roof": (7, 3, "overhead", "#48515b", "CAVE", None),
     "chewed": (1, 1, "ground_detail", "#d1d99d", "", None),
 }
 
@@ -118,6 +132,24 @@ def draw_terrain(d, ox, oy, name, fill, speck):
     elif name == "cliff":
         for x in range(3, 32, 8):
             d.line((ox + x, oy, ox + x, oy + 31), fill=speck)
+    elif name == "vines":
+        for x in (6, 22):
+            d.rectangle((ox + x, oy, ox + x + 2, oy + 31), fill=speck)
+        for y in range(3, 32, 8):
+            d.rectangle((ox + 6, oy + y, ox + 24, oy + y + 2), fill=speck)
+    elif name == "drop":
+        for y in (6, 20):
+            for i in range(6):
+                d.line((ox + 10 + i, oy + y + i, ox + 21 - i, oy + y + i), fill=speck)
+    elif name == "stone":
+        d.ellipse((ox + 3, oy + 6, ox + 28, oy + 27), fill=speck, outline=INK)
+    elif name == "waterfall":
+        for x in range(2, 32, 6):
+            d.line((ox + x, oy, ox + x, oy + 31), fill=speck, width=2)
+    elif name == "tall_grass":
+        for x, y in ((2, 4), (10, 10), (19, 3), (26, 12), (5, 20), (14, 22), (23, 21)):
+            d.line((ox + x, oy + y + 8, ox + x + 2, oy + y), fill=speck)
+            d.line((ox + x + 4, oy + y + 8, ox + x + 3, oy + y + 1), fill=speck)
     elif name == "bridge":
         for x in range(0, 32, 8):
             d.line((ox + x, oy, ox + x, oy + 31), fill=speck)
@@ -183,7 +215,7 @@ def draw_prop(d, ox, oy, pid, cols, rows, fill, text):
 
 
 def build_tileset():
-    cols = 16
+    cols = 24
     spots, tiles = [], []
     x = 0
     for ch, (name, *_rest) in TERRAIN.items():
@@ -280,7 +312,7 @@ class Grid:
                 x, y = round(ax + (bx - ax) * i / n), round(ay + (by - ay) * i / n)
                 for dy in range(width):
                     for dx in range(width):
-                        if self.rows[y + dy][x + dx] == ".":
+                        if self.rows[y + dy][x + dx] in ".du":
                             self.rows[y + dy][x + dx] = ch
 
     def put(self, pid, *cells):
@@ -309,35 +341,115 @@ class Grid:
         return [{"tile": k, "cells": v} for k, v in out.items()]
 
 
+def bump(x, at, width, height):
+    return height * math.exp(-(((x - at) / width) ** 2))
+
+
+def ridge_edge(x):
+    """First row below the high ridge: two spurs of rock reach south and turn the path."""
+    return round(8.5 + 1.2 * math.sin(x / 3.1) + bump(x, 11, 2.7, 14) + bump(x, 31, 2.9, 13))
+
+
+def shelf_edge(x):
+    """First row below the middle shelf: two bays of low ground bite into it."""
+    return round(29.5 + 0.8 * math.sin(x / 2.3) - bump(x, 18, 3.4, 8) - bump(x, 38, 2.6, 6))
+
+
+def wild(g):
+    """Columns 0 to 47: a ridge (2), a shelf (1) and a valley floor (0), joined by stairs,
+    vines, one-way drops, stepping stones, a log, a cave and a ford."""
+    right = 47
+    level = [[0] * (right + 1) for _ in range(H)]
+    for x in range(right + 1):
+        for y in range(H):
+            level[y][x] = 2 if y < ridge_edge(x) else (1 if y < (28 if x > 41 else shelf_edge(x)) else 0)
+            if 18 <= x <= 24 and y >= 9:      # the gorge the stream has cut
+                level[y][x] = 0
+    for x in range(1, right + 1):
+        for y in range(H):
+            here = level[y][x]
+            g.rows[y][x] = "d.u"[here]
+            above = [level[y - n][x] for n in (1, 2) if y - n >= 0]
+            side = [level[y][x + n] for n in (-1, 1) if 0 <= x + n <= right]
+            below = [level[y + 1][x]] if y + 1 < H else []
+            if any(v > here for v in above + side + below):
+                g.rows[y][x] = "c"
+
+    def face(x, edge):
+        """Rows of the cliff face under an edge at column x."""
+        y, out = edge(x), []
+        while g.rows[y][x] == "c":
+            out.append(y)
+            y += 1
+        return out
+
+    def join(ch, edge, *cols):
+        for x in cols:
+            for y in face(x, edge):
+                g.rows[y][x] = ch
+
+    g.rect("f", 0, 0, right, 2)
+    g.rect("f", 0, 0, 0, 41)
+    g.rect("f", 48, 8, 50, 27)
+    g.rect("c", 48, 0, 50, 7)
+    g.rect("v", 0, 42, 47, 43)
+    # Water: a stream over the ridge, a fall into the gorge, and the river to the village.
+    g.rect("#", 19, 0, 23, 8)
+    g.rect("q", 19, 9, 23, 11)
+    g.rect("#", 19, 12, 23, 36)
+    g.rect("#", 1, 37, 47, 41)
+    # Ways between the heights. Vines go both ways, drops only down.
+    join("l", ridge_edge, 5, 27)
+    join("h", ridge_edge, 15, 36, 42)
+    join("s", shelf_edge, 6, 7)
+    join("l", shelf_edge, 29)
+    join("h", shelf_edge, 13, 26, 34)
+    # Ways across the water.
+    g.rect("b", 17, 5, 25, 5)        # fallen log on the ridge
+    g.rect("b", 17, 14, 25, 15)      # bridge on the shelf
+    for x in (20, 22):               # stepping stones on the valley floor
+        g.rect("o", x, 34, x, 34)
+    g.rect("r", 30, 37, 35, 38)      # ford to a sandbank
+    g.rect("n", 29, 39, 36, 40)
+    # A cave through the second spur.
+    g.rect("k", 27, 15, 35, 16)
+    for x in (27, 28, 34, 35):       # open both mouths onto the shelf
+        for y in (15, 16):
+            if level[y][x] == 1:
+                g.rows[y][x] = "."
+    # Tall grass.
+    for x0, y0, x1, y1 in ((14, 18, 16, 20), (25, 18, 27, 21), (8, 33, 14, 35), (33, 4, 37, 6), (37, 33, 40, 35), (3, 13, 5, 15)):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if g.rows[y][x] in ".du":
+                    g.rows[y][x] = "t"
+    g.trail([(1, 24), (5, 25), (11, 27), (15, 25), (15, 15), (17, 14)])
+    g.trail([(26, 14), (26, 22), (30, 26), (34, 25), (37, 18), (40, 15), (44, 18), (44, 27)])
+    g.trail([(6, 32), (12, 35), (18, 34)], 1)
+    g.trail([(24, 34), (32, 35), (42, 33)], 1)
+    g.put("tree", (2, 20), (7, 16), (13, 13), (39, 11), (44, 13), (46, 22), (2, 29), (40, 22), (34, 12), (28, 34), (15, 33), (2, 35), (9, 6),
+          (30, 7), (45, 6), (12, 9), (40, 5))
+    g.put("shrub", (8, 14), (3, 27), (17, 18), (33, 29), (36, 14), (46, 16), (26, 36), (14, 6), (4, 5), (24, 30), (41, 25))
+    g.put("campfire", (16, 12))
+    g.put("crates", (17, 12))
+    g.put("shrine", (25, 28))
+    g.put("flowers", (27, 28), (26, 27), (3, 22), (14, 23), (43, 20), (31, 34), (8, 5))
+    g.put("tracks", (26, 13), (27, 13), (28, 7), (30, 5), (31, 4))
+    g.put("cave_roof", (28, 16))
+    g.put("find", (33, 3))
+    g.put("crates", (33, 40))
+
+
 def evening_map():
     g = Grid(W, H, "f")
-    # ---- The wild path (columns 0 to 47): a shelf between the cliff and the valley.
-    g.rect("c", 0, 5, 50, 7)
-    g.rect(".", 1, 8, 47, 29)
-    g.rect("v", 0, 30, 42, 43)
-    g.rect("f", 0, 8, 0, 29)
-    g.rect("f", 10, 14, 11, 29)      # thicket: go round by the north
-    g.rect("#", 20, 8, 21, 29)       # stream: cross by the south
-    g.rect("c", 20, 5, 21, 7)
-    g.rect("b", 19, 27, 22, 28)      # footbridge
-    g.rect("f", 31, 13, 32, 29)      # second thicket: north again
-    g.rect("f", 41, 8, 42, 21)       # last one: south to the steps
-    g.rect("f", 48, 8, 50, 27)
-    # Hidden nook above the cliff, through a gap the canopy covers.
-    g.rect(".", 23, 1, 35, 4)
-    g.rect(".", 27, 5, 28, 7)
-    # Trail.
-    g.trail([(1, 27), (7, 27), (7, 11), (14, 10), (15, 27), (19, 27)])
-    g.trail([(22, 27), (25, 26), (26, 14), (30, 10), (36, 10), (37, 26), (44, 26), (44, 28)])
-    g.rect(".", 33, 30, 38, 33)      # lookout: a spur of rock over the valley
-    g.trail([(37, 27), (36, 32)])
+    wild(g)
     # ---- Steps down to the lower road, the lower road and the river.
     g.rect("c", 43, 28, 111, 30)
     g.rect("s", 43, 28, 46, 30)
-    g.rect("c", 41, 29, 42, 43)
     g.rect(",", 43, 31, 109, 34)
     g.rect(".", 43, 35, 109, 36)
-    g.rect("#", 43, 37, 111, 43)
+    g.rect("#", 43, 37, 111, 41)
+    g.rect("v", 43, 42, 111, 43)
     g.rect("c", 110, 28, 111, 36)
     g.rect("b", 52, 36, 55, 37)      # washing place
     # ---- The square (columns 51 to 101).
@@ -349,20 +461,8 @@ def evening_map():
     g.rect("c", 51, 3, 101, 12)
     g.rect(".", 56, 5, 99, 9)
     g.rect("s", 79, 10, 80, 12)      # the way up, behind the granary
+    g.rect("h", 62, 10, 62, 12)      # and a quick way back down
     g.trail([(79, 8), (70, 7), (60, 7)], 1)
-    # ---- Props: wild path.
-    g.put("tree", (2, 12), (4, 20), (8, 18), (13, 18), (18, 16), (13, 29), (17, 21), (23, 12),
-          (28, 20), (23, 20), (28, 28), (34, 16), (39, 12), (34, 22), (39, 21), (34, 29), (45, 12),
-          (44, 18), (46, 23), (24, 29), (5, 9), (36, 8 + 1))
-    g.put("shrub", (6, 14), (12, 13), (16, 19), (18, 24), (25, 19), (30, 17), (35, 13), (38, 27), (40, 24), (24, 10))
-    g.put("campfire", (17, 11))
-    g.put("crates", (18, 12))
-    g.put("shrine", (36, 32))
-    g.put("flowers", (35, 33), (37, 33), (38, 31), (3, 15), (14, 21), (28, 23), (35, 26), (27, 11))
-    g.put("tracks", (25, 13), (26, 11), (27, 9), (28, 7), (27, 5), (28, 4))
-    g.put("canopy", (25, 7))
-    g.put("find", (33, 2))
-    g.put("shrub", (24, 2), (30, 4), (31, 1))
     # ---- Props: lower road.
     g.put("cart", (58, 34), (84, 33))
     g.put("washtub", (51, 35), (56, 35))
@@ -442,6 +542,21 @@ def steps(g, a, b, closed=()):
             if n not in seen and n not in bad and 0 <= n[0] < g.w and 0 <= n[1] < g.h:
                 seen[n] = seen[c] + 1
                 q.append(n)
+            # Hops (benchmark.gd hop_target): down a drop, or over one cell of water by a stone.
+            over, m = (c[0] + dx, c[1] + dy), 1
+            at = lambda p: g.rows[p[1]][p[0]] if 0 <= p[0] < g.w and 0 <= p[1] < g.h else "c"
+            if at(over) == "h" and dy == 1:
+                while at((c[0], c[1] + m)) == "h":
+                    m += 1
+            elif at(over) == "#":
+                far = (c[0] + 2 * dx, c[1] + 2 * dy)
+                m = 2 if "o" in (at(c), at(far)) else 0
+            else:
+                m = 0
+            n = (c[0] + dx * m, c[1] + dy * m)
+            if m and n not in seen and n not in bad:
+                seen[n] = seen[c] + m
+                q.append(n)
     return None
 
 
@@ -465,7 +580,7 @@ def main():
     im, place = build_tileset()
     build_creatures()
     g, b = evening_map(), bakery_map()
-    start = (2, 27)
+    start = (2, 24)
     maps = [{
         "id": "bmk.map.evening", "tileset": "bmk.ts.greybox", "auto_decals": False, "legend": used(g),
         "terrain": ["".join(r) for r in g.rows], "start": "inicio",
@@ -473,9 +588,9 @@ def main():
                    {"id": "panaderia", "cell": [73, 20], "facing": "down"}],
         "exits": [{"id": "puerta_panaderia", "cell": [73, 18], "size": [1, 2], "to": "bmk.map.bakery", "spawn": "puerta"}],
         "objects": [{"id": "letrero", "cell": [68, 15], "dialogue": "bmk.dlg.letrero"},
-                    {"id": "hallazgo", "cell": [33, 2], "dialogue": "bmk.dlg.hallazgo"},
-                    {"id": "fogata", "cell": [17, 11], "dialogue": "bmk.dlg.fogata"},
-                    {"id": "altar", "cell": [36, 32], "dialogue": "bmk.dlg.altar"}],
+                    {"id": "hallazgo", "cell": [33, 3], "dialogue": "bmk.dlg.hallazgo"},
+                    {"id": "fogata", "cell": [16, 12], "dialogue": "bmk.dlg.fogata"},
+                    {"id": "altar", "cell": [25, 28], "dialogue": "bmk.dlg.altar"}],
         "tiles": g.tiles()}, {
         "id": "bmk.map.bakery", "tileset": "bmk.ts.greybox", "auto_decals": False, "legend": used(b),
         "terrain": ["".join(r) for r in b.rows], "start": "puerta",
@@ -486,10 +601,13 @@ def main():
 
     speed = json.loads((REPO / "game/config/tuning.json").read_text()).get("movement", {}).get("walk_speed_px_s", 120) \
         if (REPO / "game/config/tuning.json").exists() else 120
-    route = [("start to footbridge", start, (19, 27)), ("footbridge to the steps", (22, 27), (44, 28)),
-             ("bridge to the lookout", (22, 27), (35, 32)), ("steps to the market arch", (44, 31), (67, 30)), ("arch to the alley", (67, 27), (67, 19)),
-             ("alley to the ledge", (67, 19), (79, 9)), ("ledge to the creature's end", (79, 9), (60, 7)),
-             ("start to the hidden nook", start, (32, 2))]
+    speed = json.loads((REPO / "game/scenes/benchmark/routines.json").read_text(encoding="utf-8")).get("walk_speed_px_s", speed)
+    route = [("shelf: start to the steps", start, (44, 27)), ("shelf to the valley floor", start, (12, 35)),
+             ("valley floor: to the village road", (12, 35), (44, 33)), ("ridge: start to the find", start, (32, 3)),
+             ("ridge: find to the steps", (32, 3), (44, 27)), ("start to the sandbank", start, (31, 39)),
+             ("start to the shrine", start, (26, 28)),
+             ("steps to the market arch", (44, 31), (67, 30)), ("arch to the alley", (67, 27), (67, 19)),
+             ("alley to the ledge", (67, 19), (79, 9)), ("ledge back down to the square", (62, 9), (67, 19))]
     ok = True
     for name, a, z in route:
         n = steps(g, a, z)

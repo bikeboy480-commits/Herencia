@@ -17,7 +17,17 @@
     "valley",
     "forest",
     "wall",
-    "floor"
+    "floor",
+    "low_grass",
+    "high_grass",
+    "tall_grass",
+    "vines",
+    "drop",
+    "stone",
+    "shallows",
+    "sand",
+    "cave",
+    "waterfall"
    ],
    "tiles": [
     {
@@ -120,10 +130,100 @@
      "terrain": "floor"
     },
     {
-     "id": "tree",
+     "id": "low_grass_full",
      "origin": [
       11,
-      15
+      0
+     ],
+     "layer": "ground",
+     "terrain": "low_grass"
+    },
+    {
+     "id": "high_grass_full",
+     "origin": [
+      12,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "high_grass"
+    },
+    {
+     "id": "tall_grass_full",
+     "origin": [
+      13,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "tall_grass"
+    },
+    {
+     "id": "vines_full",
+     "origin": [
+      14,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "vines"
+    },
+    {
+     "id": "drop_full",
+     "origin": [
+      15,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "drop"
+    },
+    {
+     "id": "stone_full",
+     "origin": [
+      16,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "stone"
+    },
+    {
+     "id": "shallows_full",
+     "origin": [
+      17,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "shallows"
+    },
+    {
+     "id": "sand_full",
+     "origin": [
+      18,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "sand"
+    },
+    {
+     "id": "cave_full",
+     "origin": [
+      19,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "cave"
+    },
+    {
+     "id": "waterfall_full",
+     "origin": [
+      20,
+      0
+     ],
+     "layer": "ground",
+     "terrain": "waterfall"
+    },
+    {
+     "id": "tree",
+     "origin": [
+      0,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -142,7 +242,7 @@
     {
      "id": "house",
      "origin": [
-      8,
+      0,
       9
      ],
      "layer": "objects",
@@ -162,8 +262,8 @@
     {
      "id": "store",
      "origin": [
-      0,
-      9
+      14,
+      1
      ],
      "layer": "objects",
      "size": [
@@ -234,8 +334,8 @@
     {
      "id": "stall_red",
      "origin": [
-      0,
-      21
+      10,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -254,8 +354,8 @@
     {
      "id": "stall_blue",
      "origin": [
-      13,
-      20
+      7,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -274,8 +374,8 @@
     {
      "id": "awning_red",
      "origin": [
-      8,
-      15
+      21,
+      9
      ],
      "layer": "overhead",
      "size": [
@@ -286,8 +386,8 @@
     {
      "id": "awning_blue",
      "origin": [
-      5,
-      15
+      18,
+      9
      ],
      "layer": "overhead",
      "size": [
@@ -298,8 +398,8 @@
     {
      "id": "well",
      "origin": [
-      11,
-      18
+      13,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -318,8 +418,8 @@
     {
      "id": "bench",
      "origin": [
-      3,
-      21
+      13,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -338,8 +438,8 @@
     {
      "id": "crates",
      "origin": [
-      11,
-      21
+      21,
+      17
      ],
      "layer": "objects",
      "collision": [
@@ -354,8 +454,8 @@
     {
      "id": "cart",
      "origin": [
-      6,
-      18
+      8,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -374,8 +474,8 @@
     {
      "id": "lamp",
      "origin": [
-      13,
-      18
+      15,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -394,8 +494,8 @@
     {
      "id": "arch",
      "origin": [
-      0,
-      18
+      2,
+      14
      ],
      "layer": "overhead",
      "size": [
@@ -406,8 +506,8 @@
     {
      "id": "bunting",
      "origin": [
-      0,
-      20
+      17,
+      14
      ],
      "layer": "overhead",
      "size": [
@@ -418,8 +518,8 @@
     {
      "id": "laundry",
      "origin": [
-      6,
-      20
+      0,
+      17
      ],
      "layer": "overhead",
      "size": [
@@ -430,8 +530,8 @@
     {
      "id": "canopy",
      "origin": [
-      0,
-      15
+      13,
+      9
      ],
      "layer": "overhead",
      "size": [
@@ -442,8 +542,8 @@
     {
      "id": "campfire",
      "origin": [
-      9,
-      21
+      19,
+      17
      ],
      "layer": "objects",
      "collision": [
@@ -458,8 +558,8 @@
     {
      "id": "shrine",
      "origin": [
-      14,
-      18
+      16,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -478,8 +578,8 @@
     {
      "id": "washtub",
      "origin": [
-      7,
-      21
+      17,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -498,8 +598,8 @@
     {
      "id": "sign",
      "origin": [
-      0,
-      22
+      2,
+      18
      ],
      "layer": "objects",
      "collision": [
@@ -514,8 +614,8 @@
     {
      "id": "den",
      "origin": [
-      5,
-      21
+      15,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -534,8 +634,8 @@
     {
      "id": "shrub",
      "origin": [
-      15,
-      21
+      1,
+      18
      ],
      "layer": "objects",
      "collision": [
@@ -550,8 +650,8 @@
     {
      "id": "oven",
      "origin": [
-      9,
-      18
+      11,
+      14
      ],
      "layer": "objects",
      "size": [
@@ -570,8 +670,8 @@
     {
      "id": "counter",
      "origin": [
-      10,
-      20
+      4,
+      17
      ],
      "layer": "objects",
      "size": [
@@ -590,8 +690,8 @@
     {
      "id": "find",
      "origin": [
-      12,
-      21
+      22,
+      17
      ],
      "layer": "objects",
      "collision": [
@@ -606,32 +706,44 @@
     {
      "id": "tracks",
      "origin": [
-      1,
-      22
+      3,
+      18
      ],
      "layer": "ground_detail"
     },
     {
      "id": "flowers",
      "origin": [
-      13,
-      21
+      23,
+      17
      ],
      "layer": "ground_detail"
     },
     {
      "id": "mat",
      "origin": [
-      14,
-      21
+      0,
+      18
      ],
      "layer": "ground_detail"
     },
     {
+     "id": "cave_roof",
+     "origin": [
+      6,
+      9
+     ],
+     "layer": "overhead",
+     "size": [
+      7,
+      3
+     ]
+    },
+    {
      "id": "chewed",
      "origin": [
-      10,
-      21
+      20,
+      17
      ],
      "layer": "ground_detail"
     }

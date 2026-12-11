@@ -11,6 +11,11 @@ const FONT := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const HEAR_PX := 190.0
 const SKY := [[0.0, Color("#fff4e2")], [0.35, Color("#f0c4a8")], [0.65, Color("#a890b8")], [1.0, Color("#6c74a8")]]
 const SEE_THROUGH := 0.35
+## How fast the player moves on ground that slows them (share of walking speed).
+const TERRAIN_SPEED := {"l": 0.45, "r": 0.6, "t": 0.8, "s": 0.85, "b": 0.95}
+## Ground that covers the feet: tall grass and shallow water.
+const COVER := {"t": [Color("#466d43"), 13], "r": [Color("#8ccdc0"), 7]}
+const HOP_AFTER_S := 0.12
 
 var life: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -36,6 +41,10 @@ var _caption: Label
 var _caption_left := 0.0
 var _still_s := 0.0
 var _font: Font
+var _base_speed := 96.0
+var _hop := {}  # {from, to, t, dur, height} while the player is in the air
+var _push_s := 0.0
+var _covers: Dictionary = {}  # character -> ColorRect over its feet
 
 
 func _init() -> void:
@@ -52,7 +61,8 @@ func _ready() -> void:
 	add_child(_tint)
 	super()
 	autosave_enabled = false  # a playtest: every visit starts the evening fresh
-	player.walk_speed = float(life.get("walk_speed_px_s", player.walk_speed))
+	_base_speed = float(life.get("walk_speed_px_s", player.walk_speed))
+	player.walk_speed = _base_speed
 	var layer := CanvasLayer.new()
 	layer.layer = 9
 	add_child(layer)
@@ -64,6 +74,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	move_over_terrain(PlayerController.read_input() if player.controllable else Vector2.ZERO, delta)
 	super(delta)
 	if not menu.visible and not guide_screen.visible:
 		simulate(minf(delta, 0.1))
@@ -92,6 +103,7 @@ func simulate(delta: float) -> void:
 	_tick_speech(delta)
 	_tick_tall(delta)
 	_tick_captions(delta)
+	_tick_covers()
 	_apply_sky()
 
 
@@ -117,8 +129,11 @@ func _build_area(id: String, spawn: String) -> void:
 	_greeting.clear()
 	_glows.clear()
 	_tall.clear()
+	_covers.clear()
+	_hop = {}
 	_food = null
 	super(id, spawn)
+	_paint_plain()
 	_build_grid()
 	_find_tall()
 	var here: Dictionary = life.get("maps", {}).get(id, {})
@@ -132,6 +147,15 @@ func _build_area(id: String, spawn: String) -> void:
 			a.restore(old)
 	for i in lit:
 		_draw_glow(i)
+
+
+## Draws every cell as its own terrain. The legend painter (D-049) blends shared corners, which
+## hides features one cell wide: thin trails, gaps between stepping stones, narrow cliffs.
+func _paint_plain() -> void:
+	for y in builder.size_cells.y:
+		for x in builder.size_cells.x:
+			var c := Vector2i(x, y)
+			builder.ground.set_cell(c, PackTileset.SOURCE, builder._terrain_full(str(builder.legend[builder.char_at(c)]["terrain"])))
 
 
 func _add_actor(a: RoutineActor, d: Dictionary) -> void:
@@ -198,6 +222,8 @@ func _build_grid() -> void:
 				_blocked[c] = true
 			if _blocked.has(c):
 				_grid.set_point_solid(c)
+			elif builder.char_at(c) in ["l", "o", "r"]:
+				_grid.set_point_weight_scale(c, 12.0)  # villagers take the stairs and bridges
 			elif builder.surface_at(c) == "grass":
 				_grid.set_point_weight_scale(c, 1.6)
 
@@ -303,6 +329,8 @@ func end_conversation() -> void:
 
 ## People without a conversation answer with a short line and get on with it.
 func toggle_conversation() -> Dictionary:
+	if not _hop.is_empty():
+		return {}
 	if not (panel.is_open() or readable.visible or camera.is_holding()):
 		var n := nearest_in_range()
 		if n is RoutineActor and str(cast_of[n]["dialogue"]) == "":
@@ -434,6 +462,90 @@ func _tick_tall(delta: float) -> void:
 	for t in _tall:
 		var hidden: bool = player.position.y < t["base"] and t["rect"].intersects(body)
 		t["node"].modulate.a = move_toward(t["node"].modulate.a, SEE_THROUGH if hidden else 1.0, delta * 4.0)
+
+
+# --- Crossing the land ------------------------------------------------------------------------
+
+## Speed by ground, and hops. There is no jump button: pushing on against a drop or a gap
+## between stepping stones for a moment makes the player hop it.
+func move_over_terrain(input: Vector2, delta: float) -> void:
+	if not _hop.is_empty():
+		_tick_hop(delta)
+		return
+	var c := builder.cell_of(player.position)
+	player.walk_speed = _base_speed * float(TERRAIN_SPEED.get(builder.char_at(c), 1.0))
+	if input.length() < 0.3 or not player.controllable or staging or menu.visible:
+		_push_s = 0.0
+		return
+	var dir := Vector2i(int(signf(input.x)), 0) if absf(input.x) > absf(input.y) else Vector2i(0, int(signf(input.y)))
+	var to := hop_target(c, dir)
+	if to == c or player.last_moved_px > 0.4 * player.walk_speed * delta:
+		_push_s = 0.0
+		return
+	_push_s += delta
+	if _push_s >= HOP_AFTER_S:
+		_push_s = 0.0
+		start_hop(to)
+
+
+## Where a hop from cell `c` toward `dir` lands, or `c` when there is nothing to hop. Drops go
+## down only; water is hopped one cell at a time, to or from a stepping stone.
+func hop_target(c: Vector2i, dir: Vector2i) -> Vector2i:
+	var next := c + dir
+	var to := c
+	if builder.char_at(next) == "h" and dir == Vector2i.DOWN:
+		to = next
+		while builder.char_at(to) == "h":
+			to += dir
+	elif builder.char_at(next) == "#" and "o" in [builder.char_at(c), builder.char_at(next + dir)]:
+		to = next + dir
+	return c if to == c or is_blocked(to) else to
+
+
+func start_hop(to: Vector2i) -> void:
+	var end := GridMapBuilder.feet_of(to)
+	var far := player.position.distance_to(end)
+	_hop = {"from": player.position, "to": end, "t": 0.0, "dur": clampf(far / 210.0, 0.28, 0.6), "height": 14.0}
+	player.controllable = false
+	player.collision_layer = 0
+	player.z_index = 15  # in front of the cliff on the way down
+	audio.play_footstep("grass")
+
+
+func _tick_hop(delta: float) -> void:
+	_hop["t"] += delta / float(_hop["dur"])
+	var t := minf(_hop["t"], 1.0)
+	player.position = (_hop["from"] as Vector2).lerp(_hop["to"], t)
+	player.sprite.position.y = -roundf(sin(t * PI) * float(_hop["height"]))
+	if t >= 1.0:
+		_hop = {}
+		player.sprite.position.y = 0.0
+		player.controllable = true
+		player.collision_layer = 2
+		player.z_index = 0
+		audio.play_footstep(builder.surface_at(builder.cell_of(player.position)))
+
+
+## Grass or water drawn over the feet of anyone standing in it.
+func _tick_covers() -> void:
+	for who in [player] + actors:
+		var spec: Array = COVER.get(builder.char_at(builder.cell_of(who.position)), [])
+		var on: bool = not spec.is_empty() and who.visible and (who != player or _hop.is_empty())
+		if not on:
+			if _covers.has(who):
+				_covers[who].visible = false
+			continue
+		if not _covers.has(who):
+			var r := ColorRect.new()
+			r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			who.add_child(r)
+			_covers[who] = r
+		var cover: ColorRect = _covers[who]
+		var h := minf(float(spec[1]), 6.0) if who is CreatureActor else float(spec[1])
+		cover.visible = true
+		cover.color = spec[0]
+		cover.size = Vector2(14 if who is CreatureActor else 24, h)
+		cover.position = Vector2(-cover.size.x / 2.0, 1.0 - h)
 
 
 # --- Discoveries --------------------------------------------------------------------------------

@@ -6,7 +6,6 @@ extends RefCounted
 
 const SCENE := "res://scenes/benchmark/benchmark.tscn"
 const STEP := 0.1
-const LEDGE := Vector2i(70, 8)
 
 var tree: SceneTree
 
@@ -206,53 +205,101 @@ func test_visiting_the_bakery_keeps_the_evening() -> String:
 	return msg
 
 
-## A player who walks the whole way without stopping, at walking speed: from the start to the
-## ledge with no clue. Counts the longest stretch with nothing alive on screen.
-func test_walk_from_the_start_to_the_ledge_has_company() -> String:
-	var s := _spawn()
+## Three ways from the start to the village: the shelf path, the valley floor and the ridge.
+## Cells to pass; consecutive cells that are not joined on foot are hops.
+const ROUTES := {
+	"shelf": [Vector2i(15, 20), Vector2i(26, 18), Vector2i(34, 25), Vector2i(44, 26), Vector2i(67, 31)],
+	"valley": [Vector2i(6, 34), Vector2i(18, 34), Vector2i(20, 34), Vector2i(22, 34), Vector2i(24, 34), Vector2i(32, 39), Vector2i(44, 33), Vector2i(67, 31)],
+	"ridge": [Vector2i(5, 8), Vector2i(26, 5), Vector2i(34, 6), Vector2i(42, 8), Vector2i(42, 12), Vector2i(44, 26), Vector2i(67, 31)],
+}
+
+
+## Walks the real player body, by real input and collisions, through `legs`, hopping where the
+## ground asks for it. Returns {error, seconds, empty, where}: `empty` is the longest stretch
+## with nothing alive on screen.
+func _walk_route(s: Node, legs: Array) -> Dictionary:
 	var view := Vector2(640, 360)
-	var longest := {"wild": 0.0, "village": 0.0}
+	var dt := 1.0 / 30.0
+	var out := {"error": "", "seconds": 0.0, "empty": 0.0, "where": Vector2i.ZERO}
 	var empty := 0.0
-	var where := Vector2i.ZERO
-	var seconds := 0.0
-	for leg in [Vector2i(16, 27), Vector2i(26, 14), Vector2i(35, 32), Vector2i(44, 26), Vector2i(67, 31), Vector2i(67, 20), Vector2i(79, 13), LEDGE]:
-		var path: Array = s.find_path(s.builder.cell_of(s.player.position), leg, false)
-		if path.is_empty():
-			s.free()
-			return "no way to %s" % leg
-		for c in path:
-			var to := GridMapBuilder.feet_of(c)
-			while s.player.position.distance_to(to) > 0.5:
-				s.player.position = s.player.position.move_toward(to, s.player.walk_speed * STEP)
-				s.player.last_moved_px = 5.0
-				s.simulate(STEP)
-				seconds += STEP
-				var center := Vector2(PixelCamera2D.compute_center(s.player.position, Vector2i(0, -16), s.builder.bounds(), Vector2i(view)))
-				var seen := 0
-				for a in s.actors:
-					if not a.indoors and Rect2(center - view / 2.0, view).has_point(a.position):
-						seen += 1
-				empty = 0.0 if seen > 0 else empty + STEP
-				var zone := "wild" if c.x < 48 else "village"
-				if empty > longest[zone]:
-					longest[zone] = empty
-					if zone == "wild":
-						where = c
-	print("  benchmark walk: %.0f s to the ledge; longest stretch with nothing alive on screen: wild %.1f s (near %s), village %.1f s" % [
-		seconds, longest["wild"], where, longest["village"]])
+	await tree.physics_frame
+	await tree.physics_frame
+	for leg in legs:
+		var path: Array = _way_around_people(s, leg)
+		var tries := 0
+		while s.player.position.distance_to(GridMapBuilder.feet_of(leg)) > 4.0:
+			tries += 1
+			if tries > 30 * 60:
+				out["error"] = "stuck at %s on the way to %s" % [s.builder.cell_of(s.player.position), leg]
+				return out
+			if tries % 45 == 0 and s._hop.is_empty():
+				path = _way_around_people(s, leg)
+			var to := GridMapBuilder.feet_of(leg)
+			while not path.is_empty() and s.player.position.distance_to(GridMapBuilder.feet_of(path[0])) <= 4.0:
+				path.pop_front()
+			if not path.is_empty():
+				to = GridMapBuilder.feet_of(path[0])
+			var input: Vector2 = (to - s.player.position).normalized()
+			s.move_over_terrain(input, dt)
+			if s._hop.is_empty() and s.player.controllable:
+				s.player.step(input, dt)
+			s.simulate(dt)
+			if tries % 15 == 0:
+				await tree.physics_frame
+			out["seconds"] += dt
+			var center := Vector2(PixelCamera2D.compute_center(s.player.position, Vector2i(0, -16), s.builder.bounds(), Vector2i(view)))
+			var seen := false
+			for a in s.actors:
+				seen = seen or (not a.indoors and Rect2(center - view / 2.0, view).has_point(a.position))
+			empty = 0.0 if seen else empty + dt
+			if empty > out["empty"]:
+				out["empty"] = empty
+				out["where"] = s.builder.cell_of(s.player.position)
+	return out
+
+
+func test_three_routes_to_the_village_are_walkable_and_have_company() -> String:
+	var msg := ""
+	for name in ROUTES:
+		var s := _spawn()
+		var r: Dictionary = await _walk_route(s, ROUTES[name])
+		print("  benchmark %s route: %.0f s to the market steps; longest stretch with nothing alive on screen %.1f s (near %s)" % [
+			name, r["seconds"], r["empty"], r["where"]])
+		if r["error"] != "":
+			msg += "%s: %s; " % [name, r["error"]]
+		if r["empty"] > 5.0:
+			msg += "%s: empty for %.1f s near %s; " % [name, r["empty"], r["where"]]
+		s.free()
+	return msg
+
+
+func test_hops_go_one_way_down_and_stone_to_stone() -> String:
+	var s := _spawn()
+	var msg := ""
+	if s.hop_target(Vector2i(42, 8), Vector2i.DOWN).y <= 9:
+		msg += "no hop down off the ridge; "
+	if s.hop_target(Vector2i(42, 11), Vector2i.UP) != Vector2i(42, 11):
+		msg += "hopped up a cliff; "
+	if s.hop_target(Vector2i(18, 34), Vector2i.RIGHT) != Vector2i(20, 34) or s.hop_target(Vector2i(20, 34), Vector2i.RIGHT) != Vector2i(22, 34):
+		msg += "stepping stones do not work; "
+	var stone: Vector2i = s.builder.tileset.tile_coords("stone_full")
+	if s.builder.ground.get_cell_atlas_coords(Vector2i(20, 34)) != stone or s.builder.ground.get_cell_atlas_coords(Vector2i(21, 34)) == stone:
+		msg += "the gap between stepping stones does not show; "
+	if s.hop_target(Vector2i(18, 33), Vector2i.RIGHT) != Vector2i(18, 33):
+		msg += "hopped into the river; "
+	if s.hop_target(Vector2i(62, 9), Vector2i.DOWN) != Vector2i(62, 13):
+		msg += "no way back down from the ledge; "
 	s.free()
-	if longest["wild"] > 5.0 or longest["village"] > 5.0:
-		return "empty for too long %s near %s" % [longest, where]
-	return ""
+	return msg
 
 
 ## The real player body, pushed by real input through real collisions, from the start to the
-## lookout, the hidden nook, the market, the alley and the ledge, with the village alive.
+## market, the alley, the ledge and the bakery door, with the village alive.
 func test_the_player_can_physically_walk_the_route() -> String:
 	var s := _spawn()
 	await tree.physics_frame
 	await tree.physics_frame
-	for leg in [Vector2i(16, 27), Vector2i(28, 3), Vector2i(35, 32), Vector2i(44, 26), Vector2i(67, 31), Vector2i(67, 20), Vector2i(79, 13), Vector2i(62, 7),
+	for leg in [Vector2i(44, 26), Vector2i(67, 31), Vector2i(67, 20), Vector2i(79, 13), Vector2i(62, 7),
 			Vector2i(79, 13), Vector2i(67, 19), Vector2i(73, 20)]:
 		var path: Array = _way_around_people(s, leg)
 		var tries := 0

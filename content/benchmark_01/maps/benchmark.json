@@ -32,6 +32,18 @@
      "solid": true
     },
     {
+     "char": "h",
+     "terrain": "drop",
+     "surface": "path",
+     "solid": true
+    },
+    {
+     "char": "q",
+     "terrain": "waterfall",
+     "surface": "path",
+     "solid": true
+    },
+    {
      "char": ".",
      "terrain": "grass",
      "surface": "grass"
@@ -55,53 +67,93 @@
      "char": "b",
      "terrain": "bridge",
      "surface": "path"
+    },
+    {
+     "char": "d",
+     "terrain": "low_grass",
+     "surface": "grass"
+    },
+    {
+     "char": "u",
+     "terrain": "high_grass",
+     "surface": "grass"
+    },
+    {
+     "char": "t",
+     "terrain": "tall_grass",
+     "surface": "grass"
+    },
+    {
+     "char": "l",
+     "terrain": "vines",
+     "surface": "grass"
+    },
+    {
+     "char": "o",
+     "terrain": "stone",
+     "surface": "path"
+    },
+    {
+     "char": "r",
+     "terrain": "shallows",
+     "surface": "path"
+    },
+    {
+     "char": "n",
+     "terrain": "sand",
+     "surface": "path"
+    },
+    {
+     "char": "k",
+     "terrain": "cave",
+     "surface": "path"
     }
    ],
    "terrain": [
-    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-    "fffffffffffffffffffffff.............ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-    "fffffffffffffffffffffff.............ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-    "fffffffffffffffffffffff.............fffffffffffffffcccccccccccccccccccccccccccccccccccccccccccccccccccffffffffff",
-    "fffffffffffffffffffffff.............fffffffffffffffcccccccccccccccccccccccccccccccccccccccccccccccccccffffffffff",
-    "ccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc............................................ccffffffffff",
-    "ccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc............................................ccffffffffff",
-    "ccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc....,,,,,,,,,,,,,,,.........................ccffffffffff",
-    "f...................##...................ff.....fffccccc...................,,,,,....................cccccccccccc",
-    "f...................##...................ff.....fffccccc............................................cccccccccccc",
-    "f..........,,,,,....##........,,,,,,,,...ff.....fffccccccccccccccccccccccccccccssccccccccccccccccccccccccccccccc",
-    "f......,,,,,,,,,....##.......,,,,,,,,,...ff.....fffccccccccccccccccccccccccccccssccccccccccccccccccccccccccccccc",
-    "f......,,,,,..,,....##......,,,.....,,...ff.....fffccccccccccccccccccccccccccccssccccccccccccccccccccccccccccccc",
-    "f......,,.....,,....##.....,,,.ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,....##....,,,..ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,....##....,,...ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,....##....,,...ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,....##....,,...ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,....##....,,...ff...,,...ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff..,,,...##....,,...ff...,,,..ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##....,,...ff....,,..ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##...,,,...ff....,,..ff.....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##...,,....ff....,,.........fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##...,,....ff....,,.........fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##...,,....ff....,,.........fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##...,,....ff....,,.........fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f......,,.ff...,,...##..,,,....ff....,,,,,,,,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f,,,,,,,,.ff...,,,,bbbb,,,,....ff....,,,,,,,,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
-    "f,,,,,,,,.ff...,,,,bbbb,,......ff....,,....sssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
-    "f.........ff........##.........ff....,,..ccsssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...,,,vvccsssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...,,.vvcc,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...,,.vvcc,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...,,.vvcc,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc...................................................................cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc.........bbbb......................................................cc",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#########bbbb########################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcc#####################################################################"
+    "fffffffffffffffffff#####ffffffffffffffffffffffffcccfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "fffffffffffffffffff#####ffffffffffffffffffffffffcccfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "fffffffffffffffffff#####ffffffffffffffffffffffffcccfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "fuuuuuuuuuuuuuuuuuu#####uuuuuuuuuuuuuuuuuuuuuuuuccccccccccccccccccccccccccccccccccccccccccccccccccccccffffffffff",
+    "fuuuuuuuuuuuuuuuuuu#####uuuuuuuuutttttuuuuuuuuuuccccccccccccccccccccccccccccccccccccccccccccccccccccccffffffffff",
+    "fuuuuuuuuuuuuuuuubbbbbbbbbuuuuuuutttttuuuuuuuuuucccccccc............................................ccffffffffff",
+    "fuuuuuuuuuuuuuuuuuu#####uuuuuuuuutttttuuuuuuuuuucccccccc............................................ccffffffffff",
+    "fuuuuuuuuuuuuuuuuuu#####uuuuuuuuuuuuuuuuuuuuuuuucccccccc....,,,,,,,,,,,,,,,.........................ccffffffffff",
+    "fuuuuuuuuuuuuuuuccc#####uuuuuuuuuuuuhccuuuuuuuuufffccccc...................,,,,,....................cccccccccccc",
+    "fcccuuuuuuuuuuuhcccqqqqqcuuuuuuuuuuchccccchuuuccfffccccc............................................cccccccccccc",
+    "fcccclcuuuuuuuuh..cqqqqqcccuuuuuuuuc...ccchcccccfffccccccccccchccccccccccccccccssccccccccccccccccccccccccccccccc",
+    "f...clccuuuuuuc...cqqqqqcccluuuuuuuc.......ccc..fffccccccccccchccccccccccccccccssccccccccccccccccccccccccccccccc",
+    "f......cuuuuuuc...c#####c..luuuuuuc.............fffccccccccccchccccccccccccccccssccccccccccccccccccccccccccccccc",
+    "f..ttt..cuuuuuc...c#####c...cuuuuuc.............fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f..ttt..cuuuuuc.,bbbbbbbbb,,cuuuuuc.............fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f..ttt..cuuuuuc,,bbbbbbbbb,,.kkkkk......,,......fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f.......cuuuuc.,,.c#####c.,,.kkkkk.....,,,,,....fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f........cuuuc.,,.c#####c.,,.cuuuc....,,,,,,,...fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f........cuuucttt.c#####cttt.cuuuc...,,,...,,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f........cuuucttt.c#####cttt.cuuc....,,.....,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f........cuuc.ttt.c#####cttt..cuc...,,,.....,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f.........cuc..,,.c#####cttt..cc....,,......,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f.........cc...,,.c#####c.,,...c...,,,......,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f..........c...,,cd#####c.,,,......,,.c.....,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f,,,,..........,ccd#####c..,,,....,,,ccc....,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f,,,,,,,.......,cdd#####c...,,,..,,,.cdcc...,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f...,,,,,,,.,,,c,dd#####c....,,,,,,,cdddc...,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f......,,,,,,,ccddd#####c.....,,,,..cddddc..,,..fffpppppppppppppppppppppppppppppppppppppppppppppppppppcccccccccc",
+    "f.........,,chcdddd#####c..........cdddddccsssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
+    "f.......ccccchddddd#####dchcc......cddddddcsssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
+    "fcccccssccccddddddd#####dchcclcccchddddddddsssscccccccccccccccccccssssccccccccccccccccccccccccsscccccccccccccccc",
+    "fcccccssddddddddddd#####dddddlcccchdddddddd,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
+    "fddddd,,ddddddddddd#####ddddddddddddddddddd,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
+    "fdddddddtttttttdddd#####dddddddddddddtttt,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
+    "fdddddddttttttt,,,,#o#o#,,,,,dddddd,,ttttdd,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cc",
+    "fdddddddtttttttdddd#####ddddd,,,,,,ddttttdd...................................................................cc",
+    "fdddddddddddddddddd#####ddddddddddddddddddd.........bbbb......................................................cc",
+    "f#############################rrrrrr################bbbb########################################################",
+    "f#############################rrrrrr############################################################################",
+    "f############################nnnnnnnn###########################################################################",
+    "f############################nnnnnnnn###########################################################################",
+    "f###############################################################################################################",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
    ],
    "start": "inicio",
    "spawns": [
@@ -109,7 +161,7 @@
      "id": "inicio",
      "cell": [
       2,
-      27
+      24
      ],
      "facing": "right"
     },
@@ -150,23 +202,23 @@
      "id": "hallazgo",
      "cell": [
       33,
-      2
+      3
      ],
      "dialogue": "bmk.dlg.hallazgo"
     },
     {
      "id": "fogata",
      "cell": [
-      17,
-      11
+      16,
+      12
      ],
      "dialogue": "bmk.dlg.fogata"
     },
     {
      "id": "altar",
      "cell": [
-      36,
-      32
+      25,
+      28
      ],
      "dialogue": "bmk.dlg.altar"
     }
@@ -177,91 +229,71 @@
      "cells": [
       [
        2,
-       12
-      ],
-      [
-       4,
        20
       ],
       [
-       8,
-       18
-      ],
-      [
-       13,
-       18
-      ],
-      [
-       18,
+       7,
        16
       ],
       [
        13,
-       29
-      ],
-      [
-       17,
-       21
-      ],
-      [
-       23,
-       12
-      ],
-      [
-       28,
-       20
-      ],
-      [
-       23,
-       20
-      ],
-      [
-       28,
-       28
-      ],
-      [
-       34,
-       16
+       13
       ],
       [
        39,
-       12
-      ],
-      [
-       34,
-       22
-      ],
-      [
-       39,
-       21
-      ],
-      [
-       34,
-       29
-      ],
-      [
-       45,
-       12
+       11
       ],
       [
        44,
-       18
+       13
       ],
       [
        46,
-       23
+       22
       ],
       [
-       24,
+       2,
        29
       ],
       [
-       5,
+       40,
+       22
+      ],
+      [
+       34,
+       12
+      ],
+      [
+       28,
+       34
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       2,
+       35
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       30,
+       7
+      ],
+      [
+       45,
+       6
+      ],
+      [
+       12,
        9
       ],
       [
-       36,
-       9
+       40,
+       5
       ],
       [
        74,
@@ -297,56 +329,48 @@
      "tile": "shrub",
      "cells": [
       [
-       6,
+       8,
        14
       ],
       [
-       12,
-       13
-      ],
-      [
-       16,
-       19
-      ],
-      [
-       18,
-       24
-      ],
-      [
-       25,
-       19
-      ],
-      [
-       30,
-       17
-      ],
-      [
-       35,
-       13
-      ],
-      [
-       38,
+       3,
        27
       ],
       [
-       40,
-       24
+       17,
+       18
+      ],
+      [
+       33,
+       29
+      ],
+      [
+       36,
+       14
+      ],
+      [
+       46,
+       16
+      ],
+      [
+       26,
+       36
+      ],
+      [
+       14,
+       6
+      ],
+      [
+       4,
+       5
       ],
       [
        24,
-       10
+       30
       ],
       [
-       24,
-       2
-      ],
-      [
-       30,
-       4
-      ],
-      [
-       31,
-       1
+       41,
+       25
       ],
       [
        57,
@@ -394,8 +418,8 @@
      "tile": "campfire",
      "cells": [
       [
-       17,
-       11
+       16,
+       12
       ]
      ]
     },
@@ -403,8 +427,12 @@
      "tile": "crates",
      "cells": [
       [
-       18,
+       17,
        12
+      ],
+      [
+       33,
+       40
       ],
       [
        62,
@@ -504,8 +532,8 @@
      "tile": "shrine",
      "cells": [
       [
-       36,
-       32
+       25,
+       28
       ]
      ]
     },
@@ -513,36 +541,32 @@
      "tile": "flowers",
      "cells": [
       [
-       35,
-       33
+       27,
+       28
       ],
       [
-       37,
-       33
-      ],
-      [
-       38,
-       31
+       26,
+       27
       ],
       [
        3,
-       15
+       22
       ],
       [
        14,
-       21
-      ],
-      [
-       28,
        23
       ],
       [
-       35,
-       26
+       43,
+       20
       ],
       [
-       27,
-       11
+       31,
+       34
+      ],
+      [
+       8,
+       5
       ]
      ]
     },
@@ -550,27 +574,23 @@
      "tile": "tracks",
      "cells": [
       [
-       25,
+       26,
        13
       ],
       [
-       26,
-       11
-      ],
-      [
        27,
-       9
+       13
       ],
       [
        28,
        7
       ],
       [
-       27,
+       30,
        5
       ],
       [
-       28,
+       31,
        4
       ],
       [
@@ -588,15 +608,11 @@
      ]
     },
     {
-     "tile": "canopy",
+     "tile": "cave_roof",
      "cells": [
       [
-       25,
-       7
-      ],
-      [
-       77,
-       11
+       28,
+       16
       ]
      ]
     },
@@ -605,7 +621,7 @@
      "cells": [
       [
        33,
-       2
+       3
       ]
      ]
     },
@@ -880,6 +896,15 @@
       [
        74,
        13
+      ]
+     ]
+    },
+    {
+     "tile": "canopy",
+     "cells": [
+      [
+       77,
+       11
       ]
      ]
     },

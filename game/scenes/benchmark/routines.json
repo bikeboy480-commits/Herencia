@@ -18,7 +18,7 @@
  ],
  "places": {
   "juego": [[68, 25], [73, 21], [78, 20], [86, 21], [65, 24], [60, 24], [62, 20], [90, 26], [95, 26], [69, 20]],
-  "hierbas": [[24, 14], [29, 16], [26, 22], [24, 26], [28, 10], [30, 24]]
+  "hierbas": [[26, 20], [28, 26], [33, 26], [25, 24], [36, 19], [40, 17]]
  },
  "maps": {
   "bmk.map.evening": {
@@ -79,7 +79,7 @@
      "speed": 78,
      "start": [104, 32],
      "greet": "bmk.str.voz_prisa",
-     "day": [["go", [94, 27]], ["go", [90, 19]], ["go", [71, 20]], ["wait", 1], ["go", [67, 29]], ["carry", "flores", "#f1c1a0"], ["go", [35, 32]], ["look", "right"], ["work", 5], ["carry", ""], ["wait", 3], ["go", [47, 32]], ["wait", 2], ["carry", "caja", "#bd9149"], ["go", [80, 32]], ["go", [104, 32]], ["wait", 2], ["carry", ""]]
+     "day": [["go", [94, 27]], ["go", [90, 19]], ["go", [71, 20]], ["wait", 1], ["go", [67, 29]], ["carry", "flores", "#f1c1a0"], ["go", [26, 28]], ["look", "left"], ["work", 5], ["carry", ""], ["wait", 3], ["go", [47, 32]], ["wait", 2], ["carry", "caja", "#bd9149"], ["go", [80, 32]], ["go", [104, 32]], ["wait", 2], ["carry", ""]]
     },
     {
      "id": "nina",
@@ -139,7 +139,7 @@
      "character": "bmk.chr.recolectora",
      "sprite": "pdp.spr.vendedora",
      "speed": 58,
-     "start": [26, 21],
+     "start": [26, 22],
      "dialogue": "bmk.dlg.monte",
      "tint": "#d0ffd0",
      "trade": [["carry", "hierbas", "#70904e"], ["go", [62, 24]], ["dialogue", "bmk.dlg.puesto"], ["carry", ""], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4], ["look", "down"], ["work", 5], ["say", "bmk.str.voz_hierba2"], ["wait", 4]],
@@ -159,52 +159,149 @@
    ],
    "creatures": [
     {
-     "id": "ave_monte_0",
+     "id": "ave_inicio_0",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [5, 24],
-     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "start": [4, 21],
+     "spots": [[4, 21], [8, 21], [3, 18], [6, 17], [9, 25]],
      "notice": 56
     },
     {
-     "id": "ave_monte_1",
+     "id": "ave_inicio_1",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [6, 24],
-     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "start": [5, 22],
+     "spots": [[4, 21], [8, 21], [3, 18], [6, 17], [9, 25]],
      "notice": 56
     },
     {
-     "id": "ave_monte_2",
+     "id": "ave_inicio_2",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [4, 16],
-     "spots": [[5, 24], [8, 19], [4, 16], [8, 12], [3, 24]],
+     "start": [6, 18],
+     "spots": [[4, 21], [8, 21], [3, 18], [6, 17], [9, 25]],
      "notice": 56
     },
     {
-     "id": "ave_arroyo_0",
+     "id": "ave_puente_0",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [17, 14],
-     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "start": [15, 21],
+     "spots": [[15, 21], [15, 23], [14, 16], [26, 24], [26, 13]],
      "notice": 56
     },
     {
-     "id": "ave_arroyo_1",
+     "id": "ave_puente_1",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [15, 18],
-     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "start": [16, 20],
+     "spots": [[15, 21], [15, 23], [14, 16], [26, 24], [26, 13]],
      "notice": 56
     },
     {
-     "id": "ave_arroyo_2",
+     "id": "ave_puente_2",
      "character": "bmk.chr.ave",
      "kind": "flock",
-     "start": [16, 22],
-     "spots": [[15, 18], [17, 22], [14, 25], [17, 14], [13, 11]],
+     "start": [15, 23],
+     "spots": [[15, 21], [15, 23], [14, 16], [26, 24], [26, 13]],
      "notice": 56
+    },
+    {
+     "id": "ave_cumbre_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [12, 12],
+     "spots": [[12, 12], [11, 15], [10, 5], [16, 6], [6, 6]],
+     "notice": 56
+    },
+    {
+     "id": "ave_cumbre_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [11, 14],
+     "spots": [[12, 12], [11, 15], [10, 5], [16, 6], [6, 6]],
+     "notice": 56
+    },
+    {
+     "id": "ave_cumbre_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [10, 5],
+     "spots": [[12, 12], [11, 15], [10, 5], [16, 6], [6, 6]],
+     "notice": 56
+    },
+    {
+     "id": "ave_vado_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [31, 39],
+     "spots": [[31, 39], [35, 39], [32, 36], [38, 30], [28, 35]],
+     "notice": 56
+    },
+    {
+     "id": "ave_vado_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [34, 39],
+     "spots": [[31, 39], [35, 39], [32, 36], [38, 30], [28, 35]],
+     "notice": 56
+    },
+    {
+     "id": "ave_vado_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [32, 36],
+     "spots": [[31, 39], [35, 39], [32, 36], [38, 30], [28, 35]],
+     "notice": 56
+    },
+    {
+     "id": "ave_pasos_0",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [41, 20],
+     "spots": [[41, 20], [40, 13], [45, 20], [43, 12], [36, 22]],
+     "notice": 60
+    },
+    {
+     "id": "ave_pasos_1",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [42, 22],
+     "spots": [[41, 20], [40, 13], [45, 20], [43, 12], [36, 22]],
+     "notice": 60
+    },
+    {
+     "id": "ave_pasos_2",
+     "character": "bmk.chr.ave",
+     "kind": "flock",
+     "start": [43, 12],
+     "spots": [[41, 20], [40, 13], [45, 20], [43, 12], [36, 22]],
+     "notice": 60
+    },
+    {
+     "id": "pastador",
+     "character": "bmk.chr.pastador",
+     "kind": "grazer",
+     "start": [12, 34],
+     "spots": [[4, 34], [9, 34], [14, 34], [17, 30], [16, 35], [10, 36]],
+     "notice": 84
+    },
+    {
+     "id": "pastador_alto",
+     "character": "bmk.chr.pastador",
+     "kind": "grazer",
+     "start": [38, 6],
+     "spots": [[28, 9], [31, 13], [38, 6], [43, 6], [36, 7], [27, 6]],
+     "notice": 84
+    },
+    {
+     "id": "cazador",
+     "character": "bmk.chr.cazador",
+     "kind": "hunter",
+     "start": [2, 36],
+     "spots": [[2, 36], [3, 33]],
+     "notice": 70,
+     "prey": "pastador"
     },
     {
      "id": "ave_plaza_0",
@@ -229,47 +326,6 @@
      "start": [74, 20],
      "spots": [[69, 25], [74, 20], [87, 20], [60, 23], [80, 26]],
      "notice": 44
-    },
-    {
-     "id": "ave_vado_0",
-     "character": "bmk.chr.ave",
-     "kind": "flock",
-     "start": [36, 21],
-     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
-     "notice": 60
-    },
-    {
-     "id": "ave_vado_1",
-     "character": "bmk.chr.ave",
-     "kind": "flock",
-     "start": [37, 22],
-     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
-     "notice": 60
-    },
-    {
-     "id": "ave_vado_2",
-     "character": "bmk.chr.ave",
-     "kind": "flock",
-     "start": [39, 14],
-     "spots": [[36, 21], [39, 14], [35, 25], [45, 24], [36, 12], [38, 25]],
-     "notice": 60
-    },
-    {
-     "id": "pastador",
-     "character": "bmk.chr.pastador",
-     "kind": "grazer",
-     "start": [24, 22],
-     "spots": [[23, 14], [29, 12], [24, 22], [29, 22], [23, 28], [28, 26]],
-     "notice": 84
-    },
-    {
-     "id": "cazador",
-     "character": "bmk.chr.cazador",
-     "kind": "hunter",
-     "start": [30, 26],
-     "spots": [[30, 26], [27, 28], [29, 25]],
-     "notice": 70,
-     "prey": "pastador"
     },
     {
      "id": "ladron",

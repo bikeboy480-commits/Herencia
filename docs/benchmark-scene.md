@@ -12,7 +12,7 @@ Inhabited does not always mean crowded. A quiet place can show it through animal
 
 ## The wild path
 
-About two screens long, with few or no people, leading down to the village steps.
+About two screens long, with few or no people. Three heights, joined by stairs, vines and one-way drops, give three ways to the village: a ridge, a middle shelf and the valley floor.
 
 - **Creatures with business of their own.** Birds lift off as you approach. Something grazes and keeps its distance. Something else is hunting it.
 - **Signs of people.** A campfire still smoking, a repaired footbridge, a shrine with fresh flowers, cart tracks heading downhill.
@@ -71,7 +71,7 @@ The way up is never locked, so a curious player can find it without the clue. Un
 | Passing behind and under things | Supported |
 | Animated props such as flags, fire and water | Supported |
 | People and creatures with routines | Not supported. Maps place each character on one tile; the only walker is an art-review tool that follows a fixed square and passes through walls |
-| Height, stairs and ledges | Not supported. Simplest version: draw the levels and connect them with stairs, with no true height or jumping |
+| Height, stairs and ledges | Prototype in the benchmark: levels are drawn, and joined by stairs, vines and hops. No true height, so paths cannot cross over each other |
 | Lamps, dusk colors and glow | Not supported |
 | Mist, distant valley, falling leaves, smoke | Not supported |
 | Ground shadows under characters | Planned in the art contract, not built |
@@ -85,6 +85,12 @@ The way up is never locked, so a curious player can find it without the clue. Un
 4. **A small contrasting place**, such as a misty wetland or a cave, to test variety and how much can be reused.
 
 Steps 2 and 3 get up to three feedback rounds each. If the corners still do not excite Matt after three, the approach changes before anything else is made.
+
+## Stage 1 feedback
+
+**Round 1 (Matt, 2026-12-11):** "Massive improvement", feels "occupied", night and the street lamps worked. Wanted next: terrain that is varied and navigable.
+
+**Round 2 (built):** the wild stretch is rebuilt as a ridge, a shelf and a valley floor with a gorge, a waterfall, a cave, stepping stones, a ford to a sandbank and tall grass. Vines climb both ways, drops go down only, and ground changes walking speed. There is no jump button: pushing against a drop or a gap between stones hops it. The upper ledge also has a drop back to the alley.
 
 ## Stage 1 as built
 
