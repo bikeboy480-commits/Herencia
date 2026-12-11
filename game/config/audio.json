@@ -45,7 +45,8 @@
   },
   "contexts": {
     "areas": {
-      "testing_village": "mus.village"
+      "testing_village": "mus.village",
+      "main_village": "mus.village"
     },
     "conversation": "mus.conversation",
     "dialogues": {

@@ -5,7 +5,8 @@
 ## String, or by raising a script error. The return value alone cannot show a script error:
 ## a function declared `-> String` that stops partway returns "", the same as a pass, so
 ## ScriptErrorLog listens for the errors themselves. Tests may await (for example physics
-## frames). Exit code 0 means all passed.
+## frames). Exit code 0 means all passed. Words after `--` run only the test files whose path
+## contains one of them: ... run_tests.gd -- village
 extends SceneTree
 
 const TEST_FILES := [
@@ -34,6 +35,7 @@ const TEST_FILES := [
 	"res://tests/test_slice.gd",
 	"res://tests/test_tester_language.gd",
 	"res://tests/test_english_help.gd",
+	"res://tests/test_village_greybox.gd",
 ]
 
 
@@ -69,7 +71,10 @@ func _run() -> void:
 	var passed := 0
 	var errors := ScriptErrorLog.new()
 	OS.add_logger(errors)
+	var only := OS.get_cmdline_user_args()
 	for path in TEST_FILES:
+		if not only.is_empty() and not Array(only).any(func(w: String) -> bool: return path.contains(w)):
+			continue
 		var script: GDScript = load(path)
 		if script == null or not script.can_instantiate():
 			failed += 1

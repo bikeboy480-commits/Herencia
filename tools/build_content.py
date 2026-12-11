@@ -42,6 +42,9 @@ PROFILES = {
     # Phone art review build: the test build plus named sealed art-only packs, so Matt can
     # review new sprites at game scale (D-027). The scene places them; no story content.
     "android_art_review": ["pueblo_de_pruebas", "core_art", "field_01"],
+    # Main village grey-box app (docs/village-greybox.md): its own app, beside the test build.
+    # Public noncanonical layout trial; no story content.
+    "android_village": ["pueblo_de_pruebas", "village_greybox", "core_art"],
 }
 
 # Sealed packs a profile may ship, by profile. Each must be art only (see art_only_problems).

@@ -1,0 +1,102 @@
+{
+ "kind": "characters",
+ "schema_version": "0.1",
+ "characters": [
+  {
+   "id": "vgb.chr.transporte",
+   "name": "vgb.str.chr_transporte"
+  },
+  {
+   "id": "vgb.chr.jardin",
+   "name": "vgb.str.chr_jardin"
+  },
+  {
+   "id": "vgb.chr.cafe",
+   "name": "vgb.str.chr_cafe"
+  },
+  {
+   "id": "vgb.chr.viajero",
+   "name": "vgb.str.chr_viajero"
+  },
+  {
+   "id": "vgb.chr.reparto",
+   "name": "vgb.str.chr_reparto"
+  },
+  {
+   "id": "vgb.chr.verdulero",
+   "name": "vgb.str.chr_verdulero"
+  },
+  {
+   "id": "vgb.chr.panadera",
+   "name": "vgb.str.chr_panadera"
+  },
+  {
+   "id": "vgb.chr.clienta",
+   "name": "vgb.str.chr_clienta"
+  },
+  {
+   "id": "vgb.chr.cliente",
+   "name": "vgb.str.chr_cliente"
+  },
+  {
+   "id": "vgb.chr.municipal",
+   "name": "vgb.str.chr_municipal"
+  },
+  {
+   "id": "vgb.chr.jubilado",
+   "name": "vgb.str.chr_jubilado"
+  },
+  {
+   "id": "vgb.chr.rotulista",
+   "name": "vgb.str.chr_rotulista"
+  },
+  {
+   "id": "vgb.chr.regular",
+   "name": "vgb.str.chr_regular"
+  },
+  {
+   "id": "vgb.chr.vecina",
+   "name": "vgb.str.chr_vecina"
+  },
+  {
+   "id": "vgb.chr.reparador",
+   "name": "vgb.str.chr_reparador"
+  },
+  {
+   "id": "vgb.chr.cafetalero",
+   "name": "vgb.str.chr_cafetalero"
+  },
+  {
+   "id": "vgb.chr.paseante",
+   "name": "vgb.str.chr_paseante"
+  },
+  {
+   "id": "vgb.chr.nina",
+   "name": "vgb.str.chr_nina"
+  },
+  {
+   "id": "vgb.chr.nino",
+   "name": "vgb.str.chr_nino"
+  },
+  {
+   "id": "vgb.chr.colibri",
+   "name": "vgb.str.chr_colibri",
+   "sprite": "vgb.spr.colibri"
+  },
+  {
+   "id": "vgb.chr.ave",
+   "name": "vgb.str.chr_ave",
+   "sprite": "vgb.spr.ave"
+  },
+  {
+   "id": "vgb.chr.insecto",
+   "name": "vgb.str.chr_insecto",
+   "sprite": "vgb.spr.insecto"
+  },
+  {
+   "id": "vgb.chr.tlacuache",
+   "name": "vgb.str.chr_tlacuache",
+   "sprite": "vgb.spr.tlacuache"
+  }
+ ]
+}

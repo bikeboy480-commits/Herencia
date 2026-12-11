@@ -83,6 +83,8 @@ var touch: TouchControls
 var menu: PauseMenu
 ## Map the player is on and its built node (exits and travel replace them, D-032).
 var map_id := MAP_ID
+## The map a new game starts on (grey-box scenes set their own).
+var start_map := MAP_ID
 var map_node: Node2D
 var movement_tuning: Dictionary = {}
 var _exit_armed := false
@@ -145,7 +147,7 @@ func _ready() -> void:
 	player = PlayerController.new()
 	player.name = "Player"
 	player.setup(def, movement)
-	_build_area(MAP_ID, "")
+	_build_area(start_map, "")
 
 	camera = PixelCamera2D.new()
 	camera.name = "Camera"
@@ -828,8 +830,8 @@ func _on_menu(id: String) -> void:
 func _go_home() -> void:
 	_arrived_pending = true
 	run_triggers.call_deferred(false)
-	if map_id != MAP_ID:
-		_build_area(MAP_ID, "")
+	if map_id != start_map:
+		_build_area(start_map, "")
 	else:
 		refresh_placements()
 
