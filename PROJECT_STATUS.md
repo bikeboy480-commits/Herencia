@@ -11,7 +11,7 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 ## Current milestone
 
-**Now: world production, step 2 (main village grey-box).** Built in [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61) (T-33); waiting on Matt's phone playtest (M-14). Painted corner only after his yes. New map layouts, tilesets and scenery elsewhere stay paused.
+**Now: world production, step 2 (main village grey-box).** Built in [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61) (T-33, merged); waiting on Matt's phone playtest (M-14). Painted corner only after his yes. New map layouts, tilesets and scenery elsewhere stay paused.
 
 **M3: Android testing village: initial milestone complete.** Debug APKs built and initial physical phone testing passed; PR 22 merged at `dbfc4d77`, PR 24 (compact typing view) merged. M1 (engine foundations) is complete and the M2 core playtest passed. T-11 canonical gameplay systems and the T-16 engine features are complete, with remaining art and device acceptance follow-ups tracked separately.
 
@@ -34,7 +34,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 |---|---|---|---|---|
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
-| M-14 | Play the main village grey-box on the Pixel 9: download `herencia-village-0.1.0-village-debug.apk` and `Install-Village.bat` (project files `android/`) to Downloads, double-click the .bat. Answer the five questions in `docs/village-greybox.md`, read the frame rate top left. Then merge [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61) or ask for changes | P1 | Yes or changes | None |
+| M-14 | Play the main village grey-box on the Pixel 9: download `herencia-village-0.1.0-village-debug.apk` and `Install-Village.bat` (project files `android/`) to Downloads, double-click the .bat. Answer the five questions in `docs/village-greybox.md`, read the frame rate top left. Engine PR 61 merged 2026-12-11 | P1 | Yes or changes | None |
 | M-13 | Merge A07 in the game: [engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60) (D-054, map object sprites) first, then [content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47) (A07 sprite placed in B08) | P2 | Merged PRs | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
