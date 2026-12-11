@@ -329,3 +329,63 @@ def test_repo_master_palette_is_valid():
     colors, scope = load_palette(ROOT / "art" / "palette" / "herencia-48.json")
     assert len(colors) == 48 and set(scope) == {"sprites", "tilesets"}
     assert (0x19, 0x1D, 0x27) in colors  # camera clear color (game/project.godot)
+
+
+def _extra(tmp_path, colors, scope=("sprites",), name="extra.json"):
+    p = tmp_path / name
+    p.write_text(json.dumps({"format": "herencia.palette", "id": "x", "applies_to": list(scope),
+                             "colors": ["#%02x%02x%02x" % c for c in colors]}))
+    return p
+
+
+def _sheet_colors(ws):
+    img = load_img(ws, SHEET)
+    return sorted({c[:3] for _, c in img.getcolors(img.width * img.height) if c[3] > 0})
+
+
+def test_extra_palette_accepts_a_sprite_wholly_inside_it(ws, tmp_path):
+    img = load_img(ws, SHEET)
+    img.putpixel((20, 30), (1, 2, 3, 255))
+    save_img(ws, SHEET, img)
+    extra = _extra(tmp_path, _sheet_colors(ws))
+    codes = {i.code for i in Validator(ROOT / "schemas", PALETTE, extra_palettes=[extra]).run([ws.root]).issues}
+    assert "E_IMAGE_PALETTE" not in codes
+
+
+def test_sprite_mixing_two_palettes_fails(ws, tmp_path):
+    img = load_img(ws, SHEET)
+    img.putpixel((20, 30), (1, 2, 3, 255))
+    save_img(ws, SHEET, img)
+    extra = _extra(tmp_path, [(1, 2, 3), (4, 5, 6)])  # holds the new colour but not the rest
+    codes = {i.code for i in Validator(ROOT / "schemas", PALETTE, extra_palettes=[extra]).run([ws.root]).issues}
+    assert "E_IMAGE_PALETTE" in codes
+
+
+def test_extra_palette_scope_is_respected(ws, tmp_path):
+    img = load_img(ws, ATLAS)
+    img.putpixel((0, 0), (1, 2, 3, 255))
+    save_img(ws, ATLAS, img)
+    extra = _extra(tmp_path, [(1, 2, 3)] + [c[:3] for _, c in img.getcolors(1 << 20) if c[3] > 0],
+                   scope=("sprites",))
+    codes = {i.code for i in Validator(ROOT / "schemas", PALETTE, extra_palettes=[extra]).run([ws.root]).issues}
+    assert "E_IMAGE_PALETTE" in codes  # tileset may not use a sprites-only palette
+
+
+def test_invalid_extra_palette(ws, tmp_path):
+    bad = _extra(tmp_path, [(0, 0, 0)] * 3)
+    result = Validator(ROOT / "schemas", PALETTE, extra_palettes=[bad]).run([ws.root])
+    assert "E_PALETTE" in {i.code for i in result.issues} and result.palette == "invalid"
+
+
+def test_repo_cast_palette_is_valid():
+    from herencia_validator.art import load_palette
+    colors, scope = load_palette(ROOT / "art" / "palette" / "herencia-cast.json", size=None)
+    assert len(colors) == 62 and set(scope) == {"sprites"}
+
+
+def test_child_build_expects_a_shorter_figure(ws):
+    # The fixture figure is adult height: as a child it is too tall, and as an adult it passes.
+    assert "W_SPRITE_HEIGHT" not in ws.codes()
+    ws.edit(SPR, lambda d: sprite(d).update(build="child"))
+    issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
+    assert issues and issues[0].args["hi"] == 39

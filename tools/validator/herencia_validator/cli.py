@@ -9,6 +9,7 @@ from .semantic import Validator
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PALETTE = REPO_ROOT / "art" / "palette" / "herencia-48.json"
+DEFAULT_EXTRA = [REPO_ROOT / "art" / "palette" / "herencia-cast.json"]
 
 
 def main(argv=None) -> int:
@@ -19,6 +20,8 @@ def main(argv=None) -> int:
     ap.add_argument("--schemas", type=Path, default=REPO_ROOT / "schemas", help="schema folder")
     ap.add_argument("--palette", type=Path, default=DEFAULT_PALETTE,
                     help="master palette JSON (default: art/palette/herencia-48.json; skipped if absent)")
+    ap.add_argument("--extra-palette", type=Path, action="append", dest="extra_palettes",
+                    help="added palette JSON, repeatable (default: art/palette/herencia-cast.json)")
     ap.add_argument("--format", choices=("text", "json"), default="text")
     ap.add_argument("--output", type=Path, help="write the report to a file instead of stdout")
     ap.add_argument("--strict", action="store_true", help="treat warnings as failures")
@@ -32,7 +35,8 @@ def main(argv=None) -> int:
             print(f"error: path not found: {p}", file=sys.stderr)
             return 2
     try:
-        validator = Validator(args.schemas, args.palette)
+        validator = Validator(args.schemas, args.palette,
+                              extra_palettes=DEFAULT_EXTRA if args.extra_palettes is None else args.extra_palettes)
     except (FileNotFoundError, ValueError) as e:
         print(f"error: cannot load schemas: {e}", file=sys.stderr)
         return 2

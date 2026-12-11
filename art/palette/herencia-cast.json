@@ -1,0 +1,235 @@
+{
+ "format": "herencia.palette",
+ "id": "herencia_cast",
+ "colors": [
+  "#1b1725",
+  "#2b2433",
+  "#3d3445",
+  "#b9785a",
+  "#dca07c",
+  "#f2c9a4",
+  "#8f5a3f",
+  "#b97a55",
+  "#d9a079",
+  "#6a4030",
+  "#8f5c40",
+  "#b47e5a",
+  "#45291f",
+  "#66402e",
+  "#8a5c42",
+  "#2a1f1f",
+  "#46322b",
+  "#6b4a39",
+  "#8c8790",
+  "#c3bfc4",
+  "#eceae6",
+  "#a8968a",
+  "#ddcdb7",
+  "#f7f1e3",
+  "#6b4a33",
+  "#8f6847",
+  "#b38a5e",
+  "#d4ae80",
+  "#3f2a22",
+  "#5f3f2d",
+  "#83593b",
+  "#2c3a5c",
+  "#45597f",
+  "#6d85a6",
+  "#8a1f4f",
+  "#c4336f",
+  "#e8669a",
+  "#1f3170",
+  "#3452a8",
+  "#5f82d0",
+  "#a8741c",
+  "#e0a92f",
+  "#f4d36a",
+  "#14666a",
+  "#2a9c98",
+  "#6cccc0",
+  "#5e2a22",
+  "#86392b",
+  "#ad4e36",
+  "#cc6a45",
+  "#7a1e22",
+  "#b8322e",
+  "#c45a24",
+  "#ef8a3c",
+  "#234a2a",
+  "#2f7a55",
+  "#58ad7e",
+  "#6a4f8f",
+  "#9a7cc0",
+  "#c6b4e0",
+  "#7a7a80",
+  "#bab5aa"
+ ],
+ "applies_to": [
+  "sprites"
+ ],
+ "ramps": [
+  {
+   "role": "Ink and outline",
+   "colors": [
+    "#1b1725",
+    "#2b2433",
+    "#3d3445"
+   ]
+  },
+  {
+   "role": "Skin 1 (light)",
+   "colors": [
+    "#b9785a",
+    "#dca07c",
+    "#f2c9a4"
+   ]
+  },
+  {
+   "role": "Skin 2 (medium)",
+   "colors": [
+    "#8f5a3f",
+    "#b97a55",
+    "#d9a079"
+   ]
+  },
+  {
+   "role": "Skin 3 (moreno)",
+   "colors": [
+    "#6a4030",
+    "#8f5c40",
+    "#b47e5a"
+   ]
+  },
+  {
+   "role": "Skin 4 (deep)",
+   "colors": [
+    "#45291f",
+    "#66402e",
+    "#8a5c42"
+   ]
+  },
+  {
+   "role": "Hair dark",
+   "colors": [
+    "#2a1f1f",
+    "#46322b",
+    "#6b4a39"
+   ]
+  },
+  {
+   "role": "Hair grey",
+   "colors": [
+    "#8c8790",
+    "#c3bfc4",
+    "#eceae6"
+   ]
+  },
+  {
+   "role": "Cloth white (manta)",
+   "colors": [
+    "#a8968a",
+    "#ddcdb7",
+    "#f7f1e3"
+   ]
+  },
+  {
+   "role": "Cloth earth",
+   "colors": [
+    "#6b4a33",
+    "#8f6847",
+    "#b38a5e",
+    "#d4ae80"
+   ]
+  },
+  {
+   "role": "Leather",
+   "colors": [
+    "#3f2a22",
+    "#5f3f2d",
+    "#83593b"
+   ]
+  },
+  {
+   "role": "Denim",
+   "colors": [
+    "#2c3a5c",
+    "#45597f",
+    "#6d85a6"
+   ]
+  },
+  {
+   "role": "Rosa mexicano",
+   "colors": [
+    "#8a1f4f",
+    "#c4336f",
+    "#e8669a"
+   ]
+  },
+  {
+   "role": "Anil blue",
+   "colors": [
+    "#1f3170",
+    "#3452a8",
+    "#5f82d0"
+   ]
+  },
+  {
+   "role": "Amarillo",
+   "colors": [
+    "#a8741c",
+    "#e0a92f",
+    "#f4d36a"
+   ]
+  },
+  {
+   "role": "Turquesa",
+   "colors": [
+    "#14666a",
+    "#2a9c98",
+    "#6cccc0"
+   ]
+  },
+  {
+   "role": "Clay red (muted)",
+   "colors": [
+    "#5e2a22",
+    "#86392b",
+    "#ad4e36",
+    "#cc6a45"
+   ]
+  },
+  {
+   "role": "Rojo and naranja",
+   "colors": [
+    "#7a1e22",
+    "#b8322e",
+    "#c45a24",
+    "#ef8a3c"
+   ]
+  },
+  {
+   "role": "Verde",
+   "colors": [
+    "#234a2a",
+    "#2f7a55",
+    "#58ad7e"
+   ]
+  },
+  {
+   "role": "Lila",
+   "colors": [
+    "#6a4f8f",
+    "#9a7cc0",
+    "#c6b4e0"
+   ]
+  },
+  {
+   "role": "Steel",
+   "colors": [
+    "#7a7a80",
+    "#bab5aa"
+   ]
+  }
+ ]
+}
