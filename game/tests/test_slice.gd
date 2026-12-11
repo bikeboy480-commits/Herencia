@@ -956,8 +956,14 @@ func test_b13_b16_wiring_optional_and_effect_free() -> String:
 	if _stage(s) != "active:s05":
 		msg += "setup stage %s; " % _stage(s)
 	r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", {})
-	if r["entered"]:
-		msg += "d009 offered before the first dream; "
+	if r["entered"] or Array(r["seen"]).has("sl1.dlg.w06#ayuda") or not Array(r["seen"]).has("sl1.dlg.w06#bien") or not r["same"]:
+		msg += "before the first dream w06 must skip the offer and say the neutral farewell; "
+	# Offered at every post-dream stage and after completion.
+	for st in [{"status": "active", "stage": "s06"}, {"status": "active", "stage": "s09"}, {"status": "completed", "stage": "s10"}]:
+		s.state.quests["sl1.qst.q01"] = st
+		r = await _visit(s, "sl1.dlg.w06", "sl1.dlg.d009", {})
+		if not r["entered"] or not r["same"]:
+			msg += "q01 %s: d009 entered %s same %s; " % [st["stage"], r["entered"], r["same"]]
 	# After the first dream (s07, awake on the street): offered, effect-free, all routes end.
 	s.state.flags["sl1.flag.f05"] = true
 	s.state.quests["sl1.qst.q01"] = {"status": "active", "stage": "s07"}
