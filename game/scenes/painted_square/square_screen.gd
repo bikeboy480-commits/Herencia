@@ -1,38 +1,53 @@
-## Painted square, screen 1 (painted-area standard, step 2): the first painted screen of the main
-## village square, walkable on the phone by day and by night. The ground is one painting made by
+## Painted square, screens 1 and 2 (painted-area standard, steps 2 and 3): the first painted
+## screens of the main village square, joined side by side, walkable on the phone by day and night. The ground is one painting made by
 ## PixelLab over the approved layout sketch, held to the village palette. Feet stay inside a
 ## free-form outline, a few pieces of the painting pass in front of people, villagers go about a
 ## short round, and at night the windows, the shop front and the street lamp glow.
 ##
 ## A trial scene for Matt to judge the look and the Pixel 9 frame rate, not the content format:
-## painted maps move into the map schema once the joined-screen test passes (step 3). Built from
+## painted maps move into the map schema once the joined-screen test passes (step 3). Screen 2
+## sits 656 px to the east: the two paintings share a 32 px strip, painted once and copied, and
+## the join was repainted with PixelLab inpaint so no seam shows. Built from
 ## the painted gorge benchmark (branch prototype/benchmark-greybox), which stays unmerged.
 extends Node2D
 
 const DIR := "res://assets/painted_square/"
-const SIZE := Vector2i(688, 384)
+const SIZE := Vector2i(1344, 384)
+## Each painting, where it sits, its night glow and its overhead layer (wires, papel picado).
+const SCREENS := [["screen_01.png", 0, "night_glow.png", "overhead_wires.png"],
+	["screen_02.png", 656, "s2_night_glow.png", "s2_overhead.png"]]
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 ## Where feet may go: the sidewalk right up to the house fronts, the side walk past the orange
 ## shop, and the cobbles, minus the two stalls. The west sidewalk runs a little under the roof
 ## of the house below it, so feet tuck behind that roof (front_roof, base 272).
-const GROUND := [[4, 182], [186, 182], [188, 199], [366, 199], [368, 203], [640, 205], [684, 207],
-	[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 266], [4, 266]]
+## Screen 2: the sidewalk below the church forecourt and the turquoise house, and its cobbles.
+## Feet may be in either outline; they overlap across the join.
+const GROUND := [
+	[[4, 182], [186, 182], [188, 199], [366, 199], [368, 203], [640, 205], [684, 207],
+		[684, 380], [572, 380], [572, 336], [324, 336], [324, 380], [244, 380], [244, 266], [4, 266]],
+	[[656, 207], [692, 207], [716, 212], [756, 226], [806, 234], [1340, 238], [1340, 380], [656, 380]],
+]
 ## Things on the ground that feet cannot stand in: pots and planters, pole and lamp bases, and the
 ## shopkeeper's spot between her crates and the sidewalk (first, so tests can find it).
 const SOLID := [Rect2(270, 190, 24, 18), Rect2(0, 176, 64, 36), Rect2(134, 176, 52, 37), Rect2(370, 190, 34, 14), Rect2(406, 196, 56, 28),
-	Rect2(640, 196, 30, 16), Rect2(272, 368, 14, 14), Rect2(106, 240, 12, 12), Rect2(674, 200, 14, 12)]
+	Rect2(640, 196, 30, 16), Rect2(272, 368, 14, 14), Rect2(106, 240, 12, 12), Rect2(674, 200, 14, 12),
+	Rect2(656, 232, 46, 30), Rect2(822, 240, 12, 12), Rect2(1140, 240, 12, 12), Rect2(1244, 266, 52, 22), Rect2(1203, 372, 14, 12)]
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
 ## Day, dusk, night and dawn, in seconds. One loop is under two minutes so both are easy to see.
 const PHASES := [["day", 35.0], ["dusk", 15.0], ["night", 45.0], ["dawn", 15.0]]
 const NIGHT := Color("#3c4374")
-## Pieces cut from the painting that stand on the ground and sort with people: file, y of the base.
+## Pieces cut from the paintings that stand on the ground and sort with people: file, y of the
+## base, x of the painting.
 ## Wires and papel picado hang overhead and are always drawn over people (overhead_wires.png).
-const FRONT := [["front_pole.png", 376.0], ["front_pole_w.png", 248.0], ["front_lamp.png", 210.0], ["front_stalls.png", 384.0],
-	["front_roof.png", 272.0]]
+const FRONT := [["front_pole.png", 376.0, 0], ["front_pole_w.png", 248.0, 0], ["front_lamp.png", 210.0, 0],
+	["front_stalls.png", 384.0, 0], ["front_roof.png", 272.0, 0], ["s2_front_posts.png", 251.0, 656],
+	["s2_front_bench.png", 288.0, 656], ["s2_front_rod.png", 384.0, 656]]
 ## Warm lights at night: position, radius in px, strength.
 const LIGHTS := [[Vector2(682, 132), 150.0, 1.1], [Vector2(282, 168), 190.0, 0.9], [Vector2(136, 372), 170.0, 0.8],
-	[Vector2(588, 132), 90.0, 0.5], [Vector2(32, 132), 90.0, 0.5]]
+	[Vector2(588, 132), 90.0, 0.5], [Vector2(32, 132), 90.0, 0.5], [Vector2(865, 92), 160.0, 1.0],
+	[Vector2(1097, 92), 160.0, 1.0], [Vector2(828, 198), 70.0, 0.6], [Vector2(1300, 200), 150.0, 0.8],
+	[Vector2(733, 120), 90.0, 0.6]]
 ## Villagers on their rounds: sprite, tint, speed, then stops [x, y, seconds there].
 const ROUNDS := [
 	["pdp.spr.vendedora", Color.WHITE, 0.0, [[282, 204, 999.0]]],
@@ -41,9 +56,12 @@ const ROUNDS := [
 	["pdp.spr.anciana", Color("#fff0d0"), 26.0, [[600, 270, 5.0], [400, 290, 3.0], [330, 270, 0.0], [490, 222, 6.0], [650, 330, 4.0]]],
 	["pdp.spr.muchacho", Color("#e0ffe0"), 52.0, [[150, 230, 1.0], [640, 225, 0.0], [660, 360, 2.0], [300, 320, 0.0], [255, 240, 0.0]]],
 	["pdp.spr.guia", Color("#ffd8f0"), 34.0, [[520, 300, 4.0], [620, 260, 2.0], [380, 230, 5.0], [300, 290, 0.0]]],
+	["pdp.spr.vecino", Color("#ffe8c0"), 36.0, [[1000, 250, 4.0], [1200, 320, 2.0], [760, 300, 3.0], [560, 240, 2.0], [900, 340, 0.0]]],
+	["pdp.spr.anciana", Color("#e8d8ff"), 22.0, [[1180, 244, 8.0], [1310, 300, 3.0], [1100, 280, 0.0]]],
+	["pdp.spr.muchacho", Color("#ffd0d0"), 48.0, [[700, 260, 1.0], [1320, 260, 0.0], [1300, 370, 2.0], [720, 360, 0.0]]],
 ]
 
-var outline := PackedVector2Array()
+var outlines: Array[PackedVector2Array] = []
 var player: PlayerController
 var camera: PixelCamera2D
 var touch: TouchControls
@@ -56,17 +74,22 @@ var dark := 0.0
 var low_fps := 60
 var _tint: CanvasModulate
 var _glow: Sprite2D
+var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
 
 
 func _ready() -> void:
 	PlayerController.ensure_input_actions()
-	for p in GROUND:
-		outline.append(Vector2(p[0], p[1]))
+	for g in GROUND:
+		var poly := PackedVector2Array()
+		for p in g:
+			poly.append(Vector2(p[0], p[1]))
+		outlines.append(poly)
 	_tint = CanvasModulate.new()
 	add_child(_tint)
-	_sprite(load(DIR + "screen_01.png"), 0, self)
+	for sc in SCREENS:
+		_sprite(load(DIR + sc[0]), 0, self).position.x = sc[1]
 	var registry := ContentRegistry.new()
 	registry.load_roots(ContentRegistry.default_roots())
 	actors = Node2D.new()
@@ -75,9 +98,10 @@ func _ready() -> void:
 	add_child(actors)
 	for f in FRONT:
 		var s := _sprite(load(DIR + f[0]), 0, actors)
-		s.position.y = f[1]
+		s.position = Vector2(f[2], f[1])
 		s.offset.y = -f[1]
-	_sprite(load(DIR + "overhead_wires.png"), 20, self)
+	for sc in SCREENS:
+		_sprite(load(DIR + sc[3]), 20, self).position.x = sc[1]
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, Vector2(330, 222), Color.WHITE)
 	player.setup(player.sprite_def, movement)
@@ -144,10 +168,14 @@ func _person(registry: ContentRegistry, sprite: String, at: Vector2, tint: Color
 ## raised against the night tint so it stays bright), and warm lights that brighten the ground
 ## and walls around them.
 func _night() -> void:
-	_glow = _sprite(load(DIR + "night_glow.png"), 1, self)
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_glow.material = add
+	for sc in SCREENS:
+		var g := _sprite(load(DIR + sc[2]), 1, self)
+		g.position.x = sc[1]
+		g.material = add
+		_glows.append(g)
+	_glow = _glows[0]
 	var tex := GradientTexture2D.new()
 	tex.width = 256
 	tex.height = 256
@@ -181,8 +209,9 @@ func live(delta: float) -> void:
 	_tint.color = Color.WHITE.lerp(NIGHT, smoothstep(0.0, 1.0, dark))
 	var on := smoothstep(0.35, 0.8, dark)
 	var t := _tint.color
-	_glow.self_modulate = Color(1.0 / t.r, 1.0 / t.g, 1.0 / t.b, on)
-	_glow.visible = on > 0.01
+	for g in _glows:
+		g.self_modulate = Color(1.0 / t.r, 1.0 / t.g, 1.0 / t.b, on)
+		g.visible = on > 0.01
 	for l in _lights:
 		l.energy = float(l.get_meta("strength")) * on * (1.0 + 0.03 * sin(clock * 9.0 + l.position.x))
 		l.enabled = l.energy > 0.01
@@ -244,8 +273,15 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 	who.position = p
 
 
+func on_ground(p: Vector2) -> bool:
+	for o in outlines:
+		if Geometry2D.is_point_in_polygon(p, o):
+			return true
+	return false
+
+
 func keep_out(p: Vector2) -> Vector2:
-	if not Geometry2D.is_point_in_polygon(p, outline):
+	if not on_ground(p):
 		p = nearest_ground(p)
 	for r: Rect2 in SOLID:
 		if r.has_point(p):
@@ -276,14 +312,15 @@ func _round_person(p: Vector2, q: Vector2) -> Vector2:
 
 
 func nearest_ground(p: Vector2) -> Vector2:
-	var best := outline[0]
+	var best := outlines[0][0]
 	var best_d := INF
-	for i in outline.size():
-		var q := Geometry2D.get_closest_point_to_segment(p, outline[i], outline[(i + 1) % outline.size()])
-		var d := q.distance_squared_to(p)
-		if d < best_d:
-			best_d = d
-			best = q
+	for o in outlines:
+		for i in o.size():
+			var q := Geometry2D.get_closest_point_to_segment(p, o[i], o[(i + 1) % o.size()])
+			var d := q.distance_squared_to(p)
+			if d < best_d:
+				best_d = d
+				best = q
 	return best
 
 

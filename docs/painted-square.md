@@ -22,6 +22,14 @@ It is a trial scene, not the content format. Painted maps, outlines and front pi
 - 61 fps, low 60, at night with six villagers. "It looks REALLY good."
 - Fixed in 0.2.1: people slid without stepping (each person's own idle step reset the walk every frame); wires drew under people while the pole drew over them (wires and papel picado are now an overhead layer, poles are cut out pixel-exact and sort at their real base); the walk boundary stopped short of the walls (now the house fronts, with pots and post bases as solid spots); you could walk behind the shopkeeper (people are now solid to the player).
 
+## Step 3 as built: screen 2 joined
+- `screen_02.png` sits 656 px east of screen 1 (world 1344x384). Painted with create_image_pro (688x384, village palette, layout from the square sketch east of screen 1, screen 1 as style image; 25 generations).
+- The raw painting did not line up with screen 1 (sidewalk lower, cooler cobbles). The join was fixed by: copying screen 1's last 32 px into screen 2's first 32 px (the shared strip), repainting the next 64 px with PixelLab `inpaint_image` in two 128x256 halves (10 generations each; it painted a small side alley there), snapping to the palette, and mapping screen 2's grey stone ramp onto screen 1's warm stone ramp.
+- Per-screen layers: `s2_front_posts.png`, `s2_front_bench.png`, `s2_front_rod.png` (sort with people), `s2_overhead.png` (papel picado strings over people), `s2_night_glow.png`. Two walk outlines that overlap across the join; feet may be in either.
+- Three more villagers walk screen 2, one crosses the join. Test: `test_player_walks_across_the_join_into_screen_two`.
+- Tooling note: the cloud sandbox cannot upload to PixelLab, so images go as inline base64, which fails above about 5k characters. Inpaint is limited to 256 px a side on this plan. Keep seam patches small (128x256, 24 colours).
+- Known: the papel picado string in screen 1 ends at the join; the church steps are not walkable yet.
+
 ## Known limits
 - A few stray pixels in the painting still need hand clean-up.
 - No normal map yet, so lamps light the ground evenly rather than shaping the walls.

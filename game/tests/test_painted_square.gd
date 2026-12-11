@@ -21,7 +21,8 @@ func _spawn() -> Node:
 
 
 func test_painting_and_front_pieces_share_one_size() -> String:
-	for f in ["screen_01.png", "night_glow.png", "front_pole.png", "front_lamp.png", "front_stalls.png", "front_roof.png"]:
+	for f in ["screen_01.png", "night_glow.png", "front_pole.png", "front_lamp.png", "front_stalls.png", "front_roof.png",
+			"screen_02.png", "s2_night_glow.png", "s2_overhead.png", "s2_front_posts.png", "s2_front_bench.png", "s2_front_rod.png"]:
 		var tex: Texture2D = load("res://assets/painted_square/" + f)
 		if tex == null or Vector2i(tex.get_size()) != Vector2i(688, 384):
 			return "%s is not 688x384" % f
@@ -39,7 +40,7 @@ func test_everyone_stays_on_the_ground_for_a_whole_day() -> String:
 		s.live(STEP)
 		for w in s.walkers:
 			var p: Vector2 = w["who"].position
-			if not Geometry2D.is_point_in_polygon(p, s.outline) and s.nearest_ground(p).distance_to(p) > 0.5:
+			if not s.on_ground(p) and s.nearest_ground(p).distance_to(p) > 0.5:
 				msg = "%s left the ground at %s" % [w["who"].sprite_def.id, p]
 	for w in s.walkers:
 		if w["who"].position.distance_to(starts[w["who"]]) > 1.0:
@@ -108,3 +109,13 @@ func test_you_cannot_walk_behind_the_shopkeeper_or_into_pots() -> String:
 	if passed:
 		return "walked behind the shopkeeper"
 	return "walked into the agave pot" if in_pot else ""
+
+
+func test_player_walks_across_the_join_into_screen_two() -> String:
+	var s := _spawn()
+	s.player.position = Vector2(600, 300)
+	for i in 120:
+		s._walk(s.player, Vector2.RIGHT, STEP)
+	var p: Vector2 = s.player.position
+	s.queue_free()
+	return "" if p.x > 1200.0 and s.on_ground(p) else "stuck at the join at %s" % p
