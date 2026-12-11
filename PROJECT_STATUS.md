@@ -11,6 +11,8 @@ Needs Matt lists only items that require Matt's decision, approval or action. Ro
 
 ## Current milestone
 
+**Now: world production, step 2 (main village grey-box).** Built in [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61) (T-33); waiting on Matt's phone playtest (M-14). Painted corner only after his yes. New map layouts, tilesets and scenery elsewhere stay paused.
+
 **M3: Android testing village: initial milestone complete.** Debug APKs built and initial physical phone testing passed; PR 22 merged at `dbfc4d77`, PR 24 (compact typing view) merged. M1 (engine foundations) is complete and the M2 core playtest passed. T-11 canonical gameplay systems and the T-16 engine features are complete, with remaining art and device acceptance follow-ups tracked separately.
 
 | Item | Status |
@@ -32,6 +34,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 |---|---|---|---|---|
 | M-2 | Phone test | Done | Pixel 9, Android 17, 0.1.0 and 0.1.1: walking, talking, both text sizes, typing with accents, encounters, menu, sound pass. Fixed in 0.1.1: water edges and bush now solid | None |
 | M-3 | Review and merge PR 22 | Done | Merged at `dbfc4d77` | None |
+| M-14 | Play the main village grey-box on the Pixel 9: download `herencia-village-0.1.0-village-debug.apk` and `Install-Village.bat` (project files `android/`) to Downloads, double-click the .bat. Answer the five questions in `docs/village-greybox.md`, read the frame rate top left. Then merge [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61) or ask for changes | P1 | Yes or changes | None |
 | M-13 | Merge A07 in the game: [engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60) (D-054, map object sprites) first, then [content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47) (A07 sprite placed in B08) | P2 | Merged PRs | None |
 | M-4 | Phone check of the compact typing view, then merge its PR | Done | Phone check passed (APK 0.1.2, Pixel 9); PR 24 merged 2026-12-07 | None |
 | M-5 | Review and merge PR 30 (art review build) | P3 | Phone art review already passed | None |
@@ -91,6 +94,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-31 | Pueblo de Pruebas 0.6.0: three PixelLab villagers walk loops in the testing village, `docs/character-art-recipe.md`, art calibration round 2 | Done | Engine PR 58 merged 2026-12-10 (stricter runner: Godot 184, pytest 355). Rides in the next phone build. Not talkable yet: dialogue needs ChatGPT (C-11) | None |
 | T-28 | Production Batch 04 TD work: home locale verified (content 40), D-052 English meaning help (engine 55), d007 wired before the w17 commit (content 44) with B10 and D-052 route tests (engine 59) | Done | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7601588961) | None |
 | T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
+| T-33 | Main village grey-box (world production step 2): layout, routines, looping day, crowd and lane checks, required contacts, phone app with fps readout (`docs/village-greybox.md`); Windows audio test fix | Done | [Engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village. Godot 195, pytest 359. Pixel 9 fps not tested yet (M-14) | None |
+| T-34 | Move routines, creatures, ground that slows or drops, and lamps from the trial file into the map schema with validator checks (plan, engine work 2 to 4) | P2 | Focused PRs | M-14 |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -123,6 +128,8 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-11: Main village grey-box built from the HQ-reviewed area sheet (content PR 49): [engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village in project files. Center screens median 4, max 9 people; stop to church 13.8 s with no bumps; church on screen from only 20% of town (painting-step decision). Next free D-055, T-35, C-14, M-15.
 
 - 2026-12-10: A07 concept approval recorded (content PR 46, merged). TD: [engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60) (D-054) and [content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47); A07 [plan](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7602035816) posted to World, Dialogue and Art (C-12, C-13). Next free D-055, T-33, C-14, M-14.
 - 2026-12-10: Batch 04 closeout TD: content PR 44 (d007 wiring, stacked on 42), engine PR 59 (B10 and D-052 route tests); reviews on content 41 and 42. Godot 185, pytest 355, 13/13 checkpoints.
