@@ -5,10 +5,10 @@
 | Who | Owns |
 |---|---|
 | Matt | Creative direction, final decisions, priorities, playtesting |
-| Claude (technical director) | Godot architecture, schemas, validator, tooling, implementation, tests, repo conventions |
-| ChatGPT (content director / Headquarters) | Creative direction, continuity, specialist coordination, priorities, authored-content acceptance and technical handoffs |
+| Claude (technical director) | Godot architecture, schemas, validator, tooling, implementation, tests, repo conventions, all in-game artwork and Herencia-48 |
+| ChatGPT (content director / Headquarters) | Creative direction, continuity, specialist coordination, priorities, authored-content acceptance, area sheets, ID-based visual briefs, Field Guide page artwork and technical handoffs |
 
-The authoritative [team roles and specialist charter](docs/team-roles.md) defines Plot Architect, World Architect, Curriculum Manager, Plot Critic, Art Director / Art Studio and Dialogue & Encounter Author, as well as Headquarters and Technical Director. It records responsibility boundaries, deliverables and first-slice production gates. Matt retains final authority.
+The authoritative [team roles and specialist charter](docs/team-roles.md) defines Plot Architect, World Architect, Curriculum Manager, Plot Critic, Visual Briefs / Field Guide Illustrator and Dialogue & Encounter Author, as well as Headquarters and Technical Director. It records responsibility boundaries, deliverables and first-slice production gates. Matt retains final authority.
 
 Claude and ChatGPT cannot see each other's chats. GitHub is the shared source of truth; use the [coordination issue](https://github.com/bikeboy480-commits/Herencia/issues/9) and linked PRs for durable cross-specialist handoffs.
 
@@ -24,7 +24,7 @@ Claude and ChatGPT cannot see each other's chats. GitHub is the shared source of
 
 ## Spoiler rules
 
-Matt plays the game without knowing all of its content.
+Matt plays the game without knowing all of its content. Matt may see all artwork; narrative associations, text and solutions remain spoiler-protected.
 
 - No plot reveals, hidden locations, encounter solutions, sealed content or narrative text in engine code/docs, routine reports, commit messages, PR titles or bodies, issue text, test fixtures or tool output. Canonical creative details belong in sealed content-repository planning references or sealed runtime packs.
 - Tools report IDs, counts, reachability and errors. They never print content strings.
