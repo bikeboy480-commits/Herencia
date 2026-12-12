@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-11 by Claude (technical director).
+Last updated: 2026-12-12 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
 
@@ -98,6 +98,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
 | T-33 | Main village grey-box (world production step 2): layout, routines, looping day, crowd and lane checks, required contacts, phone app with fps readout (`docs/village-greybox.md`); Windows audio test fix | Done | [Engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village. Godot 195, pytest 359. Pixel 9 fps not tested yet (M-14) | None |
 | T-34 | Move routines, creatures, ground that slows or drops, and lamps from the trial file into the map schema with validator checks (plan, engine work 2 to 4) | P2 | Focused PRs | M-14 |
+| T-35 | Sign text on painted screens (D-058): schema, validator fit checks, rendering on blank painted signs, reading up close with English; contract and measured faces for Curriculum's wording register (content PR 60) | P2 | Engine PR (this) | None |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).

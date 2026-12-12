@@ -9,10 +9,14 @@
 ## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
 ## solids, lights, spawn and spots. Screen coordinates are local; each screen's origin places it in
 ## the section. The villagers' trial rounds stay here until routines get their schema (T-34).
+## Signs (D-058): the screens' `signs` write Spanish on the blank painted boards; standing at a
+## sign's reading spot, E (or the talk button) opens it up close with an English toggle.
 extends Node2D
 
 const SECTION := "vgb.section.square"
 const PLAYER_SPRITE := "coreart.spr.protagonist"
+## How close (px) the feet must be to a sign's reading spot to read it.
+const READ_RANGE := 28.0
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
 ## Day, dusk, night and dawn, in seconds. One loop is under two minutes so both are easy to see.
@@ -50,6 +54,10 @@ var touch: TouchControls
 var actors: Node2D
 var walkers: Array[Dictionary] = []
 var readout: Label
+var signs: Array[PaintedSign] = []
+var readable: ReadableView
+## The sign open up close, or null.
+var reading: PaintedSign
 ## Seconds since start, and how dark it is (0 day, 1 night).
 var clock := 0.0
 var dark := 0.0
@@ -71,6 +79,7 @@ func _ready() -> void:
 	add_child(_tint)
 	for sc in screens:
 		_layer(sc, "image", 0, self)
+	_signs()
 	actors = Node2D.new()
 	actors.y_sort_enabled = true
 	actors.z_index = 5
@@ -104,7 +113,11 @@ func _ready() -> void:
 	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.show_controls = OS.has_feature("mobile")
 	touch.menu_pressed.connect(leave)
+	touch.interact_pressed.connect(toggle_reading)
 	ui.add_child(touch)
+	readable = ReadableView.new()
+	readable.advanced.connect(close_reading)
+	ui.add_child(readable)
 	readout = Label.new()
 	readout.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
 	readout.add_theme_font_size_override("font_size", 11)
@@ -112,6 +125,58 @@ func _ready() -> void:
 	readout.add_theme_constant_override("outline_size", 3)
 	readout.position = Vector2(6, 4)
 	ui.add_child(readout)
+
+
+## Writes each screen's sign text onto its painting (D-058), just above the ground layer.
+func _signs() -> void:
+	var es: Dictionary = registry.strings.get(ContentRegistry.LOCALE, {})
+	for sc in screens:
+		var defs: Array = sc.get("signs", [])
+		if defs.is_empty():
+			continue
+		var ground := registry.pack_texture(sc["_pack"], str(sc["image"]))
+		for d in defs:
+			var sign := PaintedSign.new()
+			sign.setup(d, str(es.get(str(d["text"]), "[%s]" % d["text"])), ground)
+			sign.position = _origin(sc)
+			sign.z_index = 0
+			add_child(sign)
+			signs.append(sign)
+
+
+## The readable sign whose reading spot is nearest the player's feet within READ_RANGE, or null.
+func sign_in_reach() -> PaintedSign:
+	var best: PaintedSign = null
+	var best_d := READ_RANGE
+	for sg in signs:
+		if sg.read_at == null:
+			continue
+		var d := player.position.distance_to(sg.position + (sg.read_at as Vector2))
+		if d <= best_d:
+			best = sg
+			best_d = d
+	return best
+
+
+## Opens the sign in reach up close, or closes the open one. Returns the sign opened, or null.
+func toggle_reading() -> PaintedSign:
+	if reading != null:
+		close_reading()
+		return null
+	var sg := sign_in_reach()
+	if sg == null:
+		return null
+	reading = sg
+	readable.show_view(sg.readable_view(registry))
+	touch.release_all()
+	touch.set_active(false)
+	return sg
+
+
+func close_reading() -> void:
+	reading = null
+	readable.close()
+	touch.set_active(true)
 
 
 static func _origin(sc: Dictionary) -> Vector2:
@@ -216,7 +281,7 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	_walk(player, PlayerController.read_input(), delta)
+	_walk(player, Vector2.ZERO if reading != null else PlayerController.read_input(), delta)
 	_measure(delta)
 
 
@@ -363,8 +428,25 @@ func leave() -> void:
 	get_tree().change_scene_to_file("res://scenes/village_greybox/village_greybox.tscn")
 
 
+## While a sign is open it takes every key and touch: Esc closes it, T switches language.
+func _input(event: InputEvent) -> void:
+	if reading == null:
+		return
+	if event is InputEventKey:
+		if event.pressed and event.physical_keycode == KEY_ESCAPE:
+			close_reading()
+		else:
+			readable.handle_key(event)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		readable.handle_touch(event)
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		touch.handle_touch(event)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+		toggle_reading()
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
 		leave()
