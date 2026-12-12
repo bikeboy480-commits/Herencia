@@ -18,7 +18,7 @@ Everything of one kind is the same size. Where a kind has a size here, every cop
 | Door, single / double | 30x56 / 52x56 | |
 | Window | 30x30 | |
 | Storey (wall) | 80 | One storey plus roof 100 to 120 |
-| Bench | 50x32 | Same image everywhere (library: vil.prop.bench) |
+| Bench | 58x37 | Front-facing, parallel to the path; Same image everywhere (library: vil.prop.bench) |
 | Street lamp | 30x134 | Same image everywhere (vil.prop.lamp) |
 | Wooden pole (wires) | 28x151 | Post 10 wide, crossarm 28 (vil.prop.pole) |
 | Large planter with bougainvillea | 46x91 | (vil.prop.planter) |
@@ -64,5 +64,6 @@ Matt found props cut off at their edges twice. Three causes, three rules:
 1. **Generate with margin.** A prop is generated on a canvas about 15 to 25% bigger than its size, and the prompt asks for an empty margin on every side. Never ask the model to "fill the canvas": it cuts the art off at the edge.
 2. **Prop check before the library.** `art-src/props/prop_check.py` in the content repo rejects any image whose art touches the canvas edge, and flags a trimmed size more than 10% off this table. Only passing images enter the library; the table records the trimmed size of the approved image.
 3. **Place props in section space, never inside one screen.** Props are separate objects in the game, so a tree near a seam draws over the neighbouring screen. Previews are composed the same way, on a canvas with margin, and the preview script fails if any prop would extend past it. Screen paintings carry only ground and walls; anything that could cross a seam (trees, stalls, kiosks, carts) is a prop, not painted in.
+4. **Place on the right surface.** A prop's whole base sits on open paving or lawn, never on a hedge, kerb or another prop's base. Benches and stalls face straight along their path.
 
 Large objects already painted into screens 01 and 02 near a seam (the stalls at the bottom of screen 01) are replaced by props when the neighbouring screen is painted.
