@@ -97,7 +97,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-28 | Production Batch 04 TD work: home locale verified (content 40), D-052 English meaning help (engine 55), d007 wired before the w17 commit (content 44) with B10 and D-052 route tests (engine 59) | Done | [TD report](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7601588961) | None |
 | T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
 | T-33 | Main village grey-box (world production step 2): layout, routines, looping day, crowd and lane checks, required contacts, phone app with fps readout (`docs/village-greybox.md`); Windows audio test fix | Done | [Engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village. Godot 195, pytest 359. Pixel 9 fps not tested yet (M-14) | None |
-| T-34 | Routines as content (D-057): clocks, crowds, people, creatures and lamps schedule in a `routines` kind with validator checks; grey-box village and painted square read them from data. Still to do: ground that slows or drops and see-through props as data, painted `say`/`enter`/talkable people | P2 | Routines part in engine PR (this thread), the rest in focused PRs | None |
+| T-34 | Routines (D-057) and ground rules (D-059) as content with validator checks; grey-box village and painted square read them from data. Left for later: talkable people on painted sections | Done | Engine PR 73 merged; ground rules PR (this thread) | None |
 | T-35 | Sign text on painted screens (D-058): schema, validator fit checks, rendering on blank painted signs, reading up close with English; contract and measured faces for Curriculum's wording register (content PR 60) | P2 | Engine PR (this) | None |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
@@ -131,6 +131,8 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+
+- 2026-12-12: Ground rules are map data (D-059): slow ground, ground over feet and drops in the map legend, see-through and hop timing in tuning; painted `say`/`enter`. T-34 done. Next free D-060.
 
 - 2026-12-12: Routines are content (D-057, T-34 first part): `routines` kind, validator checks, crowd limits in tuning; grey-box village (18 people, 14 creatures) and painted square (14 people) driven by data. Next free D-058, T-35.
 

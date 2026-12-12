@@ -215,7 +215,9 @@ def test_section_without_screens(pws):
 
 
 def test_section_runs_only_simple_steps(pws):
-    pws.write(ROUTINES, _section_doc([_walker([["say", "tst.str.chr_a"]])]))
+    pws.write(ROUTINES, _section_doc([_walker([["say", "tst.str.chr_a"], ["enter", 5]])]))
+    assert "E_ROUTINE_UNSUPPORTED" not in _codes(pws)
+    pws.write(ROUTINES, _section_doc([_walker([["signal", "listo"]])]))
     assert "E_ROUTINE_UNSUPPORTED" in _codes(pws)
     doc = _section_doc([_walker([["wait", 1]])])
     doc["crowds"][0]["creatures"] = [{"id": "ave", "character": "tst.chr.a", "kind": "flock", "start": [20, 30]}]

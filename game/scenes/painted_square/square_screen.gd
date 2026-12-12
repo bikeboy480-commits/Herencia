@@ -9,7 +9,8 @@
 ## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
 ## solids, lights, spawn and spots. Screen coordinates are local; each screen's origin places it in
 ## the section. The crowd and the length of the day come from the section's routines
-## (docs/routines.md, D-057): people walk straight between section points, wait, work and turn.
+## (docs/routines.md, D-057): people walk straight between section points, wait, work, turn,
+## say a line aloud when the player is near enough to hear, and go indoors for a while.
 ## Signs (D-058): the screens' `signs` write Spanish on the blank painted boards; standing at a
 ## sign's reading spot, E (or the talk button) opens it up close with an English toggle.
 extends Node2D
@@ -23,6 +24,8 @@ const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
 ## How long a step that takes time can stretch or shrink, so people drift out of step.
 const VARY := Vector2(0.8, 1.25)
+## How near the player must be to overhear a line said aloud.
+const HEAR_PX := 190.0
 
 
 ## Built from the screen data, in section coordinates.
@@ -291,6 +294,7 @@ func live(delta: float) -> void:
 		l.enabled = l.energy > 0.01
 	for w in walkers:
 		_round(w, delta)
+		_tick_speech(w, delta)
 
 
 func loop_s() -> float:
@@ -360,6 +364,9 @@ func _round(w: Dictionary, delta: float) -> void:
 		w["wait"] -= delta
 		who.step(Vector2.ZERO, delta)
 		return
+	if w.get("indoors", false):
+		w["indoors"] = false
+		who.visible = true
 	var steps: Array = w["steps"]
 	var op: Array = steps[w["i"]]
 	match str(op[0]):
@@ -380,8 +387,48 @@ func _round(w: Dictionary, delta: float) -> void:
 			if PlayerController.DIR_VECTORS.has(str(op[1])):
 				who.facing = str(op[1])
 				who._apply_frame()
+		"say":
+			say(w, str(op[1]))
+		"enter":
+			w["indoors"] = true
+			who.visible = false
+			w["wait"] = float(op[1]) * rng.randf_range(VARY.x, VARY.y)
 	who.step(Vector2.ZERO, delta)
 	_next(w)
+
+
+## A line said aloud above the speaker's head, when the player is near enough to hear it.
+func say(w: Dictionary, key: String) -> void:
+	var who: Node2D = w["who"]
+	if not who.visible or who.position.distance_to(player.position) > HEAR_PX:
+		return
+	if w.get("speech") != null:
+		(w["speech"] as Label).queue_free()
+	var l := Label.new()
+	l.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
+	l.add_theme_font_size_override("font_size", 11)
+	l.add_theme_color_override("font_color", Color("#f8ebc5"))
+	l.add_theme_color_override("font_outline_color", Color("#191d27"))
+	l.add_theme_constant_override("outline_size", 4)
+	l.z_index = 60
+	l.text = registry.text(key)
+	add_child(l)
+	w["speech"] = l
+	w["speech_left"] = 2.2 + l.text.length() * 0.05
+
+
+func _tick_speech(w: Dictionary, delta: float) -> void:
+	var l = w.get("speech")
+	if l == null:
+		return
+	w["speech_left"] -= delta
+	var who: Node2D = w["who"]
+	if w["speech_left"] <= 0.0 or not who.visible:
+		(l as Label).queue_free()
+		w["speech"] = null
+		return
+	var width: float = (l as Label).get_minimum_size().x
+	(l as Label).position = (who.position + Vector2(-width / 2.0, -74.0)).round()
 
 
 func _next(w: Dictionary) -> void:
@@ -395,7 +442,8 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 	var p := keep_out(who.position)
 	if who == player:
 		for w in walkers:
-			p = _round_person(p, (w["who"] as Node2D).position)
+			if (w["who"] as Node2D).visible:
+				p = _round_person(p, (w["who"] as Node2D).position)
 		p = keep_out(p)
 	who.position = p
 
