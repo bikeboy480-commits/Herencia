@@ -23,6 +23,7 @@ FOLDER_KINDS = {
     "checkpoints": "checkpoints",
     "world_plan": "world_plan",
     "painted": "painted",
+    "routines": "routines",
 }
 IGNORED_FOLDERS = {"assets"}
 

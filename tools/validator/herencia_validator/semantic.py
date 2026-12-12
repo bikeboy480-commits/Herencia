@@ -10,6 +10,7 @@ from . import SUPPORTED_SCHEMA_VERSIONS, normalize, semver
 from .art import ArtChecker, PaletteError, load_palette
 from .loader import Pack, discover, load_pack
 from .painted import PLAN_GROUPS, PaintedChecker
+from .routines import RoutineChecker
 from .model import ERROR, WARNING, Id, Issue, Local, pointer
 from .schema_check import SchemaSet
 
@@ -24,7 +25,7 @@ DEF_TYPE_LABELS = {
     "discovery": "discoveries", "stage": "curriculum_stages", "competency": "competencies",
     "checkpoint": "checkpoints",
     "area": "areas", "route": "routes", "palette": "palettes", "section": "sections", "join": "joins",
-    "screen": "painted_screens",
+    "screen": "painted_screens", "clock": "clocks", "crowd": "crowds",
 }
 
 WORLD_GROUPS = (("regions", "region"), ("locations", "location"), ("inhabitants", "inhabitant"),
@@ -92,11 +93,14 @@ class Validator:
         self.tuning_profiles = None
         # Activity kinds with their own reentry rate (D-044). None: not checked.
         self.tuning_time_kinds = None
+        # Crowd limits (D-057). Engine defaults when the tuning file has none.
+        self.tuning_crowds = {}
         try:
             import json
             tuning = json.loads(tuning_path.read_text(encoding="utf-8"))
             self.tuning_profiles = set(tuning["encounter_profiles"])
             self.tuning_time_kinds = set(tuning.get("reentry", {}).get("per_hour", {}))
+            self.tuning_crowds = dict(tuning.get("crowds", {}))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
@@ -144,6 +148,7 @@ class Validator:
         self.competency_items = []   # (ref, ctx, ptr)
         self.region_maps: dict[str, str] = {}
         self.realm_checks = []       # (map id, expected realm or None, source map id or None, ctx, ptr)
+        self.map_blocked: dict[str, set] = {}  # map id -> cells blocked by solid tiles and objects
         palette, scope, self.palette_status = None, (), "not_configured"
         if self.palette_path is not None and self.palette_path.is_file():
             try:
@@ -163,6 +168,7 @@ class Validator:
                 self._issue(ERROR, "E_PALETTE", None, ep.name, "", None, str(e))
         self.art = ArtChecker(self, palette, scope, extra)
         self.painted = PaintedChecker(self)
+        self.routines = RoutineChecker(self)
 
         packs = [load_pack(p) for p in discover(paths)]
         self.packs = packs
@@ -185,6 +191,7 @@ class Validator:
                     self._walk(pack, doc)
         self._resolve_refs()
         self.painted.check()
+        self.routines.check()
         self._check_curriculum()
         self._check_realms()
         self._check_ambiguity()
@@ -348,6 +355,10 @@ class Validator:
         elif k == "painted":
             for i, it in items("screens"):
                 self._define("screen", it.get("id"), pack, f, pointer("screens", i), it)
+        elif k == "routines":
+            for key, typ in (("clocks", "clock"), ("crowds", "crowd")):
+                for i, it in items(key):
+                    self._define(typ, it.get("id"), pack, f, pointer(key, i), it)
         elif k == "curriculum":
             for i, it in items("stages"):
                 self._define("stage", it.get("id"), pack, f, pointer("stages", i), it)
@@ -635,6 +646,7 @@ class Validator:
 
             # Cells blocked by authored tiles (D-041): solid ground tiles and object tiles with collision.
             blocked = self._map_tiles(m, ctx, base, in_bounds)
+            self.map_blocked[m["id"]] = set(blocked)
 
             def cell_ok(cell, ptr, need_walkable=True):
                 x, y = cell
@@ -699,6 +711,8 @@ class Validator:
                     self.warn("W_MAP_OBJECT_EMPTY", ctx, op, "object has no dialogue, encounter, tile or sprite")
                 if rect_ok(o["cell"], o.get("size"), op) and o.get("solid"):
                     w, h = o.get("size", [1, 1])
+                    self.map_blocked[m["id"]].update((xx, yy) for yy in range(o["cell"][1], o["cell"][1] + h)
+                                   for xx in range(o["cell"][0], o["cell"][0] + w))
                     for yy in range(o["cell"][1], o["cell"][1] + h):
                         for xx in range(o["cell"][0], o["cell"][0] + w):
                             if (xx, yy) in occupied and "conditions" not in o:
@@ -1126,6 +1140,9 @@ class Validator:
 
     def _walk_painted(self, pack, f, d):
         self.painted.walk_painted(lambda owner: Ctx(pack, f, owner), d)
+
+    def _walk_routines(self, pack, f, d):
+        self.routines.walk(lambda owner: Ctx(pack, f, owner), d)
 
     def _walk_curriculum(self, pack, f, d):
         orders = {}

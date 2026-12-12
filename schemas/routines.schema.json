@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia routines",
+  "description": "Daily routines (docs/routines.md, D-057): clocks that name the parts of the day, and crowds of people and creatures who live by routines on one map (points are [column, row] cells) or one painted section (points are section pixels). Talkable people have a dialogue; everyone else is background. Steps are [op, args...]; the validator checks ops, their arguments, places, ground and crowd limits.",
+  "type": "object",
+  "required": ["kind", "schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "routines" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "clocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clock" }
+    },
+    "crowds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/crowd" }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0, "maximum": 100000 },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[column, row] on a map, [x, y] pixels in a painted section."
+    },
+    "where": {
+      "description": "A point, or the name of a place in the crowd's places (one of its points, at random).",
+      "oneOf": [
+        { "$ref": "#/$defs/point" },
+        { "$ref": "common.schema.json#/$defs/local_id" }
+      ]
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+    "clock": {
+      "type": "object",
+      "required": ["id", "day_s", "phases"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "day_s": {
+          "description": "Real seconds in one looping day.",
+          "type": "number", "exclusiveMinimum": 0, "maximum": 86400
+        },
+        "start_hour": {
+          "description": "Where the day starts, 0 to 1 of the day.",
+          "type": "number", "minimum": 0, "exclusiveMaximum": 1
+        },
+        "phases": {
+          "description": "Parts of the day in order. Before the first one starts it is `day`. Routines are keyed by these names. Painted areas light up through dusk, are dark at night and brighten through dawn.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "at"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "common.schema.json#/$defs/local_id" },
+              "at": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+            }
+          }
+        },
+        "lamps": {
+          "description": "Street lamps come on one by one from `on` and go out at `off` (0 to 1 of the day).",
+          "type": "object",
+          "required": ["on", "off"],
+          "additionalProperties": false,
+          "properties": {
+            "on": { "type": "number", "minimum": 0, "maximum": 1 },
+            "off": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "crowd": {
+      "type": "object",
+      "required": ["id", "clock"],
+      "oneOf": [
+        { "required": ["map"], "not": { "required": ["section"] } },
+        { "required": ["section"], "not": { "required": ["map"] } }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "map": { "$ref": "common.schema.json#/$defs/id", "description": "A tile map: points are cells." },
+        "section": { "$ref": "common.schema.json#/$defs/id", "description": "A painted section: points are section pixels." },
+        "clock": { "$ref": "common.schema.json#/$defs/id" },
+        "places": {
+          "description": "Named groups of points that routines go to.",
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/local_id" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/point" }
+          }
+        },
+        "people": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "creatures": { "type": "array", "items": { "$ref": "#/$defs/creature" } }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": ["id", "start", "routine"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/local_id" },
+        "sprite": { "$ref": "common.schema.json#/$defs/id", "description": "Defaults to the character's sprite." },
+        "character": { "$ref": "common.schema.json#/$defs/id" },
+        "dialogue": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Makes the person talkable. Everyone without one is background."
+        },
+        "greet": {
+          "$ref": "common.schema.json#/$defs/text_key",
+          "description": "A short line said aloud when the player stops near them."
+        },
+        "speed": { "type": "number", "minimum": 0, "maximum": 400, "description": "Walking speed, pixels a second." },
+        "tint": { "$ref": "#/$defs/color" },
+        "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+        "required": {
+          "type": "boolean",
+          "description": "A contact the story relies on: never goes indoors and never leaves its frontage."
+        },
+        "start": { "$ref": "#/$defs/where" },
+        "routine": {
+          "description": "Steps for each part of the day; `day` is required and is used when no other part has steps. Each list loops.",
+          "type": "object",
+          "required": ["day"],
+          "propertyNames": { "$ref": "common.schema.json#/$defs/local_id" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/step" }
+          }
+        }
+      }
+    },
+    "step": {
+      "description": "[op, args...]. go where; wait s; work s; look dir; carry item [color]; say key; enter s; reply key; signal name; await name s; near px s; drop dx dy; lamp n; dialogue id; chase who s.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "enum": ["go", "wait", "work", "look", "carry", "say", "enter", "reply", "signal", "await", "near",
+                   "drop", "lamp", "dialogue", "chase"]
+        }
+      ]
+    },
+    "creature": {
+      "type": "object",
+      "required": ["id", "character", "kind", "start"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/local_id" },
+        "character": { "$ref": "common.schema.json#/$defs/id" },
+        "sprite": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["flock", "grazer", "hunter", "thief", "shy"] },
+        "start": { "$ref": "#/$defs/point" },
+        "spots": { "type": "array", "items": { "$ref": "#/$defs/point" } },
+        "notice": { "type": "number", "minimum": 0, "maximum": 1000, "description": "Pixels at which it notices the player." },
+        "prey": { "$ref": "common.schema.json#/$defs/local_id", "description": "Hunters: the creature they chase." },
+        "out": { "type": "number", "minimum": 0, "maximum": 1, "description": "Part of the day it comes out." },
+        "until": { "type": "number", "minimum": 0, "maximum": 1, "description": "Part of the day it goes away." },
+        "run": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "speed": { "type": "number", "minimum": 0, "maximum": 400 }
+      }
+    }
+  }
+}

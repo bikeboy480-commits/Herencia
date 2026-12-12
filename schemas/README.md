@@ -11,6 +11,7 @@ JSON Schema (draft 2020-12) for schema set `0.1`.
 | `world.schema.json` | `world/*.json` world catalog intake (planning, not read by the engine) |
 | `world-plan.schema.json` | `world_plan/*.json` areas, routes, palettes, sections and join ledger (planning, not read by the engine). See docs/world-planning-workflow.md |
 | `painted.schema.json` | `painted/*.json` painted screens: layers, walk outline, solids, lights, spots, spawns, exits |
+| `routines.schema.json` | `routines/*.json` clocks and crowds: people and creatures on a map or painted section and their daily routines (D-057). See docs/routines.md |
 | `curriculum.schema.json` | `curriculum/*.json` curriculum inventory intake (planning, not read by the engine) |
 | `save.schema.json` | Save files written by the engine (`user://saves/`), not content. See D-023 |
 | `characters.schema.json` | `characters/*.json` |

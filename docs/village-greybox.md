@@ -67,7 +67,7 @@ Questions for the playtest:
 | Layout, routes, widths, sight lines | `tools/greybox/build_village.py` (rerun after edits) |
 | Shared block kit (terrain, props, route checks, overview picture) | `tools/greybox/kit.py` |
 | Pack (public, noncanonical, namespace `vgb`) | `content/village_greybox/` |
-| Trial routines (not the content format) | `game/scenes/village_greybox/routines.json` |
+| Routines (content, D-057, docs/routines.md) | `content/village_greybox/routines/village.json` |
 | Living area (routines, day loop, lamps, see-through, drops) | `game/scenes/greybox/living_area.gd` |
 | Village scene, readout, talk markers | `game/scenes/village_greybox/` |
 | People and animals | `game/scripts/movement/routine_actor.gd`, `creature_actor.gd` |

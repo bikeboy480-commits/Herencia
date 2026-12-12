@@ -76,6 +76,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_PAINTED_BOUNDS / E_PAINTED_BLOCKED / E_PAINTED_UNREACHABLE | Point outside the screen; spawn, spot or exit not on open ground; spawn, spot or exit that cannot be walked to from the section's first spawn across all its screens (D-055) |
 | E_SIGN_FIT / E_SIGN_GLYPH / E_SIGN_INK / E_SIGN_SURFACE / E_SIGN_EMPTY | Painted sign (D-058): letters of the Spanish text fall outside the sign rect in the sign font, a character has no glyph, ink colour outside the screen palette, no pixel of the rect has a `surface` colour, blank text. A sign rect outside the screen is E_PAINTED_BOUNDS; a `read_at` off open ground is E_PAINTED_BLOCKED |
 | E_JOIN_GEOMETRY / E_JOIN_WALK / E_JOIN_LEDGER | Join ledger: screen b not placed where the join and overlap put it; the two walk outlines disagree on more than 8 px of the shared edge; either outline differs from the ledger `walk` (D-055) |
+| E_ROUTINE_STEP / E_ROUTINE_PLACE / E_ROUTINE_PHASE / E_ROUTINE_CLOCK | Routine step with the wrong arguments; unknown place; routine for a part of the day its clock does not have; clock phases out of order (D-057) |
+| E_ROUTINE_BOUNDS / E_ROUTINE_BLOCKED / E_ROUTINE_UNREACHABLE | Routine point outside the map or section, not on open ground (a person may stand on a solid painted spot), or not reachable from the person's start (D-057) |
+| E_ROUTINE_TARGET / E_ROUTINE_UNSUPPORTED / E_ROUTINE_SPRITE / E_ROUTINE_SPEED | Two crowds on one map or section, or a section without painted screens; a step or creature painted sections do not run yet; person with no sprite; speed 0 with a `go` step (D-057) |
+| E_CROWD_TALKABLE | More talkable people can be on one screen than tuning `crowds.max_talkable_per_screen` (start or any point they walk to) (D-057) |
 | E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
 | E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
 | E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
@@ -106,6 +110,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 | W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
 | W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter, tile or sprite |
+| W_ROUTINE_PATH / W_ROUTINE_SIGNAL / W_ROUTINE_REPLY / W_ROUTINE_REQUIRED / W_CROWD_DENSE | Straight painted walk crosses blocked ground; await of a signal nobody in the crowd sends; reply before any await; required contact with an `enter` step; more people start on one screen than tuning `crowds.max_people_per_screen` (D-057) |
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
 | W_STAGE_FIELD | Staging action field its `do` ignores |

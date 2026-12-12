@@ -35,6 +35,7 @@ KIND_SCHEMAS = {
     "checkpoints": "checkpoints.schema.json",
     "world_plan": "world-plan.schema.json",
     "painted": "painted.schema.json",
+    "routines": "routines.schema.json",
 }
 
 

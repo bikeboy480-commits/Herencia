@@ -58,5 +58,9 @@
     },
     "night_without_dream": 4,
     "after_forced_wake": 0
+  },
+  "crowds": {
+    "max_talkable_per_screen": 3,
+    "max_people_per_screen": 12
   }
 }
