@@ -23,7 +23,7 @@ from kit import PROPS, T, Grid, Pack  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 PACK = REPO / "content" / "village_greybox"
-ROUTINES = REPO / "game" / "scenes" / "village_greybox" / "routines.json"
+ROUTINES = REPO / "content" / "village_greybox" / "routines" / "village.json"
 NS = "vgb"
 W, H = 90, 54
 VIEW = (20, 11.25)  # cells on screen at 640x360
@@ -316,9 +316,11 @@ def main() -> int:
     pack.build_creatures()
     pack.write("maps/village.json", {"kind": "maps", "schema_version": "0.1", "maps": maps(g)})
     if ROUTINES.exists():
-        life = json.loads(ROUTINES.read_text(encoding="utf-8"))
-        life["places"] = PLACES
-        ROUTINES.write_text(json.dumps(life, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        doc = json.loads(ROUTINES.read_text(encoding="utf-8"))
+        for crowd in doc["crowds"]:
+            if crowd.get("map") == f"{NS}.map.village":
+                crowd["places"] = PLACES
+        ROUTINES.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if "--picture" in sys.argv:
         g.picture(im, place, sys.argv[sys.argv.index("--picture") + 1])
     return 0 if ok else 1

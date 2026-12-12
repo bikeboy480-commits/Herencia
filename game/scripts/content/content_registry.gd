@@ -1,6 +1,6 @@
 ## Loads content packs for the runtime: manifests and every document kind the dialogue
 ## runtime needs (state, characters, dialogue, lexicon, quests, field_guide, encounters,
-## strings, match_tests, sprites, tilesets, maps, painted screens). The Python validator is the authority on content
+## strings, match_tests, sprites, tilesets, maps, painted screens, routines). The Python validator is the authority on content
 ## correctness; this loader only reports what it cannot use (bad JSON, duplicate IDs).
 ##
 ## Roots are folders that contain one folder per pack (each with manifest.json).
@@ -29,6 +29,7 @@ const KIND_LISTS := {
 	"match_tests": ["cases"],
 	"maps": ["maps"],
 	"painted": ["screens"],
+	"routines": ["clocks", "crowds"],
 }
 
 ## pack id -> {manifest: Dictionary, dir: String}
@@ -47,6 +48,9 @@ var maps: Dictionary = {}
 ## Painted screens (docs/painted-area-standard.md), by id. Image paths are pack-relative:
 ## load them with pack_texture().
 var painted_screens: Dictionary = {}
+## Routines (docs/routines.md, D-057): clocks and crowds by id.
+var clocks: Dictionary = {}
+var crowds: Dictionary = {}
 ## Arrays of minimal pair form lists, e.g. [["si", "sí"]].
 var minimal_pairs: Array = []
 ## Match test documents: [{pack, file, cases}].
@@ -154,6 +158,9 @@ func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
 			_add_all(pid, doc.get("maps", []), maps)
 		"painted":
 			_add_all(pid, doc.get("screens", []), painted_screens)
+		"routines":
+			_add_all(pid, doc.get("clocks", []), clocks)
+			_add_all(pid, doc.get("crowds", []), crowds)
 		"match_tests":
 			match_tests.append({"pack": pid, "file": file, "cases": doc.get("cases", [])})
 
@@ -293,6 +300,15 @@ func section_screens(section_id: String) -> Array:
 		if str(painted_screens[id].get("section", "")) == section_id:
 			out.append(painted_screens[id])
 	return out
+
+
+## The crowd that lives on a map or a painted section, or {} when there is none.
+func crowd_for(place_id: String) -> Dictionary:
+	for id in crowds:
+		var c: Dictionary = crowds[id]
+		if str(c.get("map", c.get("section", ""))) == place_id:
+			return c
+	return {}
 
 
 ## An image from a pack, by pack-relative path. Null if it cannot be read.

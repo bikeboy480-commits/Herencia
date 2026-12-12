@@ -83,6 +83,15 @@
         "night_without_dream": { "description": "Readiness gained by a night's sleep without a dream.", "type": "integer", "minimum": 0 },
         "after_forced_wake": { "description": "Readiness is set no higher than this after Lucidity runs out.", "type": "integer", "minimum": 0 }
       }
+    },
+    "crowds": {
+      "description": "Crowd limits (D-057, docs/routines.md): busy places have many background people and only a few to talk to. The validator checks routines against them.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_talkable_per_screen": { "description": "Talkable people who can be on one screen at once (start or any place they walk to).", "type": "integer", "minimum": 0, "maximum": 50 },
+        "max_people_per_screen": { "description": "People who start on one screen; more is reported as crowding.", "type": "integer", "minimum": 1, "maximum": 200 }
+      }
     }
   }
 }
