@@ -778,10 +778,41 @@ class Validator:
                     self.err("E_MAP_TERRAIN", ctx, lp + "/terrain",
                              "terrain {loc} is not a tileset terrain with a full tile in {id}",
                              loc=Local(e["terrain"]), id=Id(m["tileset"]))
+        self._map_ground_rules(m, ctx, base, rows, chars)
         missing = sorted({ch for row in rows for ch in row if ch not in "TO" and ch not in chars
                           and (legend is not None or ch not in "#.,")})
         for ch in missing:
             self.err("E_MAP_LEGEND", ctx, base + "/terrain", "terrain character {c} has no legend entry", c=ch)
+
+    def _map_ground_rules(self, m, ctx, base, rows, chars):
+        """D-059: slow ground and covers on walkable ground only; drops are solid and land on open ground."""
+        walkable = map_walkable_chars(m)
+        for j, e in enumerate(m.get("legend") or []):
+            lp = f"{base}/legend/{j}"
+            solid = e["char"] == "#" or e.get("solid", False)
+            for key in ("speed", "cover"):
+                if key in e and solid:
+                    self.err("E_MAP_GROUND", ctx, f"{lp}/{key}", "{key} needs walkable ground, {c} is solid",
+                             key=key, c=e["char"])
+            if "drop" in e and not solid:
+                self.err("E_MAP_GROUND", ctx, lp + "/drop", "a drop must be solid, or people walk onto it")
+        drops = {c for c, e in chars.items() if "drop" in e}
+        if not drops:
+            return
+        h = len(rows)
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch not in drops or (y > 0 and x < len(rows[y - 1]) and rows[y - 1][x] in drops):
+                    continue  # only the top of each run of drop cells
+                end = y
+                while end < h and x < len(rows[end]) and rows[end][x] in drops:
+                    end += 1
+                if end >= h or x >= len(rows[end]) or rows[end][x] not in walkable:
+                    self.err("E_MAP_DROP", ctx, f"{base}/terrain/{y}", "drop at column {c} lands on no open ground",
+                             c=x)
+                elif y == 0 or x >= len(rows[y - 1]) or rows[y - 1][x] not in walkable:
+                    self.warn("W_MAP_DROP", ctx, f"{base}/terrain/{y}",
+                              "drop at column {c} has no open ground above it, so nobody can take it", c=x)
 
     def _tileset_tiles(self, m):
         ts = self.defs.get(m.get("tileset", ""))

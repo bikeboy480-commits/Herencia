@@ -79,6 +79,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_ROUTINE_BOUNDS / E_ROUTINE_BLOCKED / E_ROUTINE_UNREACHABLE | Routine point outside the map or section, not on open ground (a person may stand on a solid painted spot), or not reachable from the person's start (D-057) |
 | E_ROUTINE_TARGET / E_ROUTINE_UNSUPPORTED / E_ROUTINE_SPRITE / E_ROUTINE_SPEED | Two crowds on one map or section, or a section without painted screens; a step or creature painted sections do not run yet; person with no sprite; speed 0 with a `go` step (D-057) |
 | E_CROWD_TALKABLE | More talkable people can be on one screen than tuning `crowds.max_talkable_per_screen` (start or any point they walk to) (D-057) |
+| E_MAP_GROUND / E_MAP_DROP | Legend `speed` or `cover` on solid ground, `drop` on walkable ground; a drop with no open ground where it lands (D-059) |
 | E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
 | E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
 | E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
@@ -110,6 +111,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
 | W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter, tile or sprite |
 | W_ROUTINE_PATH / W_ROUTINE_SIGNAL / W_ROUTINE_REPLY / W_ROUTINE_REQUIRED / W_CROWD_DENSE | Straight painted walk crosses blocked ground; await of a signal nobody in the crowd sends; reply before any await; required contact with an `enter` step; more people start on one screen than tuning `crowds.max_people_per_screen` (D-057) |
+| W_MAP_DROP | A drop with no open ground above it, so nobody can take it (D-059) |
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |
 | W_STAGE_FIELD | Staging action field its `do` ignores |

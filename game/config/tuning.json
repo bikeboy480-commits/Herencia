@@ -62,5 +62,11 @@
   "crowds": {
     "max_talkable_per_screen": 3,
     "max_people_per_screen": 12
+  },
+  "living": {
+    "see_through_alpha": 0.35,
+    "see_through_prop_px": 96,
+    "see_through_overhead_px": 64,
+    "hop_after_s": 0.12
   }
 }

@@ -28,6 +28,10 @@ const DEFAULTS := {
 	## Crowd limits (D-057): talkable people who can share one screen, and people who start on
 	## one. The validator checks routines against them; the grey-box readout uses them too.
 	"crowds": {"max_talkable_per_screen": 3, "max_people_per_screen": 12},
+	## Living areas (D-059): props at least this tall (overhead pieces: this tall) fade to
+	## see_through_alpha while the player is behind them; pushing against a drop this long hops it.
+	"living": {"see_through_alpha": 0.35, "see_through_prop_px": 96, "see_through_overhead_px": 64,
+		"hop_after_s": 0.12},
 }
 
 

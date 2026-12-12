@@ -16,7 +16,7 @@ TILE = 32
 VIEW = (640, 360)
 DIRS = ("up", "down", "left", "right")
 # Steps a painted section runs (game/scenes/painted_square/square_screen.gd); maps run them all.
-PAINTED_OPS = {"go", "wait", "work", "look"}
+PAINTED_OPS = {"go", "wait", "work", "look", "say", "enter"}
 PERSON = (12, 7)       # half width and half depth a person takes on painted ground
 PATH_SLACK = 4         # px of a straight walk that may leave open ground before it is reported
 GRID = 2               # painted reachability grid, pixels per cell
