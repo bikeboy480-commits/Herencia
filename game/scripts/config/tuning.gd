@@ -25,6 +25,9 @@ const DEFAULTS := {
 	"dream": {"lucidity_start": 5, "lucidity_max": 5},
 	"reentry": {"max": 10, "start": 10, "threshold": 6, "cost": 6, "per_hour": {"default": 1},
 		"night_without_dream": 4, "after_forced_wake": 0},
+	## Crowd limits (D-057): talkable people who can share one screen, and people who start on
+	## one. The validator checks routines against them; the grey-box readout uses them too.
+	"crowds": {"max_talkable_per_screen": 3, "max_people_per_screen": 12},
 }
 
 

@@ -1,5 +1,5 @@
 ## Main village grey-box (docs/village-greybox.md): the village and its approach road in plain
-## shapes, with neutral stand-in people and animals on trial routines. A reversible layout
+## shapes, with neutral stand-in people and animals on routines from content (D-057). A reversible layout
 ## trial for Matt to play; no story content. Layout: tools/greybox/build_village.py.
 ##
 ## Adds to the living area: a small always-on readout (frame rate, its low point over the last
@@ -9,9 +9,9 @@ extends "res://scenes/greybox/living_area.gd"
 
 const VILLAGE_MAP := "vgb.map.village"
 const MARK_PX := 150.0
-## Trial crowd limits from the area sheet, for the readout and the tests.
+## Trial crowd limit for the center from the area sheet, for the tests. The talkable limit is
+## tuning (crowds.max_talkable_per_screen, D-057).
 const CENTER_PEOPLE := 8
-const TALKABLE_ON_SCREEN := 3
 
 var readout: Label
 var low_fps := 60
@@ -21,11 +21,10 @@ var _marks: Dictionary = {}  # actor -> Polygon2D
 
 func _init() -> void:
 	super()
-	routines_path = "res://scenes/village_greybox/routines.json"
+	clock_id = "vgb.clock.village"
 	area_id = "main_village"
 	start_map = VILLAGE_MAP
 	map_id = VILLAGE_MAP
-	load_life()
 
 
 func _ready() -> void:

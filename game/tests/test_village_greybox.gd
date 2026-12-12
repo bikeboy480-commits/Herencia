@@ -66,17 +66,18 @@ func test_every_place_in_the_routines_can_be_reached() -> String:
 	var msg := ""
 	var map: String = s.VILLAGE_MAP
 	var cells: Array = []
-	for k in ["actors", "creatures"]:
-		for d in s.life["maps"][map][k]:
+	var crowd: Dictionary = s.registry.crowd_for(map)
+	for k in ["people", "creatures"]:
+		for d in crowd[k]:
 			cells.append([d["id"], d["start"]])
 			for c in d.get("spots", []):
 				cells.append([d["id"], c])
-			for p in ["day", "dusk", "night"]:
-				for op in d.get(p, []):
+			for steps in d.get("routine", {}).values():
+				for op in steps:
 					if op[0] == "go" and op[1] is Array:
 						cells.append([d["id"], op[1]])
-	for k in s.life["places"]:
-		for c in s.life["places"][k]:
+	for k in crowd["places"]:
+		for c in crowd["places"][k]:
 			cells.append([k, c])
 	for e in cells:
 		if s.find_path(START, s._cell(e[1]), false).is_empty():
@@ -178,7 +179,8 @@ func test_crowding_stays_within_the_trial_limits() -> String:
 		msg += "center max %d; " % center[-1]
 	if p90.call(edge) > 4:
 		msg += "edge 90th percentile %d > 4; " % p90.call(edge)
-	if talk > s.TALKABLE_ON_SCREEN:
+	var talk_cap: int = Tuning.load_section("crowds")["max_talkable_per_screen"]
+	if talk > talk_cap:
 		msg += "%d talkable on one screen; " % talk
 	s.free()
 	return msg

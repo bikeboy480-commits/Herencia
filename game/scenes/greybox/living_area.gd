@@ -3,10 +3,9 @@
 ## turn see-through when you walk behind them, and ground can slow you or be hopped down.
 ## Extends the testing scene, so talking, menus, touch and saves are the real ones.
 ##
-## A trial layer, not the content format. Routines come from a JSON file beside the scene
-## (`routines_path`); they move into the map schema with validator checks once Matt has
-## played the layout (world production plan, engine work 2). Started from the benchmark
-## prototype (branch prototype/benchmark-greybox), which stays unmerged.
+## Routines are content (docs/routines.md, D-057): the clock named by `clock_id` and the crowd
+## that lives on each map, from the pack's routines/ documents, checked by the validator.
+## Started from the benchmark prototype (branch prototype/benchmark-greybox), which stays unmerged.
 extends "res://scenes/testing_village/movement_test.gd"
 
 const FONT := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
@@ -22,10 +21,13 @@ const SKY := [[0.0, Color("#f4efe6")], [0.5, Color("#f4efe6")], [0.62, Color("#c
 	[0.72, Color("#7f86b8")], [0.94, Color("#6c74a8")], [1.0, Color("#f4efe6")]]
 
 ## Set by the scene that extends this one.
-var routines_path := ""
+var clock_id := ""
 var area_id := "testing_village"
 
+## The clock: day length, parts of the day, lamps.
 var life: Dictionary = {}
+## The crowd on the current map: places, people and creatures.
+var crowd: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 ## Seconds since the area started, and the hour of the day from 0 to 1 (it loops).
 var clock := 0.0
@@ -57,10 +59,11 @@ func _init() -> void:
 	rng.randomize()
 
 
-## Reads the routines. Call from the extending scene's _init after setting routines_path.
-func load_life() -> void:
-	var f := FileAccess.open(routines_path, FileAccess.READ)
-	life = JSON.parse_string(f.get_as_text())
+## Reads the clock from content, once the registry is loaded.
+func _load_clock() -> void:
+	life = registry.clocks.get(clock_id, {})
+	if life.is_empty():
+		push_error("living area: clock %s is not defined" % clock_id)
 	clock = float(life.get("start_hour", 0.0)) * cycle_s()
 
 
@@ -71,7 +74,7 @@ func _ready() -> void:
 	super()
 	audio.set_area(area_id)
 	autosave_enabled = false  # a playtest: every visit starts fresh
-	_base_speed = float(life.get("walk_speed_px_s", player.walk_speed))
+	_base_speed = player.walk_speed
 	player.walk_speed = _base_speed
 	_update_hour()
 	_apply_sky()
@@ -141,14 +144,16 @@ func _build_area(id: String, spawn: String) -> void:
 	_covers.clear()
 	_hop = {}
 	_food = null
+	if life.is_empty():
+		_load_clock()
 	super(id, spawn)
 	_paint_plain()
 	_build_grid()
 	_find_tall()
-	var here: Dictionary = life.get("maps", {}).get(id, {})
-	for d in here.get("actors", []):
+	crowd = registry.crowd_for(id)
+	for d in crowd.get("people", []):
 		_add_actor(RoutineActor.new(), d)
-	for d in here.get("creatures", []):
+	for d in crowd.get("creatures", []):
 		_add_actor(CreatureActor.new(), d)
 	for a in actors:
 		var old: Dictionary = _left_behind.get(id, {}).get(a.id, {})
@@ -190,10 +195,7 @@ func _add_actor(a: RoutineActor, d: Dictionary) -> void:
 		a.out_until = float(d.get("until", 1.0))
 		a.run_speed = float(d.get("run", a.run_speed))
 	else:
-		for p in life.get("phases", []):
-			if d.has(p["name"]):
-				a.routines[p["name"]] = d[p["name"]]
-		a.routines["day"] = d.get("day", [])
+		a.routines = (d["routine"] as Dictionary).duplicate()
 		npcs.append(a)
 	builder.objects.add_child(a)
 	actors.append(a)
@@ -266,7 +268,7 @@ func find_path(from: Vector2i, to: Vector2i, around_player: bool) -> Array[Vecto
 func place(p) -> Vector2i:
 	if p is Array:
 		return _cell(p)
-	var list: Array = life["places"][str(p)]
+	var list: Array = crowd["places"][str(p)]
 	return _cell(list[rng.randi_range(0, list.size() - 1)])
 
 
@@ -437,8 +439,8 @@ func lamp_cells() -> Array:
 ## Lamps are scheduled, not lit by a person: they come on one by one from `lamps_on`, and go
 ## out at `lamps_off`.
 func _tick_lamps() -> void:
-	var on := float(life.get("lamps_on", 0.6))
-	var off := float(life.get("lamps_off", 0.96))
+	var on := float(life.get("lamps", {}).get("on", 0.6))
+	var off := float(life.get("lamps", {}).get("off", 0.96))
 	var cells := lamp_cells()
 	if hour < on or hour >= off:
 		if not lit.is_empty():

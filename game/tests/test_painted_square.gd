@@ -134,3 +134,15 @@ func test_player_walks_across_the_join_into_screen_two() -> String:
 	var p: Vector2 = s.player.position
 	s.queue_free()
 	return "" if p.x > 1200.0 and s.on_ground(p) else "stuck at the join at %s" % p
+
+
+func test_crowd_and_day_come_from_routines_data() -> String:
+	var s := _spawn()
+	var crowd: Dictionary = s.registry.crowd_for(s.SECTION)
+	var n: int = s.walkers.size()
+	var loop: float = s.loop_s()
+	var dusk: String = s.phase_at(loop * 0.4)[0]
+	s.queue_free()
+	if crowd.is_empty() or n != (crowd["people"] as Array).size() or n < 10:
+		return "expected the square's people from routines data, got %d" % n
+	return "" if is_equal_approx(loop, 110.0) and dusk == "dusk" else "clock not read: %s s, %s" % [loop, dusk]

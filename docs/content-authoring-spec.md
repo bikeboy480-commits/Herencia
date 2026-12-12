@@ -63,6 +63,7 @@ content/<pack_id>/
   world/*.json           world catalog: regions, locations, inhabitants, specimens, discoveries (7.10)
   curriculum/*.json      curriculum inventory: stages, competencies, inventory, targets (7.11)
   checkpoints/*.json     stage checkpoints for the reachability tool, test-only (7.12)
+  routines/*.json        clocks and crowds: who lives where and what they do all day (7.13)
   strings/es-MX.json     required if the pack has any text
   strings/en.json        optional; canonical packs: every es-MX key (W_STRING_NO_EN, D-050)
   assets/<category>/...  see art-asset-contract.md
@@ -644,6 +645,55 @@ The tool floods walkable cells (blocked by solid tiles, solid objects and charac
       "start": { "map": "exm.map.plaza", "spawn": "entrada" },
       "reach": [{ "map": "exm.map.plaza", "placement": "vendedor" }, { "map": "exm.map.calle" }],
       "return_to": { "map": "exm.map.plaza", "spawn": "entrada" }
+    }
+  ]
+}
+```
+
+### 7.13 Routines
+
+`routines/*.json` (D-057, engine notes in [routines.md](routines.md)). A **clock** names the parts of the day; a **crowd** is everyone who lives on one map (points are `[column, row]` cells) or one painted section (points are `[x, y]` section pixels), with their routines. Busy places get many background people and only a few to talk to.
+
+| Field | Meaning |
+|---|---|
+| clock `id`, `day_s`, `start_hour` | Clock ID (`<ns>.clock.<name>`), real seconds in one looping day, where the day starts (0 to 1) |
+| clock `phases` | `[{name, at}]` in order through the day (0 to 1). Before the first it is `day`. Painted areas darken through `dusk`, are dark at `night`, brighten through `dawn` |
+| clock `lamps` | `{on, off}`: street lamps come on one by one from `on` and go out at `off` |
+| crowd `id`, `clock` | Crowd ID (`<ns>.crowd.<name>`) and its clock. One crowd per map or section |
+| crowd `map` or `section` | Where it lives (exactly one) |
+| crowd `places` | Named lists of points; a step that goes to a place picks one at random |
+| person `id`, `sprite`, `character` | Local ID; sprite (or the character's sprite) |
+| person `dialogue` | Makes them talkable. Without it they are background |
+| person `greet`, `speed`, `tint`, `scale` | Line said when the player stops near them, walking speed (px/s, default 50), colour tint, size |
+| person `required` | A contact the story needs: never goes indoors, never leaves its frontage |
+| person `start`, `routine` | Start point or place; steps for each part of the day (`day` required). Each list loops |
+| creature `id`, `character`, `kind`, `start`, `spots` | Animals on maps: `flock`, `grazer`, `hunter`, `thief`, `shy`; `notice` px, `prey`, `out`/`until` (0 to 1), `run`, `speed` |
+
+Steps are `[op, args]`: `go` point or place; `wait` s; `work` s (busy in place); `look` up/down/left/right; `carry` item [colour] (`""` puts it down); `say` text key; `enter` s (goes indoors); `signal` name; `await` name s; `reply` text key (only if the await was answered); `near` px s (waits for the player); `drop` dx dy; `lamp` n; `dialogue` ID (changes their conversation); `chase` member s. Painted sections run `go`, `wait`, `work` and `look` for now, and people there walk straight from point to point.
+
+The validator checks: arguments of every step (`E_ROUTINE_STEP`), places (`E_ROUTINE_PLACE`), parts of the day (`E_ROUTINE_PHASE`, `E_ROUTINE_CLOCK`), points inside and on open ground (`E_ROUTINE_BOUNDS`, `E_ROUTINE_BLOCKED`) and reachable from the person's start (`E_ROUTINE_UNREACHABLE`), straight painted walks that cross blocked ground (`W_ROUTINE_PATH`), and the crowd limits in `game/config/tuning.json` `crowds`: talkable people who can be on one screen (`E_CROWD_TALKABLE`, start or any point they walk to) and people who start on one screen (`W_CROWD_DENSE`).
+
+```json herencia:routines
+{
+  "kind": "routines",
+  "schema_version": "0.1",
+  "clocks": [
+    { "id": "exm.clock.pueblo", "day_s": 360, "start_hour": 0.15,
+      "phases": [{ "name": "dusk", "at": 0.55 }, { "name": "night", "at": 0.72 }, { "name": "day", "at": 0.97 }],
+      "lamps": { "on": 0.6, "off": 0.96 } }
+  ],
+  "crowds": [
+    {
+      "id": "exm.crowd.plaza",
+      "map": "exm.map.plaza",
+      "clock": "exm.clock.pueblo",
+      "places": { "bancas": [[4, 6], [9, 6]] },
+      "people": [
+        { "id": "vendedor", "character": "exm.chr.vendedor", "dialogue": "exm.dlg.vendedor", "required": true,
+          "start": [3, 4], "routine": { "day": [["look", "down"], ["work", 6], ["go", [5, 4]], ["go", [3, 4]]] } },
+        { "id": "paseante", "sprite": "exm.spr.vecina", "speed": 40, "start": "bancas",
+          "routine": { "day": [["go", "bancas"], ["wait", 5]], "night": [["enter", 120]] } }
+      ]
     }
   ]
 }

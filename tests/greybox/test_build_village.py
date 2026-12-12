@@ -21,17 +21,20 @@ def test_committed_map_matches_the_generator():
     assert doc["maps"] == build_village.maps(g), "rerun python tools/greybox/build_village.py"
 
 
+def _village_crowd():
+    doc = json.loads(build_village.ROUTINES.read_text(encoding="utf-8"))
+    return next(c for c in doc["crowds"] if c.get("map") == "vgb.map.village")
+
+
 def test_routine_places_match_the_generator():
-    life = json.loads(build_village.ROUTINES.read_text(encoding="utf-8"))
-    assert life["places"] == build_village.PLACES, "rerun python tools/greybox/build_village.py"
+    assert _village_crowd()["places"] == build_village.PLACES, "rerun python tools/greybox/build_village.py"
 
 
 def test_required_contacts_never_go_indoors():
-    life = json.loads(build_village.ROUTINES.read_text(encoding="utf-8"))
-    actors = life["maps"]["vgb.map.village"]["actors"]
-    required = [a for a in actors if a.get("required")]
+    people = _village_crowd()["people"]
+    required = [a for a in people if a.get("required")]
     assert len(required) == 2
     for a in required:
         assert a.get("dialogue"), a["id"]
-        for phase in ("day", "dusk", "night"):
-            assert all(step[0] != "enter" for step in a.get(phase, [])), (a["id"], phase)
+        for phase, steps in a["routine"].items():
+            assert all(step[0] != "enter" for step in steps), (a["id"], phase)

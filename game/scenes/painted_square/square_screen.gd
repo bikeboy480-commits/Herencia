@@ -8,33 +8,17 @@
 ## Everything about the screens comes from content data (painted screens of SECTION, in
 ## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
 ## solids, lights, spawn and spots. Screen coordinates are local; each screen's origin places it in
-## the section. The villagers' trial rounds stay here until routines get their schema (T-34).
+## the section. The crowd and the length of the day come from the section's routines
+## (docs/routines.md, D-057): people walk straight between section points, wait, work and turn.
 extends Node2D
 
 const SECTION := "vgb.section.square"
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
-## Day, dusk, night and dawn, in seconds. One loop is under two minutes so both are easy to see.
-const PHASES := [["day", 35.0], ["dusk", 15.0], ["night", 45.0], ["dawn", 15.0]]
 const NIGHT := Color("#3c4374")
-## Villagers on their rounds: sprite, tint, speed, then stops [x, y, seconds there].
-const ROUNDS := [
-	["vgb.spr.mujer_0", Color.WHITE, 0.0, [[282, 204, 999.0]]],
-	["vgb.spr.hombre_3", Color.WHITE, 0.0, [[446, 318, 999.0]]],
-	["vgb.spr.hombre_1", Color.WHITE, 40.0, [[40, 222, 3.0], [300, 216, 4.0], [520, 214, 2.0], [670, 240, 0.0], [600, 300, 3.0], [280, 300, 0.0], [270, 370, 0.0], [260, 260, 0.0]]],
-	["vgb.spr.abuela_0", Color.WHITE, 26.0, [[600, 270, 5.0], [400, 290, 3.0], [330, 270, 0.0], [470, 244, 6.0], [650, 330, 4.0]]],
-	["vgb.spr.nino_0", Color.WHITE, 52.0, [[150, 230, 1.0], [640, 225, 0.0], [660, 360, 2.0], [300, 320, 0.0], [255, 240, 0.0]]],
-	["vgb.spr.mujer_1", Color.WHITE, 34.0, [[520, 300, 4.0], [620, 260, 2.0], [380, 230, 5.0], [300, 290, 0.0]]],
-	["vgb.spr.hombre_2", Color.WHITE, 36.0, [[1000, 250, 4.0], [1200, 320, 2.0], [760, 300, 3.0], [560, 240, 2.0], [900, 340, 0.0]]],
-	["vgb.spr.abuela_2", Color.WHITE, 22.0, [[1180, 244, 8.0], [1310, 300, 3.0], [1100, 280, 0.0]]],
-	["vgb.spr.nino_2", Color.WHITE, 48.0, [[700, 260, 1.0], [1320, 260, 0.0], [1300, 370, 2.0], [720, 360, 0.0]]],
-	["vgb.spr.mujer_3", Color.WHITE, 30.0, [[1240, 330, 3.0], [820, 280, 2.0], [600, 230, 4.0], [1000, 230, 0.0]]],
-	["vgb.spr.abuela_4", Color.WHITE, 24.0, [[60, 232, 6.0], [230, 240, 4.0], [140, 236, 3.0]]],
-	["vgb.spr.hombre_4", Color.WHITE, 38.0, [[620, 340, 2.0], [900, 290, 0.0], [1260, 290, 3.0], [780, 340, 0.0]]],
-	["vgb.spr.nino_3", Color.WHITE, 50.0, [[340, 300, 1.0], [560, 330, 0.0], [640, 300, 1.0], [420, 340, 0.0]]],
-	["vgb.spr.mujer_2", Color.WHITE, 32.0, [[960, 300, 5.0], [1150, 250, 2.0], [880, 260, 0.0]]],
-]
+## How long a step that takes time can stretch or shrink, so people drift out of step.
+const VARY := Vector2(0.8, 1.25)
 
 
 ## Built from the screen data, in section coordinates.
@@ -49,6 +33,10 @@ var camera: PixelCamera2D
 var touch: TouchControls
 var actors: Node2D
 var walkers: Array[Dictionary] = []
+## The section's crowd and its clock (routines content).
+var crowd: Dictionary = {}
+var day: Dictionary = {}
+var rng := RandomNumberGenerator.new()
 var readout: Label
 ## Seconds since start, and how dark it is (0 day, 1 night).
 var clock := 0.0
@@ -87,9 +75,12 @@ func _ready() -> void:
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
 	player.setup(player.sprite_def, movement)
 	player.facing = "down"
-	for r in ROUNDS:
-		var who := _person(registry, r[0], Vector2(r[3][0][0], r[3][0][1]), r[1])
-		walkers.append({"who": who, "speed": r[2], "stops": r[3], "next": 0, "wait": float(r[3][0][2]) * randf()})
+	rng.randomize()
+	crowd = registry.crowd_for(SECTION)
+	day = registry.clocks.get(str(crowd.get("clock", "")), {"day_s": 110.0, "phases": []})
+	clock = float(day.get("start_hour", 0.0)) * loop_s()
+	for d in crowd.get("people", []):
+		_add_walker(d)
 	_night()
 	camera = PixelCamera2D.new()
 	camera.target = player
@@ -237,46 +228,99 @@ func live(delta: float) -> void:
 		_round(w, delta)
 
 
-static func loop_s() -> float:
-	var total := 0.0
-	for p in PHASES:
-		total += float(p[1])
-	return total
+func loop_s() -> float:
+	return float(day.get("day_s", 110.0))
+
+
+## Name of the part of the day at `t` seconds, and how far through it (0 to 1).
+func phase_at(t: float) -> Array:
+	var h := fmod(t, loop_s()) / loop_s()
+	var name := "day"
+	var from := 0.0
+	var to := 1.0
+	var phases: Array = day.get("phases", [])
+	for i in phases.size():
+		if h >= float(phases[i]["at"]):
+			name = str(phases[i]["name"])
+			from = float(phases[i]["at"])
+			to = float(phases[i + 1]["at"]) if i + 1 < phases.size() else 1.0
+	return [name, (h - from) / maxf(to - from, 0.0001)]
 
 
 ## 0 by day, rising through dusk to 1 at night, falling through dawn.
-static func darkness(t: float) -> float:
-	var x := fmod(t, loop_s())
-	var day: float = PHASES[0][1]
-	var dusk: float = PHASES[1][1]
-	var night: float = PHASES[2][1]
-	if x < day:
-		return 0.0
-	if x < day + dusk:
-		return (x - day) / dusk
-	if x < day + dusk + night:
-		return 1.0
-	return 1.0 - (x - day - dusk - night) / float(PHASES[3][1])
+func darkness(t: float) -> float:
+	var p := phase_at(t)
+	match p[0]:
+		"dusk":
+			return p[1]
+		"night":
+			return 1.0
+		"dawn":
+			return 1.0 - p[1]
+	return 0.0
 
 
+## A person from the crowd data, standing at their start, with their day routine.
+func _add_walker(d: Dictionary) -> void:
+	var at := _point(d["start"])
+	var tint := Color(str(d.get("tint", "#ffffff")))
+	var who := _person(registry, str(d.get("sprite", "")), at, tint)
+	who.scale = Vector2.ONE * float(d.get("scale", 1.0))
+	var steps: Array = d["routine"]["day"]
+	var w := {"id": str(d["id"]), "who": who, "speed": float(d.get("speed", 50.0)), "steps": steps, "i": 0,
+		"wait": 0.0, "to": null}
+	# Start part way through the first wait, so people do not all set off together.
+	if str(steps[0][0]) in ["wait", "work"]:
+		w["wait"] = float(steps[0][1]) * rng.randf()
+		w["i"] = 1 % steps.size()
+	walkers.append(w)
+
+
+## A section point, or one point of a named place at random.
+func _point(where) -> Vector2:
+	if where is Array:
+		return Vector2(where[0], where[1])
+	var list: Array = crowd.get("places", {}).get(str(where), [])
+	if list.is_empty():
+		return Vector2.ZERO
+	var p: Array = list[rng.randi_range(0, list.size() - 1)]
+	return Vector2(p[0], p[1])
+
+
+## One person's routine: go walks straight there (sliding along edges), wait and work stand
+## still, look turns. The list loops.
 func _round(w: Dictionary, delta: float) -> void:
 	var who: PlayerController = w["who"]
-	var stops: Array = w["stops"]
 	if w["wait"] > 0.0:
 		w["wait"] -= delta
 		who.step(Vector2.ZERO, delta)
 		return
-	if float(w["speed"]) <= 0.0:
-		w["wait"] = 999.0
-		return
-	var stop: Array = stops[w["next"]]
-	var to := Vector2(stop[0], stop[1])
-	if who.position.distance_to(to) < 2.0:
-		w["wait"] = float(stop[2])
-		w["next"] = (int(w["next"]) + 1) % stops.size()
-		return
-	who.walk_speed = w["speed"]
-	_walk(who, (to - who.position).normalized(), delta)
+	var steps: Array = w["steps"]
+	var op: Array = steps[w["i"]]
+	match str(op[0]):
+		"go":
+			if w["to"] == null:
+				w["to"] = _point(op[1])
+			var to: Vector2 = w["to"]
+			if who.position.distance_to(to) < 2.0 or float(w["speed"]) <= 0.0:
+				w["to"] = null
+				_next(w)
+				return
+			who.walk_speed = w["speed"]
+			_walk(who, (to - who.position).normalized(), delta)
+			return
+		"wait", "work":
+			w["wait"] = float(op[1]) * rng.randf_range(VARY.x, VARY.y)
+		"look":
+			if PlayerController.DIR_VECTORS.has(str(op[1])):
+				who.facing = str(op[1])
+				who._apply_frame()
+	who.step(Vector2.ZERO, delta)
+	_next(w)
+
+
+func _next(w: Dictionary) -> void:
+	w["i"] = (int(w["i"]) + 1) % (w["steps"] as Array).size()
 
 
 ## Moves `who` and keeps the feet on open ground: inside the outline, out of pots and posts, and
