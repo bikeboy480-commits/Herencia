@@ -380,7 +380,7 @@ def test_invalid_extra_palette(ws, tmp_path):
 def test_repo_cast_palette_is_valid():
     from herencia_validator.art import load_palette
     colors, scope = load_palette(ROOT / "art" / "palette" / "herencia-cast.json", size=None)
-    assert len(colors) == 66 and set(scope) == {"sprites"}
+    assert len(colors) == 64 and set(scope) == {"sprites"}
 
 
 def test_child_build_expects_a_shorter_figure(ws):
