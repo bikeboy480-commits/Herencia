@@ -389,3 +389,10 @@ def test_child_build_expects_a_shorter_figure(ws):
     ws.edit(SPR, lambda d: sprite(d).update(build="child"))
     issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
     assert issues and issues[0].args["hi"] == 39
+
+
+def test_short_build_accepts_a_squat_adult(ws):
+    # A short build allows 32 to 40 px: the adult-height fixture is above that range.
+    ws.edit(SPR, lambda d: sprite(d).update(build="short"))
+    issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
+    assert issues and issues[0].args["lo"] == 32 and issues[0].args["hi"] == 40

@@ -38,7 +38,7 @@ Camera: `game/scripts/camera/pixel_camera_2d.gd` (`PixelCamera2D`).
 | Anchor | `[24, 60]`, a pixel edge inside the cell. Column 24 is the boundary between pixel columns 23 and 24; row 60 is the boundary below pixel row 59. |
 | Feet baseline | Pixel row 59 is the lowest opaque row of every idle frame. |
 | Foot margin | Rows 60 to 63 stay empty in idle frames. Walk frames may use them for a stepping foot drawn lower in three-quarter view. |
-| Visible height | 40 to 48 px measured on the idle down frame, so the head starts between rows 12 and 20. Rows above are headroom for hair, hats and props. Checked as a warning. A sprite with `"build": "child"` expects 28 to 39 px (D-056). |
+| Visible height | 40 to 48 px measured on the idle down frame, so the head starts between rows 12 and 20. Rows above are headroom for hair, hats and props. Checked as a warning. A sprite with `"build": "child"` expects 28 to 39 px (D-056); `"build": "short"` (a short or squat adult) expects 32 to 40 px. |
 | Horizontal | Center the body on column 24. Not checked, because poses are asymmetric. |
 
 In Godot: `Sprite2D.centered = false`, `offset = (-24, -60)`. The node position is the feet contact point, the y-sort key and the camera target.
