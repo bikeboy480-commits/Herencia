@@ -41,7 +41,8 @@
      "char": "h",
      "terrain": "drop",
      "surface": "path",
-     "solid": true
+     "solid": true,
+     "drop": "down"
     },
     {
      "char": ".",
@@ -91,7 +92,12 @@
     {
      "char": "t",
      "terrain": "tall_grass",
-     "surface": "grass"
+     "surface": "grass",
+     "speed": 0.8,
+     "cover": {
+      "color": "#466d43",
+      "height": 13
+     }
     }
    ],
    "terrain": [

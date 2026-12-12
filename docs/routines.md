@@ -23,7 +23,7 @@ Who lives where and what they do all day, as content (D-057, T-34). Format and a
 | Scene | Runs | Notes |
 |---|---|---|
 | Grey-box village (`game/scenes/greybox/living_area.gd`, `clock_id`) | Every step and creature kind | Paths on the tile grid; people yield to the player; state carried across map visits |
-| Painted square (`game/scenes/painted_square/square_screen.gd`) | `go`, `wait`, `work`, `look` | People walk straight between section points and slide along edges, so the validator warns about straight walks across blocked ground (`W_ROUTINE_PATH`). Darkness follows the clock's `dusk`, `night` and `dawn` |
+| Painted square (`game/scenes/painted_square/square_screen.gd`) | `go`, `wait`, `work`, `look`, `say`, `enter` | People walk straight between section points and slide along edges, so the validator warns about straight walks across blocked ground (`W_ROUTINE_PATH`). Darkness follows the clock's `dusk`, `night` and `dawn` |
 
 `ContentRegistry.crowd_for(map_or_section_id)` returns the crowd; `registry.clocks` holds the clocks.
 
@@ -36,8 +36,11 @@ Who lives where and what they do all day, as content (D-057, T-34). Format and a
 
 `python tools/routines_picture.py <out.png>` draws a section crowd's routes over its paintings, for review.
 
+## Ground and walking behind things (D-059)
+
+Map legend entries carry the ground rules: `speed` (slows the player), `cover` (ground over the feet), `drop: "down"` (hop down a ledge by pushing against it). Tall props fade while the player is behind them; the heights, the fade and the hop delay are tuning (`living`).
+
 ## Next
 
-- Painted sections: `say`, `enter` and talkable people (needs doors and dialogue on the square).
+- Talkable people on painted sections (needs the painted square to run conversations).
 - Pathfinding on painted ground instead of straight walks, if routes get long.
-- Ground that slows or drops, see-through props and lamps as data (rest of T-34).

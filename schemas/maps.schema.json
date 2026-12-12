@@ -79,6 +79,39 @@
                     "path"
                   ],
                   "description": "Footstep sound surface. Default: path for ',' and grass otherwise."
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 1.5,
+                  "description": "Walking speed on this ground, a share of normal speed (D-059). Walkable ground only."
+                },
+                "cover": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "height"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Ground drawn over the feet of anyone standing in it, such as tall grass (D-059). Walkable ground only.",
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-f]{6}$"
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 32,
+                      "description": "Pixels of the feet it hides."
+                    }
+                  }
+                },
+                "drop": {
+                  "enum": [
+                    "down"
+                  ],
+                  "description": "A ledge the player hops down by pushing against it; it never lets anyone back up (D-059). Must be solid."
                 }
               }
             }

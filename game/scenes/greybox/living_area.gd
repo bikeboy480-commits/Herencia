@@ -1,6 +1,7 @@
 ## Grey-box living area (docs/village-greybox.md): a map where people and animals follow
 ## routines, the day turns to dusk and night and back, lamps come on by schedule, tall things
-## turn see-through when you walk behind them, and ground can slow you or be hopped down.
+## turn see-through when you walk behind them, and ground can slow you or be hopped down
+## (map legend `speed`, `cover`, `drop`, D-059).
 ## Extends the testing scene, so talking, menus, touch and saves are the real ones.
 ##
 ## Routines are content (docs/routines.md, D-057): the clock named by `clock_id` and the crowd
@@ -10,12 +11,6 @@ extends "res://scenes/testing_village/movement_test.gd"
 
 const FONT := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const HEAR_PX := 190.0
-const SEE_THROUGH := 0.35
-## How fast the player moves on ground that slows them (share of walking speed).
-const TERRAIN_SPEED := {"t": 0.8}
-## Ground that covers the feet.
-const COVER := {"t": [Color("#466d43"), 13]}
-const HOP_AFTER_S := 0.12
 ## Sky tint over the day: [hour, color]. Overcast day, long blue dusk, blue night, dawn.
 const SKY := [[0.0, Color("#f4efe6")], [0.5, Color("#f4efe6")], [0.62, Color("#c9b8c8")],
 	[0.72, Color("#7f86b8")], [0.94, Color("#6c74a8")], [1.0, Color("#f4efe6")]]
@@ -53,10 +48,13 @@ var _base_speed := 120.0
 var _hop := {}  # {from, to, t, dur, height} while the player is in the air
 var _push_s := 0.0
 var _covers: Dictionary = {}  # character -> ColorRect over its feet
+## See-through props and hop timing (tuning `living`, D-059).
+var living := {}
 
 
 func _init() -> void:
 	rng.randomize()
+	living = Tuning.load_section("living")
 
 
 ## Reads the clock from content, once the registry is loaded.
@@ -487,7 +485,7 @@ func _find_tall() -> void:
 			continue
 		var size := spr.texture.get_size()
 		var over := n is Sprite2D
-		if size.y < (64.0 if over else 96.0):
+		if size.y < float(living["see_through_overhead_px"] if over else living["see_through_prop_px"]):
 			continue
 		_tall.append({"node": spr, "rect": Rect2(n.position + spr.offset, size), "base": INF if over else n.position.y})
 
@@ -496,7 +494,8 @@ func _tick_tall(delta: float) -> void:
 	var body := Rect2(player.position + Vector2(-9, -42), Vector2(18, 40))
 	for t in _tall:
 		var hidden: bool = player.position.y < t["base"] and t["rect"].intersects(body)
-		t["node"].modulate.a = move_toward(t["node"].modulate.a, SEE_THROUGH if hidden else 1.0, delta * 4.0)
+		t["node"].modulate.a = move_toward(t["node"].modulate.a, float(living["see_through_alpha"]) if hidden else 1.0,
+			delta * 4.0)
 
 
 # --- Crossing the land ------------------------------------------------------------------------
@@ -508,7 +507,7 @@ func move_over_terrain(input: Vector2, delta: float) -> void:
 		_tick_hop(delta)
 		return
 	var c := builder.cell_of(player.position)
-	player.walk_speed = _base_speed * float(TERRAIN_SPEED.get(builder.char_at(c), 1.0))
+	player.walk_speed = _base_speed * builder.speed_at(c)
 	if input.length() < 0.3 or not player.controllable or staging or menu.visible:
 		_push_s = 0.0
 		return
@@ -518,7 +517,7 @@ func move_over_terrain(input: Vector2, delta: float) -> void:
 		_push_s = 0.0
 		return
 	_push_s += delta
-	if _push_s >= HOP_AFTER_S:
+	if _push_s >= float(living["hop_after_s"]):
 		_push_s = 0.0
 		start_hop(to)
 
@@ -528,9 +527,9 @@ func move_over_terrain(input: Vector2, delta: float) -> void:
 func hop_target(c: Vector2i, dir: Vector2i) -> Vector2i:
 	var next := c + dir
 	var to := c
-	if builder.char_at(next) == "h" and dir == Vector2i.DOWN:
+	if builder.drop_at(next) == "down" and dir == Vector2i.DOWN:
 		to = next
-		while builder.char_at(to) == "h":
+		while builder.drop_at(to) == "down":
 			to += dir
 	return c if to == c or is_blocked(to) else to
 
@@ -562,7 +561,7 @@ func _tick_hop(delta: float) -> void:
 ## Grass drawn over the feet of anyone standing in it.
 func _tick_covers() -> void:
 	for who in [player] + actors:
-		var spec: Array = COVER.get(builder.char_at(builder.cell_of(who.position)), [])
+		var spec: Dictionary = builder.cover_at(builder.cell_of(who.position))
 		var on: bool = not spec.is_empty() and who.visible and (who != player or _hop.is_empty())
 		if not on:
 			if _covers.has(who):
@@ -574,9 +573,9 @@ func _tick_covers() -> void:
 			who.add_child(r)
 			_covers[who] = r
 		var cover: ColorRect = _covers[who]
-		var h := minf(float(spec[1]), 6.0) if who is CreatureActor else float(spec[1])
+		var h := minf(float(spec["height"]), 6.0) if who is CreatureActor else float(spec["height"])
 		cover.visible = true
-		cover.color = spec[0]
+		cover.color = Color(str(spec["color"]))
 		cover.size = Vector2(14 if who is CreatureActor else 24, h)
 		cover.position = Vector2(-cover.size.x / 2.0, 1.0 - h)
 

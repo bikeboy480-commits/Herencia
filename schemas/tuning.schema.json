@@ -92,6 +92,17 @@
         "max_talkable_per_screen": { "description": "Talkable people who can be on one screen at once (start or any place they walk to).", "type": "integer", "minimum": 0, "maximum": 50 },
         "max_people_per_screen": { "description": "People who start on one screen; more is reported as crowding.", "type": "integer", "minimum": 1, "maximum": 200 }
       }
+    },
+    "living": {
+      "description": "Living areas (D-059): walking behind tall things and hopping down drops.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "see_through_alpha": { "description": "How solid a tall prop stays while the player is behind it.", "type": "number", "minimum": 0, "maximum": 1 },
+        "see_through_prop_px": { "description": "Props at least this tall fade.", "type": "integer", "minimum": 1, "maximum": 1024 },
+        "see_through_overhead_px": { "description": "Overhead pieces at least this tall fade.", "type": "integer", "minimum": 1, "maximum": 1024 },
+        "hop_after_s": { "description": "Seconds of pushing against a drop before the player hops down.", "type": "number", "minimum": 0, "maximum": 2 }
+      }
     }
   }
 }
