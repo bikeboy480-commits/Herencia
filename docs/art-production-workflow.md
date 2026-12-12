@@ -25,7 +25,7 @@ Props that never move or get picked up are painted into the screen and are not s
 ## Standards
 
 - The frame, anchor, sheet layout, timing and file rules in [art-asset-contract.md](art-asset-contract.md) stay as they are.
-- **Palette (Matt, 2026-12-11):** one **character palette** for the whole game, made from the same ramps as the area palettes, so the cast looks the same everywhere and still sits right in every area. Each area's lighting tints characters in the game, not in the art. Made and approved 2026-12-11: `art/palette/herencia-cast.json`, 62 colours in 20 ramps, 40 of them shared with the village palette (D-056).
+- **Palette (Matt, 2026-12-11):** one **character palette** for the whole game, made from the same ramps as the area palettes, so the cast looks the same everywhere and still sits right in every area. Each area's lighting tints characters in the game, not in the art. Made and approved 2026-12-11: `art/palette/herencia-cast.json`, 62 colours in 20 ramps, 40 of them shared with the village palette (D-056). 2026-12-12: + Leaf green ramp (4 colours from the village palette) for leafy creatures and props worn by characters, now 66 colours in 21 ramps, 44 shared.
 - **Animation list per kind:** characters walk in 4 directions, with idle and talk as optional rows. Background people walk and idle. Creatures each get a list in their brief.
 - **Variants:** background people are made from 3 to 4 base bodies per area. A variant changes the outfit, hair or colours, never the body, so the crowd looks varied without new walks.
 
