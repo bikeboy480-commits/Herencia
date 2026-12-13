@@ -9,7 +9,8 @@ from .semantic import Validator
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PALETTE = REPO_ROOT / "art" / "palette" / "herencia-48.json"
-DEFAULT_EXTRA = [REPO_ROOT / "art" / "palette" / "herencia-cast.json"]
+DEFAULT_EXTRA = [REPO_ROOT / "art" / "palette" / "herencia-cast.json",
+                 REPO_ROOT / "art" / "palette" / "herencia-village.json"]
 
 
 def main(argv=None) -> int:
@@ -21,7 +22,7 @@ def main(argv=None) -> int:
     ap.add_argument("--palette", type=Path, default=DEFAULT_PALETTE,
                     help="master palette JSON (default: art/palette/herencia-48.json; skipped if absent)")
     ap.add_argument("--extra-palette", type=Path, action="append", dest="extra_palettes",
-                    help="added palette JSON, repeatable (default: art/palette/herencia-cast.json)")
+                    help="added palette JSON, repeatable (default: art/palette/herencia-cast.json and herencia-village.json)")
     ap.add_argument("--format", choices=("text", "json"), default="text")
     ap.add_argument("--output", type=Path, help="write the report to a file instead of stdout")
     ap.add_argument("--strict", action="store_true", help="treat warnings as failures")
