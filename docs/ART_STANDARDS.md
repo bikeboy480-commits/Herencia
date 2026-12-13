@@ -53,6 +53,14 @@ Scripts: herencia-content `art-src/` alongside each area's screens (village squa
 
 Each area writes its recipe (village: square-recipe.md): the shared kit that makes it one place (height band, wall finish, base band, trim, roof types, window bars, palette) and the parts that vary per building (colour, roof, top edge, door, windows, one or two extras). No two neighbours share a combination. Clutter (plants, wires, stains, cracks) follows the recipe so no stretch of wall or ground is dead.
 
+**No cookie-cutter rows** (Matt, 2026-12-13). The camera shows south faces, so buildings cannot all turn to their street; variety comes from the massing instead. Along any row of four or more buildings:
+- Fronts are staggered: at least one building in four sets back behind a patio wall with a gate, a portal or a porch. No more than three neighbours share the same wall base line.
+- Heights mix: at least one building differs in height (a second storey, a rooftop cuarto or a water tank on an azotea). A second storey only goes where its roof hides ground behind it, never a door or sidewalk the player uses.
+- Roof directions mix: at least one gable end (ridge running front to back, gable triangle facing the camera) per row.
+- Corner buildings answer the corner (chamfered corner door, a wing or a portal along the side street).
+- Rows break: an alley, a garden wall or a yard at least every five buildings.
+These are checked on the plan at gate 1, before anything is generated.
+
 **Buildings are built to the kit sizes, in pixels, including frames** (added 2026-12-13 after three square houses came out at the wrong scale):
 
 | Part | Size | Tolerance |
@@ -104,7 +112,7 @@ In data, props are placed in section space in the painted file's `props` list wi
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.
-6. Detail parity: each row of buildings viewed side by side at 3x; no wall flatter than its neighbours (`W_BUILDING_DETAIL` clean); doors and windows drawn at the same level of detail along the row.
+6. Detail parity: each row of buildings viewed side by side at 3x; no wall flatter than its neighbours (`W_BUILDING_DETAIL` clean); doors and windows drawn at the same level of detail along the row. Rows are not cookie cutter (section 4): staggered fronts, mixed heights, a gable end, a break at least every five buildings.
 7. Prop ledger: every prop has owner, purpose and anchor, and stands where it would in real life. Carts and stands have a vendor. Nothing floats.
 8. No people on roofs, canopies or walls; no people hidden behind canopies. No wire or string painted into a wall; every wire ends at a pole, lamp or wall bracket.
 9. No painted text, no plot text in names or files.
