@@ -80,6 +80,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_PROP_LEDGER / E_PROP_SECTION / E_PROP_BOUNDS | Placed prop: owner left as none; section has no painted screens; part of the prop falls outside the section's screens (docs/ART_STANDARDS.md 5) |
 | E_PROP_CLIPPED / E_PROP_SCALE / E_PROP_ALPHA / E_PROP_PALETTE | Prop art touches its canvas edge (cut off); trimmed size more than the tolerance off `art/scale/size-table.json`; partial alpha or empty image; colours outside the section palette |
 | E_BUILDING_SCALE / E_BUILDING_EDGE / E_BUILDING_BOUNDS / E_BUILDING_ROOF | Building ledger (docs/ART_STANDARDS.md 4): door, window or wall face off the size table by more than its tolerance; the painting shows an edge on under 35% of a door or window rect's outline (not measured from the painting); rect outside the screen or its wall face; roof bottom more than 4 px from the wall top or roof sides more than 8 px past the wall sides |
+| E_PROP_DENSITY / E_SPRITE_DENSITY | Prop art or a sprite sheet drawn in 2x2 (or larger) blocks: it was scaled up (mixels). Art is drawn at 1x (T-38) |
+| E_PERSON_ON_BUILDING | A person in a section crowd starts, stops or walks onto a building's wall face or roof (screen `buildings` ledger), even where the walk outline is wrong (T-37) |
 | E_PROP_FLOATING | Ground prop whose base is more than 12 px from the walk outline, or a roof prop standing on walkable ground |
 | E_ROUTINE_STEP / E_ROUTINE_PLACE / E_ROUTINE_PHASE / E_ROUTINE_CLOCK | Routine step with the wrong arguments; unknown place; routine for a part of the day its clock does not have; clock phases out of order (D-057) |
 | E_ROUTINE_BOUNDS / E_ROUTINE_BLOCKED / E_ROUTINE_UNREACHABLE | Routine point outside the map or section, not on open ground (a person may stand on a solid painted spot), or not reachable from the person's start (D-057) |
@@ -92,6 +94,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_SEAM_PIXELS / W_SEAM_LAYER | Overhead layers of two screens differ where they overlap, or only one screen has one (both draw there, so wires double) |
 | W_BUILDING_ROOF | Tile roof whose tiles repeat outside 9 to 16 px across, or with no repeat at all (mark flat roofs `roof_kind: flat`) |
 | W_BUILDING_DETAIL / W_BUILDING_LEDGER | A wall face with under 70% of its section's median detail (flatter than its neighbours); a screen of a section at status data or approved with no building ledger |
+| W_PAINTED_DENSITY / W_BUILDING_DENSITY | A box of a painting (image, overhead or cutout layer), or a ledger wall face, drawn in 2x2 (or larger) blocks: a scaled part pasted in (T-38) |
+| W_PERSON_HIDDEN | A person stops (start, or a `go` followed by `wait`, `work`, `look` or `say`) where a ground prop drawn in front of them covers 60% or more of their body (T-37) |
 | W_PROP_KIND | Prop `kind` is not in the size table |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
@@ -146,3 +150,14 @@ Cases in `match_tests/*.json` run against exact matching after normalization, wi
 - Deterministic encounter outcome tests (needs the EncounterRunner).
 - Multiple valid paths to an objective (needs condition analysis).
 - Encounter outcome coverage against tuning thresholds (needs the tuning config format).
+
+## Art pipeline tools (T-37 to T-39)
+
+These run on art before it is in data (previews, gate ledgers) and on the art catalog, which lives outside the packs. Same codes as the validator where they overlap.
+
+| Tool | Checks |
+|---|---|
+| `tools/art/people_check.py` | People placed in a preview or ledger, or a section crowd: `E_PERSON_OFF_WALK`, `E_PERSON_ON_BUILDING`, `W_PERSON_HIDDEN`; `--out` overlay at 2x |
+| `tools/art/density_check.py` | Mixels in any PNG: whole image for props and sprites, boxes for paintings; `--out` overlay |
+| `tools/art/catalog_check.py` | Art catalog files: `E_CATALOG_SCHEMA`, `E_CATALOG_DUPLICATE`, `E_CATALOG_PROVENANCE` / `W_CATALOG_PROVENANCE`, `W_CATALOG_BUDGET`, `W_CATALOG_LEGACY`, `W_CATALOG_SOURCE`; `--spend` per section ([art-catalog.md](art-catalog.md)) |
+

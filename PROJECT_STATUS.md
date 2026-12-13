@@ -101,6 +101,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-34 | Routines (D-057) and ground rules (D-059) as content with validator checks; grey-box village and painted square read them from data. Left for later: talkable people on painted sections | Done | Engine PR 73 merged; ground rules PR (this thread) | None |
 | T-35 | Sign text on painted screens (D-058): schema, validator fit checks, rendering on blank painted signs, reading up close with English; contract and measured faces for Curriculum's wording register (content PR 60) | Done | Engine PR 72 merged 2026-12-13 | None |
 | T-36 | Art standards (D-060): docs/ART_STANDARDS.md, one material per surface, screens cut from one section canvas, prop ledger fields in painted data, size table JSON, validator seam and prop checks, seam_check tool | P1 | Done: engine PR 76 merged 2026-12-13 | None |
+| T-37 to T-39 | Section art pipeline checks (D-061 section 8): people on walkable ground, pixel density (mixels), art catalog provenance and spend per section | P1 | Done: engine PR (this thread). herencia-content catalog entries still lack tool and gate (warnings) until they are back-filled | None |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -133,6 +134,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+- 2026-12-13: Art pipeline checks T-37 to T-39: people on walkable ground, mixel check, art catalog schema with provenance and a per-section spend report. Run on the square: 4 crowd stops hidden behind laurels and the kiosk (moved), no mixels, catalog 646 generations recorded across 102 entries, none tagged by section.
 - 2026-12-13: Whole painted square in the game (9 screens cut from one canvas, 77 placed props, 25 villagers; tools/art/build_square.py). Pixel 9: 60 fps, low 60 (village app 0.5.1). Phone frame rate for a busy painted area is proven.
 - 2026-12-13: Art standards written after the square seams (D-060, T-36): materials, seams, prop ledger, PixelLab rules, review checklist; validator seam and prop checks. Next free D-061, T-37.
 
