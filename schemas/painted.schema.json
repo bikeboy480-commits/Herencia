@@ -326,6 +326,45 @@
           },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
+          },
+          "buildings": {
+            "type": "array",
+            "description": "Building ledger (docs/ART_STANDARDS.md section 4): every wall face on the screen with its doors and windows, measured from the painting in screen pixels, including frames. Checked against art/scale/size-table.json.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "wall"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "wall": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect",
+                  "description": "Wall face from under the eave to the wall base (no roof)."
+                },
+                "storeys": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3,
+                  "default": 1
+                },
+                "doors": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/pixel_rect"
+                  }
+                },
+                "windows": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/pixel_rect"
+                  }
+                }
+              }
+            }
           }
         }
       }

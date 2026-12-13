@@ -48,7 +48,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-15 | Merge Batch 05: content 43, 58 and engine 65, 67 | Done | Merged 2026-12-11 | None |
 | M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | Done | Passed 2026-12-11 on the Pixel 9: all checks | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
-| M-18 | Approve the art standards (D-060): docs/ART_STANDARDS.md in engine PR (this): one material per surface, screens cut from one canvas, prop owner/purpose/anchor, size table, review checklist | P1 | Yes or changes | None |
+| M-18 | Approve the art standards (D-060): docs/ART_STANDARDS.md in engine PR (this): one material per surface, screens cut from one canvas, prop owner/purpose/anchor, building kit sizes and ledger, size table, review checklist | P1 | Approved in words 2026-12-13; merge PR 76 | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 

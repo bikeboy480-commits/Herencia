@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from . import buildings as bld
 from . import signs as sign_text
 from .model import Id, Local, pointer
 
@@ -122,7 +123,7 @@ class PaintedChecker:
             for rel, rp in self._layers(s, p):
                 v.asset(rel, ctx, rp)
             seen = set()
-            for group in ("spawns", "spots", "exits", "signs"):
+            for group in ("spawns", "spots", "exits", "signs", "buildings"):
                 for j, it in enumerate(s.get(group, [])):
                     if it["id"] in seen:
                         v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/{group}/{j}/id", "{loc} is defined twice in this screen",
@@ -180,6 +181,8 @@ class PaintedChecker:
         for items in by_section.values():
             self._check_seams(items)
         self._check_props(by_section)
+        for items in by_section.values():
+            self._check_buildings(items)
 
     # ------------------------------------------------------------------ seams (docs/ART_STANDARDS.md section 3)
     def _check_seams(self, items):
@@ -300,6 +303,38 @@ class PaintedChecker:
                           "props stand on paving against their anchor", r=PROP_REACH)
             elif pr["anchor"] == "roof" and self._near_ground(items, ax, ay, 0):
                 v.err("E_PROP_FLOATING", ctx, p + "/anchor", "roof prop stands on walkable ground")
+
+    # ------------------------------------------------------------------ building ledger (docs/ART_STANDARDS.md section 4)
+    def _check_buildings(self, items):
+        v = self.v
+        table = self.size_table()
+        faces = []   # (rgb, building) across the section, for the detail comparison
+        where = []
+        for s, ctx, p in items:
+            ledger = s.get("buildings")
+            if ledger is None:
+                sec = self._def(s["section"], "section") or {}
+                if sec.get("status") in DONE:
+                    v.warn("W_BUILDING_LEDGER", ctx, p, "screen has no building ledger; doors, windows and storeys "
+                           "are not scale checked")
+                continue
+            img = v.art.image(ctx.pack, s["image"])
+            if img is None or img.size != tuple(s["size"]):
+                continue  # reported by the screen checks
+            rgb = np.asarray(img)[..., :3]
+            for j, b in enumerate(ledger):
+                bp = f"{p}/buildings/{j}"
+                ok = True
+                for code, suffix, template, args in bld.check_building(rgb, b, table):
+                    v.err(code, ctx, bp + suffix, template, **args)
+                    ok = ok and code != "E_BUILDING_BOUNDS"
+                if ok:
+                    faces.append((rgb, b))
+                    where.append((ctx, bp))
+        for i, score, med in bld.detail_outliers(faces):
+            ctx, bp = where[i]
+            v.warn("W_BUILDING_DETAIL", ctx, bp + "/wall", "wall detail {pct}% of the section median ({lim}% floor): "
+                   "flatter than its neighbours", pct=round(100 * score / med), lim=round(bld.DETAIL_SHARE * 100))
 
     def _near_ground(self, items, x, y, r):
         for s, _, _ in items:

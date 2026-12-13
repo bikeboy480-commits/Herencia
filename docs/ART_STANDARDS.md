@@ -6,7 +6,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 
 | Topic | Detail |
 |---|---|
-| Scale, size table, prop library | [painted/scale-and-props.md](painted/scale-and-props.md), machine copy `art/scale/size-table.json` |
+| Scale, size table, prop library | [painted/scale-and-props.md](painted/scale-and-props.md), machine copy `art/scale/size-table.json` (props, doors, windows, storey) |
 | Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
@@ -45,9 +45,24 @@ Scripts: herencia-content `art-src/` alongside each area's screens (village squa
 4. At the outer edge of a section, the world carries on: rooftops, street and sidewalk run off the edge. Nothing readable (door, window, sign, prop) is cut by it.
 5. Anything that could cross a seam (tree, stall, kiosk, cart, lamp) is a prop, never painted into a screen.
 
-## 4. Area kit
+## 4. Area kit and buildings
 
 Each area writes its recipe (village: square-recipe.md): the shared kit that makes it one place (height band, wall finish, base band, trim, roof types, window bars, palette) and the parts that vary per building (colour, roof, top edge, door, windows, one or two extras). No two neighbours share a combination. Clutter (plants, wires, stains, cracks) follows the recipe so no stretch of wall or ground is dead.
+
+**Buildings are built to the kit sizes, in pixels, including frames** (added 2026-12-13 after three square houses came out at the wrong scale):
+
+| Part | Size | Tolerance |
+|---|---|---|
+| Door, single | 30x56 | 10% |
+| Door, double or carriage | 52x56 | 10% |
+| Window | 30x30 | 15% (arches, shutters, bars inside it) |
+| Storey (wall face from under the eave to the wall base) | 80 per storey | 15% |
+| Guardapolvo band | 12 to 16 | |
+| Stair step | 8 | every step in the game |
+
+- A facade is generated at its exact wall rect with these sizes in the prompt, as one piece per building, with the neighbour facade as the style reference, so neighbours share one detail level.
+- **Building ledger.** Every screen lists its buildings in the painted data (`buildings`: wall rect, storeys, door rects, window rects), measured from the painting. `python tools/art/scale_check.py screen.png ledger.json --out overlay.png` checks a preview; the validator checks the data the same way: `E_BUILDING_SCALE` (off the table), `E_BUILDING_EDGE` (the painting has no edge where the ledger says, so the numbers were not measured), `W_BUILDING_DETAIL` (a wall with under 70% of the section's median detail: flatter than its neighbours), `W_BUILDING_LEDGER` (a screen at status data or approved with no ledger). `--find x y w h` proposes the openings on a wall face as a starting ledger.
+- A building is reviewed next to its neighbours at 3x, never alone: same door height, same window height, same wall texture density along a row.
 
 ## 5. Props and people
 
@@ -83,11 +98,12 @@ In data, props are placed in section space in the painted file's `props` list wi
 2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Look at every join at 3x.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
-5. Scale check: doors, steps and people against the size table; props within 10%.
-6. Prop ledger: every prop has owner, purpose and anchor, and stands where it would in real life. Carts and stands have a vendor. Nothing floats.
-7. No people on roofs, canopies or walls; no people hidden behind canopies.
-8. No painted text, no plot text in names or files.
-9. Once in data: `python tools/validate.py` is clean (E_SEAM_PIXELS, E_PROP_*, E_PAINTED_*, E_JOIN_*).
+5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.
+6. Detail parity: each row of buildings viewed side by side at 3x; no wall flatter than its neighbours (`W_BUILDING_DETAIL` clean); doors and windows drawn at the same level of detail along the row.
+7. Prop ledger: every prop has owner, purpose and anchor, and stands where it would in real life. Carts and stands have a vendor. Nothing floats.
+8. No people on roofs, canopies or walls; no people hidden behind canopies.
+9. No painted text, no plot text in names or files.
+10. Once in data: `python tools/validate.py` is clean (E_SEAM_*, E_BUILDING_*, E_PROP_*, E_PAINTED_*, E_JOIN_*).
 
 ## 8. Changing these rules
 

@@ -1,6 +1,8 @@
 """World plan and painted screen checks (docs/world-planning-workflow.md)."""
 import json
 
+import numpy as np
+
 import pytest
 from PIL import Image
 
@@ -330,3 +332,103 @@ def test_prop_duplicate_id(pws):
     _prop_png(pws)
     _with_prop(pws)
     assert "E_LOCAL_DUPLICATE" in _with_prop(pws)
+
+
+# ---------------------------------------------------------------- building ledger (docs/ART_STANDARDS.md section 4)
+BLD = ("E_BUILDING", "W_BUILDING", "E_SCHEMA")
+WALL = (10, 0, 70, 40)          # a one-storey face would be 80 tall; tests use a 40 px screen, see storeys below
+
+
+def _facade(ws, rel="assets/painted/p1_ground.png", doors=((40, 10, 15, 28),), windows=((16, 6, 15, 15),), noisy=True):
+    """Paint a wall face with framed dark openings on the screen's ground painting."""
+    path = ws.root / "tst_core" / rel
+    img = Image.open(path).convert("RGBA")
+    px = img.load()
+    rng = np.random.default_rng(0)
+    x, y, w, h = WALL
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            px[xx, yy] = (0xc0, 0xa0, 0x80, 255) if not noisy or rng.random() < 0.6 else (0xb8, 0x98, 0x78, 255)
+    for rx, ry, rw, rh in doors + windows:
+        for yy in range(ry, ry + rh):
+            for xx in range(rx, rx + rw):
+                frame = xx in (rx, rx + rw - 1) or yy == ry
+                px[xx, yy] = (0xf0, 0xf0, 0xf0, 255) if frame else (0x20, 0x20, 0x30, 255)
+    img.save(path)
+
+
+def _ledger(ws, **over):
+    b = {"id": "casa", "wall": dict(zip("xywh", WALL)), "storeys": 1,
+         "doors": [{"x": 40, "y": 10, "w": 15, "h": 28}], "windows": [{"x": 16, "y": 6, "w": 15, "h": 15}]}
+    b.update(over)
+    ws.edit(PAINTED, lambda d: d["screens"][0].update(buildings=[b]))
+    return _issues(ws, BLD)
+
+
+def _half_table(monkeypatch):
+    """Half-size table so the 96x64 test screens can hold a storey."""
+    from herencia_validator import painted as mod
+    monkeypatch.setattr(mod.PaintedChecker, "size_table", lambda self: {
+        "tolerance": 0.10,
+        "kinds": {"storey": {"h": 40, "tolerance": 0.15}, "door_single": {"w": 15, "h": 28},
+                  "door_double": {"w": 26, "h": 28}, "window": {"w": 15, "h": 15, "tolerance": 0.15}}})
+
+
+def test_building_ledger_clean(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws) == []
+
+
+def test_building_off_scale(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=((40, 18, 15, 20),))
+    assert _ledger(pws, doors=[{"x": 40, "y": 18, "w": 15, "h": 20}]) == ["E_BUILDING_SCALE"]
+
+
+def test_building_storeys(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws, storeys=2) == ["E_BUILDING_SCALE"]
+
+
+def test_building_rect_not_in_painting(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, windows=())
+    codes = _ledger(pws, windows=[{"x": 16, "y": 6, "w": 15, "h": 15}])
+    assert codes == ["E_BUILDING_EDGE"]
+
+
+def test_building_bounds(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws, doors=[{"x": 70, "y": 10, "w": 15, "h": 28}]) == ["E_BUILDING_BOUNDS"]
+
+
+def test_building_flat_wall_warns(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    flat_face = {"id": "flat", "wall": {"x": 0, "y": 44, "w": 96, "h": 20}}
+    detailed = {"id": "busy", "wall": {"x": 10, "y": 0, "w": 30, "h": 40}}
+
+    def fn(d):
+        d["screens"][0]["buildings"] = [{"id": "casa", "wall": dict(zip("xywh", WALL)), "doors": [], "windows": []},
+                                        detailed, {**flat_face, "storeys": 1}]
+        d["screens"][0]["buildings"][2]["wall"]["h"] = 40
+        d["screens"][0]["buildings"][2]["wall"]["y"] = 24
+    pws.edit(PAINTED, fn)
+    assert _issues(pws, BLD) == ["W_BUILDING_DETAIL"]
+
+
+def test_missing_ledger_warns_once_section_has_data(pws):
+    assert "W_BUILDING_LEDGER" not in _issues(pws, BLD)
+    pws.edit(PLAN, lambda d: d["sections"][0].update(status="data"))
+    assert "W_BUILDING_LEDGER" in _issues(pws, BLD)
+
+
+def test_find_openings_on_facade(pws):
+    from herencia_validator import buildings as bld
+    _facade(pws, noisy=False)
+    rgb = np.asarray(Image.open(pws.root / "tst_core" / "assets/painted/p1_ground.png").convert("RGBA"))[..., :3]
+    found = bld.find_openings(rgb, WALL)
+    assert (16, 6, 15, 15) in found and (40, 10, 15, 28) in found
