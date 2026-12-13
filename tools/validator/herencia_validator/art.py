@@ -18,6 +18,8 @@ CHARACTER_FRAME = (48, 64)
 CHARACTER_ANCHOR = (24, 60)
 CHARACTER_HEIGHT = (40, 48)
 CHILD_HEIGHT = (28, 39)
+SHORT_HEIGHT = (32, 40)
+BUILD_HEIGHT = {"child": CHILD_HEIGHT, "short": SHORT_HEIGHT}
 CHARACTER_REQUIRED = ("idle", "walk")
 DIRECTIONS = ("down", "left", "right", "up")
 TILE = 32
@@ -201,7 +203,7 @@ class ArtChecker:
                              r=r, c=c, got=bbox[3] - 1, want=ay - 1)
                     if name == "idle" and cls == "character" and where == "rows/down":
                         height = bbox[3] - bbox[1]
-                        lo, hi = CHILD_HEIGHT if s.get("build") == "child" else CHARACTER_HEIGHT
+                        lo, hi = BUILD_HEIGHT.get(s.get("build"), CHARACTER_HEIGHT)
                         if not lo <= height <= hi:
                             warn("W_SPRITE_HEIGHT", ctx, f"{ap}/{where}",
                                  "visible character height is {got} px, expected {lo} to {hi}",

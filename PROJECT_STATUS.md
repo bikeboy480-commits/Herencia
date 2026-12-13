@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-12 by Claude (technical director).
+Last updated: 2026-12-13 by Claude (technical director).
 
 Shared coordination file for Matt, ChatGPT and Claude. Spoiler-safe: IDs, counts and file paths only, no narrative content. Claude keeps it current. ChatGPT and Matt can propose edits through Matt or a pull request.
 
@@ -48,6 +48,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-15 | Merge Batch 05: content 43, 58 and engine 65, 67 | Done | Merged 2026-12-11 | None |
 | M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | Done | Passed 2026-12-11 on the Pixel 9: all checks | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
+| M-18 | Approve the art standards (D-060): docs/ART_STANDARDS.md in engine PR (this): one material per surface, screens cut from one canvas, prop owner/purpose/anchor, building kit sizes and ledger, size table, review checklist | P1 | Approved in words 2026-12-13; merge PR 76 | None |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -98,7 +99,8 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-29 | Production Batch 05 TD work (HQ issue 9 comment 7601326985): wire B13 to B16 and optional X01/X12 into wrappers/state/maps, bind approved art, then the full-route acceptance suite after all content merges; then ask Matt about a playable first-slice phone build | P1 | Integration PRs and acceptance report | Dialogue B13 to B16 PR |
 | T-33 | Main village grey-box (world production step 2): layout, routines, looping day, crowd and lane checks, required contacts, phone app with fps readout (`docs/village-greybox.md`); Windows audio test fix | Done | [Engine PR 61](https://github.com/bikeboy480-commits/Herencia/pull/61), APK 0.1.0-village. Godot 195, pytest 359. Pixel 9 fps not tested yet (M-14) | None |
 | T-34 | Routines (D-057) and ground rules (D-059) as content with validator checks; grey-box village and painted square read them from data. Left for later: talkable people on painted sections | Done | Engine PR 73 merged; ground rules PR (this thread) | None |
-| T-35 | Sign text on painted screens (D-058): schema, validator fit checks, rendering on blank painted signs, reading up close with English; contract and measured faces for Curriculum's wording register (content PR 60) | P2 | Engine PR (this) | None |
+| T-35 | Sign text on painted screens (D-058): schema, validator fit checks, rendering on blank painted signs, reading up close with English; contract and measured faces for Curriculum's wording register (content PR 60) | Done | Engine PR 72 merged 2026-12-13 | None |
+| T-36 | Art standards (D-060): docs/ART_STANDARDS.md, one material per surface, screens cut from one section canvas, prop ledger fields in painted data, size table JSON, validator seam and prop checks, seam_check tool | P1 | Engine PR (this) | Matt's approval of the rules |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -131,6 +133,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+- 2026-12-13: Art standards written after the square seams (D-060, T-36): materials, seams, prop ledger, PixelLab rules, review checklist; validator seam and prop checks. Next free D-061, T-37.
 
 - 2026-12-12: Ground rules are map data (D-059): slow ground, ground over feet and drops in the map legend, see-through and hop timing in tuning; painted `say`/`enter`. T-34 done. Next free D-060.
 

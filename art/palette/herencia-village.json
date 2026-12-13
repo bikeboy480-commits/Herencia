@@ -1,0 +1,220 @@
+{
+ "format": "herencia.palette",
+ "id": "herencia_village",
+ "colors": [
+  "#1b1725",
+  "#2b2433",
+  "#3d3445",
+  "#574a5c",
+  "#6e5f63",
+  "#8c7a72",
+  "#a8968a",
+  "#c4b29f",
+  "#ddcdb7",
+  "#f1e6d2",
+  "#5a5a62",
+  "#7a7a80",
+  "#9a9893",
+  "#bab5aa",
+  "#5e2a22",
+  "#86392b",
+  "#ad4e36",
+  "#cc6a45",
+  "#e48e62",
+  "#6b4a33",
+  "#8f6847",
+  "#b38a5e",
+  "#d4ae80",
+  "#3f2a22",
+  "#5f3f2d",
+  "#83593b",
+  "#17301f",
+  "#234a2a",
+  "#33663a",
+  "#4f8644",
+  "#79a653",
+  "#a9c46a",
+  "#e5dccb",
+  "#f7f1e3",
+  "#8a1f4f",
+  "#c4336f",
+  "#e8669a",
+  "#1f3170",
+  "#3452a8",
+  "#5f82d0",
+  "#a8741c",
+  "#e0a92f",
+  "#f4d36a",
+  "#14666a",
+  "#2a9c98",
+  "#6cccc0",
+  "#7a1e22",
+  "#b8322e",
+  "#c45a24",
+  "#ef8a3c",
+  "#2f7a55",
+  "#58ad7e",
+  "#6a4f8f",
+  "#9a7cc0",
+  "#2c5470",
+  "#4f86a0",
+  "#9cc6cf",
+  "#252a4a",
+  "#3a4170",
+  "#ffb84a",
+  "#ffd98a",
+  "#fff2c8"
+ ],
+ "applies_to": [
+  "sprites"
+ ],
+ "ramps": [
+  {
+   "role": "Shadow and ink (cool, never pure black)",
+   "colors": [
+    "#1b1725",
+    "#2b2433",
+    "#3d3445",
+    "#574a5c"
+   ]
+  },
+  {
+   "role": "Cantera stone (church, steps, trim)",
+   "colors": [
+    "#6e5f63",
+    "#8c7a72",
+    "#a8968a",
+    "#c4b29f",
+    "#ddcdb7",
+    "#f1e6d2"
+   ]
+  },
+  {
+   "role": "Cobbles and concrete",
+   "colors": [
+    "#5a5a62",
+    "#7a7a80",
+    "#9a9893",
+    "#bab5aa"
+   ]
+  },
+  {
+   "role": "Clay tile and brick",
+   "colors": [
+    "#5e2a22",
+    "#86392b",
+    "#ad4e36",
+    "#cc6a45",
+    "#e48e62"
+   ]
+  },
+  {
+   "role": "Earth and adobe",
+   "colors": [
+    "#6b4a33",
+    "#8f6847",
+    "#b38a5e",
+    "#d4ae80"
+   ]
+  },
+  {
+   "role": "Wood and iron",
+   "colors": [
+    "#3f2a22",
+    "#5f3f2d",
+    "#83593b"
+   ]
+  },
+  {
+   "role": "Foliage",
+   "colors": [
+    "#17301f",
+    "#234a2a",
+    "#33663a",
+    "#4f8644",
+    "#79a653",
+    "#a9c46a"
+   ]
+  },
+  {
+   "role": "Lime white",
+   "colors": [
+    "#e5dccb",
+    "#f7f1e3"
+   ]
+  },
+  {
+   "role": "Wall: rosa mexicano",
+   "colors": [
+    "#8a1f4f",
+    "#c4336f",
+    "#e8669a"
+   ]
+  },
+  {
+   "role": "Wall: anil blue",
+   "colors": [
+    "#1f3170",
+    "#3452a8",
+    "#5f82d0"
+   ]
+  },
+  {
+   "role": "Wall: amarillo",
+   "colors": [
+    "#a8741c",
+    "#e0a92f",
+    "#f4d36a"
+   ]
+  },
+  {
+   "role": "Wall: turquesa",
+   "colors": [
+    "#14666a",
+    "#2a9c98",
+    "#6cccc0"
+   ]
+  },
+  {
+   "role": "Wall: naranja and rojo",
+   "colors": [
+    "#7a1e22",
+    "#b8322e",
+    "#c45a24",
+    "#ef8a3c"
+   ]
+  },
+  {
+   "role": "Wall: verde and lila",
+   "colors": [
+    "#2f7a55",
+    "#58ad7e",
+    "#6a4f8f",
+    "#9a7cc0"
+   ]
+  },
+  {
+   "role": "Water and sky",
+   "colors": [
+    "#2c5470",
+    "#4f86a0",
+    "#9cc6cf"
+   ]
+  },
+  {
+   "role": "Night (shadow side only)",
+   "colors": [
+    "#252a4a",
+    "#3a4170"
+   ]
+  },
+  {
+   "role": "Lamp and window light",
+   "colors": [
+    "#ffb84a",
+    "#ffd98a",
+    "#fff2c8"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 """World plan and painted screen checks (docs/world-planning-workflow.md)."""
 import json
 
+import numpy as np
+
 import pytest
 from PIL import Image
 
@@ -215,3 +217,266 @@ def test_sandbox_and_canonical_plans_are_separate_worlds(pws):
         "play_order": ["tcn.area.village"]}))
     codes = [i.code for i in pws.run().issues]
     assert "W_PLAN_AREA_UNREACHABLE" not in codes and "W_PLAN_ORDER" not in codes
+
+
+# ---------------------------------------------------------------- seams and props (docs/ART_STANDARDS.md)
+SEAM = ("E_SEAM", "W_SEAM", "E_PROP", "W_PROP", "E_LOCAL")
+
+
+def _paint(ws, rel, fn):
+    path = ws.root / "tst_core" / rel
+    img = Image.open(path).convert("RGBA")
+    fn(img)
+    img.save(path)
+
+
+def test_seam_pixels_must_match(pws):
+    assert not [c for c in _issues(pws, SEAM)]
+    _paint(pws, "assets/painted/p2_ground.png", lambda im: im.putpixel((5, 40), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == ["E_SEAM_PIXELS"]
+
+
+def test_seam_ignores_pixels_outside_overlap(pws):
+    _paint(pws, "assets/painted/p2_ground.png", lambda im: im.putpixel((40, 40), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == []
+
+
+def test_seam_cutouts_are_free_but_overhead_is_checked(pws):
+    def fn(d):
+        d["screens"][0]["overhead"] = "assets/painted/p1_front.png"
+        d["screens"][1]["overhead"] = "assets/painted/p2_front.png"
+    pws.edit(PAINTED, fn)
+    assert _issues(pws, SEAM) == []
+    _paint(pws, "assets/painted/p1_front.png", lambda im: im.putpixel((80, 5), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == ["W_SEAM_PIXELS"]
+
+
+def _prop_png(ws, rel="assets/painted/props/bench.png", size=(62, 41), art=(58, 37), color=C3):
+    path = ws.root / "tst_core" / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+    x0, y0 = (size[0] - art[0]) // 2, (size[1] - art[1]) // 2
+    img.paste(Image.new("RGBA", art, rgb + (255,)), (x0, y0))
+    img.save(path)
+
+
+def _with_prop(ws, **over):
+    prop = {"id": "bench_1", "section": "tst.section.plaza", "image": "assets/painted/props/bench.png", "kind": "bench",
+            "at": [80, 50], "owner": "municipio", "purpose": "public seating", "anchor": "sidewalk"}
+    prop.update(over)
+    prop = {k: val for k, val in prop.items() if val is not None}
+    ws.edit(PAINTED, lambda d: d.setdefault("props", []).append(prop))
+    return _issues(ws, SEAM + ("E_SCHEMA",))
+
+
+def test_prop_clean(pws):
+    _prop_png(pws)
+    assert _with_prop(pws) == []
+
+
+def test_prop_needs_owner_purpose_anchor(pws):
+    _prop_png(pws)
+    assert _with_prop(pws, owner="none") == ["E_PROP_LEDGER"]
+
+
+def test_prop_ledger_fields_required(pws):
+    _prop_png(pws)
+    prop = {"id": "b", "section": "tst.section.plaza", "image": "assets/painted/props/bench.png", "at": [80, 50]}
+    pws.edit(PAINTED, lambda d: d.update(props=[prop]))
+    assert "E_SCHEMA" in _issues(pws, ("E_SCHEMA",))
+
+
+def test_prop_clipped_by_canvas(pws):
+    _prop_png(pws, size=(58, 41))
+    assert "E_PROP_CLIPPED" in _with_prop(pws)
+
+
+def test_prop_off_size_table(pws):
+    _prop_png(pws, art=(40, 37), size=(44, 41))
+    assert _with_prop(pws) == ["E_PROP_SCALE"]
+
+
+def test_prop_unknown_kind(pws):
+    _prop_png(pws)
+    assert _with_prop(pws, kind="spaceship") == ["W_PROP_KIND"]
+
+
+def test_prop_outside_section(pws):
+    _prop_png(pws)
+    assert "E_PROP_BOUNDS" in _with_prop(pws, at=[150, 50])
+
+
+def test_prop_off_palette(pws):
+    _prop_png(pws, color="#123456")
+    assert _with_prop(pws) == ["E_PROP_PALETTE"]
+
+
+def test_prop_floating(pws):
+    _prop_png(pws, art=(20, 10), size=(24, 14))
+    low = [[[0, 40], [96, 40], [96, 60], [0, 60]]]
+    pws.edit(PAINTED, lambda d: [s.update(ground=low) for s in d["screens"]])
+    assert _with_prop(pws, kind=None, at=[80, 45]) == []          # base on the walk outline
+    assert _with_prop(pws, id="hung", kind=None, at=[80, 30]) == []  # 10 px above it: against its anchor
+    pws.edit(PAINTED, lambda d: d["props"][1].update(at=[80, 20]))
+    assert _issues(pws, SEAM) == ["E_PROP_FLOATING"]              # 20 px out over nothing
+
+
+def test_garden_prop_may_stand_off_the_walk_outline(pws):
+    _prop_png(pws, art=(20, 10), size=(24, 14))
+    low = [[[0, 40], [96, 40], [96, 60], [0, 60]]]
+    pws.edit(PAINTED, lambda d: [s.update(ground=low) for s in d["screens"]])
+    assert "E_PROP_FLOATING" in _with_prop(pws, kind=None, at=[80, 20])   # 20 px from the walk outline
+    pws.edit(PAINTED, lambda d: d["props"].clear())
+    assert _with_prop(pws, kind=None, anchor="bed", at=[80, 20]) == []
+
+
+def test_roof_prop_must_be_off_ground(pws):
+    _prop_png(pws, art=(14, 14), size=(18, 18))
+    assert _with_prop(pws, kind="papel_picado", anchor="roof", at=[80, 15]) == []
+    assert "E_PROP_FLOATING" in _with_prop(pws, id="y", kind="papel_picado", anchor="roof", at=[80, 40])
+
+
+def test_prop_duplicate_id(pws):
+    _prop_png(pws)
+    _with_prop(pws)
+    assert "E_LOCAL_DUPLICATE" in _with_prop(pws)
+
+
+# ---------------------------------------------------------------- building ledger (docs/ART_STANDARDS.md section 4)
+BLD = ("E_BUILDING", "W_BUILDING", "E_SCHEMA")
+WALL = (10, 0, 70, 40)          # a one-storey face would be 80 tall; tests use a 40 px screen, see storeys below
+
+
+def _facade(ws, rel="assets/painted/p1_ground.png", doors=((40, 10, 15, 28),), windows=((16, 6, 15, 15),), noisy=True):
+    """Paint a wall face with framed dark openings on the screen's ground painting."""
+    path = ws.root / "tst_core" / rel
+    img = Image.open(path).convert("RGBA")
+    px = img.load()
+    rng = np.random.default_rng(0)
+    x, y, w, h = WALL
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            px[xx, yy] = (0xc0, 0xa0, 0x80, 255) if not noisy or rng.random() < 0.6 else (0xb8, 0x98, 0x78, 255)
+    for rx, ry, rw, rh in doors + windows:
+        for yy in range(ry, ry + rh):
+            for xx in range(rx, rx + rw):
+                frame = xx in (rx, rx + rw - 1) or yy == ry
+                px[xx, yy] = (0xf0, 0xf0, 0xf0, 255) if frame else (0x20, 0x20, 0x30, 255)
+    img.save(path)
+
+
+def _ledger(ws, **over):
+    b = {"id": "casa", "wall": dict(zip("xywh", WALL)), "storeys": 1,
+         "doors": [{"x": 40, "y": 10, "w": 15, "h": 28}], "windows": [{"x": 16, "y": 6, "w": 15, "h": 15}]}
+    b.update(over)
+    ws.edit(PAINTED, lambda d: d["screens"][0].update(buildings=[b]))
+    return _issues(ws, BLD)
+
+
+def _half_table(monkeypatch):
+    """Half-size table so the 96x64 test screens can hold a storey."""
+    from herencia_validator import painted as mod
+    monkeypatch.setattr(mod.PaintedChecker, "size_table", lambda self: {
+        "tolerance": 0.10,
+        "kinds": {"storey": {"h": 40, "tolerance": 0.15}, "door_single": {"w": 15, "h": 28},
+                  "door_double": {"w": 26, "h": 28}, "window": {"w": 15, "h": 15, "tolerance": 0.15}}})
+
+
+def test_building_ledger_clean(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws) == []
+
+
+def test_building_off_scale(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=((40, 18, 15, 20),))
+    assert _ledger(pws, doors=[{"x": 40, "y": 18, "w": 15, "h": 20}]) == ["E_BUILDING_SCALE"]
+
+
+def test_building_storeys(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws, storeys=2) == ["E_BUILDING_SCALE"]
+
+
+def test_building_rect_not_in_painting(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, windows=())
+    codes = _ledger(pws, windows=[{"x": 16, "y": 6, "w": 15, "h": 15}])
+    assert codes == ["E_BUILDING_EDGE"]
+
+
+def test_building_bounds(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    assert _ledger(pws, doors=[{"x": 70, "y": 10, "w": 15, "h": 28}]) == ["E_BUILDING_BOUNDS"]
+
+
+def test_building_flat_wall_warns(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws)
+    flat_face = {"id": "flat", "wall": {"x": 0, "y": 44, "w": 96, "h": 20}}
+    detailed = {"id": "busy", "wall": {"x": 10, "y": 0, "w": 30, "h": 40}}
+
+    def fn(d):
+        d["screens"][0]["buildings"] = [{"id": "casa", "wall": dict(zip("xywh", WALL)), "doors": [], "windows": []},
+                                        detailed, {**flat_face, "storeys": 1}]
+        d["screens"][0]["buildings"][2]["wall"]["h"] = 40
+        d["screens"][0]["buildings"][2]["wall"]["y"] = 24
+    pws.edit(PAINTED, fn)
+    assert _issues(pws, BLD) == ["W_BUILDING_DETAIL"]
+
+
+def test_missing_ledger_warns_once_section_has_data(pws):
+    assert "W_BUILDING_LEDGER" not in _issues(pws, BLD)
+    pws.edit(PLAN, lambda d: d["sections"][0].update(status="data"))
+    assert "W_BUILDING_LEDGER" in _issues(pws, BLD)
+
+
+def test_find_openings_on_facade(pws):
+    from herencia_validator import buildings as bld
+    _facade(pws, noisy=False)
+    rgb = np.asarray(Image.open(pws.root / "tst_core" / "assets/painted/p1_ground.png").convert("RGBA"))[..., :3]
+    found = bld.find_openings(rgb, WALL)
+    assert (16, 6, 15, 15) in found and (40, 10, 15, 28) in found
+
+
+def _roof(ws, period=12, rect=(10, 0, 70, 12)):
+    """Paint vertical tile stripes above the wall face, so the roof repeats every `period` px."""
+    path = ws.root / "tst_core" / "assets/painted/p1_ground.png"
+    img = Image.open(path).convert("RGBA")
+    px = img.load()
+    x, y, w, h = rect
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            px[xx, yy] = (0xc0, 0x50, 0x30, 255) if (xx // (period // 2)) % 2 else (0x80, 0x30, 0x20, 255)
+    img.save(path)
+
+
+def test_roof_on_its_wall(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=(), windows=())
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(size=[96, 64]))
+    wall = {"x": 10, "y": 20, "w": 70, "h": 40}
+    _roof(pws, rect=(10, 8, 70, 12))
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(
+        buildings=[{"id": "casa", "wall": wall, "roof": {"x": 10, "y": 8, "w": 70, "h": 12}, "doors": [], "windows": []}]))
+    assert _issues(pws, BLD) == []
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof={"x": 10, "y": 0, "w": 70, "h": 12}))
+    assert "E_BUILDING_ROOF" in _issues(pws, BLD)          # a gap between roof and wall
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof={"x": 0, "y": 8, "w": 96, "h": 12}))
+    assert "E_BUILDING_ROOF" in _issues(pws, BLD)          # roof runs past the building
+
+
+def test_roof_tile_scale(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=(), windows=())
+    wall = {"x": 10, "y": 20, "w": 70, "h": 40}
+    _roof(pws, period=6, rect=(10, 8, 70, 12))
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(
+        buildings=[{"id": "casa", "wall": wall, "roof": {"x": 10, "y": 8, "w": 70, "h": 12}, "doors": [], "windows": []}]))
+    assert _issues(pws, BLD) == ["W_BUILDING_ROOF"]
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof_kind="flat"))
+    assert _issues(pws, BLD) == []
