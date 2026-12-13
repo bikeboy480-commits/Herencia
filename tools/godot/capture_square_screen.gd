@@ -1,5 +1,6 @@
 ## Screenshots of the painted square screen at native scale (640x360). Each shot is x,y,t: the
-## player's feet in pixels and the seconds of the day loop (day from 0, night from 50 to 95).
+## player's feet in pixels and the seconds of the day loop (day from 0, night from 50 to 95). A fourth
+## field `read` opens the sign in reach up close (D-058) before the shot.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_square_screen.gd -- <out_dir> <x,y,t> ...
 extends SceneTree
 
@@ -21,8 +22,12 @@ func _run() -> void:
 		var target := float(v[2])
 		while scene.clock < target:
 			scene.live(0.05)
+		if v.size() > 3 and v[3] == "read" and scene.reading == null:
+			scene.toggle_reading()
+		elif scene.reading != null:
+			scene.close_reading()
 		scene.camera.snap_now()
 		for i in 4:
 			await process_frame
-		root.get_viewport().get_texture().get_image().save_png(out.path_join("sq_%s_%s_%s.png" % [v[0], v[1], v[2]]))
+		root.get_viewport().get_texture().get_image().save_png(out.path_join("sq_%s.png" % "_".join(v)))
 	quit()

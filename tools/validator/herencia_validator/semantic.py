@@ -127,6 +127,7 @@ class Validator:
         self.issues: list[Issue] = []
         self.defs: dict[str, Def] = {}
         self.strings: dict[str, dict[str, tuple[Pack, str]]] = defaultdict(dict)
+        self.string_values: dict[str, dict[str, str]] = defaultdict(dict)   # locale -> key -> text (D-058 sign fit)
         self.refs = []          # (types, id, ctx, ptr)
         self.object_sprites = []  # (sprite id, animation, ctx, ptr) of map objects (D-054)
         self.text_refs = []     # (key, ctx, ptr)
@@ -404,6 +405,7 @@ class Validator:
                              file=f, id=Id(key))
                 else:
                     table[key] = (pack, f)
+                    self.string_values[d["locale"]][key] = d["strings"][key]
 
     # ------------------------------------------------------------------ migrations
     def _check_migrations(self, packs):

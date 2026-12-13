@@ -9,6 +9,7 @@ from collections import defaultdict
 import numpy as np
 from PIL import Image, ImageDraw
 
+from . import signs as sign_text
 from .model import Id, Local, pointer
 
 PLAN_GROUPS = (("areas", "area"), ("routes", "route"), ("palettes", "palette"), ("sections", "section"),
@@ -17,6 +18,7 @@ LOCKED_GROUPS = ("shadow", "stone", "ground", "structure")
 MAX_PALETTE = 64
 MAX_LIGHTS = 8
 JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines may disagree
+SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
 SPOT_REACH = 20         # a solid spot counts as reachable if open ground this close to it is
 GRID = 2                # reachability grid, pixels per cell
 DONE = ("data", "approved")
@@ -112,7 +114,7 @@ class PaintedChecker:
             for rel, rp in self._layers(s, p):
                 v.asset(rel, ctx, rp)
             seen = set()
-            for group in ("spawns", "spots", "exits"):
+            for group in ("spawns", "spots", "exits", "signs"):
                 for j, it in enumerate(s.get(group, [])):
                     if it["id"] in seen:
                         v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/{group}/{j}/id", "{loc} is defined twice in this screen",
@@ -123,6 +125,8 @@ class PaintedChecker:
                     v.ref(ANY_TYPE, sp["placement"], ctx, f"{p}/spots/{j}/placement")
             for j, e in enumerate(s.get("exits", [])):
                 v.ref(("screen", "map"), e["to"], ctx, f"{p}/exits/{j}/to")
+            for j, sg in enumerate(s.get("signs", [])):
+                v.text(sg["text"], ctx, f"{p}/signs/{j}/text")
 
     @staticmethod
     def _layers(s, p):
@@ -328,6 +332,60 @@ class PaintedChecker:
                           loc=Local(e["spawn"]), id=Id(e["to"]))
             elif target is not None and target.type == "map":
                 self.v.local("map_spawn", e["to"], e["spawn"], ctx, f"{p}/exits/{j}/spawn")
+        self._check_signs(s, ctx, p, palette, walk)
+
+    def _check_signs(self, s, ctx, p, palette, walk):
+        """D-058: the Spanish text fits its rect in the sign font, every letter has a glyph, the ink is a
+        palette colour, the blank face is really there, and the letters are not mostly hidden."""
+        v = self.v
+        w, h = s["size"]
+        painting = None
+        for j, sg in enumerate(s.get("signs", [])):
+            sp = f"{p}/signs/{j}"
+            x0, y0, x1, y1 = _rect(sg["rect"])
+            if x0 < 0 or y0 < 0 or x1 > w or y1 > h or sg["rect"]["w"] <= 0 or sg["rect"]["h"] <= 0:
+                v.err("E_PAINTED_BOUNDS", ctx, sp + "/rect", "sign rect is outside the screen")
+                continue
+            if "read_at" in sg and not self._open(walk, sg["read_at"]):
+                v.err("E_PAINTED_BLOCKED", ctx, sp + "/read_at", "reading spot is not on open ground")
+            if palette is not None and sign_text.hex_rgb(sg["ink"]) not in palette:
+                v.err("E_SIGN_INK", ctx, sp + "/ink", "ink colour is outside the palette")
+            text = v.string_values.get(sign_text.PRIMARY_LOCALE, {}).get(sg["text"])
+            if text is None:
+                continue  # E_STRING_MISSING from the text checks
+            if not text.strip():
+                v.err("E_SIGN_EMPTY", ctx, sp + "/text", "sign text {id} is blank", id=Id(sg["text"]))
+                continue
+            if sign_text.font() is None:
+                continue
+            n = sign_text.missing_glyphs("\n".join(sign_text.shown_lines(text, sg.get("case", "as_is"))))
+            if n:
+                v.err("E_SIGN_GLYPH", ctx, sp + "/text", "{n} characters of {id} have no glyph in the sign font",
+                      n=n, id=Id(sg["text"]))
+            lines = sign_text.shown_lines(text, sg.get("case", "as_is"))
+            ink = sign_text.ink_mask(lines, sg["rect"], (w, h), sg.get("scale", 1), sg.get("align", "center"))
+            total = int(ink.sum())
+            inside = int(ink[y0:y1, x0:x1].sum())
+            if inside < total:
+                v.err("E_SIGN_FIT", ctx, sp, "{n} px of the letters of {id} fall outside the sign rect",
+                      n=total - inside, id=Id(sg["text"]))
+            if not sg.get("surface"):
+                continue
+            if painting is None:
+                img = v.art.image(ctx.pack, s["image"])
+                if img is None or img.size != (w, h):
+                    break
+                painting = np.array(img.convert("RGB"))
+            face = np.zeros((h, w), dtype=bool)
+            for c in sg["surface"]:
+                face |= (painting == sign_text.hex_rgb(c)).all(axis=2)
+            if not face[y0:y1, x0:x1].any():
+                v.err("E_SIGN_SURFACE", ctx, sp + "/surface", "no pixel of the sign rect has a surface colour")
+                continue
+            hidden = int((ink & ~face).sum())
+            if total and hidden / total > SIGN_HIDDEN:
+                v.warn("W_SIGN_HIDDEN", ctx, sp, "{n} of {m} letter pixels of {id} fall off the blank face",
+                       n=hidden, m=total, id=Id(sg["text"]))
 
     @staticmethod
     def _open(mask, pt):

@@ -44,6 +44,8 @@
   "vgb.str.rutas": "STOP. Routes to the center and the valley.",
   "vgb.str.avisos": "(Town notices: test text.)",
   "vgb.str.letrero": "(Road sign: test text.)",
-  "vgb.str.hallazgo": "(Something worth finding goes here.)"
+  "vgb.str.hallazgo": "(Something worth finding goes here.)",
+  "vgb.str.sign_test_shop": "Test",
+  "vgb.str.sign_test_band": "Test: accents and Ñ"
  }
 }
