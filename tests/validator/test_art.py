@@ -380,7 +380,7 @@ def test_invalid_extra_palette(ws, tmp_path):
 def test_repo_cast_palette_is_valid():
     from herencia_validator.art import load_palette
     colors, scope = load_palette(ROOT / "art" / "palette" / "herencia-cast.json", size=None)
-    assert len(colors) == 62 and set(scope) == {"sprites"}
+    assert len(colors) == 64 and set(scope) == {"sprites"}
 
 
 def test_child_build_expects_a_shorter_figure(ws):
@@ -389,3 +389,10 @@ def test_child_build_expects_a_shorter_figure(ws):
     ws.edit(SPR, lambda d: sprite(d).update(build="child"))
     issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
     assert issues and issues[0].args["hi"] == 39
+
+
+def test_short_build_accepts_a_squat_adult(ws):
+    # A short build allows 32 to 40 px: the adult-height fixture is above that range.
+    ws.edit(SPR, lambda d: sprite(d).update(build="short"))
+    issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
+    assert issues and issues[0].args["lo"] == 32 and issues[0].args["hi"] == 40

@@ -7,18 +7,18 @@
    "class": "creature",
    "image": "assets/sprites/creatures/colibri.png",
    "frame_size": [
-    32,
-    32
+    48,
+    48
    ],
    "anchor": [
-    16,
-    28
+    24,
+    42
    ],
    "footprint": {
-    "x": -8,
-    "y": -8,
-    "w": 16,
-    "h": 8
+    "x": -4,
+    "y": -4,
+    "w": 8,
+    "h": 4
    },
    "animations": {
     "idle": {
@@ -42,12 +42,12 @@
       "up": 3
      },
      "sequence": [
-      1,
       0,
+      1,
       2,
-      0
+      3
      ],
-     "frame_ms": 110,
+     "frame_ms": 90,
      "advance_px": 10,
      "loop": true
     }
@@ -58,18 +58,18 @@
    "class": "creature",
    "image": "assets/sprites/creatures/ave.png",
    "frame_size": [
-    32,
-    32
+    48,
+    48
    ],
    "anchor": [
-    16,
-    28
+    24,
+    43
    ],
    "footprint": {
-    "x": -8,
-    "y": -8,
-    "w": 16,
-    "h": 8
+    "x": -6,
+    "y": -6,
+    "w": 12,
+    "h": 6
    },
    "animations": {
     "idle": {
@@ -93,10 +93,10 @@
       "up": 3
      },
      "sequence": [
-      1,
       0,
+      1,
       2,
-      0
+      3
      ],
      "frame_ms": 110,
      "advance_px": 10,
@@ -114,13 +114,13 @@
    ],
    "anchor": [
     16,
-    28
+    26
    ],
    "footprint": {
-    "x": -8,
-    "y": -8,
-    "w": 16,
-    "h": 8
+    "x": -3,
+    "y": -4,
+    "w": 6,
+    "h": 4
    },
    "animations": {
     "idle": {
@@ -144,12 +144,12 @@
       "up": 3
      },
      "sequence": [
-      1,
       0,
+      1,
       2,
-      0
+      3
      ],
-     "frame_ms": 110,
+     "frame_ms": 90,
      "advance_px": 10,
      "loop": true
     }
@@ -160,17 +160,17 @@
    "class": "creature",
    "image": "assets/sprites/creatures/tlacuache.png",
    "frame_size": [
-    32,
-    32
+    48,
+    48
    ],
    "anchor": [
-    16,
-    28
+    24,
+    37
    ],
    "footprint": {
-    "x": -8,
+    "x": -10,
     "y": -8,
-    "w": 16,
+    "w": 20,
     "h": 8
    },
    "animations": {
@@ -195,13 +195,13 @@
       "up": 3
      },
      "sequence": [
-      1,
       0,
+      1,
       2,
-      0
+      3
      ],
-     "frame_ms": 110,
-     "advance_px": 10,
+     "frame_ms": 120,
+     "advance_px": 12,
      "loop": true
     }
    }

@@ -12,7 +12,7 @@ Everything of one kind is the same size. Where a kind has a size here, every cop
 
 | Thing | Size (w x h) | Notes |
 |---|---|---|
-| Adult / child | 45 / 33 tall | 48x64 frame, feet on row 59 |
+| Adult / child | 45 / 33 tall | 48x64 frame, feet on row 59. Kids 31 to 34 (vgb.spr.nino_*) |
 | Stair step | 8 per step | Every stair in the game: church, kiosk, houses |
 | Kerb | 6 | |
 | Door, single / double | 30x56 / 52x56 | |
@@ -22,16 +22,16 @@ Everything of one kind is the same size. Where a kind has a size here, every cop
 | Street lamp | 30x134 | Same image everywhere (vil.prop.lamp) |
 | Wooden pole (wires) | 28x151 | Post 10 wide, crossarm 28 (vil.prop.pole) |
 | Large planter with bougainvillea | 46x91 | (vil.prop.planter) |
-| Pot plant, small / medium | 16x18 / 24x28 | |
+| Pot plant, small / medium | 12x16 / 24x30 | Height set by the pot; plant spread varies (14 medium, 8 small: vil.prop.pot_m_*, vil.prop.pot_s_*) |
 | Market stall | 91x103 | Awning colours vary by recolour (vil.prop.stall) |
 | Food cart with umbrella | 59x83 | Sign left blank for engine text (vil.prop.food_cart) |
 | Bandstand kiosk | 194x251 | 6 steps of 8 px (vil.prop.kiosk) |
 | Clipped laurel tree | 236x250 | (vil.prop.laurel) |
 | Jacaranda | 264x295 | (vil.prop.jacaranda) |
-| Orange tree | 80x100 | |
-| Banana plant | 90x110 | |
-| Parked car | 110x70 | |
-| Papel picado flag | 12x14 | Overhead layer |
+| Orange tree | 77x99 | (vil.prop.orange_tree, _b) |
+| Banana plant | 92x115 | (vil.prop.banana, _b) |
+| Parked car, side view | 109x44 (39 to 48) | Mirror for the other direction (vil.prop.car_*: white, taxi, rack, primer) |
+| Papel picado flag | 14x14 incl. string | Overhead layer; 11 colours, tile along the wire (vil.prop.papel_picado_*) |
 
 New kinds are added here before they are made.
 
