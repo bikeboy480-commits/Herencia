@@ -2,3 +2,4 @@ jsonschema>=4.18
 Pillow>=10
 pytest>=8
 numpy>=1.26
+scipy>=1.11
