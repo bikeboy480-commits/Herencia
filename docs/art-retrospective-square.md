@@ -2,7 +2,7 @@
 
 Date: 2026-12-13. Scope: the painted square (9 screens, c2r1 to c4r3), from the first still on 2026-12-11 to preview v19. Rules reviewed: [ART_STANDARDS.md](ART_STANDARDS.md) (engine PR 76, D-060), [painted/scale-and-props.md](painted/scale-and-props.md), [painted-area-standard.md](painted-area-standard.md), [painted/square-recipe.md](painted/square-recipe.md), [art-production-workflow.md](art-production-workflow.md), [world-planning-workflow.md](world-planning-workflow.md). Spoiler safe: art and process only.
 
-Matt decides which recommendations in section 5 to adopt.
+Matt adopted all nine recommendations on 2026-12-13 (D-061). How they apply: [art-section-pipeline.md](art-section-pipeline.md).
 
 ## 1. Verdict
 
