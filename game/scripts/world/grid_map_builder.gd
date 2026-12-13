@@ -135,7 +135,8 @@ func build_map(map_def: Dictionary, pack_tileset: PackTileset = null) -> Node2D:
 		var e: Dictionary = legend_list[i]
 		legend[str(e.get("char", ""))] = {"terrain": str(e.get("terrain", "")), "rank": i,
 			"solid": str(e.get("char", "")) == "#" or bool(e.get("solid", false)),
-			"surface": str(e.get("surface", "path" if e.get("char") == "," else "grass"))}
+			"surface": str(e.get("surface", "path" if e.get("char") == "," else "grass")),
+			"speed": float(e.get("speed", 1.0)), "cover": e.get("cover", {}), "drop": str(e.get("drop", ""))}
 	var node := build(rows, "", pack_tileset)
 	if tileset != null:
 		for entry in map_def.get("tiles", []):
@@ -220,6 +221,20 @@ func place_tile(tile_id: String, c: Vector2i, solid := false) -> Node2D:
 			overhead.add_child(spr)
 			return spr
 	return null
+
+
+## Ground rules of a cell from the map legend (D-059): walking speed share, ground over the
+## feet ({color, height} or {}), and drop direction ("" or "down").
+func speed_at(c: Vector2i) -> float:
+	return float(legend.get(char_at(c), {}).get("speed", 1.0))
+
+
+func cover_at(c: Vector2i) -> Dictionary:
+	return legend.get(char_at(c), {}).get("cover", {})
+
+
+func drop_at(c: Vector2i) -> String:
+	return str(legend.get(char_at(c), {}).get("drop", ""))
 
 
 ## Footstep surface of a cell: "path" on dirt, "grass" elsewhere.

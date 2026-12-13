@@ -245,6 +245,85 @@
               }
             }
           },
+          "signs": {
+            "type": "array",
+            "description": "Text the engine writes on blank painted signs (D-058, docs/painted/signs.md). Always drawn in Spanish (the primary locale); the player can read it up close with English help when read_at is set.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "rect",
+                "text",
+                "ink"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "rect": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect",
+                  "description": "Safe text area on the blank face, screen pixels. All ink must fall inside it."
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text_key",
+                  "description": "String key. A line break in the text starts a new line; lines never wrap on their own."
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$",
+                  "description": "Letter colour, from the screen palette."
+                },
+                "surface": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "description": "Colours of the blank face. Letters show only over these pixels, so wires, vines and awnings painted across the sign stay in front. Omit to draw over everything."
+                },
+                "scale": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2
+                  ],
+                  "default": 1,
+                  "description": "Pixel font scale: 1 = 11 px font (8 px capitals), 2 = 22 px (16 px capitals)."
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ],
+                  "default": "center"
+                },
+                "case": {
+                  "enum": [
+                    "as_is",
+                    "upper"
+                  ],
+                  "default": "as_is",
+                  "description": "upper shows the text in capitals, accents kept."
+                },
+                "read_at": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Feet position on open ground from which the player can read the sign up close (Spanish with an English toggle). Omit for scenery-only signs."
+                },
+                "tags": {
+                  "$ref": "common.schema.json#/$defs/tags"
+                }
+              }
+            }
+          },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
           }

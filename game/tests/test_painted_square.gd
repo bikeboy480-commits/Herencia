@@ -146,3 +146,25 @@ func test_crowd_and_day_come_from_routines_data() -> String:
 	if crowd.is_empty() or n != (crowd["people"] as Array).size() or n < 10:
 		return "expected the square's people from routines data, got %d" % n
 	return "" if is_equal_approx(loop, 110.0) and dusk == "dusk" else "clock not read: %s s, %s" % [loop, dusk]
+
+
+func test_people_say_lines_and_go_indoors() -> String:
+	var s := _spawn()
+	var w: Dictionary = s.walkers[2]
+	var who: Node2D = w["who"]
+	s.player.position = who.position + Vector2(20, 0)
+	w["steps"] = [["say", "vgb.str.voz_cafe"], ["enter", 3], ["wait", 1]]
+	w["i"] = 0
+	w["wait"] = 0.0
+	s.live(0.05)
+	var said: bool = w.get("speech") != null and (w["speech"] as Label).text != ""
+	s.live(0.05)
+	var gone: bool = not who.visible
+	var back := false
+	for i in 100:
+		s.live(0.05)
+		back = back or who.visible
+	s.queue_free()
+	if not said:
+		return "no line above the speaker"
+	return "" if gone and back else "did not go indoors and come back (gone %s, back %s)" % [gone, back]

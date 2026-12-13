@@ -44,6 +44,8 @@
   "vgb.str.rutas": "PARADA. Rutas al centro y al valle.",
   "vgb.str.avisos": "(Avisos del pueblo: texto de prueba.)",
   "vgb.str.letrero": "(Letrero del camino: texto de prueba.)",
-  "vgb.str.hallazgo": "(Aquí hay algo que vale la pena encontrar.)"
+  "vgb.str.hallazgo": "(Aquí hay algo que vale la pena encontrar.)",
+  "vgb.str.sign_test_shop": "Prueba",
+  "vgb.str.sign_test_band": "Prueba ÁÉÍÓÚ Ñ ¿?"
  }
 }

@@ -226,6 +226,48 @@
       318
      ]
     }
+   ],
+   "signs": [
+    {
+     "id": "sign_test_shop",
+     "rect": {
+      "x": 226,
+      "y": 48,
+      "w": 140,
+      "h": 19
+     },
+     "text": "vgb.str.sign_test_shop",
+     "ink": "#7a1e22",
+     "surface": [
+      "#ddcdb7"
+     ],
+     "scale": 2,
+     "case": "upper",
+     "read_at": [
+      316,
+      222
+     ],
+     "tags": [
+      "test_only"
+     ]
+    },
+    {
+     "id": "sign_test_band",
+     "rect": {
+      "x": 54,
+      "y": 317,
+      "w": 140,
+      "h": 16
+     },
+     "text": "vgb.str.sign_test_band",
+     "ink": "#5e2a22",
+     "surface": [
+      "#ddcdb7"
+     ],
+     "tags": [
+      "test_only"
+     ]
+    }
    ]
   },
   {

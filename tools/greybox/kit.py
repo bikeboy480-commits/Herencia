@@ -43,6 +43,11 @@ TERRAIN = {
     "o": ("stone", "#327d80", "#e1ded1", False, "path"),
 }
 WALKABLE = {c for c, v in TERRAIN.items() if not v[3]}
+# Ground rules written into the map legend (D-059): slows the player, covers feet, hops down.
+GROUND = {
+    "t": {"speed": 0.8, "cover": {"color": "#466d43", "height": 13}},
+    "h": {"drop": "down"},
+}
 
 
 def rects_of(col):
@@ -387,8 +392,8 @@ class Grid:
         # Solid terrains first: the walkable one beside it then owns the shared corners (D-049).
         order = sorted(TERRAIN, key=lambda c: not TERRAIN[c][3])
         chars = {c for r in self.rows for c in r}
-        return [{"char": c, "terrain": TERRAIN[c][0], "surface": TERRAIN[c][4], **({"solid": True} if TERRAIN[c][3] else {})}
-                for c in order if c in chars]
+        return [{"char": c, "terrain": TERRAIN[c][0], "surface": TERRAIN[c][4], **({"solid": True} if TERRAIN[c][3] else {}),
+                 **GROUND.get(c, {})} for c in order if c in chars]
 
     def route(self, a, b, closed=(), blocked=None):
         """Cells walked on the shortest route a -> b (drops hop down), or None."""

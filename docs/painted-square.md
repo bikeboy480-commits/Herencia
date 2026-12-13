@@ -33,4 +33,4 @@ It is a trial scene, not the content format. Painted maps, outlines and front pi
 ## Known limits
 - A few stray pixels in the painting still need hand clean-up.
 - No normal map yet, so lamps light the ground evenly rather than shaping the walls.
-- Signs are blank; the game will draw real Spanish on them later.
+- Signs: the game writes the text on blank painted signs (D-058, `docs/painted/signs.md`). Screen 1 carries two test-only placeholder signs until the real wording is approved.

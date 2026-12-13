@@ -9,16 +9,23 @@
 ## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
 ## solids, lights, spawn and spots. Screen coordinates are local; each screen's origin places it in
 ## the section. The crowd and the length of the day come from the section's routines
-## (docs/routines.md, D-057): people walk straight between section points, wait, work and turn.
+## (docs/routines.md, D-057): people walk straight between section points, wait, work, turn,
+## say a line aloud when the player is near enough to hear, and go indoors for a while.
+## Signs (D-058): the screens' `signs` write Spanish on the blank painted boards; standing at a
+## sign's reading spot, E (or the talk button) opens it up close with an English toggle.
 extends Node2D
 
 const SECTION := "vgb.section.square"
 const PLAYER_SPRITE := "coreart.spr.protagonist"
+## How close (px) the feet must be to a sign's reading spot to read it.
+const READ_RANGE := 28.0
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
 ## How long a step that takes time can stretch or shrink, so people drift out of step.
 const VARY := Vector2(0.8, 1.25)
+## How near the player must be to overhear a line said aloud.
+const HEAR_PX := 190.0
 
 
 ## Built from the screen data, in section coordinates.
@@ -38,6 +45,10 @@ var crowd: Dictionary = {}
 var day: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 var readout: Label
+var signs: Array[PaintedSign] = []
+var readable: ReadableView
+## The sign open up close, or null.
+var reading: PaintedSign
 ## Seconds since start, and how dark it is (0 day, 1 night).
 var clock := 0.0
 var dark := 0.0
@@ -59,6 +70,7 @@ func _ready() -> void:
 	add_child(_tint)
 	for sc in screens:
 		_layer(sc, "image", 0, self)
+	_signs()
 	actors = Node2D.new()
 	actors.y_sort_enabled = true
 	actors.z_index = 5
@@ -95,7 +107,11 @@ func _ready() -> void:
 	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.show_controls = OS.has_feature("mobile")
 	touch.menu_pressed.connect(leave)
+	touch.interact_pressed.connect(toggle_reading)
 	ui.add_child(touch)
+	readable = ReadableView.new()
+	readable.advanced.connect(close_reading)
+	ui.add_child(readable)
 	readout = Label.new()
 	readout.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
 	readout.add_theme_font_size_override("font_size", 11)
@@ -103,6 +119,58 @@ func _ready() -> void:
 	readout.add_theme_constant_override("outline_size", 3)
 	readout.position = Vector2(6, 4)
 	ui.add_child(readout)
+
+
+## Writes each screen's sign text onto its painting (D-058), just above the ground layer.
+func _signs() -> void:
+	var es: Dictionary = registry.strings.get(ContentRegistry.LOCALE, {})
+	for sc in screens:
+		var defs: Array = sc.get("signs", [])
+		if defs.is_empty():
+			continue
+		var ground := registry.pack_texture(sc["_pack"], str(sc["image"]))
+		for d in defs:
+			var sign := PaintedSign.new()
+			sign.setup(d, str(es.get(str(d["text"]), "[%s]" % d["text"])), ground)
+			sign.position = _origin(sc)
+			sign.z_index = 0
+			add_child(sign)
+			signs.append(sign)
+
+
+## The readable sign whose reading spot is nearest the player's feet within READ_RANGE, or null.
+func sign_in_reach() -> PaintedSign:
+	var best: PaintedSign = null
+	var best_d := READ_RANGE
+	for sg in signs:
+		if sg.read_at == null:
+			continue
+		var d := player.position.distance_to(sg.position + (sg.read_at as Vector2))
+		if d <= best_d:
+			best = sg
+			best_d = d
+	return best
+
+
+## Opens the sign in reach up close, or closes the open one. Returns the sign opened, or null.
+func toggle_reading() -> PaintedSign:
+	if reading != null:
+		close_reading()
+		return null
+	var sg := sign_in_reach()
+	if sg == null:
+		return null
+	reading = sg
+	readable.show_view(sg.readable_view(registry))
+	touch.release_all()
+	touch.set_active(false)
+	return sg
+
+
+func close_reading() -> void:
+	reading = null
+	readable.close()
+	touch.set_active(true)
 
 
 static func _origin(sc: Dictionary) -> Vector2:
@@ -207,7 +275,7 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	_walk(player, PlayerController.read_input(), delta)
+	_walk(player, Vector2.ZERO if reading != null else PlayerController.read_input(), delta)
 	_measure(delta)
 
 
@@ -226,6 +294,7 @@ func live(delta: float) -> void:
 		l.enabled = l.energy > 0.01
 	for w in walkers:
 		_round(w, delta)
+		_tick_speech(w, delta)
 
 
 func loop_s() -> float:
@@ -295,6 +364,9 @@ func _round(w: Dictionary, delta: float) -> void:
 		w["wait"] -= delta
 		who.step(Vector2.ZERO, delta)
 		return
+	if w.get("indoors", false):
+		w["indoors"] = false
+		who.visible = true
 	var steps: Array = w["steps"]
 	var op: Array = steps[w["i"]]
 	match str(op[0]):
@@ -315,8 +387,48 @@ func _round(w: Dictionary, delta: float) -> void:
 			if PlayerController.DIR_VECTORS.has(str(op[1])):
 				who.facing = str(op[1])
 				who._apply_frame()
+		"say":
+			say(w, str(op[1]))
+		"enter":
+			w["indoors"] = true
+			who.visible = false
+			w["wait"] = float(op[1]) * rng.randf_range(VARY.x, VARY.y)
 	who.step(Vector2.ZERO, delta)
 	_next(w)
+
+
+## A line said aloud above the speaker's head, when the player is near enough to hear it.
+func say(w: Dictionary, key: String) -> void:
+	var who: Node2D = w["who"]
+	if not who.visible or who.position.distance_to(player.position) > HEAR_PX:
+		return
+	if w.get("speech") != null:
+		(w["speech"] as Label).queue_free()
+	var l := Label.new()
+	l.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
+	l.add_theme_font_size_override("font_size", 11)
+	l.add_theme_color_override("font_color", Color("#f8ebc5"))
+	l.add_theme_color_override("font_outline_color", Color("#191d27"))
+	l.add_theme_constant_override("outline_size", 4)
+	l.z_index = 60
+	l.text = registry.text(key)
+	add_child(l)
+	w["speech"] = l
+	w["speech_left"] = 2.2 + l.text.length() * 0.05
+
+
+func _tick_speech(w: Dictionary, delta: float) -> void:
+	var l = w.get("speech")
+	if l == null:
+		return
+	w["speech_left"] -= delta
+	var who: Node2D = w["who"]
+	if w["speech_left"] <= 0.0 or not who.visible:
+		(l as Label).queue_free()
+		w["speech"] = null
+		return
+	var width: float = (l as Label).get_minimum_size().x
+	(l as Label).position = (who.position + Vector2(-width / 2.0, -74.0)).round()
 
 
 func _next(w: Dictionary) -> void:
@@ -330,7 +442,8 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 	var p := keep_out(who.position)
 	if who == player:
 		for w in walkers:
-			p = _round_person(p, (w["who"] as Node2D).position)
+			if (w["who"] as Node2D).visible:
+				p = _round_person(p, (w["who"] as Node2D).position)
 		p = keep_out(p)
 	who.position = p
 
@@ -407,8 +520,25 @@ func leave() -> void:
 	get_tree().change_scene_to_file("res://scenes/village_greybox/village_greybox.tscn")
 
 
+## While a sign is open it takes every key and touch: Esc closes it, T switches language.
+func _input(event: InputEvent) -> void:
+	if reading == null:
+		return
+	if event is InputEventKey:
+		if event.pressed and event.physical_keycode == KEY_ESCAPE:
+			close_reading()
+		else:
+			readable.handle_key(event)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		readable.handle_touch(event)
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		touch.handle_touch(event)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+		toggle_reading()
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
 		leave()
