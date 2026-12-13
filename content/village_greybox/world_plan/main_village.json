@@ -198,17 +198,39 @@
    "screens": [
     {
      "id": "vgb.screen.square_01",
-     "origin": [
-      0,
-      0
-     ]
+     "origin": [0, 0]
     },
     {
      "id": "vgb.screen.square_02",
-     "origin": [
-      656,
-      0
-     ]
+     "origin": [656, 0]
+    },
+    {
+     "id": "vgb.screen.square_03",
+     "origin": [1312, 0]
+    },
+    {
+     "id": "vgb.screen.square_04",
+     "origin": [0, 352]
+    },
+    {
+     "id": "vgb.screen.square_05",
+     "origin": [656, 352]
+    },
+    {
+     "id": "vgb.screen.square_06",
+     "origin": [1312, 352]
+    },
+    {
+     "id": "vgb.screen.square_07",
+     "origin": [0, 704]
+    },
+    {
+     "id": "vgb.screen.square_08",
+     "origin": [656, 704]
+    },
+    {
+     "id": "vgb.screen.square_09",
+     "origin": [1312, 704]
     }
    ]
   }
@@ -222,10 +244,144 @@
    "overlap": 32,
    "first": "a",
    "walk": [
-    [
-     206,
-     381
-    ]
+    [208, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.square_01_04",
+   "a": "vgb.screen.square_01",
+   "b": "vgb.screen.square_04",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [280, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.square_02_03",
+   "a": "vgb.screen.square_02",
+   "b": "vgb.screen.square_03",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [236, 268],
+    [280, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.square_02_05",
+   "a": "vgb.screen.square_02",
+   "b": "vgb.screen.square_05",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 328],
+    [336, 632],
+    [652, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.square_03_06",
+   "a": "vgb.screen.square_03",
+   "b": "vgb.screen.square_06",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 216]
+   ]
+  },
+  {
+   "id": "vgb.join.square_04_05",
+   "a": "vgb.screen.square_04",
+   "b": "vgb.screen.square_05",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 52],
+    [92, 116],
+    [220, 260],
+    [380, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.square_04_07",
+   "a": "vgb.screen.square_04",
+   "b": "vgb.screen.square_07",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 636],
+    [648, 668]
+   ]
+  },
+  {
+   "id": "vgb.join.square_05_06",
+   "a": "vgb.screen.square_05",
+   "b": "vgb.screen.square_06",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 76],
+    [92, 116],
+    [192, 204],
+    [212, 268],
+    [300, 308],
+    [368, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.square_05_08",
+   "a": "vgb.screen.square_05",
+   "b": "vgb.screen.square_08",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 12],
+    [316, 368],
+    [672, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.square_06_09",
+   "a": "vgb.screen.square_06",
+   "b": "vgb.screen.square_09",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [16, 512]
+   ]
+  },
+  {
+   "id": "vgb.join.square_07_08",
+   "a": "vgb.screen.square_07",
+   "b": "vgb.screen.square_08",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [28, 192],
+    [360, 380]
+   ]
+  },
+  {
+   "id": "vgb.join.square_08_09",
+   "a": "vgb.screen.square_08",
+   "b": "vgb.screen.square_09",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [16, 192],
+    [356, 380]
    ]
   }
  ]

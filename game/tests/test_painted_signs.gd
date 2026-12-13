@@ -35,8 +35,8 @@ func test_signs_load_from_screen_data_in_spanish() -> String:
 		msg = "expected the 2 test signs, got %d" % s.signs.size()
 	elif shop.lines != PackedStringArray(["PRUEBA"]):
 		msg = "case upper should show the Spanish in capitals, got %s" % shop.lines
-	elif band.lines.size() != 1 or not band.lines[0].contains("Ñ"):
-		msg = "band sign should keep accents and Ñ"
+	elif band.lines.size() != 1 or not band.lines[0].contains("ñ") or not band.lines[0].contains("á"):
+		msg = "band sign should keep accents and ñ"
 	elif shop.material == null or band.material == null:
 		msg = "signs with a surface need the face mask"
 	elif shop.read_at == null or band.read_at != null:

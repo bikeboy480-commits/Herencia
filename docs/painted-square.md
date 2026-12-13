@@ -6,7 +6,7 @@ Vertical slice (Matt, 2026-12-11): take the main village square to final painted
 1. Still of one screen. Done: approved at the larger scale (doors about person height). The first try at sketch scale was too small ("it all gets lost").
 2. That screen in the game, day and night, on the phone. **Built** (this document).
 3. A second painted screen joined beside it; check the seam.
-4. The whole square (about 3x3 screens), crowd and frame rate.
+4. The whole square (3x3 screens), crowd and frame rate. **Built** (0.5.0-village, see below).
 
 ## Step 2 as built
 - Scene: `game/scenes/painted_square/square_screen.tscn`, the main scene of the village app (`dev.herencia.village`, `PROFILE=android_village tools/android/build_apk.sh`). The menu button opens the grey-box village.
@@ -29,6 +29,14 @@ It is a trial scene, not the content format. Painted maps, outlines and front pi
 - Three more villagers walk screen 2, one crosses the join. Test: `test_player_walks_across_the_join_into_screen_two`.
 - Tooling note: the cloud sandbox cannot upload to PixelLab, so images go as inline base64, which fails above about 5k characters. Inpaint is limited to 256 px a side on this plan. Keep seam patches small (128x256, 24 colours).
 - Known: the papel picado string in screen 1 ends at the join; the church steps are not walkable yet.
+
+## Step 4 as built: the whole square (0.5.0-village)
+- Approved by Matt as square v22 (2026-12-13). One section canvas, 2000x1088, in `art/painted/square/`: `ground.png`, `overhead.png`, `night_glow.png`, `walk.png` (where feet go, 4 px grid), `cutouts/` (masks of painted poles, posts and a roof edge), `props.json` (78 placed props with owner, purpose and anchor).
+- `python tools/art/build_square.py` cuts the nine 688x384 screens (step 656x352) into `content/village_greybox/assets/painted/square/`, turns the walk mask into rectangles per screen, prop footprints into solids, lamps into lights, and writes `painted/square.json` plus the section's screens and 12 joins in the world plan. Every screen is a crop of one canvas, so seams are pixel identical and walk outlines agree on every join (validator: E_SEAM_PIXELS, E_JOIN_WALK). Edit the canvas or the props, then rerun the script.
+- Props are drawn by the scene from the painted file's `props` list (bottom centre of the art at `at`), depth sorted with the people. Library pieces live in `content/village_greybox/assets/painted/props/`, snapped to the village palette.
+- Garden grass inside the hedges counts as ground so the trees stand on it; the hedges keep people out.
+- Crowd: 25 people (11 vendors at their stalls and carts, 14 walkers), routes planned on the walk mask so no straight walk crosses blocked ground.
+- Feet are tested against a bitmap of the outline (one lookup), not polygon by polygon.
 
 ## Known limits
 - A few stray pixels in the painting still need hand clean-up.
