@@ -4,7 +4,9 @@
     python tools/art/scale_check.py screen.png --find x y w h [--find x y w h ...] [--out overlay.png]
 
 The ledger is the screen's `buildings` list (or a file holding {"buildings": [...]}): each wall face with its
-storeys, door rects and window rects, measured from the painting including frames. Each rect is checked
+storeys, roof rect, door rects and window rects, measured from the painting including frames. Roofs may differ in
+style and colour (Matt, 2026-12-13); the check is that the tile repeats at the game's scale and that the roof
+starts on its wall and stops at the building's edges. Each rect is checked
 against art/scale/size-table.json with the same code as the validator, and the painting must show an edge
 along each rect. With --find, dark openings on the given wall faces are proposed as a starting ledger
 (check them by eye and add what the finder missed, such as light-coloured shutters).
@@ -28,19 +30,21 @@ sys.path.insert(0, str(ROOT / "tools" / "validator"))
 from herencia_validator import buildings as bld  # noqa: E402
 
 TABLE = ROOT / "art" / "scale" / "size-table.json"
-COLORS = {"wall": (255, 255, 255), "doors": (255, 80, 80), "windows": (80, 180, 255)}
+COLORS = {"wall": (255, 255, 255), "roof": (255, 200, 60), "doors": (255, 80, 80), "windows": (80, 180, 255)}
 
 
-def overlay(img, ledger, path):
+def overlay(img, ledger, path, rgb):
     big = img.convert("RGB").resize((img.width * 2, img.height * 2), Image.NEAREST)
     d = ImageDraw.Draw(big)
     for b in ledger:
-        for group in ("wall", "doors", "windows"):
-            rects = [b["wall"]] if group == "wall" else b.get(group, [])
+        for group in ("wall", "roof", "doors", "windows"):
+            rects = [b[group]] if group in ("wall", "roof") and group in b else b.get(group, []) if group not in ("wall", "roof") else []
             for r in rects:
                 x, y, w, h = bld.rect_tuple(r)
                 d.rectangle((x * 2, y * 2, (x + w) * 2 - 1, (y + h) * 2 - 1), outline=COLORS[group])
                 label = f"{w}x{h}" if group != "wall" else f"{b['id']} {w}x{h} s{b.get('storeys', 1)}"
+                if group == "roof":
+                    label = f"roof {w}x{h} tile {bld.tile_period(rgb, (x, y, w, h))}"
                 d.text((x * 2 + 2, y * 2 + 2), label, fill=COLORS[group])
     big.save(path)
 
@@ -77,7 +81,7 @@ def main(argv=None):
     faces = []
     for b in ledger:
         for code, suffix, template, a in bld.check_building(rgb, b, table):
-            errors += 1
+            errors += not code.startswith("W_")
             print(f"{code} {b['id']}{suffix}: {template.format(**a)}")
         faces.append((rgb, b))
     for i, score, med in bld.detail_outliers(faces):
@@ -90,7 +94,7 @@ def main(argv=None):
                   f"windows {[f'{r['w']}x{r['h']}' for r in b.get('windows', [])]} "
                   f"detail {bld.detail(rgb, w):.3f}")
     if args.out:
-        overlay(img, ledger, args.out)
+        overlay(img, ledger, args.out, rgb)
     print(f"{len(ledger)} buildings, {errors} errors")
     return 1 if errors else 0
 

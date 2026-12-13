@@ -329,7 +329,7 @@
           },
           "buildings": {
             "type": "array",
-            "description": "Building ledger (docs/ART_STANDARDS.md section 4): every wall face on the screen with its doors and windows, measured from the painting in screen pixels, including frames. Checked against art/scale/size-table.json.",
+            "description": "Building ledger (docs/ART_STANDARDS.md section 4): every wall face on the screen with its roof, doors and windows, measured from the painting in screen pixels, including frames. Checked against art/scale/size-table.json; roofs must start on their wall and stop at the building's edges.",
             "items": {
               "type": "object",
               "required": [
@@ -362,6 +362,18 @@
                   "items": {
                     "$ref": "common.schema.json#/$defs/pixel_rect"
                   }
+                },
+                "roof": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect",
+                  "description": "The roof above the wall face: from the ridge or parapet top down to the eave, across the building's width."
+                },
+                "roof_kind": {
+                  "enum": [
+                    "tile",
+                    "flat"
+                  ],
+                  "default": "tile",
+                  "description": "tile roofs must repeat at the game's tile scale; flat azoteas are not period checked."
                 }
               }
             }

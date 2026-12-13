@@ -326,7 +326,7 @@ class PaintedChecker:
                 bp = f"{p}/buildings/{j}"
                 ok = True
                 for code, suffix, template, args in bld.check_building(rgb, b, table):
-                    v.err(code, ctx, bp + suffix, template, **args)
+                    (v.warn if code.startswith("W_") else v.err)(code, ctx, bp + suffix, template, **args)
                     ok = ok and code != "E_BUILDING_BOUNDS"
                 if ok:
                     faces.append((rgb, b))

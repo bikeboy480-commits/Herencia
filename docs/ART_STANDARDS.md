@@ -34,10 +34,8 @@ Village materials (from the square, v19):
 | Cobble | quilted 24 px blocks, 6 px overlap, best of 160 patches | stone ramp 168,150,138 / 140,122,114 / 110,95,99 / 87,74,92 / 61,52,69, plus moss | patch quilting from one sample (screen 02 crop x 395-548, y 300-384), in section coordinates |
 | Sidewalk | 22x11 slab, running bond, half offset per row | base 241,230,210; 18% of slabs 229,220,203; joints 196,178,159 (1 px right and bottom); speckle 221,205,183 at 1.2% | procedural, in section coordinates |
 
-| Clay tile roof | one tile drawing: one unit size (about 12x10 px) and one ramp | the stone and accent ramps of the area palette | one approved sample tiled or quilted over every tile roof, in section coordinates; stains and moss added after |
-| Flat azotea | one concrete rendering, one parapet trim | ground ramp | same |
 
-Roofs are surfaces too (found on the square, 2026-12-13: six different clay tile drawings and two concrete renderings across nine screens). A facade generation gives the roof shape (eave line, gable, parapet); the tile skin is laid from the one sample like the cobbles.
+Roofs are not one material. Matt (2026-12-13): different tile colours and styles from house to house are welcome and read as authentic. What must hold: every tile is drawn at the game's scale (a tile repeats every 9 to 16 px across the roof; the approved north row is 11 to 13), and every roof starts on its own wall and stops at its own building's edges (eave within 4 px of the wall top, sides within 8 px of the wall sides, never cut by a join). Both are measured through the building ledger (`roof` rect, section 4).
 
 Scripts: herencia-content `art-src/` alongside each area's screens (village square: `material.py`, `seams.py`).
 
@@ -66,7 +64,7 @@ Each area writes its recipe (village: square-recipe.md): the shared kit that mak
 | Stair step | 8 | every step in the game |
 
 - A facade is generated at its exact wall rect with these sizes in the prompt, as one piece per building, with the neighbour facade as the style reference, so neighbours share one detail level.
-- **Building ledger.** Every screen lists its buildings in the painted data (`buildings`: wall rect, storeys, door rects, window rects), measured from the painting. `python tools/art/scale_check.py screen.png ledger.json --out overlay.png` checks a preview; the validator checks the data the same way: `E_BUILDING_SCALE` (off the table), `E_BUILDING_EDGE` (the painting has no edge where the ledger says, so the numbers were not measured), `W_BUILDING_DETAIL` (a wall with under 70% of the section's median detail: flatter than its neighbours), `W_BUILDING_LEDGER` (a screen at status data or approved with no ledger). `--find x y w h` proposes the openings on a wall face as a starting ledger.
+- **Building ledger.** Every screen lists its buildings in the painted data (`buildings`: wall rect, storeys, roof rect, door rects, window rects), measured from the painting. `python tools/art/scale_check.py screen.png ledger.json --out overlay.png` checks a preview; the validator checks the data the same way: `E_BUILDING_SCALE` (off the table), `E_BUILDING_EDGE` (the painting has no edge where the ledger says, so the numbers were not measured), `E_BUILDING_ROOF` (a roof that does not start on its wall or stop at its edges), `W_BUILDING_ROOF` (tiles that repeat outside 9 to 16 px, or no tiles on a roof not marked flat), `W_BUILDING_DETAIL` (a wall with under 70% of the section's median detail: flatter than its neighbours), `W_BUILDING_LEDGER` (a screen at status data or approved with no ledger). `--find x y w h` proposes the openings on a wall face as a starting ledger.
 - A building is reviewed next to its neighbours at 3x, never alone: same door height, same window height, same wall texture density along a row.
 - **No wires or strings painted into facades.** Wires and papel picado live on the overhead layer only, strung pole to pole along streets (vil.prop.pole) or lamp to lamp, never across the open square, with one service drop per house that ends at a wall bracket (a drawn insulator knob under the eave), not at a smudge. A facade prompt says "no wires, no cables, no strings". Painted wires that end in mid-wall are inpainted out.
 
@@ -101,7 +99,7 @@ In data, props are placed in section space in the painted file's `props` list wi
 ## 7. Review checklist (before Matt sees a screen or batch)
 
 1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
-2. Each ground surface and roof uses its area material: same stone or tile size, colours and bond across every screen. Look at every join at 3x and every roof row side by side.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.

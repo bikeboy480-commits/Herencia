@@ -21,6 +21,9 @@ FIND_DARK = 45          # an opening is this much darker than the wall's median 
 FIND_FILL = 0.45        # and fills at least this share of its bounding box
 FIND_MIN, FIND_MAX = 12, 80
 FRAME_MAX = 6           # how far a pale frame may extend an opening on each side
+TILE_WIDTH = (9, 16)    # a clay tile drawn 9 to 16 px wide reads at the game's scale (north row of the square: 11 to 13)
+ROOF_EAVE = 4           # the roof's bottom edge sits this close to the top of its wall face
+ROOF_OVERHANG = 8       # a roof may run this far past either side of its wall
 
 
 def rect_tuple(r):
@@ -133,6 +136,26 @@ def find_openings(rgb, wall):
     return sorted(out)
 
 
+def tile_period(rgb, rect, lo=4, hi=40, floor=0.25):
+    """Width of the repeating tile across a roof rect: the first autocorrelation peak of the column means.
+    None when nothing repeats (a flat roof, or too small a rect)."""
+    x, y, w, h = rect
+    hi = min(hi, w // 2)
+    if hi <= lo or h < 2:
+        return None
+    lum = (rgb[y:y + h, x:x + w].astype(int) @ [299, 587, 114]) // 1000
+    sig = lum.mean(axis=0)
+    sig = sig - sig.mean()
+    if np.abs(sig).max() < 1e-6:
+        return None
+    ac = np.correlate(sig, sig, "full")[len(sig) - 1:]
+    ac = ac / ac[0]
+    for lag in range(lo, min(hi, len(ac) - 1)):
+        if ac[lag] >= floor and ac[lag] >= ac[lag - 1] and ac[lag] >= ac[lag + 1]:
+            return lag
+    return None
+
+
 def check_building(rgb, b, table):
     """Yield (code, pointer_suffix, template, args) for one building against the painting and size table."""
     hh, ww = rgb.shape[:2]
@@ -150,6 +173,27 @@ def check_building(rgb, b, table):
             yield ("E_BUILDING_SCALE", "/wall", "wall face is {h} px for {n} storeys, size table says {want} "
                    "({pct}% off, limit {lim}%)",
                    {"h": whei, "n": storeys, "want": storeys * want["h"], "pct": round(off * 100), "lim": round(tol * 100)})
+    if "roof" in b:
+        rx, ry, rw, rh = rect_tuple(b["roof"])
+        if rx < 0 or ry < 0 or rx + rw > ww or ry + rh > hh:
+            yield "E_BUILDING_BOUNDS", "/roof", "roof rect is outside the screen", {}
+        else:
+            eave = (ry + rh) - wy
+            if abs(eave) > ROOF_EAVE:
+                yield ("E_BUILDING_ROOF", "/roof", "roof bottom is {d} px from the top of its wall face (limit {lim}): "
+                       "the roof does not start on its wall", {"d": eave, "lim": ROOF_EAVE})
+            left, right = rx - wx, (rx + rw) - (wx + wwid)
+            if abs(left) > ROOF_OVERHANG or abs(right) > ROOF_OVERHANG:
+                yield ("E_BUILDING_ROOF", "/roof", "roof runs {l} px past the left and {r} px past the right of its wall "
+                       "(limit {lim} each side): the roof does not stop at the building's edge",
+                       {"l": -left, "r": right, "lim": ROOF_OVERHANG})
+            if b.get("roof_kind", "tile") == "tile":
+                period = tile_period(rgb, (rx, ry, rw, rh))
+                if period is None:
+                    yield "W_BUILDING_ROOF", "/roof", "no repeating tile found across the roof; is it flat?", {}
+                elif not TILE_WIDTH[0] <= period <= TILE_WIDTH[1]:
+                    yield ("W_BUILDING_ROOF", "/roof", "tiles repeat every {p} px; tiles at the game's scale are {lo} to "
+                           "{hi} px wide", {"p": period, "lo": TILE_WIDTH[0], "hi": TILE_WIDTH[1]})
     for group, kinds in (("doors", DOOR_KINDS), ("windows", (WINDOW_KIND,))):
         for j, r in enumerate(b.get(group, [])):
             x, y, w, h = rect_tuple(r)

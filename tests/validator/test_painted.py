@@ -432,3 +432,42 @@ def test_find_openings_on_facade(pws):
     rgb = np.asarray(Image.open(pws.root / "tst_core" / "assets/painted/p1_ground.png").convert("RGBA"))[..., :3]
     found = bld.find_openings(rgb, WALL)
     assert (16, 6, 15, 15) in found and (40, 10, 15, 28) in found
+
+
+def _roof(ws, period=12, rect=(10, 0, 70, 12)):
+    """Paint vertical tile stripes above the wall face, so the roof repeats every `period` px."""
+    path = ws.root / "tst_core" / "assets/painted/p1_ground.png"
+    img = Image.open(path).convert("RGBA")
+    px = img.load()
+    x, y, w, h = rect
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            px[xx, yy] = (0xc0, 0x50, 0x30, 255) if (xx // (period // 2)) % 2 else (0x80, 0x30, 0x20, 255)
+    img.save(path)
+
+
+def test_roof_on_its_wall(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=(), windows=())
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(size=[96, 64]))
+    wall = {"x": 10, "y": 20, "w": 70, "h": 40}
+    _roof(pws, rect=(10, 8, 70, 12))
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(
+        buildings=[{"id": "casa", "wall": wall, "roof": {"x": 10, "y": 8, "w": 70, "h": 12}, "doors": [], "windows": []}]))
+    assert _issues(pws, BLD) == []
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof={"x": 10, "y": 0, "w": 70, "h": 12}))
+    assert "E_BUILDING_ROOF" in _issues(pws, BLD)          # a gap between roof and wall
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof={"x": 0, "y": 8, "w": 96, "h": 12}))
+    assert "E_BUILDING_ROOF" in _issues(pws, BLD)          # roof runs past the building
+
+
+def test_roof_tile_scale(pws, monkeypatch):
+    _half_table(monkeypatch)
+    _facade(pws, doors=(), windows=())
+    wall = {"x": 10, "y": 20, "w": 70, "h": 40}
+    _roof(pws, period=6, rect=(10, 8, 70, 12))
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(
+        buildings=[{"id": "casa", "wall": wall, "roof": {"x": 10, "y": 8, "w": 70, "h": 12}, "doors": [], "windows": []}]))
+    assert _issues(pws, BLD) == ["W_BUILDING_ROOF"]
+    pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof_kind="flat"))
+    assert _issues(pws, BLD) == []
