@@ -174,10 +174,10 @@
      }
     },
     {
-     "id": "vend_fruta",
+     "id": "vend_verdura",
      "sprite": "vgb.spr.abuela_3",
      "speed": 0,
-     "start": [398, 404],
+     "start": [398, 514],
      "routine": {
       "day": [
        ["look", "left"],

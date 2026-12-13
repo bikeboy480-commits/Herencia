@@ -193,12 +193,6 @@
      "y": 276,
      "w": 52,
      "h": 24
-    },
-    {
-     "x": 309,
-     "y": 374,
-     "w": 73,
-     "h": 10
     }
    ],
    "lights": [
@@ -1247,12 +1241,6 @@
      "y": 344,
      "w": 56,
      "h": 16
-    },
-    {
-     "x": 309,
-     "y": 22,
-     "w": 73,
-     "h": 40
     },
     {
      "x": 311,
@@ -3832,16 +3820,6 @@
    "purpose": "Weekly tianguis stall",
    "anchor": "stall",
    "anchor_to": "north curb row"
-  },
-  {
-   "id": "side2_fruit_1",
-   "section": "vgb.section.square",
-   "image": "assets/painted/props/side2_fruit.png",
-   "at": [345, 414],
-   "owner": "Market vendor (fruit)",
-   "purpose": "Weekly tianguis stall",
-   "anchor": "stall",
-   "anchor_to": "west sidewalk row"
   },
   {
    "id": "side2_veg_1",

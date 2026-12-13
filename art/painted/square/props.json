@@ -339,19 +339,6 @@
   "anchor_to": "north curb row"
  },
  {
-  "id": "side2_fruit_1",
-  "section": "vgb.section.square",
-  "image": "assets/painted/props/side2_fruit.png",
-  "at": [
-   345,
-   414
-  ],
-  "owner": "Market vendor (fruit)",
-  "purpose": "Weekly tianguis stall",
-  "anchor": "stall",
-  "anchor_to": "west sidewalk row"
- },
- {
   "id": "side2_veg_1",
   "section": "vgb.section.square",
   "image": "assets/painted/props/side2_veg.png",
