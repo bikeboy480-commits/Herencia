@@ -230,3 +230,31 @@ def test_material_check_finds_leftovers():
     found = mc.debris(dirty)
     assert found[20, 30] and found[5, 60] and not found[30, 75]
     assert len(mc.clusters(found)) == 2
+
+
+# ---------------------------------------------------------------- layered section canvases
+def test_layers_compose_guard_and_ora(tmp_path):
+    sys.path.insert(0, str(TOOLS))
+    import layers as L
+    ground = Image.new("RGBA", (40, 30), (200, 190, 180, 255))
+    obj = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
+    obj.paste(Image.new("RGBA", (6, 6), (180, 60, 40, 255)), (10, 10))
+    for d in ("new", "old"):
+        (tmp_path / d).mkdir()
+        ground.save(tmp_path / d / "ground.png")
+        obj.save(tmp_path / d / "objects.png")
+    stack = {"size": [40, 30], "layers": [{"name": "ground", "file": "ground.png"},
+                                          {"name": "objects", "file": "objects.png"}]}
+    (tmp_path / "new" / "stack.json").write_text(json.dumps(stack))
+    st, root = L.load_stack(tmp_path / "new" / "stack.json")
+    assert L.compose(st, root).getpixel((12, 12)) == (180, 60, 40, 255)
+    rows, failed = L.guard(st, root, tmp_path / "old", set())
+    assert not failed and all(n == 0 for _, n, _ in rows)
+    g = ground.copy(); g.putpixel((1, 1), (0, 0, 0, 255)); g.save(tmp_path / "new" / "ground.png")
+    rows, failed = L.guard(st, root, tmp_path / "old", {"objects"})
+    assert failed and rows[0][1] == 1                       # ground changed but only objects was allowed
+    assert not L.guard(st, root, tmp_path / "old", {"ground"})[1]
+    L.write_ora(st, root, tmp_path / "s.ora")
+    g.putpixel((2, 2), (9, 9, 9, 255)); g.save(tmp_path / "new" / "ground.png")
+    assert L.read_ora(tmp_path / "s.ora", st, root) == ["objects", "ground"]
+    assert Image.open(tmp_path / "new" / "ground.png").getpixel((2, 2)) == (200, 190, 180, 255)
