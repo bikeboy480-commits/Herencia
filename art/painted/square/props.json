@@ -1,0 +1,1006 @@
+[
+ {
+  "id": "planter_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   275,
+   884
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "sidewalk",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "lamp_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   1462,
+   262
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "sidewalk",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "lamp_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   1872,
+   262
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "sidewalk",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "planter_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   1548,
+   246
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "sidewalk",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "planter_3",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   1764,
+   246
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "sidewalk",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "planter_4",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   1517,
+   480
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "arcade",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "planter_5",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   1812,
+   480
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "arcade",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "lamp_3",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   1432,
+   652
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "garden_edge",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "laurel_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/laurel.png",
+  "at": [
+   781,
+   542
+  ],
+  "owner": "Municipio",
+  "purpose": "Shade tree in the garden",
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
+ },
+ {
+  "id": "laurel_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/laurel.png",
+  "at": [
+   1219,
+   542
+  ],
+  "owner": "Municipio",
+  "purpose": "Shade tree in the garden",
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
+ },
+ {
+  "id": "jacaranda_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/jacaranda.png",
+  "at": [
+   781,
+   706
+  ],
+  "owner": "Municipio",
+  "purpose": "Shade tree in the garden",
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
+ },
+ {
+  "id": "jacaranda_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/jacaranda.png",
+  "at": [
+   1219,
+   706
+  ],
+  "flip": true,
+  "owner": "Municipio",
+  "purpose": "Shade tree in the garden",
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
+ },
+ {
+  "id": "kiosk_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/kiosk.png",
+  "at": [
+   1000,
+   644
+  ],
+  "owner": "Municipio",
+  "purpose": "Bandstand for Sunday music",
+  "anchor": "garden_edge",
+  "anchor_to": "garden centre"
+ },
+ {
+  "id": "lamp_4",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   878,
+   604
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "garden_edge",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "lamp_5",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   1122,
+   604
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "garden_edge",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "bench_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   736,
+   600
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   816,
+   600
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_3",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1184,
+   600
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_4",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1264,
+   600
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "lamp_6",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   262,
+   588
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "garden_edge",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "planter_6",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/planter.png",
+  "at": [
+   148,
+   708
+  ],
+  "owner": "Municipio",
+  "purpose": "Flowers on the square",
+  "anchor": "sidewalk",
+  "anchor_to": "beside the walk"
+ },
+ {
+  "id": "food_cart_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/food_cart.png",
+  "at": [
+   605,
+   712
+  ],
+  "owner": "Elotero",
+  "purpose": "Sells corn to the market crowd",
+  "anchor": "curb",
+  "anchor_to": "garden west curb"
+ },
+ {
+  "id": "front_flowers_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/front_flowers.png",
+  "at": [
+   345,
+   300
+  ],
+  "owner": "Market vendor (flowers)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "north curb row"
+ },
+ {
+  "id": "front_pottery_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/front_pottery.png",
+  "at": [
+   463,
+   300
+  ],
+  "owner": "Market vendor (pottery)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "north curb row"
+ },
+ {
+  "id": "front_sweets_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/front_sweets.png",
+  "at": [
+   577,
+   300
+  ],
+  "owner": "Market vendor (sweets)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "north curb row"
+ },
+ {
+  "id": "front_juice_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/front_juice.png",
+  "at": [
+   683,
+   300
+  ],
+  "owner": "Market vendor (juice)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "north curb row"
+ },
+ {
+  "id": "side2_veg_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/side2_veg.png",
+  "at": [
+   345,
+   522
+  ],
+  "owner": "Market vendor (veg)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "west sidewalk row"
+ },
+ {
+  "id": "side2_textile_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/side2_textile.png",
+  "at": [
+   345,
+   630
+  ],
+  "owner": "Market vendor (textile)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "west sidewalk row"
+ },
+ {
+  "id": "side2_household_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/side2_household.png",
+  "at": [
+   345,
+   734
+  ],
+  "owner": "Market vendor (household)",
+  "purpose": "Weekly tianguis stall",
+  "anchor": "stall",
+  "anchor_to": "west sidewalk row"
+ },
+ {
+  "id": "cafe_red_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/cafe_red.png",
+  "at": [
+   1615,
+   500
+  ],
+  "owner": "Cafe in the portal",
+  "purpose": "Outdoor tables",
+  "anchor": "arcade",
+  "anchor_to": "arcade front"
+ },
+ {
+  "id": "cafe_red_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/cafe_red.png",
+  "at": [
+   1690,
+   505
+  ],
+  "flip": true,
+  "owner": "Cafe in the portal",
+  "purpose": "Outdoor tables",
+  "anchor": "arcade",
+  "anchor_to": "arcade front"
+ },
+ {
+  "id": "cafe_red_3",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/cafe_red.png",
+  "at": [
+   1765,
+   500
+  ],
+  "owner": "Cafe in the portal",
+  "purpose": "Outdoor tables",
+  "anchor": "arcade",
+  "anchor_to": "arcade front"
+ },
+ {
+  "id": "cafe_red_4",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/cafe_red.png",
+  "at": [
+   1660,
+   560
+  ],
+  "flip": true,
+  "owner": "Cafe in the portal",
+  "purpose": "Outdoor tables",
+  "anchor": "arcade",
+  "anchor_to": "arcade front"
+ },
+ {
+  "id": "cafe_red_5",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/cafe_red.png",
+  "at": [
+   1740,
+   562
+  ],
+  "owner": "Cafe in the portal",
+  "purpose": "Outdoor tables",
+  "anchor": "arcade",
+  "anchor_to": "arcade front"
+ },
+ {
+  "id": "fuente_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/fuente.png",
+  "at": [
+   1690,
+   712
+  ],
+  "owner": "Municipio",
+  "purpose": "Public fountain",
+  "anchor": "sidewalk",
+  "anchor_to": "centre of the east plaza"
+ },
+ {
+  "id": "bench_5",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1590,
+   712
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "sidewalk",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_6",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1792,
+   712
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "sidewalk",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "paletas_lb_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/paletas_lb.png",
+  "at": [
+   1392,
+   700
+  ],
+  "owner": "Paletero",
+  "purpose": "Ice pops",
+  "anchor": "curb",
+  "anchor_to": "curb"
+ },
+ {
+  "id": "news_green_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/news_green.png",
+  "at": [
+   1405,
+   260
+  ],
+  "owner": "Newspaper seller",
+  "purpose": "Papers and magazines",
+  "anchor": "sidewalk",
+  "anchor_to": "beside the red shop"
+ },
+ {
+  "id": "shine_0_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/shine_0.png",
+  "at": [
+   1565,
+   472
+  ],
+  "owner": "Bolero",
+  "purpose": "Shoe shine",
+  "anchor": "arcade",
+  "anchor_to": "beside benches"
+ },
+ {
+  "id": "crates_0_85_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/crates_0_85.png",
+  "at": [
+   1910,
+   542
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "flowers_0_85_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/flowers_0_85.png",
+  "at": [
+   1955,
+   542
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "pot_m_agave_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_agave.png",
+  "at": [
+   1855,
+   742
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_palm_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_palm.png",
+  "at": [
+   1945,
+   742
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "bin_0_70_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bin_0_70.png",
+  "at": [
+   1982,
+   745
+  ],
+  "owner": "Household",
+  "purpose": "Trash pickup",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_geranium_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_geranium.png",
+  "at": [
+   1690,
+   234
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_ivy_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_ivy.png",
+  "at": [
+   1780,
+   234
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_s_pink_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_s_pink.png",
+  "at": [
+   1610,
+   236
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_talavera_fern_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_talavera_fern.png",
+  "at": [
+   1975,
+   236
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "car_white_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/car_white.png",
+  "at": [
+   1905,
+   792
+  ],
+  "owner": "Resident of the orange house",
+  "purpose": "Parked car",
+  "anchor": "curb",
+  "anchor_to": "kerb below the orange house"
+ },
+ {
+  "id": "lamp_7",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   930,
+   762
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "sidewalk",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "lamp_8",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/lamp.png",
+  "at": [
+   1080,
+   762
+  ],
+  "owner": "Municipio",
+  "purpose": "Street lighting",
+  "anchor": "sidewalk",
+  "anchor_to": "sidewalk edge"
+ },
+ {
+  "id": "bench_7",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   700,
+   764
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_8",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   820,
+   764
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_9",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1180,
+   764
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "bench_10",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bench.png",
+  "at": [
+   1300,
+   764
+  ],
+  "owner": "Municipio",
+  "purpose": "Public seating",
+  "anchor": "garden_edge",
+  "anchor_to": "faces the walk"
+ },
+ {
+  "id": "shine_2_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/shine_2.png",
+  "at": [
+   760,
+   764
+  ],
+  "owner": "Bolero",
+  "purpose": "Shoe shine",
+  "anchor": "garden_edge",
+  "anchor_to": "beside benches"
+ },
+ {
+  "id": "globos_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/globos.png",
+  "at": [
+   1040,
+   790
+  ],
+  "owner": "Balloon seller",
+  "purpose": "Balloons for families",
+  "anchor": "garden_edge",
+  "anchor_to": "garden gate"
+ },
+ {
+  "id": "paletas_y_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/paletas_y.png",
+  "at": [
+   620,
+   790
+  ],
+  "owner": "Paletero",
+  "purpose": "Ice pops",
+  "anchor": "curb",
+  "anchor_to": "curb"
+ },
+ {
+  "id": "crates_1_80_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/crates_1_80.png",
+  "at": [
+   280,
+   800
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "baskets_80_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/baskets_80.png",
+  "at": [
+   280,
+   838
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "pot_m_herbs_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_herbs.png",
+  "at": [
+   122,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_s_geranium_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_s_geranium.png",
+  "at": [
+   243,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_succulent_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_succulent.png",
+  "at": [
+   268,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "crates_2_85_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/crates_2_85.png",
+  "at": [
+   392,
+   1084
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "flowers_1_85_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/flowers_1_85.png",
+  "at": [
+   458,
+   1084
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "chair_fold_65_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/chair_fold_65.png",
+  "at": [
+   575,
+   1082
+  ],
+  "owner": "Household",
+  "purpose": "Sitting out at the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_talavera_agave_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_talavera_agave.png",
+  "at": [
+   662,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "bin_1_70_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/bin_1_70.png",
+  "at": [
+   742,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Trash pickup",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "pot_m_yellow_cactus_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_m_yellow_cactus.png",
+  "at": [
+   1330,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "flowers_0_85_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/flowers_0_85.png",
+  "at": [
+   1468,
+   1084
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "baskets_80_2",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/baskets_80.png",
+  "at": [
+   1522,
+   1084
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "chair_red_70_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/chair_red_70.png",
+  "at": [
+   1690,
+   1082
+  ],
+  "owner": "Household",
+  "purpose": "Sitting out at the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "crates_3_85_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/crates_3_85.png",
+  "at": [
+   1802,
+   1084
+  ],
+  "owner": "Shop in the house behind",
+  "purpose": "Goods on display",
+  "anchor": "doorway",
+  "anchor_to": "shop door"
+ },
+ {
+  "id": "pot_s_ivy_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/pot_s_ivy.png",
+  "at": [
+   1985,
+   1084
+  ],
+  "owner": "Household",
+  "purpose": "Plants by the door",
+  "anchor": "wall",
+  "anchor_to": "house wall"
+ },
+ {
+  "id": "tamales_0_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/tamales_0.png",
+  "at": [
+   872,
+   1084
+  ],
+  "owner": "Tamalero",
+  "purpose": "Morning tamales",
+  "anchor": "sidewalk",
+  "anchor_to": "main street entrance"
+ },
+ {
+  "id": "paletas_pink_1",
+  "section": "vgb.section.square",
+  "image": "assets/painted/props/paletas_pink.png",
+  "at": [
+   1088,
+   1084
+  ],
+  "owner": "Paletero",
+  "purpose": "Ice pops",
+  "anchor": "curb",
+  "anchor_to": "curb"
+ }
+]

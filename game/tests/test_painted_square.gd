@@ -1,7 +1,8 @@
 extends RefCounted
-## Painted square, screens 1 and 2 (game/scenes/painted_square), loaded from painted-screen data:
-## the painting and its layers line up, everyone stays inside the walk outline through a whole day
-## and night, and the night lighting comes on and goes off again.
+## Painted square (game/scenes/painted_square), nine screens loaded from painted-screen data: the
+## painting and its layers line up, the placed props stand at their bases among the people,
+## everyone stays inside the walk outline through a whole day and night, and the night lighting
+## comes on and goes off again.
 
 const SCENE := "res://scenes/painted_square/square_screen.tscn"
 const STEP := 0.1
@@ -23,12 +24,12 @@ func _spawn() -> Node:
 func test_screens_load_from_data_and_layers_share_one_size() -> String:
 	var s := _spawn()
 	var msg := ""
-	if s.screens.size() != 2:
-		msg = "expected 2 painted screens, got %d" % s.screens.size()
+	if s.screens.size() != 9:
+		msg = "expected 9 painted screens, got %d" % s.screens.size()
 	for sc in s.screens:
 		var want := Vector2i(sc["size"][0], sc["size"][1])
 		var rels: Array = [sc["image"], sc["overhead"], sc["night_glow"]]
-		for c in sc["cutouts"]:
+		for c in sc.get("cutouts", []):
 			rels.append(c["image"])
 		for rel in rels:
 			var tex: Texture2D = s.registry.pack_texture(sc["_pack"], rel)
@@ -39,9 +40,29 @@ func test_screens_load_from_data_and_layers_share_one_size() -> String:
 	s.queue_free()
 	if msg != "":
 		return msg
-	if size != Vector2i(1344, 384):
-		return "section is %s, expected 1344x384" % size
-	return "" if lights == 10 else "expected 10 lights, got %d" % lights
+	if size != Vector2i(2000, 1088):
+		return "section is %s, expected 2000x1088" % size
+	return "" if lights == 18 else "expected 18 lights, got %d" % lights
+
+
+func test_props_stand_at_their_base_among_the_people() -> String:
+	var s := _spawn()
+	var data: Array = s.registry.section_props(s.SECTION)
+	var msg := ""
+	if data.size() < 60 or s.props.size() != data.size():
+		msg = "expected every placed prop drawn, got %d of %d" % [s.props.size(), data.size()]
+	for i in mini(data.size(), s.props.size()):
+		var sp: Sprite2D = s.props[i]
+		var box: Rect2i = sp.texture.get_image().get_used_rect()
+		var left := sp.position.x + sp.offset.x + (sp.texture.get_width() - box.end.x if sp.flip_h else box.position.x)
+		var foot := Vector2(left + box.size.x / 2.0, sp.position.y + sp.offset.y + box.end.y)
+		var at := Vector2(data[i]["at"][0], data[i]["at"][1])
+		if foot.distance_to(at) > 1.0:
+			msg = "%s art base %s, placed at %s" % [data[i]["id"], foot, at]
+		elif sp.get_parent() != s.actors:
+			msg = "%s is not depth sorted with the people" % data[i]["id"]
+	s.queue_free()
+	return msg
 
 
 func test_everyone_stays_on_the_ground_for_a_whole_day() -> String:

@@ -2,7 +2,7 @@
  "format": "herencia.pack",
  "id": "village_greybox",
  "namespace": "vgb",
- "version": "0.3.2",
+ "version": "0.4.0",
  "schema_version": "0.1",
  "classification": "noncanonical",
  "visibility": "public",

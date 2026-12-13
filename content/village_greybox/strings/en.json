@@ -46,6 +46,6 @@
   "vgb.str.letrero": "(Road sign: test text.)",
   "vgb.str.hallazgo": "(Something worth finding goes here.)",
   "vgb.str.sign_test_shop": "Test",
-  "vgb.str.sign_test_band": "Test: accents and Ñ"
+  "vgb.str.sign_test_band": "Accents, ñ"
  }
 }

@@ -1,9 +1,9 @@
-## Painted square, screens 1 and 2 (painted-area standard, steps 2 and 3): the first painted
-## screens of the main village square, joined side by side, walkable on the phone by day and night.
-## The ground is one painting made by PixelLab over the approved layout sketch, held to the village
-## palette. Feet stay inside a free-form outline, a few pieces of the painting pass in front of
-## people, villagers go about a short round, and at night the windows, the shop front and the
-## street lamp glow.
+## The painted village square: nine screens cut from one section canvas (docs/ART_STANDARDS.md),
+## walkable on the phone by day and night. Ground materials are laid by script, buildings are
+## painted, and the market stalls, trees, kiosk, benches, lamps, carts and pots are placed props
+## from the prop library, drawn in depth order with the people. Feet stay inside the walk outline,
+## a few painted pieces pass in front of people, villagers go about their rounds, and at night the
+## windows, shop fronts and street lamps glow.
 ##
 ## Everything about the screens comes from content data (painted screens of SECTION, in
 ## content/village_greybox/painted/, checked by the validator): paintings, layers, walk outline,
@@ -26,10 +26,14 @@ const NIGHT := Color("#3c4374")
 const VARY := Vector2(0.8, 1.25)
 ## How near the player must be to overhear a line said aloud.
 const HEAR_PX := 190.0
+## How far (px) nearest_ground looks pixel by pixel before falling back to the outline edges.
+const NEAR_SEARCH := 24
 
 
-## Built from the screen data, in section coordinates.
+## Built from the screen data, in section coordinates. `walkable` is the walk outline as one
+## bitmap, so a foot test is one lookup however many rectangles the outline has.
 var outlines: Array[PackedVector2Array] = []
+var walkable: BitMap
 var solids: Array[Rect2] = []
 var size := Vector2i.ZERO
 var start := Vector2.ZERO
@@ -58,6 +62,8 @@ var _glow: Sprite2D
 var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
+## The placed prop sprites.
+var props: Array[Sprite2D] = []
 
 
 func _ready() -> void:
@@ -81,6 +87,7 @@ func _ready() -> void:
 			var base := float(c["base_y"])
 			piece.position = _origin(sc) + Vector2(0, base)
 			piece.offset.y = -base
+	_props()
 	for sc in screens:
 		_layer(sc, "overhead", 20, self)
 	var movement := Tuning.load_section("movement")
@@ -194,10 +201,54 @@ func _read_screens() -> void:
 				solids.append(Rect2(o.x + sp["at"][0] - 12, o.y + sp["at"][1] - 7, 24, 14))
 		var end := Vector2i(o) + Vector2i(sc["size"][0], sc["size"][1])
 		size = Vector2i(maxi(size.x, end.x), maxi(size.y, end.y))
+	walkable = BitMap.new()
+	walkable.create(size)
+	for poly in outlines:
+		var box := Rect2i(Vector2i(poly[0]), Vector2i.ZERO)
+		for q in poly:
+			box = box.expand(Vector2i(q))
+		var corners := PackedVector2Array([Vector2(box.position), Vector2(box.end.x, box.position.y),
+			Vector2(box.end), Vector2(box.position.x, box.end.y)])
+		var is_rect := poly.size() == 4
+		for q in poly:
+			is_rect = is_rect and corners.has(q)
+		# outline corners are pixel centres, inclusive, as the validator draws them
+		var cells := Rect2i(box.position, box.size + Vector2i.ONE).intersection(Rect2i(Vector2i.ZERO, size))
+		if is_rect:
+			walkable.set_bit_rect(cells, true)
+			continue
+		for y in range(cells.position.y, cells.end.y):
+			for x in range(cells.position.x, cells.end.x):
+				if Geometry2D.is_point_in_polygon(Vector2(x, y), poly):
+					walkable.set_bit(x, y, true)
 	for sc in screens:
 		if not sc.get("spawns", []).is_empty():
 			start = _origin(sc) + Vector2(sc["spawns"][0]["at"][0], sc["spawns"][0]["at"][1])
 			break
+
+
+## The section's placed props: ground props stand in depth order with the people, at their base
+## (the bottom centre of the art); overhead props hang above everyone.
+func _props() -> void:
+	var boxes := {}
+	for pr in registry.section_props(SECTION):
+		var tex := registry.pack_texture(pr["_pack"], str(pr["image"]))
+		if tex == null:
+			continue
+		var key := str(pr["_pack"]) + ":" + str(pr["image"])
+		if not boxes.has(key):
+			boxes[key] = tex.get_image().get_used_rect()
+		var box: Rect2i = boxes[key]
+		var overhead := str(pr.get("layer", "ground")) == "overhead"
+		var s := _sprite(tex, 20 if overhead else 0, self if overhead else actors)
+		s.flip_h = bool(pr.get("flip", false))
+		var cx := box.position.x + box.size.x / 2.0
+		if s.flip_h:
+			cx = tex.get_width() - cx
+		s.position = Vector2(pr["at"][0], pr["at"][1])
+		s.offset = Vector2(-floorf(cx), -(box.position.y + box.size.y))
+		s.name = "prop_" + str(pr["id"])
+		props.append(s)
 
 
 func _layer(sc: Dictionary, key: String, z: int, parent: Node) -> Sprite2D:
@@ -449,10 +500,9 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 
 
 func on_ground(p: Vector2) -> bool:
-	for o in outlines:
-		if Geometry2D.is_point_in_polygon(p, o):
-			return true
-	return false
+	var x := floori(p.x)
+	var y := floori(p.y)
+	return x >= 0 and y >= 0 and x < size.x and y < size.y and walkable.get_bit(x, y)
 
 
 func keep_out(p: Vector2) -> Vector2:
@@ -486,7 +536,28 @@ func _round_person(p: Vector2, q: Vector2) -> Vector2:
 	return q + v / d
 
 
+## The nearest walkable pixel centre, searched in growing squares round p (feet only ever step a
+## few pixels off the outline); far off, the nearest point on any outline edge.
 func nearest_ground(p: Vector2) -> Vector2:
+	var cx := floori(p.x)
+	var cy := floori(p.y)
+	for r in range(1, NEAR_SEARCH + 1):
+		var best_d := INF
+		var best := Vector2.ZERO
+		for i in range(-r, r + 1):
+			for q in [Vector2i(cx + i, cy - r), Vector2i(cx + i, cy + r), Vector2i(cx - r, cy + i), Vector2i(cx + r, cy + i)]:
+				if q.x >= 0 and q.y >= 0 and q.x < size.x and q.y < size.y and walkable.get_bit(q.x, q.y):
+					var c := Vector2(q) + Vector2(0.5, 0.5)
+					var d := c.distance_squared_to(p)
+					if d < best_d:
+						best_d = d
+						best = c
+		if best_d < INF:
+			return best
+	return _nearest_edge(p)
+
+
+func _nearest_edge(p: Vector2) -> Vector2:
 	var best := outlines[0][0]
 	var best_d := INF
 	for o in outlines:
