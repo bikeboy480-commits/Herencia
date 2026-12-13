@@ -9,6 +9,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Scale, size table, prop library | [painted/scale-and-props.md](painted/scale-and-props.md), machine copy `art/scale/size-table.json` (props, doors, windows, storey) |
 | Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
+| Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
 ## 1. Scale
@@ -63,7 +64,7 @@ Each area writes its recipe (village: square-recipe.md): the shared kit that mak
 | Guardapolvo band | 12 to 16 | |
 | Stair step | 8 | every step in the game |
 
-- A facade is generated at its exact wall rect with these sizes in the prompt, as one piece per building, with the neighbour facade as the style reference, so neighbours share one detail level.
+- Facades are assembled from the area's facade kit of parts at table size, with unique detail added by inpaint (D-061, [art-section-pipeline.md](art-section-pipeline.md) section 2). The building ledger below is the backstop that measures the result.
 - **Building ledger.** Every screen lists its buildings in the painted data (`buildings`: wall rect, storeys, roof rect, door rects, window rects), measured from the painting. `python tools/art/scale_check.py screen.png ledger.json --out overlay.png` checks a preview; the validator checks the data the same way: `E_BUILDING_SCALE` (off the table), `E_BUILDING_EDGE` (the painting has no edge where the ledger says, so the numbers were not measured), `E_BUILDING_ROOF` (a roof that does not start on its wall or stop at its edges), `W_BUILDING_ROOF` (tiles that repeat outside 9 to 16 px, or no tiles on a roof not marked flat), `W_BUILDING_DETAIL` (a wall with under 70% of the section's median detail: flatter than its neighbours), `W_BUILDING_LEDGER` (a screen at status data or approved with no ledger). `--find x y w h` proposes the openings on a wall face as a starting ledger.
 - A building is reviewed next to its neighbours at 3x, never alone: same door height, same window height, same wall texture density along a row.
 - **No wires or strings painted into facades.** Wires and papel picado live on the overhead layer only, strung pole to pole along streets (vil.prop.pole) or lamp to lamp, never across the open square, with one service drop per house that ends at a wall bracket (a drawn insulator knob under the eave), not at a smudge. A facade prompt says "no wires, no cables, no strings". Painted wires that end in mid-wall are inpainted out.

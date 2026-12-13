@@ -45,12 +45,12 @@ Matt approves every stage of every section until he decides that spot checks are
   - the ground material on each stretch;
   - every object that crosses the edge (wires, strings, paths), with its position;
   - which screen is painted first and which one copies the strip.
-  Every sketch is drawn to match the ledger, which is how screens join without the cobble and edge-height mismatch found at the first join.
+  Every sketch is drawn to match the ledger, which is how screens join without the cobble and edge-height mismatch found at the first join. The sketch is gate 1 (plan) of the section pipeline, so it also carries the building ledger and the prop ledger.
 - **Matt approves:** the sketch, the section palette and the screen cut lines.
 
-### 4. Paint
-- **Output, one screen at a time:** a still with a scale check, then the screen in the game by day and by night, then each join with its neighbour.
-- **Matt approves:** each screen still, then the section's joined screens in the game.
+### 4. Paint (gated, D-061)
+- Painting follows the gates in [art-section-pipeline.md](art-section-pipeline.md): brief and reference board, plan (building and prop ledgers on the section canvas), structure (facade kit plus scripted ground, screens cut as crops of one canvas), dressing (props and people), then in game. Screens are never painted one at a time (D-060).
+- **Matt approves:** the plan and the structure of every section. Dressing and the in-game section are spot checks unless he asks to see them.
 
 ### 5. Section data and validation
 - **Output:** each screen's walk outline, solid areas, walk-behind cutouts with base lines, overhead layer, light map, lamps, NPC spots, routines and exits, as content JSON. Nothing is hand-placed in a script any more.
