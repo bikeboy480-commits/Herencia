@@ -251,7 +251,7 @@ def test_seam_cutouts_are_free_but_overhead_is_checked(pws):
     assert _issues(pws, SEAM) == ["W_SEAM_PIXELS"]
 
 
-def _prop_png(ws, rel="assets/props/bench.png", size=(62, 41), art=(58, 37), color=C3):
+def _prop_png(ws, rel="assets/painted/props/bench.png", size=(62, 41), art=(58, 37), color=C3):
     path = ws.root / "tst_core" / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -262,7 +262,7 @@ def _prop_png(ws, rel="assets/props/bench.png", size=(62, 41), art=(58, 37), col
 
 
 def _with_prop(ws, **over):
-    prop = {"id": "bench_1", "section": "tst.section.plaza", "image": "assets/props/bench.png", "kind": "bench",
+    prop = {"id": "bench_1", "section": "tst.section.plaza", "image": "assets/painted/props/bench.png", "kind": "bench",
             "at": [80, 50], "owner": "municipio", "purpose": "public seating", "anchor": "sidewalk"}
     prop.update(over)
     prop = {k: val for k, val in prop.items() if val is not None}
@@ -282,7 +282,7 @@ def test_prop_needs_owner_purpose_anchor(pws):
 
 def test_prop_ledger_fields_required(pws):
     _prop_png(pws)
-    prop = {"id": "b", "section": "tst.section.plaza", "image": "assets/props/bench.png", "at": [80, 50]}
+    prop = {"id": "b", "section": "tst.section.plaza", "image": "assets/painted/props/bench.png", "at": [80, 50]}
     pws.edit(PAINTED, lambda d: d.update(props=[prop]))
     assert "E_SCHEMA" in _issues(pws, ("E_SCHEMA",))
 
@@ -320,6 +320,15 @@ def test_prop_floating(pws):
     assert _with_prop(pws, id="hung", kind=None, at=[80, 30]) == []  # 10 px above it: against its anchor
     pws.edit(PAINTED, lambda d: d["props"][1].update(at=[80, 20]))
     assert _issues(pws, SEAM) == ["E_PROP_FLOATING"]              # 20 px out over nothing
+
+
+def test_garden_prop_may_stand_off_the_walk_outline(pws):
+    _prop_png(pws, art=(20, 10), size=(24, 14))
+    low = [[[0, 40], [96, 40], [96, 60], [0, 60]]]
+    pws.edit(PAINTED, lambda d: [s.update(ground=low) for s in d["screens"]])
+    assert "E_PROP_FLOATING" in _with_prop(pws, kind=None, at=[80, 20])   # 20 px from the walk outline
+    pws.edit(PAINTED, lambda d: d["props"].clear())
+    assert _with_prop(pws, kind=None, anchor="bed", at=[80, 20]) == []
 
 
 def test_roof_prop_must_be_off_ground(pws):

@@ -24,6 +24,7 @@ JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines
 SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
 SIZE_TABLE = Path(__file__).resolve().parents[3] / "art" / "scale" / "size-table.json"
 PROP_REACH = 12         # a ground prop's base must be on, or this close to, the walk outline
+OFF_GROUND_ANCHORS = ("roof", "eave", "lawn", "bed")   # props that stand away from the walk outline by design
 NO_OWNER = {"none", "nobody", "n/a", "na", "unknown", "tbd", "-", "--"}
 SEAM_LAYERS = ("image", "overhead")   # layers that must match pixel for pixel where two screens overlap
 SPOT_REACH = 20         # a solid spot counts as reachable if open ground this close to it is
@@ -297,7 +298,7 @@ class PaintedChecker:
                 if off_cols:
                     v.err("E_PROP_PALETTE", ctx, p + "/image", "{k} colors ({n} pixels) are outside the palette",
                           k=len(off_cols), n=sum(cnt for cnt, c in colors if c[3] > 0 and c[:3] in off_cols))
-            if pr.get("layer", "ground") == "ground" and pr["anchor"] not in ("roof", "eave"):
+            if pr.get("layer", "ground") == "ground" and pr["anchor"] not in OFF_GROUND_ANCHORS:
                 if not self._near_ground(items, ax, ay, PROP_REACH):
                     v.err("E_PROP_FLOATING", ctx, p + "/at", "base is not on or within {r} px of walkable ground; "
                           "props stand on paving against their anchor", r=PROP_REACH)
