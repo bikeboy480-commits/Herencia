@@ -34,7 +34,7 @@ It is a trial scene, not the content format. Painted maps, outlines and front pi
 - Approved by Matt as square v22 (2026-12-13). One section canvas, 2000x1088, in `art/painted/square/`: `ground.png`, `overhead.png`, `night_glow.png`, `walk.png` (where feet go, 4 px grid), `cutouts/` (masks of painted poles, posts and a roof edge), `props.json` (78 placed props with owner, purpose and anchor).
 - `python tools/art/build_square.py` cuts the nine 688x384 screens (step 656x352) into `content/village_greybox/assets/painted/square/`, turns the walk mask into rectangles per screen, prop footprints into solids, lamps into lights, and writes `painted/square.json` plus the section's screens and 12 joins in the world plan. Every screen is a crop of one canvas, so seams are pixel identical and walk outlines agree on every join (validator: E_SEAM_PIXELS, E_JOIN_WALK). Edit the canvas or the props, then rerun the script.
 - Props are drawn by the scene from the painted file's `props` list (bottom centre of the art at `at`), depth sorted with the people. Library pieces live in `content/village_greybox/assets/painted/props/`, snapped to the village palette.
-- Garden grass inside the hedges counts as ground so the trees stand on it; the hedges keep people out.
+- Garden trees stand in the planting beds inside the hedges (anchor `bed`); beds and hedges are not walkable.
 - Crowd: 25 people (11 vendors at their stalls and carts, 14 walkers), routes planned on the walk mask so no straight walk crosses blocked ground.
 - Feet are tested against a bitmap of the outline (one lookup), not polygon by polygon.
 

@@ -113,8 +113,8 @@
   ],
   "owner": "Municipio",
   "purpose": "Shade tree in the garden",
-  "anchor": "garden_edge",
-  "anchor_to": "garden bed"
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
  },
  {
   "id": "laurel_2",
@@ -126,8 +126,8 @@
   ],
   "owner": "Municipio",
   "purpose": "Shade tree in the garden",
-  "anchor": "garden_edge",
-  "anchor_to": "garden bed"
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
  },
  {
   "id": "jacaranda_1",
@@ -139,8 +139,8 @@
   ],
   "owner": "Municipio",
   "purpose": "Shade tree in the garden",
-  "anchor": "garden_edge",
-  "anchor_to": "garden bed"
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
  },
  {
   "id": "jacaranda_2",
@@ -153,8 +153,8 @@
   "flip": true,
   "owner": "Municipio",
   "purpose": "Shade tree in the garden",
-  "anchor": "garden_edge",
-  "anchor_to": "garden bed"
+  "anchor": "bed",
+  "anchor_to": "planting bed inside the hedge"
  },
  {
   "id": "kiosk_1",
