@@ -258,3 +258,38 @@ def test_layers_compose_guard_and_ora(tmp_path):
     g.putpixel((2, 2), (9, 9, 9, 255)); g.save(tmp_path / "new" / "ground.png")
     assert L.read_ora(tmp_path / "s.ora", st, root) == ["objects", "ground"]
     assert Image.open(tmp_path / "new" / "ground.png").getpixel((2, 2)) == (200, 190, 180, 255)
+
+
+def test_layers_hung_objects_follow_their_holder(tmp_path):
+    sys.path.insert(0, str(TOOLS))
+    import layers as L
+    (tmp_path / "objects").mkdir()
+    ground = Image.new("RGBA", (40, 30), (200, 190, 180, 255))
+    objs = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
+    over = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
+    lamp = Image.new("RGBA", (2, 20), (30, 30, 40, 255))
+    objs.paste(lamp, (5, 5)); lamp.save(tmp_path / "objects" / "lamp.png")
+    string = Image.new("RGBA", (20, 1), (200, 50, 50, 255))
+    over.paste(string, (7, 8)); string.save(tmp_path / "objects" / "string.png")
+    ground.save(tmp_path / "ground.png"); objs.save(tmp_path / "objects.png"); over.save(tmp_path / "overhead.png")
+    index = {"objects": [{"id": "lamp", "layer": "objects", "file": "objects/lamp.png", "at": [5, 5]},
+                         {"id": "string", "layer": "overhead", "file": "objects/string.png", "at": [7, 8],
+                          "hangs_from": [{"id": "lamp", "at": [7, 8]}]}]}
+    (tmp_path / "objects.json").write_text(json.dumps(index))
+    stack = {"size": [40, 30], "objects": "objects.json",
+             "layers": [{"name": n, "file": n + ".png"} for n in ("ground", "objects", "overhead")]}
+    (tmp_path / "stack.json").write_text(json.dumps(stack))
+    st, root = L.load_stack(tmp_path / "stack.json")
+    assert L.check_objects(st, root) == []
+    img, gone = L.compose_hidden(st, root, ["lamp"])
+    assert gone == ["lamp", "string"] and img.getpixel((10, 8)) == (200, 190, 180, 255)
+    # move the lamp 3 px in its layer and in the index, but not the string: the end floats
+    moved = Image.new("RGBA", (40, 30), (0, 0, 0, 0)); moved.paste(lamp, (2, 5)); moved.save(tmp_path / "objects.png")
+    index["objects"][0]["at"] = [2, 5]
+    (tmp_path / "objects.json").write_text(json.dumps(index))
+    probs = L.check_objects(st, root)
+    assert len(probs) == 1 and "floating" in probs[0]
+    # move only the layer pixels: the object index no longer matches
+    index["objects"][0]["at"] = [5, 5]
+    (tmp_path / "objects.json").write_text(json.dumps(index))
+    assert any("moved or painted over" in p for p in L.check_objects(st, root))

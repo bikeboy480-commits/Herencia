@@ -8,10 +8,24 @@ names them bottom to top:
         {"name": "buildings", "file": "buildings.png"},    # transparent outside the facades
         {"name": "objects", "file": "objects.png", "index": "objects.json"}]}
 
+Objects (optional, "objects": "objects.json" in the stack) name the exact pixels of each placed thing:
+
+    {"objects": [
+        {"id": "lamp_w", "layer": "objects", "file": "objects/lamp_w.png", "at": [827, 99]},
+        {"id": "string_steps", "layer": "overhead", "file": "objects/string_steps.png", "at": [845, 130],
+         "hangs_from": [{"id": "lamp_w", "at": [845, 130]}, {"id": "lamp_e", "at": [1118, 130]}]}]}
+
+file is a crop holding only that object's pixels, at = its top-left on the canvas. A hung thing (string,
+wire, sign) names its holder for every end: the end pixel must belong to the hung object and touch the
+holder (within 1 px). The check fails when an object's pixels are no longer in its layer (moved, painted
+over), when a holder is missing, or when an end no longer touches it, so a lamp cannot move without its
+string. compose --hide ID hides an object and everything hanging from it.
+
 Every fix names the layer it changes; the guard refuses a change anywhere else, so fixing one thing can no
 longer paint over another. Commands:
 
-    python tools/art/layers.py compose stack.json out.png
+    python tools/art/layers.py compose stack.json out.png [--hide ID ...]
+    python tools/art/layers.py objects stack.json              # object and hung-end check only
     python tools/art/layers.py guard stack.json --base OLD_DIR [--allow LAYER ...] [--out changes.png]
     python tools/art/layers.py ora stack.json out.ora          # open in Krita or GIMP as layers
     python tools/art/layers.py unora in.ora stack.json         # read edited layers back (same names)
@@ -59,6 +73,96 @@ def compose(stack, root):
     return canvas
 
 
+def load_objects(stack, root):
+    if not stack.get("objects"):
+        return []
+    data = json.loads((root / stack["objects"]).read_text(encoding="utf-8"))
+    out = []
+    for o in data["objects"]:
+        img = np.asarray(Image.open(root / o["file"]).convert("RGBA"))
+        out.append(dict(o, pixels=img))
+    return out
+
+
+def object_mask(obj, size):
+    w, h = size
+    m = np.zeros((h, w), bool)
+    x, y = obj["at"]
+    a = obj["pixels"][..., 3] > 0
+    ph, pw = a.shape
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + pw, w), min(y + ph, h)
+    m[y0:y1, x0:x1] = a[y0 - y:y1 - y, x0 - x:x1 - x]
+    return m
+
+
+def check_objects(stack, root):
+    """Problems as strings: object pixels missing from their layer, unknown holders, loose ends."""
+    objs = load_objects(stack, root)
+    if not objs:
+        return []
+    layers = {name: np.asarray(img) for name, img in layer_images(stack, root)}
+    byid = {o["id"]: o for o in objs}
+    size = tuple(stack["size"])
+    masks = {o["id"]: object_mask(o, size) for o in objs}
+    probs = []
+    if len(byid) != len(objs):
+        probs.append("duplicate object id")
+    for o in objs:
+        lay = layers.get(o["layer"])
+        if lay is None:
+            probs.append(f"{o['id']}: no layer {o['layer']}")
+            continue
+        x, y = o["at"]
+        px = o["pixels"]
+        a = px[..., 3] > 0
+        region = lay[y:y + px.shape[0], x:x + px.shape[1]]
+        if region.shape[:2] != a.shape:
+            probs.append(f"{o['id']}: leaves the canvas")
+            continue
+        bad = int(((region != px).any(axis=2) & a).sum())
+        if bad:
+            probs.append(f"{o['id']}: {bad} of {int(a.sum())} px not in layer {o['layer']} (moved or painted over)")
+        for end in o.get("hangs_from", []):
+            hid = end["id"]
+            ex, ey = end["at"]
+            if hid not in byid:
+                probs.append(f"{o['id']}: holder {hid} missing")
+                continue
+            if not masks[o["id"]][ey, ex]:
+                probs.append(f"{o['id']}: end {ex},{ey} is not on the object")
+            if not masks[hid][max(ey - 1, 0):ey + 2, max(ex - 1, 0):ex + 2].any():
+                probs.append(f"{o['id']}: end {ex},{ey} does not touch {hid} (floating)")
+    return probs
+
+
+def dependents(objs, ids):
+    """ids plus every object hanging from them, transitively."""
+    out = set(ids)
+    grew = True
+    while grew:
+        grew = False
+        for o in objs:
+            if o["id"] not in out and any(e["id"] in out for e in o.get("hangs_from", [])):
+                out.add(o["id"])
+                grew = True
+    return out
+
+
+def compose_hidden(stack, root, hide):
+    objs = load_objects(stack, root)
+    gone = dependents(objs, hide)
+    size = tuple(stack["size"])
+    w, h = size
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for name, img in layer_images(stack, root):
+        a = np.asarray(img).copy()
+        for o in objs:
+            if o["id"] in gone and o["layer"] == name:
+                a[object_mask(o, size)] = 0
+        canvas.alpha_composite(Image.fromarray(a))
+    return canvas, sorted(gone)
+
+
 def soft_alpha(img):
     a = np.asarray(img.getchannel("A"))
     return int(((a > 0) & (a < 255)).sum())
@@ -89,6 +193,9 @@ def guard(stack, root, base, allow, out=None):
         if sa:
             rows.append((layer["name"], f"{sa} px with partial alpha", None))
             failed = True
+    for p in check_objects(stack, root):
+        rows.append(("objects", p, None))
+        failed = True
     if out:
         canvas = compose(stack, root).convert("RGB")
         big = canvas.resize((canvas.width * 2, canvas.height * 2), Image.NEAREST)
@@ -151,6 +258,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("compose"); c.add_argument("stack"); c.add_argument("out")
+    c.add_argument("--hide", nargs="*", default=[])
+    ob = sub.add_parser("objects"); ob.add_argument("stack")
     g = sub.add_parser("guard"); g.add_argument("stack"); g.add_argument("--base", required=True)
     g.add_argument("--allow", nargs="*", default=[]); g.add_argument("--out")
     o = sub.add_parser("ora"); o.add_argument("stack"); o.add_argument("out")
@@ -158,8 +267,19 @@ def main(argv=None):
     a = ap.parse_args(argv)
     stack, root = load_stack(a.stack)
     if a.cmd == "compose":
-        compose(stack, root).save(a.out)
+        if a.hide:
+            img, gone = compose_hidden(stack, root, a.hide)
+            print("hidden:", ", ".join(gone))
+            img.save(a.out)
+        else:
+            compose(stack, root).save(a.out)
         return 0
+    if a.cmd == "objects":
+        probs = check_objects(stack, root)
+        for p in probs:
+            print(p)
+        print("objects: " + ("FAILED" if probs else "ok"))
+        return 1 if probs else 0
     if a.cmd == "guard":
         rows, failed = guard(stack, root, a.base, set(a.allow), a.out)
         for name, n, box in rows:
