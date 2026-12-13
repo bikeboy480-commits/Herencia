@@ -406,8 +406,8 @@
           },
           "image": {
             "type": "string",
-            "pattern": "^assets/(painted|props)/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
-            "description": "Library image: transparent, alpha 0 or 255, at least 1 px empty margin on every side."
+            "pattern": "^assets/(painted|sprites/props)/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Library image under assets/painted/ or assets/sprites/props/: transparent, alpha 0 or 255, at least 1 px empty margin on every side."
           },
           "kind": {
             "type": "string",
@@ -459,12 +459,14 @@
               "lamp",
               "pole",
               "garden_edge",
+              "lawn",
+              "bed",
               "arcade",
               "fence",
               "roof",
               "eave"
             ],
-            "description": "The infrastructure it stands against or hangs from. Ground props stand on or next to walkable ground; roof props stand off it."
+            "description": "The infrastructure it stands against or hangs from. Ground props stand on or next to walkable ground; lawn and bed props stand inside a garden off the walk outline; roof props stand off it."
           },
           "anchor_to": {
             "type": "string",

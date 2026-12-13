@@ -322,6 +322,13 @@ def test_prop_floating(pws):
     assert _issues(pws, SEAM) == ["E_PROP_FLOATING"]              # 20 px out over nothing
 
 
+def test_garden_prop_may_stand_off_the_walk_outline(pws):
+    _prop_png(pws, art=(20, 10), size=(24, 14))
+    assert "E_PROP_FLOATING" in _with_prop(pws, kind=None, at=[80, 2])
+    pws.edit(PAINTED, lambda d: d["props"].clear())
+    assert _with_prop(pws, kind=None, anchor="bed", at=[80, 2]) == []
+
+
 def test_roof_prop_must_be_off_ground(pws):
     _prop_png(pws, art=(14, 14), size=(18, 18))
     assert _with_prop(pws, kind="papel_picado", anchor="roof", at=[80, 15]) == []

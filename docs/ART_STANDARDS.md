@@ -73,7 +73,7 @@ Each area writes its recipe (village: square-recipe.md): the shared kit that mak
 **Every prop has an owner, a purpose and an anchor** (Matt, 2026-12-13). No owner or no anchor means it is not placed.
 - Owner: the business, household, vendor or municipio it belongs to. Carts and stands have their vendor next to them.
 - Purpose: why it is there (goods on display, seating, lighting, decoration, deliveries).
-- Anchor: the real infrastructure it stands against or hangs from: wall, doorway, sidewalk, curb, business, stall, lamp, pole, garden edge, arcade, fence, roof, eave.
+- Anchor: the real infrastructure it stands against or hangs from: wall, doorway, sidewalk, curb, business, stall, lamp, pole, garden edge, lawn, bed (a planted bed inside a hedge), arcade, fence, roof, eave. Trees and planting in a hedged garden anchor to the bed; the lawn inside a hedge is not made walkable to satisfy a check.
 
 Placement:
 - Place things where they would be in real life. Nothing stands alone in the open plaza unless designed to (a fountain with its benches).
@@ -82,7 +82,7 @@ Placement:
 - Benches and stalls face along their path. No prop or person hides behind a canopy where it reads as clipping.
 - People: feet never on roofs, canopies or walls. Background people walk and stand only on walkable ground.
 
-In data, props are placed in section space in the painted file's `props` list with `owner`, `purpose`, `anchor` and an optional size table `kind`. The validator rejects a prop with no owner, art touching its canvas edge (cut off), a size off the table, colours off the palette, a prop outside the section, or a ground prop whose base is more than 12 px from walkable ground.
+In data, props are placed in section space in the painted file's `props` list with `owner`, `purpose`, `anchor` and an optional size table `kind`; library images live under `assets/painted/` or `assets/sprites/props/`. The validator rejects a prop with no owner, art touching its canvas edge (cut off), a size off the table, colours off the palette, a prop outside the section, or a ground prop whose base is more than 12 px from walkable ground.
 
 ## 6. PixelLab generation
 
