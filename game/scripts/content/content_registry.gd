@@ -48,6 +48,8 @@ var maps: Dictionary = {}
 ## Painted screens (docs/painted-area-standard.md), by id. Image paths are pack-relative:
 ## load them with pack_texture().
 var painted_screens: Dictionary = {}
+## Props placed on painted sections (docs/ART_STANDARDS.md): local ids, so kept as a list, each with "_pack".
+var painted_props: Array = []
 ## Routines (docs/routines.md, D-057): clocks and crowds by id.
 var clocks: Dictionary = {}
 var crowds: Dictionary = {}
@@ -158,6 +160,10 @@ func _add_doc(pid: String, kind: String, file: String, doc: Dictionary) -> void:
 			_add_all(pid, doc.get("maps", []), maps)
 		"painted":
 			_add_all(pid, doc.get("screens", []), painted_screens)
+			for pr in doc.get("props", []):
+				if pr is Dictionary:
+					pr["_pack"] = pid
+					painted_props.append(pr)
 		"routines":
 			_add_all(pid, doc.get("clocks", []), clocks)
 			_add_all(pid, doc.get("crowds", []), crowds)
@@ -300,6 +306,11 @@ func section_screens(section_id: String) -> Array:
 		if str(painted_screens[id].get("section", "")) == section_id:
 			out.append(painted_screens[id])
 	return out
+
+
+## The props placed on one section, in file order.
+func section_props(section_id: String) -> Array:
+	return painted_props.filter(func(pr): return str(pr.get("section", "")) == section_id)
 
 
 ## The crowd that lives on a map or a painted section, or {} when there is none.
