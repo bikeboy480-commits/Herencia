@@ -1,0 +1,94 @@
+{
+  "format": "herencia.size_table",
+  "version": "0.1",
+  "scale": "26 px = 1 m. Machine copy of docs/painted/scale-and-props.md section 2: change both together.",
+  "tolerance": 0.1,
+  "kinds": {
+    "bench": {
+      "w": 58,
+      "h": 37
+    },
+    "lamp": {
+      "w": 30,
+      "h": 134
+    },
+    "pole": {
+      "w": 28,
+      "h": 151
+    },
+    "planter": {
+      "w": 46,
+      "h": 91
+    },
+    "pot_s": {
+      "h": 16,
+      "note": "plant spread varies, height set by the pot"
+    },
+    "pot_m": {
+      "h": 30,
+      "note": "plant spread varies, height set by the pot"
+    },
+    "stall_south": {
+      "w": 108,
+      "h": 104
+    },
+    "stall_east": {
+      "w": 110,
+      "h": 103
+    },
+    "food_cart": {
+      "w": 59,
+      "h": 83
+    },
+    "kiosk": {
+      "w": 194,
+      "h": 251
+    },
+    "laurel": {
+      "w": 236,
+      "h": 250
+    },
+    "jacaranda": {
+      "w": 264,
+      "h": 295
+    },
+    "orange_tree": {
+      "w": 77,
+      "h": 99
+    },
+    "banana": {
+      "w": 92,
+      "h": 115
+    },
+    "car_side": {
+      "w": 109,
+      "h": 44,
+      "tolerance": 0.12
+    },
+    "papel_picado": {
+      "w": 14,
+      "h": 14
+    },
+    "door_single": {
+      "w": 30,
+      "h": 56,
+      "note": "including the frame"
+    },
+    "door_double": {
+      "w": 52,
+      "h": 56,
+      "note": "including the frame"
+    },
+    "window": {
+      "w": 30,
+      "h": 30,
+      "tolerance": 0.15,
+      "note": "including the frame; arches and shutters within tolerance"
+    },
+    "storey": {
+      "h": 80,
+      "tolerance": 0.15,
+      "note": "wall face from under the eave to the wall base, per storey"
+    }
+  }
+}

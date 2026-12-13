@@ -4,11 +4,14 @@ Reports carry codes, IDs, counts and pixel coordinates only, never content text 
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+from . import buildings as bld
 from . import signs as sign_text
 from .model import Id, Local, pointer
 
@@ -19,6 +22,11 @@ MAX_PALETTE = 64
 MAX_LIGHTS = 8
 JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines may disagree
 SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
+SIZE_TABLE = Path(__file__).resolve().parents[3] / "art" / "scale" / "size-table.json"
+PROP_REACH = 12         # a ground prop's base must be on, or this close to, the walk outline
+OFF_GROUND_ANCHORS = ("roof", "eave", "lawn", "bed")   # props that stand away from the walk outline by design
+NO_OWNER = {"none", "nobody", "n/a", "na", "unknown", "tbd", "-", "--"}
+SEAM_LAYERS = ("image", "overhead")   # layers that must match pixel for pixel where two screens overlap
 SPOT_REACH = 20         # a solid spot counts as reachable if open ground this close to it is
 GRID = 2                # reachability grid, pixels per cell
 DONE = ("data", "approved")
@@ -46,6 +54,8 @@ class PaintedChecker:
         # palettes are only checked when a world plan is loaded.
         self.plan_loaded = False
         self.slots: dict[str, dict] = {}   # planned screen slots by id
+        self.props: list[tuple] = []       # (prop dict, ctx, ptr)
+        self._sizes = None
 
     # ------------------------------------------------------------------ walking (refs only)
     def walk_plan(self, ctx_for, d):
@@ -114,7 +124,7 @@ class PaintedChecker:
             for rel, rp in self._layers(s, p):
                 v.asset(rel, ctx, rp)
             seen = set()
-            for group in ("spawns", "spots", "exits", "signs"):
+            for group in ("spawns", "spots", "exits", "signs", "buildings"):
                 for j, it in enumerate(s.get(group, [])):
                     if it["id"] in seen:
                         v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/{group}/{j}/id", "{loc} is defined twice in this screen",
@@ -127,6 +137,10 @@ class PaintedChecker:
                 v.ref(("screen", "map"), e["to"], ctx, f"{p}/exits/{j}/to")
             for j, sg in enumerate(s.get("signs", [])):
                 v.text(sg["text"], ctx, f"{p}/signs/{j}/text")
+        for i, pr in enumerate(d.get("props", [])):
+            ctx, p = ctx_for(pr["section"]), pointer("props", i)
+            self.props.append((pr, ctx, p))
+            v.asset(pr["image"], ctx, p + "/image")
 
     @staticmethod
     def _layers(s, p):
@@ -165,6 +179,175 @@ class PaintedChecker:
             self._check_reach(sec, items)
         self._check_placements(by_section)
         self._check_joins()
+        for items in by_section.values():
+            self._check_seams(items)
+        self._check_props(by_section)
+        for items in by_section.values():
+            self._check_buildings(items)
+
+    # ------------------------------------------------------------------ seams (docs/ART_STANDARDS.md section 3)
+    def _check_seams(self, items):
+        """Screens of one section are cut from one section canvas, so wherever two screens overlap their
+        pixels must be identical. A difference means a screen was painted or edited on its own."""
+        v = self.v
+        for i, (a, actx, ap) in enumerate(items):
+            for b, _, _ in items[i + 1:]:
+                ax, ay = a["origin"]
+                bx, by = b["origin"]
+                x0, y0 = max(ax, bx), max(ay, by)
+                x1 = min(ax + a["size"][0], bx + b["size"][0])
+                y1 = min(ay + a["size"][1], by + b["size"][1])
+                if x1 <= x0 or y1 <= y0:
+                    continue
+                for key in SEAM_LAYERS:
+                    if key not in a or key not in b:
+                        if key != "image" and (key in a) != (key in b):
+                            v.warn("W_SEAM_LAYER", actx, f"{ap}/{key}", "only one of {a} and {b} has a {key} layer "
+                                   "over their overlap", a=Id(a["id"]), b=Id(b["id"]), key=key)
+                        continue
+                    ia, ib = v.art.image(actx.pack, a[key]), v.art.image(actx.pack, b[key])
+                    if ia is None or ib is None or ia.size != tuple(a["size"]) or ib.size != tuple(b["size"]):
+                        continue  # reported by the screen checks
+                    pa = np.asarray(ia.convert("RGBA"))[y0 - ay:y1 - ay, x0 - ax:x1 - ax]
+                    pb = np.asarray(ib.convert("RGBA"))[y0 - by:y1 - by, x0 - bx:x1 - bx]
+                    # fully transparent pixels match whatever their colour channels hold
+                    diff = (pa != pb).any(axis=2) & ~((pa[..., 3] == 0) & (pb[..., 3] == 0))
+                    n = int(diff.sum())
+                    if not n:
+                        continue
+                    ys, xs = np.nonzero(diff)
+                    code, say = ("E_SEAM_PIXELS", v.err) if key == "image" else ("W_SEAM_PIXELS", v.warn)
+                    say(code, actx, f"{ap}/{key}", "{a} and {b} differ on {n} px of their overlap "
+                        "(section box {box})", a=Id(a["id"]), b=Id(b["id"]), n=n,
+                        box=f"{x0 + int(xs.min())},{y0 + int(ys.min())}-{x0 + int(xs.max())},{y0 + int(ys.max())}")
+
+    # ------------------------------------------------------------------ props (docs/ART_STANDARDS.md section 5)
+    def size_table(self):
+        if self._sizes is None:
+            try:
+                self._sizes = json.loads(SIZE_TABLE.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self._sizes = {"kinds": {}}
+        return self._sizes
+
+    def _check_props(self, by_section):
+        v = self.v
+        table = self.size_table()
+        seen = set()
+        for pr, ctx, p in self.props:
+            key = (id(ctx.pack), pr["section"], pr["id"])
+            if key in seen:
+                v.err("E_LOCAL_DUPLICATE", ctx, p + "/id", "{loc} is defined twice in this section", loc=Local(pr["id"]))
+            seen.add(key)
+            if pr["owner"].strip().lower() in NO_OWNER:
+                v.err("E_PROP_LEDGER", ctx, p + "/owner", "prop has no owner; a prop without an owner is not placed")
+            items = by_section.get(pr["section"])
+            if not items:
+                v.err("E_PROP_SECTION", ctx, p + "/section", "{id} has no painted screens to place props on",
+                      id=Id(pr["section"]))
+                continue
+            img = v.art.image(ctx.pack, pr["image"])
+            if img is None:
+                continue  # missing or unreadable, reported by asset checks
+            iw, ih = img.size
+            alpha = np.asarray(img.getchannel("A"))
+            partial = int(((alpha > 0) & (alpha < 255)).sum())
+            if partial:
+                v.err("E_PROP_ALPHA", ctx, p + "/image", "{n} pixels are partly transparent; alpha must be 0 or 255",
+                      n=partial)
+            box = img.getchannel("A").getbbox()
+            if box is None:
+                v.err("E_PROP_ALPHA", ctx, p + "/image", "image is fully transparent")
+                continue
+            cut = [side for side, hit in (("left", box[0] == 0), ("top", box[1] == 0), ("right", box[2] == iw),
+                                          ("bottom", box[3] == ih)) if hit]
+            if cut:
+                v.err("E_PROP_CLIPPED", ctx, p + "/image", "art touches the canvas edge ({sides}); it was cut off "
+                      "when generated or trimmed", sides=",".join(cut))
+            aw, ah = box[2] - box[0], box[3] - box[1]
+            if "kind" in pr:
+                want = table.get("kinds", {}).get(pr["kind"])
+                if want is None:
+                    v.warn("W_PROP_KIND", ctx, p + "/kind", "kind {kind} is not in the size table", kind=pr["kind"])
+                else:
+                    tol = want.get("tolerance", table.get("tolerance", 0.10))
+                    offs = [abs(got - want[dim]) / want[dim] for dim, got in (("w", aw), ("h", ah)) if dim in want]
+                    off = max(offs, default=0.0)
+                    if off > tol:
+                        v.err("E_PROP_SCALE", ctx, p + "/image", "art is {aw}x{ah}, size table {kind} is {tw}x{th} "
+                              "({pct}% off, limit {lim}%)", aw=aw, ah=ah, kind=pr["kind"], tw=want.get("w", "any"),
+                              th=want.get("h", "any"), pct=round(off * 100), lim=round(tol * 100))
+            # art box in section pixels: 'at' is the bottom centre of the art
+            ax, ay = pr["at"]
+            x0, y1 = ax - aw // 2, ay
+            x1, y0 = x0 + aw, y1 - ah
+            cover = np.zeros((ah, aw), dtype=bool)
+            for s, _, _ in items:
+                sx, sy = s["origin"]
+                cx0, cy0 = max(x0, sx), max(y0, sy)
+                cx1, cy1 = min(x1, sx + s["size"][0]), min(y1, sy + s["size"][1])
+                if cx1 > cx0 and cy1 > cy0:
+                    cover[cy0 - y0:cy1 - y0, cx0 - x0:cx1 - x0] = True
+            if not cover.all():
+                v.err("E_PROP_BOUNDS", ctx, p + "/at", "{n} px of the prop fall outside the section's screens",
+                      n=int((~cover).sum()))
+            palette = self._screen_palette(items[0][0])
+            if palette is not None:
+                colors = img.getcolors(maxcolors=iw * ih) or []
+                off_cols = {c[:3] for _, c in colors if c[3] > 0} - palette
+                if off_cols:
+                    v.err("E_PROP_PALETTE", ctx, p + "/image", "{k} colors ({n} pixels) are outside the palette",
+                          k=len(off_cols), n=sum(cnt for cnt, c in colors if c[3] > 0 and c[:3] in off_cols))
+            if pr.get("layer", "ground") == "ground" and pr["anchor"] not in OFF_GROUND_ANCHORS:
+                if not self._near_ground(items, ax, ay, PROP_REACH):
+                    v.err("E_PROP_FLOATING", ctx, p + "/at", "base is not on or within {r} px of walkable ground; "
+                          "props stand on paving against their anchor", r=PROP_REACH)
+            elif pr["anchor"] == "roof" and self._near_ground(items, ax, ay, 0):
+                v.err("E_PROP_FLOATING", ctx, p + "/anchor", "roof prop stands on walkable ground")
+
+    # ------------------------------------------------------------------ building ledger (docs/ART_STANDARDS.md section 4)
+    def _check_buildings(self, items):
+        v = self.v
+        table = self.size_table()
+        faces = []   # (rgb, building) across the section, for the detail comparison
+        where = []
+        for s, ctx, p in items:
+            ledger = s.get("buildings")
+            if ledger is None:
+                sec = self._def(s["section"], "section") or {}
+                if sec.get("status") in DONE:
+                    v.warn("W_BUILDING_LEDGER", ctx, p, "screen has no building ledger; doors, windows and storeys "
+                           "are not scale checked")
+                continue
+            img = v.art.image(ctx.pack, s["image"])
+            if img is None or img.size != tuple(s["size"]):
+                continue  # reported by the screen checks
+            rgb = np.asarray(img)[..., :3]
+            for j, b in enumerate(ledger):
+                bp = f"{p}/buildings/{j}"
+                ok = True
+                for code, suffix, template, args in bld.check_building(rgb, b, table):
+                    (v.warn if code.startswith("W_") else v.err)(code, ctx, bp + suffix, template, **args)
+                    ok = ok and code != "E_BUILDING_BOUNDS"
+                if ok:
+                    faces.append((rgb, b))
+                    where.append((ctx, bp))
+        for i, score, med in bld.detail_outliers(faces):
+            ctx, bp = where[i]
+            v.warn("W_BUILDING_DETAIL", ctx, bp + "/wall", "wall detail {pct}% of the section median ({lim}% floor): "
+                   "flatter than its neighbours", pct=round(100 * score / med), lim=round(bld.DETAIL_SHARE * 100))
+
+    def _near_ground(self, items, x, y, r):
+        for s, _, _ in items:
+            sx, sy = s["origin"]
+            lx, ly = x - sx, y - sy
+            w, h = s["size"]
+            if -r <= lx < w + r and -r <= ly < h + r:
+                m = self.ground_mask(s)
+                win = m[max(0, ly - r):max(0, min(h, ly + r + 1)), max(0, lx - r):max(0, min(w, lx + r + 1))]
+                if win.any():
+                    return True
+        return False
 
     def _def(self, ident, typ):
         d = self.v.defs.get(ident)
