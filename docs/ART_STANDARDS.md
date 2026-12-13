@@ -108,7 +108,7 @@ In data, props are placed in section space in the painted file's `props` list wi
 ## 7. Review checklist (before Matt sees a screen or batch)
 
 1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
-2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.

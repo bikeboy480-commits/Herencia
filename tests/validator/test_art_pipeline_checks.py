@@ -206,3 +206,27 @@ def test_catalog_tool(tmp_path):
     _catalog(tmp_path, [_entry(gate=None)])
     run = subprocess.run([sys.executable, str(TOOLS / "catalog_check.py"), str(tmp_path)], capture_output=True, text=True)
     assert run.returncode == 1 and "E_CATALOG_PROVENANCE" in run.stdout
+
+
+# ---------------------------------------------------------------- leftover pixels in a laid material
+def _sidewalk(w=88, h=44):
+    yy, xx = np.mgrid[0:h, 0:w]
+    off = ((yy // 11) % 2) * 11
+    a = np.zeros((h, w, 3), np.uint8)
+    a[:] = (241, 230, 210)
+    a[(((xx + off) % 22) == 21) | ((yy % 11) == 10)] = (196, 178, 159)
+    return a
+
+
+def test_material_check_finds_leftovers():
+    sys.path.insert(0, str(TOOLS))
+    import material_check as mc
+    clean = _sidewalk()
+    assert not mc.debris(clean).any()
+    dirty = clean.copy()
+    dirty[20:22, 30:32] = (110, 95, 99)          # a grey stone speck
+    dirty[5, 60] = (255, 242, 200)                # the old painting's pale fringe colour
+    dirty[25:40, 70:85] = (180, 60, 40)           # a pot standing on the sidewalk: kept
+    found = mc.debris(dirty)
+    assert found[20, 30] and found[5, 60] and not found[30, 75]
+    assert len(mc.clusters(found)) == 2

@@ -159,5 +159,6 @@ These run on art before it is in data (previews, gate ledgers) and on the art ca
 |---|---|
 | `tools/art/people_check.py` | People placed in a preview or ledger, or a section crowd: `E_PERSON_OFF_WALK`, `E_PERSON_ON_BUILDING`, `W_PERSON_HIDDEN`; `--out` overlay at 2x |
 | `tools/art/density_check.py` | Mixels in any PNG: whole image for props and sprites, boxes for paintings; `--out` overlay |
+| `tools/art/material_check.py` | Leftover pixels of an older painting inside a scripted material (village sidewalk): `W_MATERIAL_DEBRIS` boxes. Review aid, run on the section's sidewalk bands with `--box` |
 | `tools/art/catalog_check.py` | Art catalog files: `E_CATALOG_SCHEMA`, `E_CATALOG_DUPLICATE`, `E_CATALOG_PROVENANCE` / `W_CATALOG_PROVENANCE`, `W_CATALOG_BUDGET`, `W_CATALOG_LEGACY`, `W_CATALOG_SOURCE`; `--spend` per section ([art-catalog.md](art-catalog.md)) |
 
