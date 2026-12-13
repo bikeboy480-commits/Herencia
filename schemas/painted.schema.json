@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Herencia painted screens",
-  "description": "Painted screens (docs/painted-area-standard.md): the painting, its layers, walk outline, solids, lights, spots, spawns and exits. Coordinates are pixels local to the screen; origin places the screen in its section.",
+  "description": "Painted screens (docs/painted-area-standard.md): the painting, its layers, walk outline, solids, lights, spots, spawns and exits. Coordinates are pixels local to the screen; origin places the screen in its section. Props are placed separately in section space (docs/ART_STANDARDS.md section 5).",
   "type": "object",
   "required": [
     "kind",
@@ -326,6 +326,99 @@
           },
           "tags": {
             "$ref": "common.schema.json#/$defs/tags"
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "description": "Library props placed in section space (docs/ART_STANDARDS.md section 5, docs/painted/scale-and-props.md). Every prop has an owner, a purpose and an anchor; a prop without all three is not placed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "image",
+          "at",
+          "owner",
+          "purpose",
+          "anchor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/local_id",
+            "description": "Unique within its section."
+          },
+          "section": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^assets/(painted|props)/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Library image: transparent, alpha 0 or 255, at least 1 px empty margin on every side."
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Size table entry (art/scale/size-table.json). The art must be within the table's tolerance of that size."
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Bottom centre of the art (its base) in section pixels."
+          },
+          "flip": {
+            "type": "boolean",
+            "default": false,
+            "description": "Mirror left to right."
+          },
+          "layer": {
+            "enum": [
+              "ground",
+              "overhead"
+            ],
+            "default": "ground",
+            "description": "ground props sort by their base; overhead props draw over people."
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Who it belongs to: a business, household, vendor or the municipio. Never 'none'."
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120,
+            "description": "Why it is there."
+          },
+          "anchor": {
+            "enum": [
+              "wall",
+              "doorway",
+              "sidewalk",
+              "curb",
+              "business",
+              "stall",
+              "lamp",
+              "pole",
+              "garden_edge",
+              "arcade",
+              "fence",
+              "roof",
+              "eave"
+            ],
+            "description": "The infrastructure it stands against or hangs from. Ground props stand on or next to walkable ground; roof props stand off it."
+          },
+          "anchor_to": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Which wall, door or kerb, in words, for review."
           }
         }
       }

@@ -1,0 +1,94 @@
+# Art standards v0.1 (proposal, for Matt's approval)
+
+The rules every in-world image meets before Matt sees it. They exist because the first square screens were painted one at a time, and each painting chose its own cobble pattern, cobble colours, sidewalk and edges. Seams, cut buildings and floating props were the result.
+
+Two layers, as decided on 2026-12-11: these game rules apply everywhere, and each area adds its own palette, materials and kit. Detail lives in the linked docs; this page is the checklist of what must be true.
+
+| Topic | Detail |
+|---|---|
+| Scale, size table, prop library | [painted/scale-and-props.md](painted/scale-and-props.md), machine copy `art/scale/size-table.json` |
+| Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
+| Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
+| Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
+
+## 1. Scale
+
+- 26 px = 1 m in every area. Adult 45 px, child 33, step 8, door 52 to 60, storey 80.
+- Every kind in the size table is the same size everywhere. A new kind is added to the table (doc and JSON together) before it is made.
+- Anything more than 10% off its table size is redone, not resized by hand.
+
+## 2. Palettes
+
+- Each area has one palette of at most 64 colours, in ramps. Section palettes may add accents but never change the locked ramps (shadow, stone, ground, structure), so ground and walls match across a whole area.
+- Characters and everything that moves use the one cast palette in every area. Area lighting tints them in the game, never in the art.
+- Every image is snapped to its palette before review. No dithering unless the area allows it. No soft alpha: 0 or 255 only (night glow is the one exception).
+
+## 3. Ground materials and seams
+
+**One material per surface per area.** Each area defines, before any screen is painted, one material for each ground surface it uses (cobble, sidewalk, kerb, road, path, lawn edge): the exact colours, the unit size (stone, slab, mortar) and how it is laid. A material is defined once and laid by a script, never painted again by PixelLab per screen.
+
+Village materials (from the square, v19):
+
+| Surface | Unit | Colours | Laid by |
+|---|---|---|---|
+| Cobble | quilted 24 px blocks, 6 px overlap, best of 160 patches | stone ramp 168,150,138 / 140,122,114 / 110,95,99 / 87,74,92 / 61,52,69, plus moss | patch quilting from one sample (screen 02 crop x 395-548, y 300-384), in section coordinates |
+| Sidewalk | 22x11 slab, running bond, half offset per row | base 241,230,210; 18% of slabs 229,220,203; joints 196,178,159 (1 px right and bottom); speckle 221,205,183 at 1.2% | procedural, in section coordinates |
+
+Scripts: herencia-content `art-src/` alongside each area's screens (village square: `material.py`, `seams.py`).
+
+**One section canvas.** A section's ground is composed as one canvas (village square: 2000x1088). Materials are laid across the whole canvas, buildings and walls are composed onto it, and screens are cut from it as crops (688x384, step 656x352). So every 32 px overlap is identical by construction. No screen is ever edited on its own after the cut; fixes go into the canvas and all screens are cut again.
+
+**Seam rules**
+1. Wherever two screens overlap, their ground paintings are identical pixel for pixel. Overhead layers too.
+2. A screen edge or join never cuts a window, door, balcony or sign. A join falls on a building break: each building ends with its own full side edge, with a 1 px ink line (27,23,37) from roof top to wall base.
+3. Wall bases along one street row match within 2 px across joins. Sidewalk edges, kerbs and steps sit at the y written in the area's join ledger. Roof heights may differ.
+4. At the outer edge of a section, the world carries on: rooftops, street and sidewalk run off the edge. Nothing readable (door, window, sign, prop) is cut by it.
+5. Anything that could cross a seam (tree, stall, kiosk, cart, lamp) is a prop, never painted into a screen.
+
+## 4. Area kit
+
+Each area writes its recipe (village: square-recipe.md): the shared kit that makes it one place (height band, wall finish, base band, trim, roof types, window bars, palette) and the parts that vary per building (colour, roof, top edge, door, windows, one or two extras). No two neighbours share a combination. Clutter (plants, wires, stains, cracks) follows the recipe so no stretch of wall or ground is dead.
+
+## 5. Props and people
+
+**Every prop has an owner, a purpose and an anchor** (Matt, 2026-12-13). No owner or no anchor means it is not placed.
+- Owner: the business, household, vendor or municipio it belongs to. Carts and stands have their vendor next to them.
+- Purpose: why it is there (goods on display, seating, lighting, decoration, deliveries).
+- Anchor: the real infrastructure it stands against or hangs from: wall, doorway, sidewalk, curb, business, stall, lamp, pole, garden edge, arcade, fence, roof, eave.
+
+Placement:
+- Place things where they would be in real life. Nothing stands alone in the open plaza unless designed to (a fountain with its benches).
+- A prop's whole base sits on open paving or lawn, never on a hedge, kerb top or another prop's base.
+- Stalls stand square (90 degrees) to the buildings, backs to the wall or sidewalk, and open onto a clear walkway. The player never walks past stall backs.
+- Benches and stalls face along their path. No prop or person hides behind a canopy where it reads as clipping.
+- People: feet never on roofs, canopies or walls. Background people walk and stand only on walkable ground.
+
+In data, props are placed in section space in the painted file's `props` list with `owner`, `purpose`, `anchor` and an optional size table `kind`. The validator rejects a prop with no owner, art touching its canvas edge (cut off), a size off the table, colours off the palette, a prop outside the section, or a ground prop whose base is more than 12 px from walkable ground.
+
+## 6. PixelLab generation
+
+- **Paint only what is unique.** Screen paintings carry walls, roofs and built-in detail. Ground materials are laid by script; props come from the library. For ground continuation, quilting from the neighbour beats repainting.
+- **Sizes in the prompt.** State the size table values (door, bench, person, step, cobble) in every screen or prop prompt. Do not ask for sizes the table does not have.
+- **Style reference.** Use a crop from an approved screen of the same area (about 128x128, reduced to 10 to 12 colours) with the area palette. Inline references stay under about 3.8k base64 characters or they are cut off.
+- **Layout reference.** A small flat colour layout (about 172x96, 6 to 10 colours) drawn from the section ledger, so walls and ground lines land where the ledger says.
+- **Margin.** Props are generated on a canvas 15 to 25% bigger than their size, with an empty margin on every side. Never ask to "fill the canvas".
+- **Views.** Everything is the game's high three-quarter view, sun from the upper left, neutral daylight. Flat side views use the sidescroller view or they come out at 45 degrees. Stalls and buildings face square to the camera or to their street.
+- **No text.** Signs are painted blank; the game writes the Spanish.
+- **Snap and check before review.** Palette snap, trim, prop check (no art on the canvas edge, size within 10%), then placement. Variants are recolours, not new generations.
+- **Budget.** Ask Matt before an asset reaches twice its estimate.
+
+## 7. Review checklist (before Matt sees a screen or batch)
+
+1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Look at every join at 3x.
+3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
+4. Every image is in its palette, alpha 0 or 255.
+5. Scale check: doors, steps and people against the size table; props within 10%.
+6. Prop ledger: every prop has owner, purpose and anchor, and stands where it would in real life. Carts and stands have a vendor. Nothing floats.
+7. No people on roofs, canopies or walls; no people hidden behind canopies.
+8. No painted text, no plot text in names or files.
+9. Once in data: `python tools/validate.py` is clean (E_SEAM_PIXELS, E_PROP_*, E_PAINTED_*, E_JOIN_*).
+
+## 8. Changing these rules
+
+A rule changes when Matt approves it. Every rule Matt adds after a review goes into this page, or into the linked doc that owns it, the same day.

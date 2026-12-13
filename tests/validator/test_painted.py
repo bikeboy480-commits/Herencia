@@ -215,3 +215,118 @@ def test_sandbox_and_canonical_plans_are_separate_worlds(pws):
         "play_order": ["tcn.area.village"]}))
     codes = [i.code for i in pws.run().issues]
     assert "W_PLAN_AREA_UNREACHABLE" not in codes and "W_PLAN_ORDER" not in codes
+
+
+# ---------------------------------------------------------------- seams and props (docs/ART_STANDARDS.md)
+SEAM = ("E_SEAM", "W_SEAM", "E_PROP", "W_PROP", "E_LOCAL")
+
+
+def _paint(ws, rel, fn):
+    path = ws.root / "tst_core" / rel
+    img = Image.open(path).convert("RGBA")
+    fn(img)
+    img.save(path)
+
+
+def test_seam_pixels_must_match(pws):
+    assert not [c for c in _issues(pws, SEAM)]
+    _paint(pws, "assets/painted/p2_ground.png", lambda im: im.putpixel((5, 40), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == ["E_SEAM_PIXELS"]
+
+
+def test_seam_ignores_pixels_outside_overlap(pws):
+    _paint(pws, "assets/painted/p2_ground.png", lambda im: im.putpixel((40, 40), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == []
+
+
+def test_seam_cutouts_are_free_but_overhead_is_checked(pws):
+    def fn(d):
+        d["screens"][0]["overhead"] = "assets/painted/p1_front.png"
+        d["screens"][1]["overhead"] = "assets/painted/p2_front.png"
+    pws.edit(PAINTED, fn)
+    assert _issues(pws, SEAM) == []
+    _paint(pws, "assets/painted/p1_front.png", lambda im: im.putpixel((80, 5), (0xc0, 0xa0, 0x80, 255)))
+    assert _issues(pws, SEAM) == ["W_SEAM_PIXELS"]
+
+
+def _prop_png(ws, rel="assets/props/bench.png", size=(62, 41), art=(58, 37), color=C3):
+    path = ws.root / "tst_core" / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+    x0, y0 = (size[0] - art[0]) // 2, (size[1] - art[1]) // 2
+    img.paste(Image.new("RGBA", art, rgb + (255,)), (x0, y0))
+    img.save(path)
+
+
+def _with_prop(ws, **over):
+    prop = {"id": "bench_1", "section": "tst.section.plaza", "image": "assets/props/bench.png", "kind": "bench",
+            "at": [80, 50], "owner": "municipio", "purpose": "public seating", "anchor": "sidewalk"}
+    prop.update(over)
+    prop = {k: val for k, val in prop.items() if val is not None}
+    ws.edit(PAINTED, lambda d: d.setdefault("props", []).append(prop))
+    return _issues(ws, SEAM + ("E_SCHEMA",))
+
+
+def test_prop_clean(pws):
+    _prop_png(pws)
+    assert _with_prop(pws) == []
+
+
+def test_prop_needs_owner_purpose_anchor(pws):
+    _prop_png(pws)
+    assert _with_prop(pws, owner="none") == ["E_PROP_LEDGER"]
+
+
+def test_prop_ledger_fields_required(pws):
+    _prop_png(pws)
+    prop = {"id": "b", "section": "tst.section.plaza", "image": "assets/props/bench.png", "at": [80, 50]}
+    pws.edit(PAINTED, lambda d: d.update(props=[prop]))
+    assert "E_SCHEMA" in _issues(pws, ("E_SCHEMA",))
+
+
+def test_prop_clipped_by_canvas(pws):
+    _prop_png(pws, size=(58, 41))
+    assert "E_PROP_CLIPPED" in _with_prop(pws)
+
+
+def test_prop_off_size_table(pws):
+    _prop_png(pws, art=(40, 37), size=(44, 41))
+    assert _with_prop(pws) == ["E_PROP_SCALE"]
+
+
+def test_prop_unknown_kind(pws):
+    _prop_png(pws)
+    assert _with_prop(pws, kind="spaceship") == ["W_PROP_KIND"]
+
+
+def test_prop_outside_section(pws):
+    _prop_png(pws)
+    assert "E_PROP_BOUNDS" in _with_prop(pws, at=[150, 50])
+
+
+def test_prop_off_palette(pws):
+    _prop_png(pws, color="#123456")
+    assert _with_prop(pws) == ["E_PROP_PALETTE"]
+
+
+def test_prop_floating(pws):
+    _prop_png(pws, art=(20, 10), size=(24, 14))
+    low = [[[0, 40], [96, 40], [96, 60], [0, 60]]]
+    pws.edit(PAINTED, lambda d: [s.update(ground=low) for s in d["screens"]])
+    assert _with_prop(pws, kind=None, at=[80, 45]) == []          # base on the walk outline
+    assert _with_prop(pws, id="hung", kind=None, at=[80, 30]) == []  # 10 px above it: against its anchor
+    pws.edit(PAINTED, lambda d: d["props"][1].update(at=[80, 20]))
+    assert _issues(pws, SEAM) == ["E_PROP_FLOATING"]              # 20 px out over nothing
+
+
+def test_roof_prop_must_be_off_ground(pws):
+    _prop_png(pws, art=(14, 14), size=(18, 18))
+    assert _with_prop(pws, kind="papel_picado", anchor="roof", at=[80, 15]) == []
+    assert "E_PROP_FLOATING" in _with_prop(pws, id="y", kind="papel_picado", anchor="roof", at=[80, 40])
+
+
+def test_prop_duplicate_id(pws):
+    _prop_png(pws)
+    _with_prop(pws)
+    assert "E_LOCAL_DUPLICATE" in _with_prop(pws)

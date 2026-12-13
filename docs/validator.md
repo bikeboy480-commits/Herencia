@@ -76,6 +76,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_PAINTED_BOUNDS / E_PAINTED_BLOCKED / E_PAINTED_UNREACHABLE | Point outside the screen; spawn, spot or exit not on open ground; spawn, spot or exit that cannot be walked to from the section's first spawn across all its screens (D-055) |
 | E_SIGN_FIT / E_SIGN_GLYPH / E_SIGN_INK / E_SIGN_SURFACE / E_SIGN_EMPTY | Painted sign (D-058): letters of the Spanish text fall outside the sign rect in the sign font, a character has no glyph, ink colour outside the screen palette, no pixel of the rect has a `surface` colour, blank text. A sign rect outside the screen is E_PAINTED_BOUNDS; a `read_at` off open ground is E_PAINTED_BLOCKED |
 | E_JOIN_GEOMETRY / E_JOIN_WALK / E_JOIN_LEDGER | Join ledger: screen b not placed where the join and overlap put it; the two walk outlines disagree on more than 8 px of the shared edge; either outline differs from the ledger `walk` (D-055) |
+| E_SEAM_PIXELS | Two screens of one section differ anywhere they overlap on the ground painting: screens must be crops of one section canvas (docs/ART_STANDARDS.md 3) |
+| E_PROP_LEDGER / E_PROP_SECTION / E_PROP_BOUNDS | Placed prop: owner left as none; section has no painted screens; part of the prop falls outside the section's screens (docs/ART_STANDARDS.md 5) |
+| E_PROP_CLIPPED / E_PROP_SCALE / E_PROP_ALPHA / E_PROP_PALETTE | Prop art touches its canvas edge (cut off); trimmed size more than the tolerance off `art/scale/size-table.json`; partial alpha or empty image; colours outside the section palette |
+| E_PROP_FLOATING | Ground prop whose base is more than 12 px from the walk outline, or a roof prop standing on walkable ground |
 | E_ROUTINE_STEP / E_ROUTINE_PLACE / E_ROUTINE_PHASE / E_ROUTINE_CLOCK | Routine step with the wrong arguments; unknown place; routine for a part of the day its clock does not have; clock phases out of order (D-057) |
 | E_ROUTINE_BOUNDS / E_ROUTINE_BLOCKED / E_ROUTINE_UNREACHABLE | Routine point outside the map or section, not on open ground (a person may stand on a solid painted spot), or not reachable from the person's start (D-057) |
 | E_ROUTINE_TARGET / E_ROUTINE_UNSUPPORTED / E_ROUTINE_SPRITE / E_ROUTINE_SPEED | Two crowds on one map or section, or a section without painted screens; a step or creature painted sections do not run yet; person with no sprite; speed 0 with a `go` step (D-057) |
@@ -84,6 +88,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
 | E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
 | E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
+| W_SEAM_PIXELS / W_SEAM_LAYER | Overhead layers of two screens differ where they overlap, or only one screen has one (both draw there, so wires double) |
+| W_PROP_KIND | Prop `kind` is not in the size table |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |
