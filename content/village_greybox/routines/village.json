@@ -379,7 +379,7 @@
     },
     {
      "id": "cafe",
-     "sprite": "pdp.spr.vecino",
+     "sprite": "vgb.spr.res_cafe",
      "character": "vgb.chr.cafe",
      "dialogue": "vgb.dlg.contacto",
      "speed": 48,
@@ -620,7 +620,7 @@
     },
     {
      "id": "verdulero",
-     "sprite": "pdp.spr.vecino",
+     "sprite": "vgb.spr.res_food",
      "character": "vgb.chr.verdulero",
      "greet": "vgb.str.buenos_dias",
      "speed": 46,
@@ -726,7 +726,7 @@
     },
     {
      "id": "panadera",
-     "sprite": "pdp.spr.herrera",
+     "sprite": "vgb.spr.res_produce",
      "character": "vgb.chr.panadera",
      "greet": "vgb.str.buenas",
      "speed": 52,
@@ -929,7 +929,7 @@
     },
     {
      "id": "municipal",
-     "sprite": "pdp.spr.guia",
+     "sprite": "vgb.spr.res_municipal",
      "character": "vgb.chr.municipal",
      "greet": "vgb.str.buenos_dias",
      "speed": 42,
@@ -1254,7 +1254,7 @@
     },
     {
      "id": "reparador",
-     "sprite": "pdp.spr.herrera",
+     "sprite": "vgb.spr.res_repair",
      "character": "vgb.chr.reparador",
      "greet": "vgb.str.ahorita_no",
      "speed": 44,
@@ -1313,7 +1313,7 @@
     },
     {
      "id": "cafetalero",
-     "sprite": "pdp.spr.guia",
+     "sprite": "vgb.spr.res_coffee",
      "character": "vgb.chr.cafetalero",
      "greet": "vgb.str.buenas_tardes",
      "speed": 42,
