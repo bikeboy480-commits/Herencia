@@ -12,7 +12,8 @@
   },
   {
    "id": "vgb.chr.cafe",
-   "name": "vgb.str.chr_cafe"
+   "name": "vgb.str.chr_cafe",
+   "sprite": "vgb.spr.res_cafe"
   },
   {
    "id": "vgb.chr.viajero",
@@ -24,11 +25,13 @@
   },
   {
    "id": "vgb.chr.verdulero",
-   "name": "vgb.str.chr_verdulero"
+   "name": "vgb.str.chr_verdulero",
+   "sprite": "vgb.spr.res_food"
   },
   {
    "id": "vgb.chr.panadera",
-   "name": "vgb.str.chr_panadera"
+   "name": "vgb.str.chr_panadera",
+   "sprite": "vgb.spr.res_produce"
   },
   {
    "id": "vgb.chr.clienta",
@@ -40,7 +43,8 @@
   },
   {
    "id": "vgb.chr.municipal",
-   "name": "vgb.str.chr_municipal"
+   "name": "vgb.str.chr_municipal",
+   "sprite": "vgb.spr.res_municipal"
   },
   {
    "id": "vgb.chr.jubilado",
@@ -60,11 +64,13 @@
   },
   {
    "id": "vgb.chr.reparador",
-   "name": "vgb.str.chr_reparador"
+   "name": "vgb.str.chr_reparador",
+   "sprite": "vgb.spr.res_repair"
   },
   {
    "id": "vgb.chr.cafetalero",
-   "name": "vgb.str.chr_cafetalero"
+   "name": "vgb.str.chr_cafetalero",
+   "sprite": "vgb.spr.res_coffee"
   },
   {
    "id": "vgb.chr.paseante",

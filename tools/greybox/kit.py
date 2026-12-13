@@ -8,6 +8,7 @@ tools/benchmark/build_greybox.py), which stays unmerged.
 from __future__ import annotations
 
 import json
+import shutil
 from collections import deque
 from pathlib import Path
 
@@ -107,12 +108,15 @@ PROPS = {
     "mat": (1, 1, "ground_detail", "#743b3b", "DOOR", None),
 }
 
-# Creature blocks: name -> (body color, accent, body w, body h)
+# Creature sheets (PixelLab, approved 2026-12-12): name -> (cell, baseline y, footprint (w, h),
+# idle sequence, walk frame ms, walk advance px). Idle frames sit on the baseline (validator W_SPRITE_BASELINE),
+# so flyers idle on frame 0 and play the 4-frame hover loop while moving.
+ART = Path(__file__).resolve().parent / "art"
 CREATURES = {
-    "colibri": ("#52a6a0", "#c66f54", 8, 6),
-    "ave": ("#e1ded1", "#c66f54", 12, 9),
-    "insecto": ("#d1d99d", "#191d27", 6, 4),
-    "tlacuache": ("#acb1ad", "#f1c1a0", 20, 12),
+    "colibri": (48, 42, (8, 4), [0], 90, 10),     # hummingbird
+    "ave": (48, 43, (12, 6), [0], 110, 10),                # zanate (great-tailed grackle), hop
+    "insecto": (32, 26, (6, 4), [0], 90, 10),     # libelula (dragonfly)
+    "tlacuache": (48, 37, (20, 8), [0], 120, 12),          # opossum
 }
 
 HOUSES = {"church", "cafe", "produce", "store", "print", "pharmacy", "bakery", "repair", "house", "house_b",
@@ -312,35 +316,22 @@ class Pack:
         return im, place
 
     def build_creatures(self):
+        """Copy the approved PixelLab creature sheets (tools/greybox/art/creatures, 4x4: rows down/left/right/up,
+        4 frames each, idle frame bottoms on the baseline) into the pack and write their sprite defs."""
         defs = []
-        for name, (body, accent, bw, bh) in CREATURES.items():
-            im = Image.new("RGBA", (96, 128), (0, 0, 0, 0))
-            d = ImageDraw.Draw(im)
-            for row, facing in enumerate(("down", "left", "right", "up")):
-                for col in range(3):
-                    ox, oy, foot = col * 32, row * 32, 27
-                    w = bw if facing in ("left", "right") else max(6, bw * 2 // 3)
-                    x0, y0 = ox + 16 - w // 2, oy + foot - bh - 3
-                    for i, lx in enumerate((x0 + 1, x0 + w - 3)):
-                        lift = 2 if col == i + 1 else 0
-                        d.rectangle((lx, oy + foot - 4, lx + 1, oy + foot - lift), fill=INK)
-                    d.ellipse((x0, y0, x0 + w - 1, y0 + bh), fill=body, outline=INK)
-                    hs = max(4, min(8, bh))
-                    hx = {"left": x0 - 2, "right": x0 + w - hs + 2}.get(facing, ox + 16 - hs // 2)
-                    hy = y0 - 3 if facing != "down" else y0 + 1
-                    d.ellipse((hx, hy, hx + hs, hy + hs), fill=accent, outline=INK)
-                    if col == 0:  # idle frames must touch the baseline row
-                        d.rectangle((x0 + 1, oy + foot, x0 + 2, oy + foot), fill=INK)
+        rows = {"down": 0, "left": 1, "right": 2, "up": 3}
+        for name, (cell, base, foot, idle_seq, walk_ms, advance) in CREATURES.items():
+            src = ART / "creatures" / f"{name}.png"
             p = self.root / f"assets/sprites/creatures/{name}.png"
             p.parent.mkdir(parents=True, exist_ok=True)
-            im.save(p)
-            rows = {"down": 0, "left": 1, "right": 2, "up": 3}
+            shutil.copyfile(src, p)
+            fw, fh = foot
             defs.append({"id": f"{self.ns}.spr.{name}", "class": "creature", "image": f"assets/sprites/creatures/{name}.png",
-                "frame_size": [32, 32], "anchor": [16, 28], "footprint": {"x": -8, "y": -8, "w": 16, "h": 8},
-                "animations": {"idle": {"rows": rows, "sequence": [0], "frame_ms": 1000, "loop": True},
-                    "walk": {"rows": rows, "sequence": [1, 0, 2, 0], "frame_ms": 110, "advance_px": 10, "loop": True}}})
+                "frame_size": [cell, cell], "anchor": [cell // 2, base],
+                "footprint": {"x": -fw // 2, "y": -fh, "w": fw, "h": fh},
+                "animations": {"idle": {"rows": rows, "sequence": idle_seq, "frame_ms": 1000 if len(idle_seq) == 1 else 120, "loop": True},
+                    "walk": {"rows": rows, "sequence": [0, 1, 2, 3], "frame_ms": walk_ms, "advance_px": advance, "loop": True}}})
         self.write("sprites/creatures.json", {"kind": "sprites", "schema_version": "0.1", "sprites": defs})
-
 
 class Grid:
     def __init__(self, w, h, fill):

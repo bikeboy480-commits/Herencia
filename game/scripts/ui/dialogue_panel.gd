@@ -87,14 +87,14 @@ const REPLY_Y := TEXT_Y + ROW * TEXT_LINES + 6
 const HINT_Y := REPLY_Y + ROW * REPLY_ROWS + 6
 const FOOTER_Y := PANEL.end.y - 8 - ROW
 
-## Stand-in colors from Herencia-48 (UI is outside the palette check, but stays close to it).
-const C_FILL := Color("#f8ebc5")
-const C_BORDER := Color("#50392c")
-const C_INNER := Color("#c69a70")
+## Frame-matched colors from the village palette (UI is outside the palette check). Text colors unchanged.
+const C_FILL := Color("#f1e6d2")
+const C_BORDER := Color("#5f3f2d")
+const C_INNER := Color("#b38a5e")
 const C_INK := Color("#191d27")
 const C_NAME := Color("#743b3b")
 const C_DIM := Color("#76513b")
-const C_SELECT := Color("#e5c6a0")
+const C_SELECT := Color("#d4ae80")
 const C_HINT := Color("#235461")
 const C_GLOSS := Color("#2f5d8a")
 

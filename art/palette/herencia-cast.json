@@ -63,7 +63,9 @@
   "#9a7cc0",
   "#c6b4e0",
   "#7a7a80",
-  "#bab5aa"
+  "#bab5aa",
+  "#4f8644",
+  "#a9c46a"
  ],
  "applies_to": [
   "sprites"
@@ -229,6 +231,13 @@
    "colors": [
     "#7a7a80",
     "#bab5aa"
+   ]
+  },
+  {
+   "role": "Leaf green (shared with village palette)",
+   "colors": [
+    "#4f8644",
+    "#a9c46a"
    ]
   }
  ]
