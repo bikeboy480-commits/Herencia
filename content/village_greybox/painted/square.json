@@ -708,6 +708,32 @@
      "to": "vgb.screen.test_store_01",
      "spawn": "from_street"
     }
+   ],
+   "buildings": [
+    {
+     "id": "turquoise_shop",
+     "wall": {
+      "x": 505,
+      "y": 58,
+      "w": 183,
+      "h": 175
+     },
+     "storeys": 2,
+     "doors": [
+      {
+       "rect": {
+        "x": 629,
+        "y": 176,
+        "w": 54,
+        "h": 57
+       },
+       "state": "open",
+       "interior": "store",
+       "exit": "to_store"
+      }
+     ],
+     "windows": []
+    }
    ]
   },
   {

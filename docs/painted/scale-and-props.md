@@ -17,7 +17,7 @@ Everything of one kind is the same size. Where a kind has a size here, every cop
 | Kerb | 6 | |
 | Door, single / double | 30x56 / 52x56 | |
 | Window | 30x30 | |
-| Storey (wall) | 80 | One storey plus roof 100 to 120 |
+| Storey (wall) | 90 | Measured from the approved square (82 to 101 per storey, 2026-12-14). One storey plus roof 110 to 130 |
 | Bench | 58x37 | Front-facing, parallel to the path; Same image everywhere (library: vil.prop.bench) |
 | Street lamp | 30x134 | Same image everywhere (vil.prop.lamp) |
 | Wooden pole (wires) | 28x151 | Post 10 wide, crossarm 28 (vil.prop.pole) |

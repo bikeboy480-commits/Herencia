@@ -122,10 +122,10 @@ func test_closed_door_state_and_sign_board() -> String:
 				sign = sg
 		if sign == null:
 			msg = "closed door's sign not drawn"
-		elif sign.board.size() != 2 or sign.board_rect() != Rect2i(240, 42, 52, 14):
+		elif sign.board.size() != 2 or sign.board_rect() != Rect2i(240, 52, 52, 14):
 			msg = "sign board %s at %s" % [sign.board, sign.board_rect()]
 		else:
-			s.player.position = Vector2(266, 98)
+			s.player.position = Vector2(266, 108)
 			if s.sign_in_reach() != sign:
 				msg = "closed door's sign cannot be read from its reading spot"
 	s.queue_free()

@@ -25,7 +25,7 @@ day carries over. A room without its own crowd keeps the street's clock.
 
 A section smaller than the 640x360 view is centred by the camera on a dark backdrop (`#1b1725`).
 Interiors use the same cutaway 3/4 view and scale as the street: 26 px per metre, people 45 px tall,
-one storey 80 px. Back walls stand up as wall faces; side and front walls show only their tops; the
+one storey 90 px. Back walls stand up as wall faces; side and front walls show only their tops; the
 front wall has a gap at the street door.
 
 ## Door states
