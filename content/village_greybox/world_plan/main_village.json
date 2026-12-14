@@ -271,6 +271,25 @@
      "size": [352, 272]
     }
    ]
+  },
+  {
+   "id": "vgb.section.grocery",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.square"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.grocery_01",
+     "origin": [0, 0],
+     "size": [288, 240]
+    }
+   ]
   }
  ],
  "joins": [

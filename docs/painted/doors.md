@@ -80,6 +80,16 @@ crowd of three (`routines/cafe.json`). Built by `tools/greybox/build_cafe_interi
 by `tools/godot/capture_cafe.gd`. The portal itself is not in the building ledger: its arcade face is
 65 px tall, lower than a storey, so it needs an arcade rule before its arch can carry a door state.
 
+## Grocery grey-box (gate 1 plan)
+
+`vgb.section.grocery` (sandbox): the tienda de abarrotes behind the blue shop `ms.c_e1` of the
+main street row (content PR 68 plan v3), 288x240. Counter service: stock on shelves behind the
+counter (cutout, base line 160) with the shopkeeper behind it, scale and sweets jar on the counter,
+drinks fridge, sacks of beans, rice and sugar, produce crates, water jugs, snack rack, back-room door
+shut. Doorway on the left of the front, matching the facade's double door. The main street is not in
+the game yet, so its way out is a `one_way` exit to the square for now. Built by
+`tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.
