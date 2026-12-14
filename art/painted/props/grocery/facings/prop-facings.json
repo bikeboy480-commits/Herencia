@@ -1,0 +1,1036 @@
+{
+  "format": "herencia.grocery_prop_facings",
+  "version": "0.2",
+  "status": "draft — candidate source kit; not registered in runtime catalog",
+  "source": "Engine PR #86 grocery prop candidates, source artwork from engine PR #85. One new generated side-profile reference sheet, rectified and reconstructed at native scale. South originals are byte-identical.",
+  "palette": "village_painted (62 colors)",
+  "scale": "26 px/m, 45 px adult, 1 art pixel = 1 game pixel. Orthographic screen Y depth approx. 0.5 × physical planar depth. Side dimensions inferred where originals have no approved depth measurements.",
+  "directions": {
+    "south": "Original as painted; image-facing/short end for longitudinal objects",
+    "east": "Prop facing right / turned 90 degrees in plan where relevant",
+    "west": "Prop facing left / turned 90 degrees in plan where relevant"
+  },
+  "transparent_margin_px": 2,
+  "items": [
+    {
+      "id": "candidate.grocery.drink_cooler",
+      "name": "Drinks cooler",
+      "placement": "floor",
+      "status": "draft",
+      "note": "Inferred 26 px physical depth; 48 px upright cabinet. Side shows solid end panel and glass-door seam.",
+      "views": {
+        "south": {
+          "file": "drink_cooler_south.png",
+          "size": [
+            28,
+            55
+          ],
+          "canvas": [
+            32,
+            59
+          ],
+          "anchor": [
+            16,
+            56
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "081e4f353cd3986ea8e3a04933c1f22c14882e6e7c30cae47f8e2220f01bbd52"
+        },
+        "east": {
+          "file": "drink_cooler_east.png",
+          "size": [
+            26,
+            61
+          ],
+          "canvas": [
+            30,
+            65
+          ],
+          "anchor": [
+            15,
+            62
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "3b1dcecd576a937ee26aca361fe404c9e6f85cfa79debde71faacd9153d3596b"
+        },
+        "west": {
+          "file": "drink_cooler_west.png",
+          "size": [
+            26,
+            61
+          ],
+          "canvas": [
+            30,
+            65
+          ],
+          "anchor": [
+            15,
+            62
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "fcef124d52c075a576e2f6f7e43d3590e3773c23e9608524b821ad32e5414bac"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.stock_shelves_double",
+      "name": "Double stocked shelves",
+      "placement": "wall",
+      "status": "draft",
+      "note": "Wall-mounted double bay; inferred 14 px depth, 77 px upright body. 44 px projected top length when turned. Side shows end panel, narrow shelf-edge detail, not full merchandise face.",
+      "views": {
+        "south": {
+          "file": "stock_shelves_double_south.png",
+          "size": [
+            87,
+            84
+          ],
+          "canvas": [
+            91,
+            88
+          ],
+          "anchor": [
+            45,
+            85
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "47654e75b970bc1178c13e1c8b0c3c6bd699fbbe9bfdb60faa4f05f07c1bf6b1"
+        },
+        "east": {
+          "file": "stock_shelves_double_east.png",
+          "size": [
+            14,
+            121
+          ],
+          "canvas": [
+            18,
+            125
+          ],
+          "anchor": [
+            9,
+            122
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "3bd3baae2511e4549aed571f68a473d77546a9df6c2f5a398c9bbcbcd8eed5bd"
+        },
+        "west": {
+          "file": "stock_shelves_double_west.png",
+          "size": [
+            14,
+            121
+          ],
+          "canvas": [
+            18,
+            125
+          ],
+          "anchor": [
+            9,
+            122
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "aef47a7a257e7e535eb11975d66ce20cb158479b07aafd6d7cb15d263c73f399"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.stock_shelf_a",
+      "name": "Stock shelf A",
+      "placement": "wall",
+      "status": "draft",
+      "note": "Same depth/body as double cabinet; 24 px projected top length.",
+      "views": {
+        "south": {
+          "file": "stock_shelf_a_south.png",
+          "size": [
+            48,
+            84
+          ],
+          "canvas": [
+            52,
+            88
+          ],
+          "anchor": [
+            26,
+            85
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "a98c8b60d24891466609d24ea0fd0e5b001a0c4eee3d9d544938c44ca8396d89"
+        },
+        "east": {
+          "file": "stock_shelf_a_east.png",
+          "size": [
+            14,
+            101
+          ],
+          "canvas": [
+            18,
+            105
+          ],
+          "anchor": [
+            9,
+            102
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "99234c69c8f08aa6698a41481b7ae6c96cccdff363973d0825532b678b3ed785"
+        },
+        "west": {
+          "file": "stock_shelf_a_west.png",
+          "size": [
+            14,
+            101
+          ],
+          "canvas": [
+            18,
+            105
+          ],
+          "anchor": [
+            9,
+            102
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "3a050aaf31afe3bed6bcc02bfe77f8e339ef5eea4cfffb5d33b8b40ebd3e4cf5"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.stock_shelf_b",
+      "name": "Stock shelf B",
+      "placement": "wall",
+      "status": "draft",
+      "note": "Same depth/body as double cabinet; 20 px projected top length.",
+      "views": {
+        "south": {
+          "file": "stock_shelf_b_south.png",
+          "size": [
+            40,
+            84
+          ],
+          "canvas": [
+            44,
+            88
+          ],
+          "anchor": [
+            22,
+            85
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "fa805fdb63b4e420f554a6aa83e898e4eeb0aad6a69ae127cf17c450378a5479"
+        },
+        "east": {
+          "file": "stock_shelf_b_east.png",
+          "size": [
+            14,
+            97
+          ],
+          "canvas": [
+            18,
+            101
+          ],
+          "anchor": [
+            9,
+            98
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "0c0e05178cacbe38574ffbe49afe32b5896d34473847d983c625db2489aba6ec"
+        },
+        "west": {
+          "file": "stock_shelf_b_west.png",
+          "size": [
+            14,
+            97
+          ],
+          "canvas": [
+            18,
+            101
+          ],
+          "anchor": [
+            9,
+            98
+          ],
+          "anchor_role": "bottom-center of visible face",
+          "sha256": "f5fdc3148cb4621230c8c42382ea122447c041c53fa2f0d3085c4170e09921aa"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.sack_beans",
+      "name": "Beans sack",
+      "placement": "floor",
+      "status": "draft",
+      "note": "New profile from generated reference, original visible bounds retained; opposite cloth seam inferred.",
+      "views": {
+        "south": {
+          "file": "sack_beans_south.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "c5f6d5dc981b5a21c79a650f3457871299922e48f9b9927e20327a08191ef88e"
+        },
+        "east": {
+          "file": "sack_beans_east.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "e4c9191274d67bd084746414699d2981145a7e74ec3fee5c55aa4b100a8a884f"
+        },
+        "west": {
+          "file": "sack_beans_west.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "34bc758afa25898435e5aecee2d65294c34be9c74ea739fffb03bf0b833b27a2"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.sack_rice",
+      "name": "Rice sack",
+      "placement": "floor",
+      "status": "draft",
+      "note": "New profile from generated reference, original visible bounds retained; opposite cloth seam inferred.",
+      "views": {
+        "south": {
+          "file": "sack_rice_south.png",
+          "size": [
+            15,
+            19
+          ],
+          "canvas": [
+            19,
+            23
+          ],
+          "anchor": [
+            9,
+            20
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "db23caa756e1de4e3bb42b534058d1fe9f53af4e9d9b76628846aa0209def984"
+        },
+        "east": {
+          "file": "sack_rice_east.png",
+          "size": [
+            15,
+            19
+          ],
+          "canvas": [
+            19,
+            23
+          ],
+          "anchor": [
+            9,
+            20
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "6d6862da4a2f0a251a9afc923aa757805dcf238c9c5f606041875b3e93a4d8e4"
+        },
+        "west": {
+          "file": "sack_rice_west.png",
+          "size": [
+            15,
+            19
+          ],
+          "canvas": [
+            19,
+            23
+          ],
+          "anchor": [
+            9,
+            20
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "429a830892bd6b67dba61e5470355655fc14c8f41ef3b1de83d59a4face6d14b"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.sack_maize",
+      "name": "Maize sack",
+      "placement": "floor",
+      "status": "draft",
+      "note": "New profile from generated reference, original visible bounds retained; opposite cloth seam inferred.",
+      "views": {
+        "south": {
+          "file": "sack_maize_south.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "fe5a0740f417f5e4adb44e3b55972ef58a65a1d48368703be2d5db3c76f12dc3"
+        },
+        "east": {
+          "file": "sack_maize_east.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "0f6b7868a516ca248b5b034174788556806775b8a15c9b2c9d8819175690f696"
+        },
+        "west": {
+          "file": "sack_maize_west.png",
+          "size": [
+            15,
+            18
+          ],
+          "canvas": [
+            19,
+            22
+          ],
+          "anchor": [
+            9,
+            19
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "e8fb3f869e329edd6cc004fb55838d65ae4a96fdf5060b56afb933bfc9e4fbf4"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.counter_stocked",
+      "name": "Stocked longitudinal counter",
+      "placement": "floor",
+      "status": "draft",
+      "note": "Original south file is the as-painted longitudinal counter (short end visible). Alternate orientations show 240 px long face from 120 px projected top at 1/2 depth. Accessories arranged in original order or reversed. Use as a single stocked fixture, not with duplicate accessory props. Service-side collision/occlusion to be reviewed.",
+      "views": {
+        "south": {
+          "file": "counter_stocked_south.png",
+          "size": [
+            20,
+            138
+          ],
+          "canvas": [
+            24,
+            142
+          ],
+          "anchor": [
+            12,
+            139
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "99a49e7ae9e135e3341d24e0329606a39c84c120f6a4bb40422b6122d5ae4ed6"
+        },
+        "east": {
+          "file": "counter_stocked_east.png",
+          "size": [
+            240,
+            46
+          ],
+          "canvas": [
+            244,
+            50
+          ],
+          "anchor": [
+            122,
+            47
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "552105cddedee9aa62e0a2631bdbaf21fc3adf64a1991b6d472037cc77079489"
+        },
+        "west": {
+          "file": "counter_stocked_west.png",
+          "size": [
+            240,
+            46
+          ],
+          "canvas": [
+            244,
+            50
+          ],
+          "anchor": [
+            122,
+            47
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "bd2c123b3af5420a0554c6c314065582debd4c302f5016caddc87d71611866fa"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.ice_cream_freezer",
+      "name": "Ice-cream chest freezer",
+      "placement": "floor",
+      "status": "draft",
+      "note": "Inferred 20 px cabinet depth; 11 px standing face. Lid texture rotated in plan only; compressor grille on one end, other end plain.",
+      "views": {
+        "south": {
+          "file": "ice_cream_freezer_south.png",
+          "size": [
+            39,
+            21
+          ],
+          "canvas": [
+            43,
+            25
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "3515f937f9e8f251b471afb9eee8d7ed56878e6e8c141e2814f7db5ef09551ac"
+        },
+        "east": {
+          "file": "ice_cream_freezer_east.png",
+          "size": [
+            20,
+            31
+          ],
+          "canvas": [
+            24,
+            35
+          ],
+          "anchor": [
+            12,
+            32
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "53ef9147e57881bbba8541b348a886bbaa77409fbee05707e3b97bf45b773bf5"
+        },
+        "west": {
+          "file": "ice_cream_freezer_west.png",
+          "size": [
+            20,
+            31
+          ],
+          "canvas": [
+            24,
+            35
+          ],
+          "anchor": [
+            12,
+            32
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "3dd7251fb00b60e4fc07cdae2e9579e984e7a830f19f98acf1358dd48f711097"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.indoor_bench_low",
+      "name": "Low indoor bench",
+      "placement": "floor",
+      "status": "draft",
+      "note": "Inferred 10 px seat depth and 4 px near legs. Retains low indoor bench, not official street bench.",
+      "views": {
+        "south": {
+          "file": "indoor_bench_low_south.png",
+          "size": [
+            36,
+            10
+          ],
+          "canvas": [
+            40,
+            14
+          ],
+          "anchor": [
+            20,
+            11
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "376c0b1d7e84b505d6bbe17ff70c50d4f4f97fe3663d459e4606371aedeb6b74"
+        },
+        "east": {
+          "file": "indoor_bench_low_east.png",
+          "size": [
+            10,
+            22
+          ],
+          "canvas": [
+            14,
+            26
+          ],
+          "anchor": [
+            7,
+            23
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "669f754b9ff9c66889c7fb68b5097b28cfaddd5776954cbc149577aab4cf7f48"
+        },
+        "west": {
+          "file": "indoor_bench_low_west.png",
+          "size": [
+            10,
+            22
+          ],
+          "canvas": [
+            14,
+            26
+          ],
+          "anchor": [
+            7,
+            23
+          ],
+          "anchor_role": "bottom-center of base",
+          "sha256": "05f2b4cb00b88ebf91c7506b2578c735bc5755afece2a97874c7ec308ba8cf8f"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.counter_scale",
+      "name": "Countertop scale",
+      "placement": "countertop",
+      "status": "draft",
+      "note": "Generated side dial; opposite body mirrored with original pan lighting restored. Minor shading may need art review.",
+      "views": {
+        "south": {
+          "file": "counter_scale_south.png",
+          "size": [
+            13,
+            26
+          ],
+          "canvas": [
+            17,
+            30
+          ],
+          "anchor": [
+            8,
+            27
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "8af9dc6690234d9c3da9789d4e7c1d5bef4b604c28501604b3d389d14cd0e275"
+        },
+        "east": {
+          "file": "counter_scale_east.png",
+          "size": [
+            13,
+            26
+          ],
+          "canvas": [
+            17,
+            30
+          ],
+          "anchor": [
+            8,
+            27
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "5cb3aa606187de5f6a66f752881fce14bd9504c4315bc2127829969e5fa6b548"
+        },
+        "west": {
+          "file": "counter_scale_west.png",
+          "size": [
+            13,
+            26
+          ],
+          "canvas": [
+            17,
+            30
+          ],
+          "anchor": [
+            8,
+            27
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "1fad94408048f7e465ac412faecd73ac6879df1f466ed58bb7b65d98efe66ff1"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.candy_jars",
+      "name": "Candy jar pair",
+      "placement": "countertop",
+      "status": "draft",
+      "note": "Two round jar silhouettes individually lit; order reversed between side views.",
+      "views": {
+        "south": {
+          "file": "candy_jars_south.png",
+          "size": [
+            16,
+            21
+          ],
+          "canvas": [
+            20,
+            25
+          ],
+          "anchor": [
+            10,
+            22
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "76b75ff708cd4d0b27651f8f6c5e75635626371bdb1fd2a53eca1ba48c688bcd"
+        },
+        "east": {
+          "file": "candy_jars_east.png",
+          "size": [
+            21,
+            16
+          ],
+          "canvas": [
+            25,
+            20
+          ],
+          "anchor": [
+            12,
+            17
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "52c6ec7fc08684f710884a8d1745ae74665e95f946ef9b2d12b3c304dd5447a8"
+        },
+        "west": {
+          "file": "candy_jars_west.png",
+          "size": [
+            21,
+            16
+          ],
+          "canvas": [
+            25,
+            20
+          ],
+          "anchor": [
+            12,
+            17
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "41525bd02ec024f33e878bbb624cecdfb83ea8c0fe9c59286287e99a8c4c5763"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.cash_register",
+      "name": "Cash register",
+      "placement": "countertop",
+      "status": "draft",
+      "note": "Generated side profile; opposite keyboard orientation mirrored. Minor shading may need art review.",
+      "views": {
+        "south": {
+          "file": "cash_register_south.png",
+          "size": [
+            12,
+            21
+          ],
+          "canvas": [
+            16,
+            25
+          ],
+          "anchor": [
+            8,
+            22
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "6517b21a7e208c5c55850e9ec4c1a5069e55ce304572ba8db7ad30113018c777"
+        },
+        "east": {
+          "file": "cash_register_east.png",
+          "size": [
+            17,
+            18
+          ],
+          "canvas": [
+            21,
+            22
+          ],
+          "anchor": [
+            10,
+            19
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "6a33ece57ccce8468e4847fd8d81d792682022198640faf1fb8258d8c81c6e47"
+        },
+        "west": {
+          "file": "cash_register_west.png",
+          "size": [
+            17,
+            18
+          ],
+          "canvas": [
+            21,
+            22
+          ],
+          "anchor": [
+            10,
+            19
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "0de7ccc12bfb3f5bd5ced7770aebdc578fedf220df6f25e000bf41c3b8fc4145"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.egg_bread_display",
+      "name": "Egg and pan dulce case",
+      "placement": "countertop",
+      "status": "draft",
+      "note": "Inferred 68 px length, 14 px depth; rectified generated long-side glass front. Opposite stock ordering mirrored.",
+      "views": {
+        "south": {
+          "file": "egg_bread_display_south.png",
+          "size": [
+            14,
+            41
+          ],
+          "canvas": [
+            18,
+            45
+          ],
+          "anchor": [
+            9,
+            42
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "c8e9b8f612d8cf71334cb29d7dc3378b06a4dbe5d148c6b99ac06286f3f45620"
+        },
+        "east": {
+          "file": "egg_bread_display_east.png",
+          "size": [
+            68,
+            19
+          ],
+          "canvas": [
+            72,
+            23
+          ],
+          "anchor": [
+            36,
+            20
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "769254f0b8935b384be98d091cb61e5c78ecf0108a6aad84d09cb839320318b3"
+        },
+        "west": {
+          "file": "egg_bread_display_west.png",
+          "size": [
+            68,
+            19
+          ],
+          "canvas": [
+            72,
+            23
+          ],
+          "anchor": [
+            36,
+            20
+          ],
+          "anchor_role": "bottom-center attachment",
+          "sha256": "613309dd7f162b07995336ad506f9e8686dbf03e5c663ceefde7890a8d2233d5"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.hanging_goods_a",
+      "name": "Hanging goods string A",
+      "placement": "overhead",
+      "status": "draft",
+      "note": "208 px physical string span becomes ~104 px depth projection. Packet profiles may overlap when viewed end-on. Side anchor at the upper endpoint in the image.",
+      "views": {
+        "south": {
+          "file": "hanging_goods_a_south.png",
+          "size": [
+            208,
+            14
+          ],
+          "canvas": [
+            212,
+            18
+          ],
+          "anchor": [
+            2,
+            2
+          ],
+          "anchor_role": "top-center suspension (left endpoint for strings)",
+          "sha256": "cc5198883f112e03e63e8bd7f4887ee0a1ca837be04a94c58c591a6194db842a"
+        },
+        "east": {
+          "file": "hanging_goods_a_east.png",
+          "size": [
+            3,
+            108
+          ],
+          "canvas": [
+            7,
+            112
+          ],
+          "anchor": [
+            3,
+            2
+          ],
+          "anchor_role": "top endpoint of depth-running wire",
+          "sha256": "603d41d4db5502306b0d297eb7bb15c0b10884c58fc6620dabd9edd0f3a47f4d"
+        },
+        "west": {
+          "file": "hanging_goods_a_west.png",
+          "size": [
+            4,
+            106
+          ],
+          "canvas": [
+            8,
+            110
+          ],
+          "anchor": [
+            3,
+            2
+          ],
+          "anchor_role": "top endpoint of depth-running wire",
+          "sha256": "f95389db9489f7b219c243b55afb6995e62d9953df683d2049af2844a7e9498d"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.hanging_goods_b",
+      "name": "Hanging goods string B",
+      "placement": "overhead",
+      "status": "draft",
+      "note": "208 px physical string span becomes ~104 px depth projection. Packet profiles may overlap when viewed end-on. Side anchor at the upper endpoint in the image.",
+      "views": {
+        "south": {
+          "file": "hanging_goods_b_south.png",
+          "size": [
+            208,
+            14
+          ],
+          "canvas": [
+            212,
+            18
+          ],
+          "anchor": [
+            2,
+            2
+          ],
+          "anchor_role": "top-center suspension (left endpoint for strings)",
+          "sha256": "fa8c465a2edfe452e8e7c0dc32ebf4b3649e5f6718287635d104a24fb32207c6"
+        },
+        "east": {
+          "file": "hanging_goods_b_east.png",
+          "size": [
+            3,
+            107
+          ],
+          "canvas": [
+            7,
+            111
+          ],
+          "anchor": [
+            3,
+            2
+          ],
+          "anchor_role": "top endpoint of depth-running wire",
+          "sha256": "9c2d3bf26b266f4178c9609a828d9f8a09e86c5b50cf9db6ae9f50253e89cd60"
+        },
+        "west": {
+          "file": "hanging_goods_b_west.png",
+          "size": [
+            4,
+            107
+          ],
+          "canvas": [
+            8,
+            111
+          ],
+          "anchor": [
+            3,
+            2
+          ],
+          "anchor_role": "top endpoint of depth-running wire",
+          "sha256": "cf36692d2cf140f8888b26809d8c35f636b0b34bd34bd314218d510efac0e270"
+        }
+      }
+    },
+    {
+      "id": "candidate.grocery.bare_bulb",
+      "name": "Bare bulb and wire",
+      "placement": "overhead",
+      "status": "draft",
+      "note": "Rotationally symmetric; all three files share the original sprite.",
+      "views": {
+        "south": {
+          "file": "bare_bulb_south.png",
+          "size": [
+            9,
+            137
+          ],
+          "canvas": [
+            13,
+            141
+          ],
+          "anchor": [
+            6,
+            2
+          ],
+          "anchor_role": "top-center suspension (left endpoint for strings)",
+          "sha256": "4948846b8fd94f88882d8e77a1ffaf1fc248e46775b43f967cf40f2207840d5f"
+        },
+        "east": {
+          "file": "bare_bulb_east.png",
+          "size": [
+            9,
+            137
+          ],
+          "canvas": [
+            13,
+            141
+          ],
+          "anchor": [
+            6,
+            2
+          ],
+          "anchor_role": "top-center suspension (left endpoint for strings)",
+          "sha256": "4948846b8fd94f88882d8e77a1ffaf1fc248e46775b43f967cf40f2207840d5f"
+        },
+        "west": {
+          "file": "bare_bulb_west.png",
+          "size": [
+            9,
+            137
+          ],
+          "canvas": [
+            13,
+            141
+          ],
+          "anchor": [
+            6,
+            2
+          ],
+          "anchor_role": "top-center suspension (left endpoint for strings)",
+          "sha256": "4948846b8fd94f88882d8e77a1ffaf1fc248e46775b43f967cf40f2207840d5f"
+        }
+      }
+    }
+  ]
+}
