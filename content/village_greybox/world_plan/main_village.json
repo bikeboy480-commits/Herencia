@@ -252,6 +252,25 @@
      "size": [320, 240]
     }
    ]
+  },
+  {
+   "id": "vgb.section.cafe",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.square"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.cafe_01",
+     "origin": [0, 0],
+     "size": [352, 272]
+    }
+   ]
   }
  ],
  "joins": [

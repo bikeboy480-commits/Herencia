@@ -86,9 +86,9 @@
       "note": "including the frame; arches and shutters within tolerance"
     },
     "storey": {
-      "h": 80,
+      "h": 90,
       "tolerance": 0.15,
-      "note": "wall face from under the eave to the wall base, per storey"
+      "note": "wall face from under the eave to the wall base, per storey. Measured from the approved square (2026-12-14): 82 to 101 px per storey, median 90 (3.5 m, tall colonial storeys)"
     }
   }
 }

@@ -708,6 +708,32 @@
      "to": "vgb.screen.test_store_01",
      "spawn": "from_street"
     }
+   ],
+   "buildings": [
+    {
+     "id": "turquoise_shop",
+     "wall": {
+      "x": 505,
+      "y": 58,
+      "w": 183,
+      "h": 175
+     },
+     "storeys": 2,
+     "doors": [
+      {
+       "rect": {
+        "x": 629,
+        "y": 176,
+        "w": 54,
+        "h": 57
+       },
+       "state": "open",
+       "interior": "store",
+       "exit": "to_store"
+      }
+     ],
+     "windows": []
+    }
    ]
   },
   {
@@ -2510,6 +2536,26 @@
      "at": [120, 182],
      "radius": 150,
      "strength": 1.0
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_cafe",
+     "at": [378, 122],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cafe",
+     "rect": {
+      "x": 360,
+      "y": 110,
+      "w": 36,
+      "h": 8
+     },
+     "to": "vgb.screen.cafe_01",
+     "spawn": "from_portal"
     }
    ]
   },

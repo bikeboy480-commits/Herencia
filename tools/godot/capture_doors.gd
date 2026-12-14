@@ -46,7 +46,7 @@ func _run() -> void:
 	await _walk_through(Vector2(1313, 237), "2_fade_in")
 	await _shot("3_shop_arrival")
 	var shop: Node = current_scene
-	shop.player.position = Vector2(266, 98)
+	shop.player.position = Vector2(266, 108)
 	shop.player.facing = "up"
 	shop.player._apply_frame()
 	shop.camera.snap_now()

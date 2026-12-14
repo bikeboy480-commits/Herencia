@@ -14,7 +14,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 
 ## 1. Scale
 
-- 26 px = 1 m in every area. Adult 45 px, child 33, step 8, door 52 to 60, storey 80.
+- 26 px = 1 m in every area. Adult 45 px, child 33, step 8, door 52 to 60, storey 90.
 - Every kind in the size table is the same size everywhere. A new kind is added to the table (doc and JSON together) before it is made.
 - Anything more than 10% off its table size is redone, not resized by hand.
 
@@ -68,7 +68,7 @@ These are checked on the plan at gate 1, before anything is generated.
 | Door, single | 30x56 | 10% |
 | Door, double or carriage | 52x56 | 10% |
 | Window | 30x30 | 15% (arches, shutters, bars inside it) |
-| Storey (wall face from under the eave to the wall base) | 80 per storey | 15% |
+| Storey (wall face from under the eave to the wall base) | 90 per storey (measured from the approved square, 82 to 101; was 80) | 15% |
 | Guardapolvo band | 12 to 16 | |
 | Stair step | 8 | every step in the game |
 

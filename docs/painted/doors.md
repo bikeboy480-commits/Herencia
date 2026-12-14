@@ -25,7 +25,7 @@ day carries over. A room without its own crowd keeps the street's clock.
 
 A section smaller than the 640x360 view is centred by the camera on a dark backdrop (`#1b1725`).
 Interiors use the same cutaway 3/4 view and scale as the street: 26 px per metre, people 45 px tall,
-one storey 80 px. Back walls stand up as wall faces; side and front walls show only their tops; the
+one storey 90 px. Back walls stand up as wall faces; side and front walls show only their tops; the
 front wall has a gap at the street door.
 
 ## Door states
@@ -69,6 +69,16 @@ the turquoise shop on the north side of the square (square screen 2, exit `to_st
 is `closed_sign` with a test "Privado" card. Built by `tools/greybox/build_test_interior.py`.
 Screenshots: `xvfb-run godot --path game --rendering-driver opengl3 --script
 res://../tools/godot/capture_doors.gd -- <out_dir>`.
+
+## Café grey-box (gate 1 plan)
+
+`vgb.section.cafe` (sandbox): the portal café, 352x272, entered through the middle arch of the east
+portal on the square (screen 6, exit `to_cafe`). Bar with espresso machine and pastry case as a
+cutout so the barista stands behind it, blank menu board for Curriculum's wording, staff door
+`closed_sign` ("Solo personal", test text), restroom door shut, five tables, a window bench, and a
+crowd of three (`routines/cafe.json`). Built by `tools/greybox/build_cafe_interior.py`; screenshots
+by `tools/godot/capture_cafe.gd`. The portal itself is not in the building ledger: its arcade face is
+65 px tall, lower than a storey, so it needs an arcade rule before its arch can carry a door state.
 
 ## Not yet
 

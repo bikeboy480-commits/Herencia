@@ -1,7 +1,7 @@
 """Grey-box test interior for the door system (D-062, docs/painted/doors.md).
 
 Draws one small room, a shop seen in the village's cutaway 3/4 view at 26 px/m: the back wall
-stands up as a one-storey face (80 px) with shelves and a double door to a back room, the side and
+stands up as a one-storey face (90 px) with shelves and a double door to a back room, the side and
 front walls show only their tops, and the floor is terracotta tile. The front wall has a gap for the
 street door. The room is 320x240 (12 x 9 m), smaller than the 640x360 view, so it tests the centred camera.
 
@@ -18,12 +18,12 @@ from PIL import Image, ImageDraw
 
 OUT = Path("content/village_greybox/assets/painted/test_store")
 W, H = 320, 240
-WALL_TOP, WALL_BASE = 8, 88          # back wall face: 80 px, one storey
+WALL_TOP, WALL_BASE = 8, 98          # back wall face: 90 px, one storey
 SIDE = 16                            # side wall tops
 FRONT = 224                          # front wall top starts here
 GAP = (136, 184)                     # street doorway in the front wall
-BACK_DOOR = (240, 32, 52, 56)        # double door, frame included
-COUNTER = (72, 120, 140, 24)        # counter top and front, x y w h
+BACK_DOOR = (240, 42, 52, 56)        # double door, frame included
+COUNTER = (72, 128, 140, 24)        # counter top and front, x y w h
 
 INK, INK2, CAP, CAP_LIGHT = "#1b1725", "#3d3445", "#6e5f63", "#8c7a72"
 WALL, WALL_LIGHT, BASE = "#ddcdb7", "#f1e6d2", "#8c7a72"
@@ -51,7 +51,7 @@ def back_wall(d: ImageDraw.ImageDraw) -> None:
     # shelves along the wall, goods on them
     for sx in (28, 132):
         d.rectangle([sx, 18, sx + 96, WALL_BASE - 9], fill=WOOD)
-        for row, sy in enumerate((22, 40, 58)):
+        for row, sy in enumerate((24, 44, 64)):
             d.rectangle([sx + 4, sy, sx + 92, sy + 14], fill=WOOD_D)
             for k, gx in enumerate(range(sx + 6, sx + 88, 9)):
                 c = GOODS[(k * 3 + row * 5 + sx) % len(GOODS)]
