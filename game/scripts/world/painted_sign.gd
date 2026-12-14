@@ -2,6 +2,8 @@
 ## its screen's origin and drawn in screen pixels just above the ground painting, so people, front
 ## pieces and the overhead layer pass in front and the night tint darkens it like the paint.
 ##
+## With `board` set, the engine draws a small card behind the text instead of using a painted face.
+##
 ## The sign always shows the Spanish (primary locale) text: it is part of the place, not UI. Lines
 ## come only from line breaks in the text (no wrapping). With `surface` set, a letter pixel shows only
 ## where the painting has one of those colours, so a wire or vine painted across the board stays in
@@ -56,6 +58,8 @@ var align := "center"
 ## Feet position (screen pixels) from which the sign can be read up close, or null.
 var read_at = null
 var font: Font
+## Board drawn behind the text (a card hung on a closed door, D-062): [fill, edge], or empty.
+var board: Array[Color] = []
 
 
 ## `def` is one entry of a painted screen's `signs`; `text` its Spanish string.
@@ -74,6 +78,8 @@ func setup(def: Dictionary, text: String, ground: Texture2D) -> void:
 	if def.has("read_at"):
 		read_at = Vector2(def["read_at"][0], def["read_at"][1])
 	font = load(FONT_PATH)
+	if def.has("board"):
+		board = [Color(str(def["board"]["fill"])), Color(str(def["board"]["edge"]))]
 	var surface: Array = def.get("surface", [])
 	if not surface.is_empty() and ground != null:
 		if _shader == null:
@@ -120,7 +126,16 @@ func readable_view(registry: ContentRegistry) -> Dictionary:
 	return {"text": str(es) if es != null else "[%s]" % text_key, "text_en": str(en) if en != null else ""}
 
 
+## The board's outline: the text rect grown by 2 px (the validator checks it stays on the screen).
+func board_rect() -> Rect2i:
+	return rect.grow(2)
+
+
 func _draw() -> void:
+	if not board.is_empty():
+		var b := board_rect()
+		draw_rect(Rect2(b), board[1])
+		draw_rect(Rect2(b.grow(-1)), board[0])
 	var pts := layout()
 	for i in lines.size():
 		draw_string(font, Vector2(pts[i]), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(), ink)

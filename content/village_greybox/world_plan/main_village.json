@@ -233,6 +233,25 @@
      "origin": [1312, 704]
     }
    ]
+  },
+  {
+   "id": "vgb.section.test_store",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.square"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "test_only"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.test_store_01",
+     "origin": [0, 0],
+     "size": [320, 240]
+    }
+   ]
   }
  ],
  "joins": [

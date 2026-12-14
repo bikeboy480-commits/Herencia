@@ -38,6 +38,7 @@ const TEST_FILES := [
 	"res://tests/test_village_greybox.gd",
 	"res://tests/test_painted_square.gd",
 	"res://tests/test_painted_signs.gd",
+	"res://tests/test_painted_doors.gd",
 ]
 
 

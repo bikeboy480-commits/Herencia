@@ -27,6 +27,9 @@ ROOF_OVERHANG = 8       # a roof may run this far past either side of its wall
 
 
 def rect_tuple(r):
+    """(x, y, w, h) of a pixel rect, or of a door object's rect (D-062: a door may carry its state)."""
+    if "rect" in r:
+        r = r["rect"]
     return int(r["x"]), int(r["y"]), int(r["w"]), int(r["h"])
 
 

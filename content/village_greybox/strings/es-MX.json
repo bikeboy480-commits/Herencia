@@ -46,6 +46,7 @@
   "vgb.str.letrero": "(Letrero del camino: texto de prueba.)",
   "vgb.str.hallazgo": "(Aquí hay algo que vale la pena encontrar.)",
   "vgb.str.sign_test_shop": "Prueba",
-  "vgb.str.sign_test_band": "áéíóú ñ"
+  "vgb.str.sign_test_band": "áéíóú ñ",
+  "vgb.str.sign_test_private": "Privado"
  }
 }

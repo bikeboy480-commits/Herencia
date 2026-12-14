@@ -480,3 +480,127 @@ def test_roof_tile_scale(pws, monkeypatch):
     assert _issues(pws, BLD) == ["W_BUILDING_ROOF"]
     pws.edit(PAINTED, lambda d: d["screens"][0]["buildings"][0].update(roof_kind="flat"))
     assert _issues(pws, BLD) == []
+
+
+# ---------------------------------------------------------------- doors and exits between sections (D-062)
+DOOR = ("E_DOOR", "E_EXIT", "E_SIGN", "E_LOCAL_MISSING", "E_SCHEMA", "E_PAINTED_BOUNDS")
+
+
+def _room(ws, back=True, one_way=False):
+    """A second section (a room) with the plaza's p1 screen as its way in."""
+    _png(ws, "assets/painted/room_ground.png", C2, size=(48, 40))
+    room = {"id": "tst.screen.room", "section": "tst.section.lane", "origin": [0, 0], "size": [48, 40],
+            "image": "assets/painted/room_ground.png", "ground": [[[0, 0], [47, 0], [47, 39], [0, 39]]],
+            "spawns": [{"id": "in", "at": [24, 20], "facing": "up"}],
+            "exits": [{"id": "out", "rect": {"x": 16, "y": 32, "w": 16, "h": 8}, "to": "tst.screen.p1",
+                       "spawn": "start"}] if back else []}
+
+    def fn(d):
+        d["screens"].append(room)
+        d["screens"][0]["exits"] = [{"id": "door", "rect": {"x": 40, "y": 16, "w": 15, "h": 6},
+                                     "to": "tst.screen.room", "spawn": "in", **({"one_way": True} if one_way else {})}]
+    ws.edit(PAINTED, fn)
+    ws.edit(PLAN, lambda d: d["sections"][1].update(status="painted"))
+
+
+def _door(ws, door, signs=None):
+    def fn(d):
+        s = d["screens"][0]
+        s["buildings"] = [{"id": "casa", "wall": {"x": 10, "y": 0, "w": 70, "h": 40}, "doors": [door]}]
+        if signs is not None:
+            s["signs"] = signs
+    ws.edit(PAINTED, fn)
+    return _issues(ws, DOOR)
+
+
+@pytest.fixture
+def dws(pws, monkeypatch):
+    from herencia_validator import buildings as bld
+    monkeypatch.setattr(bld, "check_building", lambda rgb, b, table: iter(()))   # doors only: no scale checks
+    _room(pws)
+    return pws
+
+
+OPEN = {"rect": {"x": 40, "y": 0, "w": 15, "h": 16}, "state": "open", "interior": "store", "exit": "door"}
+
+
+def test_room_with_a_way_back_is_clean(dws):
+    assert _issues(dws, DOOR) == []
+
+
+def test_exit_needs_a_way_back(pws):
+    _room(pws, back=False)
+    assert "E_EXIT_RETURN" in _issues(pws, DOOR)
+
+
+def test_one_way_exit_needs_no_way_back(pws):
+    _room(pws, back=False, one_way=True)
+    assert _issues(pws, DOOR) == []
+
+
+def test_exit_rect_outside_screen(dws):
+    dws.edit(PAINTED, lambda d: d["screens"][0]["exits"][0]["rect"].update(x=90))
+    assert "E_PAINTED_BOUNDS" in _issues(dws, DOOR)
+
+
+def test_open_door_with_its_exit(dws):
+    assert _door(dws, OPEN) == []
+
+
+def test_plain_rect_door_is_shut(dws):
+    assert _door(dws, OPEN["rect"]) == []
+
+
+def test_open_door_needs_interior_and_exit(dws):
+    assert _door(dws, {"rect": OPEN["rect"], "state": "open"}) == ["E_DOOR_STATE"]
+
+
+def test_open_door_exit_must_exist(dws):
+    assert _door(dws, {**OPEN, "exit": "nowhere"}) == ["E_LOCAL_MISSING"]
+
+
+def test_open_door_exit_at_its_foot(dws):
+    dws.edit(PAINTED, lambda d: d["screens"][0]["exits"][0]["rect"].update(x=80, y=50, w=8, h=8))
+    assert "E_DOOR_EXIT" in _door(dws, OPEN)
+
+
+def test_shut_door_cannot_name_an_exit(dws):
+    assert _door(dws, {**OPEN, "state": "shut"}) == ["E_DOOR_STATE"]
+
+
+def test_unknown_door_state_is_schema_error(dws):
+    assert "E_SCHEMA" in _door(dws, {**OPEN, "state": "ajar"})
+
+
+SIGN = {"id": "cerrado", "rect": {"x": 41, "y": 4, "w": 13, "h": 8}, "text": "tst.str.sign", "ink": C1,
+        "board": {"fill": C3, "edge": C1}, "read_at": [47, 20]}
+CLOSED = {"rect": {"x": 40, "y": 0, "w": 15, "h": 16}, "state": "closed_sign", "interior": "fonda", "sign": "cerrado"}
+
+
+def _strings(ws):
+    for loc, txt in (("es-MX", "A"), ("en", "A")):
+        ws.write(f"strings/{loc}.json", {"kind": "strings", "schema_version": "0.1", "locale": loc,
+                                          "strings": {"tst.str.sign": txt}})
+
+
+def test_closed_door_with_its_sign(dws):
+    _strings(dws)
+    assert _door(dws, CLOSED, [SIGN]) == []
+
+
+def test_closed_door_needs_a_sign(dws):
+    _strings(dws)
+    assert _door(dws, {k: v for k, v in CLOSED.items() if k != "sign"}, [SIGN]) == ["E_DOOR_STATE"]
+
+
+def test_closed_door_sign_must_be_on_the_door_and_readable(dws):
+    _strings(dws)
+    far = {**SIGN, "rect": {"x": 70, "y": 30, "w": 10, "h": 8}}
+    far.pop("read_at")
+    assert _door(dws, CLOSED, [far]) == ["E_DOOR_SIGN"]
+
+
+def test_board_colours_in_palette_and_not_with_surface(dws):
+    _strings(dws)
+    bad = {**SIGN, "board": {"fill": "#123456", "edge": C1}, "surface": [C2]}
+    assert _door(dws, CLOSED, [bad]) == ["E_SIGN_BOARD"]
