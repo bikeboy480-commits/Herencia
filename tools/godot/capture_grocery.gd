@@ -16,7 +16,7 @@ func _run() -> void:
 	root.add_child(scene)
 	current_scene = scene
 	await create_timer(0.5).timeout
-	for shot in [["1_arrival", Vector2(62, 206), "up"], ["2_at_the_counter", Vector2(100, 168), "up"]]:
+	for shot in [["1_arrival", Vector2(114, 288), "up"], ["2_at_the_counter", Vector2(150, 200), "right"]]:
 		scene.player.position = shot[1]
 		scene.player.facing = shot[2]
 		scene.player._apply_frame()

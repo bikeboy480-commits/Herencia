@@ -30,12 +30,12 @@
      "id": "cliente_1",
      "sprite": "vgb.spr.hombre_2",
      "speed": 0,
-     "start": [248, 152],
+     "start": [268, 98],
      "routine": {
       "day": [
        [
         "look",
-        "left"
+        "up"
        ],
        [
         "wait",
