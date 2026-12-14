@@ -8,6 +8,7 @@ import re
 
 import numpy as np
 
+from . import people as ppl
 from .model import Id, Local, pointer
 
 # Limits when game/config/tuning.json has no `crowds` section (engine defaults match).
@@ -199,6 +200,8 @@ class RoutineChecker:
                 space = self._section_space(cr, ctx, p)
             if space is not None:
                 self._check_ground(cr, ctx, p, space)
+                if space["kind"] == "section":
+                    self._check_people_art(cr, ctx, p, space)
                 self._check_limits(cr, ctx, p, space, limits)
 
     def _def(self, ident, typ):
@@ -248,7 +251,14 @@ class RoutineChecker:
                 if sp.get("solid"):
                     spots.append((ox + sp["at"][0], oy + sp["at"][1]))
         windows = [(s["origin"][0], s["origin"][1], s["size"][0], s["size"][1]) for s in screens]
-        return {"kind": "section", "open": full, "bounds": (w, h), "scale": GRID, "windows": windows, "spots": spots}
+        boxes = [bx for s in screens for bx in ppl.building_boxes(s.get("buildings", []), s["origin"])]
+        arts = []
+        for pr, pctx, _ in pc.props:
+            if pr["section"] == cr["section"] and pr.get("layer", "ground") == "ground":
+                img = v.art.image(pctx.pack, pr["image"])
+                arts.append((pr["id"], ppl.prop_art(img, pr["at"]) if img is not None else None))
+        return {"kind": "section", "open": full, "bounds": (w, h), "scale": GRID, "windows": windows, "spots": spots,
+                "buildings": boxes, "props": arts}
 
     @staticmethod
     def _on_spot(space, pt):
@@ -373,6 +383,47 @@ class RoutineChecker:
                                 v.warn("W_ROUTINE_PATH", ctx, sp,
                                        "straight walk from {ax},{ay} to {bx},{by} crosses {n} px of blocked ground",
                                        ax=a[0], ay=a[1], bx=b[0], by=b[1], n=off)
+
+    # ------------------------------------------------------------------ people and the art (T-37)
+    def _check_people_art(self, cr, ctx, p, space):
+        """Feet never on a building's wall face or roof (from the screens' building ledgers), even where the walk
+        outline is wrong; nobody waits where a prop drawn in front of them hides them."""
+        v = self.v
+        places = cr.get("places", {})
+        for name, pts in places.items():
+            for k, pt in enumerate(pts):
+                hit = ppl.on_building(pt, space["buildings"])
+                if hit:
+                    v.err("E_PERSON_ON_BUILDING", ctx, f"{p}/places/{pointer(name)[1:]}/{k}",
+                          "point {x},{y} is on the {part} of building {loc}", x=pt[0], y=pt[1], part=hit[1],
+                          loc=Local(hit[0]))
+        for j, pe in enumerate(cr.get("people", [])):
+            pp = f"{p}/people/{j}"
+            stands = []   # (point, pointer): where this person stops for a while
+            if isinstance(pe["start"], list):
+                stands.append((pe["start"], pp + "/start"))
+            for phase, steps in pe["routine"].items():
+                for k, st in enumerate(steps):
+                    if st[0] != "go" or len(st) != 2 or not isinstance(st[1], list):
+                        continue
+                    sp = f"{pp}/routine/{pointer(phase)[1:]}/{k}/1"
+                    hit = ppl.on_building(st[1], space["buildings"])
+                    if hit:
+                        v.err("E_PERSON_ON_BUILDING", ctx, sp, "person {loc} walks onto the {part} of building {b}",
+                              loc=Local(pe["id"]), part=hit[1], b=Local(hit[0]))
+                    nxt = steps[k + 1][0] if k + 1 < len(steps) else None
+                    if nxt in ("wait", "work", "look", "say"):
+                        stands.append((st[1], sp))
+            for pt, sp in stands:
+                hit = ppl.on_building(pt, space["buildings"])
+                if hit and sp.endswith("/start"):
+                    v.err("E_PERSON_ON_BUILDING", ctx, sp, "person {loc} starts on the {part} of building {b}",
+                          loc=Local(pe["id"]), part=hit[1], b=Local(hit[0]))
+                hid = ppl.hidden_by(pt, space["props"])
+                if hid:
+                    v.warn("W_PERSON_HIDDEN", ctx, sp, "person {loc} stands at {x},{y} where prop {prop} covers "
+                           "{pct}% of them", loc=Local(pe["id"]), x=pt[0], y=pt[1], prop=Local(hid[0]),
+                           pct=round(100 * hid[1]))
 
     @staticmethod
     def _points(where, places):

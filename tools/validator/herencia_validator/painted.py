@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import buildings as bld
+from . import density
 from . import signs as sign_text
 from .model import Id, Local, pointer
 
@@ -265,6 +266,10 @@ class PaintedChecker:
                 v.err("E_PROP_CLIPPED", ctx, p + "/image", "art touches the canvas edge ({sides}); it was cut off "
                       "when generated or trimmed", sides=",".join(cut))
             aw, ah = box[2] - box[0], box[3] - box[1]
+            k = density.block_scale(img, box)
+            if density.scaled(k):
+                v.err("E_PROP_DENSITY", ctx, p + "/image", "art is drawn in {kx}x{ky} blocks: it was scaled up "
+                      "(mixels); generate or redraw it at 1x", kx=k[0], ky=k[1])
             if "kind" in pr:
                 want = table.get("kinds", {}).get(pr["kind"])
                 if want is None:
@@ -330,6 +335,12 @@ class PaintedChecker:
                     (v.warn if code.startswith("W_") else v.err)(code, ctx, bp + suffix, template, **args)
                     ok = ok and code != "E_BUILDING_BOUNDS"
                 if ok:
+                    r = b["wall"]
+                    k = density.block_scale(rgb, (r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"]),
+                                            density.WINDOW_MIN)
+                    if density.scaled(k):
+                        v.warn("W_BUILDING_DENSITY", ctx, bp + "/wall", "wall is drawn in {kx}x{ky} blocks while "
+                               "the game is 1x: a scaled facade or part (mixels)", kx=k[0], ky=k[1])
                     faces.append((rgb, b))
                     where.append((ctx, bp))
         for i, score, med in bld.detail_outliers(faces):
@@ -472,6 +483,8 @@ class PaintedChecker:
             elif rp.endswith("/overhead") and sum(alpha[1:255]):
                 v.err("E_PAINTED_ALPHA", ctx, rp, "{n} pixels are partly transparent; alpha must be 0 or 255",
                       n=sum(alpha[1:255]))
+            if not rp.endswith("/night_glow"):
+                self._check_density(img, ctx, rp)
             if palette is not None and not rp.endswith("/night_glow"):
                 colors = img.getcolors(maxcolors=w * h) or []
                 off = {c[:3] for _, c in colors if c[3] > 0} - palette
@@ -516,6 +529,12 @@ class PaintedChecker:
             elif target is not None and target.type == "map":
                 self.v.local("map_spawn", e["to"], e["spawn"], ctx, f"{p}/exits/{j}/spawn")
         self._check_signs(s, ctx, p, palette, walk)
+
+    def _check_density(self, img, ctx, rp):
+        """T-38: a painting with a part made of 2x2 (or larger) blocks has a scaled asset in it (mixels)."""
+        for box, k, n in density.merge_boxes(density.scaled_windows(img)):
+            self.v.warn("W_PAINTED_DENSITY", ctx, rp, "art in box {box} is drawn in {kx}x{ky} blocks ({n} windows): "
+                        "a scaled part (mixels)", box=f"{box[0]},{box[1]}-{box[2]},{box[3]}", kx=k[0], ky=k[1], n=n)
 
     def _check_signs(self, s, ctx, p, palette, walk):
         """D-058: the Spanish text fits its rect in the sign font, every letter has a glyph, the ink is a

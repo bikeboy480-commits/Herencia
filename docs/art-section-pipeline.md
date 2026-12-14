@@ -67,10 +67,14 @@ If any line is blank, the generation does not run.
 - Every catalog entry records: PixelLab job id, tool, reference files, generations used, gate approved. Budget per section is summed from the catalog, not recalled.
 - Estimate for the remaining 17 village screens: 40 to 60 generations per screen with the gates, the kit and scripted materials (about 700 to 1,000). The plan's 890 figure for the whole village is replaced by the measured cost of the next section.
 
-## 8. Checks still to build (R6, R7)
+## 8. Pipeline checks (R6, R7)
 
-| Task | What |
-|---|---|
-| T-37 | Preview people: the walkable-ground check props have also runs on people placed in previews and in section data (no feet on roofs, canopies or walls). |
-| T-38 | Pixel density: flag an image whose art is made of repeated 2x2 (or larger) blocks, the sign of a scaled asset (mixels). |
-| T-39 | Catalog schema with provenance fields and a spend report per section. |
+Built 2026-12-13. Codes in [validator.md](validator.md).
+
+| Task | What | Where | Gate |
+|---|---|---|---|
+| T-37 | People on walkable ground: feet never off the walk outline, on a wall face or roof, and nobody stops where a prop in front hides them | validator on section crowds (`E_PERSON_ON_BUILDING`, `W_PERSON_HIDDEN`); `tools/art/people_check.py` on preview people and gate ledgers (adds `E_PERSON_OFF_WALK`) | 3, 4 |
+| T-38 | Pixel density: art made of repeated 2x2 (or larger) blocks is a scaled asset (mixels) | validator on props, sprite sheets, painted layers and ledger wall faces (`E_PROP_DENSITY`, `E_SPRITE_DENSITY`, `W_PAINTED_DENSITY`, `W_BUILDING_DENSITY`); `tools/art/density_check.py` on any PNG | 2, 3 |
+| T-39 | Catalog schema with provenance (PixelLab ids, tool, references, generations, gate, section) and a spend report per section | `schemas/art-catalog.schema.json`, `tools/art/catalog_check.py [--spend]`, [art-catalog.md](art-catalog.md) | every gate |
+
+At gate 3 a preview passes `people_check.py` before Matt sees it; at every gate the section's spend comes from `catalog_check.py --spend`.

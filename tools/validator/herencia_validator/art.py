@@ -12,6 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from . import density
 from .model import Local
 
 CHARACTER_FRAME = (48, 64)
@@ -175,6 +176,10 @@ class ArtChecker:
                 fw=fw, fh=fh)
             return
         cols, nrows = w // fw, h // fh
+        k = density.block_scale(img)
+        if density.scaled(k):
+            err("E_SPRITE_DENSITY", ctx, ptr + "/image", "sheet is drawn in {kx}x{ky} blocks: it was scaled up "
+                "(mixels); frames are drawn at 1x", kx=k[0], ky=k[1])
         empty_seen = set()
         for name, a in anims.items():
             ap = f"{ptr}/animations/{name}"

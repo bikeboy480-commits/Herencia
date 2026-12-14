@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herencia art catalog",
+  "description": "One file of the art catalog in herencia-content art/catalog/ (T-39, docs/art-catalog.md). Every in-game asset has an entry with its provenance: where it came from, what it cost in generations and which gate approved it. Section spend is summed from these files (tools/art/catalog_check.py --spend), not recalled. Entries may carry more fields (size, anchor, canvas, frame_size, layout).",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "herencia.art_catalog"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "spend": {
+      "type": "array",
+      "description": "Generations that belong to no single entry: material samples, layout tests, rejected explorations. Counted in the section's spend.",
+      "items": {
+        "$ref": "#/$defs/spend"
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "area",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+          "description": "Also the PixelLab library name; never a story name."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+          "description": "The plan section the asset was made for (spend is summed per section). Entries with a section follow the D-061 provenance rules strictly."
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "draft",
+            "approved",
+            "in_game",
+            "superseded"
+          ]
+        },
+        "est_generations": {
+          "$ref": "#/$defs/count"
+        },
+        "used_generations": {
+          "$ref": "#/$defs/count",
+          "description": "Every generation spent on this asset, rejects included."
+        },
+        "pixellab_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "PixelLab job, character or object ids."
+        },
+        "pixellab_jobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Old name of pixellab_ids; read the same way."
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "The PixelLab tool that made it (create_character, inpaint_image, ...), or script, hand or kit (assembled from facade kit parts)."
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Files used as style, layout or init references."
+        },
+        "gate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Highest D-061 gate this asset has passed (0 brief, 1 plan, 2 structure, 3 dressing, 4 in game)."
+        },
+        "source": {
+          "type": "string"
+        },
+        "sprite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "In-game sprite id, null while the asset is not in the game."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "spend": {
+      "type": "object",
+      "required": [
+        "section",
+        "generations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+        },
+        "gate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "generations": {
+          "$ref": "#/$defs/count"
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

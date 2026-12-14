@@ -108,15 +108,16 @@ In data, props are placed in section space in the painted file's `props` list wi
 ## 7. Review checklist (before Matt sees a screen or batch)
 
 1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
-2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.
 6. Detail parity: each row of buildings viewed side by side at 3x; no wall flatter than its neighbours (`W_BUILDING_DETAIL` clean); doors and windows drawn at the same level of detail along the row. Rows are not cookie cutter (section 4): staggered fronts, mixed heights, a gable end, a break at least every five buildings.
 7. Prop ledger: every prop has owner, purpose and anchor, and stands where it would in real life. Carts and stands have a vendor. Nothing floats.
-8. No people on roofs, canopies or walls; no people hidden behind canopies. No wire or string painted into a wall; every wire ends at a pole, lamp or wall bracket.
+8. No people on roofs, canopies or walls; no people hidden behind canopies (`tools/art/people_check.py` on the preview's people). No scaled art: `tools/art/density_check.py` finds mixels. No wire or string painted into a wall; every wire ends at a pole, lamp or wall bracket.
 9. No painted text, no plot text in names or files.
-10. Once in data: `python tools/validate.py` is clean (E_SEAM_*, E_BUILDING_*, E_PROP_*, E_PAINTED_*, E_JOIN_*).
+10. Once in data: `python tools/validate.py` is clean (E_SEAM_*, E_BUILDING_*, E_PROP_*, E_PAINTED_*, E_JOIN_*, E_PERSON_*).
+11. Every new asset has its catalog entry with provenance (PixelLab ids, tool, references, generations, gate, section); `tools/art/catalog_check.py` is clean ([art-catalog.md](art-catalog.md)).
 
 ## 8. Changing these rules
 
