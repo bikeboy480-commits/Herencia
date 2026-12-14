@@ -5,7 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Changed
-- Size table storey 80 -> 90 px (Matt, 2026-12-14): measured from the approved square, 82 to 101 px per storey. `art/scale/size-table.json`, `docs/ART_STANDARDS.md`, `docs/painted/scale-and-props.md`. The square's turquoise shop is the first ledgered building on the square (2 storeys, open shop doorway leading to the test interior); other square doors stay shut until ledgered.
+- Size table storey 80 -> 90 px (Matt, 2026-12-14): measured from the approved square, 82 to 101 px per storey. `art/scale/size-table.json`, `docs/ART_STANDARDS.md`, `docs/painted/scale-and-props.md`. The square's turquoise shop is the first ledgered building on the square (2 storeys, open shop doorway leading to the test interior); other square doors stay shut until ledgered. Portal café grey-box `vgb.section.cafe` (gate 1 plan) entered through the portal's middle arch, with a three-person crowd.
 
 ### Added
 - Doors and exits on painted sections (D-062, T-40): walking into a screen exit fades to the target section and spawn (spawn `facing`, `one_way` exits, time of day carried over); small rooms are centred; building ledger doors may carry a state (`open`, `closed_sign`, `shut`, `candidate`) with interior kind, exit, sign and open doorway image; signs may hang on an engine-drawn `board`. Validator `E_DOOR_STATE`, `E_DOOR_EXIT`, `E_DOOR_SIGN`, `E_DOOR_IMAGE`, `E_EXIT_RETURN`, `E_SIGN_BOARD`, exit rect bounds. Test interior `vgb.section.test_store` off the turquoise shop on the square (`tools/greybox/build_test_interior.py`, `tools/godot/capture_doors.gd`). `village_greybox` 0.5.0. Contract: `docs/painted/doors.md`.

@@ -1,0 +1,181 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.cafe_01",
+   "section": "vgb.section.cafe",
+   "origin": [0, 0],
+   "size": [352, 272],
+   "image": "assets/painted/cafe/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/cafe/front_bar.png",
+     "base_y": 162
+    }
+   ],
+   "ground": [
+    [
+     [17, 102],
+     [335, 102],
+     [335, 254],
+     [17, 254]
+    ],
+    [
+     [153, 252],
+     [199, 252],
+     [199, 271],
+     [153, 271]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 40,
+     "y": 150,
+     "w": 152,
+     "h": 13
+    },
+    {
+     "x": 17,
+     "y": 102,
+     "w": 23,
+     "h": 61
+    },
+    {
+     "x": 216,
+     "y": 134,
+     "w": 33,
+     "h": 11
+    },
+    {
+     "x": 284,
+     "y": 134,
+     "w": 33,
+     "h": 11
+    },
+    {
+     "x": 216,
+     "y": 194,
+     "w": 33,
+     "h": 11
+    },
+    {
+     "x": 284,
+     "y": 194,
+     "w": 33,
+     "h": 11
+    },
+    {
+     "x": 84,
+     "y": 198,
+     "w": 33,
+     "h": 11
+    },
+    {
+     "x": 326,
+     "y": 116,
+     "w": 10,
+     "h": 121
+    },
+    {
+     "x": 18,
+     "y": 228,
+     "w": 20,
+     "h": 20
+    },
+    {
+     "x": 312,
+     "y": 92,
+     "w": 24,
+     "h": 24
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_portal",
+     "at": [176, 236],
+     "facing": "up"
+    }
+   ],
+   "spots": [
+    {
+     "id": "barista",
+     "at": [110, 146],
+     "solid": true
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_portal",
+     "rect": {
+      "x": 152,
+      "y": 262,
+      "w": 48,
+      "h": 10
+     },
+     "to": "vgb.screen.square_06",
+     "spawn": "from_cafe"
+    }
+   ],
+   "signs": [
+    {
+     "id": "kitchen_sign",
+     "rect": {
+      "x": 26,
+      "y": 52,
+      "w": 58,
+      "h": 26
+     },
+     "text": "vgb.str.sign_test_staff",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [55, 172],
+     "tags": [
+      "test_only"
+     ]
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 320,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [
+      {
+       "rect": {
+        "x": 40,
+        "y": 42,
+        "w": 30,
+        "h": 56
+       },
+       "state": "closed_sign",
+       "interior": "other",
+       "sign": "kitchen_sign"
+      },
+      {
+       "x": 300,
+       "y": 42,
+       "w": 30,
+       "h": 56
+      }
+     ],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox"
+   ]
+  }
+ ]
+}

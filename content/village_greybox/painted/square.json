@@ -2537,6 +2537,26 @@
      "radius": 150,
      "strength": 1.0
     }
+   ],
+   "spawns": [
+    {
+     "id": "from_cafe",
+     "at": [378, 122],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cafe",
+     "rect": {
+      "x": 360,
+      "y": 110,
+      "w": 36,
+      "h": 8
+     },
+     "to": "vgb.screen.cafe_01",
+     "spawn": "from_portal"
+    }
    ]
   },
   {

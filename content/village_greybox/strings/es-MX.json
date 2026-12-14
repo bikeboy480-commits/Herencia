@@ -47,6 +47,7 @@
   "vgb.str.hallazgo": "(Aquí hay algo que vale la pena encontrar.)",
   "vgb.str.sign_test_shop": "Prueba",
   "vgb.str.sign_test_band": "áéíóú ñ",
-  "vgb.str.sign_test_private": "Privado"
+  "vgb.str.sign_test_private": "Privado",
+  "vgb.str.sign_test_staff": "Solo\npersonal"
  }
 }

@@ -47,6 +47,7 @@
   "vgb.str.hallazgo": "(Something worth finding goes here.)",
   "vgb.str.sign_test_shop": "Test",
   "vgb.str.sign_test_band": "Accents, ñ",
-  "vgb.str.sign_test_private": "Private"
+  "vgb.str.sign_test_private": "Private",
+  "vgb.str.sign_test_staff": "Staff\nonly"
  }
 }
