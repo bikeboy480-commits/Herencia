@@ -1,0 +1,151 @@
+{
+  "format": "herencia.edge_audit",
+  "note": "Known misses of the edge standard (D-063, T-41), tracked by the audit fix plan (project files art-consistency/edge-audit.md). Remove an entry when its fix lands; the validator warns W_EDGE_AUDIT_STALE when an entry already passes.",
+  "images": {
+    "village_greybox:assets/painted/props/bin_1_70.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/cafe_red.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/front_pottery.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/front_sweets.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/kiosk.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/lamp.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/laurel.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/paletas_lb.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/paletas_pink.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/paletas_y.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/planter.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_agave.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_herbs.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_ivy.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_palm.png": {
+      "miss": [
+        "ring",
+        "soft"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_succulent.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_talavera_agave.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_talavera_fern.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_s_ivy.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/shine_0.png": {
+      "miss": [
+        "soft"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/shine_2.png": {
+      "miss": [
+        "soft"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/side2_household.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/side2_textile.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/side2_veg.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    }
+  }
+}

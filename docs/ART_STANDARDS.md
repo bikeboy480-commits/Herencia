@@ -10,6 +10,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
 | Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
+| Edges and shading (anchor: the square) | Section 9 below, `tools/art/edge_check.py` |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
 ## 1. Scale
@@ -118,7 +119,33 @@ In data, props are placed in section space in the painted file's `props` list wi
 9. No painted text, no plot text in names or files.
 10. Once in data: `python tools/validate.py` is clean (E_SEAM_*, E_BUILDING_*, E_PROP_*, E_PAINTED_*, E_JOIN_*, E_PERSON_*).
 11. Every new asset has its catalog entry with provenance (PixelLab ids, tool, references, generations, gate, section); `tools/art/catalog_check.py` is clean ([art-catalog.md](art-catalog.md)).
+12. `tools/art/edge_check.py` is clean on every new or changed image, and each new prop was looked at placed in an approved screen at 3x (section 9).
 
 ## 8. Changing these rules
 
 A rule changes when Matt approves it. Every rule Matt adds after a review goes into this page, or into the linked doc that owns it, the same day.
+
+## 9. Edges and shading (D-063, proposal for Matt's approval)
+
+**Anchor: the approved square** (Matt, 2026-12-14). Every in-world image is drawn the way the square's painted screens draw their objects. Found because props placed in a painting read as stickers (the PixelLab prop library: closed near-black ring) or as blurred illustration (the first ChatGPT interiors: soft, no outline). "No hard black outlines on scenery" and "sun from the upper left" were already rules ([painted-area-standard.md](painted-area-standard.md)); the palette check could not see a black ring because the ink is a palette colour. This section makes the look measurable.
+
+| Rule | What it means | Measured (tools/art/edge_check.py) | Square | Limit |
+|---|---|---|---|---|
+| Broken outline (selective outline) | The shadow side, the base and the crevices go dark: the area ink (village #1b1725) or the darkest shade of the object's own ramp. The lit top edge and upper-left side use the object's own dark or mid shade, not ink. Never a closed near-black ring | `rim_dark`: share of the outer rim darker than luminance 50; `top_dark`: same on the lit top edge | painted pots 46 to 72% rim | ring: rim 85% or more and top 80% or more; bare: rim under 20% |
+| Hard edges | 1 px clusters, no anti-aliasing, no blur, no halo, alpha 0 or 255. A step between two colours is a step, not a ramp of in-between colours | `soft`: hard steps (60+ luminance over 2 px) with an in-between middle; `ramp`: changes drawn as smooth 2-pixel ramps | screens: soft 12 to 19%, ramp 1 to 2% | props: soft 45%, ramp 15%; paintings: ramp 5% |
+| Light | Sun from the upper left, neutral daylight. Tops are the lightest plane, the right and the underside the darkest. Shadows are cool and coloured (the shadow ramp), never pure black | reviewed at 3x | | |
+| Shading | Each material uses 2 to 4 shades of its palette ramp, placed as clusters, not blended gradients. Highlights are a few deliberate pixels | `shades`: median shades per colour family | 2 to 4 | 5 |
+| Ground contact | A ground prop touches the paving with a short dark line or contact shadow on its base, like the square's pots | reviewed at 3x | | |
+
+Exceptions:
+- Characters and creatures keep their darker cast outline (they move; the cast palette and the game's shadow set them apart). The check reports them but does not judge them.
+- Hung paper and strings (papel picado, wires, flags) carry no outline, as in the square. Cut layers (overhead, cutouts, night glow) are crops of a painting and are judged with it.
+- Areas with their own look (the dream world) may set other limits in their area rules; the same three ideas (broken outline, hard edges, clustered shading) hold unless Matt says otherwise.
+
+How it is enforced:
+- `python tools/art/edge_check.py <png or folder>` before review. It prints the numbers and MISS lines; exit code 1 on a miss.
+- The validator warns: `W_PROP_EDGE` on every painted prop, `W_PAINTED_EDGE` on ground paintings. Warnings, not errors, until the audit's fixes land.
+- Fixes are piloted on one asset (`tools/art/edge_fix.py`, never in place: it changes only rim and in-between pixels and writes a changed-pixel diff), reviewed at 3x placed in an approved screen beside the anchor, then run in batches Matt approves.
+- Every new standalone prop is reviewed placed in an approved environment at 3x, not on a blank background.
+- Generation briefs (PixelLab or the ChatGPT image model) carry a square crop as the style reference and this line: "selective outline: dark only on the shadow side, base and crevices; lit edges in the object's own shade; hard 1 px edges, no anti-aliasing; 2 to 4 shades per material; sun upper left".
+
