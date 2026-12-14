@@ -138,3 +138,18 @@ def test_audit_list_names_shipped_images():
         pack, rel = key.split(":", 1)
         assert (ROOT / "content" / pack / rel).exists(), key
         assert set(entry["miss"]) <= {"ring", "bare", "soft", "shades", "speckle", "thin_line"}
+
+
+def test_stone_check_anchor_and_earth_stone(tmp_path):
+    r = subprocess.run([sys.executable, str(TOOLS / "stone_check.py")], capture_output=True, text=True)
+    assert r.returncode == 0 and "anchor" in r.stdout
+    tan = tmp_path / "deck.png"
+    Image.new("RGB", (40, 40), (179, 138, 94)).save(tan)             # earth and adobe ramp
+    r = subprocess.run([sys.executable, str(TOOLS / "stone_check.py"), str(tan), "--box", "0,0,40,40:deck"],
+                       capture_output=True, text=True)
+    assert r.returncode == 1 and "MISS deck" in r.stdout
+    grey = tmp_path / "cobble.png"
+    Image.new("RGB", (40, 40), (140, 122, 114)).save(grey)           # cantera ramp
+    r = subprocess.run([sys.executable, str(TOOLS / "stone_check.py"), str(grey), "--box", "0,0,40,40"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0

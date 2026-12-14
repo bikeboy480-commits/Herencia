@@ -41,6 +41,16 @@ Roofs are not one material. Matt (2026-12-13): different tile colours and styles
 
 Scripts: herencia-content `art-src/` alongside each area's screens (village square: `material.py`, `seams.py`).
 
+**Stone comes from the stone ramps** (D-064, Matt, 2026-12-14). Every stone surface in an area is drawn in the area's stone ramps (village: cantera stone, cobbles and concrete, with the shadow ramp for joints and mortar). Earth and adobe, wood and brick ramps are for dirt, adobe, wood and tile, never stone: a tan or brown "stone" reads as a different stone beside its neighbours. The village has three stone kinds:
+
+| Kind | Where | Drawn as |
+|---|---|---|
+| Street cobble | Roads, the square, and across the bridge deck (Matt: the cobble continues over the bridge) | The cobble material above, laid from the square sample |
+| Cantera dressed stone | Sidewalks, kerbs, steps, parapets, church trim | The sidewalk material or cut cantera blocks |
+| Fieldstone | Bank and retaining walls | Rough stones in the grey stone ramp with dark mortar |
+
+Where two stone kinds meet, a kerb or threshold line separates them. Check: `python tools/art/stone_check.py image.png --box x0,y0,x1,y1:label` per stone surface; more than 15% of a stone box in the earth, wood or brick ramps is a miss (`art/materials/village-stone.json`). Measured: square cobble 0%, the first bridge draft's deck 67% and bank wall 64%.
+
 **One section canvas.** A section's ground is composed as one canvas (village square: 2000x1088). Materials are laid across the whole canvas, buildings and walls are composed onto it, and screens are cut from it as crops (688x384, step 656x352). So every 32 px overlap is identical by construction. No screen is ever edited on its own after the cut; fixes go into the canvas and all screens are cut again.
 
 **Seam rules**
@@ -109,7 +119,7 @@ In data, props are placed in section space in the painted file's `props` list wi
 ## 7. Review checklist (before Matt sees a screen or batch)
 
 1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
-2. Each ground surface uses its area material: same stone size, colours and bond across every screen. No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Every stone surface passes `tools/art/stone_check.py` (stone ramps only, section 3). No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.

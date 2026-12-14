@@ -137,7 +137,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
-- 2026-12-14: Edge and shading audit started (D-063, T-41): anchor is the square (Matt); edge check and validator warnings built; 46 of 48 placed square prop images miss it (closed dark outline, 1 px lines, speckle). Next free D-064, T-42, M-20.
+- 2026-12-14: Edge and shading audit started (D-063, T-41): anchor is the square (Matt); edge check and validator warnings built; 46 of 48 placed square prop images miss it (closed dark outline, 1 px lines, speckle). Stone from the stone ramps (D-064, Matt): bridge deck continues the street cobble; tools/art/stone_check.py. Next free D-065, T-42, M-20.
 - 2026-12-14: Door system (D-062, T-40): painted exits load interiors and back with a fade, door states and closed-door signs in the building ledger, validator return-path and door checks; grey-box test shop entered from the square. Godot 222, pytest 516. Next free D-063, T-41.
 - 2026-12-13: Art pipeline checks T-37 to T-39: people on walkable ground, mixel check, art catalog schema with provenance and a per-section spend report. Run on the square: 4 crowd stops hidden behind laurels and the kiosk (moved), no mixels, catalog 646 generations recorded across 102 entries, none tagged by section.
 - 2026-12-13: Whole painted square in the game (9 screens cut from one canvas, 77 placed props, 25 villagers; tools/art/build_square.py). Pixel 9: 60 fps, low 60 (village app 0.5.1). Phone frame rate for a busy painted area is proven.
