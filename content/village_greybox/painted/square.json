@@ -688,6 +688,26 @@
      "radius": 90,
      "strength": 0.6
     }
+   ],
+   "spawns": [
+    {
+     "id": "from_store",
+     "at": [657, 252],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_store",
+     "rect": {
+      "x": 640,
+      "y": 232,
+      "w": 36,
+      "h": 8
+     },
+     "to": "vgb.screen.test_store_01",
+     "spawn": "from_street"
+    }
    ]
   },
   {

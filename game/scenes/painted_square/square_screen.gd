@@ -13,9 +13,17 @@
 ## say a line aloud when the player is near enough to hear, and go indoors for a while.
 ## Signs (D-058): the screens' `signs` write Spanish on the blank painted boards; standing at a
 ## sign's reading spot, E (or the talk button) opens it up close with an English toggle.
+## Doors and exits (D-062, docs/painted/doors.md): walking into a screen exit fades out, loads the
+## target screen's section (an interior, or the street again) and places the player at its spawn.
+## A section smaller than the view (a small room) is centred on a dark backdrop. Open doors show
+## their open doorway; a closed door's sign hangs on its own board and can be read.
 extends Node2D
 
+## The section shown when the scene is opened directly.
 const SECTION := "vgb.section.square"
+## Seconds for each half of the fade between sections.
+const FADE_S := 0.25
+const BACKDROP := Color("#1b1725")
 const PLAYER_SPRITE := "coreart.spr.protagonist"
 ## How close (px) the feet must be to a sign's reading spot to read it.
 const READ_RANGE := 28.0
@@ -38,6 +46,19 @@ var solids: Array[Rect2] = []
 var size := Vector2i.ZERO
 var start := Vector2.ZERO
 var screens: Array = []
+## The section on show: SECTION, or where the last exit led (PaintedTravel).
+var section_id := SECTION
+## Facing given by the arrival spawn.
+var start_facing := "down"
+## Exits in section pixels: [{id, rect: Rect2, to, spawn}]. `armed` stays false until the feet have
+## been outside every exit rect, so arriving on a door does not send you straight back.
+var exits: Array[Dictionary] = []
+var armed := false
+## Set while fading out to another section; input and exits stop.
+var travelling := false
+## Door states from the building ledgers: [{id, screen, rect: Rect2 (section px), state, exit, sign}].
+var doors: Array[Dictionary] = []
+var _fade: ColorRect
 var registry: ContentRegistry
 var player: PlayerController
 var camera: PixelCamera2D
@@ -70,12 +91,18 @@ func _ready() -> void:
 	PlayerController.ensure_input_actions()
 	registry = ContentRegistry.new()
 	registry.load_roots(ContentRegistry.default_roots())
-	screens = registry.section_screens(SECTION)
+	var trip := PaintedTravel.take()
+	if not trip.is_empty():
+		section_id = str(trip["section"])
+	screens = registry.section_screens(section_id)
 	_read_screens()
+	_arrive_at(trip)
 	_tint = CanvasModulate.new()
 	add_child(_tint)
+	_backdrop()
 	for sc in screens:
 		_layer(sc, "image", 0, self)
+	_doors()
 	_signs()
 	actors = Node2D.new()
 	actors.y_sort_enabled = true
@@ -90,14 +117,19 @@ func _ready() -> void:
 	_props()
 	for sc in screens:
 		_layer(sc, "overhead", 20, self)
+	_read_exits()
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
 	player.setup(player.sprite_def, movement)
-	player.facing = "down"
+	player.facing = start_facing
+	player._apply_frame()
 	rng.randomize()
-	crowd = registry.crowd_for(SECTION)
+	crowd = registry.crowd_for(section_id)
+	if crowd.is_empty():
+		# A room without its own crowd keeps the street's clock, so the day goes on indoors.
+		crowd = {"clock": str(registry.crowd_for(SECTION).get("clock", ""))}
 	day = registry.clocks.get(str(crowd.get("clock", "")), {"day_s": 110.0, "phases": []})
-	clock = float(day.get("start_hour", 0.0)) * loop_s()
+	clock = float(trip["clock"]) if trip.has("clock") else float(day.get("start_hour", 0.0)) * loop_s()
 	for d in crowd.get("people", []):
 		_add_walker(d)
 	_night()
@@ -126,7 +158,97 @@ func _ready() -> void:
 	readout.add_theme_constant_override("outline_size", 3)
 	readout.position = Vector2(6, 4)
 	ui.add_child(readout)
+	var veil := CanvasLayer.new()
+	veil.layer = 50
+	add_child(veil)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 1.0 if not trip.is_empty() else 0.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.add_child(_fade)
+	if not trip.is_empty():
+		create_tween().tween_property(_fade, "color:a", 0.0, FADE_S)
 
+
+## The arrival spawn (screen and spawn id of the trip), or the first spawn of the section.
+func _arrive_at(trip: Dictionary) -> void:
+	for sc in screens:
+		if not trip.is_empty() and str(sc["id"]) != str(trip["screen"]):
+			continue
+		for sp in sc.get("spawns", []):
+			if trip.is_empty() or str(sp["id"]) == str(trip["spawn"]):
+				start = _origin(sc) + Vector2(sp["at"][0], sp["at"][1])
+				start_facing = str(sp.get("facing", "down"))
+				return
+	if not trip.is_empty():
+		push_warning("painted: spawn %s of %s not found" % [trip["spawn"], trip["screen"]])
+
+
+## Dark ground round a section smaller than the view (a small room, centred by the camera).
+func _backdrop() -> void:
+	var back := ColorRect.new()
+	back.color = BACKDROP
+	back.position = Vector2(-1024, -1024)
+	back.size = Vector2(size) + Vector2(2048, 2048)
+	back.z_index = -100
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
+
+
+## Door states from each screen's building ledger; open doors with an open doorway image show it.
+func _doors() -> void:
+	for sc in screens:
+		for b in sc.get("buildings", []):
+			for d in b.get("doors", []):
+				if not (d as Dictionary).has("rect"):
+					continue
+				var r: Dictionary = d["rect"]
+				var rect := Rect2(_origin(sc) + Vector2(r["x"], r["y"]), Vector2(r["w"], r["h"]))
+				doors.append({"id": str(b["id"]), "screen": str(sc["id"]), "rect": rect, "state": str(d["state"]),
+					"exit": str(d.get("exit", "")), "sign": str(d.get("sign", ""))})
+				if str(d["state"]) == "open" and d.has("open_image"):
+					var s := _sprite(registry.pack_texture(sc["_pack"], str(d["open_image"])), 0, self)
+					s.position = rect.position
+					s.name = "door_open_" + str(b["id"])
+
+
+## Every screen exit, in section pixels.
+func _read_exits() -> void:
+	for sc in screens:
+		for e in sc.get("exits", []):
+			var r: Dictionary = e["rect"]
+			exits.append({"id": str(e["id"]), "rect": Rect2(_origin(sc) + Vector2(r["x"], r["y"]), Vector2(r["w"], r["h"])),
+				"to": str(e["to"]), "spawn": str(e["spawn"])})
+
+
+## The exit under the player's feet, or {}. Arms the exits once the feet are clear of all of them.
+func exit_underfoot() -> Dictionary:
+	var hit := {}
+	for e in exits:
+		if (e["rect"] as Rect2).has_point(player.position):
+			hit = e
+			break
+	if hit.is_empty():
+		armed = true
+		return {}
+	return hit if armed else {}
+
+
+## Takes the exit: fade out, then load its target section with the player at the spawn. Exits to
+## tile maps are not joined to painted sections yet and are ignored.
+func take_exit(e: Dictionary) -> bool:
+	var target = registry.painted_screens.get(str(e["to"]))
+	if target == null or travelling:
+		if target == null:
+			push_warning("painted: exit %s leads to %s, which is not a painted screen" % [e["id"], e["to"]])
+		return false
+	travelling = true
+	touch.release_all()
+	PaintedTravel.go(str(target["section"]), str(e["to"]), str(e["spawn"]), clock)
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, FADE_S)
+	tw.tween_callback(func(): get_tree().change_scene_to_file(scene_file_path))
+	return true
 
 ## Writes each screen's sign text onto its painting (D-058), just above the ground layer.
 func _signs() -> void:
@@ -221,17 +343,13 @@ func _read_screens() -> void:
 			for x in range(cells.position.x, cells.end.x):
 				if Geometry2D.is_point_in_polygon(Vector2(x, y), poly):
 					walkable.set_bit(x, y, true)
-	for sc in screens:
-		if not sc.get("spawns", []).is_empty():
-			start = _origin(sc) + Vector2(sc["spawns"][0]["at"][0], sc["spawns"][0]["at"][1])
-			break
 
 
 ## The section's placed props: ground props stand in depth order with the people, at their base
 ## (the bottom centre of the art); overhead props hang above everyone.
 func _props() -> void:
 	var boxes := {}
-	for pr in registry.section_props(SECTION):
+	for pr in registry.section_props(section_id):
 		var tex := registry.pack_texture(pr["_pack"], str(pr["image"]))
 		if tex == null:
 			continue
@@ -326,7 +444,12 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	_walk(player, Vector2.ZERO if reading != null else PlayerController.read_input(), delta)
+	var held := reading != null or travelling
+	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
+	if not travelling:
+		var e := exit_underfoot()
+		if not e.is_empty():
+			take_exit(e)
 	_measure(delta)
 
 

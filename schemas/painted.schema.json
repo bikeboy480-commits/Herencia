@@ -179,6 +179,16 @@
                   "minItems": 2,
                   "maxItems": 2,
                   "description": "[x, y] in pixels."
+                },
+                "facing": {
+                  "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                  ],
+                  "default": "down",
+                  "description": "Way the player faces on arriving here (D-062)."
                 }
               }
             }
@@ -237,10 +247,15 @@
                 },
                 "to": {
                   "$ref": "common.schema.json#/$defs/id",
-                  "description": "Painted screen or map the exit leads to."
+                  "description": "Painted screen or map the exit leads to. Walking into the rect (after first stepping off it) fades out, loads the target screen's section and places the player at its spawn (D-062, docs/painted/doors.md)."
                 },
                 "spawn": {
                   "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "one_way": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "No way back is expected (a drop, a one-way gate). Otherwise the target section must have an exit back to this one."
                 }
               }
             }
@@ -320,6 +335,25 @@
                 },
                 "tags": {
                   "$ref": "common.schema.json#/$defs/tags"
+                },
+                "board": {
+                  "type": "object",
+                  "required": [
+                    "fill",
+                    "edge"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The engine draws a small board behind the text (a card hung on a closed door, D-062) instead of writing on a painted blank face. Board = rect grown by 2 px, 1 px edge. Not with surface.",
+                  "properties": {
+                    "fill": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-f]{6}$"
+                    },
+                    "edge": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-f]{6}$"
+                    }
+                  }
                 }
               }
             }
@@ -353,8 +387,16 @@
                 },
                 "doors": {
                   "type": "array",
+                  "description": "Door rects including frames. A plain rect is a door that stays shut. An object gives the door's state (D-062, docs/painted/doors.md).",
                   "items": {
-                    "$ref": "common.schema.json#/$defs/pixel_rect"
+                    "oneOf": [
+                      {
+                        "$ref": "common.schema.json#/$defs/pixel_rect"
+                      },
+                      {
+                        "$ref": "#/$defs/door"
+                      }
+                    ]
                   }
                 },
                 "windows": {
@@ -473,6 +515,58 @@
             "maxLength": 80,
             "description": "Which wall, door or kerb, in words, for review."
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "door": {
+      "type": "object",
+      "required": [
+        "rect",
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rect": {
+          "$ref": "common.schema.json#/$defs/pixel_rect"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed_sign",
+            "shut",
+            "candidate"
+          ],
+          "description": "open: walk in through `exit`. closed_sign: shut, with a Spanish sign the player can read. shut: plainly shut. candidate: undecided (planning), plays as shut."
+        },
+        "interior": {
+          "enum": [
+            "store",
+            "fonda",
+            "cafe",
+            "market",
+            "pharmacy",
+            "post",
+            "papeleria",
+            "home",
+            "church",
+            "other"
+          ],
+          "description": "What is behind the door. Required when open."
+        },
+        "exit": {
+          "$ref": "common.schema.json#/$defs/local_id",
+          "description": "Id of the screen exit at this door's foot. Required when open."
+        },
+        "sign": {
+          "$ref": "common.schema.json#/$defs/local_id",
+          "description": "Id of the screen sign on this door. Required when closed_sign."
+        },
+        "open_image": {
+          "type": "string",
+          "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+          "description": "The open doorway, door-rect sized, drawn over the painting while the door is open."
         }
       }
     }

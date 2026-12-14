@@ -31,6 +31,7 @@ SEAM_LAYERS = ("image", "overhead")   # layers that must match pixel for pixel w
 SPOT_REACH = 20         # a solid spot counts as reachable if open ground this close to it is
 GRID = 2                # reachability grid, pixels per cell
 DONE = ("data", "approved")
+DOOR_REACH = 16         # an open door's exit rect lies within this many px of the door rect (D-062)
 PAINTED_UP = ("painted", "data", "approved")
 ANY_TYPE = ("character", "dialogue", "encounter", "quest", "guide_entry", "region", "location", "inhabitant",
             "specimen", "discovery", "stage", "competency", "checkpoint", "flag", "unit", "intent")
@@ -151,6 +152,10 @@ class PaintedChecker:
                 out.append((s[key], f"{p}/{key}"))
         for j, c in enumerate(s.get("cutouts", [])):
             out.append((c["image"], f"{p}/cutouts/{j}/image"))
+        for j, b in enumerate(s.get("buildings", [])):
+            for k, d in enumerate(b.get("doors", [])):
+                if "open_image" in d:
+                    out.append((d["open_image"], f"{p}/buildings/{j}/doors/{k}/open_image"))
         return out
 
     # ------------------------------------------------------------------ checks after refs resolve
@@ -178,6 +183,7 @@ class PaintedChecker:
             by_section[s["section"]].append((s, ctx, p))
         for sec, items in by_section.items():
             self._check_reach(sec, items)
+        self._check_returns(by_section)
         self._check_placements(by_section)
         self._check_joins()
         for items in by_section.values():
@@ -528,7 +534,80 @@ class PaintedChecker:
                           loc=Local(e["spawn"]), id=Id(e["to"]))
             elif target is not None and target.type == "map":
                 self.v.local("map_spawn", e["to"], e["spawn"], ctx, f"{p}/exits/{j}/spawn")
+            if x0 < 0 or y0 < 0 or x1 > w or y1 > h:
+                v.err("E_PAINTED_BOUNDS", ctx, f"{p}/exits/{j}/rect", "exit rect is outside the screen")
         self._check_signs(s, ctx, p, palette, walk)
+        self._check_doors(s, ctx, p)
+
+    def _check_doors(self, s, ctx, p):
+        """D-062: an open door names what is inside and the exit at its foot; a door with a sign names a
+        readable sign on the door; an exit that a closed door names would still let the player through."""
+        v = self.v
+        exits = {e["id"]: e for e in s.get("exits", [])}
+        signs = {sg["id"]: sg for sg in s.get("signs", [])}
+        for j, b in enumerate(s.get("buildings", [])):
+            for k, d in enumerate(b.get("doors", [])):
+                if "rect" not in d:
+                    continue  # a plain rect: shut
+                dp = f"{p}/buildings/{j}/doors/{k}"
+                state = d["state"]
+                dx, dy, dw, dh = bld.rect_tuple(d)
+                if state == "open":
+                    for key in ("interior", "exit"):
+                        if key not in d:
+                            v.err("E_DOOR_STATE", ctx, f"{dp}/state", "an open door needs `{k}`", k=key)
+                elif "exit" in d:
+                    v.err("E_DOOR_STATE", ctx, f"{dp}/exit", "door is {st} but names an exit the player could "
+                          "walk through", st=state)
+                if state == "closed_sign" and "sign" not in d:
+                    v.err("E_DOOR_STATE", ctx, f"{dp}/state", "a closed_sign door needs `sign`")
+                if "exit" in d:
+                    e = exits.get(d["exit"])
+                    if e is None:
+                        v.err("E_LOCAL_MISSING", ctx, f"{dp}/exit", "exit {loc} is not defined in this screen",
+                              loc=Local(d["exit"]))
+                    else:
+                        ex0, ey0, ex1, ey1 = _rect(e["rect"])
+                        gap = max(dx - ex1, ex0 - (dx + dw), dy - ey1, ey0 - (dy + dh), 0)
+                        if gap > DOOR_REACH:
+                            v.err("E_DOOR_EXIT", ctx, f"{dp}/exit", "exit {loc} is {n} px from the door (limit {m})",
+                                  loc=Local(d["exit"]), n=gap, m=DOOR_REACH)
+                if "sign" in d:
+                    sg = signs.get(d["sign"])
+                    if sg is None:
+                        v.err("E_LOCAL_MISSING", ctx, f"{dp}/sign", "sign {loc} is not defined in this screen",
+                              loc=Local(d["sign"]))
+                    else:
+                        sx0, sy0, sx1, sy1 = _rect(sg["rect"])
+                        if sx1 <= dx or sx0 >= dx + dw or sy1 <= dy or sy0 >= dy + dh:
+                            v.err("E_DOOR_SIGN", ctx, f"{dp}/sign", "sign {loc} is not on the door", loc=Local(d["sign"]))
+                        if "read_at" not in sg:
+                            v.err("E_DOOR_SIGN", ctx, f"{dp}/sign", "sign {loc} has no read_at: the player cannot "
+                                  "read why the door is closed", loc=Local(d["sign"]))
+                if "open_image" in d:
+                    img = v.art.image(ctx.pack, d["open_image"])
+                    if img is not None and img.size != (dw, dh):
+                        v.err("E_DOOR_IMAGE", ctx, f"{dp}/open_image", "open doorway is {iw}x{ih}, the door rect is "
+                              "{w}x{h}", iw=img.size[0], ih=img.size[1], w=dw, h=dh)
+
+    def _check_returns(self, by_section):
+        """D-062: an exit into another section needs a way back: some exit of the target section leads
+        into this one, unless the exit is marked one_way."""
+        v = self.v
+        sec_of = {s["id"]: s["section"] for s, _, _ in self.screens}
+        leads = defaultdict(set)
+        for s, _, _ in self.screens:
+            for e in s.get("exits", []):
+                if e["to"] in sec_of:
+                    leads[s["section"]].add(sec_of[e["to"]])
+        for s, ctx, p in self.screens:
+            for j, e in enumerate(s.get("exits", [])):
+                dest = sec_of.get(e["to"])
+                if dest is None or dest == s["section"] or e.get("one_way"):
+                    continue
+                if s["section"] not in leads[dest]:
+                    v.err("E_EXIT_RETURN", ctx, f"{p}/exits/{j}", "no exit of {id} leads back here; mark the exit "
+                          "one_way if that is meant", id=Id(dest))
 
     def _check_density(self, img, ctx, rp):
         """T-38: a painting with a part made of 2x2 (or larger) blocks has a scaled asset in it (mixels)."""
@@ -552,6 +631,13 @@ class PaintedChecker:
                 v.err("E_PAINTED_BLOCKED", ctx, sp + "/read_at", "reading spot is not on open ground")
             if palette is not None and sign_text.hex_rgb(sg["ink"]) not in palette:
                 v.err("E_SIGN_INK", ctx, sp + "/ink", "ink colour is outside the palette")
+            if "board" in sg:
+                if sg.get("surface"):
+                    v.err("E_SIGN_BOARD", ctx, sp + "/board", "a sign on its own board has no painted surface")
+                if x0 < 2 or y0 < 2 or x1 > w - 2 or y1 > h - 2:
+                    v.err("E_PAINTED_BOUNDS", ctx, sp + "/board", "the board (rect plus 2 px) is outside the screen")
+                if palette is not None and any(sign_text.hex_rgb(sg["board"][k]) not in palette for k in ("fill", "edge")):
+                    v.err("E_SIGN_BOARD", ctx, sp + "/board", "board colour is outside the palette")
             text = v.string_values.get(sign_text.PRIMARY_LOCALE, {}).get(sg["text"])
             if text is None:
                 continue  # E_STRING_MISSING from the text checks

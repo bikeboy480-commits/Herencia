@@ -90,7 +90,7 @@ def main(argv=None):
         for b in ledger:
             w = bld.rect_tuple(b["wall"])
             print(f"{b['id']}: wall {w[2]}x{w[3]} storeys {b.get('storeys', 1)} "
-                  f"doors {[f'{r['w']}x{r['h']}' for r in b.get('doors', [])]} "
+                  f"doors {[f'{bld.rect_tuple(r)[2]}x{bld.rect_tuple(r)[3]}' for r in b.get('doors', [])]} "
                   f"windows {[f'{r['w']}x{r['h']}' for r in b.get('windows', [])]} "
                   f"detail {bld.detail(rgb, w):.3f}")
     if args.out:

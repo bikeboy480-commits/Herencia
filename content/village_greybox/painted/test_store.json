@@ -1,0 +1,108 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.test_store_01",
+   "section": "vgb.section.test_store",
+   "origin": [0, 0],
+   "size": [320, 240],
+   "image": "assets/painted/test_store/ground.png",
+   "ground": [
+    [
+     [17, 92],
+     [303, 92],
+     [303, 222],
+     [17, 222]
+    ],
+    [
+     [137, 220],
+     [183, 220],
+     [183, 239],
+     [137, 239]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 72,
+     "y": 124,
+     "w": 140,
+     "h": 20
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [160, 204],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 136,
+      "y": 230,
+      "w": 48,
+      "h": 10
+     },
+     "to": "vgb.screen.square_02",
+     "spawn": "from_store"
+    }
+   ],
+   "signs": [
+    {
+     "id": "back_sign",
+     "rect": {
+      "x": 242,
+      "y": 44,
+      "w": 48,
+      "h": 10
+     },
+     "text": "vgb.str.sign_test_private",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [266, 98],
+     "tags": [
+      "test_only"
+     ]
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 288,
+      "h": 80
+     },
+     "storeys": 1,
+     "doors": [
+      {
+       "rect": {
+        "x": 240,
+        "y": 32,
+        "w": 52,
+        "h": 56
+       },
+       "state": "closed_sign",
+       "interior": "other",
+       "sign": "back_sign"
+      }
+     ],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "test_only"
+   ]
+  }
+ ]
+}
