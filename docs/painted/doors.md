@@ -108,6 +108,12 @@ hanging on strings overhead, cement floor with a red border, ice-cream chest, be
 the game yet, so its way out is a `one_way` exit to the square for now. Built by
 `tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
 
+Gate 2 (2026-12-14): the finished painting (ground and overhead, made by ChatGPT from the gate 2
+brief, engine PR 85, `docs/painted/grocery/INTEGRATION.md`) replaces the grey-box at the same
+paths, same layout, so solids and ground are unchanged. The grey-box script now refuses to
+overwrite it without `--force`. One warm light under the bare bulb (`lights`) so the shop stays lit
+at night.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.

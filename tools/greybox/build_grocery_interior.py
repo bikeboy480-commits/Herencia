@@ -18,10 +18,15 @@ Writes content/village_greybox/assets/painted/grocery/ground.png and overhead.pn
 front to back, so it stays in the ground painting (no cutout): people beside it are never behind it.
 Run from the repo root:
 
-    python tools/greybox/build_grocery_interior.py
+    python tools/greybox/build_grocery_interior.py --force
+
+Gate 2 (2026-12-14): the room now has its finished painting (engine PR 85), so the grey-box would
+overwrite it. The script refuses unless --force is given; keep the painting, re-run only to redo
+the plan.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -159,6 +164,8 @@ def overhead(d: ImageDraw.ImageDraw) -> None:
 
 
 def main() -> None:
+    if (OUT / "ground.png").exists() and "--force" not in sys.argv:
+        sys.exit(f"{OUT}/ground.png is the finished gate 2 painting; pass --force to overwrite it")
     OUT.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGB", (W, H), INK)
     d = ImageDraw.Draw(img)

@@ -10,6 +10,13 @@
    "size": [240, 320],
    "image": "assets/painted/grocery/ground.png",
    "overhead": "assets/painted/grocery/overhead.png",
+   "lights": [
+    {
+     "at": [120, 136],
+     "radius": 170,
+     "strength": 1.2
+    }
+   ],
    "ground": [
     [
      [17, 102],
