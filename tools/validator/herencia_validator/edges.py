@@ -32,6 +32,9 @@ SOFT = 0.45            # sprites: share of hard steps smoothed by an in-between 
 RAMP = 0.15            # sprites: share of hard steps drawn as a smooth 2-pixel ramp (anti-aliasing, blur)
 RAMP_PAINTING = 0.05   # paintings: the square measures 0.01 to 0.02
 THIN = 0.6             # rim pixels / opaque pixels above this: a thin object (string, paper flag), no outline test
+SPECKLE = 0.20         # props: share of inside pixels unlike all 4 neighbours (square screens 2-4%, its painted pots 9-17%)
+SPECKLE_PAINTING = 0.08
+LINE2 = 0.40           # props: share of dark outline runs at least 2 px thick (square 48-68%)
 MAX_SHADES = 5         # median shades per hue family above this: blended, not clustered
 MIN_RIM = 30           # fewer rim pixels than this: too small to judge the outline
 MIN_STEPS = 40         # fewer hard steps than this: too flat to judge softness
@@ -68,6 +71,8 @@ def measure(img, box=None) -> dict:
     soft       share of those steps with an in-between colour in the middle
     ramp       share of STEP changes over 3 pixels drawn as a smooth monotonic ramp (anti-aliasing)
     thin       the object is mostly rim (strings, paper flags): no outline test
+    speckle    share of inside pixels unlike all four neighbours (single-pixel noise)
+    line2      share of dark outline runs (1 to 6 px) that are at least 2 px thick
     shades     median number of shades per hue family
     partial    pixels with alpha other than 0 or 255
     """
@@ -117,6 +122,28 @@ def measure(img, box=None) -> dict:
     out["ramp"] = ramp / steps4 if steps4 else 0.0
     out["thin"] = bool(out["rim"]) and n_rim / max(1, int(op.sum())) > THIN
 
+    # speckle: inside pixels (2 px in from the rim) whose colour matches none of their 4 neighbours
+    key = np.where(op, rgb[..., 0] * 65536 + rgb[..., 1] * 256 + rgb[..., 2], -1)
+    kp = np.pad(key, 1, constant_values=-2)
+    c = kp[1:-1, 1:-1]
+    alike = (kp[:-2, 1:-1] == c) | (kp[2:, 1:-1] == c) | (kp[1:-1, :-2] == c) | (kp[1:-1, 2:] == c)
+    inner = op.copy()
+    for _ in range(2):
+        q = np.pad(inner, 1)
+        inner = inner & q[:-2, 1:-1] & q[2:, 1:-1] & q[1:-1, :-2] & q[1:-1, 2:]
+    out["speckle"] = float((~alike & inner).sum() / inner.sum()) if inner.any() else 0.0
+
+    # outline weight: runs of dark pixels across rows and columns; share at least 2 px thick
+    dark = op & (lum < DARK)
+    runs = []
+    for d in (dark, dark.T):
+        e = np.diff(np.pad(d.astype(np.int8), ((0, 0), (1, 1))), axis=1)
+        starts, ends = np.nonzero(e == 1), np.nonzero(e == -1)
+        runs.append(ends[1] - starts[1])
+    runs = np.concatenate(runs) if runs else np.array([])
+    runs = runs[runs <= 6]          # longer runs are dark areas, not lines
+    out["line2"] = float((runs >= 2).mean()) if len(runs) else 0.0
+
     px = rgb[op]
     if len(px):
         cols, cnt = np.unique(px, axis=0, return_counts=True)
@@ -134,10 +161,12 @@ def measure(img, box=None) -> dict:
     return out
 
 
-def problems(m: dict, painting: bool = False, kind: str | None = None) -> list[tuple[str, str]]:
+def problems(m: dict, painting: bool = False, kind: str | None = None, layer: bool = False) -> list[tuple[str, str]]:
     """(kind, message) for each way the numbers miss the anchor. Kinds: ring, bare, soft, shades.
     Paintings (opaque screens, grounds, rows) have no rim of their own, so only soft and shades apply.
-    `kind` (size table kind or file name) exempts hung paper and strings from the no-outline test."""
+    `kind` (size table kind or file name) exempts hung paper and strings from the no-outline test.
+    `layer`: a building row, cut layer or facade part. Buildings end with a 1 px ink side line (section 3), so
+    the 2 px line weight is a prop rule and is not checked on layers."""
     found = []
     if not painting and m.get("rim", 0) >= MIN_RIM and not m.get("thin"):
         if m["rim_dark"] >= RING_RIM and m["top_dark"] >= RING_TOP:
@@ -154,6 +183,18 @@ def problems(m: dict, painting: bool = False, kind: str | None = None) -> list[t
         elif not painting and (m["soft"] > SOFT or m["ramp"] > RAMP):
             found.append(("soft", f"soft edges: {pct(m['soft'])}% of hard steps have an in-between colour "
                                   f"(limit {pct(SOFT)}%), {pct(m['ramp'])}% are smooth ramps (limit {pct(RAMP)}%)"))
+    if painting:
+        if m.get("speckle", 0) > SPECKLE_PAINTING:
+            found.append(("speckle", f"speckled: {pct(m['speckle'])}% of pixels are single specks "
+                                     f"(limit {pct(SPECKLE_PAINTING)}%, the square is 2 to 4%)"))
+    else:
+        if m.get("speckle", 0) > SPECKLE:
+            found.append(("speckle", f"speckled: {pct(m['speckle'])}% of inside pixels are single specks "
+                                     f"(limit {pct(SPECKLE)}%); merge them into clusters of 2 or more"))
+        if not layer and m.get("rim", 0) >= MIN_RIM and not m.get("thin") and m.get("rim_dark", 0) >= BARE_RIM \
+                and m.get("line2", 1) < LINE2:
+            found.append(("thin_line", f"thin outline: {pct(m['line2'])}% of dark lines are 2 px or thicker "
+                                       f"(the square is 48 to 68%, limit {pct(LINE2)}%); double the shadow-side line"))
     if m.get("shades", 0) > MAX_SHADES:
         found.append(("shades", f"{m['shades']} shades per colour family (limit {MAX_SHADES}): blended, "
                                 "not clustered"))

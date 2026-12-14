@@ -260,8 +260,8 @@ def _prop_png(ws, rel="assets/painted/props/bench.png", size=(62, 41), art=(58, 
     img.paste(Image.new("RGBA", art, rgb + (255,)), (x0, y0))
     if outline:   # D-063: dark on the shadow side (right, base), own colour on the lit side, like the square
         ink = tuple(int(C1[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
-        img.paste(Image.new("RGBA", (1, art[1]), ink), (x0 + art[0] - 1, y0))
-        img.paste(Image.new("RGBA", (art[0], 1), ink), (x0, y0 + art[1] - 1))
+        img.paste(Image.new("RGBA", (2, art[1]), ink), (x0 + art[0] - 2, y0))      # 2 px, like the square
+        img.paste(Image.new("RGBA", (art[0], 2), ink), (x0, y0 + art[1] - 2))
     img.save(path)
 
 

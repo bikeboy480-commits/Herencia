@@ -11,6 +11,8 @@ from docs/ART_STANDARDS.md section 9:
   --bare  no outline: rim pixels facing down or right become the touching colour's darkest ramp shade,
           and the bottom row becomes ink (contact with the ground).
   --soft  in-between colours on a hard step snap to the nearer end, then every pixel snaps to the palette.
+  --speckle    single specks inside the object take their most common neighbour colour (clusters, not noise).
+  --thin-line  the shadow-side outline gets a second, inner line (#2b2433), 2 px like the square's pots.
 With no flag, the problems edge_check finds are fixed. Approved fixes only run in batches after Matt's go
 (D-061 gates); this tool is for the one-asset pilot and its review sheet.
 """
@@ -73,7 +75,46 @@ def _inward(rgb, op, y, x, dy, dx, reach=3):
     return None
 
 
-def fix(img, ramps, palette, ring=True, bare=True, soft=True):
+def despeckle(rgb, op):
+    """Single specks (inside pixels unlike all 4 neighbours) take the most common neighbour colour."""
+    h, w = op.shape
+    out = rgb.copy()
+    for y in range(2, h - 2):
+        for x in range(2, w - 2):
+            if not op[y - 2:y + 3, x - 2:x + 3].all():
+                continue
+            c = tuple(rgb[y, x])
+            nb = [tuple(rgb[y + dy, x + dx]) for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0))]
+            if c in nb:
+                continue
+            counts = {}
+            for n in nb + [tuple(rgb[y + dy, x + dx]) for dy, dx in ((1, 1), (1, -1), (-1, 1), (-1, -1))]:
+                counts[n] = counts.get(n, 0) + 1
+            out[y, x] = max(counts, key=lambda k: (counts[k], -abs(_lum(k) - _lum(c))))
+    return out
+
+
+def thicken(rgb, op, ramps):
+    """Shadow-side outline (facing down or right) gets a second line inside it in the shadow ramp's second
+    shade (#2b2433 in the village), so the line is 2 px like the square's painted pots."""
+    h, w = op.shape
+    out = rgb.copy()
+    pad = np.pad(op, 1)
+    down, right = pad[2:, 1:-1], pad[1:-1, 2:]
+    for y in range(h):
+        for x in range(w):
+            if not op[y, x] or _lum(rgb[y, x]) >= edges.DARK:
+                continue
+            for face, dy, dx in ((not down[y, x], -1, 0), (not right[y, x], 0, -1)):
+                if not face:
+                    continue
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < h and 0 <= xx < w and op[yy, xx] and _lum(rgb[yy, xx]) >= INNER_DARK:
+                    out[yy, xx] = ramps[0][1]     # the square's second outline shade, #2b2433
+    return out
+
+
+def fix(img, ramps, palette, ring=True, bare=True, soft=True, speckle=True, thin_line=True):
     a = np.asarray(img.convert("RGBA")).copy()
     rgb, op = a[..., :3].astype(int), a[..., 3] >= 128
     h, w = op.shape
@@ -97,6 +138,10 @@ def fix(img, ramps, palette, ring=True, bare=True, soft=True):
         # snap to the palette
         d = np.abs(out[..., None, :] - palette[None, None]).sum(-1)
         out = np.where(op[..., None], palette[d.argmin(-1)], out)
+        rgb = out.copy()
+
+    if speckle:
+        out = despeckle(rgb, op)
         rgb = out.copy()
 
     up = np.pad(op, 1)[:-2, 1:-1]
@@ -126,6 +171,8 @@ def fix(img, ramps, palette, ring=True, bare=True, soft=True):
                 else:
                     r, _ = ramp_of(c, ramps)
                     out[y, x] = r[0]
+    if thin_line:
+        out = thicken(out, op, ramps)
     a[..., :3] = np.clip(out, 0, 255).astype(np.uint8)
     return Image.fromarray(a)
 
@@ -151,20 +198,24 @@ def main(argv=None):
     ap.add_argument("--ring", action="store_true")
     ap.add_argument("--bare", action="store_true")
     ap.add_argument("--soft", action="store_true")
+    ap.add_argument("--speckle", action="store_true")
+    ap.add_argument("--thin-line", action="store_true")
     args = ap.parse_args(argv)
     if Path(args.src).resolve() == Path(args.dst).resolve():
         ap.error("never edits in place: give a different output path")
     img = Image.open(args.src).convert("RGBA")
     ramps, palette = load_ramps(args.palette)
-    flags = {"ring": args.ring, "bare": args.bare, "soft": args.soft}
+    flags = {"ring": args.ring, "bare": args.bare, "soft": args.soft, "speckle": args.speckle,
+             "thin_line": args.thin_line}
     if not any(flags.values()):
         found = {k for k, _ in edges.problems(edges.measure(img), kind=Path(args.src).stem)}
         flags = {k: k in found for k in flags}
+        flags["thin_line"] = flags["thin_line"] or flags["bare"] or flags["ring"]
     fixed = fix(img, ramps, palette, **flags)
     fixed.save(args.dst)
     before, after = edges.measure(img), edges.measure(fixed)
     print(f"{args.src}: fixes {','.join(k for k, v in flags.items() if v) or 'none'}")
-    for k in ("rim_dark", "top_dark", "soft", "ramp", "shades"):
+    for k in ("rim_dark", "top_dark", "soft", "ramp", "speckle", "line2", "shades"):
         if k in before:
             print(f"  {k:9s} {before[k]:.2f} -> {after[k]:.2f}" if isinstance(before[k], float)
                   else f"  {k:9s} {before[k]} -> {after[k]}")

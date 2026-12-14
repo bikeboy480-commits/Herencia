@@ -8,7 +8,8 @@ cast rules and are reported, not judged: pass them only to look. Exit code 1 whe
 standard. Prints numbers and file names only.
 
 Columns: rim_dark (share of the outer rim that is near-black), top_dark (same, lit top edge only), soft
-(hard steps with an in-between colour), ramp (smooth 2-pixel ramps), shades (per colour family).
+(hard steps with an in-between colour), ramp (smooth 2-pixel ramps), speckle (single-pixel noise inside),
+line2 (share of dark lines 2 px or thicker), shades (per colour family).
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--painting", action="store_true", help="judge every image as a painting")
+    ap.add_argument("--layer", action="store_true", help="building rows, cut layers, facade parts: no 2 px line test")
     ap.add_argument("--csv", help="write all numbers to this file")
     args = ap.parse_args(argv)
     files = []
@@ -40,11 +42,12 @@ def main(argv=None):
         img = Image.open(f).convert("RGBA")
         painting = args.painting or not (np.asarray(img)[..., 3] < 128).any()
         m = edges.measure(img)
-        found = edges.problems(m, painting=painting, kind=f.stem)
+        found = edges.problems(m, painting=painting, kind=f.stem, layer=args.layer)
         bad += bool(found)
         rim = f"rim {m['rim_dark']:.2f} top {m['top_dark']:.2f} " if m.get("rim") else ""
         print(f"{'MISS' if found else 'ok  '} {f}: {rim}soft {m['soft']:.2f} ramp {m['ramp']:.2f} "
-              f"shades {m['shades']}{' (painting)' if painting else ''}")
+              f"speckle {m['speckle']:.2f} line2 {m['line2']:.2f} shades {m['shades']}"
+              f"{' (painting)' if painting else ''}")
         for _, msg in found:
             print(f"     {msg}")
         rows.append({"file": str(f), "w": img.width, "h": img.height, "painting": painting,
