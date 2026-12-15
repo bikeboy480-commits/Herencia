@@ -1,16 +1,51 @@
 {
-  "format": "herencia.stone_materials",
-  "area": "main_village",
-  "palette": "docs/painted/village-palette.json",
-  "note": "D-064 (Matt, 2026-12-14): every stone in an area comes from the area's stone ramps. Earth tones are for dirt and adobe, never stone. Where two stone kinds meet, a kerb or threshold line separates them.",
-  "stone_ramps": ["Cantera stone", "Cobbles and concrete", "Shadow and ink"],
-  "allowed_extra": ["Foliage", "Lime white"],
-  "not_stone": ["Earth and adobe", "Wood and iron", "Clay tile and brick"],
-  "max_not_stone": 0.15,
-  "kinds": {
-    "cobble": "Street cobble: roads, the square, and across the bridge (Matt, 2026-12-14). Laid from the square sample (ART_STANDARDS section 3).",
-    "cantera": "Cantera dressed stone: sidewalks, kerbs, steps, parapets, church trim.",
-    "fieldstone": "Rough stone for bank and retaining walls: grey stone ramp with dark mortar."
-  },
-  "anchor": {"image": "content/village_greybox/assets/painted/square/screen_02.png", "box": [395, 300, 548, 384]}
+ "format": "herencia.stone_materials",
+ "area": "main_village",
+ "palette": "docs/painted/village-palette.json",
+ "note": "D-064 (Matt, 2026-12-14): every stone in an area comes from the area's stone ramps. Earth tones are for dirt and adobe, never stone. Where two stone kinds meet, a kerb or threshold line separates them.",
+ "stone_ramps": [
+  "Cantera stone",
+  "Cobbles and concrete",
+  "Shadow and ink"
+ ],
+ "allowed_extra": [
+  "Foliage",
+  "Lime white"
+ ],
+ "not_stone": [
+  "Earth and adobe",
+  "Wood and iron",
+  "Clay tile and brick"
+ ],
+ "max_not_stone": 0.15,
+ "kinds": {
+  "cobble": "Street cobble: roads, the square, and across the bridge (Matt, 2026-12-14). Laid from the square sample (ART_STANDARDS section 3).",
+  "cantera": "Cantera dressed stone: sidewalks, kerbs, steps, parapets, church trim.",
+  "fieldstone": "Rough stone for bank and retaining walls: grey stone ramp with dark mortar."
+ },
+ "anchor": {
+  "image": "content/village_greybox/assets/painted/square/screen_02.png",
+  "box": [
+   395,
+   300,
+   548,
+   384
+  ]
+ },
+ "exceptions": [
+  {
+   "id": "river_bank_wall_brown",
+   "section": "main_route_south",
+   "box": [
+    0,
+    780,
+    688,
+    832
+   ],
+   "what": "brown fieldstone bank wall along the river, outside the bridge deck",
+   "rule": "may stay on the earth ramp (brown) instead of the grey fieldstone ramp",
+   "approved": "Matt, 2026-12-15",
+   "source": "content PR 68 rows/RIVER_BAND.md"
+  }
+ ]
 }
