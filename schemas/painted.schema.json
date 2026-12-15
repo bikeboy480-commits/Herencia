@@ -256,6 +256,31 @@
                   "type": "boolean",
                   "default": false,
                   "description": "No way back is expected (a drop, a one-way gate). Otherwise the target section must have an exit back to this one."
+                },
+                "hours": {
+                  "type": "object",
+                  "required": [
+                    "open",
+                    "close"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Store hours (D-070): the exit only works from open to close, in game hours (0 to 24, may run past midnight). Outside them it shows its closed_sign up close instead.",
+                  "properties": {
+                    "open": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "close": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    }
+                  }
+                },
+                "closed_sign": {
+                  "$ref": "common.schema.json#/$defs/local_id",
+                  "description": "A sign on this screen, with read_at, shown only while the exit is closed (required with hours)."
                 }
               }
             }

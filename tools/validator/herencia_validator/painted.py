@@ -552,6 +552,7 @@ class PaintedChecker:
                 self.v.local("map_spawn", e["to"], e["spawn"], ctx, f"{p}/exits/{j}/spawn")
             if x0 < 0 or y0 < 0 or x1 > w or y1 > h:
                 v.err("E_PAINTED_BOUNDS", ctx, f"{p}/exits/{j}/rect", "exit rect is outside the screen")
+            self._check_hours(s, e, ctx, f"{p}/exits/{j}")
         self._check_signs(s, ctx, p, palette, walk)
         self._check_doors(s, ctx, p)
         if "first_look" in s:
@@ -673,6 +674,24 @@ class PaintedChecker:
                     if img is not None and img.size != (dw, dh):
                         v.err("E_DOOR_IMAGE", ctx, f"{dp}/open_image", "open doorway is {iw}x{ih}, the door rect is "
                               "{w}x{h}", iw=img.size[0], ih=img.size[1], w=dw, h=dh)
+
+    def _check_hours(self, s, e, ctx, ep):
+        """Store hours (D-070): open and close differ, and a closed exit names a readable sign on
+        its screen (shown while closed); a closed_sign needs hours."""
+        v = self.v
+        hours = e.get("hours")
+        if hours is None:
+            if "closed_sign" in e:
+                v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "closed_sign without hours")
+            return
+        if hours["open"] == hours["close"]:
+            v.err("E_EXIT_HOURS", ctx, f"{ep}/hours", "open and close are the same hour")
+        sid = e.get("closed_sign")
+        sg = next((x for x in s.get("signs", []) if x["id"] == sid), None)
+        if sid is None or sg is None:
+            v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "an exit with hours needs a closed_sign on its screen")
+        elif "read_at" not in sg:
+            v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "the closed sign has no read_at")
 
     def _check_returns(self, by_section):
         """D-062: an exit into another section needs a way back: some exit of the target section leads

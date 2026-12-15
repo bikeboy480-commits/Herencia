@@ -114,9 +114,20 @@ paths, same layout, so solids and ground are unchanged. The grey-box script now 
 overwrite it without `--force`. One warm light under the bare bulb (`lights`) so the shop stays lit
 at night.
 
+## Store hours (D-070)
+
+An exit can keep hours: `"hours": {"open": 7, "close": 21}` in game hours (0 to 24; close before
+open runs past midnight) with `"closed_sign": "<sign id>"`, a sign on the same screen with
+`read_at` (usually on a `board`). Outside the hours the exit does not fire: walking into it opens
+the sign up close once, and the sign is only drawn while the place is closed, so it is always true.
+Put hours only on the way in; the way out of a room always works. The game hour comes from the
+section clock's `first_hour` (the hour when the looping day starts, default 9). Validator
+`E_EXIT_HOURS`. Hours are set per shop as each one is added (Matt, 2026-12-15); the café is open
+7:00 to 21:00. Not yet: a door in the building ledger switching between `open` and `closed_sign`
+by hours (the portal arch has no ledger door), and opening hours on a sign while open.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.
 - Interior lighting: the night tint applies indoors too.
-- Signs that change with the time of day (open and closed hours).
 - Exits between painted sections and tile maps.

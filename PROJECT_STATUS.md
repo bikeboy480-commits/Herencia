@@ -139,6 +139,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+- 2026-12-15: Store hours on painted entrances (D-070, Matt: per shop, café first): the café portal is open 7:00 to 21:00; outside it shows a true closed sign instead of entering. Next free D-071, T-44, M-20.
 - 2026-12-15: Talking on painted sections (D-069, T-43): the café barista is talkable from the counter with typed replies, hints, English meaning and the reply list; test dialogue only. Next free D-070, T-44, M-20 (D-067 and D-068 are taken by open PRs 99 and 100).
 - 2026-12-15: Edge batch 1 (library props) landed: 75 of 91 images meet the edge standard after the fixer (Matt OK); 32 placed square props replaced; 14 left for hand fixes (2 dark-metal exceptions). Grocery painting added to the audit list as batch B3.
 - 2026-12-15: First-look shots (D-065, T-42): one-time skippable establishing pan on a screen's first arrival, played once per save; grey-box test shot in the test shop. Church guide and sweep mock approved by Matt. Next free D-066, T-43, M-20.

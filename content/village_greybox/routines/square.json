@@ -6,6 +6,7 @@
   {
    "id": "vgb.clock.square",
    "day_s": 110,
+   "first_hour": 9,
    "start_hour": 0,
    "phases": [
     {

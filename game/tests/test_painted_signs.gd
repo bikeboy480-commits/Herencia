@@ -31,8 +31,8 @@ func test_signs_load_from_screen_data_in_spanish() -> String:
 	var shop := _sign(s, "sign_test_shop")
 	var band := _sign(s, "sign_test_band")
 	var msg := ""
-	if s.signs.size() != 2 or shop == null or band == null:
-		msg = "expected the 2 test signs, got %d" % s.signs.size()
+	if s.signs.size() != 3 or shop == null or band == null:
+		msg = "expected the 2 test signs and the café closed sign, got %d" % s.signs.size()
 	elif shop.lines != PackedStringArray(["PRUEBA"]):
 		msg = "case upper should show the Spanish in capitals, got %s" % shop.lines
 	elif band.lines.size() != 1 or not band.lines[0].contains("ñ") or not band.lines[0].contains("á"):

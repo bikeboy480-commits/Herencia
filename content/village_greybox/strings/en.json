@@ -57,6 +57,7 @@
   "vgb.str.test_barista_op_pan": "I'd like a pastry, please.",
   "vgb.str.test_barista_op_no": "Nothing, thanks.",
   "vgb.str.test_barista_sirve": "Here you go. Enjoy!",
-  "vgb.str.test_barista_adios": "Take care."
+  "vgb.str.test_barista_adios": "Take care.",
+  "vgb.str.sign_cafe_closed": "Closed\nOpens 7:00"
  }
 }

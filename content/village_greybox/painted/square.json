@@ -2571,7 +2571,34 @@
       "h": 8
      },
      "to": "vgb.screen.cafe_01",
-     "spawn": "from_portal"
+     "spawn": "from_portal",
+     "hours": {
+      "open": 7,
+      "close": 21
+     },
+     "closed_sign": "cafe_closed"
+    }
+   ],
+   "signs": [
+    {
+     "id": "cafe_closed",
+     "rect": {
+      "x": 340,
+      "y": 52,
+      "w": 76,
+      "h": 24
+     },
+     "text": "vgb.str.sign_cafe_closed",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [378, 124],
+     "tags": [
+      "test_only"
+     ]
     }
    ]
   },

@@ -623,3 +623,54 @@ def test_board_colours_in_palette_and_not_with_surface(dws):
     _strings(dws)
     bad = {**SIGN, "board": {"fill": "#123456", "edge": C1}, "surface": [C2]}
     assert _door(dws, CLOSED, [bad]) == ["E_SIGN_BOARD"]
+
+
+# ---------------------------------------------------------------- store hours on exits (D-070)
+def _hours(ws, hours=None, closed_sign="cerrado", signs=None):
+    def fn(d):
+        s = d["screens"][0]
+        e = s["exits"][0]
+        if hours is not None:
+            e["hours"] = hours
+        if closed_sign is not None:
+            e["closed_sign"] = closed_sign
+        if signs is not None:
+            s["signs"] = signs
+    ws.edit(PAINTED, fn)
+    return _issues(ws, DOOR)
+
+
+def test_exit_hours_with_closed_sign(dws):
+    _strings(dws)
+    assert _hours(dws, {"open": 7, "close": 21}, signs=[SIGN]) == []
+
+
+def test_exit_hours_past_midnight(dws):
+    _strings(dws)
+    assert _hours(dws, {"open": 18, "close": 2}, signs=[SIGN]) == []
+
+
+def test_exit_hours_need_a_closed_sign(dws):
+    assert _hours(dws, {"open": 7, "close": 21}, closed_sign=None) == ["E_EXIT_HOURS"]
+
+
+def test_exit_hours_sign_must_exist_and_be_readable(dws):
+    _strings(dws)
+    unread = {k: v for k, v in SIGN.items() if k != "read_at"}
+    assert _hours(dws, {"open": 7, "close": 21}, signs=[unread]) == ["E_EXIT_HOURS"]
+    assert _hours(dws, {"open": 7, "close": 21}, closed_sign="otro", signs=[SIGN]) == ["E_EXIT_HOURS"]
+
+
+def test_exit_hours_open_equals_close(dws):
+    _strings(dws)
+    assert _hours(dws, {"open": 9, "close": 9}, signs=[SIGN]) == ["E_EXIT_HOURS"]
+
+
+def test_closed_sign_without_hours(dws):
+    _strings(dws)
+    assert _hours(dws, None, signs=[SIGN]) == ["E_EXIT_HOURS"]
+
+
+def test_exit_hours_out_of_range_is_schema_error(dws):
+    _strings(dws)
+    assert "E_SCHEMA" in _hours(dws, {"open": 7, "close": 25}, signs=[SIGN])
