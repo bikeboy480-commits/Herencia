@@ -114,7 +114,7 @@ func test_night_comes_and_goes() -> String:
 
 
 func test_dusk_and_night_grade_painted_light() -> String:
-	# D-067: by day the paintings show untouched; at night painted sun light is flattened and the
+	# D-068: by day the paintings show untouched; at night painted sun light is flattened and the
 	# colour graded, and every painting, cutout and overhead layer carries the shader.
 	var day := _grade(0.0)
 	if day["flatten"] != 0.0 or day["sat"] != 1.0 or day["colour"] != Color(1, 1, 1):

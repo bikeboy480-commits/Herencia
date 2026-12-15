@@ -33,7 +33,7 @@ const READ_RANGE := 28.0
 const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
 const LIGHT_SHADER := preload("res://scenes/painted_square/painted_light.gdshader")
-## The grade at day, mid dusk (and mid dawn) and night (D-067): how much painted sun light is
+## The grade at day, mid dusk (and mid dawn) and night (D-068): how much painted sun light is
 ## flattened, saturation, colour, gamma and lift. Night colour stays the old NIGHT tint.
 const GRADES := {
 	"day": {"flatten": 0.0, "sat": 1.0, "colour": Color(1, 1, 1), "gamma": 1.0, "lift": Color(0, 0, 0)},

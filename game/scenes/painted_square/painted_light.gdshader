@@ -1,4 +1,4 @@
-// Dusk and night on painted screens (D-067). The paintings carry daylight: sun shadows and lit
+// Dusk and night on painted screens (D-068). The paintings carry daylight: sun shadows and lit
 // highlights painted in. As light falls this shader (1) flattens that painted light by pulling
 // each pixel's brightness toward its neighbourhood's (soft = the screen blurred), and (2) grades
 // colour toward the time of day. The CanvasModulate then multiplies by `tint`, so the result here
