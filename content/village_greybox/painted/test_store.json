@@ -83,7 +83,8 @@
      "case": "upper",
      "read_at": [266, 108],
      "tags": [
-      "test_only"
+      "test_only",
+      "interior"
      ]
     }
    ],

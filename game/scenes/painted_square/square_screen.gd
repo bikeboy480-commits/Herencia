@@ -94,6 +94,8 @@ var low_fps := 60
 var _tint: CanvasModulate
 ## Dusk and night materials by screen id ("" for props and doors).
 var _light_mats: Dictionary = {}
+## True in a room (a screen tagged "interior"): rooms are lamp-lit, so the night grade stays off.
+var indoors := false
 ## [screen id, sprite, base_y] for every painted cutout, so the night glow can be drawn on them too.
 var _cutout_sprites: Array = []
 var _glow: Sprite2D
@@ -159,6 +161,7 @@ func _ready() -> void:
 	clock = float(trip["clock"]) if trip.has("clock") else float(day.get("start_hour", 0.0)) * loop_s()
 	for d in crowd.get("people", []):
 		_add_walker(d)
+	indoors = is_interior(registry, section_id)
 	_night()
 	camera = PixelCamera2D.new()
 	camera.target = player
@@ -489,6 +492,14 @@ static func soft_copy(img: Image) -> ImageTexture:
 	return ImageTexture.create_from_image(im)
 
 
+## Whether `section` is a room (a screen tagged "interior": cafe, grocery, church, test store).
+static func is_interior(reg: ContentRegistry, section: String) -> bool:
+	for sc in reg.section_screens(section):
+		if "interior" in sc.get("tags", []):
+			return true
+	return false
+
+
 ## The grade for darkness `d`: day to dusk over the first half, dusk to night over the second.
 static func grade_at(d: float) -> Dictionary:
 	var a: Dictionary = GRADES["day"] if d < 0.5 else GRADES["dusk"]
@@ -595,7 +606,7 @@ func _process(delta: float) -> void:
 func live(delta: float) -> void:
 	clock += delta
 	dark = darkness(clock)
-	var gr := grade_at(dark)
+	var gr := grade_at(0.0 if indoors else dark)
 	_tint.color = gr["colour"]
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("light_flatten", gr["flatten"])

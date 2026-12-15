@@ -131,6 +131,17 @@ func test_dusk_and_night_grade_painted_light() -> String:
 	return "" if bare == 0 else "%d painted sprites without the dusk and night shader" % bare
 
 
+func test_rooms_skip_the_night_grade() -> String:
+	var reg := ContentRegistry.new()
+	reg.load_roots(ContentRegistry.default_roots())
+	var script = load("res://scenes/painted_square/square_screen.gd")
+	if not script.is_interior(reg, "vgb.section.cafe"):
+		return "the cafe is not seen as a room"
+	if script.is_interior(reg, "vgb.section.square") or script.is_interior(reg, "vgb.section.arrival"):
+		return "a street is seen as a room"
+	return ""
+
+
 func _grade(d: float) -> Dictionary:
 	return load("res://scenes/painted_square/square_screen.gd").grade_at(d)
 
