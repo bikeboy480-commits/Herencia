@@ -1,0 +1,8 @@
+{
+ "note": "Arrival palette (Matt chose option B, 2026-12-15): the village palette plus these 15 colours from ChatGPT's screen 1 painting. The village palette alone had no dusty rose or olive. Source: herencia-content art-src/main_village/arrival/arrival-palette.json.",
+ "ramps": [
+  {"group": "foliage", "label": "arrival olive and meadow", "colors": ["#404629", "#425829", "#4b7430", "#6a633e", "#747935", "#658c33", "#84903b", "#a4a750", "#e4cd8c"]},
+  {"group": "accent", "label": "arrival dirt and adobe", "colors": ["#cd9b6d", "#c19c7b", "#dea668"]},
+  {"group": "accent", "label": "arrival dusty rose and warm accents", "colors": ["#a57449", "#da7579", "#ed9d4d"]}
+ ]
+}

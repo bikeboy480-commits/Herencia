@@ -20,6 +20,7 @@ PLAN_GROUPS = (("areas", "area"), ("routes", "route"), ("palettes", "palette"), 
                ("joins", "join"))
 LOCKED_GROUPS = ("shadow", "stone", "ground", "structure")
 MAX_PALETTE = 64
+MAX_SECTION_PALETTE = 80  # a section palette may add up to 16 colours to its area's 64 (D-066)
 MAX_LIGHTS = 8
 JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines may disagree
 SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
@@ -393,9 +394,10 @@ class PaintedChecker:
             if len(set(cols)) != len(cols):
                 v.err("E_PALETTE_DUPLICATE", ctx, p + "/ramps", "{n} colors appear more than once",
                       n=len(cols) - len(set(cols)))
-            if len(set(cols)) > MAX_PALETTE:
+            cap = MAX_SECTION_PALETTE if pal.get("base") else MAX_PALETTE
+            if len(set(cols)) > cap:
                 v.err("E_PALETTE_SIZE", ctx, p + "/ramps", "palette has {n} colors, at most {m}",
-                      n=len(set(cols)), m=MAX_PALETTE)
+                      n=len(set(cols)), m=cap)
             base = self._def(pal.get("base", ""), "palette")
             if base is None:
                 continue

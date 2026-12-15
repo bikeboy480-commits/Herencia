@@ -85,10 +85,25 @@ def test_section_palette_must_keep_locked_ramps(pws):
 
 
 def test_palette_size(pws):
+    many = [f"#0000{i:02x}" for i in range(100)]
+    assert "E_PALETTE_SIZE" in edit(pws, PLAN, lambda d: [d["palettes"][1]["ramps"].append({"group": "accent", "colors": many[k:k + 12]})
+                                                          for k in range(0, 100, 12)])
+
+
+def test_area_palette_cap_is_64(pws):
     many = [f"#0000{i:02x}" for i in range(70)]
-    assert "E_PALETTE_SIZE" in edit(pws, PLAN, lambda d: d["palettes"][1]["ramps"].append({"group": "accent", "colors": many[:12]})
-                                    or [d["palettes"][1]["ramps"].append({"group": "light", "colors": many[k:k + 12]})
-                                        for k in range(12, 70, 12)])
+    assert "E_PALETTE_SIZE" in edit(pws, PLAN, lambda d: [d["palettes"][0]["ramps"].append({"group": "accent", "colors": many[k:k + 12]})
+                                                          for k in range(0, 70, 12)])
+
+
+def test_section_palette_may_add_up_to_16(pws):
+    """D-066: a section palette may hold up to 80 colours (its area's 64 plus 16)."""
+    def grow(d):
+        have = {c for r in d["palettes"][1]["ramps"] for c in r["colors"]}
+        new = [f"#00{i:02x}00" for i in range(1, 200) if f"#00{i:02x}00" not in have][:80 - len(have)]
+        for k in range(0, len(new), 12):
+            d["palettes"][1]["ramps"].append({"group": "accent", "colors": new[k:k + 12]})
+    assert "E_PALETTE_SIZE" not in edit(pws, PLAN, grow)
 
 
 def test_off_palette_painting(pws):

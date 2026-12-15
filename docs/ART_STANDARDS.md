@@ -21,7 +21,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 
 ## 2. Palettes
 
-- Each area has one palette of at most 64 colours, in ramps. Section palettes may add accents but never change the locked ramps (shadow, stone, ground, structure), so ground and walls match across a whole area.
+- Each area has one palette of at most 64 colours, in ramps. Section palettes may add accents (up to 16 more colours, 80 in all, D-066) but never change the locked ramps (shadow, stone, ground, structure), so ground and walls match across a whole area. First case: the arrival palette, village + 15 colours from ChatGPT's painting (dusty rose, olive, dirt tones the village palette lacked).
 - Characters and everything that moves use the one cast palette in every area. Area lighting tints them in the game, never in the art.
 - Every image is snapped to its palette before review. No dithering unless the area allows it. No soft alpha: 0 or 255 only (night glow is the one exception).
 

@@ -3325,6 +3325,26 @@
      "w": 38,
      "h": 12
     }
+   ],
+   "spawns": [
+    {
+     "id": "from_arrival",
+     "at": [348, 358],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_arrival",
+     "rect": {
+      "x": 300,
+      "y": 378,
+      "w": 96,
+      "h": 6
+     },
+     "to": "vgb.screen.arrival_01",
+     "spawn": "from_square"
+    }
    ]
   },
   {
