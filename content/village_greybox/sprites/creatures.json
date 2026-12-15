@@ -205,6 +205,210 @@
      "loop": true
     }
    }
+  },
+  {
+   "id": "vgb.spr.cabra_blanca",
+   "class": "creature",
+   "image": "assets/sprites/creatures/cabra_blanca.png",
+   "frame_size": [
+    56,
+    40
+   ],
+   "anchor": [
+    28,
+    37
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -4,
+    "w": 16,
+    "h": 4
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 140,
+     "advance_px": 8,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.macho_cabrio",
+   "class": "creature",
+   "image": "assets/sprites/creatures/macho_cabrio.png",
+   "frame_size": [
+    56,
+    40
+   ],
+   "anchor": [
+    28,
+    37
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -4,
+    "w": 16,
+    "h": 4
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 140,
+     "advance_px": 8,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.cabra_pinta",
+   "class": "creature",
+   "image": "assets/sprites/creatures/cabra_pinta.png",
+   "frame_size": [
+    56,
+    40
+   ],
+   "anchor": [
+    28,
+    37
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -4,
+    "w": 16,
+    "h": 4
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 140,
+     "advance_px": 8,
+     "loop": true
+    }
+   }
+  },
+  {
+   "id": "vgb.spr.cabrito",
+   "class": "creature",
+   "image": "assets/sprites/creatures/cabrito.png",
+   "frame_size": [
+    56,
+    40
+   ],
+   "anchor": [
+    28,
+    37
+   ],
+   "footprint": {
+    "x": -8,
+    "y": -4,
+    "w": 16,
+    "h": 4
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frame_ms": 140,
+     "advance_px": 8,
+     "loop": true
+    }
+   }
   }
  ]
 }
