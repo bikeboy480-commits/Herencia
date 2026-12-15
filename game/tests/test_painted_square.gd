@@ -113,6 +113,28 @@ func test_night_comes_and_goes() -> String:
 	return "" if day_again else "day did not come back"
 
 
+func test_dusk_and_night_grade_painted_light() -> String:
+	# D-067: by day the paintings show untouched; at night painted sun light is flattened and the
+	# colour graded, and every painting, cutout and overhead layer carries the shader.
+	var day := _grade(0.0)
+	if day["flatten"] != 0.0 or day["sat"] != 1.0 or day["colour"] != Color(1, 1, 1):
+		return "day is not left as painted: %s" % day
+	var night := _grade(1.0)
+	if night["flatten"] <= 0.0 or night["sat"] >= 1.0:
+		return "night does not flatten or grade: %s" % night
+	var s := _spawn()
+	var bare := 0
+	for c in s.get_children() + s.actors.get_children():
+		if c is Sprite2D and c.texture != null and c.material == null:
+			bare += 1
+	s.queue_free()
+	return "" if bare == 0 else "%d painted sprites without the dusk and night shader" % bare
+
+
+func _grade(d: float) -> Dictionary:
+	return load("res://scenes/painted_square/square_screen.gd").grade_at(d)
+
+
 func test_walkers_animate_their_steps() -> String:
 	var s := _spawn()
 	# Each person's own idle step would reset the walk every frame (the phone build's "floating").

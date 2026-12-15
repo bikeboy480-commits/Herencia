@@ -10,6 +10,19 @@
    "size": [688, 384],
    "image": "assets/painted/arrival/screen_01.png",
    "overhead": "assets/painted/arrival/overhead_01.png",
+   "night_glow": "assets/painted/arrival/night_glow_01.png",
+   "lights": [
+    {
+     "at": [92, 160],
+     "radius": 40,
+     "strength": 0.4
+    },
+    {
+     "at": [484, 186],
+     "radius": 60,
+     "strength": 0.7
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/arrival/front_c3r7_cross.png",
@@ -222,6 +235,19 @@
    "size": [688, 384],
    "image": "assets/painted/arrival/screen_02.png",
    "overhead": "assets/painted/arrival/overhead_02.png",
+   "night_glow": "assets/painted/arrival/night_glow_02.png",
+   "lights": [
+    {
+     "at": [77, 165],
+     "radius": 45,
+     "strength": 0.45
+    },
+    {
+     "at": [445, 192],
+     "radius": 120,
+     "strength": 0.8
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/arrival/front_c4r7_tank.png",

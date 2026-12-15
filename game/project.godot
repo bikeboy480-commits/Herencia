@@ -51,3 +51,30 @@ textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.09803922, 0.11372549, 0.15294118, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
+
+[shader_globals]
+
+light_flatten={
+"type": "float",
+"value": 0.0
+}
+light_saturation={
+"type": "float",
+"value": 1.0
+}
+light_colour={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+light_gamma={
+"type": "float",
+"value": 1.0
+}
+light_lift={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+light_tint={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
