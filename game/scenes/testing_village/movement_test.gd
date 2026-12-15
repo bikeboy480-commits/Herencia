@@ -131,6 +131,7 @@ func _ready() -> void:
 	encounter_runner = EncounterRunner.new(registry, state, runner.matcher)
 	saves = SaveSystem.new(state)
 	saves.root = saves_root
+	FirstLook.register(saves)
 	learner = LearnerModel.new(registry, Tuning.load_section("learner"))
 	learner.clock = func() -> float: return saves.play_time_s
 	state.learner = learner

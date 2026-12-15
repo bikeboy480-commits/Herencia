@@ -419,6 +419,87 @@
                 }
               }
             }
+          },
+          "first_look": {
+            "type": "object",
+            "description": "One-time establishing shot played the first time the player arrives on this screen (D-065, docs/painted/first-look.md). Skippable; plays once per save.",
+            "required": [
+              "image",
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "image": {
+                "type": "string",
+                "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+                "description": "The canvas: an opaque painting at game scale (1x), at least the 640x360 view, palette checked."
+              },
+              "light": {
+                "type": "string",
+                "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+                "description": "Optional additive light layer (shafts, glow), the size of the canvas. Soft alpha allowed; not palette checked."
+              },
+              "light_strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "default": 1
+              },
+              "light_pulse_s": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Optional slow breathing of the light layer, seconds per cycle."
+              },
+              "path": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 12,
+                "description": "Pan keys: the view's top-left on the canvas at t seconds. First key at t 0; eased between keys.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "t",
+                    "at"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "t": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "[x, y] of the view's top-left on the canvas."
+                    }
+                  }
+                }
+              },
+              "fade_in_s": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3,
+                "default": 0.6
+              },
+              "blend_out_s": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3,
+                "default": 1.0,
+                "description": "Cross-blend from the canvas to the game view."
+              },
+              "audio": {
+                "type": "string",
+                "pattern": "^(mus|sfx)\\.[a-z0-9_.]+$",
+                "description": "Optional audio cue (game/config/audio.json) played as a stinger when the shot starts."
+              }
+            }
           }
         }
       }

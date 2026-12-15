@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- First-look establishing shots (D-065, T-42): painted screens may declare `first_look` (canvas, optional additive light layer, eased pan path, fade in, blend out, audio cue); it plays once per save on first arrival, skippable, player held meanwhile (`game/scripts/world/first_look.gd`, SaveSystem section `first_look`). Validator `E_FIRST_LOOK_SIZE`, `E_FIRST_LOOK_BOUNDS`, `E_FIRST_LOOK_PATH`, `W_FIRST_LOOK_LONG`, `W_FIRST_LOOK_FAST`, `W_FIRST_LOOK_CUE`. Grey-box test shot on the test shop (`tools/greybox/build_test_first_look.py`, `tools/godot/capture_first_look.gd`). `village_greybox` 0.5.1. Contract: `docs/painted/first-look.md`.
 - Size table kinds `cafe_table` 25x23 and `cafe_chair` 14x27, measured from the portal café terrace set, for the café interior (Matt, 2026-12-15).
 - Stone rule (D-064): every stone surface uses the area's stone ramps; village stone kinds cobble, cantera, fieldstone; `art/materials/village-stone.json`, `tools/art/stone_check.py`.
 - Edge and shading standard (D-063, T-41, proposal): `docs/ART_STANDARDS.md` section 9 (anchor: the square; broken outline, hard edges, clustered shading); `tools/validator/herencia_validator/edges.py`; validator `W_PROP_EDGE`, `W_PAINTED_EDGE`; `tools/art/edge_check.py` (audit), `tools/art/edge_fix.py` (one-asset pilot, never in place, changed-pixel diff).

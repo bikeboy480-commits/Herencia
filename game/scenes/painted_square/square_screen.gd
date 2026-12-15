@@ -17,6 +17,8 @@
 ## target screen's section (an interior, or the street again) and places the player at its spawn.
 ## A section smaller than the view (a small room) is centred on a dark backdrop. Open doors show
 ## their open doorway; a closed door's sign hangs on its own board and can be read.
+## First look (D-065, docs/painted/first-look.md): arriving on a screen with a `first_look` for the
+## first time plays its establishing shot over the scene; the player waits until it blends away.
 extends Node2D
 
 ## The section shown when the scene is opened directly.
@@ -85,6 +87,10 @@ var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
 ## The placed prop sprites.
 var props: Array[Sprite2D] = []
+## The establishing shot on show, or null.
+var first_look: FirstLook
+## Plays first-look audio cues where the scene has an AudioDirector (none in the test build yet).
+var audio: AudioDirector
 
 
 func _ready() -> void:
@@ -168,6 +174,42 @@ func _ready() -> void:
 	veil.add_child(_fade)
 	if not trip.is_empty():
 		create_tween().tween_property(_fade, "color:a", 0.0, FADE_S)
+	_start_first_look(trip)
+
+
+## The screen the player arrives on: the trip's screen, else the screen of the first spawn.
+func arrival_screen(trip: Dictionary) -> Dictionary:
+	for sc in screens:
+		if not trip.is_empty():
+			if str(sc["id"]) == str(trip["screen"]):
+				return sc
+		elif not (sc.get("spawns", []) as Array).is_empty():
+			return sc
+	return {}
+
+
+## Plays the arrival screen's first look if it has one the player has not seen.
+func _start_first_look(trip: Dictionary) -> void:
+	var sc := arrival_screen(trip)
+	if sc.is_empty() or not FirstLook.wants(sc):
+		return
+	var spec: Dictionary = sc["first_look"]
+	var tex := registry.pack_texture(sc["_pack"], str(spec["image"]))
+	if tex == null:
+		return
+	var glow: Texture2D = null
+	if spec.has("light"):
+		glow = registry.pack_texture(sc["_pack"], str(spec["light"]))
+	first_look = FirstLook.new()
+	first_look.setup(sc, tex, glow)
+	first_look.cue.connect(_first_look_cue)
+	first_look.finished.connect(func(_id): first_look = null)
+	add_child(first_look)
+
+
+func _first_look_cue(cue_id: String) -> void:
+	if audio != null and audio.has_cue(cue_id):
+		audio.play_stinger(cue_id)
 
 
 ## The arrival spawn (screen and spawn id of the trip), or the first spawn of the section.
@@ -444,9 +486,9 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	var held := reading != null or travelling
+	var held := reading != null or travelling or first_look != null
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
-	if not travelling:
+	if not travelling and first_look == null:
 		var e := exit_underfoot()
 		if not e.is_empty():
 			take_exit(e)
