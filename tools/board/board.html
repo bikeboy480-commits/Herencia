@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herencia status board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe4,#17131c);--ink:light-dark(#1d1a22,#f3ece2);--soft:light-dark(#5d5662,#b9b0bd);
+--card:light-dark(#fffdf9,#231e2a);--line:light-dark(#e4d8c7,#352e3d);
+--you:#d6246e;--claude:#2457b8;--chat:#138a82;--done:#7a6f62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(3vw,16px) 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:700 clamp(30px,4vw,44px)/1.05 Rubik,system-ui,sans-serif;margin:0}
+.when{color:var(--soft);font-size:16px}
+.tiles{display:block;height:10px;margin:10px 0 0;background:repeating-linear-gradient(90deg,var(--you) 0 40px,#f2a531 40px 80px,var(--chat) 80px 120px,var(--claude) 120px 160px)}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:16px;padding:18px max(3vw,16px) 28px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}
+section{border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+section h2{margin:0;padding:14px 16px;background:var(--c);color:#fff;font:700 23px/1.1 Rubik,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
+section h2 small{font:600 15px/1 "Atkinson Hyperlegible",sans-serif;opacity:.92}
+.n{background:#fff;color:var(--c);border-radius:99px;min-width:34px;height:34px;display:grid;place-items:center;font-size:19px;padding:0 9px}
+.list{padding:12px;display:grid;gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px 14px}
+.tag{display:inline-block;font:700 14px/1 "Atkinson Hyperlegible",sans-serif;padding:5px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,var(--card));color:light-dark(color-mix(in srgb,var(--c) 80%,#000),color-mix(in srgb,var(--c) 45%,#fff))}
+h3{margin:8px 0 4px;font:700 21px/1.2 Rubik,system-ui,sans-serif}
+p{margin:0}
+.need{font-size:17px}
+.pick{margin-top:9px;padding:8px 10px;border-radius:8px;background:light-dark(#fff1c7,#3a3220);font-size:16px}
+.pick b{margin-right:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--c);color:#fff;outline:none}
+.done article{padding:10px 13px}
+.done h3{font-size:18px;margin-top:6px}
+details{margin:0 12px 12px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px dashed var(--line);font-size:16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details ul{margin:8px 0 0;padding-left:20px}
+.err{margin:12px max(3vw,16px) 0;padding:12px 14px;border-radius:10px;background:#b3261e;color:#fff;font-weight:700}
+.err:empty{display:none}
+.flag{margin-top:8px;color:#b3261e;font-weight:700}
+.auto{font-size:14px;color:var(--soft);margin-top:4px}
+footer{padding:0 max(3vw,16px) 28px;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>Herencia status</h1>
+<span class="when" id="when">Updated</span>
+</header>
+<span class="tiles" aria-hidden="true"></span>
+<div class="err" id="err" role="alert"></div>
+<main id="board"></main>
+<footer>Live from GitHub, re-checked every minute. Cards change when status/board.json changes on main; merged PRs move to Done by themselves. Spoiler-safe: IDs and places only.</footer>
+
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const safe = u => /^https:\/\//.test(String(u)) ? esc(u) : "#";
+const card = c => `<article>
+  <span class="tag">${esc(c.tag)}</span>
+  <h3>${esc(c.title)}</h3>
+  ${c.auto ? `<p class="auto">Merged ${esc(c.date)}</p>` : ""}
+  ${c.need ? `<p class="need">${esc(c.need)}</p>` : ""}
+  ${c.pick ? `<p class="pick"><b>My pick:</b>${esc(c.pick)}</p>` : ""}
+  ${c.flag ? `<p class="flag">${esc(c.flag)}</p>` : ""}
+  ${c.links && c.links.length ? `<div class="links">${c.links.map(([l, u]) => `<a href="${safe(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>` : ""}
+</article>`;
+const keys = ["you","claude","chat","done"];
+const render = d => {
+  document.getElementById("when").textContent = "Board updated " + d.updated + " · checked " + d.checked;
+  document.getElementById("board").innerHTML = d.columns.map(col => `
+<section class="${esc(col.key)}" style="--c:var(--${keys.includes(col.key) ? col.key : "done"})">
+  <h2><span>${esc(col.title)}<br><small>${esc(col.sub)}</small></span><span class="n">${col.cards.length}</span></h2>
+  <div class="list">${col.cards.map(card).join("")}</div>
+  ${col.parked && col.parked.length ? `<details><summary>Parked, no rush (${col.parked.length})</summary><ul>${col.parked.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
+</section>`).join("");
+};
+const load = async () => {
+  const err = document.getElementById("err");
+  try {
+    const r = await fetch("/api/board", {cache: "no-store"});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    err.textContent = "";
+    render(d);
+  } catch (e) {
+    err.textContent = "Can't reach GitHub right now: " + e.message + " Showing the last good board.";
+  }
+};
+load();
+setInterval(load, 60000);
+}
+</script>
+</body>
+</html>
