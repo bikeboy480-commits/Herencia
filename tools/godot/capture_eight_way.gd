@@ -22,17 +22,30 @@ func _run() -> void:
 	current_scene = scene
 	await create_timer(0.4).timeout
 	var p: PlayerController = scene.player
-	p.controllable = false
+	# Drive the real input actions, so the scene's own movement and walk cycle run (calling
+	# step() here would be undone by the scene's idle step each frame).
+	Engine.max_fps = 30
 	p.position = Vector2(900, 212)
 	scene.camera.snap_now()
 	var n := 0
 	for d in DIRS:
+		var v := (d as Vector2).normalized()
+		_press("move_right", v.x)
+		_press("move_left", -v.x)
+		_press("move_down", v.y)
+		_press("move_up", -v.y)
 		for i in FRAMES_PER_DIR:
-			p.step((d as Vector2).normalized(), 1.0 / 30.0)
-			scene.camera.snap_now()
 			await process_frame
+			scene.camera.snap_now()
 			var img := root.get_viewport().get_texture().get_image()
 			var sp := p.get_global_transform_with_canvas().origin
-			img.save_png(out.path_join("f%03d_%s_%d_%d.png" % [n, p.look, roundi(sp.x), roundi(sp.y)]))
+			img.save_png(out.path_join("f%03d_%s_c%d_%d_%d.png" % [n, p.look, p.current_column(), roundi(sp.x), roundi(sp.y)]))
 			n += 1
 	quit()
+
+
+func _press(action: String, strength: float) -> void:
+	if strength > 0.0:
+		Input.action_press(action, strength)
+	else:
+		Input.action_release(action)
