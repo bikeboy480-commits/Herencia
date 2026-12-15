@@ -87,6 +87,8 @@ var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
 ## The placed prop sprites.
 var props: Array[Sprite2D] = []
+## Talking to crowd people who have a dialogue (D-069).
+var talk: PaintedTalk
 ## The establishing shot on show, or null.
 var first_look: FirstLook
 ## Plays first-look audio cues where the scene has an AudioDirector (none in the test build yet).
@@ -98,6 +100,8 @@ func _ready() -> void:
 	registry = ContentRegistry.new()
 	registry.load_roots(ContentRegistry.default_roots())
 	var trip := PaintedTravel.take()
+	if trip.is_empty():
+		trip = start_trip()
 	if not trip.is_empty():
 		section_id = str(trip["section"])
 	screens = registry.section_screens(section_id)
@@ -152,11 +156,16 @@ func _ready() -> void:
 	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.show_controls = OS.has_feature("mobile")
 	touch.menu_pressed.connect(leave)
-	touch.interact_pressed.connect(toggle_reading)
+	touch.interact_pressed.connect(interact)
 	ui.add_child(touch)
 	readable = ReadableView.new()
 	readable.advanced.connect(close_reading)
 	ui.add_child(readable)
+	talk = PaintedTalk.new()
+	add_child(talk)
+	talk.setup(registry, ui, player, camera)
+	for w in walkers:
+		talk.add_person(str(w["id"]), w["who"], w["entry"])
 	readout = Label.new()
 	readout.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
 	readout.add_theme_font_size_override("font_size", 11)
@@ -213,6 +222,15 @@ func _first_look_cue(cue_id: String) -> void:
 
 
 ## The arrival spawn (screen and spawn id of the trip), or the first spawn of the section.
+## Where a fresh run starts when no trip is pending: herencia/painted/start in project.godot,
+## "section|screen|spawn" (the village app starts at the arrival bus stop). Empty = this section's first spawn.
+static func start_trip() -> Dictionary:
+	var parts := str(ProjectSettings.get_setting("herencia/painted/start", "")).split("|")
+	if parts.size() != 3:
+		return {}
+	return {"section": parts[0], "screen": parts[1], "spawn": parts[2]}
+
+
 func _arrive_at(trip: Dictionary) -> void:
 	for sc in screens:
 		if not trip.is_empty() and str(sc["id"]) != str(trip["screen"]):
@@ -486,8 +504,12 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	var held := reading != null or travelling or first_look != null
+	var held := reading != null or travelling or first_look != null or talk.is_open()
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
+	var ready := not held and (not talk.in_reach().is_empty() or sign_in_reach() != null)
+	if ready != touch.talk_ready:
+		touch.talk_ready = ready
+		touch.queue_redraw()
 	if not travelling and first_look == null:
 		var e := exit_underfoot()
 		if not e.is_empty():
@@ -553,7 +575,7 @@ func _add_walker(d: Dictionary) -> void:
 	who.scale = Vector2.ONE * float(d.get("scale", 1.0))
 	var steps: Array = d["routine"]["day"]
 	var w := {"id": str(d["id"]), "who": who, "speed": float(d.get("speed", 50.0)), "steps": steps, "i": 0,
-		"wait": 0.0, "to": null}
+		"wait": 0.0, "to": null, "entry": d}
 	# Start part way through the first wait, so people do not all set off together.
 	if str(steps[0][0]) in ["wait", "work"]:
 		w["wait"] = float(steps[0][1]) * rng.randf()
@@ -576,6 +598,9 @@ func _point(where) -> Vector2:
 ## still, look turns. The list loops.
 func _round(w: Dictionary, delta: float) -> void:
 	var who: PlayerController = w["who"]
+	if talk != null and not talk.partner.is_empty() and talk.partner["who"] == who:
+		who.step(Vector2.ZERO, delta)
+		return
 	if w["wait"] > 0.0:
 		w["wait"] -= delta
 		who.step(Vector2.ZERO, delta)
@@ -756,8 +781,43 @@ func leave() -> void:
 	get_tree().change_scene_to_file("res://scenes/village_greybox/village_greybox.tscn")
 
 
+## E or the talk button: talk to the person in reach, else read the sign in reach.
+func interact() -> void:
+	if talk.is_open():
+		return
+	if reading == null and talk.start():
+		touch.release_all()
+		touch.set_active(false)
+		return
+	toggle_reading()
+
+
+## Ends the conversation and gives the field controls back.
+func end_talk() -> void:
+	talk.end()
+	touch.set_active(true)
+
+
 ## While a sign is open it takes every key and touch: Esc closes it, T switches language.
+## While a conversation is open: Esc ends it, F1 hints, F2 English, Tab chooses from a list;
+## other keys and touches go to the panel.
 func _input(event: InputEvent) -> void:
+	if talk != null and talk.is_open():
+		if event is InputEventKey and event.pressed and not event.echo:
+			match event.physical_keycode:
+				KEY_ESCAPE:
+					end_talk()
+					get_viewport().set_input_as_handled()
+				KEY_F1:
+					talk.toggle_hints()
+					get_viewport().set_input_as_handled()
+				KEY_F2:
+					if talk.toggle_english():
+						get_viewport().set_input_as_handled()
+				KEY_TAB:
+					if talk.choose_instead():
+						get_viewport().set_input_as_handled()
+		return
 	if reading == null:
 		return
 	if event is InputEventKey:
@@ -772,9 +832,20 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if talk.is_open():
+		var used := false
+		if event is InputEventScreenTouch or event is InputEventScreenDrag:
+			used = talk.panel.handle_touch(event)
+		elif event is InputEventKey and event.pressed:
+			used = talk.panel.handle_key(event)
+		if used:
+			get_viewport().set_input_as_handled()
+		if not talk.is_open():
+			touch.set_active(true)
+		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		touch.handle_touch(event)
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
-		toggle_reading()
+		interact()
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
 		leave()

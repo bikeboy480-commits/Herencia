@@ -48,6 +48,15 @@
   "vgb.str.sign_test_shop": "Prueba",
   "vgb.str.sign_test_band": "áéíóú ñ",
   "vgb.str.sign_test_private": "Privado",
-  "vgb.str.sign_test_staff": "Solo\npersonal"
+  "vgb.str.sign_test_staff": "Solo\npersonal",
+  "vgb.str.chr_test_barista": "Barista",
+  "vgb.str.test_barista_hola": "¡Buenas! ¿Qué le sirvo?",
+  "vgb.str.test_barista_otra": "Hola, hola. ¿Qué le sirvo?",
+  "vgb.str.test_barista_mande": "¿Mande?",
+  "vgb.str.test_barista_hint_1": "Pida algo: «Quiero un pan, por favor».",
+  "vgb.str.test_barista_op_pan": "Quiero un pan, por favor.",
+  "vgb.str.test_barista_op_no": "Nada, gracias.",
+  "vgb.str.test_barista_sirve": "Aquí tiene. ¡Que lo disfrute!",
+  "vgb.str.test_barista_adios": "Que le vaya bien."
  }
 }

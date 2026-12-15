@@ -48,6 +48,15 @@
   "vgb.str.sign_test_shop": "Test",
   "vgb.str.sign_test_band": "Accents, ñ",
   "vgb.str.sign_test_private": "Private",
-  "vgb.str.sign_test_staff": "Staff\nonly"
+  "vgb.str.sign_test_staff": "Staff\nonly",
+  "vgb.str.chr_test_barista": "Barista",
+  "vgb.str.test_barista_hola": "Hi there! What can I get you?",
+  "vgb.str.test_barista_otra": "Hello, hello. What can I get you?",
+  "vgb.str.test_barista_mande": "Sorry?",
+  "vgb.str.test_barista_hint_1": "Ask for something: \"Quiero un pan, por favor\" (I'd like a pastry, please).",
+  "vgb.str.test_barista_op_pan": "I'd like a pastry, please.",
+  "vgb.str.test_barista_op_no": "Nothing, thanks.",
+  "vgb.str.test_barista_sirve": "Here you go. Enjoy!",
+  "vgb.str.test_barista_adios": "Take care."
  }
 }
