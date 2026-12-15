@@ -251,13 +251,17 @@ def test_seam_cutouts_are_free_but_overhead_is_checked(pws):
     assert _issues(pws, SEAM) == ["W_SEAM_PIXELS"]
 
 
-def _prop_png(ws, rel="assets/painted/props/bench.png", size=(62, 41), art=(58, 37), color=C3):
+def _prop_png(ws, rel="assets/painted/props/bench.png", size=(62, 41), art=(58, 37), color=C3, outline=True):
     path = ws.root / "tst_core" / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGBA", size, (0, 0, 0, 0))
     rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
     x0, y0 = (size[0] - art[0]) // 2, (size[1] - art[1]) // 2
     img.paste(Image.new("RGBA", art, rgb + (255,)), (x0, y0))
+    if outline:   # D-063: dark on the shadow side (right, base), own colour on the lit side, like the square
+        ink = tuple(int(C1[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+        img.paste(Image.new("RGBA", (2, art[1]), ink), (x0 + art[0] - 2, y0))      # 2 px, like the square
+        img.paste(Image.new("RGBA", (art[0], 2), ink), (x0, y0 + art[1] - 2))
     img.save(path)
 
 
@@ -308,7 +312,7 @@ def test_prop_outside_section(pws):
 
 
 def test_prop_off_palette(pws):
-    _prop_png(pws, color="#123456")
+    _prop_png(pws, color="#3a7a9c")
     assert _with_prop(pws) == ["E_PROP_PALETTE"]
 
 

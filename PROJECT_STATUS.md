@@ -49,6 +49,7 @@ CI on `main` is green. Mobile is the primary player target; desktop stays the de
 | M-16 | Phone check of spoiler-free APK 0.1.7 (project files `android/`, install with `Install-Herencia.bat`): English help button on Spanish lines, choices and typing, both text sizes, keyboard view, setting remembered | Done | Passed 2026-12-11 on the Pixel 9: all checks | None |
 | M-12 | Review the redrafted sound direction (`docs/sound-direction.md`, D-053) | Done | Approved 2026-12-10. Still open, not blocking: where Rosalía's *LUX* belongs | T-29 |
 | M-18 | Approve the art standards (D-060): docs/ART_STANDARDS.md in engine PR (this): one material per surface, screens cut from one canvas, prop owner/purpose/anchor, building kit sizes and ledger, size table, review checklist | P1 | Done: approved in words 2026-12-13, engine PR 76 merged | None |
+| M-19 | Approve the edge and shading standard (`docs/ART_STANDARDS.md` section 9, D-063) and pick which audit fix batches run (project files art-consistency/edge-audit.md) | P1 | Yes, changes, or batch picks | T-41 |
 
 Creative decisions still open but not blocking anything (placeholder IDs are used): protagonist, partner and town names; final app and package name (placeholder `dev.herencia.pueblodepruebas`); platform and store plans; age rating; act and chapter numbering; time budget. Production music is deferred until the story is mostly complete (Matt, 2026-12-05); placeholders stay.
 
@@ -103,6 +104,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | T-36 | Art standards (D-060): docs/ART_STANDARDS.md, one material per surface, screens cut from one section canvas, prop ledger fields in painted data, size table JSON, validator seam and prop checks, seam_check tool | P1 | Done: engine PR 76 merged 2026-12-13 | None |
 | T-37 to T-39 | Section art pipeline checks (D-061 section 8): people on walkable ground, pixel density (mixels), art catalog provenance and spend per section | P1 | Done: engine PR (this thread). herencia-content catalog entries still lack tool and gate (warnings) until they are back-filled | None |
 | T-40 | Doors and exits on painted sections (D-062): exit triggers with fade, section load and spawn, small-room camera, door states in the building ledger, closed-door signs on boards, validator exit and door checks, grey-box test shop off the square. Left: autosave on area change, interior lighting, time-dependent signs | P1 | Engine PR (this thread); screenshots in project files doors/ | None |
+| T-41 | Edge and shading standard (D-063): anchor the square; edge check, validator warnings `W_PROP_EDGE` / `W_PAINTED_EDGE`, one-asset fix pilot, full asset audit with fix plan and cost, then fix batches Matt approves | P1 | Engine PR (thread "Unify edge and shading across all art"); audit in project files art-consistency/ | M-19 |
 | T-32 | A07 in the game: D-054 map object sprites ([engine PR 60](https://github.com/bikeboy480-commits/Herencia/pull/60)); `sl1.spr.a07` from R008/R009 placed on the B08 object, pose `low`, framing checked from all 7 inspect cells ([content PR 47](https://github.com/bikeboy480-commits/herencia-content/pull/47)) | Done | PRs open, awaiting Matt (M-13). Godot 188, pytest 364 | None |
 
 Done earlier: T-1 (PR 8), T-2 and T-3 (PRs 15, 16), T-7 (PR 12), T-8 (PR 19).
@@ -135,6 +137,7 @@ Claude's engine follow-ups, done when content needs them. Not waiting on anyone 
 Technical details: `docs/art-asset-contract.md` and `docs/framing.md`.
 
 ## Recently completed work
+- 2026-12-14: Edge and shading audit started (D-063, T-41): anchor is the square (Matt); edge check and validator warnings built; 46 of 48 placed square prop images miss it (closed dark outline, 1 px lines, speckle). Stone from the stone ramps (D-064, Matt): bridge deck continues the street cobble; tools/art/stone_check.py. Next free D-065, T-42, M-20.
 - 2026-12-14: Door system (D-062, T-40): painted exits load interiors and back with a fade, door states and closed-door signs in the building ledger, validator return-path and door checks; grey-box test shop entered from the square. Godot 222, pytest 516. Next free D-063, T-41.
 - 2026-12-13: Art pipeline checks T-37 to T-39: people on walkable ground, mixel check, art catalog schema with provenance and a per-section spend report. Run on the square: 4 crowd stops hidden behind laurels and the kiosk (moved), no mixels, catalog 646 generations recorded across 102 entries, none tagged by section.
 - 2026-12-13: Whole painted square in the game (9 screens cut from one canvas, 77 placed props, 25 villagers; tools/art/build_square.py). Pixel 9: 60 fps, low 60 (village app 0.5.1). Phone frame rate for a busy painted area is proven.

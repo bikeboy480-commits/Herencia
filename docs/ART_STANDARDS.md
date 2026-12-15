@@ -10,6 +10,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
 | Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
+| Edges and shading (anchor: the square) | Section 9 below, `tools/art/edge_check.py` |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
 ## 1. Scale
@@ -39,6 +40,16 @@ Village materials (from the square, v19):
 Roofs are not one material. Matt (2026-12-13): different tile colours and styles from house to house are welcome and read as authentic. What must hold: every tile is drawn at the game's scale (a tile repeats every 9 to 16 px across the roof; the approved north row is 11 to 13), and every roof starts on its own wall and stops at its own building's edges (eave within 4 px of the wall top, sides within 8 px of the wall sides, never cut by a join). Both are measured through the building ledger (`roof` rect, section 4).
 
 Scripts: herencia-content `art-src/` alongside each area's screens (village square: `material.py`, `seams.py`).
+
+**Stone comes from the stone ramps** (D-064, Matt, 2026-12-14). Every stone surface in an area is drawn in the area's stone ramps (village: cantera stone, cobbles and concrete, with the shadow ramp for joints and mortar). Earth and adobe, wood and brick ramps are for dirt, adobe, wood and tile, never stone: a tan or brown "stone" reads as a different stone beside its neighbours. The village has three stone kinds:
+
+| Kind | Where | Drawn as |
+|---|---|---|
+| Street cobble | Roads, the square, and across the bridge deck (Matt: the cobble continues over the bridge) | The cobble material above, laid from the square sample |
+| Cantera dressed stone | Sidewalks, kerbs, steps, parapets, church trim | The sidewalk material or cut cantera blocks |
+| Fieldstone | Bank and retaining walls | Rough stones in the grey stone ramp with dark mortar |
+
+Where two stone kinds meet, a kerb or threshold line separates them. Check: `python tools/art/stone_check.py image.png --box x0,y0,x1,y1:label` per stone surface; more than 15% of a stone box in the earth, wood or brick ramps is a miss (`art/materials/village-stone.json`). Measured: square cobble 0%, the first bridge draft's deck 67% and bank wall 64%.
 
 **One section canvas.** A section's ground is composed as one canvas (village square: 2000x1088). Materials are laid across the whole canvas, buildings and walls are composed onto it, and screens are cut from it as crops (688x384, step 656x352). So every 32 px overlap is identical by construction. No screen is ever edited on its own after the cut; fixes go into the canvas and all screens are cut again.
 
@@ -108,7 +119,7 @@ In data, props are placed in section space in the painted file's `props` list wi
 ## 7. Review checklist (before Matt sees a screen or batch)
 
 1. Screens are crops of one section canvas; `python tools/art/seam_check.py <folder>` passes on the previews.
-2. Each ground surface uses its area material: same stone size, colours and bond across every screen. No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
+2. Each ground surface uses its area material: same stone size, colours and bond across every screen. Every stone surface passes `tools/art/stone_check.py` (stone ramps only, section 3). No leftover pixels of an older painting inside a laid material (`tools/art/material_check.py` on the section's sidewalk bands). Look at every join at 3x. Roofs may vary in colour and style, but every tile is at scale and every roof starts on its wall and stops at its building's edges.
 3. No window, door, balcony or sign is cut by a join or the section edge. Wall bases match within 2 px at each join.
 4. Every image is in its palette, alpha 0 or 255.
 5. Scale check, measured, not eyeballed: every building has its ledger and `tools/art/scale_check.py` passes (doors, windows, storeys within tolerance); props within 10%; people placed at true size on the overlay.
@@ -118,7 +129,35 @@ In data, props are placed in section space in the painted file's `props` list wi
 9. No painted text, no plot text in names or files.
 10. Once in data: `python tools/validate.py` is clean (E_SEAM_*, E_BUILDING_*, E_PROP_*, E_PAINTED_*, E_JOIN_*, E_PERSON_*).
 11. Every new asset has its catalog entry with provenance (PixelLab ids, tool, references, generations, gate, section); `tools/art/catalog_check.py` is clean ([art-catalog.md](art-catalog.md)).
+12. `tools/art/edge_check.py` is clean on every new or changed image, and each new prop was looked at placed in an approved screen at 3x (section 9).
 
 ## 8. Changing these rules
 
 A rule changes when Matt approves it. Every rule Matt adds after a review goes into this page, or into the linked doc that owns it, the same day.
+
+## 9. Edges and shading (D-063, proposal for Matt's approval)
+
+**Anchor: the approved square** (Matt, 2026-12-14). Every in-world image is drawn the way the square's painted screens draw their objects. Found because props placed in a painting read as stickers (the PixelLab prop library: closed near-black ring) or as blurred illustration (the first ChatGPT interiors: soft, no outline). "No hard black outlines on scenery" and "sun from the upper left" were already rules ([painted-area-standard.md](painted-area-standard.md)); the palette check could not see a black ring because the ink is a palette colour. This section makes the look measurable.
+
+| Rule | What it means | Measured (tools/art/edge_check.py) | Square | Limit |
+|---|---|---|---|---|
+| Broken outline (selective outline) | The shadow side, the base and the crevices go dark: the area ink (village #1b1725) or the darkest shade of the object's own ramp. The lit top edge and upper-left side use the object's own dark or mid shade, not ink. Never a closed near-black ring | `rim_dark`: share of the outer rim darker than luminance 50; `top_dark`: same on the lit top edge | painted pots 46 to 72% rim | ring: rim 85% or more and top 80% or more; bare: rim under 20% |
+| Line weight | The shadow-side line is 2 px: the ink outside, the shadow ramp's second shade (#2b2433) or the object's darkest shade inside it. A 1 px line all round reads too thin beside the square (Matt, 2026-12-14). Buildings keep their 1 px ink side line (section 3) | `line2`: share of dark lines (1 to 6 px runs) that are 2 px or thicker | painted pots and screens 44 to 68% | props: 40% |
+| Clusters, not speckle | Colour changes come in clusters of 2 or more pixels, like the square's walls and pots. No single stray pixels of another colour scattered inside an object (Matt, 2026-12-14: the sacks look noisy next to the walls and pots) | `speckle`: share of inside pixels unlike all four neighbours | screens 2 to 4%, painted pots 9 to 17% | props: 20%; paintings: 8% |
+| Hard edges | 1 px clusters, no anti-aliasing, no blur, no halo, alpha 0 or 255. A step between two colours is a step, not a ramp of in-between colours | `soft`: hard steps (60+ luminance over 2 px) with an in-between middle; `ramp`: changes drawn as smooth 2-pixel ramps | screens: soft 12 to 19%, ramp 1 to 2% | props: soft 45%, ramp 15%; paintings: ramp 5% |
+| Light | Sun from the upper left, neutral daylight. Tops are the lightest plane, the right and the underside the darkest. Shadows are cool and coloured (the shadow ramp), never pure black | reviewed at 3x | | |
+| Shading | Each material uses 2 to 4 shades of its palette ramp, placed as clusters, not blended gradients. Highlights are a few deliberate pixels | `shades`: median shades per colour family | 2 to 4 | 5 |
+| Ground contact | A ground prop touches the paving with a short dark line or contact shadow on its base, like the square's pots | reviewed at 3x | | |
+
+Exceptions:
+- Characters and creatures keep their darker cast outline (they move; the cast palette and the game's shadow set them apart). The check reports them but does not judge them.
+- Hung paper and strings (papel picado, wires, flags) carry no outline, as in the square. Cut layers (overhead, cutouts, night glow) are crops of a painting and are judged with it.
+- Areas with their own look (the dream world) may set other limits in their area rules; the same three ideas (broken outline, hard edges, clustered shading) hold unless Matt says otherwise.
+
+How it is enforced:
+- `python tools/art/edge_check.py <png or folder>` before review. It prints the numbers and MISS lines; exit code 1 on a miss.
+- The validator warns: `W_PROP_EDGE` on every painted prop, `W_PAINTED_EDGE` on ground paintings. Warnings, not errors, until the audit's fixes land.
+- Fixes are piloted on one asset (`tools/art/edge_fix.py`, never in place: it changes only rim and in-between pixels and writes a changed-pixel diff), reviewed at 3x placed in an approved screen beside the anchor, then run in batches Matt approves.
+- Every new standalone prop is reviewed placed in an approved environment at 3x, not on a blank background.
+- Generation briefs (PixelLab or the ChatGPT image model) carry a square crop as the style reference and this line: "selective outline: dark only on the shadow side, base and crevices, 2 px thick there; lit edges in the object's own shade; hard 1 px edges, no anti-aliasing; colour in clusters, no single-pixel speckle; 2 to 4 shades per material; sun upper left".
+

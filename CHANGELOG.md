@@ -4,6 +4,10 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 
 ## [Unreleased]
 
+### Added
+- Stone rule (D-064): every stone surface uses the area's stone ramps; village stone kinds cobble, cantera, fieldstone; `art/materials/village-stone.json`, `tools/art/stone_check.py`.
+- Edge and shading standard (D-063, T-41, proposal): `docs/ART_STANDARDS.md` section 9 (anchor: the square; broken outline, hard edges, clustered shading); `tools/validator/herencia_validator/edges.py`; validator `W_PROP_EDGE`, `W_PAINTED_EDGE`; `tools/art/edge_check.py` (audit), `tools/art/edge_fix.py` (one-asset pilot, never in place, changed-pixel diff).
+
 ### Changed
 - Size table storey 80 -> 90 px (Matt, 2026-12-14): measured from the approved square, 82 to 101 px per storey. `art/scale/size-table.json`, `docs/ART_STANDARDS.md`, `docs/painted/scale-and-props.md`. The square's turquoise shop is the first ledgered building on the square (2 storeys, open shop doorway leading to the test interior); other square doors stay shut until ledgered. Portal café grey-box `vgb.section.cafe` (gate 1 plan) entered through the portal's middle arch, with a three-person crowd.
 

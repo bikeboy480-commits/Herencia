@@ -1,0 +1,321 @@
+{
+  "format": "herencia.edge_audit",
+  "note": "Known misses of the edge standard (D-063, T-41), tracked by the audit fix plan (project files art-consistency/edge-audit.md). Remove an entry when its fix lands; the validator warns W_EDGE_AUDIT_STALE when an entry already passes.",
+  "images": {
+    "village_greybox:assets/painted/props/baskets_80.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/bin_0_70.png": {
+      "miss": [
+        "speckle"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/bin_1_70.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/cafe_red.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/car_white.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/chair_fold_65.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/chair_red_70.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/crates_0_85.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/crates_1_80.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/crates_2_85.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/crates_3_85.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/flowers_0_85.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/flowers_1_85.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/food_cart.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/front_flowers.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/front_juice.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/front_pottery.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/front_sweets.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/fuente.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/globos.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/kiosk.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/lamp.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/laurel.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/news_green.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/paletas_lb.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/paletas_pink.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/paletas_y.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/planter.png": {
+      "miss": [
+        "ring"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_agave.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_geranium.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/pot_m_herbs.png": {
+      "miss": [
+        "ring",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_ivy.png": {
+      "miss": [
+        "ring",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_palm.png": {
+      "miss": [
+        "ring",
+        "soft",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_succulent.png": {
+      "miss": [
+        "ring",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_talavera_agave.png": {
+      "miss": [
+        "ring",
+        "speckle"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_talavera_fern.png": {
+      "miss": [
+        "ring",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_m_yellow_cactus.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/pot_s_geranium.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/pot_s_ivy.png": {
+      "miss": [
+        "ring",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/pot_s_pink.png": {
+      "miss": [
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/shine_0.png": {
+      "miss": [
+        "soft",
+        "speckle",
+        "thin_line"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/shine_2.png": {
+      "miss": [
+        "soft",
+        "speckle"
+      ],
+      "batch": "B2"
+    },
+    "village_greybox:assets/painted/props/side2_household.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/side2_textile.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/side2_veg.png": {
+      "miss": [
+        "ring",
+        "thin_line"
+      ],
+      "batch": "B1"
+    },
+    "village_greybox:assets/painted/props/tamales_0.png": {
+      "miss": [
+        "thin_line"
+      ],
+      "batch": "B2"
+    }
+  }
+}

@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import buildings as bld
-from . import density
+from . import density, edges
 from . import signs as sign_text
 from .model import Id, Local, pointer
 
@@ -24,6 +24,7 @@ MAX_LIGHTS = 8
 JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines may disagree
 SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
 SIZE_TABLE = Path(__file__).resolve().parents[3] / "art" / "scale" / "size-table.json"
+EDGE_AUDIT = Path(__file__).resolve().parents[3] / "art" / "edges" / "audit.json"
 PROP_REACH = 12         # a ground prop's base must be on, or this close to, the walk outline
 OFF_GROUND_ANCHORS = ("roof", "eave", "lawn", "bed")   # props that stand away from the walk outline by design
 NO_OWNER = {"none", "nobody", "n/a", "na", "unknown", "tbd", "-", "--"}
@@ -276,6 +277,7 @@ class PaintedChecker:
             if density.scaled(k):
                 v.err("E_PROP_DENSITY", ctx, p + "/image", "art is drawn in {kx}x{ky} blocks: it was scaled up "
                       "(mixels); generate or redraw it at 1x", kx=k[0], ky=k[1])
+            self._check_edges(img, ctx, p + "/image", pr["image"], kind=pr.get("kind") or pr["image"])
             if "kind" in pr:
                 want = table.get("kinds", {}).get(pr["kind"])
                 if want is None:
@@ -491,6 +493,8 @@ class PaintedChecker:
                       n=sum(alpha[1:255]))
             if not rp.endswith("/night_glow"):
                 self._check_density(img, ctx, rp)
+            if rp == p + "/image":
+                self._check_edges(img, ctx, rp, rel, painting=True)
             if palette is not None and not rp.endswith("/night_glow"):
                 colors = img.getcolors(maxcolors=w * h) or []
                 off = {c[:3] for _, c in colors if c[3] > 0} - palette
@@ -608,6 +612,30 @@ class PaintedChecker:
                 if s["section"] not in leads[dest]:
                     v.err("E_EXIT_RETURN", ctx, f"{p}/exits/{j}", "no exit of {id} leads back here; mark the exit "
                           "one_way if that is meant", id=Id(dest))
+
+    def edge_audit(self):
+        """Known misses from the T-41 audit (art/edges/audit.json): '<pack>:<image>' -> problem kinds. They are
+        tracked in the audit's fix plan instead of warning on every run, until their batch is fixed."""
+        if getattr(self, "_edge_audit", None) is None:
+            try:
+                self._edge_audit = json.loads(EDGE_AUDIT.read_text(encoding="utf-8")).get("images", {})
+            except (OSError, ValueError):
+                self._edge_audit = {}
+        return self._edge_audit
+
+    def _check_edges(self, img, ctx, ptr, rel, painting=False, kind=None):
+        """D-063: edges and shading against the square (docs/ART_STANDARDS.md section 9)."""
+        code = "W_PAINTED_EDGE" if painting else "W_PROP_EDGE"
+        found = edges.problems(edges.measure(img), painting=painting, kind=kind)
+        known = self.edge_audit().get(f"{ctx.pack.id}:{rel}")
+        if known is not None:
+            entry = known.get("miss", []) if isinstance(known, dict) else known
+            if not found:
+                self.v.warn("W_EDGE_AUDIT_STALE", ctx, ptr, "image now meets the edge standard; remove it from "
+                            "art/edges/audit.json")
+            found = [(k, m) for k, m in found if k not in entry]
+        for _, msg in found:
+            self.v.warn(code, ctx, ptr, "{msg} (edge standard, ART_STANDARDS section 9)", msg=msg)
 
     def _check_density(self, img, ctx, rp):
         """T-38: a painting with a part made of 2x2 (or larger) blocks has a scaled asset in it (mixels)."""
