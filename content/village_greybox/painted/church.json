@@ -1,0 +1,287 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.church_01",
+   "section": "vgb.section.church",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    688,
+    736
+   ],
+   "image": "assets/painted/church/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/church/piece_candle_stand.png",
+     "base_y": 262
+    },
+    {
+     "image": "assets/painted/church/piers_350.png",
+     "base_y": 350
+    },
+    {
+     "image": "assets/painted/church/piece_pulpit.png",
+     "base_y": 416
+    },
+    {
+     "image": "assets/painted/church/walls_528.png",
+     "base_y": 528
+    },
+    {
+     "image": "assets/painted/church/piece_wardrobe.png",
+     "base_y": 543
+    },
+    {
+     "image": "assets/painted/church/piece_vestment_rack.png",
+     "base_y": 600
+    },
+    {
+     "image": "assets/painted/church/piece_font.png",
+     "base_y": 654
+    },
+    {
+     "image": "assets/painted/church/walls_713.png",
+     "base_y": 713
+    },
+    {
+     "image": "assets/painted/church/walls_736.png",
+     "base_y": 736
+    }
+   ],
+   "ground": [
+    [
+     [
+      34,
+      244
+     ],
+     [
+      200,
+      244
+     ],
+     [
+      200,
+      304
+     ],
+     [
+      488,
+      304
+     ],
+     [
+      488,
+      244
+     ],
+     [
+      654,
+      244
+     ],
+     [
+      654,
+      338
+     ],
+     [
+      34,
+      338
+     ]
+    ],
+    [
+     [
+      84,
+      338
+     ],
+     [
+      604,
+      338
+     ],
+     [
+      604,
+      708
+     ],
+     [
+      84,
+      708
+     ]
+    ],
+    [
+     [
+      300,
+      708
+     ],
+     [
+      376,
+      708
+     ],
+     [
+      376,
+      735
+     ],
+     [
+      300,
+      735
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 200,
+     "y": 226,
+     "w": 288,
+     "h": 80
+    },
+    {
+     "x": 204,
+     "y": 345,
+     "w": 104,
+     "h": 320
+    },
+    {
+     "x": 380,
+     "y": 345,
+     "w": 104,
+     "h": 320
+    },
+    {
+     "x": 142,
+     "y": 332,
+     "w": 24,
+     "h": 20
+    },
+    {
+     "x": 522,
+     "y": 332,
+     "w": 24,
+     "h": 20
+    },
+    {
+     "x": 144,
+     "y": 338,
+     "w": 20,
+     "h": 182
+    },
+    {
+     "x": 524,
+     "y": 338,
+     "w": 20,
+     "h": 182
+    },
+    {
+     "x": 80,
+     "y": 518,
+     "w": 70,
+     "h": 12
+    },
+    {
+     "x": 138,
+     "y": 528,
+     "w": 12,
+     "h": 52
+    },
+    {
+     "x": 138,
+     "y": 650,
+     "w": 12,
+     "h": 60
+    },
+    {
+     "x": 538,
+     "y": 518,
+     "w": 70,
+     "h": 12
+    },
+    {
+     "x": 538,
+     "y": 528,
+     "w": 12,
+     "h": 182
+    },
+    {
+     "x": 543,
+     "y": 244,
+     "w": 26,
+     "h": 12
+    },
+    {
+     "x": 550,
+     "y": 658,
+     "w": 56,
+     "h": 20
+    },
+    {
+     "x": 496,
+     "y": 404,
+     "w": 38,
+     "h": 13
+    },
+    {
+     "x": 557,
+     "y": 531,
+     "w": 43,
+     "h": 13
+    },
+    {
+     "x": 571,
+     "y": 588,
+     "w": 30,
+     "h": 13
+    },
+    {
+     "x": 91,
+     "y": 642,
+     "w": 38,
+     "h": 13
+    },
+    {
+     "x": 92,
+     "y": 250,
+     "w": 48,
+     "h": 13
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_square",
+     "at": [
+      338,
+      700
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "rect": {
+      "x": 300,
+      "y": 726,
+      "w": 76,
+      "h": 10
+     },
+     "to": "vgb.screen.square_02",
+     "spawn": "from_church"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "north_wall",
+     "wall": {
+      "x": 30,
+      "y": 0,
+      "w": 630,
+      "h": 240
+     },
+     "storeys": 3,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox"
+   ]
+  }
+ ]
+}
