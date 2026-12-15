@@ -10,7 +10,6 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 - Edge and shading standard (D-063, T-41, proposal): `docs/ART_STANDARDS.md` section 9 (anchor: the square; broken outline, hard edges, clustered shading); `tools/validator/herencia_validator/edges.py`; validator `W_PROP_EDGE`, `W_PAINTED_EDGE`; `tools/art/edge_check.py` (audit), `tools/art/edge_fix.py` (one-asset pilot, never in place, changed-pixel diff).
 
 ### Changed
-- Edge audit: the grocery interior painting (merged in PR 84 before the edge standard) is listed as a known miss (soft, shades; batch B3), so shipped content is warning-free again.
 - Size table storey 80 -> 90 px (Matt, 2026-12-14): measured from the approved square, 82 to 101 px per storey. `art/scale/size-table.json`, `docs/ART_STANDARDS.md`, `docs/painted/scale-and-props.md`. The square's turquoise shop is the first ledgered building on the square (2 storeys, open shop doorway leading to the test interior); other square doors stay shut until ledgered. Portal café grey-box `vgb.section.cafe` (gate 1 plan) entered through the portal's middle arch, with a three-person crowd.
 
 ### Added
