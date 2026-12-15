@@ -518,6 +518,51 @@
        ]
       ]
      }
+    },
+    {
+     "id": "golden_kid",
+     "sprite": "vgb.spr.golden_kid",
+     "speed": 24,
+     "start": [
+      900,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
     }
    ]
   }

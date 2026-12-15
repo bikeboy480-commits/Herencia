@@ -511,6 +511,57 @@
      "loop": true
     }
    }
+  },
+  {
+   "id": "vgb.spr.golden_kid",
+   "class": "creature",
+   "image": "assets/sprites/creatures/golden_kid.png",
+   "frame_size": [
+    48,
+    48
+   ],
+   "anchor": [
+    24,
+    45
+   ],
+   "footprint": {
+    "x": -7,
+    "y": -4,
+    "w": 14,
+    "h": 4
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 130,
+     "advance_px": 5,
+     "loop": true
+    }
+   }
   }
  ]
 }
