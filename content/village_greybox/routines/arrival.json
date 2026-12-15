@@ -201,6 +201,24 @@
       1240,
       724
      ]
+    ],
+    "farm_yard": [
+     [
+      90,
+      182
+     ],
+     [
+      130,
+      184
+     ],
+     [
+      170,
+      182
+     ],
+     [
+      200,
+      184
+     ]
     ]
    },
    "people": [
@@ -515,6 +533,96 @@
        [
         "wait",
         3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "golden_kid",
+     "sprite": "vgb.spr.golden_kid",
+     "speed": 24,
+     "start": [
+      900,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "burro",
+     "sprite": "vgb.spr.burro",
+     "speed": 12,
+     "start": [
+      130,
+      184
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        8
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "go",
+        "farm_yard"
+       ],
+       [
+        "wait",
+        10
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        "farm_yard"
        ]
       ]
      }
