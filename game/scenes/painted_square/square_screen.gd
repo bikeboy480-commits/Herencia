@@ -100,6 +100,8 @@ func _ready() -> void:
 	registry = ContentRegistry.new()
 	registry.load_roots(ContentRegistry.default_roots())
 	var trip := PaintedTravel.take()
+	if trip.is_empty():
+		trip = start_trip()
 	if not trip.is_empty():
 		section_id = str(trip["section"])
 	screens = registry.section_screens(section_id)
@@ -220,6 +222,15 @@ func _first_look_cue(cue_id: String) -> void:
 
 
 ## The arrival spawn (screen and spawn id of the trip), or the first spawn of the section.
+## Where a fresh run starts when no trip is pending: herencia/painted/start in project.godot,
+## "section|screen|spawn" (the village app starts at the arrival bus stop). Empty = this section's first spawn.
+static func start_trip() -> Dictionary:
+	var parts := str(ProjectSettings.get_setting("herencia/painted/start", "")).split("|")
+	if parts.size() != 3:
+		return {}
+	return {"section": parts[0], "screen": parts[1], "spawn": parts[2]}
+
+
 func _arrive_at(trip: Dictionary) -> void:
 	for sc in screens:
 		if not trip.is_empty() and str(sc["id"]) != str(trip["screen"]):

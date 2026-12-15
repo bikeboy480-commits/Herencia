@@ -1224,11 +1224,14 @@ func end_conversation() -> void:
 		run_triggers.call_deferred(false)
 
 
-## Creature sprites that no loaded character uses, sorted by ID (spoiler-safe: IDs only).
+## Creature sprites that no loaded character or crowd uses, sorted by ID (spoiler-safe: IDs only).
 func review_sprite_ids() -> PackedStringArray:
 	var used := {}
 	for cdef in registry.characters.values():
 		used[str(cdef.get("sprite", ""))] = true
+	for crowd in registry.crowds.values():
+		for p in (crowd as Dictionary).get("people", []):
+			used[str(p.get("sprite", ""))] = true
 	var ids: Array = []
 	for sid in registry.sprite_ids():
 		if registry.sprite_class(sid) == "creature" and not used.has(sid):
