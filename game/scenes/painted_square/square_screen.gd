@@ -32,6 +32,17 @@ const READ_RANGE := 28.0
 ## Room each person takes on the ground (half width, half depth), so you walk round people.
 const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
+const LIGHT_SHADER := preload("res://scenes/painted_square/painted_light.gdshader")
+## The grade at day, mid dusk (and mid dawn) and night (D-068): how much painted sun light is
+## flattened, saturation, colour, gamma and lift. Night colour stays the old NIGHT tint.
+const GRADES := {
+	"day": {"flatten": 0.0, "sat": 1.0, "colour": Color(1, 1, 1), "gamma": 1.0, "lift": Color(0, 0, 0)},
+	"dusk": {"flatten": 0.3, "sat": 0.9, "colour": Color(0.90, 0.76, 0.70), "gamma": 1.05,
+		"lift": Color(0.012, 0.0, 0.024)},
+	"night": {"flatten": 0.4, "sat": 0.75, "colour": NIGHT, "gamma": 1.2, "lift": Color(0.006, 0.008, 0.02)},
+}
+## Painted screens are blurred down this many times (each halves) for the flattening.
+const SOFT_HALVINGS := 4
 ## How long a step that takes time can stretch or shrink, so people drift out of step.
 const VARY := Vector2(0.8, 1.25)
 ## How near the player must be to overhear a line said aloud.
@@ -81,6 +92,12 @@ var clock := 0.0
 var dark := 0.0
 var low_fps := 60
 var _tint: CanvasModulate
+## Dusk and night materials by screen id ("" for props and doors).
+var _light_mats: Dictionary = {}
+## True in a room (a screen tagged "interior"): rooms are lamp-lit, so the night grade stays off.
+var indoors := false
+## [screen id, sprite, base_y] for every painted cutout, so the night glow can be drawn on them too.
+var _cutout_sprites: Array = []
 var _glow: Sprite2D
 var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
@@ -111,7 +128,7 @@ func _ready() -> void:
 	add_child(_tint)
 	_backdrop()
 	for sc in screens:
-		_layer(sc, "image", 0, self)
+		_light(_layer(sc, "image", 0, self), sc)
 	_doors()
 	_signs()
 	actors = Node2D.new()
@@ -121,12 +138,14 @@ func _ready() -> void:
 	for sc in screens:
 		for c in sc.get("cutouts", []):
 			var piece := _sprite(registry.pack_texture(sc["_pack"], str(c["image"])), 0, actors)
+			_light(piece, sc)
+			_cutout_sprites.append([str(sc["id"]), piece, float(c["base_y"])])
 			var base := float(c["base_y"])
 			piece.position = _origin(sc) + Vector2(0, base)
 			piece.offset.y = -base
 	_props()
 	for sc in screens:
-		_layer(sc, "overhead", 20, self)
+		_light(_layer(sc, "overhead", 20, self), sc)
 	_read_exits()
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
@@ -142,6 +161,7 @@ func _ready() -> void:
 	clock = float(trip["clock"]) if trip.has("clock") else float(day.get("start_hour", 0.0)) * loop_s()
 	for d in crowd.get("people", []):
 		_add_walker(d)
+	indoors = is_interior(registry, section_id)
 	_night()
 	camera = PixelCamera2D.new()
 	camera.target = player
@@ -268,6 +288,7 @@ func _doors() -> void:
 					"exit": str(d.get("exit", "")), "sign": str(d.get("sign", ""))})
 				if str(d["state"]) == "open" and d.has("open_image"):
 					var s := _sprite(registry.pack_texture(sc["_pack"], str(d["open_image"])), 0, self)
+					_light(s, {})
 					s.position = rect.position
 					s.name = "door_open_" + str(b["id"])
 
@@ -426,6 +447,7 @@ func _props() -> void:
 		s.position = Vector2(pr["at"][0], pr["at"][1])
 		s.offset = Vector2(-floorf(cx), -(box.position.y + box.size.y))
 		s.name = "prop_" + str(pr["id"])
+		_light(s, {})
 		props.append(s)
 
 
@@ -435,6 +457,58 @@ func _layer(sc: Dictionary, key: String, z: int, parent: Node) -> Sprite2D:
 	var s := _sprite(registry.pack_texture(sc["_pack"], str(sc[key])), z, parent)
 	s.position = _origin(sc)
 	return s
+
+
+## Gives a painted sprite the dusk and night shader. Layers of a screen (painting, cutouts,
+## overhead: all screen sized, at the screen origin) share the screen's material, which flattens
+## painted light against the blurred painting; anything else (`sc` empty) is only graded.
+func _light(s: Sprite2D, sc: Dictionary) -> void:
+	if s == null:
+		return
+	var key := str(sc.get("id", ""))
+	if not _light_mats.has(key):
+		var m := ShaderMaterial.new()
+		m.shader = LIGHT_SHADER
+		if not sc.is_empty():
+			var tex := registry.pack_texture(sc["_pack"], str(sc["image"]))
+			if tex != null:
+				m.set_shader_parameter("soft", soft_copy(tex.get_image()))
+				m.set_shader_parameter("has_soft", true)
+				m.set_shader_parameter("soft_size", Vector2(tex.get_size()))
+		_light_mats[key] = m
+	s.material = _light_mats[key]
+
+
+## The painting blurred: alpha premultiplied, halved SOFT_HALVINGS times (each a 2x2 average),
+## drawn back up with linear filtering in the shader.
+static func soft_copy(img: Image) -> ImageTexture:
+	var im := img.duplicate() as Image
+	if im.is_compressed():
+		im.decompress()
+	im.convert(Image.FORMAT_RGBA8)
+	im.premultiply_alpha()
+	for i in SOFT_HALVINGS:
+		im.resize(maxi(1, im.get_width() / 2), maxi(1, im.get_height() / 2), Image.INTERPOLATE_BILINEAR)
+	return ImageTexture.create_from_image(im)
+
+
+## Whether `section` is a room (a screen tagged "interior": cafe, grocery, church, test store).
+static func is_interior(reg: ContentRegistry, section: String) -> bool:
+	for sc in reg.section_screens(section):
+		if "interior" in sc.get("tags", []):
+			return true
+	return false
+
+
+## The grade for darkness `d`: day to dusk over the first half, dusk to night over the second.
+static func grade_at(d: float) -> Dictionary:
+	var a: Dictionary = GRADES["day"] if d < 0.5 else GRADES["dusk"]
+	var b: Dictionary = GRADES["dusk"] if d < 0.5 else GRADES["night"]
+	var t := smoothstep(0.0, 1.0, d * 2.0 if d < 0.5 else d * 2.0 - 1.0)
+	var g := {}
+	for k in a:
+		g[k] = lerpf(a[k], b[k], t) if a[k] is float else (a[k] as Color).lerp(b[k], t)
+	return g
 
 
 func _sprite(tex: Texture2D, z: int, parent: Node) -> Sprite2D:
@@ -480,6 +554,17 @@ func _night() -> void:
 			continue
 		g.material = add
 		_glows.append(g)
+		# Windows on pieces people walk behind glow on the piece itself, clipped to its shape, so
+		# they draw in the piece's depth order (over someone behind the house, under someone in front).
+		for cs in _cutout_sprites:
+			if cs[0] != str(sc["id"]):
+				continue
+			var piece: Sprite2D = cs[1]
+			piece.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+			var on_piece := _sprite(g.texture, 0, piece)
+			on_piece.position = Vector2(0, -float(cs[2]))
+			on_piece.material = add
+			_glows.append(on_piece)
 	_glow = _glows[0] if not _glows.is_empty() else null
 	var tex := GradientTexture2D.new()
 	tex.width = 256
@@ -521,7 +606,15 @@ func _process(delta: float) -> void:
 func live(delta: float) -> void:
 	clock += delta
 	dark = darkness(clock)
-	_tint.color = Color.WHITE.lerp(NIGHT, smoothstep(0.0, 1.0, dark))
+	var gr := grade_at(0.0 if indoors else dark)
+	_tint.color = gr["colour"]
+	var rs := RenderingServer
+	rs.global_shader_parameter_set("light_flatten", gr["flatten"])
+	rs.global_shader_parameter_set("light_saturation", gr["sat"])
+	rs.global_shader_parameter_set("light_colour", _v3(gr["colour"]))
+	rs.global_shader_parameter_set("light_gamma", gr["gamma"])
+	rs.global_shader_parameter_set("light_lift", _v3(gr["lift"]))
+	rs.global_shader_parameter_set("light_tint", _v3(gr["colour"]))
 	var on := smoothstep(0.35, 0.8, dark)
 	var t := _tint.color
 	for g in _glows:
@@ -533,6 +626,10 @@ func live(delta: float) -> void:
 	for w in walkers:
 		_round(w, delta)
 		_tick_speech(w, delta)
+
+
+static func _v3(c: Color) -> Vector3:
+	return Vector3(c.r, c.g, c.b)
 
 
 func loop_s() -> float:
