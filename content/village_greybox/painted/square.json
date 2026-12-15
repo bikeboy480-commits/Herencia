@@ -694,6 +694,11 @@
      "id": "from_store",
      "at": [657, 252],
      "facing": "down"
+    },
+    {
+     "id": "from_church",
+     "at": [332, 252],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -707,6 +712,17 @@
      },
      "to": "vgb.screen.test_store_01",
      "spawn": "from_street"
+    },
+    {
+     "id": "to_church",
+     "rect": {
+      "x": 252,
+      "y": 236,
+      "w": 160,
+      "h": 6
+     },
+     "to": "vgb.screen.church_01",
+     "spawn": "from_square"
     }
    ],
    "buildings": [

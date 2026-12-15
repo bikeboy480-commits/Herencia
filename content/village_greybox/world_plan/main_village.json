@@ -290,6 +290,25 @@
      "size": [240, 320]
     }
    ]
+  },
+  {
+   "id": "vgb.section.church",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.square"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.church_01",
+     "origin": [0, 0],
+     "size": [688, 736]
+    }
+   ]
   }
  ],
  "joins": [
