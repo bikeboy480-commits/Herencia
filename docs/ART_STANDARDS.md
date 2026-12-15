@@ -45,11 +45,11 @@ Scripts: herencia-content `art-src/` alongside each area's screens (village squa
 
 | Kind | Where | Drawn as |
 |---|---|---|
-| Street cobble | Roads, the square, and across the bridge deck (Matt: the cobble continues over the bridge) | The cobble material above, laid from the square sample |
+| Street cobble | Roads and the square. The bridge deck keeps its own rounded stones recoloured to the grey cobble ramp, with a threshold line where it meets the street (Matt, 2026-12-14) | The cobble material above, laid from the square sample |
 | Cantera dressed stone | Sidewalks, kerbs, steps, parapets, church trim | The sidewalk material or cut cantera blocks |
 | Fieldstone | Bank and retaining walls | Rough stones in the grey stone ramp with dark mortar |
 
-Where two stone kinds meet, a kerb or threshold line separates them. Check: `python tools/art/stone_check.py image.png --box x0,y0,x1,y1:label` per stone surface; more than 15% of a stone box in the earth, wood or brick ramps is a miss (`art/materials/village-stone.json`). Measured: square cobble 0%, the first bridge draft's deck 67% and bank wall 64%.
+Where two stone kinds meet, a kerb or threshold line separates them. Check: `python tools/art/stone_check.py image.png --box x0,y0,x1,y1:label` per stone surface; more than 15% of a stone box in the earth, wood or brick ramps is a miss (`art/materials/village-stone.json`). Measured: square cobble 0%, the first bridge draft's deck 67% and bank wall 64%. Approved exceptions are listed in `exceptions` in that file with their box and Matt's approval (first: the river bank wall stays brown fieldstone, Matt 2026-12-15).
 
 **One section canvas.** A section's ground is composed as one canvas (village square: 2000x1088). Materials are laid across the whole canvas, buildings and walls are composed onto it, and screens are cut from it as crops (688x384, step 656x352). So every 32 px overlap is identical by construction. No screen is ever edited on its own after the cut; fixes go into the canvas and all screens are cut again.
 
