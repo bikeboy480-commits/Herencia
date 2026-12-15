@@ -267,6 +267,59 @@ func test_facing_rules() -> String:
 	return ""
 
 
+func test_look_rules() -> String:
+	var cases := [
+		[Vector2.ZERO, "up_left", "up_left"],
+		[Vector2(1, 1).normalized(), "down", "down_right"],
+		[Vector2(-1, -1).normalized(), "left", "up_left"],
+		[Vector2(-1, 1).normalized(), "right", "down_left"],
+		[Vector2(1, -1).normalized(), "up", "up_right"],
+		[Vector2.LEFT, "up_left", "left"],
+		# 30 degrees off left: still inside up_left's sector plus hysteresis.
+		[Vector2.LEFT.rotated(deg_to_rad(30)), "up_left", "up_left"],
+		[Vector2.LEFT.rotated(deg_to_rad(30)), "left", "left"],
+		# Analog stick mostly left, slight tilt: plain left from a fresh facing.
+		[Vector2(-0.95, -0.2), "down", "left"],
+	]
+	for c in cases:
+		var got := PlayerController.look_for(c[0], c[1])
+		if got != c[2]:
+			return "%s from %s -> %s, want %s" % [c[0], c[1], got, c[2]]
+	return ""
+
+
+func test_diagonal_rows_drawn_when_present() -> String:
+	var tex := ImageTexture.create_from_image(Image.create(144, 512, false, Image.FORMAT_RGBA8))
+	var rows8 := {"down": 0, "left": 1, "right": 2, "up": 3, "down_left": 4, "down_right": 5, "up_left": 6, "up_right": 7}
+	var d8 := SpriteDef.from_dict({"id": "t8", "animations": {
+		"idle": {"rows": rows8, "sequence": [0], "frame_ms": 1000, "loop": true},
+		"walk": {"rows": rows8, "sequence": [1, 0, 2, 0], "frame_ms": 133, "advance_px": 16, "loop": true}}}, tex)
+	var d4 := SpriteDef.placeholder()
+	var got8: Vector2i = d8.frame("walk", "up_right", 1, "up")["coords"]
+	if got8 != Vector2i(1, 7):
+		return "8-way sheet drew %s for up_right, want row 7" % got8
+	var got4: Vector2i = d4.frame("walk", "up_right", 1, "right")["coords"]
+	if got4 != Vector2i(1, 2):
+		return "4-way sheet drew %s for up_right, want the fallback row 2 (right)" % got4
+	var w := _world(FIELD)
+	await _ready_physics()
+	var p: PlayerController = w["p"]
+	p.position = Vector2(100, 100)
+	p.setup(d8, {})
+	_walk(p, Vector2(1, 1).normalized(), 6)
+	var row := p.sprite.frame_coords.y
+	var look := p.look
+	var facing := p.facing
+	p.facing = "left"
+	var reset := p.look
+	_free()
+	if look != "down_right" or row != 5:
+		return "walking down-right drew row %d look %s, want row 5 down_right" % [row, look]
+	if facing != "down" and facing != "right":
+		return "four-way facing %s should stay cardinal" % facing
+	return "" if reset == "left" else "setting facing should reset look, got %s" % reset
+
+
 func test_turn_in_place_keeps_neutral_column() -> String:
 	var w := _world(FIELD)
 	await _ready_physics()
