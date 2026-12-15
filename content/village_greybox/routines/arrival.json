@@ -428,6 +428,51 @@
        ]
       ]
      }
+    },
+    {
+     "id": "blue_buck",
+     "sprite": "vgb.spr.blue_buck",
+     "speed": 14,
+     "start": [
+      1240,
+      470
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        3
+       ]
+      ]
+     }
     }
    ]
   }
