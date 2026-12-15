@@ -1,0 +1,480 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.arrival",
+   "section": "vgb.section.arrival",
+   "clock": "vgb.clock.square",
+   "places": {
+    "pasture_west": [
+     [
+      736,
+      444
+     ],
+     [
+      736,
+      500
+     ],
+     [
+      736,
+      560
+     ],
+     [
+      736,
+      612
+     ],
+     [
+      790,
+      444
+     ],
+     [
+      790,
+      500
+     ],
+     [
+      790,
+      560
+     ],
+     [
+      790,
+      612
+     ],
+     [
+      850,
+      444
+     ],
+     [
+      850,
+      500
+     ],
+     [
+      850,
+      560
+     ],
+     [
+      850,
+      612
+     ],
+     [
+      910,
+      444
+     ],
+     [
+      910,
+      500
+     ],
+     [
+      910,
+      560
+     ],
+     [
+      910,
+      612
+     ],
+     [
+      970,
+      444
+     ],
+     [
+      970,
+      500
+     ],
+     [
+      970,
+      560
+     ],
+     [
+      970,
+      612
+     ]
+    ],
+    "pasture_east": [
+     [
+      1056,
+      444
+     ],
+     [
+      1056,
+      488
+     ],
+     [
+      1056,
+      520
+     ],
+     [
+      1120,
+      444
+     ],
+     [
+      1120,
+      488
+     ],
+     [
+      1120,
+      520
+     ],
+     [
+      1180,
+      444
+     ],
+     [
+      1180,
+      488
+     ],
+     [
+      1180,
+      520
+     ],
+     [
+      1240,
+      444
+     ],
+     [
+      1240,
+      488
+     ],
+     [
+      1240,
+      520
+     ],
+     [
+      1296,
+      444
+     ],
+     [
+      1296,
+      488
+     ],
+     [
+      1296,
+      520
+     ]
+    ],
+    "pasture_south": [
+     [
+      1060,
+      664
+     ],
+     [
+      1060,
+      700
+     ],
+     [
+      1060,
+      724
+     ],
+     [
+      1120,
+      664
+     ],
+     [
+      1120,
+      700
+     ],
+     [
+      1120,
+      724
+     ],
+     [
+      1180,
+      664
+     ],
+     [
+      1180,
+      700
+     ],
+     [
+      1180,
+      724
+     ],
+     [
+      1240,
+      664
+     ],
+     [
+      1240,
+      700
+     ],
+     [
+      1240,
+      724
+     ]
+    ]
+   },
+   "people": [
+    {
+     "id": "cabra_blanca",
+     "sprite": "vgb.spr.cabra_blanca",
+     "speed": 18,
+     "start": [
+      850,
+      500
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cabra_pinta",
+     "sprite": "vgb.spr.cabra_pinta",
+     "speed": 16,
+     "start": [
+      910,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cabrito",
+     "sprite": "vgb.spr.cabrito",
+     "speed": 26,
+     "start": [
+      930,
+      580
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "macho_cabrio",
+     "sprite": "vgb.spr.macho_cabrio",
+     "speed": 14,
+     "start": [
+      1180,
+      488
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cabra_blanca_2",
+     "sprite": "vgb.spr.cabra_blanca",
+     "speed": 18,
+     "start": [
+      1120,
+      700
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_south"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        "pasture_south"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "blue_buck",
+     "sprite": "vgb.spr.blue_buck",
+     "speed": 14,
+     "start": [
+      1240,
+      470
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        "pasture_east"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
