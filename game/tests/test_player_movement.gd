@@ -251,6 +251,14 @@ func test_facing_rules() -> String:
 		[Vector2(1, -1).normalized(), "right", "right"],
 		[Vector2(1, -1).normalized(), "down", "right"],
 		[Vector2(-0.3, 0.9), "up", "down"],
+		# Analog stick: mostly left with a slight tilt must turn, not glide sideways.
+		[Vector2(-0.95, -0.2), "up", "left"],
+		[Vector2(-0.95, 0.2), "down", "left"],
+		[Vector2(0.2, -0.95), "right", "up"],
+		[Vector2(0.9, 0.3), "up", "right"],
+		# Near the diagonal the current facing holds (no flicker).
+		[Vector2(-0.8, -0.6), "up", "up"],
+		[Vector2(-0.6, -0.8), "left", "left"],
 	]
 	for c in cases:
 		var got := PlayerController.facing_for(c[0], c[1])
