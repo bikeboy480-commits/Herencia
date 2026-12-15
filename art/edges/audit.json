@@ -26,6 +26,13 @@
    ],
    "batch": "B7"
   },
+  "village_greybox:assets/painted/arrival/screen_04.png": {
+   "miss": [
+    "soft",
+    "speckle"
+   ],
+   "batch": "B7"
+  },
   "village_greybox:assets/painted/church/ground.png": {
    "miss": [
     "shades",
