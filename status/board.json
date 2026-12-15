@@ -1,0 +1,184 @@
+{
+ "updated": "2026-12-15",
+ "note": "Edit this file to change the board. Cards with prs move to Done by themselves when every listed PR merges. Spoiler-safe: IDs and places only.",
+ "columns": [
+  {
+   "key": "you",
+   "title": "Your move",
+   "sub": "approve, decide, merge, relay",
+   "cards": [
+    {
+     "tag": "Café",
+     "title": "3 quick café calls",
+     "need": "Chat can't paint the café until you answer A, B and C.",
+     "pick": "A: keep the small menu card on the bar. B: fountain in stone, checker floor counts as cantera. C: yes, add table 25 px and chair 14x27 from the square's terrace set.",
+     "links": [
+      [
+       "Answer in thread",
+       "https://claude.ai/code/project/chan_013v1iB6wcssWA8V4Km9oMGP?thread=cmsg_013v1iB6wcssWA8V4Km9oMGPEpgsYPsJHLY8gN9BVT3qKb"
+      ]
+     ]
+    },
+    {
+     "tag": "Engine",
+     "title": "Merge edge and stone rules",
+     "need": "You approved the rules. Ready to merge.",
+     "pick": "Merge.",
+     "prs": [
+      [
+       "engine",
+       87
+      ]
+     ]
+    },
+    {
+     "tag": "Square",
+     "title": "Keep the new cobble and sidewalk",
+     "need": "You called the pilot a huge improvement. Merging keeps Chat's tiles in the game files.",
+     "pick": "Merge, then I plan the rest of the square for your OK.",
+     "prs": [
+      [
+       "content",
+       73
+      ]
+     ],
+     "links": [
+      [
+       "Thread",
+       "https://claude.ai/code/project/chan_013v1iB6wcssWA8V4Km9oMGP?thread=cmsg_013v1iB6wcssWA8V4Km9oMGPRNWxa7wg6sRioBEpF3y143"
+      ]
+     ]
+    },
+    {
+     "tag": "Engine",
+     "title": "Go on edge fix batches",
+     "need": "Art that misses the edge rule gets a scripted fix, then you review it at 3x beside the square.",
+     "pick": "Go on batch B1 (library props) first, judge it, then the rest.",
+     "links": [
+      [
+       "Thread",
+       "https://claude.ai/code/project/chan_013v1iB6wcssWA8V4Km9oMGP?thread=cmsg_013v1iB6wcssWA8V4Km9oMGPRNWxa7wg6sRioBEpF3y143"
+      ]
+     ]
+    },
+    {
+     "tag": "Church",
+     "title": "Go on take 2 edge fix",
+     "need": "Take 2 has a dark outline all round and soft edges. Fix tried on take 2 only, reviewed at 3x.",
+     "pick": "Yes, try it.",
+     "links": [
+      [
+       "Thread",
+       "https://claude.ai/code/project/chan_013v1iB6wcssWA8V4Km9oMGP?thread=cmsg_013v1iB6wcssWA8V4Km9oMGPJhzShjhW6cfZ2jHLziV2RP"
+      ]
+     ]
+    },
+    {
+     "tag": "Main street",
+     "title": "Recolour the bank wall grey",
+     "need": "The brown river bank wall fails the stone rule. Same grey recolour you liked on the bridge deck.",
+     "pick": "Yes.",
+     "links": [
+      [
+       "Answer in thread",
+       "https://claude.ai/code/project/chan_013v1iB6wcssWA8V4Km9oMGP?thread=cmsg_013v1iB6wcssWA8V4Km9oMGPQoog8EsNKDdD4Sq24Wt9w8"
+      ]
+     ]
+    },
+    {
+     "tag": "Church",
+     "title": "Merge church plan data",
+     "need": "Two-screen church plan with measured joins. Passed all checks.",
+     "pick": "Merge when the church thread is unblocked.",
+     "prs": [
+      [
+       "content",
+       72
+      ]
+     ]
+    }
+   ],
+   "parked": [
+    "Phone test of the old village grey-box (M-14), likely superseded by the painted square",
+    "A07 creature placement, content PR 47 (M-13)",
+    "Art calibration round 3 (M-10)"
+   ]
+  },
+  {
+   "key": "claude",
+   "title": "Claude next",
+   "sub": "after your go",
+   "cards": [
+    {
+     "tag": "Square",
+     "title": "Plan the new stone for the whole square",
+     "need": "Lay cobble and sidewalk on the ground layer, objects stay on top. Plan comes to you first."
+    },
+    {
+     "tag": "Grocery",
+     "title": "Fix Chat's grocery props",
+     "need": "17 props held until the edge fix batch B3 gets your go."
+    },
+    {
+     "tag": "Café",
+     "title": "Check the café painting",
+     "need": "Scale, palette, edges and in-game screenshots as soon as Chat delivers."
+    },
+    {
+     "tag": "Engine",
+     "title": "Catch up the status file",
+     "need": "PROJECT_STATUS.md was last updated Dec 13."
+    }
+   ]
+  },
+  {
+   "key": "chat",
+   "title": "Waiting on ChatGPT",
+   "sub": "relay if not sent",
+   "cards": [
+    {
+     "tag": "Café",
+     "title": "Paint the café interior",
+     "need": "Starts after your A, B, C answers."
+    },
+    {
+     "tag": "Church",
+     "title": "Church interior and open door",
+     "need": "Interior cutaway plus the open main door. Brief has the new edge rule."
+    },
+    {
+     "tag": "Square",
+     "title": "Cobble variants",
+     "need": "Moss, leaves and dirt, and a big worn stone (grey, not tan). Brief updated."
+    }
+   ]
+  },
+  {
+   "key": "done",
+   "title": "Done lately",
+   "sub": "last 7 days",
+   "cards": [
+    {
+     "tag": "Engine",
+     "title": "Edge, shading and stone rules approved",
+     "date": "2026-12-14"
+    },
+    {
+     "tag": "Square",
+     "title": "Cobble and sidewalk pilot on one screen",
+     "date": "2026-12-14"
+    },
+    {
+     "tag": "Bridge",
+     "title": "Bridge deck recoloured grey",
+     "date": "2026-12-14"
+    },
+    {
+     "tag": "Café",
+     "title": "Café and grocery layouts approved",
+     "date": "2026-12-14"
+    }
+   ]
+  }
+ ]
+}
