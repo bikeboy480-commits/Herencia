@@ -1,0 +1,141 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.grocery_01",
+   "section": "vgb.section.grocery",
+   "origin": [0, 0],
+   "size": [240, 320],
+   "image": "assets/painted/grocery/ground.png",
+   "overhead": "assets/painted/grocery/overhead.png",
+   "lights": [
+    {
+     "at": [120, 136],
+     "radius": 170,
+     "strength": 1.2
+    }
+   ],
+   "ground": [
+    [
+     [17, 102],
+     [127, 102],
+     [127, 134],
+     [223, 134],
+     [223, 302],
+     [17, 302]
+    ],
+    [
+     [89, 300],
+     [139, 300],
+     [139, 319],
+     [89, 319]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 88,
+     "y": 100,
+     "w": 30,
+     "h": 14
+    },
+    {
+     "x": 166,
+     "y": 142,
+     "w": 20,
+     "h": 138
+    },
+    {
+     "x": 186,
+     "y": 134,
+     "w": 38,
+     "h": 8
+    },
+    {
+     "x": 186,
+     "y": 276,
+     "w": 38,
+     "h": 8
+    },
+    {
+     "x": 144,
+     "y": 160,
+     "w": 16,
+     "h": 66
+    },
+    {
+     "x": 24,
+     "y": 262,
+     "w": 40,
+     "h": 22
+    },
+    {
+     "x": 180,
+     "y": 284,
+     "w": 36,
+     "h": 10
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [114, 288],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 88,
+      "y": 310,
+      "w": 52,
+      "h": 10
+     },
+     "to": "vgb.screen.square_01",
+     "spawn": "start",
+     "one_way": true
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_left",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 112,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [
+      {
+       "x": 52,
+       "y": 42,
+       "w": 30,
+       "h": 56
+      }
+     ],
+     "windows": [],
+     "roof_kind": "flat"
+    },
+    {
+     "id": "back_right",
+     "wall": {
+      "x": 128,
+      "y": 40,
+      "w": 96,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox"
+   ]
+  }
+ ]
+}

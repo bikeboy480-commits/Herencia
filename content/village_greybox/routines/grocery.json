@@ -1,0 +1,68 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.grocery",
+   "section": "vgb.section.grocery",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "tendero",
+     "sprite": "vgb.spr.hombre_3",
+     "speed": 0,
+     "start": [205, 200],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "clienta",
+     "sprite": "vgb.spr.mujer_2",
+     "speed": 0,
+     "start": [140, 250],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vecino",
+     "sprite": "vgb.spr.abuela_1",
+     "speed": 0,
+     "start": [198, 300],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

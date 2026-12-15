@@ -70,15 +70,49 @@ is `closed_sign` with a test "Privado" card. Built by `tools/greybox/build_test_
 Screenshots: `xvfb-run godot --path game --rendering-driver opengl3 --script
 res://../tools/godot/capture_doors.gd -- <out_dir>`.
 
+## Variety rules for interiors (Matt, 2026-12-14)
+
+Matt found the first three rooms too alike (one box, back wall, counter across). Every interior
+plan now changes at least three of these from the rooms before it, and the plan says which:
+
+1. **Footprint:** box, deep and narrow, wide and shallow, L, stepped back wall, two rooms.
+2. **Entry:** front centre, front side, corner, through another room or a patio.
+3. **Where the exchange happens:** counter across, counter along the side, island, window
+   hatch, table service, standing at a stall inside.
+4. **Depth layers:** a nearer and a farther wall face, a step or platform, a doorway glimpse of
+   another space (patio, kitchen, home), an open-air part.
+5. **Overhead:** hanging goods, beams, a fan, a bulb, papel picado, plants; something you walk under.
+6. **Floor and walls:** a material and colour scheme no neighbour interior uses.
+7. **Life:** one thing that says who lives or works here (a bench for a neighbour, a radio, a
+   family doorway, a pet bed, a calendar), never only stock.
+
+Interiors may be bigger inside than outside (Matt, 2026-12-14).
+
 ## Café grey-box (gate 1 plan)
 
 `vgb.section.cafe` (sandbox): the portal café, 352x272, entered through the middle arch of the east
 portal on the square (screen 6, exit `to_cafe`). Bar with espresso machine and pastry case as a
 cutout so the barista stands behind it, blank menu board for Curriculum's wording, staff door
-`closed_sign` ("Solo personal", test text), restroom door shut, five tables, a window bench, and a
+`closed_sign` ("Solo personal", test text), v2 open-air patio with a fountain at the back right, five tables, a window bench, and a
 crowd of three (`routines/cafe.json`). Built by `tools/greybox/build_cafe_interior.py`; screenshots
 by `tools/godot/capture_cafe.gd`. The portal itself is not in the building ledger: its arcade face is
 65 px tall, lower than a storey, so it needs an arcade rule before its arch can carry a door state.
+
+## Grocery grey-box (gate 1 plan)
+
+`vgb.section.grocery` (sandbox): the tienda de abarrotes behind the blue shop `ms.c_e1` of the
+main street row (content PR 68 plan v3), v2 240x320: a deep, narrow tiendita in the front room of
+a family house. Stepped back wall (curtained doorway to the family patio far back, stock shelves on
+the nearer face), counter running front to back with the shopkeeper behind it, goods and chiles
+hanging on strings overhead, cement floor with a red border, ice-cream chest, bench by the door. The main street is not in
+the game yet, so its way out is a `one_way` exit to the square for now. Built by
+`tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
+
+Gate 2 (2026-12-14): the finished painting (ground and overhead, made by ChatGPT from the gate 2
+brief, engine PR 85, `docs/painted/grocery/INTEGRATION.md`) replaces the grey-box at the same
+paths, same layout, so solids and ground are unchanged. The grey-box script now refuses to
+overwrite it without `--force`. One warm light under the bare bulb (`lights`) so the shop stays lit
+at night.
 
 ## Not yet
 

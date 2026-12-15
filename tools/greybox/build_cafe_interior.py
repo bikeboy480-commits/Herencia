@@ -1,5 +1,9 @@
 """Grey-box plan of the portal café interior (gate 1, D-061; doors D-062). Zero generations.
 
+v2 (Matt 2026-12-14, rooms too repetitive): the back right of the room opens through a pilaster
+onto a small open-air patio with a low garden wall, bougainvillea, a tiled fountain and two tables,
+so the café is an L of indoor room and bright patio instead of one box.
+
 The café sits behind the east portal of the square. You enter through the portal's middle arch and
 arrive at the front of the room facing north. Cutaway 3/4 view at 26 px/m like the street: the back
 wall stands up as a one-storey face (90 px), side and front walls show only their tops, the front
@@ -8,9 +12,9 @@ wall has the doorway gap.
 Room: 352x272 screen (floor about 12.5 x 6.5 m). Pieces, all plain shapes for the plan:
 - bar counter with the espresso machine and a glass pastry case, barista behind it (talkable later);
 - menu board on the back wall (blank: Curriculum writes the wording, D-058 sign later);
-- kitchen door behind the bar (staff only, closed with a true sign), restroom door (shut);
-- five small tables with chairs, a window bench along the east wall top, plants, a ceiling fan
-  (overhead layer when painted).
+- kitchen door behind the bar (staff only, closed with a true sign);
+- five small tables with chairs (two in the patio), a window bench along the east wall top,
+  plants, a ceiling fan (overhead layer when painted).
 
 Writes content/village_greybox/assets/painted/cafe/ground.png and front_bar.png (cutout). Run from the repo root:
 
@@ -29,11 +33,13 @@ SIDE = 16
 FRONT = 256
 GAP = (152, 200)                     # doorway to the portal arch
 KITCHEN_DOOR = (40, 42, 30, 56)      # behind the bar, staff only
-RESTROOM_DOOR = (300, 42, 30, 56)
 MENU = (96, 20, 88, 40)              # blank menu board on the back wall
 BAR = (40, 132, 152, 31)             # bar counter: top 132-141, front face down to the floor at 162
 CASE = (128, 132, 64, 31)            # glass pastry case, part of the bar's run
-TABLES = [(232, 140), (300, 140), (232, 200), (300, 200), (100, 204)]   # table centres
+TABLES = [(226, 84), (312, 84), (240, 160), (306, 196), (100, 204)]    # table centres; first two in the patio
+PATIO = (204, 336)                   # x range of the open-air patio at the back right
+PATIO_WALL = 40                      # its low garden wall face runs from y 8 to here
+FOUNTAIN = (268, 68)
 
 INK, INK2, CAP, CAP_LIGHT = "#1b1725", "#3d3445", "#6e5f63", "#8c7a72"
 WALL, WALL_LIGHT, BASE = "#e5dccb", "#f7f1e3", "#b8322e"
@@ -42,6 +48,7 @@ WOOD_D, WOOD, WOOD_L = "#3f2a22", "#5f3f2d", "#83593b"
 GLASS, GLASS_L = "#9cc6cf", "#f7f1e3"
 CHALK, CHALK_EDGE = "#2b2433", "#83593b"
 PLANT_D, PLANT = "#234a2a", "#4f8644"
+TILE_FLOOR, TERRA, TERRA_L = "#86392b", "#cc6a45", "#e48e62"
 METAL = "#7a7a80"
 CUP = ["#f7f1e3", "#e0a92f", "#c45a24", "#e8669a"]
 
@@ -76,15 +83,34 @@ def back_wall(d: ImageDraw.ImageDraw) -> None:
     d.rectangle([x + 3, y + 3, x + w - 4, y + h - 4], fill=CHALK)
     d.rectangle([x, y, x + w - 1, y + h - 1], outline=INK2)
     d.line([x + 3, y + h - 5, x + w - 4, y + h - 5], fill=WOOD_L)          # chalk ledge
-    # shelf of cups above the machine, framed pictures on the right
-    d.rectangle([200, 30, 284, 33], fill=WOOD)
-    for k, cx in enumerate(range(204, 280, 7)):
-        d.rectangle([cx, 25, cx + 4, 29], fill=CUP[k % len(CUP)])
-    for px in (212, 252):
-        d.rectangle([px, 48, px + 24, 72], fill=WOOD_D)
-        d.rectangle([px + 3, 51, px + 21, 69], fill="#2a9c98" if px == 212 else "#e0a92f")
+    # shelf of cups beside the menu
+    d.rectangle([110, 66, 180, 69], fill=WOOD)
+    for k, cx in enumerate(range(114, 176, 7)):
+        d.rectangle([cx, 61, cx + 4, 65], fill=CUP[k % len(CUP)])
     door(d, KITCHEN_DOOR)
-    door(d, RESTROOM_DOOR)
+    patio(d)
+
+
+def patio(d: ImageDraw.ImageDraw) -> None:
+    """Open-air patio behind the back right: low garden wall, bougainvillea, tiled floor, fountain."""
+    x0, x1 = PATIO
+    d.rectangle([x0, 0, x1 - 1, WALL_BASE - 1], fill=TILE_FLOOR)
+    for ty, y in enumerate(range(PATIO_WALL + 1, WALL_BASE, 13)):
+        for tx, x in enumerate(range(x0 + 1, x1, 13)):
+            d.rectangle([x, y, x + 11, y + 11], fill=TERRA if (tx + ty) % 2 else TERRA_L)
+    d.rectangle([x0, 0, x1 - 1, 7], fill=CAP)
+    d.rectangle([x0, 8, x1 - 1, PATIO_WALL - 1], fill="#e48e62")                # garden wall
+    d.line([x0, PATIO_WALL - 1, x1 - 1, PATIO_WALL - 1], fill=INK2)
+    for bx in range(x0 + 6, x1 - 8, 17):                                       # bougainvillea over it
+        d.ellipse([bx, 2, bx + 16, 18], fill="#c4336f", outline="#8a1f4f")
+        d.ellipse([bx + 5, 12, bx + 13, 26], fill=PLANT, outline=PLANT_D)
+    fx, fy = FOUNTAIN
+    d.ellipse([fx - 16, fy - 10, fx + 16, fy + 12], fill="#2a9c98", outline=INK2)
+    d.ellipse([fx - 11, fy - 6, fx + 11, fy + 7], fill="#9cc6cf")
+    d.rectangle([fx - 2, fy - 14, fx + 2, fy], fill="#f7f1e3")
+    # pilaster between the room and the patio
+    d.rectangle([x0 - 6, WALL_TOP, x0 + 1, WALL_BASE + 4], fill=CAP)
+    d.line([x0 - 6, WALL_TOP, x0 - 6, WALL_BASE + 4], fill=INK2)
 
 
 def side_and_front(d: ImageDraw.ImageDraw) -> None:
@@ -131,7 +157,7 @@ def tables(d: ImageDraw.ImageDraw) -> None:
 
 
 def plants(d: ImageDraw.ImageDraw) -> None:
-    for px, py in ((SIDE + 4, 236), (W - SIDE - 22, 100)):
+    for px, py in ((SIDE + 4, 236), (PATIO[0] + 6, 50), (W - SIDE - 22, 50)):
         d.rectangle([px + 2, py + 6, px + 12, py + 16], fill="#ad4e36")
         d.ellipse([px - 2, py - 8, px + 16, py + 8], fill=PLANT, outline=PLANT_D)
 
