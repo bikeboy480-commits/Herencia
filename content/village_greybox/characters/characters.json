@@ -103,6 +103,14 @@
    "id": "vgb.chr.tlacuache",
    "name": "vgb.str.chr_tlacuache",
    "sprite": "vgb.spr.tlacuache"
+  },
+  {
+   "id": "vgb.chr.test_barista",
+   "name": "vgb.str.chr_test_barista",
+   "sprite": "vgb.spr.mujer_1",
+   "tags": [
+    "test_only"
+   ]
   }
  ]
 }

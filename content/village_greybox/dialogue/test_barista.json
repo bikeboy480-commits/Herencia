@@ -1,0 +1,108 @@
+{
+ "kind": "dialogue",
+ "schema_version": "0.1",
+ "dialogues": [
+  {
+   "id": "vgb.dlg.test_barista",
+   "start": "hola",
+   "participants": [
+    "vgb.chr.test_barista"
+   ],
+   "tags": [
+    "test_only"
+   ],
+   "nodes": [
+    {
+     "id": "hola",
+     "type": "line",
+     "speaker": "vgb.chr.test_barista",
+     "text": "vgb.str.test_barista_hola",
+     "next": "pedido"
+    },
+    {
+     "id": "pedido",
+     "type": "input",
+     "speaker": "vgb.chr.test_barista",
+     "accept": [
+      {
+       "intent": "pdp.int.request_item",
+       "next": "sirve"
+      },
+      {
+       "intent": "pdp.int.greet",
+       "next": "otra"
+      },
+      {
+       "intent": "pdp.int.thanks",
+       "next": "adios"
+      },
+      {
+       "intent": "pdp.int.refuse",
+       "next": "adios"
+      },
+      {
+       "intent": "pdp.int.repeat",
+       "next": "hola"
+      }
+     ],
+     "on_unclear": "mande",
+     "on_unmatched": "mande",
+     "hints": [
+      {
+       "id": "h1",
+       "text": "vgb.str.test_barista_hint_1",
+       "tier": 1
+      }
+     ],
+     "menu": "elegir"
+    },
+    {
+     "id": "otra",
+     "type": "line",
+     "speaker": "vgb.chr.test_barista",
+     "text": "vgb.str.test_barista_otra",
+     "next": "pedido"
+    },
+    {
+     "id": "mande",
+     "type": "line",
+     "speaker": "vgb.chr.test_barista",
+     "text": "vgb.str.test_barista_mande",
+     "next": "pedido"
+    },
+    {
+     "id": "elegir",
+     "type": "choice",
+     "options": [
+      {
+       "text": "vgb.str.test_barista_op_pan",
+       "next": "sirve"
+      },
+      {
+       "text": "vgb.str.test_barista_op_no",
+       "next": "adios"
+      }
+     ]
+    },
+    {
+     "id": "sirve",
+     "type": "line",
+     "speaker": "vgb.chr.test_barista",
+     "text": "vgb.str.test_barista_sirve",
+     "next": "fin"
+    },
+    {
+     "id": "adios",
+     "type": "line",
+     "speaker": "vgb.chr.test_barista",
+     "text": "vgb.str.test_barista_adios",
+     "next": "fin"
+    },
+    {
+     "id": "fin",
+     "type": "end"
+    }
+   ]
+  }
+ ]
+}
