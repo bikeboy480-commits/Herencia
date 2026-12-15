@@ -18,6 +18,11 @@ config/quit_on_go_back=false
 config/features=PackedStringArray("4.7")
 config/icon="res://assets/icon/icon.png"
 
+[herencia]
+
+painted/start=""
+painted/start.village="vgb.section.arrival|vgb.screen.arrival_02|bus_stop"
+
 [display]
 
 window/size/viewport_width=640

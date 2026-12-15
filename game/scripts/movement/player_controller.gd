@@ -164,16 +164,27 @@ func _corner_assist(motion: Vector2, col: KinematicCollision2D) -> bool:
 	return false
 
 
-## Facing for an input vector. Keeps the current facing while it is still one of the pressed
-## axes (so diagonals do not flicker), otherwise picks the dominant axis, horizontal on ties.
+## Facing for an input vector. The dominant axis wins, with hysteresis so near-diagonal
+## input does not flicker: the current facing is kept while its axis still carries at least
+## FACING_KEEP_RATIO of the other axis (about 30 degrees past the diagonal). Exact diagonals
+## (keyboard) keep the current facing; ties from rest pick horizontal.
+## Before this, any nonzero component on the current axis kept it, so an analog stick held
+## mostly left with a slight upward tilt walked left while facing up.
+const FACING_KEEP_RATIO := 0.577  # tan(30 deg)
+
+
 static func facing_for(dir: Vector2, current: String) -> String:
 	if dir == Vector2.ZERO:
 		return current
+	var ax := absf(dir.x)
+	var ay := absf(dir.y)
 	var h := "" if is_zero_approx(dir.x) else ("right" if dir.x > 0 else "left")
 	var v := "" if is_zero_approx(dir.y) else ("down" if dir.y > 0 else "up")
-	if current == h or current == v:
+	if current == h and h != "" and ax >= ay * FACING_KEEP_RATIO:
 		return current
-	if h != "" and absf(dir.x) >= absf(dir.y):
+	if current == v and v != "" and ay >= ax * FACING_KEEP_RATIO:
+		return current
+	if h != "" and ax >= ay:
 		return h
 	return v if v != "" else h
 

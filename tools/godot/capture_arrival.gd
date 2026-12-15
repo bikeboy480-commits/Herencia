@@ -60,6 +60,11 @@ func _run() -> void:
 	await _shot("9_pasture_track")
 	_face(scene, Vector2(1240, 592), "up")
 	await _shot("10_behind_the_shed")
+	_face(scene, Vector2(1016, 470), "down")
+	await create_timer(1.0).timeout
+	await _shot("11_goats_grazing")
+	await create_timer(12.0).timeout
+	await _shot("12_goats_later")
 	scene.player.position = Vector2(346, 24)
 	await process_frame
 	await _walk_through(Vector2(346, 2))
