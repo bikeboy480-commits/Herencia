@@ -87,7 +87,7 @@ var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
 ## The placed prop sprites.
 var props: Array[Sprite2D] = []
-## Talking to crowd people who have a dialogue (D-067).
+## Talking to crowd people who have a dialogue (D-069).
 var talk: PaintedTalk
 ## The establishing shot on show, or null.
 var first_look: FirstLook

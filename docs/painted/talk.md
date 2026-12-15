@@ -1,4 +1,4 @@
-# Talking to people on painted sections (D-067)
+# Talking to people on painted sections (D-069)
 
 A crowd person on a painted section can be talked to when their routines entry names a
 `dialogue`. The conversation uses the same engine as the tile-map village: `DialogueRunner` for

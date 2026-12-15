@@ -1,4 +1,4 @@
-## Screenshots of talking to the café barista from the counter (D-067), with the dialogue help.
+## Screenshots of talking to the café barista from the counter (D-069), with the dialogue help.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_talk.gd -- <out_dir>
 extends SceneTree
 

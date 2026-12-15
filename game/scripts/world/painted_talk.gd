@@ -1,4 +1,4 @@
-## Talking to people on painted sections (D-067): a crowd person with a `dialogue` (routines
+## Talking to people on painted sections (D-069): a crowd person with a `dialogue` (routines
 ## content) can be talked to. Standing within RANGE of their feet, E (or the talk button) frames
 ## both people above the panel and plays the dialogue through the same DialogueRunner and
 ## DialoguePanel as the tile-map village, with the same help: hints (F1 or the panel's hint

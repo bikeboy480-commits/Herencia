@@ -1,5 +1,5 @@
 extends RefCounted
-## Talking on painted sections (D-067, docs/painted/talk.md): the café barista, behind the bar,
+## Talking on painted sections (D-069, docs/painted/talk.md): the café barista, behind the bar,
 ## is reached from the bar's front, the conversation runs through the shared DialogueRunner and
 ## DialoguePanel, typed replies match intents, the list of replies (choose instead) works, and
 ## the dialogue help (hints, English meaning) is offered. Test content only (vgb.dlg.test_barista).
