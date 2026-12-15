@@ -70,7 +70,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_CRITICAL_GATE | Main-path quest or exit condition reads mastery or the Field Guide, or passes on only some outcomes of an encounter (spec 5.2) |
 | E_MAP_REALM | Exit between realms, or a `sleep` destination in the wrong realm |
 | E_MAP_TILESET / E_MAP_TILE_SOLID | Map uses tiles (authored `tiles` or an object `tile`) without a tileset, or marks a non-ground tile solid (D-041) |
-| E_PALETTE_LOCKED / E_PALETTE_SIZE / E_PALETTE_DUPLICATE | World plan palettes: a section palette changes its base's shadow, stone, ground or structure ramps; more than 64 colours; a colour listed twice (D-055) |
+| E_PALETTE_LOCKED / E_PALETTE_SIZE / E_PALETTE_DUPLICATE | World plan palettes: a section palette changes its base's shadow, stone, ground or structure ramps; more than 64 colours (80 for a section palette with a base, D-066); a colour listed twice (D-055) |
 | E_PLAN_ROUTE / E_PLAN_UNPLACED | Route back to its own area; a placed need of a section at status `data` or `approved` has no spot in that section's screens (D-055) |
 | E_PAINTED_SIZE / E_PAINTED_ALPHA / E_PAINTED_PALETTE | Painted screen layer not the screen size, ground painting not opaque or other layers with partial alpha (night glow exempt), colours outside the screen's palette (screen, section, then area) (D-055) |
 | E_PAINTED_BOUNDS / E_PAINTED_BLOCKED / E_PAINTED_UNREACHABLE | Point outside the screen; spawn, spot or exit not on open ground; spawn, spot or exit that cannot be walked to from the section's first spawn across all its screens (D-055) |
