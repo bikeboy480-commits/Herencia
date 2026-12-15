@@ -460,6 +460,57 @@
      "loop": true
     }
    }
+  },
+  {
+   "id": "vgb.spr.mother_goat",
+   "class": "creature",
+   "image": "assets/sprites/creatures/mother_goat.png",
+   "frame_size": [
+    48,
+    48
+   ],
+   "anchor": [
+    24,
+    45
+   ],
+   "footprint": {
+    "x": -10,
+    "y": -6,
+    "w": 20,
+    "h": 6
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 140,
+     "advance_px": 7,
+     "loop": true
+    }
+   }
   }
  ]
 }

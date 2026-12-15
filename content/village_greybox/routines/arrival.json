@@ -473,6 +473,51 @@
        ]
       ]
      }
+    },
+    {
+     "id": "mother_goat",
+     "sprite": "vgb.spr.mother_goat",
+     "speed": 16,
+     "start": [
+      880,
+      540
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        5
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        "pasture_west"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        3
+       ]
+      ]
+     }
     }
    ]
   }
