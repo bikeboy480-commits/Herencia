@@ -1,0 +1,556 @@
+{
+  "format": "herencia.grocery_prop_candidates",
+  "version": "0.1",
+  "status": "draft — prepared for prop-library review; not registered in runtime catalog",
+  "source": "Herencia engine PR #85, commit 3ac424398fa8d1c72300693160299060de61f855, finished grocery ground and overhead textures",
+  "scale": "26 px per metre; 45 px adult; 1 art pixel = 1 game pixel",
+  "palette": "village_painted (62 colors), engine docs/painted/village-palette.json",
+  "sampling": "nearest; no rescaling or dithering",
+  "transparent_margin_px": 2,
+  "items": [
+    {
+      "id": "candidate.grocery.drink_cooler",
+      "name": "Drinks cooler",
+      "file": "drink_cooler.png",
+      "size": [
+        28,
+        55
+      ],
+      "canvas": [
+        32,
+        59
+      ],
+      "anchor": [
+        16,
+        56
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        89,
+        58,
+        28,
+        55
+      ],
+      "source_canvas_top_left": [
+        87,
+        56
+      ],
+      "notes": "Stocked glass-door refrigerator, south-facing; no exterior floor shadow. Original fridge solid is 30×14 at x88,y100; source visual bottom y112.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.stock_shelves_double",
+      "name": "Double stocked shelves",
+      "file": "stock_shelves_double.png",
+      "size": [
+        87,
+        84
+      ],
+      "canvas": [
+        91,
+        88
+      ],
+      "anchor": [
+        45,
+        85
+      ],
+      "anchor_role": "bottom-center of visible face",
+      "placement": "wall",
+      "source_layer": "ground.png",
+      "source_rect": [
+        133,
+        45,
+        87,
+        84
+      ],
+      "source_canvas_top_left": [
+        131,
+        43
+      ],
+      "notes": "Full double cabinet, facing south. Install against rear wall; not a freestanding double-sided fixture.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.stock_shelf_a",
+      "name": "Stock shelf A",
+      "file": "stock_shelf_a.png",
+      "size": [
+        48,
+        84
+      ],
+      "canvas": [
+        52,
+        88
+      ],
+      "anchor": [
+        26,
+        85
+      ],
+      "anchor_role": "bottom-center of visible face",
+      "placement": "wall",
+      "source_layer": "ground.png",
+      "source_rect": [
+        133,
+        45,
+        48,
+        84
+      ],
+      "source_canvas_top_left": [
+        131,
+        43
+      ],
+      "notes": "Left cabinet bay; right edge finished using two columns of original outer upright. Independent module.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.stock_shelf_b",
+      "name": "Stock shelf B",
+      "file": "stock_shelf_b.png",
+      "size": [
+        40,
+        84
+      ],
+      "canvas": [
+        44,
+        88
+      ],
+      "anchor": [
+        22,
+        85
+      ],
+      "anchor_role": "bottom-center of visible face",
+      "placement": "wall",
+      "source_layer": "ground.png",
+      "source_rect": [
+        180,
+        45,
+        40,
+        84
+      ],
+      "source_canvas_top_left": [
+        178,
+        43
+      ],
+      "notes": "Right cabinet bay; left edge finished using two columns of original outer upright. Independent module.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.sack_beans",
+      "name": "Beans sack",
+      "file": "sack_beans.png",
+      "size": [
+        15,
+        18
+      ],
+      "canvas": [
+        19,
+        22
+      ],
+      "anchor": [
+        9,
+        19
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        144,
+        161,
+        15,
+        18
+      ],
+      "source_canvas_top_left": [
+        142,
+        159
+      ],
+      "notes": "Open dry-goods sack. Original paint pixels; no room background. Source layout groups three sacks in 16×66 solid; set individual collision at base when reused.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.sack_rice",
+      "name": "Rice sack",
+      "file": "sack_rice.png",
+      "size": [
+        15,
+        19
+      ],
+      "canvas": [
+        19,
+        23
+      ],
+      "anchor": [
+        9,
+        20
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        144,
+        184,
+        15,
+        19
+      ],
+      "source_canvas_top_left": [
+        142,
+        182
+      ],
+      "notes": "Open dry-goods sack. Original paint pixels; no room background. Source layout groups three sacks in 16×66 solid; set individual collision at base when reused.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.sack_maize",
+      "name": "Maize sack",
+      "file": "sack_maize.png",
+      "size": [
+        15,
+        18
+      ],
+      "canvas": [
+        19,
+        22
+      ],
+      "anchor": [
+        9,
+        19
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        144,
+        208,
+        15,
+        18
+      ],
+      "source_canvas_top_left": [
+        142,
+        206
+      ],
+      "notes": "Open dry-goods sack. Original paint pixels; no room background. Source layout groups three sacks in 16×66 solid; set individual collision at base when reused.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.counter_stocked",
+      "name": "Stocked longitudinal counter",
+      "file": "counter_stocked.png",
+      "size": [
+        20,
+        138
+      ],
+      "canvas": [
+        24,
+        142
+      ],
+      "anchor": [
+        12,
+        139
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        166,
+        142,
+        20,
+        138
+      ],
+      "source_canvas_top_left": [
+        164,
+        140
+      ],
+      "notes": "Long north–south counter, with scale, candy, register and egg/bread case baked in. Existing solid is 20×138. Do not place accessory cutouts on top of the corresponding baked-in items.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.ice_cream_freezer",
+      "name": "Ice-cream chest freezer",
+      "file": "ice_cream_freezer.png",
+      "size": [
+        39,
+        21
+      ],
+      "canvas": [
+        43,
+        25
+      ],
+      "anchor": [
+        21,
+        22
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        25,
+        263,
+        39,
+        21
+      ],
+      "source_canvas_top_left": [
+        23,
+        261
+      ],
+      "notes": "Glass-top chest facing south. Original solid 40×22; exterior floor shadow omitted.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.indoor_bench_low",
+      "name": "Low indoor bench",
+      "file": "indoor_bench_low.png",
+      "size": [
+        36,
+        10
+      ],
+      "canvas": [
+        40,
+        14
+      ],
+      "anchor": [
+        20,
+        11
+      ],
+      "anchor_role": "bottom-center of base",
+      "placement": "floor",
+      "source_layer": "ground.png",
+      "source_rect": [
+        180,
+        284,
+        36,
+        10
+      ],
+      "source_canvas_top_left": [
+        178,
+        282
+      ],
+      "notes": "Small backless shop bench (36×10), not the existing larger street bench type. Transparent space between legs.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.counter_scale",
+      "name": "Countertop scale",
+      "file": "counter_scale.png",
+      "size": [
+        13,
+        26
+      ],
+      "canvas": [
+        17,
+        30
+      ],
+      "anchor": [
+        8,
+        27
+      ],
+      "anchor_role": "bottom-center attachment",
+      "placement": "countertop",
+      "source_layer": "ground.png",
+      "source_rect": [
+        169,
+        144,
+        13,
+        26
+      ],
+      "source_canvas_top_left": [
+        167,
+        142
+      ],
+      "notes": "Mechanical weighing scale; original painted countertop model, not a hanging balance. Edge mask removes surrounding wood.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.candy_jars",
+      "name": "Candy jar pair",
+      "file": "candy_jars.png",
+      "size": [
+        16,
+        21
+      ],
+      "canvas": [
+        20,
+        25
+      ],
+      "anchor": [
+        10,
+        22
+      ],
+      "anchor_role": "bottom-center attachment",
+      "placement": "countertop",
+      "source_layer": "ground.png",
+      "source_rect": [
+        168,
+        170,
+        16,
+        21
+      ],
+      "source_canvas_top_left": [
+        166,
+        168
+      ],
+      "notes": "Two candy jars extracted as a pair; glass highlights remain opaque to preserve original appearance.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.cash_register",
+      "name": "Cash register",
+      "file": "cash_register.png",
+      "size": [
+        12,
+        21
+      ],
+      "canvas": [
+        16,
+        25
+      ],
+      "anchor": [
+        8,
+        22
+      ],
+      "anchor_role": "bottom-center attachment",
+      "placement": "countertop",
+      "source_layer": "ground.png",
+      "source_rect": [
+        170,
+        193,
+        12,
+        21
+      ],
+      "source_canvas_top_left": [
+        168,
+        191
+      ],
+      "notes": "Original register, facing customer side; no readable labels.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.egg_bread_display",
+      "name": "Egg and pan dulce case",
+      "file": "egg_bread_display.png",
+      "size": [
+        14,
+        41
+      ],
+      "canvas": [
+        18,
+        45
+      ],
+      "anchor": [
+        9,
+        42
+      ],
+      "anchor_role": "bottom-center attachment",
+      "placement": "countertop",
+      "source_layer": "ground.png",
+      "source_rect": [
+        170,
+        215,
+        14,
+        41
+      ],
+      "source_canvas_top_left": [
+        168,
+        213
+      ],
+      "notes": "Glass-topped egg and bread case as seen from approved camera. Glass interior remains opaque, no wood background.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.hanging_goods_a",
+      "name": "Hanging goods string A",
+      "file": "hanging_goods_a.png",
+      "size": [
+        208,
+        14
+      ],
+      "canvas": [
+        212,
+        18
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "anchor_role": "top-center suspension (left endpoint for strings)",
+      "placement": "overhead",
+      "source_layer": "overhead.png",
+      "source_rect": [
+        16,
+        176,
+        208,
+        14
+      ],
+      "source_canvas_top_left": [
+        14,
+        174
+      ],
+      "notes": "Fixed-width 208 px goods line. Left-end anchor; render above actors. Do not stretch to fit narrower rooms.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.hanging_goods_b",
+      "name": "Hanging goods string B",
+      "file": "hanging_goods_b.png",
+      "size": [
+        208,
+        14
+      ],
+      "canvas": [
+        212,
+        18
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "anchor_role": "top-center suspension (left endpoint for strings)",
+      "placement": "overhead",
+      "source_layer": "overhead.png",
+      "source_rect": [
+        16,
+        236,
+        208,
+        14
+      ],
+      "source_canvas_top_left": [
+        14,
+        234
+      ],
+      "notes": "Second goods line; same attachment behavior as A.",
+      "status": "draft"
+    },
+    {
+      "id": "candidate.grocery.bare_bulb",
+      "name": "Bare bulb and wire",
+      "file": "bare_bulb.png",
+      "size": [
+        9,
+        137
+      ],
+      "canvas": [
+        13,
+        141
+      ],
+      "anchor": [
+        6,
+        2
+      ],
+      "anchor_role": "top-center suspension (left endpoint for strings)",
+      "placement": "overhead",
+      "source_layer": "overhead.png",
+      "source_rect": [
+        116,
+        0,
+        9,
+        137
+      ],
+      "source_canvas_top_left": [
+        114,
+        -2
+      ],
+      "notes": "Top-center suspension anchor, warm bulb. No emissive map; technical lighting handled separately.",
+      "status": "draft"
+    }
+  ]
+}
