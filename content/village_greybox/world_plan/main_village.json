@@ -534,6 +534,10 @@
     {
      "id": "vgb.screen.arrival_03",
      "origin": [0, 352]
+    },
+    {
+     "id": "vgb.screen.arrival_04",
+     "origin": [656, 352]
     }
    ]
   }
@@ -707,6 +711,29 @@
    "first": "a",
    "walk": [
     [260, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.arrival_02_04",
+   "a": "vgb.screen.arrival_02",
+   "b": "vgb.screen.arrival_04",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 32]
+   ]
+  },
+  {
+   "id": "vgb.join.arrival_03_04",
+   "a": "vgb.screen.arrival_03",
+   "b": "vgb.screen.arrival_04",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 48],
+    [76, 384]
    ]
   }
  ]

@@ -2,7 +2,7 @@
 
     python tools/art/build_arrival.py
 
-The arrival area (bus stop, farm, tiendita, fonda, road in, milpa, orchard) is painted one screen at a
+The arrival area (bus stop, farm, tiendita, fonda, road in, milpa, orchard, pasture) is painted one screen at a
 time by ChatGPT over a 3D blockout guide at the game camera, each painting continuing its neighbours'
 locked edge pixels, then converted to 1x in the arrival palette (herencia-content
 art-src/main_village/arrival/). art/painted/arrival/ holds the section layers (1344 x 736; row 0 is
@@ -39,9 +39,9 @@ PALETTE = "vgb.palette.arrival"
 SIZE = (688, 384)
 OVERLAP = 32
 # screen number -> origin in the section canvas
-CELLS = {1: (0, 0), 2: (656, 0), 3: (0, 352)}
+CELLS = {1: (0, 0), 2: (656, 0), 3: (0, 352), 4: (656, 352)}
 # which screen holds each cutout (by mask name prefix = guide screen id)
-CUT_SCREEN = {"c3r7": 1, "c4r7": 2, "c3r8": 3}
+CUT_SCREEN = {"c3r7": 1, "c4r7": 2, "c3r8": 3, "c4r8": 4}
 
 EXTRA = {
     1: {"spawns": [{"id": "from_square", "at": [346, 24], "facing": "down"}],
@@ -79,7 +79,7 @@ def main() -> None:
         for name, base in sorted(bases.items(), key=lambda kv: kv[1]):
             if CUT_SCREEN[name.split("_")[0]] != n:
                 continue
-            m = np.asarray(Image.open(SRC / "cutouts" / f"{name}.png").convert("L")) > 127
+            m = np.asarray(Image.open(SRC / "cutouts" / f"{name}.png").convert("RGBA"))[..., 3] > 0
             sub = m[oy:oy + SIZE[1], ox:ox + SIZE[0]]
             local = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
             local[sub] = g[oy:oy + SIZE[1], ox:ox + SIZE[0]][sub]
@@ -108,7 +108,7 @@ def main() -> None:
         {"id": PALETTE, "base": village["id"], "ramps": village["ramps"] + extra}]
     joins = [j for j in plan.get("joins", []) if not j["id"].startswith("vgb.join.arrival_")]
     by = {n: s for n, s in zip(CELLS, screens)}
-    for a, b, edge in ((1, 2, "east"), (1, 3, "south")):
+    for a, b, edge in ((1, 2, "east"), (1, 3, "south"), (2, 4, "south"), (3, 4, "east")):
         sa = by[a]
         ax, ay = sa["origin"]
         prof = walk[ay:ay + SIZE[1], ax + SIZE[0] - OVERLAP // 2] if edge == "east" \

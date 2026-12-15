@@ -1,5 +1,5 @@
 ## Screenshots of the arrival area (vgb.section.arrival, screens 1-3): getting off at the bus stop, the
-## fonda, the tiendita, walking behind the jacaranda, the farm and milpa, under the welcome arch, and the
+## fonda, the tiendita, walking behind the jacaranda, the farm and milpa, under the welcome arch, the pasture, and the
 ## test link up the main street mouth into the square.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_arrival.gd -- <out_dir>
 extends SceneTree
@@ -56,6 +56,10 @@ func _run() -> void:
 	await _shot("6_under_the_arch")
 	_face(scene, Vector2(470, 470), "down")
 	await _shot("7_orchard_gate")
+	_face(scene, Vector2(1016, 560), "down")
+	await _shot("9_pasture_track")
+	_face(scene, Vector2(1240, 592), "up")
+	await _shot("10_behind_the_shed")
 	scene.player.position = Vector2(346, 24)
 	await process_frame
 	await _walk_through(Vector2(346, 2))
