@@ -23,6 +23,8 @@ SHORT_HEIGHT = (32, 40)
 BUILD_HEIGHT = {"child": CHILD_HEIGHT, "short": SHORT_HEIGHT}
 CHARACTER_REQUIRED = ("idle", "walk")
 DIRECTIONS = ("down", "left", "right", "up")
+# Optional diagonal facings (D-067): all four or none, per animation.
+DIAGONALS = ("down_left", "down_right", "up_left", "up_right")
 TILE = 32
 MAX_IMAGE = 2048
 PALETTE_SIZE = 48
@@ -166,6 +168,11 @@ class ArtChecker:
                 elif missing:
                     err("E_SPRITE_CONTRACT", ctx, ap, "animation {loc} is missing directions: {dirs}",
                         loc=Local(name), dirs=", ".join(missing))
+            have_diag = [d for d in DIAGONALS if d in rows or d in mirror]
+            if have_diag and len(have_diag) < len(DIAGONALS):
+                err("E_SPRITE_CONTRACT", ctx, ap, "animation {loc} has some diagonal directions but not all: "
+                    "missing {dirs}", loc=Local(name),
+                    dirs=", ".join(d for d in DIAGONALS if d not in have_diag))
 
         img = self.image(ctx.pack, s["image"])
         if img is None:

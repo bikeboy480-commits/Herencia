@@ -175,6 +175,20 @@ def test_mirror_counts_as_direction(ws):
     assert ws.codes() == []
 
 
+def test_diagonals_all_four_ok(ws):
+    def edit(d):
+        for a in sprite(d)["animations"].values():
+            a["rows"].update(down_left=1, down_right=2, up_left=1)
+            a["mirror"] = {"up_right": "up_left"}
+    ws.edit(SPR, edit)
+    assert ws.codes() == []
+
+
+def test_diagonals_partial_rejected(ws):
+    ws.edit(SPR, lambda d: sprite(d)["animations"]["walk"]["rows"].update(down_left=1, down_right=2))
+    assert "E_SPRITE_CONTRACT" in ws.codes()
+
+
 def test_mirror_of_missing_row(ws):
     def edit(d):
         walk = sprite(d)["animations"]["walk"]

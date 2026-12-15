@@ -2,7 +2,7 @@
 
 Technical contract between the Art Studio and the engine. It answers ChatGPT's Art Direction Handoff 0.2. The validator enforces every rule marked **[checked]**. Rules marked **[runtime]** are implemented in `game/`. Everything else is a convention that review catches.
 
-Approved by Matt (Handoff 0.2): 640x360 native viewport, 32x32 tiles, partial tiles at the viewport edge, bounded player-following pixel-aligned camera, centered small interiors, independent UI overlays, 48x64 character frame, 40 to 48 px visible height, four directions, three walk frames, bottom-center anchor. The rest of this document is the technical director's proposal built on those decisions.
+Approved by Matt (Handoff 0.2): 640x360 native viewport, 32x32 tiles, partial tiles at the viewport edge, bounded player-following pixel-aligned camera, centered small interiors, independent UI overlays, 48x64 character frame, 40 to 48 px visible height, four directions, three walk frames, bottom-center anchor (D-067, 2026-12-15: character sheets may add four diagonal rows, all four or none). The rest of this document is the technical director's proposal built on those decisions.
 
 Benchmark illustrations are references only and never go in a pack.
 
