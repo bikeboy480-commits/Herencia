@@ -152,6 +152,7 @@ A rule changes when Matt approves it. Every rule Matt adds after a review goes i
 Exceptions:
 - Characters and creatures keep their darker cast outline (they move; the cast palette and the game's shadow set them apart). The check reports them but does not judge them.
 - Hung paper and strings (papel picado, wires, flags) carry no outline, as in the square. Cut layers (overhead, cutouts, night glow) are crops of a painting and are judged with it.
+- Packed merchandise displays (store shelves, coolers, stocked counters, candy jars, hanging goods) skip the speckle and shade limits: rows of tiny product labels are detail (Matt, 2026-12-15). Outline, line weight and hard edges still apply. Do not despeckle them: it merges products into blobs. Names in `MERCHANDISE_KINDS` in `edges.py`.
 - Areas with their own look (the dream world) may set other limits in their area rules; the same three ideas (broken outline, hard edges, clustered shading) hold unless Matt says otherwise.
 
 How it is enforced:

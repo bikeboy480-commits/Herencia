@@ -153,3 +153,10 @@ def test_stone_check_anchor_and_earth_stone(tmp_path):
     r = subprocess.run([sys.executable, str(TOOLS / "stone_check.py"), str(grey), "--box", "0,0,40,40"],
                        capture_output=True, text=True)
     assert r.returncode == 0
+
+
+def test_merchandise_skips_speckle_and_shades():
+    m = {"rim": 100, "rim_dark": 0.6, "top_dark": 0.2, "steps": 100, "soft": 0.1, "ramp": 0.01,
+         "speckle": 0.3, "line2": 0.6, "shades": 6}
+    assert {k for k, _ in edges.problems(m, kind="sack")} == {"speckle", "shades"}
+    assert edges.problems(m, kind="stock_shelf_a") == []

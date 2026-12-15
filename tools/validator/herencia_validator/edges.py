@@ -39,6 +39,10 @@ MAX_SHADES = 5         # median shades per hue family above this: blended, not c
 MIN_RIM = 30           # fewer rim pixels than this: too small to judge the outline
 MIN_STEPS = 40         # fewer hard steps than this: too flat to judge softness
 # Hung paper and strings carry no outline in the square (its papel picado strings measure 9 to 11% dark rim).
+# Packed merchandise displays (Matt, 2026-12-15): rows of tiny product labels are detail, not noise, so the
+# speckle and shade limits do not apply. Outline, line weight and hard edges still do.
+MERCHANDISE_KINDS = ("merchandise", "stock_shel", "drink_cooler", "counter_stocked", "egg_bread_display",
+                     "candy_jars", "ice_cream_freezer", "hanging_goods")
 NO_OUTLINE_KINDS = ("papel_picado", "string", "wire", "flag")
 
 
@@ -164,7 +168,8 @@ def measure(img, box=None) -> dict:
 def problems(m: dict, painting: bool = False, kind: str | None = None, layer: bool = False) -> list[tuple[str, str]]:
     """(kind, message) for each way the numbers miss the anchor. Kinds: ring, bare, soft, shades.
     Paintings (opaque screens, grounds, rows) have no rim of their own, so only soft and shades apply.
-    `kind` (size table kind or file name) exempts hung paper and strings from the no-outline test.
+    `kind` (size table kind or file name) exempts hung paper and strings from the no-outline test, and packed
+    merchandise displays from the speckle and shade limits.
     `layer`: a building row, cut layer or facade part. Buildings end with a 1 px ink side line (section 3), so
     the 2 px line weight is a prop rule and is not checked on layers."""
     found = []
@@ -183,19 +188,20 @@ def problems(m: dict, painting: bool = False, kind: str | None = None, layer: bo
         elif not painting and (m["soft"] > SOFT or m["ramp"] > RAMP):
             found.append(("soft", f"soft edges: {pct(m['soft'])}% of hard steps have an in-between colour "
                                   f"(limit {pct(SOFT)}%), {pct(m['ramp'])}% are smooth ramps (limit {pct(RAMP)}%)"))
+    merch = any(k in (kind or "") for k in MERCHANDISE_KINDS)
     if painting:
         if m.get("speckle", 0) > SPECKLE_PAINTING:
             found.append(("speckle", f"speckled: {pct(m['speckle'])}% of pixels are single specks "
                                      f"(limit {pct(SPECKLE_PAINTING)}%, the square is 2 to 4%)"))
     else:
-        if m.get("speckle", 0) > SPECKLE:
+        if m.get("speckle", 0) > SPECKLE and not merch:
             found.append(("speckle", f"speckled: {pct(m['speckle'])}% of inside pixels are single specks "
                                      f"(limit {pct(SPECKLE)}%); merge them into clusters of 2 or more"))
         if not layer and m.get("rim", 0) >= MIN_RIM and not m.get("thin") and m.get("rim_dark", 0) >= BARE_RIM \
                 and m.get("line2", 1) < LINE2:
             found.append(("thin_line", f"thin outline: {pct(m['line2'])}% of dark lines are 2 px or thicker "
                                        f"(the square is 48 to 68%, limit {pct(LINE2)}%); double the shadow-side line"))
-    if m.get("shades", 0) > MAX_SHADES:
+    if m.get("shades", 0) > MAX_SHADES and not merch:
         found.append(("shades", f"{m['shades']} shades per colour family (limit {MAX_SHADES}): blended, "
                                 "not clustered"))
     return found
