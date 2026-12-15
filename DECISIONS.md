@@ -206,3 +206,6 @@ Matt (2026-12-14), after a bridge draft showed three stones side by side (square
 
 ## D-066 Section palettes may add up to 16 colours
 Matt (2026-12-15) chose the arrival palette: the village palette plus 15 colours from ChatGPT's screen 1 painting (dusty rose, olive, warm dirt the village palette lacked; snapping to the village palette alone turned the pink neon). An area palette stays at most 64 colours; a section palette with a `base` may add up to 16 more (80 in all) and still keeps the base's locked ramps exactly (D-055). Validator: E_PALETTE_SIZE uses 80 for section palettes. First user: `vgb.palette.arrival` (77 colours).
+
+## D-067 Eight-direction facing for people
+Matt (2026-12-15), after a phone playtest ("having just two directions of movement is starting to look clumsy"), chose diagonal walks for the hero and all people (about 12 PixelLab generations each). Movement was already eight-way; sheets had four facings. Character sheets may add four diagonal rows (`down_left` 4, `down_right` 5, `up_left` 6, `up_right` 7 by convention, 144x512), all four or none. The engine draws an eight-way `look` when a sheet has them and the four-way `facing` otherwise; gameplay (talking, spawns, saves) keeps four-way `facing`. Supersedes the "four directions" part of the Handoff 0.2 frame decision for sheets that opt in.

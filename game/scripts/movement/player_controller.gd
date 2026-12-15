@@ -3,7 +3,9 @@
 ## - The node position is the feet anchor, the y-sort key and the camera target.
 ## - Collision is the sprite's footprint rectangle (20x10 for characters), so the body slides
 ##   along walls and fits one-tile doorways (AC-ART-05).
-## - Eight-way input, speed normalized. Speed comes from config (D-013), not art data.
+## - Eight-way input, speed normalized. `facing` stays one of four (gameplay: talking, spawns,
+##   saves); `look` is the eight-way facing drawn when the sprite has diagonal rows (D-067),
+##   otherwise the sheet shows `facing`. Speed comes from config (D-013), not art data.
 ## - Corner assist: when a cardinal move is blocked but a small sideways shift (at most
 ##   `corner_assist_px`) would clear the obstacle, the body slides toward the opening.
 ## - Movement runs in _process so it updates once per rendered frame. step() is deterministic
@@ -18,6 +20,10 @@ const ACTIONS := {
 	"move_left": [KEY_LEFT, KEY_A],
 	"move_right": [KEY_RIGHT, KEY_D],
 }
+## Eight-way facings by angle index (0 = right, clockwise in screen space, y down).
+const LOOKS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+## Degrees past a sector's edge before `look` changes, so input near a boundary does not flicker.
+const LOOK_HYSTERESIS_DEG := 10.0
 const MAX_SLIDES := 4
 const EDGE_STEP_OFF := 0.1
 
@@ -29,7 +35,13 @@ const EDGE_STEP_OFF := 0.1
 ## When false, input is ignored (for example while a conversation holds the camera).
 @export var controllable := true
 
-var facing := "down"
+## Four-way facing. Setting it (spawns, cutscenes, face_toward) also sets `look`.
+var facing := "down":
+	set(v):
+		facing = v
+		look = v
+## Eight-way facing for drawing (D-067). Equals `facing` unless moving diagonally.
+var look := "down"
 var sprite_def: SpriteDef
 var sprite: Sprite2D
 var animator := WalkAnimator.new()
@@ -108,13 +120,17 @@ func step(input: Vector2, delta: float) -> void:
 			_turn_ms = 0.0
 		_turn_ms += delta * 1000.0
 		if _turn_ms < turn_in_place_ms:
+			var turned_look := look_for(dir, look)
 			facing = new_facing
+			look = turned_look
 			last_moved_px = 0.0
 			animator.update(false, 0.0, delta)
 			_apply_frame()
 			return
 	_turn_ms = 0.0
+	var new_look := look_for(dir, look)
 	facing = new_facing
+	look = new_look
 	var before := global_position
 	if walking:
 		_move(dir * walk_speed * delta)
@@ -189,6 +205,19 @@ static func facing_for(dir: Vector2, current: String) -> String:
 	return v if v != "" else h
 
 
+## Eight-way facing for an input vector: the nearest of the eight directions, keeping the
+## current one until the input is LOOK_HYSTERESIS_DEG past its sector.
+static func look_for(dir: Vector2, current: String) -> String:
+	if dir == Vector2.ZERO:
+		return current
+	var i := LOOKS.find(current)
+	if i >= 0:
+		var centre := Vector2.RIGHT.rotated(i * PI / 4.0)
+		if absf(dir.angle_to(centre)) <= deg_to_rad(22.5 + LOOK_HYSTERESIS_DEG):
+			return current
+	return LOOKS[wrapi(roundi(dir.angle() / (PI / 4.0)), 0, 8)]
+
+
 ## Turns to face a world position (the dominant axis), without moving.
 func face_toward(world_pos: Vector2) -> void:
 	var d := world_pos - global_position
@@ -206,7 +235,7 @@ func _apply_frame() -> void:
 	if sprite_def == null:
 		return
 	var anim := "walk" if animator.walking else "idle"
-	var f := sprite_def.frame(anim, facing, animator.column())
+	var f := sprite_def.frame(anim, look, animator.column(), facing)
 	var g := sprite_def.grid()
 	var c: Vector2i = f["coords"]
 	if c.x < g.x and c.y < g.y:

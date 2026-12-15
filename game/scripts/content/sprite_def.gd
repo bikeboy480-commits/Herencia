@@ -4,6 +4,8 @@ class_name SpriteDef
 extends RefCounted
 
 const DIRECTIONS := ["down", "left", "right", "up"]
+## Optional diagonal rows (D-067). A sprite without them shows the four-way fallback.
+const DIAGONALS := ["down_left", "down_right", "up_left", "up_right"]
 
 var id: String = ""
 var texture: Texture2D
@@ -64,13 +66,26 @@ func sequence(anim: String) -> Array:
 	return animations.get(anim, {}).get("sequence", [0])
 
 
-## Sheet cell and mirroring for an animation, direction and sheet column.
+## True when the animation draws `direction` (its own row or a mirrored one).
+func has_direction(anim: String, direction: String) -> bool:
+	var a: Dictionary = animations.get(anim, animations.get("idle", {}))
+	return a.get("rows", {}).has(direction) or mirror.has(direction) or a.get("mirror", {}).has(direction)
+
+
+## Sheet cell and mirroring for an animation, direction and sheet column. When the sprite has
+## no row for `direction` (a diagonal on a four-way sheet), `fallback` is drawn instead.
 ## Returns {coords: Vector2i, flip_h: bool}.
-func frame(anim: String, direction: String, column: int) -> Dictionary:
+func frame(anim: String, direction: String, column: int, fallback: String = "") -> Dictionary:
+	if fallback != "" and direction != fallback and not has_direction(anim, direction):
+		direction = fallback
 	var flip := false
 	var dir := direction
+	var amirror: Dictionary = animations.get(anim, animations.get("idle", {})).get("mirror", {})
 	if mirror.has(direction):
 		dir = str(mirror[direction])
+		flip = true
+	elif amirror.has(direction):
+		dir = str(amirror[direction])
 		flip = true
 	var rows: Dictionary = animations.get(anim, animations.get("idle", {})).get("rows", {})
 	var row := int(rows.get(dir, DIRECTIONS.find(dir)))

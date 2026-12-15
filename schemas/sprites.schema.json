@@ -60,7 +60,10 @@
     }
   },
   "$defs": {
-    "direction": { "enum": ["down", "left", "right", "up"] },
+    "direction": {
+      "enum": ["down", "left", "right", "up", "down_left", "down_right", "up_left", "up_right"],
+      "description": "Facing. The four diagonals are optional (D-067): give all four or none; without them diagonal movement shows the nearest of the four."
+    },
     "animation": {
       "type": "object",
       "required": ["sequence", "frame_ms", "loop"],
@@ -76,8 +79,8 @@
         "row": { "type": "integer", "minimum": 0, "description": "Sheet row for a non-directional animation." },
         "mirror": {
           "type": "object",
-          "propertyNames": { "enum": ["left", "right"] },
-          "additionalProperties": { "enum": ["left", "right"] },
+          "propertyNames": { "enum": ["left", "right", "down_left", "down_right", "up_left", "up_right"] },
+          "additionalProperties": { "enum": ["left", "right", "down_left", "down_right", "up_left", "up_right"] },
           "description": "Direction drawn by flipping another direction's row, for symmetric sprites only. Example: {\"left\": \"right\"}."
         },
         "sequence": {

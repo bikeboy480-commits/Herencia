@@ -241,7 +241,9 @@ func _walk(delta: float) -> bool:
 func _stride(to: Vector2) -> void:
 	var d := to - position
 	if d.length_squared() > 0.0001:
+		var new_look := look_for(d.normalized(), look)
 		facing = facing_for(d.normalized(), facing)
+		look = new_look
 	last_moved_px = d.length()
 	position = to
 	animator.update(true, last_moved_px, 0.0)
