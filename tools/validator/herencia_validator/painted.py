@@ -34,6 +34,11 @@ GRID = 2                # reachability grid, pixels per cell
 DONE = ("data", "approved")
 DOOR_REACH = 16         # an open door's exit rect lies within this many px of the door rect (D-062)
 PAINTED_UP = ("painted", "data", "approved")
+VIEW = (640, 360)       # the game view; a first-look canvas is at least this big (D-065)
+FIRST_LOOK_LONG = 12.0  # seconds: longer shots warn, players wait through them once
+FIRST_LOOK_MAX = 20.0
+FIRST_LOOK_SPEED = 160  # px/s average between keys; faster pans judder on pixel art
+AUDIO_CONFIG = Path(__file__).resolve().parents[3] / "game" / "config" / "audio.json"
 ANY_TYPE = ("character", "dialogue", "encounter", "quest", "guide_entry", "region", "location", "inhabitant",
             "specimen", "discovery", "stage", "competency", "checkpoint", "flag", "unit", "intent")
 
@@ -140,6 +145,11 @@ class PaintedChecker:
                 v.ref(("screen", "map"), e["to"], ctx, f"{p}/exits/{j}/to")
             for j, sg in enumerate(s.get("signs", [])):
                 v.text(sg["text"], ctx, f"{p}/signs/{j}/text")
+            fl = s.get("first_look")
+            if fl:
+                for key in ("image", "light"):
+                    if key in fl:
+                        v.asset(fl[key], ctx, f"{p}/first_look/{key}")
         for i, pr in enumerate(d.get("props", [])):
             ctx, p = ctx_for(pr["section"]), pointer("props", i)
             self.props.append((pr, ctx, p))
@@ -542,6 +552,74 @@ class PaintedChecker:
                 v.err("E_PAINTED_BOUNDS", ctx, f"{p}/exits/{j}/rect", "exit rect is outside the screen")
         self._check_signs(s, ctx, p, palette, walk)
         self._check_doors(s, ctx, p)
+        if "first_look" in s:
+            self._check_first_look(s, ctx, p, palette)
+
+    def _audio_cues(self):
+        if getattr(self, "_cues", None) is None:
+            try:
+                cfg = json.loads(AUDIO_CONFIG.read_text(encoding="utf-8"))
+                self._cues = set(cfg.get("music", {})) | set(cfg.get("sfx", {}))
+            except (OSError, ValueError):
+                self._cues = set()
+        return self._cues
+
+    def _check_first_look(self, s, ctx, p, palette):
+        """D-065: the canvas covers the view at every key, the light layer matches it, keys run forward
+        in time at a pace pixel art can take, and the shot stays short (docs/painted/first-look.md)."""
+        v = self.v
+        fl, fp = s["first_look"], p + "/first_look"
+        img = v.art.image(ctx.pack, fl["image"])
+        cw = ch = None
+        if img is not None:
+            cw, ch = img.size
+            if cw < VIEW[0] or ch < VIEW[1]:
+                v.err("E_FIRST_LOOK_SIZE", ctx, fp + "/image", "canvas is {iw}x{ih}, smaller than the {w}x{h} view",
+                      iw=cw, ih=ch, w=VIEW[0], h=VIEW[1])
+            alpha = img.getchannel("A").histogram()
+            if sum(alpha[:255]):
+                v.err("E_PAINTED_ALPHA", ctx, fp + "/image", "{n} pixels of the canvas are not opaque", n=sum(alpha[:255]))
+            self._check_density(img, ctx, fp + "/image")
+            if palette is not None:
+                colors = img.getcolors(maxcolors=cw * ch) or []
+                off = {c[:3] for _, c in colors if c[3] > 0} - palette
+                if off:
+                    n = sum(cnt for cnt, c in colors if c[3] > 0 and c[:3] in off)
+                    v.err("E_PAINTED_PALETTE", ctx, fp + "/image", "{k} colors ({n} pixels) are outside the palette",
+                          k=len(off), n=n)
+        if "light" in fl and img is not None:
+            li = v.art.image(ctx.pack, fl["light"])
+            if li is not None and li.size != img.size:
+                v.err("E_FIRST_LOOK_SIZE", ctx, fp + "/light", "light layer is {iw}x{ih}, the canvas is {w}x{h}",
+                      iw=li.size[0], ih=li.size[1], w=cw, h=ch)
+        keys = fl["path"]
+        if keys and keys[0]["t"] != 0:
+            v.err("E_FIRST_LOOK_PATH", ctx, fp + "/path/0/t", "the first key must be at t 0")
+        for j in range(1, len(keys)):
+            a, b = keys[j - 1], keys[j]
+            dt = b["t"] - a["t"]
+            if dt <= 0:
+                v.err("E_FIRST_LOOK_PATH", ctx, f"{fp}/path/{j}/t", "keys must run forward in time")
+                continue
+            dist = ((b["at"][0] - a["at"][0]) ** 2 + (b["at"][1] - a["at"][1]) ** 2) ** 0.5
+            if dist / dt > FIRST_LOOK_SPEED:
+                v.warn("W_FIRST_LOOK_FAST", ctx, f"{fp}/path/{j}", "pan of {n} px/s (limit {m}); fast pans judder on "
+                       "pixel art", n=round(dist / dt), m=FIRST_LOOK_SPEED)
+        if cw is not None:
+            for j, k in enumerate(keys):
+                x, y = k["at"]
+                if x + VIEW[0] > cw or y + VIEW[1] > ch:
+                    v.err("E_FIRST_LOOK_BOUNDS", ctx, f"{fp}/path/{j}/at", "the view at this key reaches past the "
+                          "{w}x{h} canvas", w=cw, h=ch)
+        total = keys[-1]["t"] if keys else 0
+        if total > FIRST_LOOK_MAX:
+            v.err("E_FIRST_LOOK_PATH", ctx, fp + "/path", "shot runs {n} s (limit {m} s)", n=total, m=FIRST_LOOK_MAX)
+        elif total > FIRST_LOOK_LONG:
+            v.warn("W_FIRST_LOOK_LONG", ctx, fp + "/path", "shot runs {n} s; keep it under {m} s", n=total,
+                   m=FIRST_LOOK_LONG)
+        if "audio" in fl and fl["audio"] not in self._audio_cues():
+            v.warn("W_FIRST_LOOK_CUE", ctx, fp + "/audio", "audio cue {loc} is not in game/config/audio.json",
+                   loc=Local(fl["audio"]))
 
     def _check_doors(self, s, ctx, p):
         """D-062: an open door names what is inside and the exit at its foot; a door with a sign names a
