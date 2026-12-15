@@ -1,5 +1,5 @@
 ## Screenshots of the church interior (vgb.section.church): the church steps on the square, the
-## room on arrival, the aisle, the altar end, walking behind the pulpit and the arcade, the font,
+## first-look ceiling sweep and the room on arrival, the aisle, the altar end, walking behind the pulpit and the arcade, the font,
 ## and back out on the steps.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_church.gd -- <out_dir>
 extends SceneTree
@@ -37,6 +37,7 @@ func _face(s: Node, at: Vector2, facing: String) -> void:
 func _run() -> void:
 	out = Array(OS.get_cmdline_user_args())[0]
 	DirAccess.make_dir_recursive_absolute(out)
+	FirstLook.reset_seen()
 	PaintedTravel.pending = {}
 	var scene: Node = load("res://scenes/painted_square/square_screen.tscn").instantiate()
 	root.add_child(scene)
@@ -45,7 +46,19 @@ func _run() -> void:
 	_face(scene, Vector2(988, 252), "up")
 	await _shot("1_church_steps")
 	await _walk_through(Vector2(988, 239))
-	await _shot("2_church_arrival")
+	var shot: FirstLook = current_scene.first_look
+	if shot == null:
+		push_error("no first look on arriving in the church")
+		quit(1)
+		return
+	shot.set_process(false)
+	var t := 0.0
+	for mark in [[1.0, "2a_first_look_vault"], [5.0, "2b_first_look_dome"], [9.0, "2c_first_look_retablo"],
+			[13.5, "2_church_arrival"]]:
+		while t < float(mark[0]) and is_instance_valid(shot):
+			shot.step(1.0 / 60.0)
+			t += 1.0 / 60.0
+		await _shot(str(mark[1]))
 	_face(current_scene, Vector2(344, 470), "up")
 	await _shot("3_aisle")
 	_face(current_scene, Vector2(300, 320), "up")

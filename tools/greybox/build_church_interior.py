@@ -132,6 +132,13 @@ def main() -> None:
         cutouts.append({"image": f"assets/painted/church/piece_{name}.png", "base_y": PIECES[name][1]})
     cutouts.sort(key=lambda c: c["base_y"])
 
+    # First-look ceiling sweep (D-065), Matt approved 2026-12-15: Chat's painting reduced to the
+    # village palette; light layer computed from the vault geometry (first_look/make_light.py).
+    fl_src = SRC / "first_look"
+    Image.open(fl_src / "church_first_look.png").convert("RGBA").save(OUT / "first_look.png")
+    Image.open(fl_src / "church_first_look_light.png").convert("RGBA").save(OUT / "first_look_light.png")
+    first_look = json.loads((fl_src / "first_look-data.json").read_text())
+
     solids = [dict(zip("xywh", r)) for r in SOLIDS] + [dict(zip("xywh", piece_solid(n))) for n in PIECES]
     screen = {
         "id": "vgb.screen.church_01",
@@ -142,6 +149,7 @@ def main() -> None:
         "cutouts": cutouts,
         "ground": GROUND,
         "solids": solids,
+        "first_look": first_look,
         "spawns": [{"id": "from_square", "at": [338, 700], "facing": "up"}],
         "exits": [{"id": "to_square", "rect": {"x": 300, "y": 726, "w": 76, "h": 10},
                    "to": "vgb.screen.square_02", "spawn": "from_church"}],

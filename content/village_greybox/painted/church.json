@@ -241,6 +241,51 @@
      "h": 13
     }
    ],
+   "first_look": {
+    "image": "assets/painted/church/first_look.png",
+    "light": "assets/painted/church/first_look_light.png",
+    "light_strength": 1.0,
+    "light_pulse_s": 6,
+    "path": [
+     {
+      "t": 0,
+      "at": [
+       64,
+       0
+      ]
+     },
+     {
+      "t": 3.5,
+      "at": [
+       0,
+       260
+      ]
+     },
+     {
+      "t": 7,
+      "at": [
+       128,
+       430
+      ]
+     },
+     {
+      "t": 10.5,
+      "at": [
+       64,
+       560
+      ]
+     },
+     {
+      "t": 11.9,
+      "at": [
+       64,
+       600
+      ]
+     }
+    ],
+    "fade_in_s": 0.8,
+    "blend_out_s": 1.4
+   },
    "spawns": [
     {
      "id": "from_square",
