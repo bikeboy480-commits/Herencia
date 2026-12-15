@@ -140,6 +140,7 @@ func _ready() -> void:
 		crowd = {"clock": str(registry.crowd_for(SECTION).get("clock", ""))}
 	day = registry.clocks.get(str(crowd.get("clock", "")), {"day_s": 110.0, "phases": []})
 	clock = float(trip["clock"]) if trip.has("clock") else float(day.get("start_hour", 0.0)) * loop_s()
+	_update_hours()
 	for d in crowd.get("people", []):
 		_add_walker(d)
 	_night()
@@ -277,8 +278,42 @@ func _read_exits() -> void:
 	for sc in screens:
 		for e in sc.get("exits", []):
 			var r: Dictionary = e["rect"]
-			exits.append({"id": str(e["id"]), "rect": Rect2(_origin(sc) + Vector2(r["x"], r["y"]), Vector2(r["w"], r["h"])),
-				"to": str(e["to"]), "spawn": str(e["spawn"])})
+			var entry := {"id": str(e["id"]), "rect": Rect2(_origin(sc) + Vector2(r["x"], r["y"]), Vector2(r["w"], r["h"])),
+				"to": str(e["to"]), "spawn": str(e["spawn"])}
+			if e.has("hours"):
+				entry["hours"] = [float(e["hours"]["open"]), float(e["hours"]["close"])]
+				entry["sign"] = _sign_named(str(sc["id"]), str(e.get("closed_sign", "")))
+			exits.append(entry)
+
+
+func _sign_named(screen_id: String, sign_id: String) -> PaintedSign:
+	for sg in signs:
+		if sg.id == sign_id and str(sg.get_meta("screen", "")) == screen_id:
+			return sg
+	return null
+
+
+## Store hours (D-070, docs/painted/doors.md): the game hour at `t` seconds, from the clock's
+## `first_hour` (the hour when the looping day starts, default 9).
+func hour_at(t: float) -> float:
+	return fmod(float(day.get("first_hour", 9.0)) + 24.0 * fmod(t, loop_s()) / loop_s(), 24.0)
+
+
+## Whether an exit is open at `t`: always, unless it has hours. Hours may run past midnight.
+func exit_open(e: Dictionary, t: float) -> bool:
+	if not e.has("hours"):
+		return true
+	var h := hour_at(t)
+	var o: float = e["hours"][0]
+	var c: float = e["hours"][1]
+	return (h >= o and h < c) if o < c else (h >= o or h < c)
+
+
+## Shows each closed entrance's sign while it is closed, and hides it while open.
+func _update_hours() -> void:
+	for e in exits:
+		if e.get("sign") != null:
+			(e["sign"] as PaintedSign).visible = not exit_open(e, clock)
 
 
 ## The exit under the player's feet, or {}. Arms the exits once the feet are clear of all of them.
@@ -322,6 +357,7 @@ func _signs() -> void:
 			var sign := PaintedSign.new()
 			sign.setup(d, str(es.get(str(d["text"]), "[%s]" % d["text"])), ground)
 			sign.position = _origin(sc)
+			sign.set_meta("screen", str(sc["id"]))
 			sign.z_index = 0
 			add_child(sign)
 			signs.append(sign)
@@ -332,7 +368,7 @@ func sign_in_reach() -> PaintedSign:
 	var best: PaintedSign = null
 	var best_d := READ_RANGE
 	for sg in signs:
-		if sg.read_at == null:
+		if sg.read_at == null or not sg.visible:
 			continue
 		var d := player.position.distance_to(sg.position + (sg.read_at as Vector2))
 		if d <= best_d:
@@ -511,9 +547,19 @@ func _process(delta: float) -> void:
 		touch.talk_ready = ready
 		touch.queue_redraw()
 	if not travelling and first_look == null:
+		_update_hours()
 		var e := exit_underfoot()
 		if not e.is_empty():
-			take_exit(e)
+			if exit_open(e, clock):
+				take_exit(e)
+			else:
+				# Closed: show its sign up close once, then wait for the feet to leave.
+				armed = false
+				if reading == null and e.get("sign") != null:
+					reading = e["sign"]
+					readable.show_view(reading.readable_view(registry))
+					touch.release_all()
+					touch.set_active(false)
 	_measure(delta)
 
 

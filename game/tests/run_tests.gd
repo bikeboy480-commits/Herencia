@@ -40,6 +40,7 @@ const TEST_FILES := [
 	"res://tests/test_painted_signs.gd",
 	"res://tests/test_painted_doors.gd",
 	"res://tests/test_painted_talk.gd",
+	"res://tests/test_store_hours.gd",
 	"res://tests/test_first_look.gd",
 ]
 
