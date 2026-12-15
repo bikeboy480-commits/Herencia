@@ -32,6 +32,7 @@ Everything of one kind is the same size. Where a kind has a size here, every cop
 | Banana plant | 92x115 | (vil.prop.banana, _b) |
 | Parked car, side view | 109x44 (39 to 48) | Mirror for the other direction (vil.prop.car_*: white, taxi, rack, primer) |
 | Papel picado flag | 14x14 incl. string | Overhead layer; 11 colours, tile along the wire (vil.prop.papel_picado_*) |
+| Café table / chair | 25x23 / 14x27 | Round top 25x7 on legs; wrought-iron chair. Measured from the portal café terrace set; used inside the café too (Matt, 2026-12-15) |
 
 New kinds are added here before they are made.
 

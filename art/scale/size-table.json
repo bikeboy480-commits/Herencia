@@ -69,6 +69,16 @@
       "w": 14,
       "h": 14
     },
+    "cafe_table": {
+      "w": 25,
+      "h": 23,
+      "note": "round top 25x7 on its legs; from the portal cafe terrace set"
+    },
+    "cafe_chair": {
+      "w": 14,
+      "h": 27,
+      "note": "wrought iron, from the portal cafe terrace set"
+    },
     "door_single": {
       "w": 30,
       "h": 56,

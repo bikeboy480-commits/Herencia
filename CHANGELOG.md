@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Size table kinds `cafe_table` 25x23 and `cafe_chair` 14x27, measured from the portal café terrace set, for the café interior (Matt, 2026-12-15).
 - Stone rule (D-064): every stone surface uses the area's stone ramps; village stone kinds cobble, cantera, fieldstone; `art/materials/village-stone.json`, `tools/art/stone_check.py`.
 - Edge and shading standard (D-063, T-41, proposal): `docs/ART_STANDARDS.md` section 9 (anchor: the square; broken outline, hard edges, clustered shading); `tools/validator/herencia_validator/edges.py`; validator `W_PROP_EDGE`, `W_PAINTED_EDGE`; `tools/art/edge_check.py` (audit), `tools/art/edge_fix.py` (one-asset pilot, never in place, changed-pixel diff).
 
