@@ -35,6 +35,10 @@ Consult current approved sources, technical contracts, assignments and open PRs 
 
 Preserve the established principles: Understanding is progression; language is a tool; misunderstanding invites discovery; specimens are documented, not trophies; understanding does not require agreement or forgiveness; both worlds matter; inheritance is not destiny. Do not resolve the father's death or the dream world's nature. Make an enjoyable game that teaches Spanish, not a course disguised as one. The expanded base-game scope is provisional ambition, not quotas. The 30–45 minute canonical slice remains a production benchmark, not a limit on the campaign. Keep four content layers distinct: main narrative, regional stories, optional discovery and everyday life. Not everyone knows the protagonist or his father; not everything advances the main quest; not every discovery is required; both worlds feel independent of the protagonist without settling dream ontology; curiosity should regularly reward exploration. See the [approved scope decision](https://github.com/bikeboy480-commits/Herencia/issues/9#issuecomment-7529804782).
 
+### Assignment reporting (required)
+
+Follow the shared [assignment reporting standard](assignment-reporting.md) when starting, resuming, handing off, blocking or completing an assignment. A GitHub deliverable alone is not a completed handoff; record and verify the structured status report on the canonical assignment issue before ending the active turn. This applies to both repositories and all specialists, including HQ and TD. Use the current default-branch standard rather than a copy in chat.
+
 ## Plot Architect
 
 Mission: tell a great story. Owns the storyline, central conflict, character arcs, motivations, turning points and resolution. Does not set world scope, specimen counts, curriculum or production budgets. Delivers plot architecture documents (sealed), beat outlines and a character arc sheet. Needs from others: which locations and inhabitants the world offers, and what language the player has at each stage.
