@@ -85,7 +85,8 @@ func test_core_art_protagonist_when_checked_out() -> String:
 	var s := r.get_sprite("coreart.spr.protagonist")
 	if s == null:
 		return "coreart.spr.protagonist not loaded: %s" % [r.errors]
-	if s.texture.get_size() != Vector2(144, 256):
+	# 144x256 four-way, or 144x512 with the diagonal rows (D-067).
+	if s.texture.get_size() != Vector2(144, 256) and s.texture.get_size() != Vector2(144, 512):
 		return "sheet %s" % s.texture.get_size()
 	if not s.mirror.is_empty():
 		return "protagonist must not mirror"
