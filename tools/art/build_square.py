@@ -39,8 +39,8 @@ OVERLAP = 32
 
 # Painted things people walk behind: mask file -> (base row in section y, index of the screen that holds it).
 CUTOUTS = {
-    "front_pole": (376, 0), "front_pole_w": (248, 0), "front_lamp": (210, 0), "front_roof": (272, 0),
-    "front_posts": (251, 1), "front_bench": (288, 1), "front_rod": (384, 1),
+    "front_pole": (376, 0), "front_pole_w": (248, 0), "front_lamp": (231, 0), "front_planter_pink": (267, 0),
+    "front_roof": (272, 0), "front_posts": (235, 1), "front_planters": (227, 1), "front_rod": (384, 1),
 }
 
 # What a prop blocks: (width, depth) of its footprint above its base, by image name prefix.
