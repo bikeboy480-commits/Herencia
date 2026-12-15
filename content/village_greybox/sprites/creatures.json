@@ -562,6 +562,65 @@
      "loop": true
     }
    }
+  },
+  {
+   "id": "vgb.spr.burro",
+   "class": "creature",
+   "image": "assets/sprites/creatures/burro.png",
+   "frame_size": [
+    80,
+    72
+   ],
+   "anchor": [
+    40,
+    68
+   ],
+   "footprint": {
+    "x": -14,
+    "y": -6,
+    "w": 28,
+    "h": 6
+   },
+   "animations": {
+    "idle": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3,
+      "down_left": 4,
+      "down_right": 5,
+      "up_left": 6,
+      "up_right": 7
+     },
+     "sequence": [
+      0
+     ],
+     "frame_ms": 1000,
+     "loop": true
+    },
+    "walk": {
+     "rows": {
+      "down": 0,
+      "left": 1,
+      "right": 2,
+      "up": 3,
+      "down_left": 4,
+      "down_right": 5,
+      "up_left": 6,
+      "up_right": 7
+     },
+     "sequence": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "frame_ms": 150,
+     "advance_px": 9,
+     "loop": true
+    }
+   }
   }
  ]
 }
