@@ -1,0 +1,56 @@
+# Talking to people on painted sections (D-069)
+
+A crowd person on a painted section can be talked to when their routines entry names a
+`dialogue`. The conversation uses the same engine as the tile-map village: `DialogueRunner` for
+the graph and `DialoguePanel` for the screen, so dialogue content written for the village works
+here unchanged.
+
+## Data
+
+In a `routines` crowd (`schemas/routines.schema.json`), on the person:
+
+```json
+{"id": "barista", "sprite": "vgb.spr.mujer_1", "character": "vgb.chr.test_barista",
+ "dialogue": "vgb.dlg.test_barista", "speed": 0, "start": [110, 146], "routine": {...}}
+```
+
+- `dialogue`: the dialogue to play. A person without one is background only.
+- `character`: the speaker; their `name` string is shown on the panel.
+- `start` is the person's feet. A shopkeeper stands behind the counter, with the counter as a
+  solid in the painted data, so the player cannot walk round it.
+
+## In the game
+
+- Range: the player's feet within 44 px of the person's feet (`PaintedTalk.RANGE`). Behind a
+  counter, the counter's depth must be under that: the café bar puts the barista's feet 24 px
+  from a customer at the bar front.
+- E, Enter or Space (or the talk button on a phone, which lights up in range) starts the
+  conversation. A person in range comes before a sign in reach.
+- The camera frames both people above the panel (it may leave the room's edge in small rooms).
+  Both turn to face each other; the person's routine pauses and their facing is restored after.
+- Esc (or the panel's leave button) ends it.
+
+## Dialogue help (same as the village)
+
+| Help | Keyboard | Phone | Notes |
+|---|---|---|---|
+| Typed reply matched to intents | type, Enter | panel input | `on_unclear` / `on_unmatched` lead where the dialogue says |
+| Hints on input nodes | F1 | hint button | Off by default, saved as the `hints` setting |
+| English meaning (D-052) | F2 | English button | Off by default, saved as `english_help`; shows the pack's `en` text for the line, prompt, options and hints |
+| Choose from a list instead of typing | Tab | list button | When the input node has a `menu` choice node |
+
+Typed answers are reported to the learner model only where the scene has one; painted sections
+do not save progress yet (no save system there).
+
+## Not yet on painted sections
+
+- Encounter, stage and full-screen view nodes: the conversation ends there with a warning.
+- Saving (flags set by effects are lost when the scene changes) and autosave on area change.
+- Talking to a person who is walking (works, but there is no "wait for me" behaviour).
+
+## Test content
+
+`vgb.dlg.test_barista` (test_only) on `vgb.chr.test_barista`, the barista of the portal café
+(`vgb.crowd.cafe`, person `barista`). Uses the test village intents `pdp.int.request_item`
+(items: pan, agua), `greet`, `thanks`, `refuse`, `repeat`; a tier 1 hint; a two-option list.
+Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk.gd`.
