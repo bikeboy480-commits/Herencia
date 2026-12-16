@@ -15,6 +15,7 @@ put back and the exit code is 1, so a bad move never stays in the game data.
 from __future__ import annotations
 
 import copy
+import io
 import json
 import re
 import subprocess
@@ -255,6 +256,7 @@ def save(name: str, moves) -> int:
             print(f"NOT SAVED: {script} failed, everything was put back.\n{run.stdout}{run.stderr}")
             return 1
         print(run.stdout.strip())
+    _keep_same_pixels(before)
     after = _errors()
     if after:
         now = _snapshot_errors_before(before)
@@ -267,6 +269,25 @@ def save(name: str, moves) -> int:
             return 1
     print("Saved. Checks passed.")
     return 0
+
+
+def _keep_same_pixels(before: dict[str, bytes]) -> None:
+    """A rebuild re-encodes every PNG, and another Pillow or OS writes other bytes for the same
+    pixels. Puts the old bytes back where the pixels did not change, so a save only touches what moved."""
+    for path, data in before.items():
+        p = Path(path)
+        if p.suffix != ".png" or not p.exists():
+            continue
+        new = p.read_bytes()
+        if new == data:
+            continue
+        try:
+            with Image.open(p) as a, Image.open(io.BytesIO(data)) as b:
+                same = a.mode == b.mode and a.size == b.size and a.tobytes() == b.tobytes()
+        except OSError:
+            continue
+        if same:
+            p.write_bytes(data)
 
 
 def _snapshot_errors_before(before: dict[str, bytes]) -> list[str]:

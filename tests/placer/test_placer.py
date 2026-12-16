@@ -118,3 +118,17 @@ def test_new_from_library_copies_an_existing_use_or_defaults(tmp_path, monkeypat
     assert [d["id"] for d in doc] == ["car_1", "car_white", "bench"] and not removed
     assert doc[1]["owner"] == "Familia" and doc[1]["anchor"] == "curb" and doc[1]["at"] == [40, 50]
     assert doc[2]["owner"] == "Municipio" and doc[2]["image"] == "props/bench.png"
+
+
+def test_keep_same_pixels_puts_back_old_bytes(tmp_path):
+    from PIL import Image
+    p = tmp_path / "a.png"
+    Image.new("RGBA", (4, 4), (1, 2, 3, 255)).save(p, compress_level=1)
+    old = p.read_bytes()
+    Image.new("RGBA", (4, 4), (1, 2, 3, 255)).save(p, compress_level=9)
+    q = tmp_path / "b.png"
+    Image.new("RGBA", (4, 4), (0, 0, 0, 255)).save(q)
+    q_old = q.read_bytes()
+    Image.new("RGBA", (4, 4), (9, 9, 9, 255)).save(q)
+    placer._keep_same_pixels({str(p): old, str(q): q_old})
+    assert p.read_bytes() == old and q.read_bytes() != q_old
