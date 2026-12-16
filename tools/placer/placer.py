@@ -25,6 +25,8 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parents[2]
 SECTIONS = Path(__file__).resolve().parent / "sections.json"
+# Library art that "Add from library" offers on every section with an "add" entry.
+LIBRARY = ["content/village_greybox/assets/painted/props"]
 
 
 def sections() -> dict:
@@ -80,7 +82,28 @@ def list_section(name: str) -> dict:
                 if item.get("layer") == "overhead":
                     entry["overhead"] = True
             out["items"].append(entry)
+    if "add" in sec:
+        src = sec["sources"][int(sec["add"].get("source", 0))]
+        out["library"] = [{"name": p.stem, "image": str(p),
+                           "offset": _offset(p, False, src.get("anchor", "opaque"))}
+                          for d in LIBRARY for p in sorted((REPO / d).glob("*.png"))]
     return out
+
+
+def _new_item(sec: dict, items: list, image: str, used: set, name: str, at) -> dict:
+    """A thing added from the library: a copy of the first item that already uses the same art (so it
+    keeps that item's owner, purpose and anchor), else the section's "add" defaults."""
+    add = sec["add"]
+    src = sec["sources"][int(add.get("source", 0))]
+    path = Path(image).resolve()
+    root = (REPO / src.get("image_root", "")).resolve()
+    rel = path.relative_to(root).as_posix()
+    same = next((i for i in items if i.get("image") == rel), None)
+    new = copy.deepcopy(same) if same is not None else dict(add.get("defaults", {}))
+    new["id"] = _fresh_id(name, path.stem, used)
+    new["image"] = rel
+    new["at"] = [int(round(at[0])), int(round(at[1]))]
+    return {"id": new.pop("id"), **new}
 
 
 def dump_like(text: str, doc) -> str:
@@ -197,6 +220,12 @@ def apply_scene(name: str, things: list) -> tuple[list, list, list]:
                 new["at"] = [int(round(n["at"][0])), int(round(n["at"][1]))]
                 out.append(new)
                 added.append(f"{new['id']} (copy of {item['id']})")
+        if "add" in sec and int(sec["add"].get("source", 0)) == si:
+            for n in by_key.get(f"new:{si}", []):
+                new = _new_item(sec, items, str(n["image"]), used, str(n.get("name", "")), n["at"])
+                used.add(new["id"])
+                out.append(new)
+                added.append(f"{new['id']} (new {Path(str(n['image'])).stem})")
         if out != items or len(out) != len(items):
             items[:] = out
             path.write_text(dump_like(text, doc), encoding="utf-8")
