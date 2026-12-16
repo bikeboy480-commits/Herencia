@@ -88,11 +88,11 @@ EXTRA = {
     "vgb.screen.square_02": {
         "solids": [[0, 232, 46, 30], [166, 240, 12, 12], [484, 240, 12, 12], [588, 266, 52, 22], [547, 372, 14, 14]],
     },
-    # test link down the main street mouth to the arrival area (tools/art/build_arrival.py) until main street is wired
+    # the main street mouth leads down the main street (tools/art/build_main_street.py)
     "vgb.screen.square_08": {
-        "spawns": [{"id": "from_arrival", "at": [348, 358], "facing": "up"}],
-        "exits": [{"id": "to_arrival", "rect": {"x": 300, "y": 378, "w": 96, "h": 6},
-                   "to": "vgb.screen.arrival_01", "spawn": "from_square"}],
+        "spawns": [{"id": "from_main_street", "at": [348, 358], "facing": "up"}],
+        "exits": [{"id": "to_main_street", "rect": {"x": 300, "y": 378, "w": 96, "h": 6},
+                   "to": "vgb.screen.main_street_01", "spawn": "from_square"}],
     },
 }
 

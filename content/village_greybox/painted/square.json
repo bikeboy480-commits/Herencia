@@ -3359,21 +3359,21 @@
    ],
    "spawns": [
     {
-     "id": "from_arrival",
+     "id": "from_main_street",
      "at": [348, 358],
      "facing": "up"
     }
    ],
    "exits": [
     {
-     "id": "to_arrival",
+     "id": "to_main_street",
      "rect": {
       "x": 300,
       "y": 378,
       "w": 96,
       "h": 6
      },
-     "to": "vgb.screen.arrival_01",
+     "to": "vgb.screen.main_street_01",
      "spawn": "from_square"
     }
    ]

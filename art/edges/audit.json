@@ -135,6 +135,26 @@
     "thin_line"
    ],
    "batch": "B1"
+  },
+  "village_greybox:assets/painted/main_street/screen_01.png": {
+   "miss": [
+    "shades",
+    "soft"
+   ],
+   "batch": "B8"
+  },
+  "village_greybox:assets/painted/main_street/screen_02.png": {
+   "miss": [
+    "shades",
+    "soft"
+   ],
+   "batch": "B8"
+  },
+  "village_greybox:assets/painted/main_street/screen_03.png": {
+   "miss": [
+    "soft"
+   ],
+   "batch": "B8"
   }
  }
 }

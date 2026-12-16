@@ -1,0 +1,867 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.main_street_01",
+   "section": "vgb.section.main_street",
+   "origin": [0, 0],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_01.png",
+   "overhead": "assets/painted/main_street/overhead_01.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_01_pole_1.png",
+     "base_y": 202
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a1_house.png",
+     "base_y": 239
+    },
+    {
+     "image": "assets/painted/main_street/front_01_bin_4.png",
+     "base_y": 243
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a4_house.png",
+     "base_y": 244
+    },
+    {
+     "image": "assets/painted/main_street/front_01_pot_a4.png",
+     "base_y": 253
+    },
+    {
+     "image": "assets/painted/main_street/front_01_t02_raw_block.png",
+     "base_y": 255
+    },
+    {
+     "image": "assets/painted/main_street/front_01_t13_adobe.png",
+     "base_y": 255
+    },
+    {
+     "image": "assets/painted/main_street/front_01_t15_lilac.png",
+     "base_y": 255
+    },
+    {
+     "image": "assets/painted/main_street/front_01_baskets_80.png",
+     "base_y": 259
+    },
+    {
+     "image": "assets/painted/main_street/front_01_bin_3.png",
+     "base_y": 304
+    },
+    {
+     "image": "assets/painted/main_street/front_01_lamp_1.png",
+     "base_y": 308
+    },
+    {
+     "image": "assets/painted/main_street/front_01_lamp_2.png",
+     "base_y": 308
+    },
+    {
+     "image": "assets/painted/main_street/front_01_pole_2.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b2_panaderia.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b4_estetica.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_t03_tin_shop.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_t06_laundry.png",
+     "base_y": 384
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [687, 0],
+     [687, 197],
+     [0, 197]
+    ],
+    [
+     [0, 198],
+     [403, 198],
+     [403, 198],
+     [0, 198]
+    ],
+    [
+     [410, 198],
+     [687, 198],
+     [687, 201],
+     [410, 201]
+    ],
+    [
+     [116, 199],
+     [403, 199],
+     [403, 201],
+     [116, 201]
+    ],
+    [
+     [116, 202],
+     [687, 202],
+     [687, 203],
+     [116, 203]
+    ],
+    [
+     [116, 204],
+     [557, 204],
+     [557, 214],
+     [116, 214]
+    ],
+    [
+     [687, 204],
+     [687, 204],
+     [687, 243],
+     [687, 243]
+    ],
+    [
+     [268, 215],
+     [436, 215],
+     [436, 254],
+     [268, 254]
+    ],
+    [
+     [0, 239],
+     [6, 239],
+     [6, 242],
+     [0, 242]
+    ],
+    [
+     [27, 239],
+     [113, 239],
+     [113, 242],
+     [27, 242]
+    ],
+    [
+     [0, 243],
+     [113, 243],
+     [113, 254],
+     [0, 254]
+    ],
+    [
+     [559, 244],
+     [687, 244],
+     [687, 246],
+     [559, 246]
+    ],
+    [
+     [559, 247],
+     [662, 247],
+     [662, 252],
+     [559, 252]
+    ],
+    [
+     [687, 247],
+     [687, 247],
+     [687, 252],
+     [687, 252]
+    ],
+    [
+     [559, 253],
+     [630, 253],
+     [630, 254],
+     [559, 254]
+    ],
+    [
+     [667, 253],
+     [687, 253],
+     [687, 258],
+     [667, 258]
+    ],
+    [
+     [0, 255],
+     [630, 255],
+     [630, 258],
+     [0, 258]
+    ],
+    [
+     [0, 259],
+     [687, 259],
+     [687, 297],
+     [0, 297]
+    ],
+    [
+     [0, 298],
+     [247, 298],
+     [247, 303],
+     [0, 303]
+    ],
+    [
+     [268, 298],
+     [687, 298],
+     [687, 303],
+     [268, 303]
+    ],
+    [
+     [0, 304],
+     [275, 304],
+     [275, 307],
+     [0, 307]
+    ],
+    [
+     [280, 304],
+     [407, 304],
+     [407, 307],
+     [280, 307]
+    ],
+    [
+     [412, 304],
+     [687, 304],
+     [687, 307],
+     [412, 307]
+    ],
+    [
+     [0, 308],
+     [687, 308],
+     [687, 383],
+     [0, 383]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_square",
+     "at": [346, 40],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "rect": {
+      "x": 296,
+      "y": 0,
+      "w": 100,
+      "h": 6
+     },
+     "to": "vgb.screen.square_08",
+     "spawn": "from_main_street"
+    }
+   ]
+  },
+  {
+   "id": "vgb.screen.main_street_02",
+   "section": "vgb.section.main_street",
+   "origin": [0, 352],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_02.png",
+   "overhead": "assets/painted/main_street/overhead_02.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_02_pole_2.png",
+     "base_y": 90
+    },
+    {
+     "image": "assets/painted/main_street/front_02_b2_panaderia.png",
+     "base_y": 139
+    },
+    {
+     "image": "assets/painted/main_street/front_02_b4_estetica.png",
+     "base_y": 139
+    },
+    {
+     "image": "assets/painted/main_street/front_02_t03_tin_shop.png",
+     "base_y": 139
+    },
+    {
+     "image": "assets/painted/main_street/front_02_t06_laundry.png",
+     "base_y": 139
+    },
+    {
+     "image": "assets/painted/main_street/front_02_planter.png",
+     "base_y": 140
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_b1.png",
+     "base_y": 140
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_m_yellow_cactus.png",
+     "base_y": 141
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_s_ivy.png",
+     "base_y": 141
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_m_herbs.png",
+     "base_y": 145
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_estetica.png",
+     "base_y": 148
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_estetica_2.png",
+     "base_y": 148
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_m_palm.png",
+     "base_y": 150
+    },
+    {
+     "image": "assets/painted/main_street/front_02_crates_1_80.png",
+     "base_y": 151
+    },
+    {
+     "image": "assets/painted/main_street/front_02_bin_1.png",
+     "base_y": 171
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_3.png",
+     "base_y": 174
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_4.png",
+     "base_y": 174
+    },
+    {
+     "image": "assets/painted/main_street/front_02_bin_2.png",
+     "base_y": 182
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pole_3.png",
+     "base_y": 300
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garden_planter_2.png",
+     "base_y": 309
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garden_planter.png",
+     "base_y": 311
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garden_bench.png",
+     "base_y": 314
+    },
+    {
+     "image": "assets/painted/main_street/front_02_shine_2.png",
+     "base_y": 323
+    },
+    {
+     "image": "assets/painted/main_street/front_02_c1_abarrotes.png",
+     "base_y": 340
+    },
+    {
+     "image": "assets/painted/main_street/front_02_t07_zaguan.png",
+     "base_y": 340
+    },
+    {
+     "image": "assets/painted/main_street/front_02_pot_c2.png",
+     "base_y": 349
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_5.png",
+     "base_y": 353
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_6.png",
+     "base_y": 353
+    },
+    {
+     "image": "assets/painted/main_street/front_02_crates_abarrotes.png",
+     "base_y": 354
+    },
+    {
+     "image": "assets/painted/main_street/front_02_crates_abarrotes_2.png",
+     "base_y": 354
+    },
+    {
+     "image": "assets/painted/main_street/front_02_car_1.png",
+     "base_y": 384
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [687, 0],
+     [687, 85],
+     [0, 85]
+    ],
+    [
+     [0, 86],
+     [403, 86],
+     [403, 89],
+     [0, 89]
+    ],
+    [
+     [410, 86],
+     [687, 86],
+     [687, 89],
+     [410, 89]
+    ],
+    [
+     [0, 90],
+     [687, 90],
+     [687, 98],
+     [0, 98]
+    ],
+    [
+     [96, 99],
+     [103, 99],
+     [103, 133],
+     [96, 133]
+    ],
+    [
+     [258, 99],
+     [450, 99],
+     [450, 134],
+     [258, 134]
+    ],
+    [
+     [102, 134],
+     [103, 134],
+     [103, 138],
+     [102, 138]
+    ],
+    [
+     [258, 135],
+     [433, 135],
+     [433, 138],
+     [258, 138]
+    ],
+    [
+     [21, 139],
+     [51, 139],
+     [51, 139],
+     [21, 139]
+    ],
+    [
+     [106, 139],
+     [433, 139],
+     [433, 140],
+     [106, 140]
+    ],
+    [
+     [472, 139],
+     [687, 139],
+     [687, 140],
+     [472, 140]
+    ],
+    [
+     [0, 140],
+     [83, 140],
+     [83, 144],
+     [0, 144]
+    ],
+    [
+     [106, 141],
+     [687, 141],
+     [687, 141],
+     [106, 141]
+    ],
+    [
+     [106, 142],
+     [543, 142],
+     [543, 143],
+     [106, 143]
+    ],
+    [
+     [568, 142],
+     [674, 142],
+     [674, 147],
+     [568, 147]
+    ],
+    [
+     [106, 144],
+     [110, 144],
+     [110, 144],
+     [106, 144]
+    ],
+    [
+     [137, 144],
+     [543, 144],
+     [543, 144],
+     [137, 144]
+    ],
+    [
+     [0, 145],
+     [110, 145],
+     [110, 149],
+     [0, 149]
+    ],
+    [
+     [170, 145],
+     [543, 145],
+     [543, 147],
+     [170, 147]
+    ],
+    [
+     [170, 148],
+     [687, 148],
+     [687, 150],
+     [170, 150]
+    ],
+    [
+     [0, 150],
+     [135, 150],
+     [135, 150],
+     [0, 150]
+    ],
+    [
+     [0, 151],
+     [687, 151],
+     [687, 164],
+     [0, 164]
+    ],
+    [
+     [0, 165],
+     [421, 165],
+     [421, 169],
+     [0, 169]
+    ],
+    [
+     [442, 165],
+     [687, 165],
+     [687, 170],
+     [442, 170]
+    ],
+    [
+     [0, 170],
+     [275, 170],
+     [275, 173],
+     [0, 173]
+    ],
+    [
+     [280, 170],
+     [407, 170],
+     [407, 173],
+     [280, 173]
+    ],
+    [
+     [412, 170],
+     [421, 170],
+     [421, 170],
+     [412, 170]
+    ],
+    [
+     [412, 171],
+     [687, 171],
+     [687, 173],
+     [412, 173]
+    ],
+    [
+     [0, 174],
+     [687, 174],
+     [687, 175],
+     [0, 175]
+    ],
+    [
+     [0, 176],
+     [436, 176],
+     [436, 181],
+     [0, 181]
+    ],
+    [
+     [457, 176],
+     [687, 176],
+     [687, 181],
+     [457, 181]
+    ],
+    [
+     [0, 182],
+     [687, 182],
+     [687, 295],
+     [0, 295]
+    ],
+    [
+     [0, 296],
+     [403, 296],
+     [403, 299],
+     [0, 299]
+    ],
+    [
+     [410, 296],
+     [687, 296],
+     [687, 299],
+     [410, 299]
+    ],
+    [
+     [0, 300],
+     [429, 300],
+     [429, 302],
+     [0, 302]
+    ],
+    [
+     [672, 300],
+     [687, 300],
+     [687, 339],
+     [672, 339]
+    ],
+    [
+     [0, 303],
+     [189, 303],
+     [189, 304],
+     [0, 304]
+    ],
+    [
+     [240, 303],
+     [429, 303],
+     [429, 308],
+     [240, 308]
+    ],
+    [
+     [0, 305],
+     [18, 305],
+     [18, 310],
+     [0, 310]
+    ],
+    [
+     [69, 305],
+     [189, 305],
+     [189, 307],
+     [69, 307]
+    ],
+    [
+     [69, 308],
+     [112, 308],
+     [112, 310],
+     [69, 310]
+    ],
+    [
+     [175, 308],
+     [189, 308],
+     [189, 308],
+     [175, 308]
+    ],
+    [
+     [175, 309],
+     [429, 309],
+     [429, 313],
+     [175, 313]
+    ],
+    [
+     [0, 311],
+     [112, 311],
+     [112, 313],
+     [0, 313]
+    ],
+    [
+     [0, 314],
+     [429, 314],
+     [429, 316],
+     [0, 316]
+    ],
+    [
+     [0, 317],
+     [44, 317],
+     [44, 322],
+     [0, 322]
+    ],
+    [
+     [87, 317],
+     [429, 317],
+     [429, 322],
+     [87, 322]
+    ],
+    [
+     [0, 323],
+     [429, 323],
+     [429, 339],
+     [0, 339]
+    ],
+    [
+     [0, 340],
+     [687, 340],
+     [687, 342],
+     [0, 342]
+    ],
+    [
+     [0, 343],
+     [649, 343],
+     [649, 347],
+     [0, 347]
+    ],
+    [
+     [670, 343],
+     [687, 343],
+     [687, 348],
+     [670, 348]
+    ],
+    [
+     [0, 348],
+     [428, 348],
+     [428, 348],
+     [0, 348]
+    ],
+    [
+     [465, 348],
+     [529, 348],
+     [529, 353],
+     [465, 353]
+    ],
+    [
+     [567, 348],
+     [649, 348],
+     [649, 348],
+     [567, 348]
+    ],
+    [
+     [0, 349],
+     [275, 349],
+     [275, 352],
+     [0, 352]
+    ],
+    [
+     [280, 349],
+     [407, 349],
+     [407, 352],
+     [280, 352]
+    ],
+    [
+     [412, 349],
+     [428, 349],
+     [428, 352],
+     [412, 352]
+    ],
+    [
+     [567, 349],
+     [687, 349],
+     [687, 353],
+     [567, 353]
+    ],
+    [
+     [0, 353],
+     [428, 353],
+     [428, 353],
+     [0, 353]
+    ],
+    [
+     [0, 354],
+     [687, 354],
+     [687, 383],
+     [0, 383]
+    ]
+   ]
+  },
+  {
+   "id": "vgb.screen.main_street_03",
+   "section": "vgb.section.main_street",
+   "origin": [0, 704],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_03.png",
+   "overhead": "assets/painted/main_street/overhead_03.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_03_car_1.png",
+     "base_y": 51
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [275, 0],
+     [275, 0],
+     [0, 0]
+    ],
+    [
+     [280, 0],
+     [407, 0],
+     [407, 0],
+     [280, 0]
+    ],
+    [
+     [412, 0],
+     [428, 0],
+     [428, 0],
+     [412, 0]
+    ],
+    [
+     [465, 0],
+     [529, 0],
+     [529, 1],
+     [465, 1]
+    ],
+    [
+     [567, 0],
+     [687, 0],
+     [687, 1],
+     [567, 1]
+    ],
+    [
+     [0, 1],
+     [428, 1],
+     [428, 1],
+     [0, 1]
+    ],
+    [
+     [0, 2],
+     [687, 2],
+     [687, 44],
+     [0, 44]
+    ],
+    [
+     [0, 45],
+     [518, 45],
+     [518, 50],
+     [0, 50]
+    ],
+    [
+     [632, 45],
+     [687, 45],
+     [687, 50],
+     [632, 50]
+    ],
+    [
+     [0, 51],
+     [687, 51],
+     [687, 75],
+     [0, 75]
+    ],
+    [
+     [288, 76],
+     [402, 76],
+     [402, 319],
+     [288, 319]
+    ],
+    [
+     [0, 296],
+     [269, 296],
+     [269, 319],
+     [0, 319]
+    ],
+    [
+     [422, 296],
+     [687, 296],
+     [687, 319],
+     [422, 319]
+    ],
+    [
+     [0, 320],
+     [687, 320],
+     [687, 383],
+     [0, 383]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_arrival",
+     "at": [346, 360],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_arrival",
+     "rect": {
+      "x": 296,
+      "y": 378,
+      "w": 100,
+      "h": 6
+     },
+     "to": "vgb.screen.arrival_01",
+     "spawn": "from_main_street"
+    }
+   ]
+  }
+ ]
+}

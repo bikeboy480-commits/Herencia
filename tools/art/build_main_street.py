@@ -1,0 +1,234 @@
+"""Builds the painted main street (vgb.section.main_street) from its ground and movable pieces.
+
+    python tools/art/build_main_street.py
+
+The main street runs from the square's south mouth over the bridge to the arrival area. It was painted ground
+first (Matt, 2026-12-15): one ChatGPT painting of the whole street ground, then the buildings on top of it, both
+over a 3D blockout at the game camera (herencia-content art-src/main_village/main_street/). The buildings are
+kept as movable pieces so they can be placed by hand. art/painted/main_street/ holds:
+
+- ground.png      the ground painting (688 x 1088, origin = square canvas (656, 1056)); rows 0-32 square,
+                  760-1056 river + bridge, 1056-1088 arrival top
+- pieces.json     {"pieces": [{id, kind, image, at, shadow?, shadow_offset?, footprint?}]}; at = bottom centre of
+                  the image's box in section px. Kinds: yard (drawn on the ground), building, lamp, prop.
+- pieces/*.png    trimmed RGBA images; *_shadow.png = masks darkening the ground under them
+- wires           (in pieces.json) [{"a": "pole_1:0", "b": "a2_papeleria:0", "sag": 5}]: overhead wires between
+                  hook points. A piece lists its hooks as "hook": [[dx, dy], ...] relative to its `at`, so wires
+                  follow poles and houses when they are moved. A wire ending on a building gets a wall bracket.
+- overhead.png    written by this script: overhead_base.png (if any) plus the wires
+
+Composite order: ground, yards, shadows (ground x 0.74, snapped to the section palette), then buildings, lamps
+and props by base row. Every non-yard piece becomes a walk-behind cutout and blocks a footprint at its base.
+Re-running with nothing moved writes the same files.
+
+Screens: 01 cross street and row A, 02 row B, 03 river walk and bridge. Exits: top to the square (screen 08),
+bottom to the arrival area (screen 01).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools" / "art"))
+from build_square import rects, _spans, _dump  # noqa: E402
+
+SRC = REPO / "art" / "painted" / "main_street"
+PACK = REPO / "content" / "village_greybox"
+OUT = PACK / "assets" / "painted" / "main_street"
+SECTION = "vgb.section.main_street"
+PALETTE = "vgb.palette.arrival"
+SIZE = (688, 384)
+OVERLAP = 32
+CELLS = {1: (0, 0), 2: (0, 352), 3: (0, 704)}
+SHADOW = np.array([0.74, 0.74, 0.80])
+DEFAULT_DEPTH = {"building": 40, "lamp": 4, "prop": 6}
+
+# ground you can't walk on: river water and bank walls outside the bridge deck, bridge parapets
+BLOCKED = [(0, 780, 270, 1000), (422, 780, 688, 1000), (270, 780, 288, 1024), (403, 780, 422, 1024)]
+
+EXTRA = {
+    1: {"spawns": [{"id": "from_square", "at": [346, 40], "facing": "down"}],
+        "exits": [{"id": "to_square", "rect": {"x": 296, "y": 0, "w": 100, "h": 6},
+                   "to": "vgb.screen.square_08", "spawn": "from_main_street"}]},
+    3: {"spawns": [{"id": "from_arrival", "at": [346, 360], "facing": "up"}],
+        "exits": [{"id": "to_arrival", "rect": {"x": 296, "y": 378, "w": 100, "h": 6},
+                   "to": "vgb.screen.arrival_01", "spawn": "from_main_street"}]},
+}
+
+
+def screen_id(n: int) -> str:
+    return f"vgb.screen.main_street_{n:02d}"
+
+
+def palette() -> np.ndarray:
+    plan = json.loads((PACK / "world_plan" / "main_village.json").read_text(encoding="utf-8"))
+    p = next(p for p in plan["palettes"] if p["id"] == PALETTE)
+    cols = [c for r in p["ramps"] for c in r["colors"]]
+    return np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in cols])
+
+
+def box_of(piece: dict, img: Image.Image) -> tuple[int, int]:
+    """Top-left of a piece's image in section px (at = bottom centre)."""
+    x, y = piece["at"]
+    return x - (img.width - 1) // 2, y - img.height
+
+
+def compose():
+    ground = np.array(Image.open(SRC / "ground.png").convert("RGB"))
+    H, W = ground.shape[:2]
+    pieces = json.loads((SRC / "pieces.json").read_text(encoding="utf-8"))["pieces"]
+    imgs = {p["id"]: Image.open(REPO / p["image"]).convert("RGBA") for p in pieces}
+    canvas = Image.fromarray(ground).convert("RGBA")
+    for p in (p for p in pieces if p["kind"] == "yard"):
+        canvas.alpha_composite(imgs[p["id"]], box_of(p, imgs[p["id"]]))
+    out = np.array(canvas.convert("RGB"))
+    shadow = np.zeros((H, W), bool)
+    for p in pieces:
+        if "shadow" not in p:
+            continue
+        m = np.array(Image.open(REPO / p["shadow"]).convert("L")) > 127
+        x0, y0 = box_of(p, imgs[p["id"]])
+        dx, dy = p.get("shadow_offset", [0, 0])
+        x0, y0 = x0 + dx, y0 + dy
+        sx, sy = max(0, -x0), max(0, -y0)
+        sub = shadow[y0 + sy:y0 + m.shape[0], x0 + sx:x0 + m.shape[1]]
+        sub |= m[sy:sy + sub.shape[0], sx:sx + sub.shape[1]]
+    if shadow.any():
+        pal = palette()
+        d = out[shadow].astype(float) * SHADOW
+        out[shadow] = pal[np.argmin(((d[:, None, :] - pal[None]) ** 2).sum(-1), 1)]
+    canvas = Image.fromarray(out).convert("RGBA")
+    standing = sorted((p for p in pieces if p["kind"] != "yard"), key=lambda p: (p["at"][1], p["id"]))
+    masks = []
+    for p in standing:
+        im = imgs[p["id"]]
+        x0, y0 = box_of(p, im)
+        canvas.alpha_composite(im, (x0, y0))
+        layer = Image.new("RGBA", (W, H))
+        layer.alpha_composite(im, (x0, y0))
+        masks.append((p, np.array(layer)[..., 3] > 0))
+    return np.array(canvas.convert("RGB")), masks, pieces, (W, H), imgs
+
+
+def walk_mask(pieces, size, imgs):
+    W, H = size
+    walk = np.ones((H, W), bool)
+    for x0, y0, x1, y1 in BLOCKED:
+        walk[y0:y1, x0:x1] = False
+    for p in pieces:
+        if p["kind"] == "yard":
+            continue
+        w, d = p.get("footprint", [imgs[p["id"]].width, DEFAULT_DEPTH.get(p["kind"], 6)])
+        x, y = p["at"]
+        walk[max(0, y - d):y, max(0, x - w // 2):max(0, x - w // 2 + w)] = False
+    return walk
+
+
+WIRE = (61, 52, 69)          # darkest village ink
+BRACKET_LIGHT = (154, 152, 147)
+
+
+def hook_point(ref: str, by_id: dict) -> tuple[tuple[float, float], dict]:
+    pid, _, idx = ref.partition(":")
+    p = by_id[pid]
+    dx, dy = p["hook"][int(idx or 0)]
+    return (p["at"][0] + dx, p["at"][1] + dy), p
+
+
+def draw_wires(pieces: list, size: tuple[int, int]) -> Image.Image:
+    """Overhead layer: the optional painted base plus every wire in pieces.json, as 1 px hanging curves."""
+    W, H = size
+    base = SRC / "overhead_base.png"
+    out = np.array(Image.open(base).convert("RGBA")) if base.exists() else np.zeros((H, W, 4), np.uint8)
+    doc = json.loads((SRC / "pieces.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in pieces}
+    for w in doc.get("wires", []):
+        (x0, y0), _ = hook_point(w["a"], by_id)
+        (x1, y1), pb = hook_point(w["b"], by_id)
+        sag = float(w.get("sag", 4))
+        n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 2
+        prev = None
+        for t in np.linspace(0, 1, n):
+            x = x0 + (x1 - x0) * t
+            y = y0 + (y1 - y0) * t + 4 * sag * t * (1 - t)
+            px, py = int(round(x)), int(round(y))
+            if (px, py) != prev and 0 <= px < W and 0 <= py < H:
+                out[py, px] = WIRE + (255,)
+            prev = (px, py)
+        if pb["kind"] == "building":           # wall bracket where the service drop ends
+            bx, by = int(round(x1)), int(round(y1))
+            out[by:by + 2, bx - 1:bx + 1] = WIRE + (255,)
+            out[by, bx - 1] = BRACKET_LIGHT + (255,)
+    return Image.fromarray(out)
+
+
+def main() -> None:
+    g, masks, pieces, size, imgs = compose()
+    walk = walk_mask(pieces, size, imgs)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.png"):
+        old.unlink()
+    Image.fromarray(g).save(SRC / "composite.png")
+    overhead = draw_wires(pieces, size)
+    overhead.save(SRC / "overhead.png")
+    Image.fromarray((walk * 255).astype(np.uint8)).save(SRC / "walk.png")
+    screens = []
+    for n, (ox, oy) in CELLS.items():
+        Image.fromarray(g[oy:oy + SIZE[1], ox:ox + SIZE[0]]).convert("RGBA").save(OUT / f"screen_{n:02d}.png")
+        sc = {"id": screen_id(n), "section": SECTION, "origin": [ox, oy], "size": list(SIZE),
+              "image": f"assets/painted/main_street/screen_{n:02d}.png"}
+        # every screen gets an overhead layer (empty until wires go in) so the seam check compares like with like
+        overhead.crop((ox, oy, ox + SIZE[0], oy + SIZE[1])).save(OUT / f"overhead_{n:02d}.png")
+        sc["overhead"] = f"assets/painted/main_street/overhead_{n:02d}.png"
+        cutouts = []
+        for p, m in masks:
+            sub = m[oy:oy + SIZE[1], ox:ox + SIZE[0]]
+            if not sub.any():
+                continue
+            local = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
+            local[sub, :3] = g[oy:oy + SIZE[1], ox:ox + SIZE[0]][sub]
+            local[sub, 3] = 255
+            name = f"front_{n:02d}_{p['id']}.png"
+            Image.fromarray(local).save(OUT / name)
+            cutouts.append({"image": f"assets/painted/main_street/{name}", "base_y": min(SIZE[1], max(0, p["at"][1] - oy))})
+        if cutouts:
+            sc["cutouts"] = cutouts
+        sc["ground"] = [[[x0, y0], [x1 - 1, y0], [x1 - 1, y1 - 1], [x0, y1 - 1]]
+                        for x0, y0, x1, y1 in rects(walk[oy:oy + SIZE[1], ox:ox + SIZE[0]])]
+        sc.update(EXTRA.get(n, {}))
+        screens.append(sc)
+
+    doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
+           "screens": screens}
+    (PACK / "painted" / "main_street.json").write_text(_dump(doc), encoding="utf-8")
+
+    plan_path = PACK / "world_plan" / "main_village.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
+             "links": ["vgb.section.arrival", "vgb.section.square"], "palette": PALETTE,
+             "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
+    # replaced where it stands, so rebuilding one section never reorders the plan
+    ids = [s["id"] for s in plan["sections"]]
+    if SECTION in ids:
+        plan["sections"][ids.index(SECTION)] = entry
+    else:
+        plan["sections"].append(entry)
+    joins = [j for j in plan.get("joins", []) if not j["id"].startswith("vgb.join.main_street_")]
+    for a, b in ((1, 2), (2, 3)):
+        ax, ay = CELLS[a]
+        prof = walk[ay + SIZE[1] - OVERLAP // 2, ax:ax + SIZE[0]]
+        joins.append({"id": f"vgb.join.main_street_{a:02d}_{b:02d}", "a": screen_id(a), "b": screen_id(b),
+                      "edge": "south", "overlap": OVERLAP, "first": "a", "walk": _spans(prof)})
+    plan["joins"] = sorted(joins, key=lambda j: j["id"])
+    plan_path.write_text(_dump(plan), encoding="utf-8")
+    print(f"{len(screens)} screens, {sum(len(s['ground']) for s in screens)} walk rects, "
+          f"{sum(len(s.get('cutouts', [])) for s in screens)} cutouts")
+
+
+if __name__ == "__main__":
+    main()

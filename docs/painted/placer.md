@@ -20,7 +20,15 @@ not kept.
    - The green walk area is hidden. Click the eye next to **WalkArea** in the Scene panel to see
      where feet can go.
    - A thing's position is its base (bottom centre), the spot it stands on.
-4. Press **Save positions**. Takes 10 to 20 seconds. The panel shows what moved, then either
+   - **Copy:** select a thing and press **Ctrl+D**, then drag the copy into place. It becomes a new
+     thing with its own name (lamp_5), the same picture, and for a house the same shadow, owner
+     and purpose.
+   - **Delete:** select a thing and press **Delete**.
+   - **Add from library:** pick a prop in the list under Save positions (cars, carts, planters,
+     benches, pots, lamps, stalls) and press **Add from library**. It appears in the middle of the
+     view, selected; drag it into place. It takes the owner and purpose of the same prop elsewhere.
+4. Press **Save positions**. Takes 10 to 20 seconds. The panel shows what moved, was added or was
+   removed, then either
    "Saved. Checks passed." or "NOT SAVED" with the reason (for example a lamp not standing on
    paving). Nothing is changed when it says NOT SAVED: move it somewhere valid and save again.
 5. Commit and push the changed files (GitHub Desktop is fine), or tell Claude "I moved things on
@@ -44,7 +52,10 @@ Main street houses are separate pieces on a clean ground, so they can.
 - `tools/placer/sections.json`: per section, the canvas to show and the source files of movable
   things (`file`, `list` = key path of the list, `kind`, `image_root`, `anchor` = `opaque` for
   game props or `image` for main street pieces). A section appears only when its files exist.
-- `tools/placer/placer.py save`: writes only the moved `at` values into the sources, runs the
+- `tools/placer/placer.py save`: makes the sources match the scene (moved `at`; a node sharing
+  another's `placer_key` is a Ctrl+D copy and becomes a deep copy with a fresh id; an item with no
+  node is deleted; nothing else in the files changes), then reopens the section after adds or
+  removes so keys stay right. Then it runs the
   section's build scripts, then the validator. New errors put every file back (exit 1).
 - Builders must rebuild byte for byte when nothing moved (`tests/placer`), or a save would undo
   hand edits. To add a section: make its builder re-runnable, then add an entry to sections.json.

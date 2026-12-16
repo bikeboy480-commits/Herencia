@@ -16,8 +16,7 @@ row 1056 of the main street section canvas):
                   light pools; this script draws night_glow_NN.png from it and adds each screen's lights
 
 Screens: 01 farm and tiendita, 02 bus stop and fonda, 03 road in and orchard. The fourth cell (agave
-edge and pasture) is not painted yet. Until the main street is in the game, a test link joins the
-road's north end to the square's main street mouth (square screen 08).
+edge and pasture) is screen 04. The road's north end leads up the main street (tools/art/build_main_street.py).
 """
 from __future__ import annotations
 
@@ -46,9 +45,9 @@ CELLS = {1: (0, 0), 2: (656, 0), 3: (0, 352), 4: (656, 352)}
 CUT_SCREEN = {"c3r7": 1, "c4r7": 2, "c3r8": 3, "c4r8": 4}
 
 EXTRA = {
-    1: {"spawns": [{"id": "from_square", "at": [346, 24], "facing": "down"}],
-        "exits": [{"id": "to_square", "rect": {"x": 296, "y": 0, "w": 100, "h": 6},
-                   "to": "vgb.screen.square_08", "spawn": "from_arrival"}]},
+    1: {"spawns": [{"id": "from_main_street", "at": [346, 24], "facing": "down"}],
+        "exits": [{"id": "to_main_street", "rect": {"x": 296, "y": 0, "w": 100, "h": 6},
+                   "to": "vgb.screen.main_street_03", "spawn": "from_arrival"}]},
     2: {"spawns": [{"id": "bus_stop", "at": [204, 200], "facing": "down"}]},
 }
 
@@ -142,7 +141,7 @@ def main() -> None:
     plan_path = PACK / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 4,
-             "links": ["vgb.section.square"], "palette": PALETTE,
+             "links": ["vgb.section.main_street"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]

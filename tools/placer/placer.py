@@ -7,13 +7,15 @@
 tools/placer/sections.json names, per section, the canvas to show and the source files that hold
 movable things (props, lights, building pieces). Each movable thing is an object with an "id" and
 an "at" ([x, y] in section pixels; for art, the bottom centre of its opaque box, as the game places
-props). `list` prints what the editor needs as JSON. `save` writes the new "at" values into the
-source files (nothing else in them changes), runs the section's build scripts, then the validator.
+props). `list` prints what the editor needs as JSON. `save` makes the source files match the scene:
+new "at" values, copies made with Ctrl+D (new items with fresh ids) and deleted things; then it runs the section's build scripts, then the validator.
 If the validator finds errors that were not there before the save, every file the save touched is
 put back and the exit code is 1, so a bad move never stays in the game data.
 """
 from __future__ import annotations
 
+import copy
+import io
 import json
 import re
 import subprocess
@@ -24,6 +26,8 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parents[2]
 SECTIONS = Path(__file__).resolve().parent / "sections.json"
+# Library art that "Add from library" offers on every section with an "add" entry.
+LIBRARY = ["content/village_greybox/assets/painted/props"]
 
 
 def sections() -> dict:
@@ -79,7 +83,28 @@ def list_section(name: str) -> dict:
                 if item.get("layer") == "overhead":
                     entry["overhead"] = True
             out["items"].append(entry)
+    if "add" in sec:
+        src = sec["sources"][int(sec["add"].get("source", 0))]
+        out["library"] = [{"name": p.stem, "image": str(p),
+                           "offset": _offset(p, False, src.get("anchor", "opaque"))}
+                          for d in LIBRARY for p in sorted((REPO / d).glob("*.png"))]
     return out
+
+
+def _new_item(sec: dict, items: list, image: str, used: set, name: str, at) -> dict:
+    """A thing added from the library: a copy of the first item that already uses the same art (so it
+    keeps that item's owner, purpose and anchor), else the section's "add" defaults."""
+    add = sec["add"]
+    src = sec["sources"][int(add.get("source", 0))]
+    path = Path(image).resolve()
+    root = (REPO / src.get("image_root", "")).resolve()
+    rel = path.relative_to(root).as_posix()
+    same = next((i for i in items if i.get("image") == rel), None)
+    new = copy.deepcopy(same) if same is not None else dict(add.get("defaults", {}))
+    new["id"] = _fresh_id(name, path.stem, used)
+    new["image"] = rel
+    new["at"] = [int(round(at[0])), int(round(at[1]))]
+    return {"id": new.pop("id"), **new}
 
 
 def dump_like(text: str, doc) -> str:
@@ -146,14 +171,87 @@ def _errors() -> list[str]:
                    if i["severity"] == "error"})
 
 
-def save(name: str, moves: dict) -> int:
+def _fresh_id(wanted: str, original: str, used: set) -> str:
+    """The node's own name when it makes a good new id (Godot names a copy lamp_2 -> lamp_3), else the
+    original's id with the next free number."""
+    cand = re.sub(r"[^a-z0-9_]", "_", wanted.lower()).strip("_")
+    if cand and cand not in used and re.fullmatch(r"[a-z0-9_]+", cand):
+        return cand
+    base = re.sub(r"_?\d+$", "", original) or original
+    n = 2
+    while f"{base}_{n}" in used:
+        n += 1
+    return f"{base}_{n}"
+
+
+def apply_scene(name: str, things: list) -> tuple[list, list, list]:
+    """Makes the source files match the scene: moves, copies (Ctrl+D in the editor: a node sharing
+    another's key becomes a new item copied from it, with a fresh id) and deletions (an item with no
+    node left). Returns (moved, added, removed) ids."""
+    sec = sections()[name]
+    by_key: dict[str, list] = {}
+    for t in things:
+        by_key.setdefault(str(t["key"]), []).append(t)
+    moved, added, removed = [], [], []
+    for si, src in enumerate(sec["sources"]):
+        path = REPO / src["file"]
+        text = path.read_text(encoding="utf-8")
+        doc = json.loads(text)
+        items = _items_of(doc, src.get("list", ""))
+        used = {str(i["id"]) for i in items}
+        out = []
+        changed = False
+        for item in items:
+            nodes = by_key.get(f"{si}:{item['id']}", [])
+            if not nodes:
+                removed.append(str(item["id"]))
+                continue
+            # the node still named like the item keeps it; any other node with its key is a copy
+            keep = next((n for n in nodes if str(n.get("name", "")) == str(item["id"])), nodes[0])
+            at = [int(round(keep["at"][0])), int(round(keep["at"][1]))]
+            if list(item["at"]) != at:
+                item["at"] = at
+                moved.append(str(item["id"]))
+                changed = True
+            out.append(item)
+            for n in nodes:
+                if n is keep:
+                    continue
+                new = copy.deepcopy(item)
+                new["id"] = _fresh_id(str(n.get("name", "")), str(item["id"]), used)
+                used.add(new["id"])
+                new["at"] = [int(round(n["at"][0])), int(round(n["at"][1]))]
+                out.append(new)
+                added.append(f"{new['id']} (copy of {item['id']})")
+        if "add" in sec and int(sec["add"].get("source", 0)) == si:
+            for n in by_key.get(f"new:{si}", []):
+                new = _new_item(sec, items, str(n["image"]), used, str(n.get("name", "")), n["at"])
+                used.add(new["id"])
+                out.append(new)
+                added.append(f"{new['id']} (new {Path(str(n['image'])).stem})")
+        # items are changed in place, so compare ids too: a move alone leaves out == items
+        if changed or [i["id"] for i in out] != [i["id"] for i in items]:
+            items[:] = out
+            path.write_text(dump_like(text, doc), encoding="utf-8")
+    return moved, added, removed
+
+
+def save(name: str, moves) -> int:
     sec = sections()[name]
     before = _git_files()
-    moved = apply_moves(name, moves)
-    if not moved:
-        print("Nothing moved, nothing saved.")
+    if isinstance(moves, dict) and "things" in moves:
+        moved, added, removed = apply_scene(name, moves["things"])
+    else:
+        moved, added, removed = apply_moves(name, moves), [], []
+    if not (moved or added or removed):
+        print("Nothing changed, nothing saved.")
         return 0
-    print(f"Moved {len(moved)}: {', '.join(moved)}")
+    if moved:
+        print(f"Moved {len(moved)}: {', '.join(moved)}")
+    if added:
+        print(f"Added {len(added)}: {', '.join(added)}")
+    if removed:
+        print(f"Removed {len(removed)}: {', '.join(removed)}")
     for script in sec.get("build", []):
         run = subprocess.run([sys.executable, str(REPO / script)], capture_output=True, text=True, cwd=REPO)
         if run.returncode != 0:
@@ -161,6 +259,7 @@ def save(name: str, moves: dict) -> int:
             print(f"NOT SAVED: {script} failed, everything was put back.\n{run.stdout}{run.stderr}")
             return 1
         print(run.stdout.strip())
+    _keep_same_pixels(before)
     after = _errors()
     if after:
         now = _snapshot_errors_before(before)
@@ -173,6 +272,25 @@ def save(name: str, moves: dict) -> int:
             return 1
     print("Saved. Checks passed.")
     return 0
+
+
+def _keep_same_pixels(before: dict[str, bytes]) -> None:
+    """A rebuild re-encodes every PNG, and another Pillow or OS writes other bytes for the same
+    pixels. Puts the old bytes back where the pixels did not change, so a save only touches what moved."""
+    for path, data in before.items():
+        p = Path(path)
+        if p.suffix != ".png" or not p.exists():
+            continue
+        new = p.read_bytes()
+        if new == data:
+            continue
+        try:
+            with Image.open(p) as a, Image.open(io.BytesIO(data)) as b:
+                same = a.mode == b.mode and a.size == b.size and a.tobytes() == b.tobytes()
+        except OSError:
+            continue
+        if same:
+            p.write_bytes(data)
 
 
 def _snapshot_errors_before(before: dict[str, bytes]) -> list[str]:
