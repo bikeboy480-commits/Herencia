@@ -769,25 +769,6 @@
    ]
   },
   {
-   "id": "stall_table",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/vendor_table_shaded.png",
-   "at": [
-    150,
-    600
-   ],
-   "shadow": "art/painted/main_street/pieces/vendor_table_shaded_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    66,
-    8
-   ]
-  },
-  {
    "id": "stall_clothes",
    "kind": "prop",
    "image": "art/painted/main_street/pieces/clothing_rack.png",
@@ -811,8 +792,8 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/food_cart_glass_shaded.png",
    "at": [
-    120,
-    650
+    60,
+    668
    ],
    "shadow": "art/painted/main_street/pieces/food_cart_glass_shaded_shadow.png",
    "shadow_offset": [

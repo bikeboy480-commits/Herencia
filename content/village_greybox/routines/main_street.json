@@ -1,0 +1,499 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.main_street",
+   "section": "vgb.section.main_street",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "vend_produce",
+     "sprite": "vgb.spr.res_produce",
+     "speed": 0,
+     "start": [
+      112,
+      606
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vend_ropa",
+     "sprite": "vgb.spr.hombre_3",
+     "speed": 0,
+     "start": [
+      178,
+      606
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vend_carrito",
+     "sprite": "vgb.spr.hombre_2",
+     "speed": 0,
+     "start": [
+      104,
+      672
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "barrendero",
+     "sprite": "vgb.spr.hombre_0",
+     "speed": 20,
+     "start": [
+      90,
+      506
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         118,
+         508
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         90,
+         506
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mujer_calle",
+     "sprite": "vgb.spr.mujer_1",
+     "speed": 34,
+     "start": [
+      270,
+      40
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         270,
+         250
+        ]
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         270,
+         480
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         700
+        ]
+       ],
+       [
+        "go",
+        [
+         330,
+         760
+        ]
+       ],
+       [
+        "go",
+        [
+         346,
+         1070
+        ]
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         360,
+         760
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         740
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         500
+        ]
+       ],
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         420,
+         280
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         40
+        ]
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        [
+         270,
+         40
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hombre_calle",
+     "sprite": "vgb.spr.hombre_1",
+     "speed": 40,
+     "start": [
+      420,
+      1060
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        1
+       ],
+       [
+        "go",
+        [
+         360,
+         1010
+        ]
+       ],
+       [
+        "go",
+        [
+         346,
+         780
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         740
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         300
+        ]
+       ],
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         420,
+         60
+        ]
+       ],
+       [
+        "go",
+        [
+         600,
+         60
+        ]
+       ],
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        [
+         270,
+         60
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         300
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         740
+        ]
+       ],
+       [
+        "go",
+        [
+         346,
+         780
+        ]
+       ],
+       [
+        "go",
+        [
+         346,
+         1010
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         1060
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "nino_calle",
+     "sprite": "vgb.spr.nino_1",
+     "speed": 52,
+     "start": [
+      40,
+      70
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        1
+       ],
+       [
+        "go",
+        [
+         640,
+         70
+        ]
+       ],
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         40,
+         70
+        ]
+       ],
+       [
+        "wait",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "abuela_pan",
+     "sprite": "vgb.spr.abuela_2",
+     "speed": 24,
+     "start": [
+      270,
+      320
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        4
+       ],
+       [
+        "go",
+        [
+         270,
+         470
+        ]
+       ],
+       [
+        "go",
+        [
+         268,
+         502
+        ]
+       ],
+       [
+        "go",
+        [
+         204,
+         502
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        8
+       ],
+       [
+        "go",
+        [
+         268,
+         502
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         320
+        ]
+       ],
+       [
+        "wait",
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "abuela_abarrotes",
+     "sprite": "vgb.spr.abuela_3",
+     "speed": 26,
+     "start": [
+      420,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        5
+       ],
+       [
+        "go",
+        [
+         420,
+         704
+        ]
+       ],
+       [
+        "go",
+        [
+         497,
+         704
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "go",
+        [
+         420,
+         704
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         560
+        ]
+       ],
+       [
+        "wait",
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
