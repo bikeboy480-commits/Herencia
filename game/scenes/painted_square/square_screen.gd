@@ -590,6 +590,8 @@ func _person(registry: ContentRegistry, sprite: String, at: Vector2, tint: Color
 func _night() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	# glow is light itself: lamps must not light it again (that turned lit glass lime)
+	add.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	for sc in screens:
 		var g := _layer(sc, "night_glow", 1, self)
 		if g == null:
@@ -670,9 +672,10 @@ func live(delta: float) -> void:
 	rs.global_shader_parameter_set("light_lift", _v3(gr["lift"]))
 	rs.global_shader_parameter_set("light_tint", _v3(gr["colour"]))
 	var on := smoothstep(0.35, 0.8, dark)
-	var t := _tint.color
+	# Additive glow is not darkened by the CanvasModulate, so it keeps its own colour. (It used to be
+	# raised by 1 / tint, which clipped to near white and turned warm glass yellow and lime.)
 	for g in _glows:
-		g.self_modulate = Color(1.0 / t.r, 1.0 / t.g, 1.0 / t.b, on)
+		g.self_modulate = Color(1, 1, 1, on)
 		g.visible = on > 0.01
 	for l in _lights:
 		l.energy = float(l.get_meta("strength")) * on * (1.0 + 0.03 * sin(clock * 9.0 + l.position.x))

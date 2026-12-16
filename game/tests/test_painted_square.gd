@@ -142,6 +142,24 @@ func test_rooms_skip_the_night_grade() -> String:
 	return ""
 
 
+func test_night_glow_keeps_its_own_colour() -> String:
+	# Raising the glow by 1 / tint clipped it to near white (warm glass read yellow and lime).
+	var s := _spawn()
+	s.dark = 1.0
+	s.clock = 0.0
+	for i in int(s.loop_s() / STEP):
+		s.live(STEP)
+		if s.dark >= 1.0:
+			break
+	var bad := 0
+	for g in s._glows:
+		var c: Color = g.self_modulate
+		if c.r != 1.0 or c.g != 1.0 or c.b != 1.0:
+			bad += 1
+	s.queue_free()
+	return "" if bad == 0 else "%d glow layers recoloured at night" % bad
+
+
 func _grade(d: float) -> Dictionary:
 	return load("res://scenes/painted_square/square_screen.gd").grade_at(d)
 
