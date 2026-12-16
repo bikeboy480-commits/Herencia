@@ -39,6 +39,7 @@ One standard every painted area meets. Each area then adds its own palette and r
 - Paint in neutral daylight. Dusk and night come from the game's lighting, never painted in.
 - Lamps, windows and shop fronts glow at night from the light map. Glow colour comes from the area palette.
 - Painted sun light (cast shadows, lit highlights) is flattened and colour graded as light falls (D-068, `painted_light.gdshader`), so paintings keep their daylight shading and still read as dusk and night.
+- A screen may carry a `normal` layer (walls face the street, ground and roofs face up; the main street builder writes one from its pieces). Its lights then carry a `height`, and each lamp lights the walls that face it, pools on the ground under it and leaves roofs dark. Screens without one keep the flat pool.
 
 ## 7. Life and detail
 - Follows the area recipe (village: `square-recipe.md`). No dead patch bigger than about 3x3 cells except open spaces that are designed to be open.

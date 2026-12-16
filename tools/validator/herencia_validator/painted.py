@@ -159,7 +159,7 @@ class PaintedChecker:
     @staticmethod
     def _layers(s, p):
         out = [(s["image"], p + "/image")]
-        for key in ("overhead", "night_glow"):
+        for key in ("overhead", "night_glow", "normal"):
             if key in s:
                 out.append((s[key], f"{p}/{key}"))
         for j, c in enumerate(s.get("cutouts", [])):
@@ -503,11 +503,11 @@ class PaintedChecker:
             elif rp.endswith("/overhead") and sum(alpha[1:255]):
                 v.err("E_PAINTED_ALPHA", ctx, rp, "{n} pixels are partly transparent; alpha must be 0 or 255",
                       n=sum(alpha[1:255]))
-            if not rp.endswith("/night_glow"):
+            if not rp.endswith(("/night_glow", "/normal")):
                 self._check_density(img, ctx, rp)
             if rp == p + "/image":
                 self._check_edges(img, ctx, rp, rel, painting=True)
-            if palette is not None and not rp.endswith("/night_glow"):
+            if palette is not None and not rp.endswith(("/night_glow", "/normal")):
                 colors = img.getcolors(maxcolors=w * h) or []
                 off = {c[:3] for _, c in colors if c[3] > 0} - palette
                 if off:

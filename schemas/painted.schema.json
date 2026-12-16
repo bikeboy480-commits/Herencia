@@ -77,6 +77,11 @@
             "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
             "description": "Additive glow under people at night. Soft alpha allowed; not palette checked."
           },
+          "normal": {
+            "type": "string",
+            "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Normal map (x right, y up, z out) for the whole screen, so lights fall by shape: walls facing a lamp light up, roofs stay dark. Not palette checked."
+          },
           "cutouts": {
             "type": "array",
             "items": {
@@ -154,6 +159,13 @@
                   "minimum": 0,
                   "maximum": 2,
                   "default": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 512,
+                  "default": 0,
+                  "description": "How high the light hangs, in pixels, for screens with a normal layer."
                 }
               }
             }

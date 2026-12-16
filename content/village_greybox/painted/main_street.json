@@ -88,6 +88,22 @@
      "base_y": 384
     }
    ],
+   "night_glow": "assets/painted/main_street/night_glow_01.png",
+   "normal": "assets/painted/main_street/normal_01.png",
+   "lights": [
+    {
+     "at": [283, 196],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
+    },
+    {
+     "at": [405, 196],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
+    }
+   ],
    "ground": [
     [
      [0, 0],
@@ -466,6 +482,34 @@
     {
      "image": "assets/painted/main_street/front_02_car_1.png",
      "base_y": 384
+    }
+   ],
+   "night_glow": "assets/painted/main_street/night_glow_02.png",
+   "normal": "assets/painted/main_street/normal_02.png",
+   "lights": [
+    {
+     "at": [283, 62],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
+    },
+    {
+     "at": [405, 62],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
+    },
+    {
+     "at": [283, 241],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
+    },
+    {
+     "at": [405, 241],
+     "radius": 150,
+     "strength": 1.5,
+     "height": 100
     }
    ],
    "ground": [
@@ -940,6 +984,8 @@
      "base_y": 51
     }
    ],
+   "night_glow": "assets/painted/main_street/night_glow_03.png",
+   "normal": "assets/painted/main_street/normal_03.png",
    "ground": [
     [
      [0, 0],

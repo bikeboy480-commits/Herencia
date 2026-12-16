@@ -33,6 +33,8 @@ const READ_RANGE := 28.0
 const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
 const LIGHT_SHADER := preload("res://scenes/painted_square/painted_light.gdshader")
+## The same grade, lit by shape, for screens that carry a `normal` layer (main street).
+const NORMAL_SHADER := preload("res://scenes/painted_square/painted_light_normal.gdshader")
 ## The grade at day, mid dusk (and mid dawn) and night (D-068): how much painted sun light is
 ## flattened, saturation, colour, gamma and lift. Night colour stays the old NIGHT tint.
 const GRADES := {
@@ -511,6 +513,10 @@ func _light(s: Sprite2D, sc: Dictionary) -> void:
 				m.set_shader_parameter("soft", soft_copy(tex.get_image()))
 				m.set_shader_parameter("has_soft", true)
 				m.set_shader_parameter("soft_size", Vector2(tex.get_size()))
+			var normal: Texture2D = registry.pack_texture(sc["_pack"], str(sc["normal"])) if sc.has("normal") else null
+			if normal != null:
+				m.shader = NORMAL_SHADER
+				m.set_shader_parameter("normal_tex", normal)
 		_light_mats[key] = m
 	s.material = _light_mats[key]
 
@@ -618,6 +624,8 @@ func _night() -> void:
 			light.texture_scale = float(l["radius"]) / 128.0
 			light.color = Color("#ffb84a")
 			light.position = _origin(sc) + Vector2(l["at"][0], l["at"][1])
+			# how high the lamp hangs, for screens lit by shape (a normal layer); 0 keeps the flat pool
+			light.height = float(l.get("height", 0))
 			light.set_meta("strength", float(l.get("strength", 1.0)))
 			add_child(light)
 			_lights.append(light)
