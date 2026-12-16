@@ -132,3 +132,15 @@ def test_keep_same_pixels_puts_back_old_bytes(tmp_path):
     Image.new("RGBA", (4, 4), (9, 9, 9, 255)).save(q)
     placer._keep_same_pixels({str(p): old, str(q): q_old})
     assert p.read_bytes() == old and q.read_bytes() != q_old
+
+
+def test_apply_scene_writes_a_plain_move(tmp_path, monkeypatch):
+    """A move with no copy or delete must reach the file (it once compared the list to itself)."""
+    src = tmp_path / "pieces.json"
+    src.write_text(json.dumps({"pieces": [{"id": "a", "image": "a.png", "at": [1, 2]}]}, indent=1) + "\n")
+    cfg = tmp_path / "sections.json"
+    cfg.write_text(json.dumps({"t": {"canvas": "", "sources": [{"file": str(src), "list": "pieces"}]}}))
+    monkeypatch.setattr(placer, "SECTIONS", cfg)
+    monkeypatch.setattr(placer, "REPO", tmp_path)
+    assert placer.apply_scene("t", [{"key": "0:a", "name": "a", "at": [9, 2]}])[0] == ["a"]
+    assert json.loads(src.read_text(encoding="utf-8"))["pieces"][0]["at"] == [9, 2]

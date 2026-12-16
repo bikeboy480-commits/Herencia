@@ -200,6 +200,7 @@ def apply_scene(name: str, things: list) -> tuple[list, list, list]:
         items = _items_of(doc, src.get("list", ""))
         used = {str(i["id"]) for i in items}
         out = []
+        changed = False
         for item in items:
             nodes = by_key.get(f"{si}:{item['id']}", [])
             if not nodes:
@@ -211,6 +212,7 @@ def apply_scene(name: str, things: list) -> tuple[list, list, list]:
             if list(item["at"]) != at:
                 item["at"] = at
                 moved.append(str(item["id"]))
+                changed = True
             out.append(item)
             for n in nodes:
                 if n is keep:
@@ -227,7 +229,8 @@ def apply_scene(name: str, things: list) -> tuple[list, list, list]:
                 used.add(new["id"])
                 out.append(new)
                 added.append(f"{new['id']} (new {Path(str(n['image'])).stem})")
-        if out != items or len(out) != len(items):
+        # items are changed in place, so compare ids too: a move alone leaves out == items
+        if changed or [i["id"] for i in out] != [i["id"] for i in items]:
             items[:] = out
             path.write_text(dump_like(text, doc), encoding="utf-8")
     return moved, added, removed
