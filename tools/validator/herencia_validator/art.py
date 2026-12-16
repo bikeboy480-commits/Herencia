@@ -291,6 +291,10 @@ class ArtChecker:
                         loc=Local(label), x=x, y=y)
 
     # ------------------------------------------------------------------ files
+    # The painted prop library (tools/placer/placer.py LIBRARY) holds spares for hand placement in the Placer,
+    # so a library prop that no document uses yet is not a stray asset.
+    LIBRARY_PREFIX = "assets/painted/props/"
+
     def check_files(self, pack, referenced: set[str], warn_unused: bool = True):
         err, warn = self.v.err, self.v.warn
         images = audio = 0
@@ -309,7 +313,7 @@ class ArtChecker:
                     self._check_pixels(pack, rel, category, img)
             else:
                 audio += 1
-            if warn_unused and rel not in referenced:
+            if warn_unused and rel not in referenced and not rel.startswith(self.LIBRARY_PREFIX):
                 warn("W_ASSET_UNUSED", pack, "", "asset is not referenced by any document", file=rel)
         self.stats[pack.id] = {"images": images, "audio": audio}
 

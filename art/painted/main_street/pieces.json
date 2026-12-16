@@ -326,7 +326,7 @@
    "image": "content/village_greybox/assets/painted/props/crates_0_85.png",
    "at": [
     548,
-    706
+    695
    ]
   },
   {
@@ -335,7 +335,7 @@
    "image": "content/village_greybox/assets/painted/props/crates_2_85.png",
    "at": [
     447,
-    706
+    695
    ]
   },
   {
@@ -646,6 +646,158 @@
    "footprint": [
     43,
     40
+   ]
+  },
+  {
+   "id": "stall_produce",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/produce_stall.png",
+   "at": [
+    60,
+    600
+   ],
+   "shadow": "art/painted/main_street/pieces/produce_stall_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    80,
+    8
+   ]
+  },
+  {
+   "id": "stall_table",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/vendor_table_shaded.png",
+   "at": [
+    150,
+    600
+   ],
+   "shadow": "art/painted/main_street/pieces/vendor_table_shaded_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    66,
+    8
+   ]
+  },
+  {
+   "id": "stall_clothes",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/clothing_rack.png",
+   "at": [
+    225,
+    600
+   ],
+   "shadow": "art/painted/main_street/pieces/clothing_rack_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    74,
+    8
+   ]
+  },
+  {
+   "id": "cart_food",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/food_cart_glass_shaded.png",
+   "at": [
+    120,
+    650
+   ],
+   "shadow": "art/painted/main_street/pieces/food_cart_glass_shaded_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    66,
+    8
+   ]
+  },
+  {
+   "id": "brooms_tin_shop",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/broom_tub.png",
+   "at": [
+    44,
+    494
+   ],
+   "shadow": "art/painted/main_street/pieces/broom_tub_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    36,
+    8
+   ]
+  },
+  {
+   "id": "bucket_tin_shop",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/bucket_white.png",
+   "at": [
+    66,
+    494
+   ],
+   "shadow": "art/painted/main_street/pieces/bucket_white_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    14,
+    8
+   ]
+  },
+  {
+   "id": "garrafon_rack_abarrotes",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/garrafon_rack_stocked.png",
+   "at": [
+    522,
+    695
+   ],
+   "shadow": "art/painted/main_street/pieces/garrafon_rack_stocked_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    20,
+    8
+   ]
+  },
+  {
+   "id": "garrafon_abarrotes",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/garrafon.png",
+   "at": [
+    539,
+    695
+   ],
+   "shadow": "art/painted/main_street/pieces/garrafon_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    13,
+    8
    ]
   }
  ],
