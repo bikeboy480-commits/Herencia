@@ -143,7 +143,12 @@ def main() -> None:
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 4,
              "links": ["vgb.section.main_street"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
-    plan["sections"] = [s for s in plan["sections"] if s["id"] != SECTION] + [entry]
+    # replaced where it stands, so rebuilding one section never reorders the plan
+    ids = [s["id"] for s in plan["sections"]]
+    if SECTION in ids:
+        plan["sections"][ids.index(SECTION)] = entry
+    else:
+        plan["sections"].append(entry)
     village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
     extra = json.loads((SRC / "palette-extra.json").read_text(encoding="utf-8"))["ramps"]
     plan["palettes"] = [p for p in plan["palettes"] if p["id"] != PALETTE] + [
@@ -157,7 +162,7 @@ def main() -> None:
             else walk[ay + SIZE[1] - OVERLAP // 2, ax:ax + SIZE[0]]
         joins.append({"id": f"vgb.join.arrival_{a:02d}_{b:02d}", "a": sa["id"], "b": by[b]["id"], "edge": edge,
                       "overlap": OVERLAP, "first": "a", "walk": _spans(prof)})
-    plan["joins"] = joins
+    plan["joins"] = sorted(joins, key=lambda j: j["id"])  # id order, so every builder writes the same file
     plan_path.write_text(_dump(plan), encoding="utf-8")
     print(f"{len(screens)} screens, {sum(len(s['ground']) for s in screens)} walk rects, "
           f"{sum(len(s.get('cutouts', [])) for s in screens)} cutouts, {len(joins)} joins in plan")

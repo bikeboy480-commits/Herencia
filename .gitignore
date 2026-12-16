@@ -4,6 +4,7 @@ content/**/*.import
 export/
 build/
 game/content/
+game/placer_work/
 
 # Python
 __pycache__/
