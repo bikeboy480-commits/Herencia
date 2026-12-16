@@ -11,16 +11,19 @@
    "image": "assets/painted/arrival/screen_01.png",
    "overhead": "assets/painted/arrival/overhead_01.png",
    "night_glow": "assets/painted/arrival/night_glow_01.png",
+   "normal": "assets/painted/arrival/normal_01.png",
    "lights": [
     {
      "at": [92, 160],
      "radius": 40,
-     "strength": 0.4
+     "strength": 0.4,
+     "height": 40
     },
     {
      "at": [484, 186],
      "radius": 60,
-     "strength": 0.7
+     "strength": 0.7,
+     "height": 48
     }
    ],
    "cutouts": [
@@ -236,16 +239,19 @@
    "image": "assets/painted/arrival/screen_02.png",
    "overhead": "assets/painted/arrival/overhead_02.png",
    "night_glow": "assets/painted/arrival/night_glow_02.png",
+   "normal": "assets/painted/arrival/normal_02.png",
    "lights": [
     {
      "at": [77, 165],
      "radius": 45,
-     "strength": 0.45
+     "strength": 0.45,
+     "height": 40
     },
     {
      "at": [445, 192],
      "radius": 120,
-     "strength": 0.8
+     "strength": 0.8,
+     "height": 60
     }
    ],
    "cutouts": [
@@ -441,6 +447,7 @@
    "size": [688, 384],
    "image": "assets/painted/arrival/screen_03.png",
    "overhead": "assets/painted/arrival/overhead_03.png",
+   "normal": "assets/painted/arrival/normal_03.png",
    "cutouts": [
     {
      "image": "assets/painted/arrival/front_c3r8_tree1.png",
@@ -665,6 +672,7 @@
    "size": [688, 384],
    "image": "assets/painted/arrival/screen_04.png",
    "overhead": "assets/painted/arrival/overhead_04.png",
+   "normal": "assets/painted/arrival/normal_04.png",
    "cutouts": [
     {
      "image": "assets/painted/arrival/front_c4r8_trough.png",

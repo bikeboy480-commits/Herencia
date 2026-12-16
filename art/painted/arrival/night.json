@@ -1,5 +1,5 @@
 {
- "about": "Night lighting for the arrival area, section pixels. windows: rects whose dark pixels (glass, open doorways, shutter gaps) glow warm at night (strength 0-1, default 1). lights: warm pools on the ground and walls (PointLight2D), at = where the light falls, radius px, strength 0-1.",
+ "about": "Night lighting for the arrival area, section pixels. windows: rects whose dark pixels (glass, open doorways, shutter gaps) glow warm at night (strength 0-1, default 1). lights: warm pools on the ground and walls (PointLight2D), at = where the light falls, radius px, strength 0-1, height = how high the light hangs (px), so it lights walls by shape.",
  "windows": [
   {
    "id": "farm_shutters",
@@ -65,7 +65,8 @@
     160
    ],
    "radius": 40,
-   "strength": 0.4
+   "strength": 0.4,
+   "height": 40
   },
   {
    "id": "tienda_front",
@@ -74,7 +75,8 @@
     186
    ],
    "radius": 60,
-   "strength": 0.7
+   "strength": 0.7,
+   "height": 48
   },
   {
    "id": "caseta_door",
@@ -83,7 +85,8 @@
     165
    ],
    "radius": 45,
-   "strength": 0.45
+   "strength": 0.45,
+   "height": 40
   },
   {
    "id": "fonda_porch",
@@ -92,7 +95,8 @@
     192
    ],
    "radius": 120,
-   "strength": 0.8
+   "strength": 0.8,
+   "height": 60
   }
  ]
 }

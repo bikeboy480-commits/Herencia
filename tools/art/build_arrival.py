@@ -12,6 +12,9 @@ row 1056 of the main street section canvas):
 - overhead.png    pieces always drawn over people (the welcome arch's band)
 - walk.png        where feet may go (white), on a 4 px grid
 - cutouts/*.png   masks of painted things people walk behind; cutouts/bases.json gives each base row
+- normal_model.png  surface normals (x right, y up, z out) rendered from the 3D blockout at the game camera
+                  (herencia-content art-src/main_village/arrival/blockout/normals.py), without tree canopies;
+                  this script shapes trees from their painted cutouts and writes normal_NN.png (D-068 step 2)
 - night.json      windows that glow at night (their dark pixels: glass, doorways, shutter gaps) and warm
                   light pools; this script draws night_glow_NN.png from it and adds each screen's lights
 
@@ -79,6 +82,46 @@ def night_glow(g: np.ndarray, windows: list) -> Image.Image:
     return Image.fromarray(out)
 
 
+# normals (D-068 step 2), as in build_main_street: walls face the camera and a little down the screen
+N_WALL = (0.0, -0.447, 0.894)
+# painted pieces that stand upright whatever the blockout says (thin, or moved by the painter)
+UPRIGHT = {"c3r7_pole", "c3r7_cross", "c3r8_arch_pier_w", "c3r8_arch_pier_e", "c4r7_ramada_post",
+           "c3r8_maize_south"}
+# tree cutouts: canopy shaped as a dome over the painted crown, trunk upright
+TREES = {"c3r7_jacaranda", "c3r8_tree1", "c3r8_tree2", "c3r8_tree3", "c3r8_tree4", "c3r8_tree5", "c4r8_huizache"}
+TRUNK_SHARE = 0.25          # bottom share of a tree cutout's height that is trunk
+
+
+def encode_normal(n) -> np.ndarray:
+    return np.round((np.asarray(n, np.float32) + 1) / 2 * 255).astype(np.uint8)
+
+
+def normal_map(masks: dict) -> Image.Image:
+    """The blockout's normals, with upright pieces facing the camera and tree crowns as domes over the
+    painted crown (ChatGPT moved some trees off the guide)."""
+    n = np.asarray(Image.open(SRC / "normal_model.png").convert("RGB")).copy()
+    for name, m in masks.items():
+        if name in UPRIGHT:
+            n[m] = encode_normal(N_WALL)
+        elif name in TREES:
+            ys, xs = np.nonzero(m)
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            trunk = y1 - (y1 - y0) * TRUNK_SHARE
+            crown = m & (np.arange(m.shape[0])[:, None] < trunk)
+            cy = (y0 + trunk) / 2
+            ry, rx = max((trunk - y0) / 2, 1), max((x1 - x0) / 2, 1)
+            cx = (x0 + x1) / 2
+            yy, xx = np.nonzero(crown)
+            u, v = (xx + 0.5 - cx) / rx, (yy + 0.5 - cy) / ry
+            w = np.sqrt(np.clip(1 - u * u - v * v, 0, 1)) + 0.3
+            vec = np.stack([u, -v, w], -1)
+            vec /= np.linalg.norm(vec, axis=-1, keepdims=True)
+            n[m & ~crown] = encode_normal(N_WALL)
+            n[yy, xx] = np.round((vec + 1) / 2 * 255).astype(np.uint8)
+    out = np.dstack([n, np.full(n.shape[:2], 255, np.uint8)])
+    return Image.fromarray(out)
+
+
 def screen_id(n: int) -> str:
     return f"vgb.screen.arrival_{n:02d}"
 
@@ -91,6 +134,8 @@ def main() -> None:
     g = np.asarray(ground)
     night = json.loads((SRC / "night.json").read_text(encoding="utf-8"))
     glow = night_glow(g, night["windows"])
+    normal = normal_map({name: np.asarray(Image.open(SRC / "cutouts" / f"{name}.png").convert("RGBA"))[..., 3] > 0
+                         for name in bases})
     lit = set()
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.png"):
@@ -110,8 +155,11 @@ def main() -> None:
         if gl.getbbox():
             gl.save(OUT / f"night_glow_{n:02d}.png")
             sc["night_glow"] = f"assets/painted/arrival/night_glow_{n:02d}.png"
+        normal.crop(box).save(OUT / f"normal_{n:02d}.png")
+        sc["normal"] = f"assets/painted/arrival/normal_{n:02d}.png"
         # each light belongs to the first screen holding it, so overlaps do not light twice
-        lights = [{"at": [l["at"][0] - ox, l["at"][1] - oy], "radius": l["radius"], "strength": l["strength"]}
+        lights = [{"at": [l["at"][0] - ox, l["at"][1] - oy], "radius": l["radius"], "strength": l["strength"],
+                   "height": l.get("height", 0)}
                   for l in night["lights"] if l["id"] not in lit
                   and ox <= l["at"][0] < ox + SIZE[0] and oy <= l["at"][1] < oy + SIZE[1]]
         lit |= {l["id"] for l in night["lights"] if ox <= l["at"][0] < ox + SIZE[0] and oy <= l["at"][1] < oy + SIZE[1]}
