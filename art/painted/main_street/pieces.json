@@ -558,7 +558,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_herbs.png",
    "at": [
-    95,
+    134,
     497
    ]
   },
@@ -567,7 +567,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/planter.png",
    "at": [
-    77,
+    106,
     492
    ]
   },
@@ -836,44 +836,6 @@
    "margin": 1,
    "footprint": [
     66,
-    8
-   ]
-  },
-  {
-   "id": "brooms_tin_shop",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/broom_tub.png",
-   "at": [
-    16,
-    494
-   ],
-   "shadow": "art/painted/main_street/pieces/broom_tub_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    36,
-    8
-   ]
-  },
-  {
-   "id": "bucket_tin_shop",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/bucket_white.png",
-   "at": [
-    92,
-    494
-   ],
-   "shadow": "art/painted/main_street/pieces/bucket_white_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    14,
     8
    ]
   },
