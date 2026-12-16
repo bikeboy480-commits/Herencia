@@ -21,48 +21,6 @@
    "margin": 1
   },
   {
-   "id": "a2_papeleria",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/a2_papeleria.png",
-   "at": [
-    188,
-    255
-   ],
-   "shadow": "art/painted/main_street/pieces/a2_papeleria_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "hook": [
-    [
-     66,
-     -74
-    ]
-   ]
-  },
-  {
-   "id": "a3_ferreteria",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/a3_ferreteria.png",
-   "at": [
-    492,
-    255
-   ],
-   "shadow": "art/painted/main_street/pieces/a3_ferreteria_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "hook": [
-    [
-     -57,
-     -74
-    ]
-   ]
-  },
-  {
    "id": "a4_house",
    "kind": "building",
    "image": "art/painted/main_street/pieces/a4_house.png",
@@ -71,21 +29,6 @@
     244
    ],
    "shadow": "art/painted/main_street/pieces/a4_house_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1
-  },
-  {
-   "id": "b1_house",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/b1_house.png",
-   "at": [
-    50,
-    482
-   ],
-   "shadow": "art/painted/main_street/pieces/b1_house_shadow.png",
    "shadow_offset": [
     0,
     0
@@ -109,27 +52,6 @@
    "hook": [
     [
      69,
-     -74
-    ]
-   ]
-  },
-  {
-   "id": "b3_farmacia",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/b3_farmacia.png",
-   "at": [
-    490,
-    477
-   ],
-   "shadow": "art/painted/main_street/pieces/b3_farmacia_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "hook": [
-    [
-     -51,
      -74
     ]
    ]
@@ -169,21 +91,6 @@
      -74
     ]
    ]
-  },
-  {
-   "id": "c2_house",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/c2_house.png",
-   "at": [
-    624,
-    692
-   ],
-   "shadow": "art/painted/main_street/pieces/c2_house_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1
   },
   {
    "id": "lamp_1",
@@ -391,7 +298,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_talavera_agave.png",
    "at": [
-    680,
+    660,
     701
    ]
   },
@@ -538,6 +445,132 @@
     649,
     259
    ]
+  },
+  {
+   "id": "t02_raw_block",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t02_raw_block.png",
+   "at": [
+    155,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t02_raw_block_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     33,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t15_lilac",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t15_lilac.png",
+   "at": [
+    231,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t15_lilac_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     29,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t13_adobe",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t13_adobe.png",
+   "at": [
+    498,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t13_adobe_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -53,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t03_tin_shop",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t03_tin_shop.png",
+   "at": [
+    47,
+    491
+   ],
+   "shadow": "art/painted/main_street/pieces/t03_tin_shop_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     41,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t06_laundry",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t06_laundry.png",
+   "at": [
+    500,
+    491
+   ],
+   "shadow": "art/painted/main_street/pieces/t06_laundry_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -41,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t07_zaguan",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t07_zaguan.png",
+   "at": [
+    616,
+    692
+   ],
+   "shadow": "art/painted/main_street/pieces/t07_zaguan_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -48,
+     -74
+    ]
+   ]
   }
  ],
  "wires": [
@@ -563,12 +596,12 @@
   },
   {
    "a": "pole_1:0",
-   "b": "a2_papeleria:0",
+   "b": "t15_lilac:0",
    "sag": 6
   },
   {
    "a": "pole_1:1",
-   "b": "a3_ferreteria:0",
+   "b": "t13_adobe:0",
    "sag": 3
   },
   {
@@ -578,7 +611,7 @@
   },
   {
    "a": "pole_2:1",
-   "b": "b3_farmacia:0",
+   "b": "t06_laundry:0",
    "sag": 3
   },
   {
