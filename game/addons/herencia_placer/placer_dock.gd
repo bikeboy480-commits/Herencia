@@ -31,7 +31,7 @@ func _ready() -> void:
 	_save.pressed.connect(func(): _run(_save_positions))
 	add_child(_save)
 	var help := Label.new()
-	help.text = "Drag things in the 2D view. Arrow keys nudge 1 px. Save puts them in the game and runs the checks."
+	help.text = "Drag things in the 2D view. Arrow keys nudge 1 px. Ctrl+D copies, Delete removes. Save puts it all in the game and runs the checks."
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(help)
 	_log = RichTextLabel.new()
@@ -119,6 +119,12 @@ func _load_sections() -> void:
 	_say("Ready. Pick a section and press Open section.")
 
 
+func _select(name: String) -> void:
+	for i in _sections.item_count:
+		if str(_sections.get_item_metadata(i)) == name:
+			_sections.select(i)
+
+
 func _section() -> String:
 	if _sections.item_count == 0 or _sections.selected < 0:
 		return ""
@@ -184,7 +190,7 @@ func _save_positions() -> void:
 	var name := str(root.get_meta(PlacerScene.SECTION))
 	var moves_path := ProjectSettings.globalize_path(WORK.path_join(name + "_moves.json"))
 	var f := FileAccess.open(moves_path, FileAccess.WRITE)
-	f.store_string(JSON.stringify(PlacerScene.moves(root)))
+	f.store_string(JSON.stringify({"things": PlacerScene.things(root)}))
 	f.close()
 	_say("Saving and checking (about 10 to 20 seconds)...")
 	var r: Array = await _python_run(PackedStringArray([_script(), "save", name, moves_path]))
@@ -193,3 +199,7 @@ func _save_positions() -> void:
 	_say(str(r[1]).strip_edges(), "lightgreen" if r[0] == 0 else "orange")
 	if r[0] == 0:
 		EditorInterface.save_scene()
+		if str(r[1]).contains("Added") or str(r[1]).contains("Removed"):
+			# copies now have their own ids: open again so the next save sees them as themselves
+			_select(name)
+			await _open_section()

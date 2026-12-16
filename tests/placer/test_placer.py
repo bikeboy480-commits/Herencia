@@ -67,3 +67,29 @@ def test_builders_rebuild_shipped_data_unchanged(name):
     finally:
         for p, data in before.items():
             p.write_bytes(data)
+
+
+def test_apply_scene_copies_and_deletes(tmp_path, monkeypatch):
+    src = tmp_path / "pieces.json"
+    src.write_text(json.dumps({"pieces": [
+        {"id": "lamp_1", "kind": "lamp", "image": "l.png", "at": [10, 20]},
+        {"id": "lamp_2", "kind": "lamp", "image": "l.png", "at": [30, 20]},
+        {"id": "a1_house", "kind": "building", "image": "h.png", "shadow": "s.png", "at": [50, 90]},
+    ]}, indent=1) + "\n", encoding="utf-8")
+    cfg = tmp_path / "sections.json"
+    cfg.write_text(json.dumps({"t": {"canvas": "", "sources": [{"file": str(src), "list": "pieces"}]}}))
+    monkeypatch.setattr(placer, "SECTIONS", cfg)
+    monkeypatch.setattr(placer, "REPO", tmp_path)
+    things = [
+        {"key": "0:lamp_1", "name": "lamp_1", "at": [11, 20]},
+        {"key": "0:lamp_1", "name": "lamp_2", "at": [70, 20]},   # Ctrl+D copy; lamp_2 is taken
+        {"key": "0:a1_house", "name": "a1_house", "at": [50, 90]},
+        {"key": "0:a1_house", "name": "a1_house2", "at": [150, 90]},
+    ]
+    moved, added, removed = placer.apply_scene("t", things)
+    assert moved == ["lamp_1"] and removed == ["lamp_2"]
+    doc = json.loads(src.read_text(encoding="utf-8"))["pieces"]
+    ids = [p["id"] for p in doc]
+    assert ids == ["lamp_1", "lamp_3", "a1_house", "a1_house2"], ids
+    assert doc[1]["at"] == [70, 20] and doc[1]["image"] == "l.png"
+    assert doc[3]["shadow"] == "s.png" and doc[3]["at"] == [150, 90]
