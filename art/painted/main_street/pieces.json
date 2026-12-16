@@ -20,13 +20,14 @@
    "image": "art/painted/main_street/pieces/a1_house.png",
    "at": [
     57,
-    267
+    268
    ],
    "shadow": "art/painted/main_street/pieces/a1_house_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "a2_papeleria",
@@ -34,13 +35,14 @@
    "image": "art/painted/main_street/pieces/a2_papeleria.png",
    "at": [
     188,
-    283
+    284
    ],
    "shadow": "art/painted/main_street/pieces/a2_papeleria_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "yard_a_e",
@@ -57,13 +59,14 @@
    "image": "art/painted/main_street/pieces/a3_ferreteria.png",
    "at": [
     492,
-    275
+    276
    ],
    "shadow": "art/painted/main_street/pieces/a3_ferreteria_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "a4_house",
@@ -71,13 +74,14 @@
    "image": "art/painted/main_street/pieces/a4_house.png",
    "at": [
     622,
-    264
+    265
    ],
    "shadow": "art/painted/main_street/pieces/a4_house_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "yard_b_w",
@@ -94,13 +98,14 @@
    "image": "art/painted/main_street/pieces/b1_house.png",
    "at": [
     50,
-    510
+    511
    ],
    "shadow": "art/painted/main_street/pieces/b1_house_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "b2_panaderia",
@@ -108,13 +113,14 @@
    "image": "art/painted/main_street/pieces/b2_panaderia.png",
    "at": [
     181,
-    519
+    520
    ],
    "shadow": "art/painted/main_street/pieces/b2_panaderia_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "yard_b_e",
@@ -131,13 +137,14 @@
    "image": "art/painted/main_street/pieces/b3_farmacia.png",
    "at": [
     490,
-    499
+    500
    ],
    "shadow": "art/painted/main_street/pieces/b3_farmacia_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "b4_estetica",
@@ -145,13 +152,14 @@
    "image": "art/painted/main_street/pieces/b4_estetica.png",
    "at": [
     618,
-    513
+    514
    ],
    "shadow": "art/painted/main_street/pieces/b4_estetica_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "yard_c_e",
@@ -168,13 +176,14 @@
    "image": "art/painted/main_street/pieces/c1_abarrotes.png",
    "at": [
     496,
-    681
+    682
    ],
    "shadow": "art/painted/main_street/pieces/c1_abarrotes_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "c2_house",
@@ -182,13 +191,14 @@
    "image": "art/painted/main_street/pieces/c2_house.png",
    "at": [
     624,
-    681
+    682
    ],
    "shadow": "art/painted/main_street/pieces/c2_house_shadow.png",
    "shadow_offset": [
     0,
     0
-   ]
+   ],
+   "margin": 1
   },
   {
    "id": "lamp_1",
