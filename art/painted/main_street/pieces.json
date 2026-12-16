@@ -346,8 +346,8 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/planter.png",
    "at": [
-    60,
-    671
+    44,
+    663
    ]
   },
   {
@@ -355,8 +355,8 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/planter.png",
    "at": [
-    236,
-    671
+    215,
+    661
    ]
   },
   {
@@ -364,8 +364,8 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bench.png",
    "at": [
-    185,
-    689
+    144,
+    666
    ]
   },
   {
@@ -409,7 +409,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
    "at": [
-    682,
+    675,
     253
    ]
   },
@@ -436,8 +436,107 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
    "at": [
+    432,
+    523
+   ]
+  },
+  {
+   "id": "bin_2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
+   "at": [
     447,
     534
+   ]
+  },
+  {
+   "id": "bin_3",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
+   "at": [
+    258,
+    304
+   ]
+  },
+  {
+   "id": "bin_4",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
+   "at": [
+    17,
+    243
+   ]
+  },
+  {
+   "id": "shine_2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/shine_2.png",
+   "at": [
+    66,
+    675
+   ]
+  },
+  {
+   "id": "pot_s_ivy",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_s_ivy.png",
+   "at": [
+    444,
+    493
+   ]
+  },
+  {
+   "id": "pot_m_yellow_cactus",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_yellow_cactus.png",
+   "at": [
+    461,
+    493
+   ]
+  },
+  {
+   "id": "pot_m_palm",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_palm.png",
+   "at": [
+    124,
+    502
+   ]
+  },
+  {
+   "id": "pot_m_herbs",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_herbs.png",
+   "at": [
+    95,
+    497
+   ]
+  },
+  {
+   "id": "planter",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/planter.png",
+   "at": [
+    77,
+    492
+   ]
+  },
+  {
+   "id": "crates_1_80",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/crates_1_80.png",
+   "at": [
+    153,
+    503
+   ]
+  },
+  {
+   "id": "baskets_80",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/baskets_80.png",
+   "at": [
+    649,
+    259
    ]
   }
  ],
