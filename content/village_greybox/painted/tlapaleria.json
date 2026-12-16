@@ -1,0 +1,148 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.tlapaleria_01",
+   "section": "vgb.section.tlapaleria",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    288,
+    272
+   ],
+   "image": "assets/painted/tlapaleria/ground.png",
+   "overhead": "assets/painted/tlapaleria/overhead.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/tlapaleria/front_counter.png",
+     "base_y": 182
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      144,
+      120
+     ],
+     "radius": 180,
+     "strength": 1.0
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      183
+     ],
+     [
+      271,
+      183
+     ],
+     [
+      271,
+      255
+     ],
+     [
+      16,
+      255
+     ]
+    ],
+    [
+     [
+      56,
+      256
+     ],
+     [
+      231,
+      256
+     ],
+     [
+      231,
+      271
+     ],
+     [
+      56,
+      271
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 30,
+     "y": 228,
+     "w": 21,
+     "h": 11
+    },
+    {
+     "x": 244,
+     "y": 214,
+     "w": 13,
+     "h": 13
+    }
+   ],
+   "spots": [
+    {
+     "id": "tlapalero",
+     "at": [
+      144,
+      164
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      144,
+      248
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 100,
+      "y": 262,
+      "w": 88,
+      "h": 10
+     },
+     "to": "vgb.screen.main_street_02",
+     "spawn": "from_tlapaleria"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 256,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [
+      {
+       "x": 226,
+       "y": 40,
+       "w": 31,
+       "h": 58
+      }
+     ],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}

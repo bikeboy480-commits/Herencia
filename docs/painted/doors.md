@@ -126,6 +126,22 @@ section clock's `first_hour` (the hour when the looping day starts, default 9). 
 7:00 to 21:00. Not yet: a door in the building ledger switching between `open` and `closed_sign`
 by hours (the portal arch has no ledger door), and opening hours on a sign while open.
 
+## Main street shops (gate 1 grey-boxes)
+
+Matt (2026-12-16): open more main street shops, plot or not, for more chances to talk. Three rooms,
+each a different kind of exchange, built by `tools/greybox/build_main_street_shops.py` (zero gens;
+`--plans DIR` writes labelled plan pictures; screenshots `tools/godot/capture_shops.gd`):
+
+| Room | Street building | Exchange | Spots |
+|---|---|---|---|
+| `vgb.section.panaderia` 336x256 | `b2_panaderia` (row B west) | self-service: tray and tongs, racks, glass island, pay at the till; bakery behind a half wall | `cajera`, `panadero` |
+| `vgb.section.farmacia` 304x224 | `a4_house` (row A east) | everything behind a glass counter; waiting nook, coin scale, consulting-room door | `farmaceutica` |
+| `vgb.section.tlapaleria` 288x272 | `t03_tin_shop` (row B west) | shutter-wide front, customer strip, stock behind a long counter: ask or describe | `tlapalero` |
+
+The street side is data on the building piece: `"door": {rect, to, exit, spawn}` in
+`art/painted/main_street/pieces.json`; `build_main_street.py` writes the exit at the door's foot and a
+`from_<room>` spawn, so the door moves with its building. Spots are left for Curriculum to fill.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.

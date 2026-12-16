@@ -23,6 +23,10 @@ kept as movable pieces so they can be placed by hand. art/painted/main_street/ h
                   [x0, y0, x1, y1], glow at night by their dark pixels; an open doorway spills light on the ground.
                   normal_NN.png (walls face the street, ground and roofs face
                   up) lets each lamp light the walls that face it.
+- doors           (in pieces.json, D-062) a building's "door": {"rect": local [x0, y0, x1, y1], "to": room screen,
+                  "exit": "to_<room>", "spawn": spawn id in the room}: an exit on the sidewalk at the door's foot and
+                  a spawn "from_<room>" just in front of it, on the screen that holds them, so a shop door moves with
+                  its building.
 
 Composite order: ground, yards, shadows (ground x 0.74, snapped to the section palette), then buildings, lamps
 and props by base row. Every non-yard piece becomes a walk-behind cutout and blocks a footprint at its base.
@@ -66,6 +70,30 @@ EXTRA = {
         "exits": [{"id": "to_arrival", "rect": {"x": 296, "y": 378, "w": 100, "h": 6},
                    "to": "vgb.screen.arrival_01", "spawn": "from_main_street"}]},
 }
+
+
+def door_links(pieces: list, imgs: dict) -> dict:
+    """Exits and spawns of the shop doors, by screen number (the first screen holding both)."""
+    out: dict = {}
+    for p in pieces:
+        door = p.get("door")
+        if not door:
+            continue
+        bx, by = box_of(p, imgs[p["id"]])
+        x0, _, x1, y1 = door["rect"]
+        ex, ey, ew = bx + x0 + 2, by + y1 + 1, x1 - x0 - 4
+        sx, sy = bx + (x0 + x1) // 2, ey + 18
+        for n, (ox, oy) in CELLS.items():
+            if ox <= ex and ex + ew <= ox + SIZE[0] and oy <= ey and sy < oy + SIZE[1]:
+                room = door["exit"].removeprefix("to_")
+                links = out.setdefault(n, {"spawns": [], "exits": []})
+                links["exits"].append({"id": door["exit"], "rect": {"x": ex - ox, "y": ey - oy, "w": ew, "h": 8},
+                                       "to": door["to"], "spawn": door["spawn"]})
+                links["spawns"].append({"id": f"from_{room}", "at": [sx - ox, sy - oy], "facing": "down"})
+                break
+        else:
+            sys.exit(f"door of {p['id']} is on no screen")
+    return out
 
 
 def screen_id(n: int) -> str:
@@ -308,6 +336,7 @@ def main() -> None:
     overhead.save(SRC / "overhead.png")
     Image.fromarray((walk * 255).astype(np.uint8)).save(SRC / "walk.png")
     screens = []
+    doors = door_links(pieces, imgs)
     for n, (ox, oy) in CELLS.items():
         Image.fromarray(g[oy:oy + SIZE[1], ox:ox + SIZE[0]]).convert("RGBA").save(OUT / f"screen_{n:02d}.png")
         sc = {"id": screen_id(n), "section": SECTION, "origin": [ox, oy], "size": list(SIZE),
@@ -343,7 +372,10 @@ def main() -> None:
                              "height": l["height"]} for l in here]
         sc["ground"] = [[[x0, y0], [x1 - 1, y0], [x1 - 1, y1 - 1], [x0, y1 - 1]]
                         for x0, y0, x1, y1 in rects(walk[oy:oy + SIZE[1], ox:ox + SIZE[0]])]
-        sc.update(EXTRA.get(n, {}))
+        extra = {k: list(v) for k, v in EXTRA.get(n, {}).items()}
+        for k, v in doors.get(n, {}).items():
+            extra[k] = extra.get(k, []) + v
+        sc.update(extra)
         screens.append(sc)
 
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",

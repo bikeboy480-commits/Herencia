@@ -1,0 +1,206 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.panaderia_01",
+   "section": "vgb.section.panaderia",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    336,
+    256
+   ],
+   "image": "assets/painted/panaderia/ground.png",
+   "overhead": "assets/painted/panaderia/overhead.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/panaderia/front_half_wall.png",
+     "base_y": 182
+    },
+    {
+     "image": "assets/painted/panaderia/front_island.png",
+     "base_y": 166
+    },
+    {
+     "image": "assets/painted/panaderia/front_till.png",
+     "base_y": 186
+    },
+    {
+     "image": "assets/painted/panaderia/front_trays.png",
+     "base_y": 212
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      268,
+      70
+     ],
+     "radius": 140,
+     "strength": 1.0
+    },
+    {
+     "at": [
+      150,
+      132
+     ],
+     "radius": 170,
+     "strength": 1.0
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      98
+     ],
+     [
+      205,
+      98
+     ],
+     [
+      205,
+      239
+     ],
+     [
+      16,
+      239
+     ]
+    ],
+    [
+     [
+      206,
+      183
+     ],
+     [
+      319,
+      183
+     ],
+     [
+      319,
+      239
+     ],
+     [
+      206,
+      239
+     ]
+    ],
+    [
+     [
+      252,
+      240
+     ],
+     [
+      299,
+      240
+     ],
+     [
+      299,
+      255
+     ],
+     [
+      252,
+      255
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 104,
+     "y": 140,
+     "w": 81,
+     "h": 27
+    },
+    {
+     "x": 24,
+     "y": 160,
+     "w": 73,
+     "h": 27
+    },
+    {
+     "x": 302,
+     "y": 198,
+     "w": 17,
+     "h": 15
+    }
+   ],
+   "spots": [
+    {
+     "id": "cajera",
+     "at": [
+      60,
+      150
+     ],
+     "solid": true
+    },
+    {
+     "id": "panadero",
+     "at": [
+      262,
+      164
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      276,
+      230
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 252,
+      "y": 246,
+      "w": 48,
+      "h": 10
+     },
+     "to": "vgb.screen.main_street_02",
+     "spawn": "from_panaderia"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_racks",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 196,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    },
+    {
+     "id": "back_bakery",
+     "wall": {
+      "x": 212,
+      "y": 8,
+      "w": 108,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}

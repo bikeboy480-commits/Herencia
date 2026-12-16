@@ -67,7 +67,18 @@
     0
    ],
    "margin": 1,
-   "wall_top": 78
+   "wall_top": 78,
+   "door": {
+    "rect": [
+     22,
+     98,
+     48,
+     157
+    ],
+    "to": "vgb.screen.farmacia_01",
+    "exit": "to_farmacia",
+    "spawn": "from_street"
+   }
   },
   {
    "id": "b2_panaderia",
@@ -115,7 +126,18 @@
      116,
      222
     ]
-   ]
+   ],
+   "door": {
+    "rect": [
+     82,
+     160,
+     116,
+     222
+    ],
+    "to": "vgb.screen.panaderia_01",
+    "exit": "to_panaderia",
+    "spawn": "from_street"
+   }
   },
   {
    "id": "b4_estetica",
@@ -681,7 +703,18 @@
      -74
     ]
    ],
-   "wall_top": 53
+   "wall_top": 53,
+   "door": {
+    "rect": [
+     34,
+     66,
+     87,
+     135
+    ],
+    "to": "vgb.screen.tlapaleria_01",
+    "exit": "to_tlapaleria",
+    "spawn": "from_street"
+   }
   },
   {
    "id": "t06_laundry",
