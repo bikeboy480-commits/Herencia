@@ -33,7 +33,13 @@
     0,
     0
    ],
-   "margin": 1
+   "margin": 1,
+   "hook": [
+    [
+     66,
+     -74
+    ]
+   ]
   },
   {
    "id": "a3_ferreteria",
@@ -48,7 +54,13 @@
     0,
     0
    ],
-   "margin": 1
+   "margin": 1,
+   "hook": [
+    [
+     -57,
+     -74
+    ]
+   ]
   },
   {
    "id": "a4_house",
@@ -93,7 +105,13 @@
     0,
     0
    ],
-   "margin": 1
+   "margin": 1,
+   "hook": [
+    [
+     69,
+     -74
+    ]
+   ]
   },
   {
    "id": "b3_farmacia",
@@ -108,7 +126,13 @@
     0,
     0
    ],
-   "margin": 1
+   "margin": 1,
+   "hook": [
+    [
+     -51,
+     -74
+    ]
+   ]
   },
   {
    "id": "b4_estetica",
@@ -138,7 +162,13 @@
     0,
     0
    ],
-   "margin": 1
+   "margin": 1,
+   "hook": [
+    [
+     -58,
+     -74
+    ]
+   ]
   },
   {
    "id": "c2_house",
@@ -158,10 +188,10 @@
   {
    "id": "lamp_1",
    "kind": "lamp",
-   "image": "art/painted/main_street/pieces/lamp_1.png",
+   "image": "art/painted/main_street/pieces/lamp_2.png",
    "at": [
-    413,
-    318
+    278,
+    308
    ],
    "footprint": [
     4,
@@ -171,10 +201,10 @@
   {
    "id": "lamp_2",
    "kind": "lamp",
-   "image": "art/painted/main_street/pieces/lamp_2.png",
+   "image": "art/painted/main_street/pieces/lamp_1.png",
    "at": [
-    275,
-    546
+    410,
+    308
    ],
    "footprint": [
     4,
@@ -184,10 +214,10 @@
   {
    "id": "lamp_3",
    "kind": "lamp",
-   "image": "art/painted/main_street/pieces/lamp_3.png",
+   "image": "art/painted/main_street/pieces/lamp_2.png",
    "at": [
-    433,
-    746
+    278,
+    526
    ],
    "footprint": [
     4,
@@ -197,15 +227,265 @@
   {
    "id": "lamp_4",
    "kind": "lamp",
-   "image": "art/painted/main_street/pieces/lamp_4.png",
+   "image": "art/painted/main_street/pieces/lamp_1.png",
    "at": [
-    257,
-    746
+    410,
+    526
    ],
    "footprint": [
     4,
     4
    ]
+  },
+  {
+   "id": "lamp_5",
+   "kind": "lamp",
+   "image": "art/painted/main_street/pieces/lamp_2.png",
+   "at": [
+    278,
+    705
+   ],
+   "footprint": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "lamp_6",
+   "kind": "lamp",
+   "image": "art/painted/main_street/pieces/lamp_1.png",
+   "at": [
+    410,
+    705
+   ],
+   "footprint": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "pole_1",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/pole.png",
+   "at": [
+    407,
+    202
+   ],
+   "footprint": [
+    6,
+    4
+   ],
+   "hook": [
+    [
+     -8,
+     -162
+    ],
+    [
+     7,
+     -162
+    ]
+   ]
+  },
+  {
+   "id": "pole_2",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/pole.png",
+   "at": [
+    407,
+    442
+   ],
+   "footprint": [
+    6,
+    4
+   ],
+   "hook": [
+    [
+     -8,
+     -162
+    ],
+    [
+     7,
+     -162
+    ]
+   ]
+  },
+  {
+   "id": "pole_3",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/pole.png",
+   "at": [
+    407,
+    652
+   ],
+   "footprint": [
+    6,
+    4
+   ],
+   "hook": [
+    [
+     -8,
+     -162
+    ],
+    [
+     7,
+     -162
+    ]
+   ]
+  },
+  {
+   "id": "car_1",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/car_white.png",
+   "at": [
+    575,
+    755
+   ]
+  },
+  {
+   "id": "garden_planter",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/planter.png",
+   "at": [
+    60,
+    671
+   ]
+  },
+  {
+   "id": "garden_planter_2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/planter.png",
+   "at": [
+    236,
+    671
+   ]
+  },
+  {
+   "id": "garden_bench",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bench.png",
+   "at": [
+    185,
+    689
+   ]
+  },
+  {
+   "id": "pot_estetica",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
+   "at": [
+    556,
+    500
+   ]
+  },
+  {
+   "id": "pot_estetica_2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_s_pink.png",
+   "at": [
+    683,
+    500
+   ]
+  },
+  {
+   "id": "pot_c2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_talavera_agave.png",
+   "at": [
+    680,
+    701
+   ]
+  },
+  {
+   "id": "pot_b1",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_herbs.png",
+   "at": [
+    10,
+    492
+   ]
+  },
+  {
+   "id": "pot_a4",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
+   "at": [
+    682,
+    253
+   ]
+  },
+  {
+   "id": "crates_abarrotes",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/crates_0_85.png",
+   "at": [
+    548,
+    706
+   ]
+  },
+  {
+   "id": "crates_abarrotes_2",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/crates_2_85.png",
+   "at": [
+    447,
+    706
+   ]
+  },
+  {
+   "id": "bin_1",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
+   "at": [
+    447,
+    534
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "pole_1:0",
+   "b": "pole_2:0",
+   "sag": 3
+  },
+  {
+   "a": "pole_1:1",
+   "b": "pole_2:1",
+   "sag": 3
+  },
+  {
+   "a": "pole_2:0",
+   "b": "pole_3:0",
+   "sag": 3
+  },
+  {
+   "a": "pole_2:1",
+   "b": "pole_3:1",
+   "sag": 3
+  },
+  {
+   "a": "pole_1:0",
+   "b": "a2_papeleria:0",
+   "sag": 6
+  },
+  {
+   "a": "pole_1:1",
+   "b": "a3_ferreteria:0",
+   "sag": 3
+  },
+  {
+   "a": "pole_2:0",
+   "b": "b2_panaderia:0",
+   "sag": 6
+  },
+  {
+   "a": "pole_2:1",
+   "b": "b3_farmacia:0",
+   "sag": 3
+  },
+  {
+   "a": "pole_3:1",
+   "b": "c1_abarrotes:0",
+   "sag": 3
   }
  ]
 }

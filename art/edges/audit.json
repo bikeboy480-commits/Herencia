@@ -145,6 +145,7 @@
   },
   "village_greybox:assets/painted/main_street/screen_02.png": {
    "miss": [
+    "shades",
     "soft"
    ],
    "batch": "B8"

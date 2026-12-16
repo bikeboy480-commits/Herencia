@@ -12,6 +12,10 @@ kept as movable pieces so they can be placed by hand. art/painted/main_street/ h
 - pieces.json     {"pieces": [{id, kind, image, at, shadow?, shadow_offset?, footprint?}]}; at = bottom centre of
                   the image's box in section px. Kinds: yard (drawn on the ground), building, lamp, prop.
 - pieces/*.png    trimmed RGBA images; *_shadow.png = masks darkening the ground under them
+- wires           (in pieces.json) [{"a": "pole_1:0", "b": "a2_papeleria:0", "sag": 5}]: overhead wires between
+                  hook points. A piece lists its hooks as "hook": [[dx, dy], ...] relative to its `at`, so wires
+                  follow poles and houses when they are moved. A wire ending on a building gets a wall bracket.
+- overhead.png    written by this script: overhead_base.png (if any) plus the wires
 
 Composite order: ground, yards, shadows (ground x 0.74, snapped to the section palette), then buildings, lamps
 and props by base row. Every non-yard piece becomes a walk-behind cutout and blocks a footprint at its base.
@@ -125,6 +129,44 @@ def walk_mask(pieces, size, imgs):
     return walk
 
 
+WIRE = (61, 52, 69)          # darkest village ink
+BRACKET_LIGHT = (154, 152, 147)
+
+
+def hook_point(ref: str, by_id: dict) -> tuple[tuple[float, float], dict]:
+    pid, _, idx = ref.partition(":")
+    p = by_id[pid]
+    dx, dy = p["hook"][int(idx or 0)]
+    return (p["at"][0] + dx, p["at"][1] + dy), p
+
+
+def draw_wires(pieces: list, size: tuple[int, int]) -> Image.Image:
+    """Overhead layer: the optional painted base plus every wire in pieces.json, as 1 px hanging curves."""
+    W, H = size
+    base = SRC / "overhead_base.png"
+    out = np.array(Image.open(base).convert("RGBA")) if base.exists() else np.zeros((H, W, 4), np.uint8)
+    doc = json.loads((SRC / "pieces.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in pieces}
+    for w in doc.get("wires", []):
+        (x0, y0), _ = hook_point(w["a"], by_id)
+        (x1, y1), pb = hook_point(w["b"], by_id)
+        sag = float(w.get("sag", 4))
+        n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 2
+        prev = None
+        for t in np.linspace(0, 1, n):
+            x = x0 + (x1 - x0) * t
+            y = y0 + (y1 - y0) * t + 4 * sag * t * (1 - t)
+            px, py = int(round(x)), int(round(y))
+            if (px, py) != prev and 0 <= px < W and 0 <= py < H:
+                out[py, px] = WIRE + (255,)
+            prev = (px, py)
+        if pb["kind"] == "building":           # wall bracket where the service drop ends
+            bx, by = int(round(x1)), int(round(y1))
+            out[by:by + 2, bx - 1:bx + 1] = WIRE + (255,)
+            out[by, bx - 1] = BRACKET_LIGHT + (255,)
+    return Image.fromarray(out)
+
+
 def main() -> None:
     g, masks, pieces, size, imgs = compose()
     walk = walk_mask(pieces, size, imgs)
@@ -132,10 +174,8 @@ def main() -> None:
     for old in OUT.glob("*.png"):
         old.unlink()
     Image.fromarray(g).save(SRC / "composite.png")
-    ov_path = SRC / "overhead.png"
-    if not ov_path.exists():
-        Image.new("RGBA", size).save(ov_path)
-    overhead = Image.open(ov_path).convert("RGBA")
+    overhead = draw_wires(pieces, size)
+    overhead.save(SRC / "overhead.png")
     Image.fromarray((walk * 255).astype(np.uint8)).save(SRC / "walk.png")
     screens = []
     for n, (ox, oy) in CELLS.items():
