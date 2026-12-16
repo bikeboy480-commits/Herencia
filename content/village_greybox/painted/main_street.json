@@ -340,6 +340,14 @@
      "base_y": 141
     },
     {
+     "image": "assets/painted/main_street/front_02_brooms_tin_shop.png",
+     "base_y": 142
+    },
+    {
+     "image": "assets/painted/main_street/front_02_bucket_tin_shop.png",
+     "base_y": 142
+    },
+    {
      "image": "assets/painted/main_street/front_02_pot_m_herbs.png",
      "base_y": 145
     },
@@ -358,14 +366,6 @@
     {
      "image": "assets/painted/main_street/front_02_crates_1_80.png",
      "base_y": 151
-    },
-    {
-     "image": "assets/painted/main_street/front_02_bucket_tin_shop.png",
-     "base_y": 166
-    },
-    {
-     "image": "assets/painted/main_street/front_02_brooms_tin_shop.png",
-     "base_y": 168
     },
     {
      "image": "assets/painted/main_street/front_02_bin_1.png",
@@ -388,8 +388,24 @@
      "base_y": 240
     },
     {
+     "image": "assets/painted/main_street/front_02_stall_clothes.png",
+     "base_y": 248
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_produce.png",
+     "base_y": 248
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_table.png",
+     "base_y": 248
+    },
+    {
      "image": "assets/painted/main_street/front_02_car_vocho_1.png",
      "base_y": 276
+    },
+    {
+     "image": "assets/painted/main_street/front_02_cart_food.png",
+     "base_y": 298
     },
     {
      "image": "assets/painted/main_street/front_02_pole_3.png",
@@ -420,6 +436,22 @@
      "base_y": 340
     },
     {
+     "image": "assets/painted/main_street/front_02_crates_abarrotes.png",
+     "base_y": 343
+    },
+    {
+     "image": "assets/painted/main_street/front_02_crates_abarrotes_2.png",
+     "base_y": 343
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garrafon_abarrotes.png",
+     "base_y": 343
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garrafon_rack_abarrotes.png",
+     "base_y": 343
+    },
+    {
      "image": "assets/painted/main_street/front_02_pot_c2.png",
      "base_y": 349
     },
@@ -432,47 +464,7 @@
      "base_y": 353
     },
     {
-     "image": "assets/painted/main_street/front_02_crates_abarrotes.png",
-     "base_y": 354
-    },
-    {
-     "image": "assets/painted/main_street/front_02_crates_abarrotes_2.png",
-     "base_y": 354
-    },
-    {
-     "image": "assets/painted/main_street/front_02_garrafon_abarrotes.png",
-     "base_y": 358
-    },
-    {
-     "image": "assets/painted/main_street/front_02_garrafon_rack_abarrotes.png",
-     "base_y": 360
-    },
-    {
-     "image": "assets/painted/main_street/front_02_stall_crate_2.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_02_stall_clothes.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_02_stall_crate_1.png",
-     "base_y": 384
-    },
-    {
      "image": "assets/painted/main_street/front_02_car_1.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_02_cart_food.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_02_stall_produce.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_02_stall_table.png",
      "base_y": 384
     }
    ],
@@ -545,8 +537,8 @@
     ],
     [
      [21, 139],
-     [51, 139],
-     [51, 139],
+     [25, 139],
+     [25, 139],
      [21, 139]
     ],
     [
@@ -563,15 +555,27 @@
     ],
     [
      [0, 140],
+     [25, 140],
+     [25, 141],
+     [0, 141]
+    ],
+    [
+     [73, 140],
      [83, 140],
-     [83, 144],
-     [0, 144]
+     [83, 141],
+     [73, 141]
     ],
     [
      [106, 141],
      [687, 141],
      [687, 141],
      [106, 141]
+    ],
+    [
+     [0, 142],
+     [83, 142],
+     [83, 144],
+     [0, 144]
     ],
     [
      [106, 142],
@@ -624,50 +628,20 @@
     [
      [0, 151],
      [687, 151],
-     [687, 157],
-     [0, 157]
-    ],
-    [
-     [0, 158],
-     [58, 158],
-     [58, 159],
-     [0, 159]
-    ],
-    [
-     [73, 158],
-     [687, 158],
      [687, 164],
-     [73, 164]
+     [0, 164]
     ],
     [
-     [0, 160],
-     [25, 160],
-     [25, 167],
-     [0, 167]
-    ],
-    [
-     [73, 165],
+     [0, 165],
      [421, 165],
-     [421, 165],
-     [73, 165]
+     [421, 169],
+     [0, 169]
     ],
     [
      [442, 165],
      [687, 165],
      [687, 170],
      [442, 170]
-    ],
-    [
-     [62, 166],
-     [421, 166],
-     [421, 167],
-     [62, 167]
-    ],
-    [
-     [0, 168],
-     [421, 168],
-     [421, 169],
-     [0, 169]
     ],
     [
      [0, 170],
@@ -732,8 +706,8 @@
     [
      [0, 236],
      [288, 236],
-     [288, 275],
-     [0, 275]
+     [288, 239],
+     [0, 239]
     ],
     [
      [332, 236],
@@ -742,28 +716,76 @@
      [332, 239]
     ],
     [
+     [0, 240],
+     [19, 240],
+     [19, 247],
+     [0, 247]
+    ],
+    [
+     [100, 240],
+     [116, 240],
+     [116, 247],
+     [100, 247]
+    ],
+    [
+     [183, 240],
+     [187, 240],
+     [187, 247],
+     [183, 247]
+    ],
+    [
+     [262, 240],
+     [288, 240],
+     [288, 247],
+     [262, 247]
+    ],
+    [
      [332, 240],
      [687, 240],
      [687, 275],
      [332, 275]
     ],
     [
-     [0, 276],
-     [687, 276],
-     [687, 295],
-     [0, 295]
+     [0, 248],
+     [288, 248],
+     [288, 275],
+     [0, 275]
     ],
     [
-     [0, 296],
+     [0, 276],
+     [687, 276],
+     [687, 289],
+     [0, 289]
+    ],
+    [
+     [0, 290],
+     [86, 290],
+     [86, 297],
+     [0, 297]
+    ],
+    [
+     [153, 290],
+     [687, 290],
+     [687, 295],
+     [153, 295]
+    ],
+    [
+     [153, 296],
      [403, 296],
-     [403, 299],
-     [0, 299]
+     [403, 297],
+     [153, 297]
     ],
     [
      [410, 296],
      [687, 296],
      [687, 299],
      [410, 299]
+    ],
+    [
+     [0, 298],
+     [403, 298],
+     [403, 299],
+     [0, 299]
     ],
     [
      [0, 300],
@@ -846,44 +868,38 @@
     [
      [0, 323],
      [429, 323],
-     [429, 339],
-     [0, 339]
+     [429, 336],
+     [0, 336]
     ],
     [
-     [0, 340],
+     [0, 337],
+     [428, 337],
+     [428, 342],
+     [0, 342]
+    ],
+    [
+     [465, 340],
+     [511, 340],
+     [511, 342],
+     [465, 342]
+    ],
+    [
+     [567, 340],
      [687, 340],
      [687, 342],
-     [0, 342]
+     [567, 342]
     ],
     [
      [0, 343],
      [649, 343],
-     [649, 347],
-     [0, 347]
+     [649, 348],
+     [0, 348]
     ],
     [
      [670, 343],
      [687, 343],
      [687, 348],
      [670, 348]
-    ],
-    [
-     [0, 348],
-     [428, 348],
-     [428, 348],
-     [0, 348]
-    ],
-    [
-     [465, 348],
-     [529, 348],
-     [529, 351],
-     [465, 351]
-    ],
-    [
-     [567, 348],
-     [649, 348],
-     [649, 348],
-     [567, 348]
     ],
     [
      [0, 349],
@@ -899,55 +915,13 @@
     ],
     [
      [412, 349],
-     [428, 349],
-     [428, 352],
+     [687, 349],
+     [687, 352],
      [412, 352]
     ],
     [
-     [567, 349],
-     [687, 349],
-     [687, 353],
-     [567, 353]
-    ],
-    [
-     [465, 352],
-     [511, 352],
-     [511, 353],
-     [465, 353]
-    ],
-    [
      [0, 353],
-     [428, 353],
-     [428, 353],
-     [0, 353]
-    ],
-    [
-     [0, 354],
-     [511, 354],
-     [511, 359],
-     [0, 359]
-    ],
-    [
-     [532, 354],
-     [532, 354],
-     [532, 357],
-     [532, 357]
-    ],
-    [
-     [546, 354],
-     [687, 354],
-     [687, 357],
-     [546, 357]
-    ],
-    [
-     [532, 358],
-     [687, 358],
-     [687, 359],
-     [532, 359]
-    ],
-    [
-     [0, 360],
-     [687, 360],
+     [687, 353],
      [687, 383],
      [0, 383]
     ]
@@ -962,39 +936,7 @@
    "overhead": "assets/painted/main_street/overhead_03.png",
    "cutouts": [
     {
-     "image": "assets/painted/main_street/front_03_garrafon_abarrotes.png",
-     "base_y": 6
-    },
-    {
-     "image": "assets/painted/main_street/front_03_garrafon_rack_abarrotes.png",
-     "base_y": 8
-    },
-    {
-     "image": "assets/painted/main_street/front_03_stall_crate_2.png",
-     "base_y": 41
-    },
-    {
-     "image": "assets/painted/main_street/front_03_stall_clothes.png",
-     "base_y": 48
-    },
-    {
-     "image": "assets/painted/main_street/front_03_stall_crate_1.png",
-     "base_y": 48
-    },
-    {
      "image": "assets/painted/main_street/front_03_car_1.png",
-     "base_y": 51
-    },
-    {
-     "image": "assets/painted/main_street/front_03_cart_food.png",
-     "base_y": 51
-    },
-    {
-     "image": "assets/painted/main_street/front_03_stall_produce.png",
-     "base_y": 51
-    },
-    {
-     "image": "assets/painted/main_street/front_03_stall_table.png",
      "base_y": 51
     }
    ],
@@ -1013,141 +955,27 @@
     ],
     [
      [412, 0],
-     [428, 0],
-     [428, 0],
+     [687, 0],
+     [687, 0],
      [412, 0]
     ],
     [
-     [465, 0],
-     [511, 0],
-     [511, 1],
-     [465, 1]
-    ],
-    [
-     [567, 0],
-     [687, 0],
-     [687, 1],
-     [567, 1]
-    ],
-    [
      [0, 1],
-     [428, 1],
-     [428, 1],
-     [0, 1]
-    ],
-    [
-     [0, 2],
-     [511, 2],
-     [511, 7],
-     [0, 7]
-    ],
-    [
-     [532, 2],
-     [532, 2],
-     [532, 5],
-     [532, 5]
-    ],
-    [
-     [546, 2],
-     [687, 2],
-     [687, 5],
-     [546, 5]
-    ],
-    [
-     [532, 6],
-     [687, 6],
-     [687, 7],
-     [532, 7]
-    ],
-    [
-     [0, 8],
-     [687, 8],
-     [687, 32],
-     [0, 32]
-    ],
-    [
-     [0, 33],
-     [103, 33],
-     [103, 39],
-     [0, 39]
-    ],
-    [
-     [125, 33],
-     [687, 33],
-     [687, 39],
-     [125, 39]
-    ],
-    [
-     [0, 40],
-     [97, 40],
-     [97, 42],
-     [0, 42]
-    ],
-    [
-     [125, 40],
-     [190, 40],
-     [190, 40],
-     [125, 40]
-    ],
-    [
-     [265, 40],
-     [687, 40],
-     [687, 42],
-     [265, 42]
-    ],
-    [
-     [119, 41],
-     [190, 41],
-     [190, 42],
-     [119, 42]
-    ],
-    [
-     [0, 43],
-     [19, 43],
-     [19, 50],
-     [0, 50]
-    ],
-    [
-     [183, 43],
-     [190, 43],
-     [190, 47],
-     [183, 47]
-    ],
-    [
-     [265, 43],
-     [436, 43],
-     [436, 47],
-     [265, 47]
-    ],
-    [
-     [503, 43],
-     [687, 43],
+     [687, 1],
      [687, 44],
-     [503, 44]
+     [0, 44]
     ],
     [
-     [503, 45],
+     [0, 45],
      [518, 45],
      [518, 50],
-     [503, 50]
+     [0, 50]
     ],
     [
      [632, 45],
      [687, 45],
      [687, 50],
      [632, 50]
-    ],
-    [
-     [100, 48],
-     [116, 48],
-     [116, 50],
-     [100, 50]
-    ],
-    [
-     [183, 48],
-     [436, 48],
-     [436, 50],
-     [183, 50]
     ],
     [
      [0, 51],

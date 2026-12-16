@@ -267,7 +267,7 @@ Characters link to their field sprite with `"sprite": "<ns>.spr.<name>"`. Schema
 | E_TILE_COLLISION | Collision rectangle outside its tile |
 | W_SPRITE_BASELINE | Idle frame's lowest opaque row is not anchor row minus 1 |
 | W_SPRITE_HEIGHT | Character idle down frame outside 40 to 48 px tall |
-| W_ASSET_UNUSED | Asset file not referenced |
+| W_ASSET_UNUSED | Asset file not referenced (not raised for `assets/painted/props/`, the Placer's prop library) |
 
 CI runs the validator with `--strict`, so warnings also block a merge.
 
