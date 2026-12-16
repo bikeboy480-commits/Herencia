@@ -1,6 +1,7 @@
 extends RefCounted
 ## Hand placement tool (docs/tools/placer.md): the editable scene puts each thing's node at its
-## "at", sorts things by their base, keeps the painting locked, and reads moves back by key.
+## "at", sorts things by their base, keeps the painting locked, and reads things back by key (copies share
+## their original's key under a new name).
 
 var tree: SceneTree
 
@@ -44,13 +45,24 @@ func test_scene_places_things_at_their_base() -> String:
 	return msg
 
 
-func test_moves_read_back_rounded_by_key() -> String:
+func test_things_read_back_with_copies() -> String:
 	var root := PlacerScene.build(_listing(), _tex)
-	(root.find_child("lamp_1", true, false) as Node2D).position = Vector2(103.6, 199.2)
-	var m := PlacerScene.moves(root)
+	var lamp: Node2D = root.find_child("lamp_1", true, false)
+	lamp.position = Vector2(103.6, 199.2)
+	var copy := lamp.duplicate()
+	copy.name = "lamp_2"
+	lamp.get_parent().add_child(copy)
+	(copy as Node2D).position = Vector2(300, 200)
+	root.find_child("wires", true, false).free()
+	var t := PlacerScene.things(root)
 	root.free()
-	if m.size() != 4:
-		return "expected 4 movable things, got %d" % m.size()
-	if m["0:lamp_1"] != [104, 199] or m["2:fonda_porch"] != [7, 9]:
-		return "moves should be whole pixels by source:id, got %s" % m
+	var got := {}
+	for x in t:
+		got[x["name"]] = x
+	if t.size() != 4:
+		return "expected 4 things (one copied, one deleted), got %d" % t.size()
+	if got["lamp_1"]["at"] != [104, 199] or got["lamp_1"]["key"] != "0:lamp_1":
+		return "positions should be whole pixels with their key, got %s" % got["lamp_1"]
+	if got["lamp_2"]["key"] != "0:lamp_1" or got["lamp_2"]["at"] != [300, 200]:
+		return "a copy keeps its original's key under its own name, got %s" % got["lamp_2"]
 	return ""

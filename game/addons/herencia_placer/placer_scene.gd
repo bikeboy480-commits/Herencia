@@ -59,13 +59,14 @@ static func build(listing: Dictionary, texture_for: Callable) -> Node2D:
 	return root
 
 
-## Every movable thing's position, rounded to whole pixels, by its key ("source:id").
-static func moves(root: Node) -> Dictionary:
-	var out := {}
+## Every movable thing in the scene: its key ("source:id"), node name and position in whole pixels.
+## A copy made with Ctrl+D keeps its original's key under a new name; a deleted thing is missing.
+static func things(root: Node) -> Array:
+	var out := []
 	for n in root.find_children("*", "Node2D", true, false):
 		if n.has_meta(KEY):
 			var p: Vector2 = (n as Node2D).position.round()
-			out[str(n.get_meta(KEY))] = [int(p.x), int(p.y)]
+			out.append({"key": str(n.get_meta(KEY)), "name": str(n.name), "at": [int(p.x), int(p.y)]})
 	return out
 
 
