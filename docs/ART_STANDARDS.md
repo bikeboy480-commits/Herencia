@@ -163,3 +163,14 @@ How it is enforced:
 - Every new standalone prop is reviewed placed in an approved environment at 3x, not on a blank background.
 - Generation briefs (PixelLab or the ChatGPT image model) carry a square crop as the style reference and this line: "selective outline: dark only on the shadow side, base and crevices, 2 px thick there; lit edges in the object's own shade; hard 1 px edges, no anti-aliasing; colour in clusters, no single-pixel speckle; 2 to 4 shades per material; sun upper left".
 
+
+## 10. Clean pieces (proposal for Matt's approval, 2026-12-16)
+
+Anything that can be moved on its own (a building on a street of pieces, a prop, a lamp) is **one clean PNG**:
+- One building or object per image, complete on all sides. Where a neighbour covered part of it in a shared painting, that part is painted finished (corner turned, eave and roof ending in their own edge). No sliver of a neighbour, ever.
+- One connected silhouette, closed by its own outline, including along the base. No ground, sidewalk, grass or fringe of them.
+- No baked cast shadow. A ground shadow is a separate mask that moves with the piece and darkens the ground under it.
+- Transparent background, binary alpha, at least 1 px clear margin on every side (so a cut edge can't pass as a trimmed one).
+- If a clean cut can't be made from a shared painting, the piece is **painted again on its own** (ChatGPT, one building per image). We never patch a cut from the shared sheet.
+
+How it is enforced: `python tools/art/piece_check.py <pieces.json or pngs> --sheet out.png` fails on `E_PIECE_SPLIT` (more than one blob), `E_PIECE_BORDER` (opaque pixels on the image border), `E_PIECE_OPEN_EDGE` (a straight run of 8+ light pixels along the silhouette: a cut, or ground that came along) and `E_PIECE_ALPHA` (partial alpha). Every piece is shown to Matt alone at 3x on a checkerboard before it ships. Lesson (Matt, 2026-12-16): messy layers are faster in the moment and cost far more later.
