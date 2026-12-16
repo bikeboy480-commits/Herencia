@@ -519,7 +519,7 @@
    "status": "painted",
    "screens_estimate": 4,
    "links": [
-    "vgb.section.square"
+    "vgb.section.main_street"
    ],
    "palette": "vgb.palette.arrival",
    "screens": [
@@ -538,6 +538,31 @@
     {
      "id": "vgb.screen.arrival_04",
      "origin": [656, 352]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.main_street",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 3,
+   "links": [
+    "vgb.section.arrival",
+    "vgb.section.square"
+   ],
+   "palette": "vgb.palette.arrival",
+   "screens": [
+    {
+     "id": "vgb.screen.main_street_01",
+     "origin": [0, 0]
+    },
+    {
+     "id": "vgb.screen.main_street_02",
+     "origin": [0, 352]
+    },
+    {
+     "id": "vgb.screen.main_street_03",
+     "origin": [0, 704]
     }
    ]
   }
@@ -734,6 +759,28 @@
    "walk": [
     [0, 48],
     [76, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.main_street_01_02",
+   "a": "vgb.screen.main_street_01",
+   "b": "vgb.screen.main_street_02",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.main_street_02_03",
+   "a": "vgb.screen.main_street_02",
+   "b": "vgb.screen.main_street_03",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 688]
    ]
   }
  ]

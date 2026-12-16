@@ -1,0 +1,363 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.main_street_01",
+   "section": "vgb.section.main_street",
+   "origin": [0, 0],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_01.png",
+   "overhead": "assets/painted/main_street/overhead_01.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_01_a4_house.png",
+     "base_y": 264
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a3_ferreteria.png",
+     "base_y": 275
+    },
+    {
+     "image": "assets/painted/main_street/front_01_lamp_1.png",
+     "base_y": 318
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b1_house.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a1_house.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a2_papeleria.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b2_panaderia.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b3_farmacia.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b4_estetica.png",
+     "base_y": 384
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [687, 0],
+     [687, 223],
+     [0, 223]
+    ],
+    [
+     [0, 224],
+     [556, 224],
+     [556, 234],
+     [0, 234]
+    ],
+    [
+     [0, 235],
+     [427, 235],
+     [427, 274],
+     [0, 274]
+    ],
+    [
+     [556, 235],
+     [556, 235],
+     [556, 263],
+     [556, 263]
+    ],
+    [
+     [556, 264],
+     [687, 264],
+     [687, 274],
+     [556, 274]
+    ],
+    [
+     [0, 275],
+     [687, 275],
+     [687, 313],
+     [0, 313]
+    ],
+    [
+     [0, 314],
+     [410, 314],
+     [410, 317],
+     [0, 317]
+    ],
+    [
+     [415, 314],
+     [687, 314],
+     [687, 317],
+     [415, 317]
+    ],
+    [
+     [0, 318],
+     [687, 318],
+     [687, 383],
+     [0, 383]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_square",
+     "at": [346, 40],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "rect": {
+      "x": 296,
+      "y": 0,
+      "w": 100,
+      "h": 6
+     },
+     "to": "vgb.screen.square_08",
+     "spawn": "from_main_street"
+    }
+   ]
+  },
+  {
+   "id": "vgb.screen.main_street_02",
+   "section": "vgb.section.main_street",
+   "origin": [0, 352],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_02.png",
+   "overhead": "assets/painted/main_street/overhead_02.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_02_b1_house.png",
+     "base_y": 158
+    },
+    {
+     "image": "assets/painted/main_street/front_02_a1_house.png",
+     "base_y": 161
+    },
+    {
+     "image": "assets/painted/main_street/front_02_a2_papeleria.png",
+     "base_y": 161
+    },
+    {
+     "image": "assets/painted/main_street/front_02_b2_panaderia.png",
+     "base_y": 167
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_2.png",
+     "base_y": 194
+    },
+    {
+     "image": "assets/painted/main_street/front_02_c1_abarrotes.png",
+     "base_y": 329
+    },
+    {
+     "image": "assets/painted/main_street/front_02_c2_house.png",
+     "base_y": 329
+    },
+    {
+     "image": "assets/painted/main_street/front_02_b3_farmacia.png",
+     "base_y": 333
+    },
+    {
+     "image": "assets/painted/main_street/front_02_b4_estetica.png",
+     "base_y": 333
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_3.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_lamp_4.png",
+     "base_y": 384
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [687, 0],
+     [687, 117],
+     [0, 117]
+    ],
+    [
+     [101, 118],
+     [687, 118],
+     [687, 120],
+     [101, 120]
+    ],
+    [
+     [261, 121],
+     [687, 121],
+     [687, 160],
+     [261, 160]
+    ],
+    [
+     [0, 161],
+     [104, 161],
+     [104, 166],
+     [0, 166]
+    ],
+    [
+     [257, 161],
+     [687, 161],
+     [687, 166],
+     [257, 166]
+    ],
+    [
+     [0, 167],
+     [687, 167],
+     [687, 189],
+     [0, 189]
+    ],
+    [
+     [0, 190],
+     [272, 190],
+     [272, 193],
+     [0, 193]
+    ],
+    [
+     [277, 190],
+     [687, 190],
+     [687, 193],
+     [277, 193]
+    ],
+    [
+     [0, 194],
+     [687, 194],
+     [687, 288],
+     [0, 288]
+    ],
+    [
+     [0, 289],
+     [430, 289],
+     [430, 292],
+     [0, 292]
+    ],
+    [
+     [687, 289],
+     [687, 289],
+     [687, 292],
+     [687, 292]
+    ],
+    [
+     [0, 293],
+     [429, 293],
+     [429, 332],
+     [0, 332]
+    ],
+    [
+     [548, 329],
+     [548, 329],
+     [548, 332],
+     [548, 332]
+    ],
+    [
+     [0, 333],
+     [687, 333],
+     [687, 383],
+     [0, 383]
+    ]
+   ]
+  },
+  {
+   "id": "vgb.screen.main_street_03",
+   "section": "vgb.section.main_street",
+   "origin": [0, 704],
+   "size": [688, 384],
+   "image": "assets/painted/main_street/screen_03.png",
+   "overhead": "assets/painted/main_street/overhead_03.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/main_street/front_03_lamp_3.png",
+     "base_y": 42
+    },
+    {
+     "image": "assets/painted/main_street/front_03_lamp_4.png",
+     "base_y": 42
+    }
+   ],
+   "ground": [
+    [
+     [0, 0],
+     [687, 0],
+     [687, 37],
+     [0, 37]
+    ],
+    [
+     [0, 38],
+     [254, 38],
+     [254, 41],
+     [0, 41]
+    ],
+    [
+     [259, 38],
+     [430, 38],
+     [430, 41],
+     [259, 41]
+    ],
+    [
+     [435, 38],
+     [687, 38],
+     [687, 41],
+     [435, 41]
+    ],
+    [
+     [0, 42],
+     [687, 42],
+     [687, 75],
+     [0, 75]
+    ],
+    [
+     [288, 76],
+     [402, 76],
+     [402, 319],
+     [288, 319]
+    ],
+    [
+     [0, 296],
+     [269, 296],
+     [269, 319],
+     [0, 319]
+    ],
+    [
+     [422, 296],
+     [687, 296],
+     [687, 319],
+     [422, 319]
+    ],
+    [
+     [0, 320],
+     [687, 320],
+     [687, 383],
+     [0, 383]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_arrival",
+     "at": [346, 360],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_arrival",
+     "rect": {
+      "x": 296,
+      "y": 378,
+      "w": 100,
+      "h": 6
+     },
+     "to": "vgb.screen.arrival_01",
+     "spawn": "from_main_street"
+    }
+   ]
+  }
+ ]
+}
