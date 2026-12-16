@@ -100,6 +100,8 @@ Placement:
 - A prop's whole base sits on open paving or lawn, never on a hedge, kerb top or another prop's base.
 - Stalls stand square (90 degrees) to the buildings, backs to the wall or sidewalk, and open onto a clear walkway. The player never walks past stall backs.
 - Benches and stalls face along their path. No prop or person hides behind a canopy where it reads as clipping.
+- Streets (Matt, 2026-12-16): nothing stands in the road or on a walkway, and a river walk is a road. Shop spill (racks, brooms, water jugs, crates, boards) stands on the sidewalk hard against its own building, base at the house base. Stalls and carts stand inside a lot or on a wide corner, never on the sidewalk. Cars park in the road at the kerb, one colour each on a street.
+- Squares and markets: the square is a market, so stalls stand in the open there, in rows with clear walkways between them. The hard-against-buildings rule is for streets only.
 - People: feet never on roofs, canopies or walls. Background people walk and stand only on walkable ground.
 - Animals (goats, donkey and any new creature): made with the [animal sprite workflow](art/animal-sprite-workflow.md) (Matt, 2026-12-15): painted turnaround, walk keys, native sheets, review GIF and review pack.
 
