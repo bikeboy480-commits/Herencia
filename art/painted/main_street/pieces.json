@@ -11,7 +11,7 @@
    "image": "art/painted/main_street/pieces/yard_a_w.png",
    "at": [
     130,
-    531
+    301
    ]
   },
   {
@@ -20,7 +20,7 @@
    "image": "art/painted/main_street/pieces/a1_house.png",
    "at": [
     57,
-    513
+    267
    ],
    "shadow": "art/painted/main_street/pieces/a1_house_shadow.png",
    "shadow_offset": [
@@ -34,12 +34,12 @@
    "image": "art/painted/main_street/pieces/a2_papeleria.png",
    "at": [
     188,
-    513
+    283
    ],
    "shadow": "art/painted/main_street/pieces/a2_papeleria_shadow.png",
    "shadow_offset": [
     0,
-    -55
+    0
    ]
   },
   {
@@ -112,7 +112,7 @@
    ],
    "shadow": "art/painted/main_street/pieces/b2_panaderia_shadow.png",
    "shadow_offset": [
-    -5,
+    0,
     0
    ]
   },
@@ -122,7 +122,7 @@
    "image": "art/painted/main_street/pieces/yard_b_e.png",
    "at": [
     559,
-    701
+    529
    ]
   },
   {
@@ -130,8 +130,8 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/b3_farmacia.png",
    "at": [
-    489,
-    685
+    490,
+    499
    ],
    "shadow": "art/painted/main_street/pieces/b3_farmacia_shadow.png",
    "shadow_offset": [
@@ -145,12 +145,12 @@
    "image": "art/painted/main_street/pieces/b4_estetica.png",
    "at": [
     618,
-    685
+    513
    ],
    "shadow": "art/painted/main_street/pieces/b4_estetica_shadow.png",
    "shadow_offset": [
     0,
-    -6
+    0
    ]
   },
   {
@@ -187,7 +187,7 @@
    "shadow": "art/painted/main_street/pieces/c2_house_shadow.png",
    "shadow_offset": [
     0,
-    -11
+    0
    ]
   },
   {

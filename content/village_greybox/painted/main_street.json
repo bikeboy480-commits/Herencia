@@ -16,35 +16,35 @@
      "base_y": 264
     },
     {
+     "image": "assets/painted/main_street/front_01_a1_house.png",
+     "base_y": 267
+    },
+    {
      "image": "assets/painted/main_street/front_01_a3_ferreteria.png",
      "base_y": 275
+    },
+    {
+     "image": "assets/painted/main_street/front_01_a2_papeleria.png",
+     "base_y": 283
     },
     {
      "image": "assets/painted/main_street/front_01_lamp_1.png",
      "base_y": 318
     },
     {
-     "image": "assets/painted/main_street/front_01_b1_house.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_01_a1_house.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_01_a2_papeleria.png",
-     "base_y": 384
-    },
-    {
-     "image": "assets/painted/main_street/front_01_b2_panaderia.png",
-     "base_y": 384
-    },
-    {
      "image": "assets/painted/main_street/front_01_b3_farmacia.png",
      "base_y": 384
     },
     {
+     "image": "assets/painted/main_street/front_01_b1_house.png",
+     "base_y": 384
+    },
+    {
      "image": "assets/painted/main_street/front_01_b4_estetica.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_01_b2_panaderia.png",
      "base_y": 384
     }
    ],
@@ -58,14 +58,20 @@
     [
      [0, 224],
      [556, 224],
-     [556, 234],
-     [0, 234]
+     [556, 226],
+     [0, 226]
     ],
     [
-     [0, 235],
+     [115, 227],
+     [556, 227],
+     [556, 234],
+     [115, 234]
+    ],
+    [
+     [115, 235],
      [427, 235],
-     [427, 274],
-     [0, 274]
+     [427, 242],
+     [115, 242]
     ],
     [
      [556, 235],
@@ -74,14 +80,32 @@
      [556, 263]
     ],
     [
+     [261, 243],
+     [427, 243],
+     [427, 274],
+     [261, 274]
+    ],
+    [
      [556, 264],
      [687, 264],
      [687, 274],
      [556, 274]
     ],
     [
-     [0, 275],
+     [0, 267],
+     [114, 267],
+     [114, 282],
+     [0, 282]
+    ],
+    [
+     [261, 275],
      [687, 275],
+     [687, 282],
+     [261, 282]
+    ],
+    [
+     [0, 283],
+     [687, 283],
      [687, 313],
      [0, 313]
     ],
@@ -134,15 +158,15 @@
    "overhead": "assets/painted/main_street/overhead_02.png",
    "cutouts": [
     {
+     "image": "assets/painted/main_street/front_02_b3_farmacia.png",
+     "base_y": 147
+    },
+    {
      "image": "assets/painted/main_street/front_02_b1_house.png",
      "base_y": 158
     },
     {
-     "image": "assets/painted/main_street/front_02_a1_house.png",
-     "base_y": 161
-    },
-    {
-     "image": "assets/painted/main_street/front_02_a2_papeleria.png",
+     "image": "assets/painted/main_street/front_02_b4_estetica.png",
      "base_y": 161
     },
     {
@@ -162,14 +186,6 @@
      "base_y": 329
     },
     {
-     "image": "assets/painted/main_street/front_02_b3_farmacia.png",
-     "base_y": 333
-    },
-    {
-     "image": "assets/painted/main_street/front_02_b4_estetica.png",
-     "base_y": 333
-    },
-    {
      "image": "assets/painted/main_street/front_02_lamp_3.png",
      "base_y": 384
     },
@@ -182,24 +198,48 @@
     [
      [0, 0],
      [687, 0],
-     [687, 117],
+     [687, 106],
+     [0, 106]
+    ],
+    [
+     [0, 107],
+     [431, 107],
+     [431, 117],
      [0, 117]
     ],
     [
-     [101, 118],
-     [687, 118],
+     [549, 107],
+     [687, 107],
      [687, 120],
-     [101, 120]
+     [549, 120]
     ],
     [
-     [261, 121],
-     [687, 121],
-     [687, 160],
-     [261, 160]
+     [101, 118],
+     [431, 118],
+     [431, 126],
+     [101, 126]
     ],
     [
-     [0, 161],
-     [104, 161],
+     [101, 127],
+     [104, 127],
+     [104, 157],
+     [101, 157]
+    ],
+    [
+     [257, 127],
+     [431, 127],
+     [431, 146],
+     [257, 146]
+    ],
+    [
+     [257, 147],
+     [548, 147],
+     [548, 160],
+     [257, 160]
+    ],
+    [
+     [0, 158],
+     [104, 158],
      [104, 166],
      [0, 166]
     ],
@@ -236,30 +276,18 @@
     [
      [0, 289],
      [430, 289],
-     [430, 292],
-     [0, 292]
+     [430, 328],
+     [0, 328]
     ],
     [
      [687, 289],
      [687, 289],
-     [687, 292],
-     [687, 292]
+     [687, 328],
+     [687, 328]
     ],
     [
-     [0, 293],
-     [429, 293],
-     [429, 332],
-     [0, 332]
-    ],
-    [
-     [548, 329],
-     [548, 329],
-     [548, 332],
-     [548, 332]
-    ],
-    [
-     [0, 333],
-     [687, 333],
+     [0, 329],
+     [687, 329],
      [687, 383],
      [0, 383]
     ]
