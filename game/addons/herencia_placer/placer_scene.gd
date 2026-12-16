@@ -10,6 +10,8 @@ extends RefCounted
 
 const KEY := "placer_key"
 const SECTION := "placer_section"
+## Library art path of a thing added in the editor (its key is "new:<source>").
+const IMAGE := "placer_image"
 
 
 ## `texture_for` is called as texture_for(path, use) with use "canvas", "walk", "shadow", "light"
@@ -66,7 +68,10 @@ static func things(root: Node) -> Array:
 	for n in root.find_children("*", "Node2D", true, false):
 		if n.has_meta(KEY):
 			var p: Vector2 = (n as Node2D).position.round()
-			out.append({"key": str(n.get_meta(KEY)), "name": str(n.name), "at": [int(p.x), int(p.y)]})
+			var t := {"key": str(n.get_meta(KEY)), "name": str(n.name), "at": [int(p.x), int(p.y)]}
+			if n.has_meta(IMAGE):
+				t["image"] = str(n.get_meta(IMAGE))
+			out.append(t)
 	return out
 
 

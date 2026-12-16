@@ -14,7 +14,16 @@
   ],
   "build": [
    "tools/art/build_square.py"
-  ]
+  ],
+  "add": {
+   "source": 0,
+   "defaults": {
+    "section": "vgb.section.square",
+    "owner": "Municipio",
+    "purpose": "Placed by hand on the square",
+    "anchor": "sidewalk"
+   }
+  }
  },
  "arrival": {
   "title": "Arrival (bus stop)",
@@ -48,6 +57,12 @@
   ],
   "build": [
    "tools/art/build_main_street.py"
-  ]
+  ],
+  "add": {
+   "source": 0,
+   "defaults": {
+    "kind": "prop"
+   }
+  }
  }
 }

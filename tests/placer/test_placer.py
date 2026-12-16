@@ -93,3 +93,28 @@ def test_apply_scene_copies_and_deletes(tmp_path, monkeypatch):
     assert ids == ["lamp_1", "lamp_3", "a1_house", "a1_house2"], ids
     assert doc[1]["at"] == [70, 20] and doc[1]["image"] == "l.png"
     assert doc[3]["shadow"] == "s.png" and doc[3]["at"] == [150, 90]
+
+
+def test_new_from_library_copies_an_existing_use_or_defaults(tmp_path, monkeypatch):
+    lib = tmp_path / "content" / "props"
+    lib.mkdir(parents=True)
+    from PIL import Image
+    for n in ("car_white", "bench"):
+        Image.new("RGBA", (8, 6), (0, 0, 0, 0)).save(lib / f"{n}.png")
+    src = tmp_path / "props.json"
+    src.write_text(json.dumps([{"id": "car_1", "section": "s", "image": "props/car_white.png", "at": [1, 2],
+                                "owner": "Familia", "purpose": "Parked", "anchor": "curb"}], indent=1) + "\n")
+    cfg = tmp_path / "sections.json"
+    cfg.write_text(json.dumps({"t": {"canvas": "", "sources": [{"file": str(src), "list": "", "image_root": "content"}],
+                                     "add": {"source": 0, "defaults": {"section": "s", "owner": "Municipio",
+                                                                       "purpose": "x", "anchor": "sidewalk"}}}}))
+    monkeypatch.setattr(placer, "SECTIONS", cfg)
+    monkeypatch.setattr(placer, "REPO", tmp_path)
+    things = [{"key": "0:car_1", "name": "car_1", "at": [1, 2]},
+              {"key": "new:0", "name": "car_white", "image": str(lib / "car_white.png"), "at": [40, 50]},
+              {"key": "new:0", "name": "bench", "image": str(lib / "bench.png"), "at": [60, 70]}]
+    moved, added, removed = placer.apply_scene("t", things)
+    doc = json.loads(src.read_text(encoding="utf-8"))
+    assert [d["id"] for d in doc] == ["car_1", "car_white", "bench"] and not removed
+    assert doc[1]["owner"] == "Familia" and doc[1]["anchor"] == "curb" and doc[1]["at"] == [40, 50]
+    assert doc[2]["owner"] == "Municipio" and doc[2]["image"] == "props/bench.png"
