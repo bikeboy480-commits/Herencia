@@ -811,7 +811,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/broom_tub.png",
    "at": [
-    44,
+    16,
     494
    ],
    "shadow": "art/painted/main_street/pieces/broom_tub_shadow.png",
@@ -830,7 +830,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/bucket_white.png",
    "at": [
-    66,
+    92,
     494
    ],
    "shadow": "art/painted/main_street/pieces/bucket_white_shadow.png",
