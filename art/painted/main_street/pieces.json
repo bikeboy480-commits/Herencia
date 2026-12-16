@@ -370,24 +370,6 @@
    ]
   },
   {
-   "id": "garden_planter",
-   "kind": "prop",
-   "image": "content/village_greybox/assets/painted/props/planter.png",
-   "at": [
-    44,
-    663
-   ]
-  },
-  {
-   "id": "garden_planter_2",
-   "kind": "prop",
-   "image": "content/village_greybox/assets/painted/props/planter.png",
-   "at": [
-    215,
-    661
-   ]
-  },
-  {
    "id": "garden_bench",
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bench.png",
