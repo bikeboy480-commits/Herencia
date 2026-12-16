@@ -573,82 +573,6 @@
    ]
   },
   {
-   "id": "car_van_1",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/car_van_cream_back.png",
-   "at": [
-    378,
-    338
-   ],
-   "shadow": "art/painted/main_street/pieces/car_van_cream_back_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    53,
-    40
-   ]
-  },
-  {
-   "id": "car_pickup_1",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/car_pickup_terracotta_front.png",
-   "at": [
-    378,
-    420
-   ],
-   "shadow": "art/painted/main_street/pieces/car_pickup_terracotta_front_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    49,
-    40
-   ]
-  },
-  {
-   "id": "car_sedan_1",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/car_sedan_grey_front.png",
-   "at": [
-    378,
-    592
-   ],
-   "shadow": "art/painted/main_street/pieces/car_sedan_grey_front_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    49,
-    40
-   ]
-  },
-  {
-   "id": "car_vocho_1",
-   "kind": "prop",
-   "image": "art/painted/main_street/pieces/car_vocho_green_front.png",
-   "at": [
-    310,
-    628
-   ],
-   "shadow": "art/painted/main_street/pieces/car_vocho_green_front_shadow.png",
-   "shadow_offset": [
-    0,
-    0
-   ],
-   "margin": 1,
-   "footprint": [
-    43,
-    40
-   ]
-  },
-  {
    "id": "stall_produce",
    "kind": "prop",
    "image": "art/painted/main_street/pieces/produce_stall.png",
@@ -798,6 +722,82 @@
    "footprint": [
     13,
     8
+   ]
+  },
+  {
+   "id": "car_van_1",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/car_van_cream_back.png",
+   "at": [
+    378,
+    338
+   ],
+   "shadow": "art/painted/main_street/pieces/car_van_cream_back_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    53,
+    40
+   ]
+  },
+  {
+   "id": "car_pickup_1",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/car_pickup_terracotta_front.png",
+   "at": [
+    378,
+    420
+   ],
+   "shadow": "art/painted/main_street/pieces/car_pickup_terracotta_front_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    49,
+    40
+   ]
+  },
+  {
+   "id": "car_sedan_1",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/car_sedan_blue_front.png",
+   "at": [
+    378,
+    592
+   ],
+   "shadow": "art/painted/main_street/pieces/car_sedan_blue_front_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    49,
+    40
+   ]
+  },
+  {
+   "id": "car_vocho_1",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/car_vocho_sage_front.png",
+   "at": [
+    310,
+    628
+   ],
+   "shadow": "art/painted/main_street/pieces/car_vocho_sage_front_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "footprint": [
+    43,
+    40
    ]
   }
  ],
