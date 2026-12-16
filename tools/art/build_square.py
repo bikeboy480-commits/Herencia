@@ -56,6 +56,10 @@ FOOT = [
 # Screen ids by grid cell (column, row); square_01/02 keep the ids of the first two paintings.
 ORDER = [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
 
+# Screen keys the build makes from the canvas; any other key in square.json that EXTRA does not set is kept.
+GENERATED = {"id", "section", "origin", "size", "image", "overhead", "night_glow", "cutouts", "ground", "solids",
+             "lights"}
+
 # Lights that are not street lamps (windows, shop fronts, church lamps), in section pixels.
 WINDOW_LIGHTS = [
     (282, 168, 190, 0.9), (124, 352, 150, 0.8), (588, 132, 90, 0.5), (32, 132, 90, 0.5),
@@ -151,6 +155,9 @@ def main() -> None:
     for old in OUT.glob("*.png"):
         old.unlink()
 
+    shipped = PACK / "painted" / "square.json"
+    kept = {sc["id"]: sc for sc in json.loads(shipped.read_text(encoding="utf-8"))["screens"]} \
+        if shipped.exists() else {}
     feet = [footprint(p) for p in props]
     lamps = [(p["at"][0], p["at"][1] + LAMP_LIGHT[0], LAMP_LIGHT[1], LAMP_LIGHT[2])
              for p in props if Path(p["image"]).stem == "lamp"]
@@ -203,6 +210,11 @@ def main() -> None:
         if lights:
             sc["lights"] = lights
         sc.update(extra)
+        # hand-authored data added straight to square.json (doors, exits, spawns, signs) is kept:
+        # a key that neither the canvas nor EXTRA makes comes back from the shipped file
+        for key, value in kept.get(sid, {}).items():
+            if key not in GENERATED and key not in sc:
+                sc[key] = value
         screens.append(sc)
 
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
@@ -225,7 +237,7 @@ def main() -> None:
             joins.append({"id": f"vgb.join.{a['id'].split('.')[-1]}_{b['id'].split('.')[-1][-2:]}",
                           "a": a["id"], "b": b["id"], "edge": edge, "overlap": OVERLAP, "first": "a",
                           "walk": spans})
-    plan["joins"] = joins
+    plan["joins"] = sorted(joins, key=lambda j: j["id"])  # id order, so every builder writes the same file
     plan_path.write_text(_dump(plan), encoding="utf-8")
     print(f"{len(screens)} screens, {sum(len(s['ground']) for s in screens)} walk rects, "
           f"{sum(len(s.get('solids', [])) for s in screens)} solids, {len(props)} props, {len(joins)} joins")
