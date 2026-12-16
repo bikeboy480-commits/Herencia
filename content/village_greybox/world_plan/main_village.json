@@ -569,6 +569,73 @@
  ],
  "joins": [
   {
+   "id": "vgb.join.arrival_01_02",
+   "a": "vgb.screen.arrival_01",
+   "b": "vgb.screen.arrival_02",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.arrival_01_03",
+   "a": "vgb.screen.arrival_01",
+   "b": "vgb.screen.arrival_03",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [260, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.arrival_02_04",
+   "a": "vgb.screen.arrival_02",
+   "b": "vgb.screen.arrival_04",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 32]
+   ]
+  },
+  {
+   "id": "vgb.join.arrival_03_04",
+   "a": "vgb.screen.arrival_03",
+   "b": "vgb.screen.arrival_04",
+   "edge": "east",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 48],
+    [76, 384]
+   ]
+  },
+  {
+   "id": "vgb.join.main_street_01_02",
+   "a": "vgb.screen.main_street_01",
+   "b": "vgb.screen.main_street_02",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 688]
+   ]
+  },
+  {
+   "id": "vgb.join.main_street_02_03",
+   "a": "vgb.screen.main_street_02",
+   "b": "vgb.screen.main_street_03",
+   "edge": "south",
+   "overlap": 32,
+   "first": "a",
+   "walk": [
+    [0, 688]
+   ]
+  },
+  {
    "id": "vgb.join.square_01_02",
    "a": "vgb.screen.square_01",
    "b": "vgb.screen.square_02",
@@ -714,73 +781,6 @@
    "walk": [
     [16, 192],
     [356, 380]
-   ]
-  },
-  {
-   "id": "vgb.join.arrival_01_02",
-   "a": "vgb.screen.arrival_01",
-   "b": "vgb.screen.arrival_02",
-   "edge": "east",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [0, 384]
-   ]
-  },
-  {
-   "id": "vgb.join.arrival_01_03",
-   "a": "vgb.screen.arrival_01",
-   "b": "vgb.screen.arrival_03",
-   "edge": "south",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [260, 688]
-   ]
-  },
-  {
-   "id": "vgb.join.arrival_02_04",
-   "a": "vgb.screen.arrival_02",
-   "b": "vgb.screen.arrival_04",
-   "edge": "south",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [0, 32]
-   ]
-  },
-  {
-   "id": "vgb.join.arrival_03_04",
-   "a": "vgb.screen.arrival_03",
-   "b": "vgb.screen.arrival_04",
-   "edge": "east",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [0, 48],
-    [76, 384]
-   ]
-  },
-  {
-   "id": "vgb.join.main_street_01_02",
-   "a": "vgb.screen.main_street_01",
-   "b": "vgb.screen.main_street_02",
-   "edge": "south",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [0, 688]
-   ]
-  },
-  {
-   "id": "vgb.join.main_street_02_03",
-   "a": "vgb.screen.main_street_02",
-   "b": "vgb.screen.main_street_03",
-   "edge": "south",
-   "overlap": 32,
-   "first": "a",
-   "walk": [
-    [0, 688]
    ]
   }
  ]

@@ -172,14 +172,19 @@ def main() -> None:
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
              "links": ["vgb.section.arrival", "vgb.section.square"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
-    plan["sections"] = [s for s in plan["sections"] if s["id"] != SECTION] + [entry]
+    # replaced where it stands, so rebuilding one section never reorders the plan
+    ids = [s["id"] for s in plan["sections"]]
+    if SECTION in ids:
+        plan["sections"][ids.index(SECTION)] = entry
+    else:
+        plan["sections"].append(entry)
     joins = [j for j in plan.get("joins", []) if not j["id"].startswith("vgb.join.main_street_")]
     for a, b in ((1, 2), (2, 3)):
         ax, ay = CELLS[a]
         prof = walk[ay + SIZE[1] - OVERLAP // 2, ax:ax + SIZE[0]]
         joins.append({"id": f"vgb.join.main_street_{a:02d}_{b:02d}", "a": screen_id(a), "b": screen_id(b),
                       "edge": "south", "overlap": OVERLAP, "first": "a", "walk": _spans(prof)})
-    plan["joins"] = joins
+    plan["joins"] = sorted(joins, key=lambda j: j["id"])
     plan_path.write_text(_dump(plan), encoding="utf-8")
     print(f"{len(screens)} screens, {sum(len(s['ground']) for s in screens)} walk rects, "
           f"{sum(len(s.get('cutouts', [])) for s in screens)} cutouts")
