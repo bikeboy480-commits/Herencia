@@ -360,6 +360,14 @@
      "base_y": 151
     },
     {
+     "image": "assets/painted/main_street/front_02_bucket_tin_shop.png",
+     "base_y": 166
+    },
+    {
+     "image": "assets/painted/main_street/front_02_brooms_tin_shop.png",
+     "base_y": 168
+    },
+    {
      "image": "assets/painted/main_street/front_02_bin_1.png",
      "base_y": 171
     },
@@ -432,7 +440,39 @@
      "base_y": 354
     },
     {
+     "image": "assets/painted/main_street/front_02_garrafon_abarrotes.png",
+     "base_y": 358
+    },
+    {
+     "image": "assets/painted/main_street/front_02_garrafon_rack_abarrotes.png",
+     "base_y": 360
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_crate_2.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_clothes.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_crate_1.png",
+     "base_y": 384
+    },
+    {
      "image": "assets/painted/main_street/front_02_car_1.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_cart_food.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_produce.png",
+     "base_y": 384
+    },
+    {
+     "image": "assets/painted/main_street/front_02_stall_table.png",
      "base_y": 384
     }
    ],
@@ -584,20 +624,50 @@
     [
      [0, 151],
      [687, 151],
-     [687, 164],
-     [0, 164]
+     [687, 157],
+     [0, 157]
     ],
     [
-     [0, 165],
+     [0, 158],
+     [58, 158],
+     [58, 159],
+     [0, 159]
+    ],
+    [
+     [73, 158],
+     [687, 158],
+     [687, 164],
+     [73, 164]
+    ],
+    [
+     [0, 160],
+     [25, 160],
+     [25, 167],
+     [0, 167]
+    ],
+    [
+     [73, 165],
      [421, 165],
-     [421, 169],
-     [0, 169]
+     [421, 165],
+     [73, 165]
     ],
     [
      [442, 165],
      [687, 165],
      [687, 170],
      [442, 170]
+    ],
+    [
+     [62, 166],
+     [421, 166],
+     [421, 167],
+     [62, 167]
+    ],
+    [
+     [0, 168],
+     [421, 168],
+     [421, 169],
+     [0, 169]
     ],
     [
      [0, 170],
@@ -806,8 +876,8 @@
     [
      [465, 348],
      [529, 348],
-     [529, 353],
-     [465, 353]
+     [529, 351],
+     [465, 351]
     ],
     [
      [567, 348],
@@ -840,6 +910,12 @@
      [567, 353]
     ],
     [
+     [465, 352],
+     [511, 352],
+     [511, 353],
+     [465, 353]
+    ],
+    [
      [0, 353],
      [428, 353],
      [428, 353],
@@ -847,7 +923,31 @@
     ],
     [
      [0, 354],
+     [511, 354],
+     [511, 359],
+     [0, 359]
+    ],
+    [
+     [532, 354],
+     [532, 354],
+     [532, 357],
+     [532, 357]
+    ],
+    [
+     [546, 354],
      [687, 354],
+     [687, 357],
+     [546, 357]
+    ],
+    [
+     [532, 358],
+     [687, 358],
+     [687, 359],
+     [532, 359]
+    ],
+    [
+     [0, 360],
+     [687, 360],
      [687, 383],
      [0, 383]
     ]
@@ -862,7 +962,39 @@
    "overhead": "assets/painted/main_street/overhead_03.png",
    "cutouts": [
     {
+     "image": "assets/painted/main_street/front_03_garrafon_abarrotes.png",
+     "base_y": 6
+    },
+    {
+     "image": "assets/painted/main_street/front_03_garrafon_rack_abarrotes.png",
+     "base_y": 8
+    },
+    {
+     "image": "assets/painted/main_street/front_03_stall_crate_2.png",
+     "base_y": 41
+    },
+    {
+     "image": "assets/painted/main_street/front_03_stall_clothes.png",
+     "base_y": 48
+    },
+    {
+     "image": "assets/painted/main_street/front_03_stall_crate_1.png",
+     "base_y": 48
+    },
+    {
      "image": "assets/painted/main_street/front_03_car_1.png",
+     "base_y": 51
+    },
+    {
+     "image": "assets/painted/main_street/front_03_cart_food.png",
+     "base_y": 51
+    },
+    {
+     "image": "assets/painted/main_street/front_03_stall_produce.png",
+     "base_y": 51
+    },
+    {
+     "image": "assets/painted/main_street/front_03_stall_table.png",
      "base_y": 51
     }
    ],
@@ -887,8 +1019,8 @@
     ],
     [
      [465, 0],
-     [529, 0],
-     [529, 1],
+     [511, 0],
+     [511, 1],
      [465, 1]
     ],
     [
@@ -905,21 +1037,117 @@
     ],
     [
      [0, 2],
-     [687, 2],
-     [687, 44],
-     [0, 44]
+     [511, 2],
+     [511, 7],
+     [0, 7]
     ],
     [
-     [0, 45],
+     [532, 2],
+     [532, 2],
+     [532, 5],
+     [532, 5]
+    ],
+    [
+     [546, 2],
+     [687, 2],
+     [687, 5],
+     [546, 5]
+    ],
+    [
+     [532, 6],
+     [687, 6],
+     [687, 7],
+     [532, 7]
+    ],
+    [
+     [0, 8],
+     [687, 8],
+     [687, 32],
+     [0, 32]
+    ],
+    [
+     [0, 33],
+     [103, 33],
+     [103, 39],
+     [0, 39]
+    ],
+    [
+     [125, 33],
+     [687, 33],
+     [687, 39],
+     [125, 39]
+    ],
+    [
+     [0, 40],
+     [97, 40],
+     [97, 42],
+     [0, 42]
+    ],
+    [
+     [125, 40],
+     [190, 40],
+     [190, 40],
+     [125, 40]
+    ],
+    [
+     [265, 40],
+     [687, 40],
+     [687, 42],
+     [265, 42]
+    ],
+    [
+     [119, 41],
+     [190, 41],
+     [190, 42],
+     [119, 42]
+    ],
+    [
+     [0, 43],
+     [19, 43],
+     [19, 50],
+     [0, 50]
+    ],
+    [
+     [183, 43],
+     [190, 43],
+     [190, 47],
+     [183, 47]
+    ],
+    [
+     [265, 43],
+     [436, 43],
+     [436, 47],
+     [265, 47]
+    ],
+    [
+     [503, 43],
+     [687, 43],
+     [687, 44],
+     [503, 44]
+    ],
+    [
+     [503, 45],
      [518, 45],
      [518, 50],
-     [0, 50]
+     [503, 50]
     ],
     [
      [632, 45],
      [687, 45],
      [687, 50],
      [632, 50]
+    ],
+    [
+     [100, 48],
+     [116, 48],
+     [116, 50],
+     [100, 50]
+    ],
+    [
+     [183, 48],
+     [436, 48],
+     [436, 50],
+     [183, 50]
     ],
     [
      [0, 51],
