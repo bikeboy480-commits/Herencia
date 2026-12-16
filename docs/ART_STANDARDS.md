@@ -101,6 +101,7 @@ Placement:
 - Stalls stand square (90 degrees) to the buildings, backs to the wall or sidewalk, and open onto a clear walkway. The player never walks past stall backs.
 - Benches and stalls face along their path. No prop or person hides behind a canopy where it reads as clipping.
 - People: feet never on roofs, canopies or walls. Background people walk and stand only on walkable ground.
+- Animals (goats, donkey and any new creature): made with the [animal sprite workflow](art/animal-sprite-workflow.md) (Matt, 2026-12-15): painted turnaround, walk keys, native sheets, review GIF and review pack.
 
 In data, props are placed in section space in the painted file's `props` list with `owner`, `purpose`, `anchor` and an optional size table `kind`; library images live under `assets/painted/` or `assets/sprites/props/`. The validator rejects a prop with no owner, art touching its canvas edge (cut off), a size off the table, colours off the palette, a prop outside the section, or a ground prop whose base is more than 12 px from walkable ground.
 

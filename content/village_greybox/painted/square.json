@@ -22,7 +22,11 @@
     },
     {
      "image": "assets/painted/square/front_lamp.png",
-     "base_y": 210
+     "base_y": 231
+    },
+    {
+     "image": "assets/painted/square/front_planter_pink.png",
+     "base_y": 267
     },
     {
      "image": "assets/painted/square/front_roof.png",
@@ -282,11 +286,11 @@
    "cutouts": [
     {
      "image": "assets/painted/square/front_posts.png",
-     "base_y": 251
+     "base_y": 235
     },
     {
-     "image": "assets/painted/square/front_bench.png",
-     "base_y": 288
+     "image": "assets/painted/square/front_planters.png",
+     "base_y": 227
     },
     {
      "image": "assets/painted/square/front_rod.png",
