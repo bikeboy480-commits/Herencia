@@ -24,6 +24,9 @@ not kept.
      thing with its own name (lamp_5), the same picture, and for a house the same shadow, owner
      and purpose.
    - **Delete:** select a thing and press **Delete**.
+   - **Add from library:** pick a prop in the list under Save positions (cars, carts, planters,
+     benches, pots, lamps, stalls) and press **Add from library**. It appears in the middle of the
+     view, selected; drag it into place. It takes the owner and purpose of the same prop elsewhere.
 4. Press **Save positions**. Takes 10 to 20 seconds. The panel shows what moved, was added or was
    removed, then either
    "Saved. Checks passed." or "NOT SAVED" with the reason (for example a lamp not standing on
