@@ -130,6 +130,7 @@ func _load_sections() -> void:
 		for s in list:
 			_sections.add_item(str(s["title"]))
 			_sections.set_item_metadata(_sections.item_count - 1, str(s["name"]))
+	_say("Folder: " + repo_dir())
 	_say("Ready. Pick a section and press Open section.")
 
 
@@ -213,7 +214,7 @@ func _save_positions() -> void:
 	var f := FileAccess.open(moves_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"things": PlacerScene.things(root)}))
 	f.close()
-	_say("Saving and checking (about 10 to 20 seconds)...")
+	_say("Saving into %s (about 10 to 20 seconds)..." % repo_dir())
 	var r: Array = await _python_run(PackedStringArray([_script(), "save", name, moves_path]))
 	if r[0] == -1:
 		return
