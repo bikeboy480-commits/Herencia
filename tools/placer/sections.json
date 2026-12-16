@@ -1,0 +1,53 @@
+{
+ "square": {
+  "title": "Village square",
+  "canvas": "art/painted/square/ground.png",
+  "overhead": "art/painted/square/overhead.png",
+  "walk": "art/painted/square/walk.png",
+  "sources": [
+   {
+    "file": "art/painted/square/props.json",
+    "list": "",
+    "kind": "prop",
+    "image_root": "content/village_greybox"
+   }
+  ],
+  "build": [
+   "tools/art/build_square.py"
+  ]
+ },
+ "arrival": {
+  "title": "Arrival (bus stop)",
+  "canvas": "art/painted/arrival/ground.png",
+  "overhead": "art/painted/arrival/overhead.png",
+  "walk": "art/painted/arrival/walk.png",
+  "sources": [
+   {
+    "file": "art/painted/arrival/night.json",
+    "list": "lights",
+    "kind": "light"
+   }
+  ],
+  "build": [
+   "tools/art/build_arrival.py"
+  ]
+ },
+ "main_street": {
+  "title": "Main street",
+  "canvas": "art/painted/main_street/ground.png",
+  "overhead": "art/painted/main_street/overhead.png",
+  "walk": "art/painted/main_street/walk.png",
+  "sources": [
+   {
+    "file": "art/painted/main_street/pieces.json",
+    "list": "pieces",
+    "kind": "piece",
+    "image_root": "",
+    "anchor": "image"
+   }
+  ],
+  "build": [
+   "tools/art/build_main_street.py"
+  ]
+ }
+}

@@ -158,7 +158,7 @@ def main() -> None:
             else walk[ay + SIZE[1] - OVERLAP // 2, ax:ax + SIZE[0]]
         joins.append({"id": f"vgb.join.arrival_{a:02d}_{b:02d}", "a": sa["id"], "b": by[b]["id"], "edge": edge,
                       "overlap": OVERLAP, "first": "a", "walk": _spans(prof)})
-    plan["joins"] = joins
+    plan["joins"] = sorted(joins, key=lambda j: j["id"])  # id order, so every builder writes the same file
     plan_path.write_text(_dump(plan), encoding="utf-8")
     print(f"{len(screens)} screens, {sum(len(s['ground']) for s in screens)} walk rects, "
           f"{sum(len(s.get('cutouts', [])) for s in screens)} cutouts, {len(joins)} joins in plan")

@@ -1,0 +1,69 @@
+"""Hand placement tool (tools/placer, docs/tools/placer.md): listing, writing moves, and builders
+that rebuild the shipped data byte for byte when nothing moved (so a save changes only what moved)."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "placer"))
+
+import placer  # noqa: E402
+
+
+def test_every_section_lists_its_canvas_and_items():
+    for name, sec in placer.sections().items():
+        out = placer.list_section(name)
+        assert Path(out["canvas"]).exists(), name
+        assert out["items"], name
+        ids = [(i["source"], i["id"]) for i in out["items"]]
+        assert len(ids) == len(set(ids)), f"{name}: ids must be unique"
+        for i in out["items"]:
+            if "image" in i:
+                assert Path(i["image"]).exists()
+                assert i["offset"][1] < 0, "art stands above its base"
+
+
+def test_square_prop_offset_puts_base_at_bottom_centre():
+    item = next(i for i in placer.list_section("square")["items"] if i["id"] == "planter_1")
+    from PIL import Image
+    im = Image.open(item["image"]).getchannel("A")
+    x0, y0, x1, y1 = im.getbbox()
+    assert item["offset"] == [-int((x0 + x1) / 2), -y1]
+
+
+def test_dump_like_keeps_each_file_style():
+    multi = '{\n "at": [\n  1,\n  2\n ]\n}\n'
+    assert placer.dump_like(multi, json.loads(multi)) == multi
+    inline = '{\n "at": [1, 2]\n}\n'
+    assert placer.dump_like(inline, json.loads(inline)) == inline
+
+
+def test_apply_moves_changes_only_the_moved_at(tmp_path, monkeypatch):
+    src = tmp_path / "props.json"
+    src.write_text('[\n {\n  "id": "a",\n  "at": [\n   1,\n   2\n  ],\n  "owner": "x"\n },\n'
+                   ' {\n  "id": "b",\n  "at": [\n   5,\n   6\n  ]\n }\n]\n', encoding="utf-8")
+    cfg = tmp_path / "sections.json"
+    cfg.write_text(json.dumps({"t": {"canvas": "", "sources": [{"file": str(src), "list": ""}]}}))
+    monkeypatch.setattr(placer, "SECTIONS", cfg)
+    monkeypatch.setattr(placer, "REPO", tmp_path)
+    assert placer.apply_moves("t", {"0:a": [3.4, 2], "0:b": [5, 6]}) == ["a"]
+    doc = json.loads(src.read_text(encoding="utf-8"))
+    assert doc[0] == {"id": "a", "at": [3, 2], "owner": "x"} and doc[1]["at"] == [5, 6]
+
+
+@pytest.mark.parametrize("name", sorted(placer.sections()))
+def test_builders_rebuild_shipped_data_unchanged(name):
+    watched = [ROOT / "content" / "village_greybox" / "painted" / f"{name}.json",
+               ROOT / "content" / "village_greybox" / "world_plan" / "main_village.json"]
+    before = {p: p.read_bytes() for p in watched if p.exists()}
+    try:
+        for script in placer.sections()[name]["build"]:
+            subprocess.run([sys.executable, str(ROOT / script)], check=True, capture_output=True, cwd=ROOT)
+        changed = [p.name for p, data in before.items() if p.read_bytes() != data]
+        assert not changed, f"rebuilding {name} changed {changed}: a save would lose hand edits"
+    finally:
+        for p, data in before.items():
+            p.write_bytes(data)

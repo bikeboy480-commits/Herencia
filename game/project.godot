@@ -33,6 +33,10 @@ window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 window/handheld/orientation=4
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/herencia_placer/plugin.cfg")
+
 [importer_defaults]
 
 texture={
