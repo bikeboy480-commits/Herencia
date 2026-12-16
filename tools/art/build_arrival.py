@@ -144,7 +144,12 @@ def main() -> None:
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 4,
              "links": ["vgb.section.square"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
-    plan["sections"] = [s for s in plan["sections"] if s["id"] != SECTION] + [entry]
+    # replaced where it stands, so rebuilding one section never reorders the plan
+    ids = [s["id"] for s in plan["sections"]]
+    if SECTION in ids:
+        plan["sections"][ids.index(SECTION)] = entry
+    else:
+        plan["sections"].append(entry)
     village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
     extra = json.loads((SRC / "palette-extra.json").read_text(encoding="utf-8"))["ramps"]
     plan["palettes"] = [p for p in plan["palettes"] if p["id"] != PALETTE] + [
