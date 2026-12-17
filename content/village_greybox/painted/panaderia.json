@@ -18,20 +18,36 @@
    "overhead": "assets/painted/panaderia/overhead.png",
    "cutouts": [
     {
-     "image": "assets/painted/panaderia/front_half_wall.png",
-     "base_y": 182
-    },
-    {
-     "image": "assets/painted/panaderia/front_island.png",
-     "base_y": 166
-    },
-    {
      "image": "assets/painted/panaderia/front_till.png",
-     "base_y": 186
+     "base_y": 188
     },
     {
-     "image": "assets/painted/panaderia/front_trays.png",
-     "base_y": 212
+     "image": "assets/painted/panaderia/front_glass_island.png",
+     "base_y": 168
+    },
+    {
+     "image": "assets/painted/panaderia/front_bakery_half_wall.png",
+     "base_y": 183
+    },
+    {
+     "image": "assets/painted/panaderia/front_tray_stand.png",
+     "base_y": 213
+    },
+    {
+     "image": "assets/painted/panaderia/front_corner_bread_basket.png",
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/panaderia/front_corner_flower_pot.png",
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/panaderia/front_corner_bread_crate.png",
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/panaderia/front_broom.png",
+     "base_y": 240
     }
    ],
    "lights": [
@@ -56,11 +72,11 @@
     [
      [
       16,
-      98
+      116
      ],
      [
       205,
-      98
+      116
      ],
      [
       205,
@@ -74,11 +90,11 @@
     [
      [
       206,
-      183
+      184
      ],
      [
       319,
-      183
+      184
      ],
      [
       319,
@@ -110,22 +126,34 @@
    ],
    "solids": [
     {
-     "x": 104,
-     "y": 140,
-     "w": 81,
-     "h": 27
+     "x": 22,
+     "y": 160,
+     "w": 76,
+     "h": 28
     },
     {
-     "x": 24,
-     "y": 160,
-     "w": 73,
-     "h": 27
+     "x": 103,
+     "y": 140,
+     "w": 82,
+     "h": 28
     },
     {
      "x": 302,
      "y": 198,
-     "w": 17,
-     "h": 15
+     "w": 18,
+     "h": 42
+    },
+    {
+     "x": 16,
+     "y": 214,
+     "w": 30,
+     "h": 26
+    },
+    {
+     "x": 44,
+     "y": 226,
+     "w": 74,
+     "h": 14
     }
    ],
    "spots": [
@@ -176,7 +204,7 @@
       "x": 16,
       "y": 8,
       "w": 196,
-      "h": 90
+      "h": 102
      },
      "storeys": 1,
      "doors": [],
