@@ -186,7 +186,7 @@ func _ready() -> void:
 	fade = ColorRect.new()
 	fade.name = "Fade"
 	fade.color = Color(0, 0, 0, 0)
-	fade.size = Vector2(640, 360)
+	fade.size = Vector2(ScreenMetrics.MAX_WIDTH, 360)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(fade)
 	ui.add_child(panel)

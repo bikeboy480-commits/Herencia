@@ -33,6 +33,9 @@ func _init() -> void:
 	font = load(FONT_PATH)
 	visible = false
 
+func _enter_tree() -> void:
+	ScreenMetrics.center_ui(self)
+
 
 func open() -> void:
 	selected = 0
@@ -51,6 +54,7 @@ func row_rect(i: int) -> Rect2i:
 func handle_touch(event: InputEvent) -> bool:
 	if not visible:
 		return false
+	event = ScreenMetrics.local_event(self, event)
 	if event is InputEventScreenTouch and not event.pressed:
 		for i in items.size():
 			if row_rect(i).has_point(Vector2i(event.position)):
@@ -83,7 +87,7 @@ func handle_key(event: InputEventKey) -> bool:
 func _draw() -> void:
 	if not visible:
 		return
-	draw_rect(Rect2(0, 0, 640, 360), Color(0.1, 0.11, 0.15, 0.55))
+	draw_rect(ScreenMetrics.view_rect_local(self), Color(0.1, 0.11, 0.15, 0.55))
 	var b := Rect2(BOX)
 	draw_rect(b, C_BORDER)
 	draw_rect(b.grow(-2), C_FILL)

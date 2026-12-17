@@ -190,6 +190,9 @@ func _init() -> void:
 	add_child(input)
 	visible = false
 
+func _enter_tree() -> void:
+	ScreenMetrics.center_ui(self)
+
 
 func _ready() -> void:
 	# The LineEdit sizes itself from the default theme when it enters the tree; pin it to one row.
@@ -533,7 +536,7 @@ func _button_label(id: String) -> String:
 func handle_touch(event: InputEvent) -> bool:
 	if not visible:
 		return false
-	var pos: Vector2 = event.position - Vector2(0, -keyboard_lift)
+	var pos: Vector2 = event.position - Vector2(position.x, -keyboard_lift)
 	if event is InputEventScreenDrag:
 		if compact and _compact_text_area().has_point(Vector2i(_drag_from)):
 			var lines := int((pos.y - _drag_from.y) / row)

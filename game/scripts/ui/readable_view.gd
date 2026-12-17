@@ -41,6 +41,9 @@ func _init() -> void:
 	font = load(FONT_PATH)
 	visible = false
 
+func _enter_tree() -> void:
+	ScreenMetrics.center_ui(self)
+
 
 func show_view(v: Dictionary) -> void:
 	view = v
@@ -147,6 +150,7 @@ func handle_key(event: InputEventKey) -> bool:
 func handle_touch(event: InputEvent) -> bool:
 	if not visible:
 		return false
+	event = ScreenMetrics.local_event(self, event)
 	if event is InputEventScreenDrag:
 		if _drag_from < 0:
 			_drag_from = event.position.y
@@ -190,7 +194,7 @@ func _wrap(text: String, width: int) -> PackedStringArray:
 func _draw() -> void:
 	if not visible:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), C_SHADE)
+	draw_rect(ScreenMetrics.view_rect_local(self), C_SHADE)
 	draw_rect(Rect2(BOX), C_FILL)
 	draw_rect(Rect2(BOX), C_BORDER, false, 2.0)
 	var fs := font_size()
