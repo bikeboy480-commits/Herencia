@@ -61,7 +61,7 @@ def obox(name, c, heading, lat, along, z0, z1, col):
 
 
 # ------------------------------------------------------------------ the lane
-HEAD = 30.0                       # straight, up the hill and to the right
+HEAD = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--head=")), 30))  # straight, up and to the right
 LANE_W = 3.6
 T, R = 0.45, 0.17                 # tread, riser
 FLIGHTS, STEPS, LAND = 9, 8, 1.6
@@ -71,7 +71,7 @@ CH_W, WALL_W, PAR_H, DROP = 0.0, 1.1, 0.45, 3.5   # parapet above the lane, wall
 a = math.radians(HEAD)
 D = np.array([math.sin(a), math.cos(a)])         # up the lane
 RT = np.array([math.cos(a), -math.sin(a)])       # to the right
-START = np.array([8.0, 4.0])
+START = np.array([float(next((x.split("=")[1] for x in sys.argv if x.startswith("--startx=")), 8)), 4.0])
 
 off_ch = LANE_W / 2 + CH_W / 2
 off_wall = LANE_W / 2 + CH_W + WALL_W / 2
