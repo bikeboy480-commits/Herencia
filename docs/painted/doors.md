@@ -142,6 +142,12 @@ The street side is data on the building piece: `"door": {rect, to, exit, spawn}`
 `art/painted/main_street/pieces.json`; `build_main_street.py` writes the exit at the door's foot and a
 `from_<room>` spawn, so the door moves with its building. Spots are left for Curriculum to fill.
 
+Panadería gate 2 (2026-12-17): Chat's dress-up painting as a modular kit (background with the fixed
+shelves and oven, eight floor pieces each a full-canvas cutout at its contact base, overhead keyed
+from magenta). Matt: a short brief that locks only the floorplan (size, back wall, door, counters,
+shopkeeper spots, clear floor) gets richer art than a detailed guide. The grey-box script refuses to
+overwrite the painting; `painted/panaderia.json` walk, solids and cutouts are now kept by hand.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.
