@@ -1,0 +1,212 @@
+[
+  {
+    "order": 1,
+    "name": "patio_plants",
+    "painting": "standalone_paintings/patio_plants.png",
+    "pixel": "pixel_assets/patio_plants.png",
+    "x": 75,
+    "y": 15,
+    "width": 68,
+    "height": 123
+  },
+  {
+    "order": 2,
+    "name": "bead_curtain",
+    "painting": "standalone_paintings/bead_curtain.png",
+    "pixel": "pixel_assets/bead_curtain.png",
+    "x": 62,
+    "y": 18,
+    "width": 64,
+    "height": 126
+  },
+  {
+    "order": 3,
+    "name": "wall_baskets_and_plant",
+    "painting": "standalone_paintings/wall_baskets_and_plant.png",
+    "pixel": "pixel_assets/wall_baskets_and_plant.png",
+    "x": 0,
+    "y": 0,
+    "width": 88,
+    "height": 102
+  },
+  {
+    "order": 4,
+    "name": "rear_stock_shelves",
+    "painting": "standalone_paintings/rear_stock_shelves.png",
+    "pixel": "pixel_assets/rear_stock_shelves.png",
+    "x": 211,
+    "y": 0,
+    "width": 131,
+    "height": 160
+  },
+  {
+    "order": 5,
+    "name": "guadalupe_picture",
+    "painting": "standalone_paintings/guadalupe_picture.png",
+    "pixel": "pixel_assets/guadalupe_picture.png",
+    "x": 169,
+    "y": 51,
+    "width": 30,
+    "height": 56
+  },
+  {
+    "order": 6,
+    "name": "calendar",
+    "painting": "standalone_paintings/calendar.png",
+    "pixel": "pixel_assets/calendar.png",
+    "x": 194,
+    "y": 67,
+    "width": 29,
+    "height": 37
+  },
+  {
+    "order": 7,
+    "name": "hanging_chiles",
+    "painting": "standalone_paintings/hanging_chiles.png",
+    "pixel": "pixel_assets/hanging_chiles.png",
+    "x": 213,
+    "y": 19,
+    "width": 28,
+    "height": 104
+  },
+  {
+    "order": 8,
+    "name": "hanging_snacks",
+    "painting": "standalone_paintings/hanging_snacks.png",
+    "pixel": "pixel_assets/hanging_snacks.png",
+    "x": 329,
+    "y": 56,
+    "width": 23,
+    "height": 126
+  },
+  {
+    "order": 9,
+    "name": "bare_bulb",
+    "painting": "standalone_paintings/bare_bulb.png",
+    "pixel": "pixel_assets/bare_bulb.png",
+    "x": 191,
+    "y": 0,
+    "width": 17,
+    "height": 59
+  },
+  {
+    "order": 10,
+    "name": "soda_fridge",
+    "painting": "standalone_paintings/soda_fridge.png",
+    "pixel": "pixel_assets/soda_fridge.png",
+    "x": 129,
+    "y": 64,
+    "width": 39,
+    "height": 91
+  },
+  {
+    "order": 11,
+    "name": "neighbor_chair",
+    "painting": "standalone_paintings/neighbor_chair.png",
+    "pixel": "pixel_assets/neighbor_chair.png",
+    "x": 170,
+    "y": 108,
+    "width": 32,
+    "height": 54
+  },
+  {
+    "order": 12,
+    "name": "cat_on_sack",
+    "painting": "standalone_paintings/cat_on_sack.png",
+    "pixel": "pixel_assets/cat_on_sack.png",
+    "x": 202,
+    "y": 119,
+    "width": 45,
+    "height": 43
+  },
+  {
+    "order": 13,
+    "name": "produce_run",
+    "painting": "standalone_paintings/produce_run.png",
+    "pixel": "pixel_assets/produce_run.png",
+    "x": 0,
+    "y": 72,
+    "width": 53,
+    "height": 279
+  },
+  {
+    "order": 14,
+    "name": "dry_goods_island_back",
+    "painting": "standalone_paintings/dry_goods_island_back.png",
+    "pixel": "pixel_assets/dry_goods_island_back.png",
+    "x": 81,
+    "y": 165,
+    "width": 148,
+    "height": 82
+  },
+  {
+    "order": 15,
+    "name": "dry_goods_island_front",
+    "painting": "standalone_paintings/dry_goods_island_front.png",
+    "pixel": "pixel_assets/dry_goods_island_front.png",
+    "x": 81,
+    "y": 249,
+    "width": 150,
+    "height": 92
+  },
+  {
+    "order": 16,
+    "name": "glass_counter",
+    "painting": "standalone_paintings/glass_counter.png",
+    "pixel": "pixel_assets/glass_counter.png",
+    "x": 253,
+    "y": 113,
+    "width": 83,
+    "height": 232
+  },
+  {
+    "order": 17,
+    "name": "ice_cream_chest",
+    "painting": "standalone_paintings/ice_cream_chest.png",
+    "pixel": "pixel_assets/ice_cream_chest.png",
+    "x": 0,
+    "y": 352,
+    "width": 86,
+    "height": 79
+  },
+  {
+    "order": 18,
+    "name": "soda_crates",
+    "painting": "standalone_paintings/soda_crates.png",
+    "pixel": "pixel_assets/soda_crates.png",
+    "x": 305,
+    "y": 351,
+    "width": 47,
+    "height": 88
+  },
+  {
+    "order": 19,
+    "name": "flower_pot",
+    "painting": "standalone_paintings/flower_pot.png",
+    "pixel": "pixel_assets/flower_pot.png",
+    "x": 245,
+    "y": 372,
+    "width": 45,
+    "height": 66
+  },
+  {
+    "order": 20,
+    "name": "street_gate_left",
+    "painting": "standalone_paintings/street_gate_left.png",
+    "pixel": "pixel_assets/street_gate_left.png",
+    "x": 105,
+    "y": 365,
+    "width": 45,
+    "height": 83
+  },
+  {
+    "order": 21,
+    "name": "street_gate_right",
+    "painting": "standalone_paintings/street_gate_right.png",
+    "pixel": "pixel_assets/street_gate_right.png",
+    "x": 202,
+    "y": 365,
+    "width": 45,
+    "height": 83
+  }
+]

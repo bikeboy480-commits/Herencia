@@ -11,7 +11,8 @@ const ROOMS := [
 	["tlapaleria", [["1_in_the_door", Vector2(144, 248), "up"], ["2_at_the_counter", Vector2(144, 196), "up"],
 		["3_under_the_buckets", Vector2(90, 200), "right"]]],
 	["cafe", [["1_in_the_door", Vector2(176, 236), "up"], ["2_at_the_bar", Vector2(110, 190), "up"]], "from_portal"],
-	["grocery", [["1_in_the_door", Vector2(114, 288), "up"], ["2_at_the_counter", Vector2(150, 236), "right"]]],
+	["grocery", [["1_in_the_door", Vector2(176, 416), "up"], ["2_at_the_counter", Vector2(232, 260), "right"],
+		["3_produce_aisle", Vector2(62, 230), "left"], ["4_back_by_the_fridge", Vector2(150, 175), "up"]]],
 ]
 const STREET := [
 	["street_panaderia", "vgb.screen.main_street_02", "from_panaderia"],
