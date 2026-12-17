@@ -41,6 +41,10 @@ GROUND_LAYERS = {
     "west-atrio-boundary-wall", "square-edge-west-locked", "square-edge-east-locked",
 }
 SKIP = {"overhead"}  # empty in this pack
+# Chat's prop revision 2 (2026-12-17): the atrial cross is a clean standalone repaint (art/painted/church_terrace/
+# props_rev2/, also two mirador pots kept for the v5 mirador). The flat ground has a hole where the first cross stood,
+# so that first version (rev1_fill/, at its old 1x spot) only fills the ground; the new cross covers all of it.
+REV1_FILL = {"atrial-cross-votive-shrine": (185, 520)}
 
 SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
@@ -106,6 +110,8 @@ def main() -> None:
     whole = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # every layer: fills the ground under cut-outs
     pal = arrival_palette()
     cutouts = []
+    for lid, at in REV1_FILL.items():
+        whole.alpha_composite(Image.open(SRC / "rev1_fill" / f"{lid}.png").convert("RGBA"), at)
     for layer in sorted(place["layers"], key=lambda l: l["z"]):
         lid = layer["id"]
         if lid in SKIP:
