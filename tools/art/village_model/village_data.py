@@ -54,9 +54,9 @@ zone('a_gardens', [(-1500, -450), (-170, -450), (-170, 302), (-1500, 330)], 7.5,
 zone('a_upper', [(-1500, 330), (-170, 302), (-170, 745), (-700, 770), (-880, 830), (-1000, 930), (-1120, 1060), (-1500, 1090)], 4.5, (118, 142, 82), 'planned')
 zone('a_home', [(-1000, 930), (-880, 830), (-700, 770), (-170, 745), (-170, 1062), (-100, 1140), (-600, 1125), (-900, 1110), (-1000, 1070)], 3.0, (112, 136, 80), 'planned')
 zone('a_lower', [(-1500, 1090), (-1120, 1060), (-1000, 1070), (-900, 1110), (-600, 1125), (-100, 1140), (-170, 1150), (-200, 1215), (-500, 1230), (-1500, 1240)], 1.5, (106, 130, 78), 'planned')
-zone('a_backs', [(-170, 200), (32, 200), (32, 1062), (-170, 1062)], 0.0, (160, 136, 112), 'planned')
+zone('a_backs', [(-170, 122), (32, 122), (32, 1062), (-170, 1062)], 0.0, (160, 136, 112), 'planned')
 # north of the square's NW corner the ground climbs to meet the hill (was a 0 m strip running up the hill: a canyon)
-zone('a_nw_slope', [(-170, -450), (32, -450), (32, 200), (-170, 200)], ('lin', lin(200, 0.0, -450, 6.5)), (104, 134, 78), 'planned')
+zone('a_nw_slope', [(-170, -476), (32, -476), (32, 122), (-170, 122)], ('lin', lin(122, 0.0, -476, 6.5)), (104, 134, 78), 'planned')
 zone('a_south', [(-1500, 1240), (-500, 1230), (-200, 1215), (-200, 1310), (656, 1310), (656, 1500), (-1500, 1500)], -1.5, (98, 122, 74), 'planned')
 zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], 0.0, (124, 136, 92), 'planned')
 zone('a_court', [(-350, 560), (-170, 560), (-170, 1062), (-350, 1062)], 0.0, (160, 154, 146), 'planned')
@@ -97,6 +97,8 @@ FADE = dict(
 # ------------------------------------------------------------------ lanes and streets carved into the ground
 # pts: (x, y, h or None = follow the ground). stairs: segment indices that are flights of steps.
 LANES = [
+    # walk from the atrio up the church's west side to the grotto
+    dict(name='grotto_walk', w=2.2, mat='stone', fixed=True, pts=[(715, -190, 2.5), (712, -340, 2.5), (725, -490, 2.5)]),
     # loop A (hillside thread v3)
     dict(name='a_main', w=2.8, mat='dirt', stone={0, 1, 2, 10, 11, 12, 13}, stairs={1, 9},
          pts=[(40, 700, 0), (-230, 702, 0), (-470, 688, 4.5), (-560, 670, 4.5), (-700, 700, 4.5), (-950, 790, 4.5), (-1090, 950, 3), (-980, 1110, 1.5), (-720, 1170, 1.5), (-480, 1200, 1.5), (-260, 1240, 0), (-60, 1260, 0), (180, 1240, 0), (430, 1195, 0), (700, 1170, 0)]),
@@ -199,8 +201,9 @@ CLIMB = dict(head=15.0, w=3.6, tread=0.45, riser=0.17, flights=9, steps=8, land=
              foot=(526, -446), foot_h=2.5)
 
 # ------------------------------------------------------------------ grotto (Matt 2026-12-17 20:17Z): between the climbing lane and the church,
-# where the terrace's west stairs are now. Screen px of the recess opening, ground at atrio/grotto level.
-GROTTO = dict(x0=600, x1=755, yfront=-215, h=2.5)
+# where the terrace's west stairs are now; Matt pinned it (20:21Z) in the slot between the lane's east wall and the
+# church's west side, behind the tower. Screen px of the recess opening, ground at church level.
+GROTTO = dict(x0=670, x1=780, yfront=-500, h=2.5)
 
 # ------------------------------------------------------------------ place reservations (ChatGPT massing brief, 2026-12-17; IDs only)
 # (ids, screen x, screen y, status) status: required / likely / maybe
@@ -211,7 +214,7 @@ RESERVE = [
     ('EP-07', 710, 1250, 'maybe'), ('EP-12 EP-18', 1275, 1505, 'likely'),
     ('W02', 1000, 800, 'required'), ('W02a EP-15', 620, 230, 'required'), ('EP-11', 450, 330, 'likely'), ('EP-05', 1680, 470, 'required'),
     ('test_store', 1296, 232, 'likely'), ('VM-02', 1000, -90, 'required'), ('EP-02', 980, -260, 'required'), ('EP-20', 820, -520, 'required'),
-    ('VM-03 grotto', 680, -190, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
+    ('VM-03 grotto', 725, -470, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
     ('W04a EP-01', -770, 1060, 'required'), ('W04b', -770, 1150, 'required'), ('EP-13', -495, 1070, 'maybe'),
     ('W05 EP-16', 2950, 600, 'likely'), ('c1r1 gardens', -700, 150, 'likely'), ('c5r1 lookout', 2710, 180, 'likely'),
     ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2200, 1630, 'maybe'),
@@ -223,6 +226,6 @@ FINDINGS = [
     (1, (500, 1940), RIVER_W, 'River stops at the main street screen edges; it must run the full width'),
     (2, (2000, 835), 0.0, 'Square: the east way out is the street at y770-900, not through the portal (loop B starts here)'),
     (3, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
-    (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt moved the grotto here, between the lane and the church (old west stairs)"),
+    (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt moved the grotto into the slot between the climbing lane and the church's west side"),
     (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
 ]
