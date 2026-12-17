@@ -124,23 +124,75 @@ def slab(name, pts, mat, drop=0, face="wall_f", stairs=None, label=None):
         labels.append((label, int(sum(xs) / len(xs)), int(sum(ys) / len(ys)), (255, 255, 255)))
 
 
-# east: slope plantings between the legs (painted ground, not walked)
-d.polygon([(600, 330), (W, 300), (W, 700), (760, 700), (760, 560), (600, 440)], fill=C["slope"])
-# mirador (top right), the goal: the view opens to the north over the hills
-slab("mirador", [(876, 206), (1098, 206), (1098, 330), (876, 330)], "mirador", drop=56, label=None)
-# R4: last ramp east to the mirador (out of sight from below)
-slab("R4", [(684, 302), (900, 290), (900, 338), (684, 350)], "ramp", drop=44)
-# T3: second flight, north up beside the dome
-slab("T3", [(684, 338), (764, 338), (764, 474), (684, 474)], "stair", drop=0, stairs=8)
-# R3: long ramp back west, above the sacristy roof
-slab("R3", [(684, 430), (1004, 446), (1004, 494), (684, 478)], "ramp", drop=40)
-# T2: rest landing at the east end + first flight north
-slab("T2 landing", [(976, 432), (1098, 432), (1098, 492), (976, 492)], "landing", drop=0)
-slab("T2 stair", [(1004, 488), (1090, 488), (1090, 566), (1004, 566)], "stair", stairs=8)
-# R2: ramp east from the atrio corner
-slab("R2", [(776, 604), (1094, 560), (1094, 606), (776, 650)], "ramp", drop=46)
-# S1: short flight up out of the atrio's north-east corner (old stair foot)
-slab("S1", [(776, 646), (848, 646), (848, 716), (776, 716)], "stair", stairs=8)
+# east: slope plantings between the bends (painted ground, not walked)
+d.polygon([(600, 300), (W, 280), (W, 700), (760, 700), (760, 560), (600, 440)], fill=C["slope"])
+
+
+def catmull(pts, step=3.0):
+    """Smooth path through the points: samples (x, y, t) where t is the control index (fractional)."""
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = (np.array(P[j], float) for j in (i - 1, i, i + 1, i + 2))
+        n = max(2, int(np.linalg.norm(p2 - p1) / step))
+        for k in range(n):
+            u = k / n
+            q = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                       + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+            out.append((q[0], q[1], i - 1 + u))
+    out.append((*pts[-1], len(pts) - 1))
+    return out
+
+
+def band(samples, half):
+    """Left/right edge points of a path `half` px either side of the centre line."""
+    L_, R_ = [], []
+    for i, (x, y, _) in enumerate(samples):
+        a = samples[max(0, i - 1)]
+        b = samples[min(len(samples) - 1, i + 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        n = (tx * tx + ty * ty) ** 0.5 or 1
+        nx, ny = -ty / n, tx / n
+        L_.append((x + nx * half, y + ny * half))
+        R_.append((x - nx * half, y - ny * half))
+    return L_, R_
+
+
+# THE CLIMB: one winding cobbled path, two hairpin bends, no corners (Matt 15:07Z: curves, not angles)
+CLIMB = [(812, 722), (812, 690), (822, 656), (860, 628), (940, 606), (1020, 586), (1064, 562), (1080, 530),
+         (1066, 498), (1030, 480), (960, 470), (880, 462), (800, 452), (748, 436), (722, 410), (722, 378),
+         (740, 352), (780, 334), (850, 318), (910, 300), (952, 280)]
+CLIMB_STAIRS = [(0, 2.2), (6.2, 8.6), (13.3, 16.2)]   # control-index ranges built as steps
+HALF = 22
+climb = catmull(CLIMB)
+cl, cr = band(climb, HALF)
+MIRADOR = (988, 262, 106, 54)   # round look-out: centre x, y, radii
+mx, my, mrx, mry = MIRADOR
+mir_pts = [(mx + mrx * np.cos(a), my + mry * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 64, endpoint=False)]
+arc = [(mx + mrx * np.cos(a), my + mry * np.sin(a)) for a in np.linspace(0, np.pi, 32)]
+d.polygon(arc + [(x, y + 50) for x, y in reversed(arc)], fill=C["wall_f"])   # round retaining wall
+d.polygon(mir_pts, fill=C["mirador"])
+
+
+def in_stairs(t):
+    return any(a <= t <= b for a, b in CLIMB_STAIRS)
+
+
+for i in range(len(climb) - 2, -1, -1):  # from the top down, so lower legs cover the faces of higher ones
+    l0, l1, r0, r1 = cl[i], cl[i + 1], cr[i], cr[i + 1]
+    front = (l0, l1) if (l0[1] + l1[1]) > (r0[1] + r1[1]) else (r0, r1)
+    drop = 30
+    d.polygon([front[0], front[1], (front[1][0], front[1][1] + drop), (front[0][0], front[0][1] + drop)],
+              fill=C["wall_f"])
+for i in range(len(climb) - 2, -1, -1):
+    l0, l1, r0, r1 = cl[i], cl[i + 1], cr[i], cr[i + 1]
+    st = in_stairs(climb[i][2])
+    d.polygon([l0, l1, r1, r0], fill=C["stair" if st else "ramp"])
+    front = (l0, l1) if (l0[1] + l1[1]) > (r0[1] + r1[1]) else (r0, r1)
+    d.line(front, fill=C["wall"], width=4)                    # low parapet on the downhill edge
+    if st and i % 3 == 0:
+        d.line([l0, r0], fill=shade(C["stair"], 0.7))         # step nosing across the path
+d.polygon(mir_pts, outline=C["wall"], fill=None)
 d.rectangle([752, 712, 848, 752], fill=C["pave"])  # atrio paving reaches the old stair foot
 # below R2: roofs of the houses that front the square (not walked)
 for x0, x1, y0 in ((848, 980, 700), (980, 1104, 690)):
@@ -154,8 +206,11 @@ d.rectangle([848, 896, W, H], fill=(150, 146, 140))  # square ground continues (
 d.rectangle([0, 420, 262, 444], fill=C["wall"])          # north wall top
 d.rectangle([0, 444, 262, 460], fill=C["wall_f"])        # north wall face (seen from the garden)
 slab("garden", [(6, 460), (262, 460), (262, 712), (6, 712)], "garden")
-d.rectangle([196, 460, 236, 712], fill=C["gravel"])       # gravel walk gate -> arbour
-d.rectangle([20, 470, 196, 496], fill=C["gravel"])        # cross walk under the arbour
+GARDEN_WALK = [(216, 716), (224, 664), (206, 604), (222, 546), (196, 506), (130, 492), (60, 496)]
+gw = catmull(GARDEN_WALK)
+gl, gr = band(gw, 12)
+for i in range(len(gw) - 1):                              # winding gravel walk gate -> arbour
+    d.polygon([gl[i], gl[i + 1], gr[i + 1], gr[i]], fill=C["gravel"])
 # neighbour house roofs west of the atrio, below the garden (not walked)
 d.rectangle([0, 724, 158, 880], fill=C["roof"])
 d.rectangle([0, 880, 158, 928], fill=C["house_f"])
@@ -192,29 +247,40 @@ tree("avocado", 40, 704, 44, 30)
 obj("arbour (vine on posts)", 20, 196, 462, 500, 56, (120, 150, 100), (90, 84, 76), kind="canopy")
 obj("bench under the arbour", 70, 140, 482, 492, 14, C["wood"], shade(C["wood"], 0.8))
 tree("bougainvillea on the wall", 236, 450, 24, 18, C["flower"])
-# east climb: low walls/railings on the outer edges, lamps, landings with a reason to stop
-wall("parapet (S1 east)", 848, 856, 716, 20, thick=70)
-wall("parapet (R2 front)", 776, 1094, 652, 14, thick=4)
-obj("lamp", 846, 852, 598, 602, 70, C["lamp"], C["lamp"])
-tree("jacaranda (shade on the turn)", 1060, 470, 56, 38, (150, 140, 186))
-obj("bench (landing)", 984, 1030, 436, 444, 14, C["wood"], shade(C["wood"], 0.8))
-wall("parapet (R3 front)", 684, 1004, 482, 14, thick=4)
-obj("nicho (wall shrine)", 700, 724, 432, 438, 40, C["stone"], (196, 170, 120))
-tree("bougainvillea", 676, 400, 30, 22, C["flower"])
-obj("lamp", 766, 772, 330, 334, 70, C["lamp"], C["lamp"])
-wall("parapet (R4 front)", 684, 900, 344, 14, thick=4)
-# mirador: balustrade on the view side, big tree, bench facing out, pots
-wall("balustrade", 876, 1098, 212, 22)
-wall("balustrade (east)", 1092, 1098, 330, 22, thick=118)
-tree("big shade tree (old look-out tree)", 1030, 260, 70, 60, (112, 138, 92))
-obj("bench facing the view", 920, 980, 226, 234, 14, C["wood"], shade(C["wood"], 0.8))
-obj("pot", 880, 896, 218, 226, 16, C["flower"], (170, 110, 90))
-obj("pot", 1072, 1088, 218, 226, 16, C["flower"], (170, 110, 90))
+# east climb: lamps, a shade tree inside the first bend, bench, wall shrine on the second bend
+obj("lamp", 846, 852, 606, 610, 70, C["lamp"], C["lamp"])
+tree("jacaranda (inside the first bend)", 1004, 548, 30, 28, (150, 140, 186))
+obj("bench (first bend)", 1000, 1044, 452, 458, 14, C["wood"], shade(C["wood"], 0.8))
+obj("nicho (wall shrine, second bend)", 688, 708, 416, 422, 40, C["stone"], (196, 170, 120))
+tree("bougainvillea", 696, 356, 26, 20, C["flower"])
+obj("lamp", 860, 864, 294, 298, 70, C["lamp"], C["lamp"])
+# mirador: round balustrade on the view side, big tree, bench facing out, pots
+for a0 in np.linspace(np.pi, 2 * np.pi, 9)[:-1]:
+    a1 = a0 + np.pi / 8
+    xa, xb = mx + mrx * np.cos(a0), mx + mrx * np.cos(a1)
+    ya = my + mry * np.sin((a0 + a1) / 2)
+    wall("balustrade", int(min(xa, xb)), int(max(xa, xb)) + 1, int(ya) + 3, 20)
+tree("big shade tree (old look-out tree)", 1050, 268, 64, 52, (112, 138, 92))
+obj("bench facing the view", 930, 980, 226, 232, 14, C["wood"], shade(C["wood"], 0.8))
+obj("pot", 900, 916, 236, 244, 16, C["flower"], (170, 110, 90))
+obj("pot", 1066, 1082, 236, 244, 16, C["flower"], (170, 110, 90))
 
 # ---------------------------------------------------------------- walk data (section coords)
-STAIRS = [  # zones where the climb should feel slow (step 4: slowdown, bob, footsteps)
-    ("S1", [776, 650, 848, 716]), ("T2 stair", [1004, 492, 1090, 566]), ("T3", [688, 342, 764, 474]),
-]
+def climb_mask(half, stairs_only=False):
+    m = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(m)
+    for i in range(len(climb) - 1):
+        if stairs_only and not in_stairs(climb[i][2]):
+            continue
+        ql, qr = band(climb, half)
+        md.polygon([ql[i], ql[i + 1], qr[i + 1], qr[i]], fill=255)
+    if not stairs_only:
+        md.ellipse([mx - mrx + 8, my - mry + 26, mx + mrx - 8, my + mry - 6], fill=255)  # balustrade + feet room
+    return np.asarray(m) > 127
+
+
+CLIMB_WALK = rects(climb_mask(HALF - 4))            # the path less its parapets, as 4 px rects
+STAIRS = [("stairs", r) for r in rects(climb_mask(HALF - 4, stairs_only=True))]  # slow zones (step 4)
 SPAWNS = [
     {"id": "from_square", "at": [324 + OX, 712 + OY], "facing": "up"},
     {"id": "from_church", "at": [327 + OX, 532 + OY], "facing": "down"},
@@ -230,14 +296,6 @@ NEW_WALK = [  # polygons, pixel centres inclusive
     [(14, 500), (254, 500), (254, 704), (14, 704)],                        # garden floor
     [(198, 470), (234, 470), (234, 500), (198, 500)],                      # walk to the arbour
     [(28, 494), (196, 494), (196, 500), (28, 500)],                        # in front of the arbour bench
-    [(778, 640), (846, 640), (846, 718), (778, 718)],                      # S1
-    [(778, 608), (1090, 566), (1090, 604), (778, 646)],                    # R2
-    [(1006, 488), (1088, 488), (1088, 600), (1006, 600)],                  # T2 stair
-    [(980, 446), (1094, 446), (1094, 492), (980, 492)],                    # T2 landing
-    [(688, 436), (1002, 452), (1002, 488), (688, 472)],                    # R3
-    [(690, 344), (762, 344), (762, 472), (690, 472)],                      # T3
-    [(690, 308), (898, 296), (898, 336), (690, 346)],                      # R4
-    [(880, 238), (1090, 238), (1090, 326), (880, 326)],                    # mirador
 ]
 SOLIDS = [  # garden things you walk round (x, y, w, h)
     (26, 560, 70, 70), (110, 560, 70, 70), (26, 648, 70, 42), (120, 652, 50, 32), (54, 528, 12, 10),
@@ -305,7 +363,7 @@ def main():
             full.alpha_composite(it[1], (it[2] + OX, it[3] + OY))
     full.save(outdir / "terrace-v5-greybox-1x.png")
 
-    walk = old_walk() + NEW_WALK
+    walk = old_walk() + NEW_WALK + [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)] for x0, y0, x1, y1 in CLIMB_WALK]
     # walk + stairs overlay
     S = 2
     ov = full.resize((W * S, H * S), Image.NEAREST)
@@ -325,21 +383,20 @@ def main():
         tw = dd.textlength(s, font=fnt)
         dd.text((x * S - tw / 2, y * S - 10), s, fill=col, font=fnt, stroke_width=3, stroke_fill=(0, 0, 0))
 
-    route = [(484, 712), (812, 712), (812, 640), (800, 625), (1060, 590), (1046, 540), (1046, 470), (1000, 466),
-             (720, 452), (724, 400), (724, 330), (760, 324), (880, 314), (960, 280)]
+    route = [(484, 712), (812, 712)] + [(x, y) for x, y, _ in climb] + [(985, 250)]
     dd.line([(x * S, y * S) for x, y in route], fill=(255, 220, 60, 230), width=4)
     for i, (x, y) in enumerate(route[1:], 1):
         pass
     yel = (255, 230, 60)
     text("KEPT: church + atrio (Chat painting, unchanged)", 480, 760, yel, fb)
-    text("1  stair out of the atrio corner", 900, 690, yel)
-    text("2  ramp east", 960, 620, yel)
-    text("3  landing: jacaranda + bench, short stair", 960, 520, yel)
-    text("4  long ramp back west, over the sacristy roof", 860, 500, yel)
-    text("5  stair beside the dome, wall shrine", 600, 360, yel)
-    text("6  last ramp east", 790, 284, yel)
-    text("MIRADOR (out of sight until the last turn)", 960, 188, yel, fb)
-    text("big tree, bench facing the view, pots", 980, 300, (255, 255, 255))
+    text("1  steps up out of the atrio corner", 930, 700, yel)
+    text("2  path winds east (lamp)", 940, 646, yel)
+    text("3  first hairpin: steps, jacaranda, bench", 950, 600, yel)
+    text("4  long winding stretch back west, over the sacristy roof", 830, 508, yel)
+    text("5  second hairpin: steps beside the dome, wall shrine", 640, 392, yel)
+    text("6  last curve up to the look-out", 830, 352, yel)
+    text("MIRADOR, round (out of sight until the last turn)", 960, 196, yel, fb)
+    text("big tree, bench facing the view, pots", 990, 330, (255, 255, 255))
     text("CHURCH GARDEN (huerto)", 130, 440, (140, 255, 160), fb)
     text("gate from the atrio", 216, 734, (140, 255, 160))
     text("fruit trees, beds, pila", 110, 600, (255, 255, 255))
@@ -355,8 +412,8 @@ def main():
                   offset_kept=[OX, OY], walk=[[list(p) for p in g] for g in walk], stairs=STAIRS,
                   solids=SOLIDS, objects=objects, spawns=SPAWNS, exits=EXITS)
     (outdir / "layout.json").write_text(json.dumps(layout, indent=1))
-    length = 72 + 290 + 130 + 320 + 130 + 220 + 120
-    print("ok objects", len(objects), "walk polys", len(walk), "route px ~", length)
+    length = int(sum(np.hypot(climb[i + 1][0] - climb[i][0], climb[i + 1][1] - climb[i][1]) for i in range(len(climb) - 1)))
+    print("ok objects", len(objects), "walk polys", len(walk), "climb px", length, "stair rects", len(STAIRS))
 
     if wire:
         wire_section(ground, cuts, walk)
