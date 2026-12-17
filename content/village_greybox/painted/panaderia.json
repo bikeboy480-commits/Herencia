@@ -53,11 +53,19 @@
    "lights": [
     {
      "at": [
+      150,
+      128
+     ],
+     "radius": 130,
+     "strength": 0.9
+    },
+    {
+     "at": [
       266,
       74
      ],
-     "radius": 70,
-     "strength": 0.45
+     "radius": 80,
+     "strength": 0.8
     }
    ],
    "ground": [

@@ -22,6 +22,24 @@
      "base_y": 156
     }
    ],
+   "lights": [
+    {
+     "at": [
+      170,
+      106
+     ],
+     "radius": 110,
+     "strength": 0.7
+    },
+    {
+     "at": [
+      250,
+      106
+     ],
+     "radius": 110,
+     "strength": 0.7
+    }
+   ],
    "ground": [
     [
      [

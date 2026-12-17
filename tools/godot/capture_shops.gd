@@ -1,4 +1,4 @@
-## Screenshots of the three main street shops (gate 1 grey-boxes, D-062): each room from the door, at the
+## Screenshots of the three main street shops (and the café and grocery, for the indoor night look) (gate 1 grey-boxes, D-062): each room from the door, at the
 ## exchange spot and at night, plus the street outside each door.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_shops.gd -- <out_dir>
 extends SceneTree
@@ -10,6 +10,8 @@ const ROOMS := [
 		["3_waiting_nook", Vector2(66, 150), "left"]]],
 	["tlapaleria", [["1_in_the_door", Vector2(144, 248), "up"], ["2_at_the_counter", Vector2(144, 196), "up"],
 		["3_under_the_buckets", Vector2(90, 200), "right"]]],
+	["cafe", [["1_in_the_door", Vector2(176, 236), "up"], ["2_at_the_bar", Vector2(110, 190), "up"]], "from_portal"],
+	["grocery", [["1_in_the_door", Vector2(114, 288), "up"], ["2_at_the_counter", Vector2(150, 236), "right"]]],
 ]
 const STREET := [
 	["street_panaderia", "vgb.screen.main_street_02", "from_panaderia"],
@@ -26,7 +28,8 @@ func _run() -> void:
 	var out: String = Array(OS.get_cmdline_user_args())[0]
 	DirAccess.make_dir_recursive_absolute(out)
 	for room in ROOMS:
-		var scene := await _open("vgb.section." + room[0], "vgb.screen.%s_01" % room[0], "from_street")
+		var spawn: String = room[2] if room.size() > 2 else "from_street"
+		var scene := await _open("vgb.section." + room[0], "vgb.screen.%s_01" % room[0], spawn)
 		for shot in room[1]:
 			await _shot(scene, out, "%s_%s" % [room[0], shot[0]], shot[1], shot[2])
 		var best := 0.0
