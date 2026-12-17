@@ -119,7 +119,7 @@ LANES = [
     dict(name='b_lookout', w=1.6, mat='dirt', pts=[(2820, 650, None), (2760, 420, None), (2700, 200, None)]),
     # riverside walks (proposed): continue main street's bottom cross street along the river
     # link from the climbing lane's lower side lane down to the loop A back gardens (Matt chose it 2026-12-17)
-    dict(name='garden_link', w=1.8, mat='lane', pts=[(23, -819, 6.6), (-60, -640, 6.9), (-170, -430, 7.2), (-240, -200, 7.5), (-190, 20, 7.5)]),
+    dict(name='garden_link', w=1.8, mat='lane', pts=[(-53, -649, 6.6), (-120, -500, 6.9), (-200, -330, 7.2), (-240, -160, 7.5), (-190, 20, 7.5)]),
     # main street side streets carry on and peter out. carry_m: the painted street (width, kerbs, cobbles)
     # continues unchanged this far past the painted edge before it starts to decay (Matt: no abrupt cut-off) (no repaint: the painted mouths stay as they are)
     dict(name='side_1340_w', w=5.0, carry_m=14, mat='lane', houses=True, pts=[(656, 1345, None), (420, 1350, None), (100, 1340, None), (-300, 1350, None), (-800, 1345, None), (-1350, 1360, None)]),
