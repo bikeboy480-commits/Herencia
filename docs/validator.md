@@ -79,6 +79,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_DOOR_STATE / E_DOOR_EXIT / E_DOOR_SIGN / E_DOOR_IMAGE | Building ledger door (D-062): an open door lacks `interior` or `exit`, a door that is not open names an exit, a `closed_sign` door lacks `sign`; the exit is more than 16 px from the door; the sign is not on the door or has no `read_at`; `open_image` is not the door rect's size |
 | E_EXIT_RETURN | Exit into another painted section with no exit of that section leading back, and not marked `one_way` (D-062) |
 | E_EXIT_HOURS | Exit with `hours` whose open equals close, with no `closed_sign` on its screen, or whose closed sign has no `read_at`; or a `closed_sign` without hours (D-070) |
+| E_CUTOUT_CLOSED | Cutout `while_closed` names no exit with `hours` in its section (D-070) |
 | E_SIGN_BOARD | Sign `board` colour outside the palette, or a board sign that also sets `surface` (D-062) |
 | E_JOIN_GEOMETRY / E_JOIN_WALK / E_JOIN_LEDGER | Join ledger: screen b not placed where the join and overlap put it; the two walk outlines disagree on more than 8 px of the shared edge; either outline differs from the ledger `walk` (D-055) |
 | E_SEAM_PIXELS | Two screens of one section differ anywhere they overlap on the ground painting: screens must be crops of one section canvas (docs/ART_STANDARDS.md 3) |

@@ -196,6 +196,7 @@ class PaintedChecker:
         for sec, items in by_section.items():
             self._check_reach(sec, items)
         self._check_returns(by_section)
+        self._check_closed_cutouts()
         self._check_placements(by_section)
         self._check_joins()
         for items in by_section.values():
@@ -692,6 +693,21 @@ class PaintedChecker:
             v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "an exit with hours needs a closed_sign on its screen")
         elif "read_at" not in sg:
             v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "the closed sign has no read_at")
+
+    def _check_closed_cutouts(self):
+        """D-070: a cutout drawn while a shop is closed names an exit with hours in its section."""
+        v = self.v
+        hours = defaultdict(set)
+        for s, _, _ in self.screens:
+            for e in s.get("exits", []):
+                if "hours" in e:
+                    hours[s["section"]].add(e["id"])
+        for s, ctx, p in self.screens:
+            for j, c in enumerate(s.get("cutouts", [])):
+                ex = c.get("while_closed")
+                if ex is not None and ex not in hours[s["section"]]:
+                    v.err("E_CUTOUT_CLOSED", ctx, f"{p}/cutouts/{j}/while_closed", "no exit {ex} with hours in this "
+                          "section, so the cutout would never show", ex=ex)
 
     def _check_returns(self, by_section):
         """D-062: an exit into another section needs a way back: some exit of the target section leads

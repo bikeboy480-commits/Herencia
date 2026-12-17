@@ -101,6 +101,15 @@
                   "type": "integer",
                   "minimum": 0,
                   "description": "Ground line of the pieces; people above it are drawn behind."
+                },
+                "while_closed": {
+                  "$ref": "common.schema.json#/$defs/local_id",
+                  "description": "Id of an exit with hours in this section: the cutout is drawn only while that exit is closed (a shop shutter pulled down, D-070)."
+                },
+                "night": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "A lit sign: drawn as light (added, unshaded) and faded in with the night like the window glow."
                 }
               }
             }
