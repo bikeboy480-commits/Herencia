@@ -1,0 +1,1713 @@
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "units": [
+    {
+      "id": "vgb.lex.shop_caja",
+      "lemma": "caja",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_caja",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_cobrar",
+      "lemma": "cobrar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_cobrar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pagar",
+      "lemma": "pagar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_pagar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pieza",
+      "lemma": "pieza",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_pieza",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_una",
+      "lemma": "una",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_una",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_dos",
+      "lemma": "dos",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_dos",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_tres",
+      "lemma": "tres",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_tres",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_charola",
+      "lemma": "charola",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_charola",
+      "usage": "mx_common",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pinzas",
+      "lemma": "pinzas",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_pinzas",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pan_dulce",
+      "lemma": "pan dulce",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_pan_dulce",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_recien_hecho",
+      "lemma": "recién hecho",
+      "pos": "phrase",
+      "gloss": "vgb.str.shop_lex_recien_hecho",
+      "usage": "pan_hispanic",
+      "difficulty": 2,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_horno",
+      "lemma": "horno",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_horno",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_elegir",
+      "lemma": "elegir",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_elegir",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pasar",
+      "lemma": "pasar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_pasar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_dolor",
+      "lemma": "dolor",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_dolor",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_cabeza",
+      "lemma": "cabeza",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_cabeza",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_alergia",
+      "lemma": "alergia",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_alergia",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_medico",
+      "lemma": "médico",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_medico",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_privado",
+      "lemma": "en privado",
+      "pos": "phrase",
+      "gloss": "vgb.str.shop_lex_privado",
+      "usage": "pan_hispanic",
+      "difficulty": 2,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_consulta",
+      "lemma": "consulta",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_consulta",
+      "usage": "pan_hispanic",
+      "difficulty": 2,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_tornillo",
+      "lemma": "tornillo",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_tornillo",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_herramienta",
+      "lemma": "herramienta",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_herramienta",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_mostrador",
+      "lemma": "mostrador",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_mostrador",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_tamano",
+      "lemma": "tamaño",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_tamano",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_chico",
+      "lemma": "chico",
+      "pos": "adjective",
+      "gloss": "vgb.str.shop_lex_chico",
+      "usage": "mx_common",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_grande",
+      "lemma": "grande",
+      "pos": "adjective",
+      "gloss": "vgb.str.shop_lex_grande",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_buscar",
+      "lemma": "buscar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_buscar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_necesitar",
+      "lemma": "necesitar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_necesitar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_llevar",
+      "lemma": "llevar",
+      "pos": "verb",
+      "gloss": "vgb.str.shop_lex_llevar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_ayuda",
+      "lemma": "ayuda",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_ayuda",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_pieza_cuenta",
+      "lemma": "cuenta",
+      "pos": "noun",
+      "gender": "f",
+      "gloss": "vgb.str.shop_lex_pieza_cuenta",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_diez",
+      "lemma": "diez",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_diez",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_veinte",
+      "lemma": "veinte",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_veinte",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_treinta",
+      "lemma": "treinta",
+      "pos": "number",
+      "gloss": "vgb.str.shop_lex_treinta",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_peso",
+      "lemma": "peso",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_peso",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_precio",
+      "lemma": "precio",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_lex_precio",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "id": "vgb.int.shop_pay_where",
+      "meaning": "vgb.str.shop_intent_pay_where",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pay_where_1",
+          "text": "¿Dónde pago?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pagar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_2",
+          "text": "¿Dónde se paga?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pagar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_3",
+          "text": "¿Se paga aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pagar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_4",
+          "text": "¿Aquí pago?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pagar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_5",
+          "text": "¿Dónde está la caja?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_caja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_checkout",
+      "meaning": "vgb.str.shop_intent_checkout",
+      "function": "request",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_checkout_1",
+          "text": "¿Me cobra, por favor?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_cobrar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_checkout_2",
+          "text": "¿Me puede cobrar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_cobrar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_checkout_3",
+          "text": "¿Me cobra?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_cobrar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_checkout_4",
+          "text": "Quisiera pagar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_5",
+          "text": "Vengo a pagar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_count_one",
+      "meaning": "vgb.str.shop_intent_count_one",
+      "function": "quantity",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_count_one_1",
+          "text": "Una pieza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_una",
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_2",
+          "text": "Una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_una"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_3",
+          "text": "Solo una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_una"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_4",
+          "text": "Nada más una",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_una"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_5",
+          "text": "Una, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_una"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_count_two",
+      "meaning": "vgb.str.shop_intent_count_two",
+      "function": "quantity",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_count_two_1",
+          "text": "Dos piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dos",
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_2",
+          "text": "Dos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dos"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_3",
+          "text": "Son dos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dos"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_4",
+          "text": "Llevo dos piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dos",
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_5",
+          "text": "Dos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_count_three",
+      "meaning": "vgb.str.shop_intent_count_three",
+      "function": "quantity",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_count_three_1",
+          "text": "Tres piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tres",
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_2",
+          "text": "Tres",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tres"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_3",
+          "text": "Son tres",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tres"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_4",
+          "text": "Llevo tres piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tres",
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_5",
+          "text": "Tres, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bread_fresh",
+      "meaning": "vgb.str.shop_intent_bread_fresh",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bread_fresh_1",
+          "text": "¿Hay pan recién hecho?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_recien_hecho"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_2",
+          "text": "¿Tiene pan recién hecho?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_recien_hecho"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_3",
+          "text": "¿Qué pan acaba de salir?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_4",
+          "text": "¿Hay pan fresco?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_5",
+          "text": "¿Tiene pan fresco?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bread_choose",
+      "meaning": "vgb.str.shop_intent_bread_choose",
+      "function": "request_information",
+      "difficulty": 2,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bread_choose_1",
+          "text": "¿Cómo elijo el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_elegir"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_2",
+          "text": "¿Cómo le hago para escoger el pan?",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_3",
+          "text": "¿Puedo escoger el pan yo?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_4",
+          "text": "¿Cómo se compra el pan aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_5",
+          "text": "¿Dónde están las charolas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_charola"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bakery_access",
+      "meaning": "vgb.str.shop_intent_bakery_access",
+      "function": "permission",
+      "difficulty": 2,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bakery_access_1",
+          "text": "¿Puedo pasar al horno?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pasar",
+            "vgb.lex.shop_horno"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_2",
+          "text": "¿Puedo pasar por aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_3",
+          "text": "¿Se puede pasar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_4",
+          "text": "¿Puedo entrar a donde hacen el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_headache",
+      "meaning": "vgb.str.shop_intent_headache",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_headache_1",
+          "text": "Me duele la cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dolor",
+            "vgb.lex.shop_cabeza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_headache_2",
+          "text": "Tengo dolor de cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dolor",
+            "vgb.lex.shop_cabeza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_headache_3",
+          "text": "Me está doliendo la cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dolor",
+            "vgb.lex.shop_cabeza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_headache_4",
+          "text": "Me duele mucho la cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_dolor",
+            "vgb.lex.shop_cabeza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_allergy",
+      "meaning": "vgb.str.shop_intent_allergy",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_allergy_1",
+          "text": "Tengo una alergia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_alergia"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_allergy_2",
+          "text": "Tengo alergias",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_alergia"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_allergy_3",
+          "text": "Soy alérgico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_alergia"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_allergy_4",
+          "text": "Soy alérgica",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_alergia"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_allergy_5",
+          "text": "Tengo alergia a un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_alergia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_see_doctor",
+      "meaning": "vgb.str.shop_intent_see_doctor",
+      "function": "request_help",
+      "difficulty": 2,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_see_doctor_1",
+          "text": "Necesito ver a un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medico",
+            "vgb.lex.shop_necesitar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_2",
+          "text": "Necesito hablar con un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medico",
+            "vgb.lex.shop_necesitar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_3",
+          "text": "Quisiera consultar a un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medico",
+            "vgb.lex.shop_consulta"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_4",
+          "text": "¿Dónde puedo consultar a un médico?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medico",
+            "vgb.lex.shop_consulta"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_5",
+          "text": "Busco un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_private",
+      "meaning": "vgb.str.shop_intent_private",
+      "function": "permission",
+      "difficulty": 2,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_private_1",
+          "text": "¿Podemos hablar en privado?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_privado"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_private_2",
+          "text": "¿Puedo hablar con usted en privado?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_privado"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_private_3",
+          "text": "¿Podemos hablar a solas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_4",
+          "text": "Quisiera hablar en privado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_privado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_screws",
+      "meaning": "vgb.str.shop_intent_screws",
+      "function": "request",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_screws_1",
+          "text": "¿Tiene tornillos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_screws_2",
+          "text": "Busco tornillos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_buscar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_screws_3",
+          "text": "Necesito tornillos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_necesitar"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_screws_4",
+          "text": "¿Vende tornillos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_screws_5",
+          "text": "¿Me muestra los tornillos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_screws_6",
+          "text": "¿Me puede mostrar tornillos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_tools_where",
+      "meaning": "vgb.str.shop_intent_tools_where",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_tools_where_1",
+          "text": "¿Dónde están las herramientas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_tools_where_2",
+          "text": "¿Dónde tienen las herramientas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_tools_where_3",
+          "text": "¿Dónde puedo ver las herramientas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_tools_where_4",
+          "text": "Busco las herramientas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_size_small",
+      "meaning": "vgb.str.shop_intent_size_small",
+      "function": "request",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_size_small_1",
+          "text": "Chicos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_small_2",
+          "text": "Los chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_small_3",
+          "text": "Tornillos chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico",
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_small_4",
+          "text": "Pequeños, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_size_small_5",
+          "text": "Necesito tornillos pequeños",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_small_6",
+          "text": "Los más chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_small_7",
+          "text": "Los chicos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_size_large",
+      "meaning": "vgb.str.shop_intent_size_large",
+      "function": "request",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_size_large_1",
+          "text": "Grandes, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_large_2",
+          "text": "Los grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_large_3",
+          "text": "Tornillos grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande",
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_large_4",
+          "text": "Necesito tornillos grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande",
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_large_5",
+          "text": "Los más grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_size_large_6",
+          "text": "Los grandes, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bread_price",
+      "meaning": "vgb.str.shop_intent_bread_price",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bread_price_1",
+          "text": "¿Cuánto cuesta el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_2",
+          "text": "¿A cómo está el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_3",
+          "text": "¿Cuánto cuesta una pieza?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_4",
+          "text": "¿A cómo la pieza?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_5",
+          "text": "¿Qué precio tiene el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pan_dulce",
+            "vgb.lex.shop_precio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_need_help",
+      "meaning": "vgb.str.shop_intent_need_help",
+      "function": "request_help",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_need_help_1",
+          "text": "¿Me puede ayudar?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_need_help_2",
+          "text": "Necesito ayuda",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_necesitar",
+            "vgb.lex.shop_ayuda"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_need_help_3",
+          "text": "¿Me ayuda?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_need_help_4",
+          "text": "¿Me podría ayudar?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_need_help_5",
+          "text": "¿Me puede orientar?",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    }
+  ]
+}

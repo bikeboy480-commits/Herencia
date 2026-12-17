@@ -1,0 +1,42 @@
+{
+  "kind": "characters",
+  "schema_version": "0.1",
+  "characters": [
+    {
+      "id": "vgb.chr.shop_cajera",
+      "name": "vgb.str.shop_chr_cajera",
+      "sprite": "vgb.spr.mujer_3",
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ]
+    },
+    {
+      "id": "vgb.chr.shop_panadero",
+      "name": "vgb.str.shop_chr_panadero",
+      "sprite": "vgb.spr.res_food",
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ]
+    },
+    {
+      "id": "vgb.chr.shop_farmaceutica",
+      "name": "vgb.str.shop_chr_farmaceutica",
+      "sprite": "vgb.spr.mujer_1",
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ]
+    },
+    {
+      "id": "vgb.chr.shop_tlapalero",
+      "name": "vgb.str.shop_chr_tlapalero",
+      "sprite": "vgb.spr.res_repair",
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ]
+    }
+  ]
+}

@@ -1,56 +1,58 @@
 {
- "$schema": "../../../schemas/routines.schema.json",
- "kind": "routines",
- "schema_version": "0.1",
- "crowds": [
-  {
-   "id": "vgb.crowd.farmacia",
-   "section": "vgb.section.farmacia",
-   "clock": "vgb.clock.square",
-   "people": [
+  "$schema": "../../../schemas/routines.schema.json",
+  "kind": "routines",
+  "schema_version": "0.1",
+  "crowds": [
     {
-     "id": "farmaceutica",
-     "sprite": "vgb.spr.mujer_1",
-     "speed": 0,
-     "start": [
-      200,
-      138
-     ],
-     "routine": {
-      "day": [
-       [
-        "look",
-        "down"
-       ],
-       [
-        "wait",
-        600
-       ]
+      "id": "vgb.crowd.farmacia",
+      "section": "vgb.section.farmacia",
+      "clock": "vgb.clock.square",
+      "people": [
+        {
+          "id": "farmaceutica",
+          "sprite": "vgb.spr.mujer_1",
+          "speed": 0,
+          "start": [
+            200,
+            138
+          ],
+          "routine": {
+            "day": [
+              [
+                "look",
+                "down"
+              ],
+              [
+                "wait",
+                600
+              ]
+            ]
+          },
+          "character": "vgb.chr.shop_farmaceutica",
+          "dialogue": "vgb.dlg.shop_farmaceutica"
+        },
+        {
+          "id": "paciente",
+          "sprite": "vgb.spr.abuela_2",
+          "speed": 0,
+          "start": [
+            42,
+            150
+          ],
+          "routine": {
+            "day": [
+              [
+                "look",
+                "left"
+              ],
+              [
+                "wait",
+                600
+              ]
+            ]
+          }
+        }
       ]
-     }
-    },
-    {
-     "id": "paciente",
-     "sprite": "vgb.spr.abuela_2",
-     "speed": 0,
-     "start": [
-      42,
-      150
-     ],
-     "routine": {
-      "day": [
-       [
-        "look",
-        "left"
-       ],
-       [
-        "wait",
-        600
-       ]
-      ]
-     }
     }
-   ]
-  }
- ]
+  ]
 }

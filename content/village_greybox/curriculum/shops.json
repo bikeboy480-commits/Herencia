@@ -1,0 +1,571 @@
+{
+  "kind": "curriculum",
+  "schema_version": "0.1",
+  "stages": [
+    {
+      "id": "vgb.stg.shop_p0",
+      "order": 0,
+      "band": "P0",
+      "name": "vgb.str.shop_stage_p0"
+    },
+    {
+      "id": "vgb.stg.shop_p1",
+      "order": 1,
+      "band": "P1",
+      "name": "vgb.str.shop_stage_p1"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "vgb.cmp.shop_initiation",
+      "domain": "interaction_initiation",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.shop_cmp_initiation",
+      "items": [
+        "pdp.int.greet",
+        "pdp.int.thanks"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_repair",
+      "domain": "repair_mediation",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.shop_cmp_repair",
+      "items": [
+        "pdp.int.repeat"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_boundary",
+      "domain": "boundaries_negotiation",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.shop_cmp_boundary",
+      "items": [
+        "pdp.int.refuse",
+        "vgb.int.shop_private",
+        "vgb.lex.shop_privado"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_needs",
+      "domain": "needs_help",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.shop_cmp_needs",
+      "items": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.lex.shop_dolor",
+        "vgb.lex.shop_cabeza",
+        "vgb.lex.shop_alergia",
+        "vgb.lex.shop_medico",
+        "vgb.lex.shop_consulta",
+        "vgb.lex.shop_ayuda",
+        "vgb.lex.shop_necesitar",
+        "vgb.int.shop_need_help"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_safety",
+      "domain": "safety_practical_problems",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.shop_cmp_safety",
+      "items": [
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "vgb.lex.shop_medico",
+        "vgb.lex.shop_alergia"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_quantity",
+      "domain": "quantity_time_money",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.shop_cmp_quantity",
+      "items": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "vgb.int.shop_pay_where",
+        "vgb.lex.shop_pieza",
+        "vgb.lex.shop_una",
+        "vgb.lex.shop_dos",
+        "vgb.lex.shop_tres",
+        "vgb.lex.shop_caja",
+        "vgb.lex.shop_pieza_cuenta",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.lex.shop_diez",
+        "vgb.lex.shop_veinte",
+        "vgb.lex.shop_treinta",
+        "vgb.lex.shop_peso",
+        "vgb.lex.shop_precio"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_transactions",
+      "domain": "transactions",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.shop_cmp_transactions",
+      "items": [
+        "vgb.int.shop_checkout",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_screws",
+        "vgb.lex.shop_cobrar",
+        "vgb.lex.shop_pagar",
+        "vgb.lex.shop_charola",
+        "vgb.lex.shop_pinzas",
+        "vgb.lex.shop_elegir",
+        "vgb.lex.shop_llevar",
+        "vgb.lex.shop_tornillo",
+        "vgb.lex.shop_buscar"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_description",
+      "domain": "description",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.shop_cmp_description",
+      "items": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.lex.shop_recien_hecho",
+        "vgb.lex.shop_pan_dulce",
+        "vgb.lex.shop_tamano",
+        "vgb.lex.shop_chico",
+        "vgb.lex.shop_grande"
+      ]
+    },
+    {
+      "id": "vgb.cmp.shop_logistics",
+      "domain": "logistics",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.shop_cmp_logistics",
+      "items": [
+        "vgb.int.shop_bakery_access",
+        "vgb.int.shop_tools_where",
+        "vgb.int.shop_bread_choose",
+        "vgb.lex.shop_horno",
+        "vgb.lex.shop_pasar",
+        "vgb.lex.shop_herramienta",
+        "vgb.lex.shop_mostrador"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "ref": "vgb.lex.shop_caja",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_cobrar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pagar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pieza",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_una",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_dos",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_tres",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_charola",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pinzas",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "receptive",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pan_dulce",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_recien_hecho",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_horno",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "receptive",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_elegir",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pasar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_dolor",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_cabeza",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_alergia",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_medico",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_privado",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_consulta",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "receptive",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_tornillo",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_herramienta",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_mostrador",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_tamano",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_chico",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_grande",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_buscar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_necesitar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_llevar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_ayuda",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_pieza_cuenta",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "receptive",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_pay_where",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_checkout",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_count_one",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_count_two",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_count_three",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bread_fresh",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bread_choose",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bakery_access",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_headache",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_allergy",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_see_doctor",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_private",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_screws",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_tools_where",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_size_small",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_size_large",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.repeat",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.thanks",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.refuse",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.greet",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_diez",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_veinte",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_treinta",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_peso",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_precio",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bread_price",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.ask_price",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_need_help",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    }
+  ]
+}

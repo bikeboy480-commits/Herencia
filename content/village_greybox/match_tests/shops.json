@@ -1,0 +1,2528 @@
+{
+  "kind": "match_tests",
+  "schema_version": "0.1",
+  "cases": [
+    {
+      "id": "cajera_consulta_pay_where_1",
+      "input": "¿Dónde pago?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_pay_where_2",
+      "input": "¿Dónde se paga?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_pay_where_3",
+      "input": "¿Se paga aquí?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_pay_where_4",
+      "input": "¿Aquí pago?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_pay_where_5",
+      "input": "¿Dónde está la caja?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_checkout_1",
+      "input": "¿Me cobra, por favor?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_checkout_2",
+      "input": "¿Me puede cobrar?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_checkout_3",
+      "input": "¿Me cobra?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_checkout_4",
+      "input": "Quisiera pagar",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_checkout_5",
+      "input": "Vengo a pagar",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "cajera_consulta_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "cajera_consulta_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "cajera_consulta_greet",
+      "input": "¡BUENOS DÍAS!",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "cajera_consulta_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "cajera_consulta_negative",
+      "input": "No quiero pagar todavía",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_consulta_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_count_one_1",
+      "input": "Una pieza",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_count_one_2",
+      "input": "Una",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_count_one_3",
+      "input": "Solo una",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_count_one_4",
+      "input": "Nada más una",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_count_one_5",
+      "input": "Una, por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_count_two_1",
+      "input": "Dos piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_count_two_2",
+      "input": "Dos",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_count_two_3",
+      "input": "Son dos",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_count_two_4",
+      "input": "Llevo dos piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_count_two_5",
+      "input": "Dos, por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_count_three_1",
+      "input": "Tres piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_count_three_2",
+      "input": "Tres",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_count_three_3",
+      "input": "Son tres",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_count_three_4",
+      "input": "Llevo tres piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_count_three_5",
+      "input": "Tres, por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "cajera_contar_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "cajera_contar_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "cajera_contar_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "cajera_contar_negative",
+      "input": "No llevo dos piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_fresh_1",
+      "input": "¿Hay pan recién hecho?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_fresh_2",
+      "input": "¿Tiene pan recién hecho?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_fresh_3",
+      "input": "¿Qué pan acaba de salir?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_fresh_4",
+      "input": "¿Hay pan fresco?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_fresh_5",
+      "input": "¿Tiene pan fresco?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_choose_1",
+      "input": "¿Cómo elijo el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_choose_2",
+      "input": "¿Cómo le hago para escoger el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_choose_3",
+      "input": "¿Puedo escoger el pan yo?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_choose_4",
+      "input": "¿Cómo se compra el pan aquí?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bread_choose_5",
+      "input": "¿Dónde están las charolas?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_access_1",
+      "input": "¿Puedo pasar al horno?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_access_2",
+      "input": "¿Puedo pasar por aquí?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_access_3",
+      "input": "¿Se puede pasar?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_access_4",
+      "input": "¿Puedo entrar a donde hacen el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "panadero_consulta_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "panadero_consulta_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "panadero_consulta_greet",
+      "input": "¡BUENOS DÍAS!",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "panadero_consulta_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "panadero_consulta_negative",
+      "input": "No hay pan fresco",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "panadero_consulta_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_headache_1",
+      "input": "Me duele la cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_headache_2",
+      "input": "Tengo dolor de cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_headache_3",
+      "input": "Me está doliendo la cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_headache_4",
+      "input": "Me duele mucho la cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_allergy_1",
+      "input": "Tengo una alergia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_allergy_2",
+      "input": "Tengo alergias",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_allergy_3",
+      "input": "Soy alérgico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_allergy_4",
+      "input": "Soy alérgica",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_allergy_5",
+      "input": "Tengo alergia a un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_see_doctor_1",
+      "input": "Necesito ver a un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_see_doctor_2",
+      "input": "Necesito hablar con un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_see_doctor_3",
+      "input": "Quisiera consultar a un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_see_doctor_4",
+      "input": "¿Dónde puedo consultar a un médico?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_see_doctor_5",
+      "input": "Busco un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_private_1",
+      "input": "¿Podemos hablar en privado?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_private_2",
+      "input": "¿Puedo hablar con usted en privado?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_private_3",
+      "input": "¿Podemos hablar a solas?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_private_4",
+      "input": "Quisiera hablar en privado",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_greet",
+      "input": "¡BUENOS DÍAS!",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative",
+      "input": "No me duele la cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_1",
+      "input": "¿Tiene tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_2",
+      "input": "Busco tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_3",
+      "input": "Necesito tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_4",
+      "input": "¿Vende tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_5",
+      "input": "¿Me muestra los tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_screws_6",
+      "input": "¿Me puede mostrar tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_tools_where_1",
+      "input": "¿Dónde están las herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_tools_where_2",
+      "input": "¿Dónde tienen las herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_tools_where_3",
+      "input": "¿Dónde puedo ver las herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_tools_where_4",
+      "input": "Busco las herramientas",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_greet",
+      "input": "¡BUENOS DÍAS!",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_negative",
+      "input": "No necesito tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_1",
+      "input": "Chicos, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_2",
+      "input": "Los chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_3",
+      "input": "Tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_4",
+      "input": "Pequeños, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_5",
+      "input": "Necesito tornillos pequeños",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_6",
+      "input": "Los más chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_1",
+      "input": "Grandes, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_2",
+      "input": "Los grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_3",
+      "input": "Tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_4",
+      "input": "Necesito tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_5",
+      "input": "Los más grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_repeat_1",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_thanks_1",
+      "input": "Gracias.",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_refuse_1",
+      "input": "No, gracias.",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_repair_no_entendi",
+      "input": "No entendí",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_negative",
+      "input": "No los quiero chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_off_topic",
+      "input": "¿Dónde está la estación de tren?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_consulta_normalized",
+      "input": "DONDE PAGO",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "panadero_consulta_normalized",
+      "input": "hay pan recien hecho",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_normalized",
+      "input": "podemos hablar en privado",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_normalized",
+      "input": "CHICOS POR FAVOR",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_small_hint",
+      "input": "Los chicos, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapalero_elegir_tamano_size_large_hint",
+      "input": "Los grandes, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "cajera_consulta_bread_price_1",
+      "input": "¿Cuánto cuesta el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bread_price_2",
+      "input": "¿A cómo está el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bread_price_3",
+      "input": "¿Cuánto cuesta una pieza?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bread_price_4",
+      "input": "¿A cómo la pieza?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bread_price_5",
+      "input": "¿Qué precio tiene el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_common_price_1",
+      "input": "¿Cuánto cuesta?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_common_price_2",
+      "input": "¿Cuánto es?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_common_price_3",
+      "input": "¿Cuánto cuesta el pan?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "pdp.int.ask_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_help_1",
+      "input": "¿Me puede ayudar?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "cajera_consulta_help_2",
+      "input": "Necesito ayuda",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "cajera_consulta_help_3",
+      "input": "¿Me ayuda?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "cajera_consulta_help_4",
+      "input": "¿Me podría ayudar?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "cajera_consulta_help_5",
+      "input": "¿Me puede orientar?",
+      "candidates": [
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "panadero_consulta_help_1",
+      "input": "¿Me puede ayudar?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "panadero_consulta_help_2",
+      "input": "Necesito ayuda",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "panadero_consulta_help_3",
+      "input": "¿Me ayuda?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "panadero_consulta_help_4",
+      "input": "¿Me podría ayudar?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "panadero_consulta_help_5",
+      "input": "¿Me puede orientar?",
+      "candidates": [
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_help_1",
+      "input": "¿Me puede ayudar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_help_2",
+      "input": "Necesito ayuda",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_help_3",
+      "input": "¿Me ayuda?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_help_4",
+      "input": "¿Me podría ayudar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_help_5",
+      "input": "¿Me puede orientar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_help_1",
+      "input": "¿Me puede ayudar?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_help_2",
+      "input": "Necesito ayuda",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_help_3",
+      "input": "¿Me ayuda?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_help_4",
+      "input": "¿Me podría ayudar?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "tlapalero_consulta_help_5",
+      "input": "¿Me puede orientar?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_need_help"
+      }
+    }
+  ]
+}
