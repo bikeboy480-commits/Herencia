@@ -66,7 +66,7 @@ zone('main_street', [(656, 1040), (1344, 1040), (1344, 1860), (656, 1860)], ('li
 zone('b_street', [(2000, 760), (2320, 760), (2320, 910), (2000, 910)], 0.0, (150, 146, 140), 'proposed')
 zone('terrace_e', [(1200, -900), (1600, -900), (1600, -170), (1200, -170)], ('lin', CLIMB_E), (110, 136, 82), 'built')
 zone('church_platform', [(656, -640), (1250, -640), (1250, -186), (656, -186)], 2.5, (196, 180, 150), 'built')
-zone('grotto', [(496, -620), (760, -620), (760, -186), (496, -186)], 2.5, (150, 140, 120), 'built')
+zone('grotto', [(400, -620), (760, -620), (760, -186), (400, -186)], 2.5, (150, 140, 120), 'built')
 zone('atrio', [(656, -200), (1344, -200), (1344, -2), (656, -2)], 2.0, (205, 186, 150), 'built')
 zone('mirador', [(1400, -700), (1580, -700), (1580, -580), (1400, -580)], 7.5, (205, 196, 180), 'built')
 # river: bed and banks
@@ -97,8 +97,10 @@ FADE = dict(
 # ------------------------------------------------------------------ lanes and streets carved into the ground
 # pts: (x, y, h or None = follow the ground). stairs: segment indices that are flights of steps.
 LANES = [
+    # atrio west corner to the climbing lane foot
+    dict(name='lane_foot_walk', w=3.0, mat='stone', fixed=True, pts=[(690, -195, 2.5), (560, -225, 2.5), (455, -270, 2.5)]),
     # walk from the atrio up the church's west side to the grotto
-    dict(name='grotto_walk', w=2.2, mat='stone', fixed=True, pts=[(715, -190, 2.5), (712, -340, 2.5), (725, -490, 2.5)]),
+    dict(name='grotto_walk', w=2.2, mat='stone', fixed=True, pts=[(715, -190, 2.5), (707, -340, 2.5), (692, -490, 2.5)]),
     # loop A (hillside thread v3)
     dict(name='a_main', w=2.8, mat='dirt', stone={0, 1, 2, 10, 11, 12, 13}, stairs={1, 9},
          pts=[(40, 700, 0), (-230, 702, 0), (-470, 688, 4.5), (-560, 670, 4.5), (-700, 700, 4.5), (-950, 790, 4.5), (-1090, 950, 3), (-980, 1110, 1.5), (-720, 1170, 1.5), (-480, 1200, 1.5), (-260, 1240, 0), (-60, 1260, 0), (180, 1240, 0), (430, 1195, 0), (700, 1170, 0)]),
@@ -198,12 +200,12 @@ BEYOND = [
 
 # ------------------------------------------------------------------ climbing lane (church thread decisions, Matt)
 CLIMB = dict(head=15.0, w=3.6, tread=0.45, riser=0.17, flights=9, steps=8, land=1.6, side_after=(2, 5), side_len=24.0,
-             foot=(526, -446), foot_h=2.5)
+             foot=(450, -276), foot_h=2.5)   # Matt's pin 20:27Z
 
 # ------------------------------------------------------------------ grotto (Matt 2026-12-17 20:17Z): between the climbing lane and the church,
 # where the terrace's west stairs are now; Matt pinned it (20:21Z) in the slot between the lane's east wall and the
 # church's west side, behind the tower. Screen px of the recess opening, ground at church level.
-GROTTO = dict(x0=670, x1=780, yfront=-500, h=2.5)
+GROTTO = dict(x0=617, x1=742, yfront=-500, h=2.5)   # west side = the lane's east wall (Matt 20:27Z)
 
 # ------------------------------------------------------------------ place reservations (ChatGPT massing brief, 2026-12-17; IDs only)
 # (ids, screen x, screen y, status) status: required / likely / maybe
@@ -214,7 +216,7 @@ RESERVE = [
     ('EP-07', 710, 1250, 'maybe'), ('EP-12 EP-18', 1275, 1505, 'likely'),
     ('W02', 1000, 800, 'required'), ('W02a EP-15', 620, 230, 'required'), ('EP-11', 450, 330, 'likely'), ('EP-05', 1680, 470, 'required'),
     ('test_store', 1296, 232, 'likely'), ('VM-02', 1000, -90, 'required'), ('EP-02', 980, -260, 'required'), ('EP-20', 820, -520, 'required'),
-    ('VM-03 grotto', 725, -470, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
+    ('VM-03 grotto', 679, -470, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
     ('W04a EP-01', -770, 1060, 'required'), ('W04b', -770, 1150, 'required'), ('EP-13', -495, 1070, 'maybe'),
     ('W05 EP-16', 2950, 600, 'likely'), ('c1r1 gardens', -700, 150, 'likely'), ('c5r1 lookout', 2710, 180, 'likely'),
     ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2200, 1630, 'maybe'),
