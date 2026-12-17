@@ -1,4 +1,4 @@
-## Screenshots of talking to the café barista from the counter (D-069), with the dialogue help.
+## Screenshots of the café shop exchange (vgb.dlg.shop_barista) at the counter (D-069), with the dialogue help.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_talk.gd -- <out_dir>
 extends SceneTree
 
@@ -36,21 +36,29 @@ func _run() -> void:
 	scene.interact()
 	await _shot("2_barista_greets")
 	talk.panel.advanced.emit()
-	await _shot("3_order_prompt")
+	await _shot("3_reply_list")
+	talk.panel.chosen.emit(5)
+	await _shot("4_order_prompt")
 	talk.toggle_hints()
-	await _shot("4_hint_on")
+	await _shot("5_hint_on")
 	talk.toggle_english()
-	await _shot("5_english_on")
+	await _shot("6_english_on")
 	talk.toggle_english()
-	talk.panel.input.text = "Quiero un pan, por favor"
-	await _shot("6_typed_order")
-	talk.panel.submitted.emit("Quiero un pan, por favor")
-	await _shot("7_barista_serves")
+	talk.panel.input.text = "Quiero un americano, por favor"
+	await _shot("7_typed_order")
+	talk.panel.submitted.emit("Quiero un americano, por favor")
+	await _shot("8_barista_serves")
+	talk.panel.advanced.emit()
+	await _shot("9_small_talk")
+	talk.panel.advanced.emit()
+	talk.panel.chosen.emit(0)
+	await _shot("10_goodbye")
 	scene.end_talk()
 	scene.interact()
 	talk.panel.advanced.emit()
-	talk.choose_instead()
-	await _shot("8_choose_from_list")
+	talk.panel.chosen.emit(5)
+	talk.panel.submitted.emit("zzz")
+	await _shot("11_mande")
 	scene.end_talk()
-	await _shot("9_back_to_walking")
+	await _shot("12_back_to_walking")
 	quit()

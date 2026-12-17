@@ -12,7 +12,7 @@
      "id": "barista",
      "sprite": "vgb.spr.mujer_1",
      "character": "vgb.chr.test_barista",
-     "dialogue": "vgb.dlg.test_barista",
+     "dialogue": "vgb.dlg.shop_barista",
      "speed": 0,
      "start": [110, 146],
      "routine": {
