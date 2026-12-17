@@ -288,7 +288,7 @@ def panaderia() -> tuple[Room, list[str]]:
     r.spots = [("cajera", 60, 150), ("panadero", 262, 164)]
     r.people = [("cajera", "vgb.spr.mujer_3", 60, 150, "right"), ("panadero", "vgb.spr.res_food", 262, 164, "down"),
                 ("cliente", "vgb.spr.hombre_1", 146, 196, "up")]
-    r.lights = [(268, 70, 140), (150, 132, 170)]
+    r.lights = [(266, 74, 70)]
     r.spawn, r.exit = (276, 230), (GAP[0], H - 10, GAP[1] - GAP[0], 10)
     r.street = ("vgb.screen.main_street_02", "from_panaderia")
     notes = [
@@ -362,7 +362,7 @@ def farmacia() -> tuple[Room, list[str]]:
     r.solids = [(18, 120, 13, 67), (90, 106, 17, 13)]
     r.spots = [("farmaceutica", 200, 138)]
     r.people = [("farmaceutica", "vgb.spr.mujer_1", 200, 138, "down"), ("paciente", "vgb.spr.abuela_2", 42, 150, "left")]
-    r.lights = [(170, 114, 150), (250, 114, 150)]
+    r.lights = []
     r.spawn, r.exit = (58, 200), (GAP[0], H - 10, GAP[1] - GAP[0], 10)
     r.street = ("vgb.screen.main_street_01", "from_farmacia")
     notes = [
@@ -453,7 +453,7 @@ def tlapaleria() -> tuple[Room, list[str]]:
     r.solids = [(30, 228, 21, 11), (244, 214, 13, 13)]
     r.spots = [("tlapalero", 144, 164)]
     r.people = [("tlapalero", "vgb.spr.res_repair", 144, 164, "down"), ("vecino", "vgb.spr.hombre_4", 236, 224, "left")]
-    r.lights = [(144, 120, 180)]
+    r.lights = []
     r.spawn, r.exit = (144, 248), (100, H - 10, 88, 10)
     r.street = ("vgb.screen.main_street_02", "from_tlapaleria")
     notes = [
@@ -473,7 +473,7 @@ def write_data(name: str, r: Room) -> None:
         "id": scr, "section": sec, "origin": [0, 0], "size": [r.W, r.H],
         "image": f"assets/painted/{name}/ground.png", "overhead": f"assets/painted/{name}/overhead.png",
         "cutouts": [{"image": f"assets/painted/{name}/front_{n}.png", "base_y": b} for n, _, b in r.cuts],
-        "lights": [{"at": [x, y], "radius": rad, "strength": 1.0} for x, y, rad in r.lights],
+        "lights": [{"at": [x, y], "radius": rad, "strength": 0.45} for x, y, rad in r.lights],
         "ground": [[[x0, y0], [x1 - 1, y0], [x1 - 1, y1 - 1], [x0, y1 - 1]] for x0, y0, x1, y1 in r.walk],
         "solids": [{"x": x, "y": y, "w": w, "h": h} for x, y, w, h in r.solids],
         "spots": [{"id": i, "at": [x, y], "solid": True} for i, x, y in r.spots],
