@@ -305,6 +305,406 @@
       "expect": {
         "intent": "pdp.int.greet"
       }
+    },
+    {
+      "id": "m_variant_1",
+      "input": "un refresco",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_2",
+      "input": "refresco",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_3",
+      "input": "quiero un refresco",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_4",
+      "input": "una coca",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_5",
+      "input": "tiene refrescos",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_6",
+      "input": "¿Me regala una coca?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_7",
+      "input": "¿Me da un refresco?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_8",
+      "input": "dos refrescos",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_9",
+      "input": "una coca por favor",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_10",
+      "input": "un helado",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_11",
+      "input": "helado",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_12",
+      "input": "una paleta",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_13",
+      "input": "¿Tiene paletas?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_14",
+      "input": "¿Me regala una paleta?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_15",
+      "input": "dos helados",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_16",
+      "input": "una paleta, por favor",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_17",
+      "input": "chiles secos",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_18",
+      "input": "unos chiles secos",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_19",
+      "input": "tiene chiles",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_20",
+      "input": "¿Me da chiles secos?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_21",
+      "input": "¿Me regala unos chiles secos?",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_22",
+      "input": "chile seco",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.grocery_01_i03"
+      }
+    },
+    {
+      "id": "m_nada_gracias",
+      "input": "nada gracias",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "m_negated_request",
+      "input": "No quiero un refresco",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "m_other_counter",
+      "input": "Un americano, por favor",
+      "candidates": [
+        "vgb.int.grocery_01_i01",
+        "vgb.int.grocery_01_i02",
+        "vgb.int.grocery_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
     }
   ]
 }

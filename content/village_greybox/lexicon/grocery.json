@@ -43,6 +43,357 @@
           "usage": "mx_common",
           "difficulty": 1,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -87,6 +438,357 @@
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -131,6 +833,282 @@
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                },
+                {
+                  "text": "chiles"
+                },
+                {
+                  "text": "chile"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
