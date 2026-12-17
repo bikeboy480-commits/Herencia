@@ -24,13 +24,17 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scn = bpy.context.scene
 root = bpy.data.objects.new("GAME_SCALE", None); scn.collection.objects.link(root); root.scale = (1, K, K)
 
-C = dict(step=(196, 184, 166), riser=(132, 120, 106), land=(180, 170, 152), curb=(214, 206, 188),
+HOUSE = [(230, 214, 190), (214, 150, 120), (120, 170, 160), (226, 196, 120), (200, 120, 140), (150, 160, 200),
+         (236, 236, 228), (200, 170, 130), (170, 110, 150), (226, 170, 110)]
+C = dict(roof=(178, 88, 58), door=(86, 56, 40), win=(52, 44, 44), awning=(226, 150, 70), step=(196, 184, 166), riser=(132, 120, 106), land=(180, 170, 152), curb=(214, 206, 188),
          wall=(150, 142, 130), wallcap=(190, 182, 168), water=(70, 140, 205), hill=(112, 140, 78),
          ground=(176, 150, 112))
 MATS = {}
 
 
 def mat(name):
+    if isinstance(name, tuple):
+        C.setdefault(str(name), name); name = str(name)
     if name not in MATS:
         m = bpy.data.materials.new(name); m.use_nodes = True
         b = m.node_tree.nodes["Principled BSDF"]
@@ -179,6 +183,72 @@ for poly in g.data.polygons:      # right side green, left side bare earth
     cx = sum(g.data.vertices[v].co.x for v in poly.vertices) / 4
     cy = sum(g.data.vertices[v].co.y for v in poly.vertices) / 4
     poly.material_index = 1 if float((np.array([cx, cy]) - START) @ RT) > off_wall else 0
+
+# ------------------------------------------------------------------ houses (blocks only: size, placement, facing)
+def lmesh(name, O, F, quads, col):
+    """Mesh from local (u, v, z) faces: u along the front, v into the house (away from F), z up; O = front centre."""
+    U = np.array([-F[1], F[0]])
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); cache = {}
+
+    def V(p):
+        if p not in cache:
+            xy = O + U * p[0] - F * p[1]
+            cache[p] = bm.verts.new((float(xy[0]), float(xy[1]), p[2]))
+        return cache[p]
+    for q in quads:
+        bm.faces.new([V(p) for p in q])
+    bm.normal_update(); bm.to_mesh(me)
+    o = bpy.data.objects.new(name, me); scn.collection.objects.link(o); o.parent = root
+    o.data.materials.append(mat(col))
+    return o
+
+
+def lbox(name, O, F, u0, u1, v0, v1, z0, z1, col):
+    P = lambda u, v, z: (u, v, z)  # noqa: E731
+    a, b, c, d = P(u0, v0, z0), P(u1, v0, z0), P(u1, v1, z0), P(u0, v1, z0)
+    e, f, g, h = P(u0, v0, z1), P(u1, v0, z1), P(u1, v1, z1), P(u0, v1, z1)
+    return lmesh(name, O, F, [(a, b, f, e), (b, c, g, f), (c, d, h, g), (d, a, e, h), (e, f, g, h), (a, d, c, b)], col)
+
+
+def house(name, O, F, w, depth, base, height, col, shop=False, floors=None):
+    hw = w / 2
+    lbox(name, O, F, -hw, hw, 0, depth, base - 6, base + height, col)
+    # gable roof, ridge parallel to the front, eaves overhang
+    r0, r1, zr, rise = -0.4, depth + 0.3, base + height, 1.3
+    m = depth / 2
+    q = [((-hw - .3, r0, zr), (hw + .3, r0, zr), (hw + .3, m, zr + rise), (-hw - .3, m, zr + rise)),
+         ((hw + .3, r1, zr), (-hw - .3, r1, zr), (-hw - .3, m, zr + rise), (hw + .3, m, zr + rise)),
+         ((-hw - .3, r0, zr), (-hw - .3, m, zr + rise), (-hw - .3, r1, zr)),
+         ((hw + .3, r0, zr), (hw + .3, r1, zr), (hw + .3, m, zr + rise))]
+    lmesh(name + "_roof", O, F, q, "roof")
+    du = -w * 0.22
+    lbox(name + "_door", O, F, du - 0.5, du + 0.5, -0.06, 0.01, base, base + 2.2, "door")
+    n = floors or 4
+    for fl in range(n):
+        if 1.0 + fl * 3.0 + 1.2 > height - 0.3:      # window must fit under the eaves
+            break
+        for wu in ((w * 0.22,) if fl == 0 else (-w * 0.22, w * 0.22)):
+            z0 = base + 1.0 + fl * 3.0
+            lbox(name + f"_win{fl}", O, F, wu - 0.45, wu + 0.45, -0.06, 0.01, z0, z0 + 1.2, "win")
+    if shop:
+        lbox(name + "_awning", O, F, du - 1.0, du + 1.9, -1.0, 0.0, base + 2.5, base + 2.7, "awning")
+
+
+# facing the main walk (left side, fronts toward the lane): (s centre, width, height, shop)
+FRONT = LANE_W / 2 + 0.7
+MAIN = [(1.0, 4.4, 3.4, True), (5.7, 4.6, 6.2, False), (10.9, 5.4, 8.6, False),
+        (20.0, 3.8, 3.4, False), (24.6, 5.0, 6.4, True), (29.3, 4.0, 5.0, False),
+        (37.7, 4.0, 6.2, False), (42.0, 4.2, 3.6, True), (46.6, 4.6, 7.0, False)]
+for n, (sc, w, h, shop) in enumerate(MAIN):
+    O = START + D * sc - RT * FRONT
+    house(f"main_{n}", O, RT, w, 6.0, lane_z(sc) - 0.1, h, HOUSE[n % len(HOUSE)], shop)
+# along the side lanes (uphill side, fronts facing down onto the lane): (distance along the side lane, width, height, shop)
+SIDE_HOUSES = [[(10.0, 4.6, 6.2, False), (15.2, 5.2, 3.6, True), (20.6, 4.8, 7.4, False), (25.6, 4.4, 3.6, False)],
+               [(9.8, 4.2, 3.6, True), (14.7, 5.0, 6.6, False), (19.8, 4.6, 3.8, False), (24.8, 4.8, 6.0, False)]]
+for n, ((s0, s1, sz), row) in enumerate(zip(SIDES, SIDE_HOUSES)):
+    for k, (t, w, h, shop) in enumerate(row):
+        O = START + D * (s1 + 0.6) - RT * (LANE_W / 2 + 0.3 + t)
+        house(f"side{n}_{k}", O, -D, w, 6.0, sz - 0.1, h, HOUSE[(n * 4 + k + 3) % len(HOUSE)], shop)
 
 # ------------------------------------------------------------------ camera, sun, render (same as climbing_lane_blender.py)
 cd = bpy.data.cameras.new("game_camera"); cd.type = "ORTHO"; cd.sensor_fit = "HORIZONTAL"
