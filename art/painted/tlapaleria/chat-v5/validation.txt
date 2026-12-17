@@ -1,0 +1,9 @@
+ok   counter-revision/engine/props/counter_stocked.png: rim 0.49 top 0.01 soft 0.34 ramp 0.05 speckle 0.04 line2 0.51 shades 3
+ok   counter-revision/engine/props/sleeping_dog.png: rim 0.53 top 0.17 soft 0.22 ramp 0.03 speckle 0.12 line2 0.61 shades 4
+ok   counter-revision/engine/props/upturned_bucket.png: rim 0.47 top 0.19 soft 0.30 ramp 0.02 speckle 0.04 line2 0.68 shades 3
+ok   counter-revision/engine/tlapaleria_background.png: soft 0.19 ramp 0.02 speckle 0.01 line2 0.45 shades 3 (painting)
+ok   counter-revision/engine/tlapaleria_overhead.png: soft 0.00 ramp 0.00 speckle 0.00 line2 0.00 shades 1 (painting)
+5 images, 0 miss the edge standard
+
+Counter exact dimensions (240x57), binary alpha, village palette, unchanged placement/other assets, exact composite reconstruction: PASS.
+Native and 3x preview inspected; live game integration pending.
