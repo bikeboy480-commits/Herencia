@@ -1,56 +1,58 @@
 {
- "$schema": "../../../schemas/routines.schema.json",
- "kind": "routines",
- "schema_version": "0.1",
- "crowds": [
-  {
-   "id": "vgb.crowd.tlapaleria",
-   "section": "vgb.section.tlapaleria",
-   "clock": "vgb.clock.square",
-   "people": [
+  "$schema": "../../../schemas/routines.schema.json",
+  "kind": "routines",
+  "schema_version": "0.1",
+  "crowds": [
     {
-     "id": "tlapalero",
-     "sprite": "vgb.spr.res_repair",
-     "speed": 0,
-     "start": [
-      144,
-      164
-     ],
-     "routine": {
-      "day": [
-       [
-        "look",
-        "down"
-       ],
-       [
-        "wait",
-        600
-       ]
+      "id": "vgb.crowd.tlapaleria",
+      "section": "vgb.section.tlapaleria",
+      "clock": "vgb.clock.square",
+      "people": [
+        {
+          "id": "tlapalero",
+          "sprite": "vgb.spr.res_repair",
+          "speed": 0,
+          "start": [
+            144,
+            164
+          ],
+          "routine": {
+            "day": [
+              [
+                "look",
+                "down"
+              ],
+              [
+                "wait",
+                600
+              ]
+            ]
+          },
+          "character": "vgb.chr.shop_tlapalero",
+          "dialogue": "vgb.dlg.shop_tlapalero"
+        },
+        {
+          "id": "vecino",
+          "sprite": "vgb.spr.hombre_4",
+          "speed": 0,
+          "start": [
+            236,
+            224
+          ],
+          "routine": {
+            "day": [
+              [
+                "look",
+                "left"
+              ],
+              [
+                "wait",
+                600
+              ]
+            ]
+          }
+        }
       ]
-     }
-    },
-    {
-     "id": "vecino",
-     "sprite": "vgb.spr.hombre_4",
-     "speed": 0,
-     "start": [
-      236,
-      224
-     ],
-     "routine": {
-      "day": [
-       [
-        "look",
-        "left"
-       ],
-       [
-        "wait",
-        600
-       ]
-      ]
-     }
     }
-   ]
-  }
- ]
+  ]
 }
