@@ -6,29 +6,125 @@
   {
    "id": "vgb.screen.cafe_01",
    "section": "vgb.section.cafe",
-   "origin": [0, 0],
-   "size": [352, 272],
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    352,
+    272
+   ],
    "image": "assets/painted/cafe/ground.png",
    "cutouts": [
     {
+     "image": "assets/painted/cafe/fountain.png",
+     "base_y": 83
+    },
+    {
+     "image": "assets/painted/cafe/table_4.png",
+     "base_y": 96
+    },
+    {
+     "image": "assets/painted/cafe/table_8.png",
+     "base_y": 96
+    },
+    {
+     "image": "assets/painted/cafe/booth_0.png",
+     "base_y": 140
+    },
+    {
+     "image": "assets/painted/cafe/table_5.png",
+     "base_y": 143
+    },
+    {
      "image": "assets/painted/cafe/front_bar.png",
      "base_y": 162
+    },
+    {
+     "image": "assets/painted/cafe/booth_1.png",
+     "base_y": 165
+    },
+    {
+     "image": "assets/painted/cafe/booth_2.png",
+     "base_y": 190
+    },
+    {
+     "image": "assets/painted/cafe/table_6.png",
+     "base_y": 192
+    },
+    {
+     "image": "assets/painted/cafe/table_0.png",
+     "base_y": 206
+    },
+    {
+     "image": "assets/painted/cafe/table_2.png",
+     "base_y": 206
+    },
+    {
+     "image": "assets/painted/cafe/booth_3.png",
+     "base_y": 215
+    },
+    {
+     "image": "assets/painted/cafe/booth_4.png",
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/cafe/table_7.png",
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/cafe/table_1.png",
+     "base_y": 244
+    },
+    {
+     "image": "assets/painted/cafe/table_3.png",
+     "base_y": 244
     }
    ],
    "ground": [
     [
-     [17, 102],
-     [205, 102],
-     [205, 42],
-     [335, 42],
-     [335, 254],
-     [17, 254]
+     [
+      17,
+      102
+     ],
+     [
+      205,
+      102
+     ],
+     [
+      205,
+      42
+     ],
+     [
+      335,
+      42
+     ],
+     [
+      335,
+      254
+     ],
+     [
+      17,
+      254
+     ]
     ],
     [
-     [153, 252],
-     [199, 252],
-     [199, 271],
-     [153, 271]
+     [
+      153,
+      252
+     ],
+     [
+      199,
+      252
+     ],
+     [
+      199,
+      271
+     ],
+     [
+      153,
+      271
+     ]
     ]
    ],
    "solids": [
@@ -45,52 +141,28 @@
      "h": 61
     },
     {
-     "x": 210,
-     "y": 78,
-     "w": 33,
-     "h": 11
+     "x": 76,
+     "y": 102,
+     "w": 116,
+     "h": 8
     },
     {
-     "x": 296,
-     "y": 78,
-     "w": 33,
-     "h": 11
-    },
-    {
-     "x": 224,
-     "y": 154,
-     "w": 33,
-     "h": 11
-    },
-    {
-     "x": 290,
-     "y": 190,
-     "w": 33,
-     "h": 11
-    },
-    {
-     "x": 84,
-     "y": 198,
-     "w": 33,
-     "h": 11
-    },
-    {
-     "x": 326,
-     "y": 116,
-     "w": 10,
-     "h": 121
-    },
-    {
-     "x": 18,
-     "y": 228,
+     "x": 14,
+     "y": 164,
      "w": 20,
-     "h": 20
+     "h": 14
     },
     {
-     "x": 252,
-     "y": 58,
+     "x": 268,
+     "y": 116,
+     "w": 68,
+     "h": 124
+    },
+    {
+     "x": 253,
+     "y": 70,
      "w": 32,
-     "h": 24
+     "h": 13
     },
     {
      "x": 208,
@@ -105,23 +177,95 @@
      "h": 18
     },
     {
+     "x": 322,
+     "y": 98,
+     "w": 14,
+     "h": 10
+    },
+    {
+     "x": 18,
+     "y": 246,
+     "w": 46,
+     "h": 10
+    },
+    {
      "x": 198,
      "y": 40,
      "w": 8,
      "h": 64
+    },
+    {
+     "x": 27,
+     "y": 197,
+     "w": 47,
+     "h": 8
+    },
+    {
+     "x": 27,
+     "y": 235,
+     "w": 47,
+     "h": 8
+    },
+    {
+     "x": 90,
+     "y": 197,
+     "w": 47,
+     "h": 8
+    },
+    {
+     "x": 90,
+     "y": 235,
+     "w": 47,
+     "h": 8
+    },
+    {
+     "x": 205,
+     "y": 87,
+     "w": 46,
+     "h": 8
+    },
+    {
+     "x": 205,
+     "y": 134,
+     "w": 46,
+     "h": 8
+    },
+    {
+     "x": 205,
+     "y": 183,
+     "w": 46,
+     "h": 8
+    },
+    {
+     "x": 205,
+     "y": 231,
+     "w": 46,
+     "h": 8
+    },
+    {
+     "x": 288,
+     "y": 87,
+     "w": 43,
+     "h": 8
     }
    ],
    "spawns": [
     {
      "id": "from_portal",
-     "at": [176, 236],
+     "at": [
+      176,
+      236
+     ],
      "facing": "up"
     }
    ],
    "spots": [
     {
      "id": "barista",
-     "at": [110, 146],
+     "at": [
+      110,
+      146
+     ],
      "solid": true
     }
    ],
@@ -154,7 +298,10 @@
       "edge": "#3f2a22"
      },
      "case": "upper",
-     "read_at": [55, 172],
+     "read_at": [
+      55,
+      172
+     ],
      "tags": [
       "test_only"
      ]
@@ -190,7 +337,8 @@
    "tags": [
     "sandbox",
     "interior"
-   ]
+   ],
+   "overhead": "assets/painted/cafe/overhead.png"
   }
  ]
 }
