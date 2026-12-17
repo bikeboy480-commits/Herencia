@@ -41,6 +41,9 @@ GROUND_LAYERS = {
     "west-atrio-boundary-wall", "square-edge-west-locked", "square-edge-east-locked",
 }
 SKIP = {"overhead"}  # empty in this pack
+# Stair flights (docs/painted/stairs.md): each stair layer's box becomes a flight area, so the player
+# slows, bobs and is heard on exactly the painted steps.
+STAIR_LAYERS = {"west-side-stairs": "west_stairs", "east-side-stairs": "east_stairs"}
 
 SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
@@ -106,6 +109,7 @@ def main() -> None:
     whole = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # every layer: fills the ground under cut-outs
     pal = arrival_palette()
     cutouts = []
+    stairs = []
     for layer in sorted(place["layers"], key=lambda l: l["z"]):
         lid = layer["id"]
         if lid in SKIP:
@@ -113,6 +117,10 @@ def main() -> None:
         im = Image.open(SRC / "layers" / f"{Path(layer['file']).name}").convert("RGBA")
         x, y = layer["x"] // 2, layer["y"] // 2
         assert im.size == (layer["width"] // 2, layer["height"] // 2), lid
+        if lid in STAIR_LAYERS:
+            bx0, by0, bx1, by1 = im.getchannel("A").getbbox()
+            x0, y0, x1, y1 = x + bx0, y + by0, min(W, x + bx1) - 1, min(H, y + by1) - 1
+            stairs.append({"id": STAIR_LAYERS[lid], "area": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]})
         if lid == "parish-church-locked":
             im = snap(im, pal)
         whole.alpha_composite(im, (x, y))
@@ -141,6 +149,7 @@ def main() -> None:
         "image": f"{REL}/ground.png",
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
+        "stairs": sorted(stairs, key=lambda f: f["id"]),
         "spawns": SPAWNS,
         "exits": EXITS,
         "tags": ["sandbox"],
