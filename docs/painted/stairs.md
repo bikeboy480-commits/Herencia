@@ -4,11 +4,11 @@ Painted stairs are part of the ground painting, so without help the player cross
 walking pace, in a second or two, with no sense of climbing. A screen's `stairs` list marks each flight;
 on a flight the engine (`game/scripts/world/painted_stairs.gd`, used by the painted scene):
 
-- **Slows the walk.** Heading straight up the flight the walk speed is `climb_speed` (default 0.5) of
-  normal, straight down `descend_speed` (default 0.65). The share is weighted by how much of the heading
+- **Slows the walk.** Heading straight up the flight the walk speed is `climb_speed` (default 0.35, Matt 2026-12-17: 0.5 still felt like walking) of
+  normal, straight down `descend_speed` (default 0.5). The share is weighted by how much of the heading
   runs along the flight, so crossing a step sideways barely slows. The pace eases in and out over about
   an eighth of a second. The legs follow the ground speed, so the walk cycle slows too.
-- **Bobs.** The sprite lifts up to `bob_px` (default 2) between footfalls and lands on each step frame of
+- **Bobs.** The sprite lifts up to `bob_px` (default 3) between footfalls and lands on each step frame of
   the walk cycle, scaled by the same along-the-flight share.
 - **Sounds.** Each step frame landed on a flight plays the footstep of its `surface` (default `stone`), a
   key of the `footsteps` table in `game/config/audio.json`.
@@ -22,7 +22,7 @@ people keep their routine speed).
 "stairs": [
   {"id": "east_stairs", "area": [[598, 219], [687, 219], [687, 553], [598, 553]]},
   {"id": "lane_flight_2", "mask": "assets/painted/climbing_lane/stairs_2.png", "rises": "up",
-   "climb_speed": 0.45, "descend_speed": 0.6, "bob_px": 2, "surface": "stone"}
+   "climb_speed": 0.3, "descend_speed": 0.45, "bob_px": 3, "surface": "stone"}
 ]
 ```
 
@@ -50,4 +50,4 @@ local id on the screen). Godot tests: `game/tests/test_painted_stairs.gd`. Clip:
 
 `tools/art/build_church_terrace.py` writes the two side flights from the boxes of Chat's
 `west-side-stairs` and `east-side-stairs` layers. West flight 360 px, east 335 px: about 3 s each at
-walking pace before, about 5.5 s climbing now.
+walking pace before, about 8 s climbing now.

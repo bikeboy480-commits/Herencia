@@ -61,8 +61,8 @@ func test_climbing_is_slower_than_paving() -> String:
 	var flat: float = s.base_speed  # one second at walk speed
 	s.queue_free()
 	var ratio: float = stairs["moved"] / flat
-	# eased in over an eighth of a second, then half speed: about 0.53 over one second
-	return "" if ratio > 0.45 and ratio < 0.62 else "stairs/flat distance ratio %.2f (%.0f / %.0f px)" % [ratio, stairs["moved"], flat]
+	# eased in over about a sixth of a second, then 0.35 of walk speed: about 0.4 over one second
+	return "" if ratio > 0.33 and ratio < 0.47 else "stairs/flat distance ratio %.2f (%.0f / %.0f px)" % [ratio, stairs["moved"], flat]
 
 
 func test_descending_is_quicker_than_climbing() -> String:
@@ -79,8 +79,8 @@ func test_bob_and_footfalls_on_stairs_only() -> String:
 	var flat: Dictionary = _drive(s, ATRIO, Vector2.LEFT, 60)
 	var rest_y: float = s.player.sprite.position.y
 	s.queue_free()
-	if stairs["max_lift"] < 1.0 or stairs["max_lift"] > 2.0:
-		return "lift on stairs %.1f px, expected 1-2" % stairs["max_lift"]
+	if stairs["max_lift"] < 1.0 or stairs["max_lift"] > 3.0:
+		return "lift on stairs %.1f px, expected 1-3" % stairs["max_lift"]
 	if stairs["footfalls"] < 3:
 		return "only %d footfalls in two seconds of climbing" % stairs["footfalls"]
 	if flat["max_lift"] != 0.0 or flat["footfalls"] != 0:
@@ -110,6 +110,6 @@ func test_mask_marks_a_flight() -> String:
 	var off := st.flight_at(Vector2(105, 60))
 	if on.get("id") != "masked" or on["rises"] != Vector2.LEFT or int(on["bob_px"]) != 1:
 		return "mask flight not read: %s" % [on]
-	if float(on["climb_speed"]) != 0.5 or str(on["surface"]) != "stone":
+	if float(on["climb_speed"]) != 0.35 or str(on["surface"]) != "stone":
 		return "defaults not filled"
 	return "" if off.is_empty() else "pixel outside the mask marked"

@@ -11,7 +11,7 @@ class_name PaintedStairs
 extends RefCounted
 
 const RISES := {"up": Vector2.UP, "down": Vector2.DOWN, "left": Vector2.LEFT, "right": Vector2.RIGHT}
-const DEFAULTS := {"rises": "up", "climb_speed": 0.5, "descend_speed": 0.65, "bob_px": 2, "surface": "stone"}
+const DEFAULTS := {"rises": "up", "climb_speed": 0.35, "descend_speed": 0.5, "bob_px": 3, "surface": "stone"}
 ## How fast the pace moves toward its target (share of walk speed per second).
 const EASE := 4.0
 

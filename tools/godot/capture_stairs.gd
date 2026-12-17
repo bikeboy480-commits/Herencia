@@ -6,7 +6,7 @@ extends SceneTree
 
 const DT := 1.0 / 30.0
 ## [action, seconds]: right across the paving, up the flight, a pause, back down.
-const PLAN := [["move_right", 1.4], ["move_up", 6.6], ["", 0.6], ["move_down", 3.0]]
+const PLAN := [["move_right", 1.4], ["move_up", 9.2], ["", 0.6], ["move_down", 3.0]]
 var out := ""
 var n := 0
 var falls: PackedStringArray = []
