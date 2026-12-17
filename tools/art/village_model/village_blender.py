@@ -123,6 +123,24 @@ for i, z_ in enumerate(V.Z):
     ZI[m] = i
 ZCOL = np.array([z_['col'] for z_ in V.Z], float)
 
+# ------------------------------------------------------------------ fade: distance from the centre (Matt: fade, not stop)
+from scipy import ndimage  # noqa: E402
+_cm = np.isin(ZI, [i for i, z_ in enumerate(V.Z) if z_['name'] in V.FADE['centre']])
+DIST = ndimage.distance_transform_edt(~_cm) * RES
+_nz = np.random.default_rng(11).random((H.shape[0] // 24 + 3, H.shape[1] // 24 + 3))
+NOISE = ndimage.zoom(_nz, (H.shape[0] / _nz.shape[0], H.shape[1] / _nz.shape[1]), order=1)[:H.shape[0], :H.shape[1]]
+NOISE = np.pad(NOISE, ((0, H.shape[0] - NOISE.shape[0]), (0, H.shape[1] - NOISE.shape[1])), mode='edge')
+
+
+def dist_at(Xp, Yp):
+    i = int(np.clip((Yp - Y[0]) / RES, 0, H.shape[0] - 1)); j = int(np.clip((Xp - X[0]) / RES, 0, H.shape[1] - 1))
+    return float(DIST[i, j])
+
+
+def fade_col(d):
+    st = V.FADE['stops']; ds = np.array([a for a, _ in st]); cs = np.array([c for _, c in st], float)
+    d = np.clip(d, ds[0], ds[-1]); return np.stack([np.interp(d, ds, cs[:, k]) for k in range(3)], -1)
+
 
 def cr(p, n=24):
     P = [p[0]] + list(p) + [p[-1]]; out = []
@@ -138,20 +156,25 @@ MATCOL = dict(dirt=(176, 146, 104), stone=(160, 154, 146), stair=(196, 184, 166)
 LM = np.full(GX.shape, '', dtype=object)
 
 
+LD = np.full(GX.shape, np.nan)
+
+
 def carve(samples, w, labels):
-    """samples: plan (X, Y, h); labels: per-sample material."""
-    S = np.asarray(samples, float)
-    d, idx = cKDTree(S[:, :2]).query(np.c_[GX.ravel(), GY.ravel()], distance_upper_bound=w / 2 + 0.01)
+    """samples: plan (X, Y, h); w: width or per-sample widths; labels: per-sample material."""
+    S = np.asarray(samples, float); W = np.broadcast_to(np.asarray(w, float), (len(S),))
+    d, idx = cKDTree(S[:, :2]).query(np.c_[GX.ravel(), GY.ravel()], distance_upper_bound=W.max() / 2 + 0.01)
     ok = np.where(np.isfinite(d))[0]
+    ok = ok[d[ok] <= W[idx[ok]] / 2 + 0.01]
     H.ravel()[ok] = S[idx[ok], 2]
     LM.ravel()[ok] = np.asarray(labels, dtype=object)[idx[ok]]
+    LD.ravel()[ok] = DIST.ravel()[ok]
 
 
 for L in V.LANES:
     p = L['pts']; hs = [q[2] if q[2] is not None else h_ground(q[0], q[1]) for q in p]
-    spl = cr([q[:2] for q in p], 24); S, lab = [], []
+    spl = cr([q[:2] for q in p], 80); S, lab = [], []
     for i in range(len(p) - 1):
-        seg = spl[i * 24:(i + 1) * 24 + 1]
+        seg = spl[i * 80:(i + 1) * 80 + 1]
         Ls = np.r_[0, np.cumsum(np.hypot(*np.diff(seg, axis=0).T))]; t = Ls / max(Ls[-1], 1e-6)
         hh = hs[i] + (hs[i + 1] - hs[i]) * t
         if i in L.get('stairs', ()):
@@ -159,16 +182,22 @@ for L in V.LANES:
             hh = hs[i] + np.floor(t * n + 1e-9).clip(0, n) * (hs[i + 1] - hs[i]) / n
             m = 'stair'
         else:
-            m = 'stone' if (L['mat'] == 'stone' or i in L.get('stone', ())) else L['mat']
+            m = L['mat'] if L.get('fixed') else 'lane'
         for (sx, sy), h in zip(seg, hh):
             S.append((*plan(sx, sy, h), h)); lab.append(m)
     L['plan_samples'] = S
-    carve(S, L['w'], lab)
+    if L.get('fixed'):
+        wid = L['w']
+    else:   # lanes narrow as they leave the centre
+        f = V.FADE
+        wid = [L['w'] * float(np.clip(1 - dist_at(q[0], q[1]) / f['narrow_m'], f['min_w'], 1)) for q in S]
+    L['widths'] = wid
+    carve(S, wid, lab)
 # climbing lane + side lanes
 carve(climb_samples, C['w'], ['stair'] * len(climb_samples))
 for (p, h) in climb_sides:
     sm = [(*(p - RIGHT * t), h) for t in np.linspace(0, C['side_len'], 60)]
-    carve(sm, 3.0, ['stone'] * len(sm))
+    carve(sm, 3.0, ['lane'] * len(sm))
 
 # ------------------------------------------------------------------ Blender scene
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -252,6 +281,9 @@ fcol = ZCOL[ZI[:-1, :-1].ravel()].copy()
 fl = LM[:-1, :-1].ravel()
 for k, c in MATCOL.items():
     fcol[fl == k] = c
+lane_m = (fl == 'lane')
+ldf = LD[:-1, :-1].ravel(); nzf = NOISE[:-1, :-1].ravel()
+fcol[lane_m] = fade_col(ldf[lane_m] + (nzf[lane_m] - 0.5) * V.FADE['patchy_m'])
 fcol[steep & (fl == '')] = MATCOL['wall']
 fcol *= (0.96 + 0.08 * np.random.default_rng(3).random((len(fcol), 1)))
 me = bpy.data.meshes.new('terrain')
@@ -274,15 +306,65 @@ LABELS = []          # (text, screen x, screen y, h, kind)
 G.poly((70, 140, 205), [plan(x, y, V.WATER['h']) for x, y in V.WATER['poly']], V.WATER['h'])
 # buildings
 ROOF = (178, 88, 58); FLATR = (196, 186, 170)
+
+
+def b_rect(b):
+    h = b['h'] if b['h'] is not None else h_ground((b['x0'] + b['x1']) / 2, b['ybase'] - 3)
+    yf = plan(0, b['ybase'], h)[1]; return (b['x0'] / 26, b['x1'] / 26, yf, yf + b['dep'])
+
+
+# houses thin out along the fading streets: gaps grow and houses shrink with distance from the centre
+_rects = [b_rect(b) for b in V.B]
+_lane_pts = np.array([q[:2] for L in V.LANES for q in L['plan_samples']])
+_lane_tree = cKDTree(_lane_pts)
+for L in V.LANES:
+    if not L.get('houses'):
+        continue
+    S = np.array(L['plan_samples']); acc, nxt, side = 0.0, 4.0, 1
+    for k in range(1, len(S)):
+        acc += float(np.hypot(*(S[k, :2] - S[k - 1, :2])))
+        if acc < nxt:
+            continue
+        d = dist_at(S[k, 0], S[k, 1]); nxt = acc + 7 + d * V.FADE['gap_per_m']
+        if d > V.FADE['last_house_m']:
+            break
+        wdt = float(np.clip(9 - d * 0.03, 5, 9)); dep = float(np.clip(8 - d * 0.03, 4.5, 8))
+        wl = (L['widths'][k] if isinstance(L['widths'], list) else L['w']) / 2
+        yfront = S[k, 1] + wl + 1.2 if side > 0 else S[k, 1] - wl - 1.2 - dep
+        r = (S[k, 0] - wdt / 2, S[k, 0] + wdt / 2, yfront, yfront + dep)
+        side = 1 if L.get('north_only') else -side
+        hz = [h_ground(xx * 26, -13 * yy - 26 * S[k, 2]) for xx in (r[0], r[1]) for yy in (yfront, yfront + dep)]
+        if min(hz) < -2.6 or max(abs(v - S[k, 2]) for v in hz) > 2.0:
+            continue
+        if any(not (r[1] < q[0] - 1 or r[0] > q[1] + 1 or r[3] < q[2] - 1 or r[2] > q[3] + 1) for q in _rects):
+            continue
+        cx, cy = (r[0] + r[1]) / 2, (r[2] + r[3]) / 2
+        if _lane_tree.query([cx, cy])[0] < dep / 2 + 1.5:
+            continue
+        ybase = -13 * r[2] - 26 * S[k, 2]
+        V.B.append(dict(area='fringe', x0=r[0] * 26, x1=r[1] * 26, ybase=ybase, h=S[k, 2], st=2 if d < 30 else 1, dep=dep,
+                        roof='gable', tag=''))
+        _rects.append(r)
 for n, b in enumerate(V.B):
     xm = (b['x0'] + b['x1']) / 2
     h = b['h'] if b['h'] is not None else h_ground(xm, b['ybase'] - 3)
     yf = plan(0, b['ybase'], h)[1]
-    col = V.HOUSE_COLS[(n * 7) % len(V.HOUSE_COLS)]
-    wh = 3.5 * b['st']; X0, X1 = b['x0'] / 26 + 0.05, b['x1'] / 26 - 0.05
+    col = np.array(V.HOUSE_COLS[(n * 7) % len(V.HOUSE_COLS)], float)
+    st = b['st']
+    if b['area'] not in V.FADE['as_built']:   # buildings fade too: fewer storeys, faded paint, plain roofs
+        fd = float(np.clip((dist_at(xm / 26, yf + b['dep'] / 2) - 5) / 70, 0, 1))
+        st = min(st, max(1, round(3 - 2.2 * fd)))
+        raw = np.array(V.FADE['raw_cols'][n % len(V.FADE['raw_cols'])], float)
+        col = col + (raw - col) * fd * 0.85
+        if fd > 0.5 and b['roof'] == 'gable':
+            b['roof'] = 'tin'
+    col = tuple(col)
+    wh = 3.5 * st; X0, X1 = b['x0'] / 26 + 0.05, b['x1'] / 26 - 0.05
     G.box(col, X0, X1, yf, yf + b['dep'], h - 3, h + wh)
     if b['roof'] == 'gable':
         G.gable(ROOF, X0, X1, yf, yf + b['dep'], h + wh, 1.3 if b['dep'] < 10 else 1.8)
+    elif b['roof'] == 'tin':
+        G.gable((150, 150, 146), X0, X1, yf, yf + b['dep'], h + wh, 0.5, 0.2)
     else:
         G.box(FLATR, X0 + 0.15, X1 - 0.15, yf + 0.15, yf + b['dep'] - 0.15, h + wh, h + wh + 0.25)
     G.box((60, 50, 46), xm / 26 - 0.5, xm / 26 + 0.5, yf - 0.06, yf + 0.02, h, h + 2.2)

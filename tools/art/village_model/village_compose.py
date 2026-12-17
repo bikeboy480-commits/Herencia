@@ -26,6 +26,7 @@ def F(s, bold=True):
     return ImageFont.truetype(FONT % ('-Bold' if bold else ''), s)
 
 
+RES_COL = dict(required=(0, 120, 130), likely=(40, 90, 150), maybe=(90, 80, 130))
 STATUS = dict(built=(255, 255, 255), planned=(90, 220, 255), proposed=(255, 206, 60))
 
 
@@ -107,7 +108,7 @@ LEVELS = [(1000, 640), (980, -100), (1490, -640), (-900, 140), (-1060, 600), (-3
 def legend(width, title, sub):
     rows = [(str(n), t) for n, _, _, t in J['findings']]
     lots = [(o['id'], o['note']) for o in J['lots']]
-    hh = 150 + 40 * (len(rows) + len(lots) + 6)
+    hh = 280 + 40 * (len(rows) + len(lots) + 6)
     im = Image.new('RGBA', (width, hh), (18, 18, 26, 255)); d = ImageDraw.Draw(im)
     d.text((24, 18), title, font=F(34), fill=(255, 255, 255)); d.text((24, 66), sub, font=F(20, False), fill=(200, 200, 210))
     x, y = 24, 110
@@ -116,7 +117,14 @@ def legend(width, title, sub):
     d.rectangle((x, y + 4, x + 40, y + 24), fill=(236, 214, 110)); d.text((x + 52, y + 14), 'open lot (kept free for story)', font=F(20), fill=(236, 214, 110), anchor='lm')
     x += 420; d.polygon([(x, y + 6), (x + 30, y + 6), (x + 30, y), (x + 44, y + 14), (x + 30, y + 28), (x + 30, y + 22), (x, y + 22)], fill=(240, 130, 40))
     d.text((x + 56, y + 14), 'way out of the village (arrow only)', font=F(20), fill=(240, 150, 70), anchor='lm')
-    y += 56; d.text((24, y), 'What has to change or be decided', font=F(24), fill=(255, 120, 120)); y += 40
+    y += 56; d.text((24, y + 12), 'Fade, not stop:', font=F(22), fill=(255, 255, 255), anchor='lm'); x = 230
+    for (dm, col), nm in zip(V.FADE['stops'], ['cobble', 'worn', 'crumbling', 'gravel', 'dirt', 'trail', 'grass']):
+        d.rectangle((x, y, x + 150, y + 24), fill=tuple(col)); d.text((x + 75, y + 12), '%s %dm' % (nm, dm), font=F(15), fill=(20, 20, 20), anchor='mm'); x += 156
+    d.text((x + 10, y + 12), 'lanes narrow, houses thin out', font=F(18, False), fill=(220, 220, 230), anchor='lm')
+    y += 44; d.text((24, y + 12), 'Place IDs (ChatGPT brief):', font=F(22), fill=(255, 255, 255), anchor='lm'); x = 340
+    for st, col in RES_COL.items():
+        d.rounded_rectangle((x, y, x + 130, y + 26), 6, fill=col); d.text((x + 65, y + 13), st, font=F(16), fill=(255, 255, 255), anchor='mm'); x += 145
+    y += 50; d.text((24, y), 'What has to change or be decided', font=F(24), fill=(255, 120, 120)); y += 40
     for n, t in rows:
         pin(d, (44, y + 12), n, 15); d.text((76, y + 12), t, font=F(20, False), fill=(235, 235, 240), anchor='lm'); y += 40
     y += 10; d.text((24, y), 'Open lots', font=F(24), fill=(236, 214, 110)); y += 40
@@ -161,6 +169,8 @@ def game(painted):
             tag(d, gp(x, y), t, (40, 30, 0), (236, 214, 110, 235), F(18))
         elif kind == 'beyond':
             tag(d, gp(x, y - 70), t, (255, 200, 150), f=F(18))
+    for (ids, x, y, st) in V.RESERVE:
+        tag(d, gp(x, y), ids, (255, 255, 255), RES_COL[st] + (235,), F(15))
     for (x, y) in LEVELS:
         h = hg(x, y); tag(d, gp(x, y), '%+.1f m' % h if abs(h) > 0.05 else '0 m', (255, 236, 160), (30, 25, 10, 220), F(16))
     for (n, (x, y), h, t) in J['findings']:
@@ -187,6 +197,8 @@ def top():
             tag(d, tp(x, y), t, (40, 30, 0), (236, 214, 110, 235), F(14))
         elif kind == 'beyond':
             tag(d, tp(x, y), t, (255, 200, 150), f=F(14))
+    for (ids, x, y, st) in V.RESERVE:
+        tag(d, tp(x, y), ids, (255, 255, 255), RES_COL[st] + (235,), F(12))
     for (n, (x, y), h, t) in J['findings']:
         pin(d, tp(x, y, h), n, 13)
     # scale bar + north
@@ -196,7 +208,7 @@ def top():
     return im
 
 
-lg = legend(1500, 'Whole village: rough massing model v1', 'Game camera. Heights vs the square (0 m). Grid = screens (cXrY). Rough boxes, not art.')
+lg = legend(1500, 'Whole village: rough massing model v2 (fade, not stop)', 'Game camera. Heights vs the square (0 m). Grid = screens (cXrY). Rough boxes, not art.')
 for painted, name in ((False, 'village-game-labelled.png'), (True, 'village-game-painted.png')):
     im = game(painted)
     k = im.width / lg.width; l2 = lg.resize((im.width, int(lg.height * k)), Image.LANCZOS) if k < 1 else lg

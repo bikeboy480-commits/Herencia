@@ -48,7 +48,7 @@ zone('riverside', [(-1500, 1300), (3500, 1300), (3500, 1880), (-1500, 1880)], ('
 zone('hill', [(-1500, -3200), (3500, -3200), (3500, -450), (-1500, -450)], ('lin', HILL), (84, 112, 66))
 zone('square_backs', [(0, -450), (2000, -450), (2000, -20), (0, -20)], ('lin', lin(-20, 0.5, -450, 6.0)), (96, 124, 72))
 zone('coffee', [(2000, -450), (3500, -450), (3500, 1062), (2000, 1062)], ('lin', COFFEE), (92, 122, 70))
-zone('b_low', [(1344, 1040), (3500, 1040), (3500, 1460), (1344, 1460)], ('lin', MAIN_SLOPE), (150, 132, 104))
+zone('b_low', [(1344, 1040), (3500, 1040), (3500, 1460), (1344, 1460)], ('lin', MAIN_SLOPE), (112, 138, 80))
 # loop A (hillside thread v3, content cba857e: raised 1.5 m so every join meets the square at 0; north clipped to the hill)
 zone('a_gardens', [(-1500, -450), (-170, -450), (-170, 302), (-1500, 330)], 7.5, (120, 150, 84), 'planned')
 zone('a_upper', [(-1500, 330), (-170, 302), (-170, 745), (-700, 770), (-880, 830), (-1000, 930), (-1120, 1060), (-1500, 1090)], 4.5, (118, 142, 82), 'planned')
@@ -56,7 +56,7 @@ zone('a_home', [(-1000, 930), (-880, 830), (-700, 770), (-170, 745), (-170, 1062
 zone('a_lower', [(-1500, 1090), (-1120, 1060), (-1000, 1070), (-900, 1110), (-600, 1125), (-100, 1140), (-170, 1150), (-200, 1215), (-500, 1230), (-1500, 1240)], 1.5, (106, 130, 78), 'planned')
 zone('a_backs', [(-170, -450), (32, -450), (32, 1062), (-170, 1062)], 0.0, (160, 136, 112), 'planned')
 zone('a_south', [(-1500, 1240), (-500, 1230), (-200, 1215), (-200, 1310), (656, 1310), (656, 1500), (-1500, 1500)], -1.5, (98, 122, 74), 'planned')
-zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], 0.0, (150, 146, 140), 'planned')
+zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], 0.0, (124, 136, 92), 'planned')
 zone('a_court', [(-350, 560), (-170, 560), (-170, 1062), (-350, 1062)], 0.0, (160, 154, 146), 'planned')
 # built
 zone('square', [(0, -20), (2000, -20), (2000, 1062), (0, 1062)], 0.0, (150, 146, 140), 'built')
@@ -78,6 +78,20 @@ zone('bank', river_poly(1850, 2060), -3.2, (120, 116, 92), 'built')
 zone('riverbed', river_poly(1885, 2010), -5.0, (90, 96, 90), 'built')
 WATER = dict(poly=river_poly(1880, 2015), h=RIVER_W)
 
+# ------------------------------------------------------------------ fade, not stop (Matt 2026-12-17)
+# Streets leave the centre and peter out: paving, crumbling pavement, gravel, dirt, trail. Lanes narrow,
+# houses thin out and get plainer. Distance is measured in plan metres from the centre zones.
+FADE = dict(
+    centre={'square', 'main_street', 'atrio', 'church_platform'},
+    stops=[(0, (122, 120, 122)), (6, (128, 124, 122)), (18, (156, 146, 130)), (32, (204, 194, 172)),
+           (50, (182, 140, 92)), (75, (156, 128, 84)), (105, (128, 132, 80))],   # cobble > crumbling > gravel > dirt > trail > grass
+    patchy_m=30,          # noise in metres, so each change comes in patches instead of a line
+    narrow_m=110, min_w=0.35,
+    gap_per_m=0.5, last_house_m=100,
+    as_built={'square', 'main_street', 'arrival', 'church_hill'},
+    raw_cols=[(196, 170, 140), (182, 160, 132), (170, 166, 158), (206, 186, 156)],   # adobe, raw block, lime-washed
+)
+
 # ------------------------------------------------------------------ lanes and streets carved into the ground
 # pts: (x, y, h or None = follow the ground). stairs: segment indices that are flights of steps.
 LANES = [
@@ -88,9 +102,9 @@ LANES = [
          pts=[(30, 408, 0), (-190, 402, 0), (-300, 310, 6), (-270, 160, 7.5), (-190, 20, 7.5)]),
     dict(name='a_gardens', w=1.3, mat='dirt', pts=[(-280, 230, 7.5), (-500, 200, 7.5), (-760, 230, 7.5), (-1000, 180, 7.5)]),
     # square stair up to the atrio
-    dict(name='atrio_stair', w=7.6, mat='stair', stairs={0}, pts=[(980, 150, 0), (980, -10, 2.0)]),
+    dict(name='atrio_stair', w=7.6, mat='stair', fixed=True, stairs={0}, pts=[(980, 150, 0), (980, -10, 2.0)]),
     # terrace v5 east switchback to the mirador (from the v5 grey-box)
-    dict(name='terrace_climb', w=2.4, mat='stone', stairs={0, 2},
+    dict(name='terrace_climb', w=2.4, mat='stone', fixed=True, stairs={0, 2},
          pts=[(1316, -196, 2.0), (1556, -376, 3.5), (1216, -476, 5.0), (1476, -620, 7.5)]),
     # loop B (proposed): square east street, up into the coffee, hairpin, down to main street
     dict(name='b_main', w=2.8, mat='dirt', stone={0, 1, 9, 10}, stairs={6},
@@ -98,10 +112,17 @@ LANES = [
               (3150, 900, None), (2850, 1010, None), (2500, 1120, None), (2150, 1200, None), (1700, 1215, None), (1344, 1100, None)]),
     dict(name='b_lookout', w=1.6, mat='dirt', pts=[(2820, 650, None), (2760, 420, None), (2700, 200, None)]),
     # riverside walks (proposed): continue main street's bottom cross street along the river
-    dict(name='river_walk_w', w=2.4, mat='dirt', pts=[(656, 1770, None), (300, 1780, None), (-200, 1760, None), (-700, 1770, None), (-1300, 1760, None)]),
-    dict(name='river_walk_e', w=2.4, mat='dirt', pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
+    # link from the climbing lane's lower side lane down to the loop A back gardens (Matt chose it 2026-12-17)
+    dict(name='garden_link', w=1.8, mat='lane', pts=[(23, -819, 6.6), (-60, -640, 6.9), (-170, -430, 7.2), (-240, -200, 7.5), (-190, 20, 7.5)]),
+    # main street side streets carry on and peter out (no repaint: the painted mouths stay as they are)
+    dict(name='side_1340_w', w=3.6, mat='lane', houses=True, pts=[(656, 1345, None), (420, 1350, None), (100, 1340, None), (-300, 1350, None), (-800, 1345, None), (-1350, 1360, None)]),
+    dict(name='side_1340_e', w=3.6, mat='lane', houses=True, pts=[(1344, 1345, None), (1650, 1340, None), (2100, 1350, None), (2600, 1335, None), (3150, 1350, None), (3450, 1340, None)]),
+    dict(name='side_1575_w', w=3.0, mat='lane', houses=True, pts=[(656, 1578, None), (450, 1590, None), (200, 1640, None), (-50, 1720, None), (-200, 1770, None)]),
+    dict(name='side_1575_e', w=3.0, mat='lane', houses=True, pts=[(1344, 1578, None), (1560, 1590, None), (1800, 1650, None), (2000, 1730, None), (2150, 1772, None)]),
+    dict(name='river_walk_w', w=2.4, mat='dirt', houses=True, north_only=True, pts=[(656, 1770, None), (300, 1780, None), (-200, 1760, None), (-700, 1770, None), (-1300, 1760, None)]),
+    dict(name='river_walk_e', w=2.4, mat='dirt', houses=True, north_only=True, pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
     # arrival road out
-    dict(name='road_out', w=4.0, mat='dirt', pts=[(1000, 2840, PLAIN), (1000, 3150, PLAIN)]),
+    dict(name='road_out', w=4.0, mat='dirt', fixed=True, pts=[(1000, 2840, PLAIN), (1000, 3150, PLAIN)]),
 ]
 
 # ------------------------------------------------------------------ buildings
@@ -148,15 +169,14 @@ for (x0, x1, yb, st, dep, rf, tag) in [(2230, 2390, 745, 1, 8, 'gable', ''), (29
                                        (2600, 2780, 1420, 1, 7, 'gable', 'plank house'), (2000, 2120, 1150, 1, 7, 'gable', '')]:
     bld('loop_b', x0, x1, yb, None, st, dep, rf, tag)
 # riverside (proposed): a few houses and sheds
-for (x0, x1, yb, st, dep) in [(-1100, -960, 1700, 1, 6), (-420, -300, 1690, 1, 6), (1700, 1840, 1700, 1, 6), (2700, 2840, 1690, 1, 6)]:
-    bld('river', x0, x1, yb, None, st, dep, 'gable')
+# riverside houses come from the fading streets (village_blender.py)
 
 # ------------------------------------------------------------------ open lots (room kept for story and curriculum places)
 OPEN_LOTS = [
     dict(id='OL1', area='loop_b', poly=[(2380, 880), (2700, 880), (2700, 1010), (2380, 1010)], note='drying patio, open ground'),
     dict(id='OL2', area='loop_b', poly=[(2560, 120), (2860, 120), (2860, 300), (2560, 300)], note='forest lookout plateau'),
     dict(id='OL3', area='river_w', poly=[(-860, 1560), (-520, 1560), (-520, 1720), (-860, 1720)], note='riverside lot west'),
-    dict(id='OL4', area='river_e', poly=[(2000, 1540), (2400, 1540), (2400, 1720), (2000, 1720)], note='riverside lot east'),
+    dict(id='OL4', area='river_e', poly=[(2000, 1540), (2400, 1540), (2400, 1720), (2000, 1720)], note='riverside lot east: proposed home for W07 / EP-14 (brief left it unallocated)'),
     dict(id='OL5', area='main_street', poly=[(660, 1600), (940, 1600), (940, 1700), (660, 1700)], note='green lot (exists, painted)'),
     dict(id='OL6', area='climbing_lane', poly=None, note='end of upper side lane'),
 ]
@@ -175,17 +195,27 @@ BEYOND = [
 CLIMB = dict(head=15.0, w=3.6, tread=0.45, riser=0.17, flights=9, steps=8, land=1.6, side_after=(2, 5), side_len=24.0,
              foot=(526, -446), foot_h=2.5)
 
+# ------------------------------------------------------------------ place reservations (ChatGPT massing brief, 2026-12-17; IDs only)
+# (ids, screen x, screen y, status) status: required / likely / maybe
+RESERVE = [
+    ('W01 W01a EP-10', 1510, 2250, 'required'), ('X01', 1420, 2335, 'likely'), ('EP-06', 1760, 2335, 'likely'), ('EP-17', 1170, 2300, 'likely'),
+    ('VM-01', 1000, 2700, 'required'), ('W06', 1000, 1950, 'required'), ('W03', 1000, 1300, 'required'), ('W03a', 1000, 1100, 'required'),
+    ('EP-03', 1140, 1745, 'required'), ('EP-04', 1238, 1301, 'required'), ('EP-08', 691, 1546, 'required'), ('EP-09', 845, 1546, 'required'),
+    ('EP-07', 710, 1250, 'maybe'), ('EP-12 EP-18', 1275, 1505, 'likely'),
+    ('W02', 1000, 800, 'required'), ('W02a EP-15', 620, 230, 'required'), ('EP-11', 450, 330, 'likely'), ('EP-05', 1680, 470, 'required'),
+    ('test_store', 1296, 232, 'likely'), ('VM-02', 1000, -90, 'required'), ('EP-02', 980, -260, 'required'), ('EP-20', 820, -520, 'required'),
+    ('VM-03', 600, -300, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
+    ('W04a EP-01', -770, 1060, 'required'), ('W04b', -770, 1150, 'required'), ('EP-13', -495, 1070, 'maybe'),
+    ('W05 EP-16', 2950, 600, 'likely'), ('c1r1 gardens', -700, 150, 'likely'), ('c5r1 lookout', 2710, 180, 'likely'),
+    ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2200, 1630, 'maybe'),
+]
+
 # ------------------------------------------------------------------ findings: what has to change (numbered pins)
 # at = screen point (x, y); h = ground there (None = look up). Text is short; the legend repeats it.
 FINDINGS = [
-    (1, (656, 1340), None, 'Main street: side street at y1340 opens west into nothing'),
-    (2, (1344, 1340), None, 'Main street: side street at y1340 opens east into nothing'),
-    (3, (656, 1575), None, 'Main street: side street at y1575 opens west'),
-    (4, (1344, 1575), None, 'Main street: side street at y1575 opens east'),
-    (5, (656, 1765), None, 'Main street: river street at y1765 opens west (becomes the west river walk)'),
-    (6, (1344, 1765), None, 'Main street: river street at y1765 opens east (becomes the east river walk)'),
-    (7, (500, 1940), RIVER_W, 'River stops at the main street screen edges; it must run the full width'),
-    (8, (2000, 835), 0.0, 'Square: the east way out is the street at y770-900, not through the portal (loop B starts here)'),
-    (9, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
-    (10, (-60, -700), None, 'Idea: climbing lane side lane 1 (+6.6 m) can reach loop A back gardens (+7.5 m) by a gentle path of about 30 m'),
+    (1, (500, 1940), RIVER_W, 'River stops at the main street screen edges; it must run the full width'),
+    (2, (2000, 835), 0.0, 'Square: the east way out is the street at y770-900, not through the portal (loop B starts here)'),
+    (3, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
+    (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt changed it to the grotto + climbing lane mouth"),
+    (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
 ]
