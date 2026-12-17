@@ -41,6 +41,25 @@ GROUND_LAYERS = {
     "west-atrio-boundary-wall", "square-edge-west-locked", "square-edge-east-locked",
 }
 SKIP = {"overhead"}  # empty in this pack
+# Atrio dressing (Matt 2026-12-17): the atrio is Chat's bare paving (atrio-ground-only-2x.png, rows 520-704) and every
+# thing on it is a movable prop in props.json (Placer). The pack's flat-scene atrio layers are no longer used.
+ATRIO_LAYERS = {
+    "atrio-flowering-hedge", "atrio-west-bench", "atrial-cross-votive-shrine", "flower-candle-vendor-stall",
+    "tamales-atole-cart", "atrio-blue-ceramic-fern", "red-parked-motorcycle", "atrio-front-bench",
+    "front-atrio-wall-west", "front-atrio-wall-east", "entrance-pier-west", "entrance-pier-east",
+    "west-atrio-boundary-wall",
+}
+ATRIO = (520, 704)            # paving rows
+ENTRANCE = (236, 412)         # walk between the gate piers, down to the square
+PROPS = ROOT / "art/painted/church_terrace/props.json"
+PACK = ROOT / "content/village_greybox"
+# What a prop blocks: (width, depth) above its base, by image name; flat props (steps) are baked into the ground.
+FOOT = {
+    "flower_stall": (80, 14), "candle_table": (56, 10), "tamales_cart": (80, 14), "atrial_cross": (60, 16),
+    "bench_backed": (52, 10), "bench_backless": (52, 8), "fern_blue_pot": (40, 12), "motorcycle_red": (60, 10),
+    "bougainvillea_hedge": (100, 14), "gate_pier_left": (28, 10), "gate_pier_right": (28, 10),
+    "parapet_module": (112, 10), "flower_bucket": (16, 6), "wicker_basket": (14, 6),
+}
 # Chat's prop revision 2 (2026-12-17): the atrial cross is a clean standalone repaint (art/painted/church_terrace/
 # props_rev2/, also two mirador pots kept for the v5 mirador). The flat ground has a hole where the first cross stood,
 # so that first version (rev1_fill/, at its old 1x spot) only fills the ground; the new cross covers all of it.
@@ -114,7 +133,7 @@ def main() -> None:
         whole.alpha_composite(Image.open(SRC / "rev1_fill" / f"{lid}.png").convert("RGBA"), at)
     for layer in sorted(place["layers"], key=lambda l: l["z"]):
         lid = layer["id"]
-        if lid in SKIP:
+        if lid in SKIP or lid in ATRIO_LAYERS:
             continue
         im = Image.open(SRC / "layers" / f"{Path(layer['file']).name}").convert("RGBA")
         x, y = layer["x"] // 2, layer["y"] // 2
@@ -134,11 +153,34 @@ def main() -> None:
     filled.alpha_composite(ground)
     ground = filled
     assert np.array(ground)[:, :, 3].min() == 255, "ground has holes"
+    paving = Image.open(ROOT / "art/painted/church_terrace/atrio-ground-only-2x.png").convert("RGBA")
+    paving = snap(paving.resize((paving.width // 2, paving.height // 2), Image.NEAREST), pal)
+    ground.alpha_composite(paving)
+    props = json.loads(PROPS.read_text(encoding="utf-8"))
+    ground.save(ROOT / "art/painted/church_terrace/placer_canvas.png")  # the Placer's canvas: no props at all
+    for pr in props:
+        if pr.get("flat"):
+            im = Image.open(PACK / pr["image"]).convert("RGBA")
+            box = im.getbbox()
+            x, y = pr["at"]
+            ground.alpha_composite(im, (x - (box[0] + box[2]) // 2, y - box[3]))
     ground.save(OUT / "ground.png")
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
 
     walk = np.asarray(Image.open(SRC / "walk.png").convert("L")) > 127
+    walk = walk.copy()
+    walk[ATRIO[0]:ATRIO[1]] = False
+    walk[ATRIO[0]:ATRIO[1] - 4, 4:W - 4] = True
+    walk[ATRIO[1] - 4:, ENTRANCE[0]:ENTRANCE[1]] = True
     walk_rects = rects(walk)
+    solids = []
+    for pr in props:
+        stem = Path(pr["image"]).stem.removeprefix("atrio_")
+        if pr.get("flat") or stem not in FOOT:
+            continue
+        w, dpt = FOOT[stem]
+        x, y = pr["at"]
+        solids.append({"x": x - w // 2, "y": y - dpt, "w": w, "h": dpt})
     screen = {
         "id": SCREEN,
         "section": "vgb.section.church_terrace",
@@ -147,12 +189,14 @@ def main() -> None:
         "image": f"{REL}/ground.png",
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
+        "solids": solids,
         "spawns": SPAWNS,
         "exits": EXITS,
         "tags": ["sandbox"],
     }
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
-           "screens": [screen]}
+           "screens": [screen], "props": [{k: v for k, v in pr.items() if k != "flat"} for pr in props
+                                           if not pr.get("flat")]}
     DATA.write_text(_dump(doc), encoding="utf-8")
 
     plan_path = ROOT / "content/village_greybox/world_plan/main_village.json"
