@@ -61,6 +61,8 @@ HEAD = 30.0                       # straight, up the hill and to the right
 LANE_W = 3.6
 T, R = 0.45, 0.17                 # tread, riser
 FLIGHTS, STEPS, LAND = 9, 8, 1.6
+SIDE_AFTER, SIDE_W = (2, 5), 3.6   # side lanes branch left from the landings a third and two thirds up
+SIDES = []                         # (s0, s1, z) of each side-lane landing
 CH_W, WALL_W, PAR_H, DROP = 0.0, 1.1, 0.45, 3.5   # parapet above the lane, wall drop to the hillside
 a = math.radians(HEAD)
 D = np.array([math.sin(a), math.cos(a)])         # up the lane
@@ -84,7 +86,8 @@ def piece(tag, s0, s1, top):
     for side in (-1, 1):
         obox(tag + "_cap", c + RT * (off_wall + side * 0.4), HEAD, 0.3, ln, top + PAR_H, top + PAR_H + 0.12, "wallcap")
     obox(tag + "_water", c + RT * off_wall, HEAD, 0.5, ln, top + PAR_H, top + PAR_H + 0.05, "water")
-    obox(tag + "_curb", c + RT * off_curb, HEAD, 0.3, ln, -2, top + 0.25, "curb")
+    if not any(abs(s0 - a) < 1e-6 for a, _, _ in SIDES):        # no left curb where a side lane opens
+        obox(tag + "_curb", c + RT * off_curb, HEAD, 0.3, ln, -2, top + 0.25, "curb")
 
 
 piece("land_0", -4.0, 0.0, 0.0)                                  # foot of the lane
@@ -99,10 +102,24 @@ for f in range(FLIGHTS):
     s += STEPS * T; z += STEPS * R
     profile.append((s, z))
     ln = LAND if f < FLIGHTS - 1 else 12.0                       # top: runs on out of the picture
+    if f in SIDE_AFTER:
+        ln = SIDE_W
+        SIDES.append((s, s + ln, z))
     piece(f"land_{f + 1}", s, s + ln, z)
     s += ln
     profile.append((s, z))
 TOP_S, TOP_Z = s, z
+
+# side lanes: flat cobbled streets running off to the left (up-left on screen), level with their landing
+SIDE_HEAD = HEAD - 90
+SIDE_LEN = 30.0
+for n, (s0, s1, sz) in enumerate(SIDES):
+    o = START + D * (s0 + s1) / 2 - RT * (LANE_W / 2 + 0.3)     # where it leaves the lane (past the curb)
+    c = o - RT * SIDE_LEN / 2
+    obox(f"side_{n}", c, SIDE_HEAD, SIDE_W, SIDE_LEN, -2, sz, "land")
+    obox(f"side_{n}_mouth", START + D * (s0 + s1) / 2 - RT * (LANE_W / 2 + 0.15), HEAD, 0.32, SIDE_W, -2, sz, "land")
+    for side in (-1, 1):   # curbs along both edges
+        obox(f"side_{n}_curb", c + D * side * (SIDE_W / 2 + 0.15), SIDE_HEAD, 0.3, SIDE_LEN, -2, sz + 0.2, "curb")
 
 # ------------------------------------------------------------------ ground (plain), left low, right up behind the wall
 def lane_z(sv):
@@ -115,6 +132,7 @@ def lane_z(sv):
             return zz + math.ceil((sv - ss) / T - 1e-6) * R
         ss += fl; zz += STEPS * R
         ln = LAND if f < FLIGHTS - 1 else 12.0
+        if f in SIDE_AFTER: ln = SIDE_W
         if sv <= ss + ln: return zz
         ss += ln
     return zz
