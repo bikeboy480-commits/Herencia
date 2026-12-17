@@ -42,6 +42,10 @@ const GRADES := {
 	"dusk": {"flatten": 0.3, "sat": 0.9, "colour": Color(0.90, 0.76, 0.70), "gamma": 1.05,
 		"lift": Color(0.012, 0.0, 0.024)},
 	"night": {"flatten": 0.4, "sat": 0.75, "colour": NIGHT, "gamma": 1.2, "lift": Color(0.006, 0.008, 0.02)},
+	# Rooms at night (interior tag): lamp-lit evening, dim and warm, never the blue street night. The
+	# screen's `lights` make the bright pools; the day's painted sun is flattened a little.
+	"indoor_night": {"flatten": 0.25, "sat": 0.85, "colour": Color(0.50, 0.40, 0.36), "gamma": 1.1,
+		"lift": Color(0.01, 0.006, 0.004)},
 }
 ## Painted screens are blurred down this many times (each halves) for the flattening.
 const SOFT_HALVINGS := 4
@@ -553,6 +557,17 @@ static func grade_at(d: float) -> Dictionary:
 	return g
 
 
+## The grade in a room for darkness `d`: day to lamp-lit evening.
+static func grade_indoor(d: float) -> Dictionary:
+	var a: Dictionary = GRADES["day"]
+	var b: Dictionary = GRADES["indoor_night"]
+	var t := smoothstep(0.0, 1.0, d)
+	var g := {}
+	for k in a:
+		g[k] = lerpf(a[k], b[k], t) if a[k] is float else (a[k] as Color).lerp(b[k], t)
+	return g
+
+
 func _sprite(tex: Texture2D, z: int, parent: Node) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = tex
@@ -662,7 +677,7 @@ func _process(delta: float) -> void:
 func live(delta: float) -> void:
 	clock += delta
 	dark = darkness(clock)
-	var gr := grade_at(0.0 if indoors else dark)
+	var gr := grade_indoor(dark) if indoors else grade_at(dark)
 	_tint.color = gr["colour"]
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("light_flatten", gr["flatten"])

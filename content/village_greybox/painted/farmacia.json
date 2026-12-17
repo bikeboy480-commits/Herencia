@@ -26,18 +26,18 @@
     {
      "at": [
       170,
-      114
+      106
      ],
-     "radius": 150,
-     "strength": 1.0
+     "radius": 110,
+     "strength": 0.7
     },
     {
      "at": [
       250,
-      114
+      106
      ],
-     "radius": 150,
-     "strength": 1.0
+     "radius": 110,
+     "strength": 0.7
     }
    ],
    "ground": [
