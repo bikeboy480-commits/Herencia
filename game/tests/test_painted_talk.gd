@@ -64,13 +64,10 @@ func test_conversation_opens_and_ends() -> String:
 	return "" if closed else "conversation still open after end_talk"
 
 
-## Greeting, then the reply list; the last option opens typing.
+## The greeting advances straight to the typed order prompt.
 func _to_order_prompt(s: Node) -> Dictionary:
 	s.talk.start()
-	var menu: Dictionary = s.talk.runner.advance()
-	s.talk._show(menu)
-	var opts: Array = menu.get("options", [])
-	var v: Dictionary = s.talk.runner.choose(opts.size() - 1)
+	var v: Dictionary = s.talk.runner.advance()
 	s.talk._show(v)
 	return v
 
@@ -81,9 +78,17 @@ func _node(s: Node) -> String:
 
 func test_menu_order_and_small_talk() -> String:
 	var s := _cafe()
-	s.talk.start()
-	var menu: Dictionary = s.talk.runner.advance()
+	var prompt := _to_order_prompt(s)
+	if prompt.get("kind") != "input" or _node_of(prompt) != "n04" or not s.talk.choose_instead():
+		s.end_talk()
+		s.queue_free()
+		return "the greeting did not open a typed prompt with a fallback"
+	var menu: Dictionary = s.talk.runner.view
 	var n_opts := (menu.get("options", []) as Array).size()
+	if menu.get("kind") != "choice" or n_opts != 5:
+		s.end_talk()
+		s.queue_free()
+		return "fallback: %s with %d options" % [menu.get("kind"), n_opts]
 	var path := PackedStringArray()
 	s.talk._show(s.talk.runner.choose(1))
 	path.append(_node(s))
@@ -97,8 +102,6 @@ func test_menu_order_and_small_talk() -> String:
 	var done: bool = not s.talk.runner.is_active()
 	s.end_talk()
 	s.queue_free()
-	if menu.get("kind") != "choice" or n_opts != 6:
-		return "after the greeting: %s with %d options" % [menu.get("kind"), n_opts]
 	if "/".join(path) != "r02/n07/n08/n09":
 		return "order by list went %s" % "/".join(path)
 	return "" if done else "conversation did not end after small talk"
@@ -106,23 +109,41 @@ func test_menu_order_and_small_talk() -> String:
 
 func test_typed_order_is_understood() -> String:
 	var s := _cafe()
-	var v := _to_order_prompt(s)
-	s.talk._on_submitted("Quiero un americano, por favor")
-	var result := str(s.talk.runner.last_match.get("result", ""))
-	var node := _node(s)
-	s.end_talk()
+	var orders := {
+		"un americano": "r02",
+		"americano": "r02",
+		"quiero un americano": "r02",
+		"me da un americano": "r02",
+		"me regala un americano": "r02",
+		"un café": "r02",
+		"un cafecito": "r02",
+		"espresso por favor": "r01",
+		"pan dulce": "r03",
+		"un pan dulce": "r03",
+		"una concha": "r03",
+	}
+	var errors := PackedStringArray()
+	for order in orders:
+		var prompt := _to_order_prompt(s)
+		if prompt.get("kind") != "input" or _node_of(prompt) != "n04":
+			errors.append("greeting advanced to %s at %s" % [prompt.get("kind"), _node_of(prompt)])
+			s.end_talk()
+			break
+		s.talk._on_submitted(order)
+		var result := str(s.talk.runner.last_match.get("result", ""))
+		var node := _node(s)
+		if result != "intent" or node != orders[order]:
+			errors.append("%s matched as %s and went to %s" % [order, result, node])
+		s.end_talk()
 	s.queue_free()
-	if v.get("kind") != "input":
-		return "typing option opened %s, expected input" % v.get("kind")
-	if result != "intent":
-		return "order matched as %s" % result
-	return "" if node == "r02" else "after the order the view is %s" % node
+	return "; ".join(errors)
 
 
 func test_unclear_reply_asks_again() -> String:
 	var s := _cafe()
 	_to_order_prompt(s)
-	s.talk._on_submitted("zzz")
+	s.talk._on_submitted("americnao")
+	var result := str(s.talk.runner.last_match.get("result", ""))
 	var mande := _node(s)
 	s.talk._show(s.talk.runner.advance())
 	s.talk._show(s.talk.runner.choose(0))
@@ -131,8 +152,8 @@ func test_unclear_reply_asks_again() -> String:
 	var served := _node(s)
 	s.end_talk()
 	s.queue_free()
-	if mande != "n05":
-		return "an unmatched reply went to %s" % mande
+	if result != "unclear" or mande != "n05":
+		return "a near miss matched as %s and went to %s" % [result, mande]
 	if retry != "n04":
 		return "try again went to %s" % retry
 	return "" if served == "r03" else "retry order went to %s" % served
@@ -141,11 +162,14 @@ func test_unclear_reply_asks_again() -> String:
 func test_goodbye_and_decline() -> String:
 	var s := _cafe()
 	_to_order_prompt(s)
-	s.talk._on_submitted("No, gracias")
+	s.talk._on_submitted("nada gracias")
 	var typed := _node(s)
 	s.end_talk()
-	s.talk.start()
-	s.talk._show(s.talk.runner.advance())
+	_to_order_prompt(s)
+	if not s.talk.choose_instead():
+		s.end_talk()
+		s.queue_free()
+		return "no fallback at the order prompt"
 	s.talk._show(s.talk.runner.choose(4))
 	var listed := _node(s)
 	s.talk._show(s.talk.runner.advance())

@@ -46,7 +46,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_short",
-          "text": "{item}",
+          "text": "{espresso}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -54,7 +54,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -86,7 +86,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_please",
-          "text": "{item}, por favor",
+          "text": "{espresso}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -94,7 +94,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -123,7 +123,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {espresso}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -131,7 +131,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -163,7 +163,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {espresso}",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -171,7 +171,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -203,7 +203,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {espresso}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -211,7 +211,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -243,7 +243,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {espresso}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -251,7 +251,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -280,7 +280,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {espresso}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -288,7 +288,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -320,7 +320,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {espresso}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -328,7 +328,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -360,7 +360,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f1_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {espresso}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -368,7 +368,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "espresso",
               "values": [
                 {
                   "text": "espresso"
@@ -444,7 +444,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_short",
-          "text": "{item}",
+          "text": "{americano}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -452,7 +452,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -499,7 +499,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_please",
-          "text": "{item}, por favor",
+          "text": "{americano}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -507,7 +507,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -551,7 +551,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {americano}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -559,7 +559,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -606,7 +606,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {americano}",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -614,7 +614,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -661,7 +661,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {americano}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -669,7 +669,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -716,7 +716,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {americano}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -724,7 +724,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -768,7 +768,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {americano}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -776,7 +776,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -823,7 +823,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {americano}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -831,7 +831,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -878,7 +878,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f2_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {americano}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -886,7 +886,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "americano",
               "values": [
                 {
                   "text": "americano"
@@ -977,7 +977,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_short",
-          "text": "{item}",
+          "text": "{pan_dulce}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -985,7 +985,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1017,7 +1017,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_please",
-          "text": "{item}, por favor",
+          "text": "{pan_dulce}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -1025,7 +1025,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1054,7 +1054,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {pan_dulce}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -1062,7 +1062,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1094,7 +1094,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {pan_dulce}",
           "formality": "neutral",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -1102,7 +1102,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1134,7 +1134,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {pan_dulce}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -1142,7 +1142,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1174,7 +1174,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {pan_dulce}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "pan_hispanic",
@@ -1182,7 +1182,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1211,7 +1211,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {pan_dulce}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -1219,7 +1219,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1251,7 +1251,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {pan_dulce}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -1259,7 +1259,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
@@ -1291,7 +1291,7 @@
         },
         {
           "id": "vgb.frm.cafe_01_f3_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {pan_dulce}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -1299,7 +1299,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "pan_dulce",
               "values": [
                 {
                   "text": "pan dulce"
