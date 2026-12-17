@@ -499,7 +499,7 @@
    "area": "vgb.area.main_village",
    "status": "data",
    "links": [
-    "vgb.section.square"
+    "vgb.section.church_terrace"
    ],
    "screens_estimate": 1,
    "tags": [
@@ -508,6 +508,27 @@
    "screens": [
     {
      "id": "vgb.screen.church_01",
+     "origin": [0, 0],
+     "size": [688, 736]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.church_terrace",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.square",
+    "vgb.section.church"
+   ],
+   "palette": "vgb.palette.arrival",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.church_terrace_01",
      "origin": [0, 0],
      "size": [688, 736]
     }

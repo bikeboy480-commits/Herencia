@@ -156,6 +156,14 @@
     "speckle"
    ],
    "batch": "B8"
+  },
+  "village_greybox:assets/painted/church_terrace/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B9"
   }
  }
 }

@@ -14,7 +14,8 @@ Rules:
   else in it fails the build. Matt approved this per build (D-027).
 - Godot import files (*.import) are not copied; Godot re-imports in game/.
 - Planning folders the engine never reads (PLANNING_FOLDERS: world and curriculum catalogs, world plans,
-  stage checkpoints) are not copied (D-030, D-043).
+  stage checkpoints) are not copied (D-030, D-043). String keys that only those folders use
+  (e.g. curriculum stage and competency names) are dropped from the copied string tables.
 - The output folder is cleared first and gets BUILD_MANIFEST.json (IDs, versions,
   classification, visibility, file count and a content hash per pack).
 - The assembled folder is validated with the validator in strict mode.
@@ -115,6 +116,45 @@ def art_only_problems(pack_dir: Path) -> list[str]:
     return problems
 
 
+def _string_values(node, acc: set) -> set:
+    if isinstance(node, str):
+        acc.add(node)
+    elif isinstance(node, dict):
+        for v in node.values():
+            _string_values(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            _string_values(v, acc)
+    return acc
+
+
+def drop_planning_only_strings(src: Path, dest: Path) -> int:
+    """Removes string keys used only by planning folders (not copied) from dest's string
+    tables, so the strict build check does not flag them as unused. Returns keys dropped."""
+    planning, shipped = set(), set()
+    for f in pack_files(src):
+        rel = f.relative_to(src)
+        if f.suffix != ".json" or rel.parts[0] == "strings":
+            continue
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        _string_values(data, planning if rel.parts[0] in PLANNING_FOLDERS else shipped)
+    only = planning - shipped
+    dropped = set()
+    for f in sorted((dest / "strings").glob("*.json")) if (dest / "strings").is_dir() else []:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        table = data.get("strings", {})
+        gone = [k for k in table if k in only]
+        if gone:
+            for k in gone:
+                del table[k]
+            dropped.update(gone)
+            f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return len(dropped)
+
+
 def assemble(pack_ids: list[str], roots: list[Path], out: Path, sealed_ok: set[str] | None = None) -> dict:
     sealed_ok = sealed_ok or set()
     found = find_packs(roots)
@@ -143,6 +183,7 @@ def assemble(pack_ids: list[str], roots: list[Path], out: Path, sealed_ok: set[s
             target = dest / f.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, target)
+        drop_planning_only_strings(src, dest)
         packs.append({
             "id": pid,
             "version": m.get("version"),

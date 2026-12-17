@@ -305,7 +305,7 @@
       "w": 76,
       "h": 10
      },
-     "to": "vgb.screen.square_02",
+     "to": "vgb.screen.church_terrace_01",
      "spawn": "from_church"
     }
    ],
@@ -325,8 +325,7 @@
     }
    ],
    "tags": [
-    "sandbox",
-    "interior"
+    "sandbox"
    ]
   }
  ]
