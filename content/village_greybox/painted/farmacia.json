@@ -1,0 +1,187 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.farmacia_01",
+   "section": "vgb.section.farmacia",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    304,
+    224
+   ],
+   "image": "assets/painted/farmacia/ground.png",
+   "overhead": "assets/painted/farmacia/overhead.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/farmacia/front_counter.png",
+     "base_y": 156
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      170,
+      114
+     ],
+     "radius": 150,
+     "strength": 1.0
+    },
+    {
+     "at": [
+      250,
+      114
+     ],
+     "radius": 150,
+     "strength": 1.0
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      98
+     ],
+     [
+      111,
+      98
+     ],
+     [
+      111,
+      207
+     ],
+     [
+      16,
+      207
+     ]
+    ],
+    [
+     [
+      112,
+      157
+     ],
+     [
+      287,
+      157
+     ],
+     [
+      287,
+      207
+     ],
+     [
+      112,
+      207
+     ]
+    ],
+    [
+     [
+      36,
+      208
+     ],
+     [
+      79,
+      208
+     ],
+     [
+      79,
+      223
+     ],
+     [
+      36,
+      223
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 18,
+     "y": 120,
+     "w": 13,
+     "h": 67
+    },
+    {
+     "x": 90,
+     "y": 106,
+     "w": 17,
+     "h": 13
+    }
+   ],
+   "spots": [
+    {
+     "id": "farmaceutica",
+     "at": [
+      200,
+      138
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      58,
+      200
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 36,
+      "y": 214,
+      "w": 44,
+      "h": 10
+     },
+     "to": "vgb.screen.main_street_01",
+     "spawn": "from_farmacia"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_nook",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 96,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [
+      {
+       "x": 44,
+       "y": 42,
+       "w": 31,
+       "h": 56
+      }
+     ],
+     "windows": [],
+     "roof_kind": "flat"
+    },
+    {
+     "id": "back_shelves",
+     "wall": {
+      "x": 120,
+      "y": 8,
+      "w": 168,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}

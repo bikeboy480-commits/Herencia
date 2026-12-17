@@ -1,0 +1,77 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.panaderia",
+   "section": "vgb.section.panaderia",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "cajera",
+     "sprite": "vgb.spr.mujer_3",
+     "speed": 0,
+     "start": [
+      60,
+      150
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "panadero",
+     "sprite": "vgb.spr.res_food",
+     "speed": 0,
+     "start": [
+      262,
+      164
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cliente",
+     "sprite": "vgb.spr.hombre_1",
+     "speed": 0,
+     "start": [
+      146,
+      196
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

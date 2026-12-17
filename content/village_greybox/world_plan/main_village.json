@@ -565,6 +565,63 @@
      "origin": [0, 704]
     }
    ]
+  },
+  {
+   "id": "vgb.section.panaderia",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.main_street"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.panaderia_01",
+     "origin": [0, 0],
+     "size": [336, 256]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.farmacia",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.main_street"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.farmacia_01",
+     "origin": [0, 0],
+     "size": [304, 224]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.tlapaleria",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.main_street"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.tlapaleria_01",
+     "origin": [0, 0],
+     "size": [288, 272]
+    }
+   ]
   }
  ],
  "joins": [
