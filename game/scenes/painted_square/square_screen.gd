@@ -15,7 +15,9 @@
 ## sign's reading spot, E (or the talk button) opens it up close with an English toggle.
 ## Doors and exits (D-062, docs/painted/doors.md): walking into a screen exit fades out, loads the
 ## target screen's section (an interior, or the street again) and places the player at its spawn.
-## A section smaller than the view (a small room) is centred on a dark backdrop. Open doors show
+## A section smaller than the view (a small room) is centred on a dark backdrop. Rooms are drawn
+## closer than the street (room view, indoor_zoom) and their walls sink into soft shade, so the
+## room does not sit as a small box on an empty screen. Open doors show
 ## their open doorway; a closed door's sign hangs on its own board and can be read.
 ## First look (D-065, docs/painted/first-look.md): arriving on a screen with a `first_look` for the
 ## first time plays its establishing shot over the scene; the player waits until it blends away.
@@ -55,6 +57,16 @@ const VARY := Vector2(0.8, 1.25)
 const HEAR_PX := 190.0
 ## How far (px) nearest_ground looks pixel by pixel before falling back to the outline edges.
 const NEAR_SEARCH := 24
+## Room view (docs/painted/doors.md "Room view"): how much closer than the street a room is drawn.
+## The zoom is rounded so every world pixel covers a whole number of screen pixels (4/3 at the
+## phone's 3x scale draws world pixels 4 screen pixels wide); 1 keeps the street scale.
+static var indoor_zoom := 4.0 / 3.0
+## How far the soft shade reaches in from a room's walls (left, top, right, front), world px.
+static var room_fade := Vector4(22, 22, 22, 10)
+const ROOM_BACKDROP := Color("#0c0a0f")
+const ROOM_EDGE_SHADER := preload("res://scenes/painted_square/room_edge.gdshader")
+## Margin of backdrop drawn round a room (covers the view at any zoom).
+const ROOM_MARGIN := 1024
 
 
 ## Built from the screen data, in section coordinates. `walkable` is the walk outline as one
@@ -132,6 +144,7 @@ func _ready() -> void:
 	_arrive_at(trip)
 	_tint = CanvasModulate.new()
 	add_child(_tint)
+	indoors = is_interior(registry, section_id)
 	_backdrop()
 	for sc in screens:
 		_light(_layer(sc, "image", 0, self), sc)
@@ -168,13 +181,13 @@ func _ready() -> void:
 	_update_hours()
 	for d in crowd.get("people", []):
 		_add_walker(d)
-	indoors = is_interior(registry, section_id)
 	_night()
 	camera = PixelCamera2D.new()
 	camera.target = player
 	camera.bounds = Rect2i(Vector2i.ZERO, size)
 	camera.process_priority = 10
 	add_child(camera)
+	_room_view()
 	camera.make_current()
 	var ui := CanvasLayer.new()
 	ui.layer = 10
@@ -271,8 +284,28 @@ func _arrive_at(trip: Dictionary) -> void:
 		push_warning("painted: spawn %s of %s not found" % [trip["spawn"], trip["screen"]])
 
 
-## Dark ground round a section smaller than the view (a small room, centred by the camera).
+## Dark ground round a section smaller than the view (a small room, centred by the camera). In a
+## room it is one rectangle that is solid outside the walls and fades in over them (room_edge).
 func _backdrop() -> void:
+	if indoors:
+		var edge := ColorRect.new()
+		var mat := ShaderMaterial.new()
+		mat.shader = ROOM_EDGE_SHADER
+		var whole := Vector2(size) + Vector2(2, 2) * ROOM_MARGIN
+		mat.set_shader_parameter("rect_size", whole)
+		mat.set_shader_parameter("room_pos", Vector2(ROOM_MARGIN, ROOM_MARGIN))
+		mat.set_shader_parameter("room_size", Vector2(size))
+		mat.set_shader_parameter("reach", room_fade)
+		mat.set_shader_parameter("shade", ROOM_BACKDROP)
+		edge.material = mat
+		edge.position = -Vector2(ROOM_MARGIN, ROOM_MARGIN)
+		edge.size = whole
+		# over the room, its overhead layer and the people, under the night glow and the UI
+		edge.z_index = 30
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		edge.light_mask = 0
+		add_child(edge)
+		return
 	var back := ColorRect.new()
 	back.color = BACKDROP
 	back.position = Vector2(-1024, -1024)
@@ -280,6 +313,31 @@ func _backdrop() -> void:
 	back.z_index = -100
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
+
+
+## Room view: a room is drawn closer (indoor_zoom, rounded to whole screen pixels per world pixel at
+## the window's integer scale). A zoom that is not whole needs the window to draw at screen
+## resolution (canvas items stretch); the street keeps the plain 640x360 viewport stretch.
+func _room_view() -> void:
+	var win := get_window()
+	var z := room_zoom(ScreenMetrics.integer_scale(win.size), indoor_zoom if indoors else 1.0)
+	camera.zoom = Vector2(z, z)
+	win.content_scale_mode = (Window.CONTENT_SCALE_MODE_VIEWPORT if is_equal_approx(z, roundf(z))
+			else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
+
+
+## The zoom for `want` at integer window scale `scale`: world pixels cover a whole number of
+## screen pixels, at least one step closer than the street when `want` is above 1.
+static func room_zoom(scale: int, want: float) -> float:
+	if want <= 1.0:
+		return 1.0
+	var px := maxi(scale + 1, roundi(scale * want))
+	return float(px) / scale
+
+
+func _exit_tree() -> void:
+	# Other scenes expect the plain viewport stretch.
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 
 
 ## Door states from each screen's building ledger; open doors with an open doorway image show it.

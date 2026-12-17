@@ -28,6 +28,23 @@ Interiors use the same cutaway 3/4 view and scale as the street: 26 px per metre
 one storey 90 px. Back walls stand up as wall faces; side and front walls show only their tops; the
 front wall has a gap at the street door.
 
+## Room view
+
+Rooms (screens tagged `interior`) are drawn closer than the street and their walls sink into soft
+shade, so a room does not sit as a small box on an empty screen (Matt, 2026-12-17).
+
+- Zoom: `indoor_zoom` in `square_screen.gd` (4/3 now). It is rounded so a world pixel covers a
+  whole number of screen pixels at the window's integer scale (`room_zoom`): 4 screen px per world px
+  on a phone at 3x, 3 on a PC at 2x. A zoom that is not whole switches the window to canvas items
+  stretch while in the room; the street and every other scene use the plain viewport stretch.
+  The camera frames in world pixels (`world_view` = viewport / zoom), and conversation framing
+  divides the dialogue panel line by the zoom, so speakers still clear the panel.
+- Soft walls: one rectangle (`room_edge.gdshader`, z 30, over the room, its overhead layer and the
+  people) is solid backdrop `#0c0a0f` outside the room and fades in over the walls, per world pixel:
+  22 px from the sides and back, 10 px from the front wall so the door stays clear.
+- Rooms taller or wider than the zoomed view scroll with the player, like the street.
+- Screenshots: `tools/godot/capture_room_view.gd` (phone size 2400x1080, before and after).
+
 ## Door states
 
 `screens[].buildings[].doors[]` items are either a plain pixel rect (the door stays shut) or:
