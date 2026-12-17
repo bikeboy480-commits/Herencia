@@ -477,7 +477,28 @@ for (x, y) in [(800, 380), (1180, 380), (2350, 520), (-1300, 860), (-1200, 960),
                (-1100, 560), (-1300, 520), (1150, 2560), (1200, 2700), (1280, 2620), (1700, 2690), (300, 1640), (-200, 1620), (2500, 1650), (3000, 1620)]:
     tree(x, y, 2.6 if (x, y) == (2350, 520) else 1.8)
 # draft 2 detail: yard walls and trees (village_data.YARD_WALLS, DETAIL_TREES)
-for wl in getattr(V, 'YARD_WALLS', []):
+all_lane = cKDTree(np.concatenate([_lane_pts, np.array([q[:2] for q in climb_samples])]))
+FIELD_COL = dict(milpa=(176, 168, 72), coffee=(40, 100, 60))
+for fr in getattr(V, 'FIELD_ROWS', []):
+    fx0, fy0, fx1, fy1 = fr['rect']; sx, sy = fr['step']
+    for yy in range(fy0, fy1, sy):
+        for xs_ in range(fx0, fx1, sx):
+            h = h_ground(xs_, yy); Xp, Yp = plan(xs_, yy, h)
+            if no_plant(xs_, yy) or not free(Xp, Yp, all_lane, 2.6):
+                continue
+            # organic edges and plots (fade, not stop): ragged border, field paths between plots
+            edge = min(xs_ - fx0, fx1 - xs_, (yy - fy0) * 2, (fy1 - yy) * 2)
+            if edge < 50 + 45 * math.sin(xs_ / 97.0 + yy / 61.0) + 30 * math.sin(yy / 43.0 - xs_ / 131.0):
+                continue
+            if fr['kind'] == 'milpa' and (xs_ - fx0) % 330 < 16 + 8 * math.sin(yy / 50.0):
+                continue
+            if fr['kind'] == 'orchard':
+                tree(xs_, yy, 1.2, TREE_G, h)
+            elif fr['kind'] == 'milpa':
+                G.box(FIELD_COL['milpa'], Xp - 0.22, Xp + 0.22, Yp - 0.3, Yp + 0.3, h - 0.1, h + 1.6)
+            else:
+                G.box(FIELD_COL['coffee'], Xp - 0.14, Xp + 0.14, Yp - 0.45, Yp + 0.45, h - 0.2, h + 1.0)
+for wl in getattr(V, 'YARD_WALLS', []) + getattr(V, 'YARD_WALLS_D2', []):
     for (xa, ya), (xb, yb_) in zip(wl[:-1], wl[1:]):
         n = max(1, int(math.hypot((xb - xa) / 26, (yb_ - ya) / 13)))
         for k in range(n):
