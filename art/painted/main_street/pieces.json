@@ -198,6 +198,18 @@
      148
     ]
    ]
+,
+   "door": {
+    "rect": [
+     52,
+     96,
+     82,
+     148
+    ],
+    "to": "vgb.screen.grocery_01",
+    "exit": "to_grocery",
+    "spawn": "from_street"
+   }
   },
   {
    "id": "lamp_1",

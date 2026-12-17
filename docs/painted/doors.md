@@ -121,8 +121,9 @@ by `tools/godot/capture_cafe.gd`. The portal itself is not in the building ledge
 main street row (content PR 68 plan v3), v2 240x320: a deep, narrow tiendita in the front room of
 a family house. Stepped back wall (curtained doorway to the family patio far back, stock shelves on
 the nearer face), counter running front to back with the shopkeeper behind it, goods and chiles
-hanging on strings overhead, cement floor with a red border, ice-cream chest, bench by the door. The main street is not in
-the game yet, so its way out is a `one_way` exit to the square for now. Built by
+hanging on strings overhead, cement floor with a red border, ice-cream chest, bench by the door. Its street door
+is the open doorway of `c1_abarrotes` on main street row C (screen 02, exit `to_grocery`, spawn `from_grocery`);
+the way out lands there (it was a `one_way` exit to the square before the main street existed). Built by
 `tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
 
 Gate 2 (2026-12-14): the finished painting (ground and overhead, made by ChatGPT from the gate 2

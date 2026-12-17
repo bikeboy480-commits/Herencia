@@ -1,4 +1,4 @@
-## Screenshots of the three main street shops (and the café and grocery, for the indoor night look) (gate 1 grey-boxes, D-062): each room from the door, at the
+## Screenshots of the three main street shops (and the café and grocery, for the indoor night look; the grocery door is on row C) (gate 1 grey-boxes, D-062): each room from the door, at the
 ## exchange spot and at night, plus the street outside each door.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_shops.gd -- <out_dir>
 extends SceneTree
@@ -17,6 +17,7 @@ const STREET := [
 	["street_panaderia", "vgb.screen.main_street_02", "from_panaderia"],
 	["street_tlapaleria", "vgb.screen.main_street_02", "from_tlapaleria"],
 	["street_farmacia", "vgb.screen.main_street_01", "from_farmacia"],
+	["street_grocery", "vgb.screen.main_street_02", "from_grocery"],
 ]
 
 

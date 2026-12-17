@@ -93,9 +93,8 @@
       "w": 52,
       "h": 10
      },
-     "to": "vgb.screen.square_01",
-     "spawn": "start",
-     "one_way": true
+     "to": "vgb.screen.main_street_02",
+     "spawn": "from_grocery"
     }
    ],
    "buildings": [
