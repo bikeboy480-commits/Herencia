@@ -58,9 +58,10 @@ const HEAR_PX := 190.0
 ## How far (px) nearest_ground looks pixel by pixel before falling back to the outline edges.
 const NEAR_SEARCH := 24
 ## Room view (docs/painted/doors.md "Room view"): how much closer than the street a room is drawn.
-## The zoom is rounded so every world pixel covers a whole number of screen pixels (4/3 at the
+## Matt picked 2x (2026-12-17): the room fills the screen and scrolls as you walk. Any zoom is
+## rounded so every world pixel covers a whole number of screen pixels (e.g. 4/3 at the
 ## phone's 3x scale draws world pixels 4 screen pixels wide); 1 keeps the street scale.
-static var indoor_zoom := 4.0 / 3.0
+static var indoor_zoom := 2.0
 ## How far the soft shade reaches in from a room's walls (left, top, right, front), world px.
 static var room_fade := Vector4(22, 22, 22, 10)
 const ROOM_BACKDROP := Color("#0c0a0f")

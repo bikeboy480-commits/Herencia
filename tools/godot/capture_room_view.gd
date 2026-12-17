@@ -23,7 +23,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := Array(OS.get_cmdline_user_args())
 	var out: String = args[0]
-	var zooms: Array = [1.0, 4.0 / 3.0]
+	var zooms: Array = [1.0, 2.0]
 	if args.size() > 1:
 		zooms = args.slice(1).map(func(a): return float(a))
 	DirAccess.make_dir_recursive_absolute(out)

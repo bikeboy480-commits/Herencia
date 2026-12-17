@@ -33,9 +33,9 @@ front wall has a gap at the street door.
 Rooms (screens tagged `interior`) are drawn closer than the street and their walls sink into soft
 shade, so a room does not sit as a small box on an empty screen (Matt, 2026-12-17).
 
-- Zoom: `indoor_zoom` in `square_screen.gd` (4/3 now). It is rounded so a world pixel covers a
-  whole number of screen pixels at the window's integer scale (`room_zoom`): 4 screen px per world px
-  on a phone at 3x, 3 on a PC at 2x. A zoom that is not whole switches the window to canvas items
+- Zoom: `indoor_zoom` in `square_screen.gd`: 2x (Matt picked it over 4/3, 2026-12-17; rooms scroll as you walk). Any zoom is rounded so a world pixel covers a
+  whole number of screen pixels at the window's integer scale (`room_zoom`; 4/3 would be 4 screen px per world px
+  on a phone at 3x, 3 on a PC at 2x). A zoom that is not whole switches the window to canvas items
   stretch while in the room; the street and every other scene use the plain viewport stretch.
   The camera frames in world pixels (`world_view` = viewport / zoom), and conversation framing
   divides the dialogue panel line by the zoom, so speakers still clear the panel.
