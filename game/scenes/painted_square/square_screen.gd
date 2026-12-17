@@ -19,6 +19,8 @@
 ## closer than the street (room view, indoor_zoom) and their walls sink into soft shade, so the
 ## room does not sit as a small box on an empty screen. Open doors show
 ## their open doorway; a closed door's sign hangs on its own board and can be read.
+## Stairs (docs/painted/stairs.md): on a screen's stair flights the player slows, bobs with each
+## stride and the steps sound on stone.
 ## First look (D-065, docs/painted/first-look.md): arriving on a screen with a `first_look` for the
 ## first time plays its establishing shot over the scene; the player waits until it blends away.
 extends Node2D
@@ -117,6 +119,10 @@ var _light_mats: Dictionary = {}
 var indoors := false
 ## [screen id, sprite, base_y] for every painted cutout, so the night glow can be drawn on them too.
 var _cutout_sprites: Array = []
+## [sprite, exit id]: cutouts drawn only while that exit is closed (a shutter pulled down).
+var _closed_cutouts: Array = []
+## Cutouts that light up at night (lit signs), drawn like the night glow.
+var _night_cutouts: Array = []
 var _glow: Sprite2D
 var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
@@ -127,8 +133,11 @@ var props: Array[Sprite2D] = []
 var talk: PaintedTalk
 ## The establishing shot on show, or null.
 var first_look: FirstLook
-## Plays first-look audio cues where the scene has an AudioDirector (none in the test build yet).
+## Footsteps on stairs and first-look audio cues.
 var audio: AudioDirector
+## The section's stair flights, and the player's walk speed off them.
+var stairs := PaintedStairs.new()
+var base_speed := 120.0
 
 
 func _ready() -> void:
@@ -142,6 +151,9 @@ func _ready() -> void:
 		section_id = str(trip["section"])
 	screens = registry.section_screens(section_id)
 	_read_screens()
+	stairs.build(screens, size, func(sc: Dictionary, path: String) -> Image:
+		var tex := registry.pack_texture(sc["_pack"], path)
+		return tex.get_image() if tex != null else null)
 	_arrive_at(trip)
 	_tint = CanvasModulate.new()
 	add_child(_tint)
@@ -158,11 +170,18 @@ func _ready() -> void:
 	for sc in screens:
 		for c in sc.get("cutouts", []):
 			var piece := _sprite(registry.pack_texture(sc["_pack"], str(c["image"])), 0, actors)
-			_light(piece, sc)
-			_cutout_sprites.append([str(sc["id"]), piece, float(c["base_y"])])
 			var base := float(c["base_y"])
 			piece.position = _origin(sc) + Vector2(0, base)
 			piece.offset.y = -base
+			if c.has("while_closed"):
+				_closed_cutouts.append([piece, str(c["while_closed"])])
+			if c.get("night", false):
+				# a lit sign: light itself, faded in with the night like the window glow
+				_night_cutouts.append(piece)
+				continue
+			_light(piece, sc)
+			_cutout_sprites.append([str(sc["id"]), piece, base])
+	_lift_signs()
 	_props()
 	for sc in screens:
 		_light(_layer(sc, "overhead", 20, self), sc)
@@ -170,6 +189,7 @@ func _ready() -> void:
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
 	player.setup(player.sprite_def, movement)
+	base_speed = player.walk_speed
 	player.facing = start_facing
 	player._apply_frame()
 	rng.randomize()
@@ -183,6 +203,8 @@ func _ready() -> void:
 	for d in crowd.get("people", []):
 		_add_walker(d)
 	_night()
+	audio = AudioDirector.new()
+	add_child(audio)
 	camera = PixelCamera2D.new()
 	camera.target = player
 	camera.bounds = Rect2i(Vector2i.ZERO, size)
@@ -400,6 +422,16 @@ func _update_hours() -> void:
 	for e in exits:
 		if e.get("sign") != null:
 			(e["sign"] as PaintedSign).visible = not exit_open(e, clock)
+	for cc in _closed_cutouts:
+		var e := _exit_named(str(cc[1]))
+		(cc[0] as Sprite2D).visible = not e.is_empty() and not exit_open(e, clock)
+
+
+func _exit_named(id: String) -> Dictionary:
+	for e in exits:
+		if e["id"] == id:
+			return e
+	return {}
 
 
 ## The exit under the player's feet, or {}. Arms the exits once the feet are clear of all of them.
@@ -444,9 +476,43 @@ func _signs() -> void:
 			sign.setup(d, str(es.get(str(d["text"]), "[%s]" % d["text"])), ground)
 			sign.position = _origin(sc)
 			sign.set_meta("screen", str(sc["id"]))
+			if d.has("board"):
+				sign.set_meta("board", true)
 			sign.z_index = 0
 			add_child(sign)
 			signs.append(sign)
+
+
+## A card hung on a door (a board sign) over a piece people walk behind moves into the depth-sorted
+## layer at that piece's base line (after it, so it draws on top), or the piece would hide it.
+func _lift_signs() -> void:
+	for sg in signs:
+		if not sg.has_meta("board"):
+			continue
+		var centre: Vector2 = sg.position + Vector2(sg.rect.get_center())
+		var base := -1.0
+		for cs in _cutout_sprites:
+			if cs[0] != str(sg.get_meta("screen")):
+				continue
+			var piece: Sprite2D = cs[1]
+			var local := centre - piece.position - piece.offset
+			var img := piece.texture.get_image()
+			if Rect2(Vector2.ZERO, img.get_size()).has_point(local) and img.get_pixelv(Vector2i(local)).a > 0.5:
+				base = maxf(base, piece.position.y)
+		if base < 0.0:
+			continue
+		var at: Vector2 = sg.position
+		var holder := Node2D.new()
+		holder.position = Vector2(0, base)
+		actors.add_child(holder)
+		sg.reparent(holder, false)
+		sg.position = at - holder.position
+		sg.set_meta("section_position", at)
+
+
+## Where a sign sits in section pixels (signs lifted onto a piece keep theirs as meta).
+static func sign_origin(sg: PaintedSign) -> Vector2:
+	return sg.get_meta("section_position", sg.position)
 
 
 ## The readable sign whose reading spot is nearest the player's feet within READ_RANGE, or null.
@@ -456,7 +522,7 @@ func sign_in_reach() -> PaintedSign:
 	for sg in signs:
 		if sg.read_at == null or not sg.visible:
 			continue
-		var d := player.position.distance_to(sg.position + (sg.read_at as Vector2))
+		var d := player.position.distance_to(sign_origin(sg) + (sg.read_at as Vector2))
 		if d <= best_d:
 			best = sg
 			best_d = d
@@ -683,6 +749,9 @@ func _night() -> void:
 			on_piece.position = Vector2(0, -float(cs[2]))
 			on_piece.material = add
 			_glows.append(on_piece)
+	for piece in _night_cutouts:
+		piece.material = add
+		_glows.append(piece)
 	_glow = _glows[0] if not _glows.is_empty() else null
 	var tex := GradientTexture2D.new()
 	tex.width = 256
@@ -907,6 +976,8 @@ func _next(w: Dictionary) -> void:
 ## Moves `who` and keeps the feet on open ground: inside the outline, out of pots and posts, and
 ## (for the player) out of other people. Pushing against an edge slides along it.
 func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
+	if who == player:
+		stairs.before_step(who, base_speed, input, delta)
 	who.step(input, delta)
 	var p := keep_out(who.position)
 	if who == player:
@@ -915,6 +986,10 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 				p = _round_person(p, (w["who"] as Node2D).position)
 		p = keep_out(p)
 	who.position = p
+	if who == player:
+		var surface := stairs.after_step(who, input)
+		if surface != "" and audio != null:
+			audio.play_footstep(surface)
 
 
 func on_ground(p: Vector2) -> bool:

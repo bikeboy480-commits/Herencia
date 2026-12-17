@@ -87,12 +87,51 @@ def door_links(pieces: list, imgs: dict) -> dict:
             if ox <= ex and ex + ew <= ox + SIZE[0] and oy <= ey and sy < oy + SIZE[1]:
                 room = door["exit"].removeprefix("to_")
                 links = out.setdefault(n, {"spawns": [], "exits": []})
-                links["exits"].append({"id": door["exit"], "rect": {"x": ex - ox, "y": ey - oy, "w": ew, "h": 8},
-                                       "to": door["to"], "spawn": door["spawn"]})
+                exit_ = {"id": door["exit"], "rect": {"x": ex - ox, "y": ey - oy, "w": ew, "h": 8},
+                         "to": door["to"], "spawn": door["spawn"]}
+                links["exits"].append(exit_)
                 links["spawns"].append({"id": f"from_{room}", "at": [sx - ox, sy - oy], "facing": "down"})
+                if "hours" in door:
+                    # store hours (D-070): a card hung on the door while closed, read from the doorstep
+                    sign = door["closed_sign"]
+                    rx0, ry0, rx1, ry1 = sign["rect"]
+                    sid = f"{room}_closed"
+                    exit_["hours"] = dict(door["hours"])
+                    exit_["closed_sign"] = sid
+                    links.setdefault("signs", []).append({
+                        "id": sid, "rect": {"x": bx + rx0 - ox, "y": by + ry0 - oy, "w": rx1 - rx0, "h": ry1 - ry0},
+                        "text": sign["text"], "ink": "#1b1725", "board": {"fill": "#f7f1e3", "edge": "#3f2a22"},
+                        "case": "upper", "read_at": [sx - ox, sy - oy], "tags": ["test_only"]})
                 break
         else:
             sys.exit(f"door of {p['id']} is on no screen")
+    return out
+
+
+def variant_cutouts(p: dict, img: Image.Image, n: int, origin: tuple[int, int], base: int) -> list:
+    """Extra layers of a piece, on the screen at `origin`: `closed_image` (same size as the piece; only
+    the pixels that differ are kept, drawn while the shop door is closed) and `night_image`
+    ({image, at} local; a lit sign drawn as light at night)."""
+    out = []
+    bx, by = box_of(p, img)
+    ox, oy = origin
+    layers = []
+    if "closed_image" in p:
+        shut = np.array(Image.open(REPO / p["closed_image"]).convert("RGBA"))
+        diff = (shut != np.array(img)).any(-1) & (shut[..., 3] > 0)
+        shut[~diff] = 0
+        layers.append(("closed", Image.fromarray(shut), (0, 0), {"while_closed": p["door"]["exit"]}))
+    if "night_image" in p:
+        ni = p["night_image"]
+        layers.append(("night", Image.open(REPO / ni["image"]).convert("RGBA"), tuple(ni["at"]), {"night": True}))
+    for tag, im, (dx, dy), extra in layers:
+        layer = Image.new("RGBA", SIZE)
+        layer.paste(im, (bx + dx - ox, by + dy - oy), im)
+        if not layer.getchannel("A").getbbox():
+            continue
+        name = f"front_{n:02d}_{p['id']}_{tag}.png"
+        layer.save(OUT / name)
+        out.append({"image": f"assets/painted/main_street/{name}", "base_y": base, **extra})
     return out
 
 
@@ -354,7 +393,9 @@ def main() -> None:
             local[sub, 3] = 255
             name = f"front_{n:02d}_{p['id']}.png"
             Image.fromarray(local).save(OUT / name)
-            cutouts.append({"image": f"assets/painted/main_street/{name}", "base_y": min(SIZE[1], max(0, p["at"][1] - oy))})
+            base = min(SIZE[1], max(0, p["at"][1] - oy))
+            cutouts.append({"image": f"assets/painted/main_street/{name}", "base_y": base})
+            cutouts += variant_cutouts(p, imgs[p["id"]], n, (ox, oy), base)
         if cutouts:
             sc["cutouts"] = cutouts
         box = (ox, oy, ox + SIZE[0], oy + SIZE[1])

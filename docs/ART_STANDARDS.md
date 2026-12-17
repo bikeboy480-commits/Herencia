@@ -196,3 +196,23 @@ box guides got literal, minimal art; short briefs that lock only the layout got 
   transparency with `placements.json` (x, y top-left, w, h); overhead on flat magenta.
 - Benchmarks: the approved panadería and farmacia. Passing the validator or edge check is not artistic
   approval; Matt approves the look.
+
+## 12. Readability at native resolution (Matt, 2026-12-17)
+
+A required gate for every painting, room and asset, not a finishing step. Mirrors the readability
+gate in ChatGPT's Herencia Art Production skill. Learned on the tlapalería: the first pixel pass
+read as "a pixely mess" in game even though it passed every check.
+
+- Detail comes from recognizable forms, not pixel density. A few large, readable objects beat many
+  tiny ones (about 12 tools on the pegboard, not 40).
+- Use meaningful colour clusters, not scattered highlights and texture specks.
+- Group merchandise and stock by material, shape and colour.
+- Keep realistic proportions. Simplifying must not turn into cartoonish exaggeration.
+- Background surfaces (walls, floors, shelving) stay visually quieter than the objects that matter
+  (counters, talk spots, doors, people).
+- Judge the art at native resolution in its real game view (camera, zoom, night grade, people in
+  the room), not only as an enlarged preview.
+- Passing the validator or edge check is not artistic quality. Matt approves the look.
+
+Reference: [readability-tlapaleria-before-after-2x.png](art/readability-tlapaleria-before-after-2x.png)
+(left: first pass, right: approved readable version). The farmacia got the same pass (engine PR 131).

@@ -133,6 +133,11 @@ func setup(sc: Dictionary, canvas_tex: Texture2D, light_tex: Texture2D = null) -
 
 
 func _ready() -> void:
+	# Wide view: the authored 640x360 window sits in the middle; a wider screen sees more of the
+	# canvas on each side where the canvas has it, black where it ends.
+	var v := get_viewport().get_visible_rect().size
+	_black.size = v
+	root.position.x = floorf((v.x - VIEW.x) / 2.0)
 	if spec.has("audio"):
 		cue.emit(str(spec["audio"]))
 

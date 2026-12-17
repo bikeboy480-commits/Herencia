@@ -77,7 +77,27 @@
     ],
     "to": "vgb.screen.farmacia_01",
     "exit": "to_farmacia",
-    "spawn": "from_street"
+    "spawn": "from_street",
+    "hours": {
+     "open": 8,
+     "close": 22
+    },
+    "closed_sign": {
+     "rect": [
+      3,
+      112,
+      67,
+      136
+     ],
+     "text": "vgb.str.sign_farmacia_closed"
+    }
+   },
+   "night_image": {
+    "image": "art/painted/main_street/sources/shop_fronts/farmacia_sign_lit.png",
+    "at": [
+     58,
+     82
+    ]
    }
   },
   {
@@ -119,14 +139,6 @@
      205
     ]
    ],
-   "open": [
-    [
-     82,
-     160,
-     116,
-     222
-    ]
-   ],
    "door": {
     "rect": [
      82,
@@ -136,7 +148,20 @@
     ],
     "to": "vgb.screen.panaderia_01",
     "exit": "to_panaderia",
-    "spawn": "from_street"
+    "spawn": "from_street",
+    "hours": {
+     "open": 7,
+     "close": 21
+    },
+    "closed_sign": {
+     "rect": [
+      67,
+      176,
+      131,
+      200
+     ],
+     "text": "vgb.str.sign_panaderia_closed"
+    }
    }
   },
   {
@@ -695,16 +720,22 @@
     ],
     "to": "vgb.screen.tlapaleria_01",
     "exit": "to_tlapaleria",
-    "spawn": "from_street"
+    "spawn": "from_street",
+    "hours": {
+     "open": 9,
+     "close": 19
+    },
+    "closed_sign": {
+     "rect": [
+      28,
+      92,
+      92,
+      116
+     ],
+     "text": "vgb.str.sign_tlapaleria_closed"
+    }
    },
-   "open": [
-    [
-     36,
-     73,
-     86,
-     132
-    ]
-   ]
+   "closed_image": "art/painted/main_street/pieces/t03_tin_shop_closed.png"
   },
   {
    "id": "t06_laundry",

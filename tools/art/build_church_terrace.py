@@ -64,6 +64,9 @@ FOOT = {
 # props_rev2/, also two mirador pots kept for the v5 mirador). The flat ground has a hole where the first cross stood,
 # so that first version (rev1_fill/, at its old 1x spot) only fills the ground; the new cross covers all of it.
 REV1_FILL = {"atrial-cross-votive-shrine": (185, 520)}
+# Stair flights (docs/painted/stairs.md): each stair layer's box becomes a flight area, so the player
+# slows, bobs and is heard on exactly the painted steps.
+STAIR_LAYERS = {"west-side-stairs": "west_stairs", "east-side-stairs": "east_stairs"}
 
 SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
@@ -131,6 +134,7 @@ def main() -> None:
     cutouts = []
     for lid, at in REV1_FILL.items():
         whole.alpha_composite(Image.open(SRC / "rev1_fill" / f"{lid}.png").convert("RGBA"), at)
+    stairs = []
     for layer in sorted(place["layers"], key=lambda l: l["z"]):
         lid = layer["id"]
         if lid in SKIP or lid in ATRIO_LAYERS:
@@ -138,6 +142,10 @@ def main() -> None:
         im = Image.open(SRC / "layers" / f"{Path(layer['file']).name}").convert("RGBA")
         x, y = layer["x"] // 2, layer["y"] // 2
         assert im.size == (layer["width"] // 2, layer["height"] // 2), lid
+        if lid in STAIR_LAYERS:
+            bx0, by0, bx1, by1 = im.getchannel("A").getbbox()
+            x0, y0, x1, y1 = x + bx0, y + by0, min(W, x + bx1) - 1, min(H, y + by1) - 1
+            stairs.append({"id": STAIR_LAYERS[lid], "area": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]})
         if lid == "parish-church-locked":
             im = snap(im, pal)
         whole.alpha_composite(im, (x, y))
@@ -190,6 +198,7 @@ def main() -> None:
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
         "solids": solids,
+        "stairs": sorted(stairs, key=lambda f: f["id"]),
         "spawns": SPAWNS,
         "exits": EXITS,
         "tags": ["sandbox"],
