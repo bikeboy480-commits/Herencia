@@ -46,7 +46,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_short",
-          "text": "{item}",
+          "text": "{refresco}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -54,7 +54,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -86,7 +86,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_please",
-          "text": "{item}, por favor",
+          "text": "{refresco}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -94,7 +94,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -123,7 +123,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {refresco}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -131,7 +131,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -163,7 +163,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {refresco}",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -171,7 +171,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -203,7 +203,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {refresco}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -211,7 +211,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -243,7 +243,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {refresco}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -251,7 +251,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -280,7 +280,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {refresco}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -288,7 +288,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -320,7 +320,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {refresco}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -328,7 +328,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -360,7 +360,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f1_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {refresco}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -368,7 +368,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "refresco",
               "values": [
                 {
                   "text": "refresco"
@@ -441,7 +441,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_short",
-          "text": "{item}",
+          "text": "{helado}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -449,7 +449,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -481,7 +481,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_please",
-          "text": "{item}, por favor",
+          "text": "{helado}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -489,7 +489,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -518,7 +518,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {helado}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -526,7 +526,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -558,7 +558,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {helado}",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -566,7 +566,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -598,7 +598,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {helado}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -606,7 +606,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -638,7 +638,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {helado}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -646,7 +646,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -675,7 +675,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {helado}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -683,7 +683,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -715,7 +715,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {helado}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -723,7 +723,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -755,7 +755,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f2_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {helado}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -763,7 +763,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "helado",
               "values": [
                 {
                   "text": "helado"
@@ -836,7 +836,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_short",
-          "text": "{item}",
+          "text": "{chile_seco}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -844,7 +844,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -867,7 +867,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_please",
-          "text": "{item}, por favor",
+          "text": "{chile_seco}, por favor",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -875,7 +875,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -895,7 +895,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_want",
-          "text": "Quiero {item}",
+          "text": "Quiero {chile_seco}",
           "formality": "neutral",
           "register": "neutral",
           "usage": "mx_common",
@@ -903,7 +903,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -926,7 +926,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_would_like",
-          "text": "Quisiera {item}",
+          "text": "Quisiera {chile_seco}",
           "formality": "neutral",
           "register": "polite",
           "usage": "mx_common",
@@ -934,7 +934,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -957,7 +957,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_give",
-          "text": "¿Me da {item}?",
+          "text": "¿Me da {chile_seco}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -965,7 +965,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -988,7 +988,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_give_please",
-          "text": "¿Me da {item}, por favor?",
+          "text": "¿Me da {chile_seco}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -996,7 +996,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -1016,7 +1016,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_regala",
-          "text": "¿Me regala {item}?",
+          "text": "¿Me regala {chile_seco}?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -1024,7 +1024,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -1047,7 +1047,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_regala_please",
-          "text": "¿Me regala {item}, por favor?",
+          "text": "¿Me regala {chile_seco}, por favor?",
           "formality": "formal",
           "register": "polite",
           "usage": "mx_common",
@@ -1055,7 +1055,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
@@ -1078,7 +1078,7 @@
         },
         {
           "id": "vgb.frm.grocery_01_f3_have",
-          "text": "¿Tiene {item}?",
+          "text": "¿Tiene {chile_seco}?",
           "formality": "formal",
           "register": "neutral",
           "usage": "mx_common",
@@ -1086,7 +1086,7 @@
           "review_status": "draft",
           "slots": [
             {
-              "name": "item",
+              "name": "chile_seco",
               "values": [
                 {
                   "text": "chile seco"
