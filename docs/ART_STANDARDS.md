@@ -176,3 +176,23 @@ Anything that can be moved on its own (a building on a street of pieces, a prop,
 - If a clean cut can't be made from a shared painting, the piece is **painted again on its own** (ChatGPT, one building per image). We never patch a cut from the shared sheet.
 
 How it is enforced: `python tools/art/piece_check.py <pieces.json or pngs> --sheet out.png` fails on `E_PIECE_SPLIT` (more than one blob), `E_PIECE_BORDER` (opaque pixels on the image border), `E_PIECE_OPEN_EDGE` (a straight run of 8+ light pixels along the silhouette: a cut, or ground that came along) and `E_PIECE_ALPHA` (partial alpha). Every piece is shown to Matt alone at 3x on a checkerboard before it ships. Lesson (Matt, 2026-12-16): messy layers are faster in the moment and cost far more later.
+
+## 11. Environment briefs for ChatGPT (Matt, 2026-12-17)
+
+Every interior or exterior environment brief Claude writes for ChatGPT follows this format. Detailed
+box guides got literal, minimal art; short briefs that lock only the layout got rich art (panadería).
+
+- It opens with: **"Invoke the Herencia Art Production skill before beginning any artwork."**
+- Order of work: (1) a complete non-pixel artistic render of the whole scene; (2) the pixel-art scene
+  derived from that render; (3) only then the split into game layers. Never build a room by
+  assembling standalone furniture and stock into the grey-box (standalone assets only when the job is
+  standalone or replacement assets).
+- The grey-box is the spatial reference (size, camera, architecture, entrances, walkable areas,
+  collision, required furniture and talk spots), not the canvas.
+- Two sections: **Artistic brief** (atmosphere, character, materials, references, believable
+  construction, storytelling) and **Technical delivery** (resolution, registration, layers,
+  transparency, depth sorting, collision, validation).
+- Layers for a room: background without the floor-standing pieces; each floor piece trimmed on
+  transparency with `placements.json` (x, y top-left, w, h); overhead on flat magenta.
+- Benchmarks: the approved panadería and farmacia. Passing the validator or edge check is not artistic
+  approval; Matt approves the look.

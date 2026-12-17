@@ -18,8 +18,24 @@
    "overhead": "assets/painted/farmacia/overhead.png",
    "cutouts": [
     {
-     "image": "assets/painted/farmacia/front_counter.png",
-     "base_y": 156
+     "image": "assets/painted/farmacia/front_waiting_bench.png",
+     "base_y": 187
+    },
+    {
+     "image": "assets/painted/farmacia/front_water_dispenser.png",
+     "base_y": 99
+    },
+    {
+     "image": "assets/painted/farmacia/front_coin_scale.png",
+     "base_y": 119
+    },
+    {
+     "image": "assets/painted/farmacia/front_counter_stocked.png",
+     "base_y": 158
+    },
+    {
+     "image": "assets/painted/farmacia/front_potted_plant.png",
+     "base_y": 208
     }
    ],
    "lights": [
@@ -105,9 +121,21 @@
     },
     {
      "x": 90,
-     "y": 106,
+     "y": 110,
      "w": 17,
-     "h": 13
+     "h": 9
+    },
+    {
+     "x": 86,
+     "y": 96,
+     "w": 19,
+     "h": 4
+    },
+    {
+     "x": 20,
+     "y": 201,
+     "w": 12,
+     "h": 7
     }
    ],
    "spots": [
