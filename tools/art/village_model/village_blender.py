@@ -404,14 +404,15 @@ for (gx0, gy0, gx1, gy1) in [(533, 560, 940, 760), (1060, 560, 1333, 760)]:
 kc = plan(1000, 520, 0.6)
 G.cyl((220, 214, 200), kc, 3.6, 0, 0.6, 16); G.cyl((236, 230, 220), kc, 3.0, 0.6, 3.6, 12); G.cyl((60, 140, 140), kc, 3.6, 3.6, 5.2, 12, 0.2)
 # bridge, arch, bus shelter, water towers
-b0 = plan(945, 2020, -2.0); b1 = plan(1055, 1860, -2.0)
-G.box((200, 186, 160), b0[0], b1[0], b0[1], b1[1], -2.6, -2.0)
+P0 = V.PLAIN   # bridge deck and arrival level
+b0 = plan(945, 2020, P0); b1 = plan(1055, 1860, P0)
+G.box((200, 186, 160), b0[0], b1[0], b0[1], b1[1], P0 - 0.6, P0)
 for xx in (945, 1050):
-    G.box((214, 200, 176), xx / 26, xx / 26 + 0.25, b0[1], b1[1], -2.0, -1.1)
-ac = plan(0, 2655, -2.0)[1]
+    G.box((214, 200, 176), xx / 26, xx / 26 + 0.25, b0[1], b1[1], P0, P0 + 0.9)
+ac = plan(0, 2655, P0)[1]
 for xx in (930, 1050):
-    G.box((236, 226, 206), xx / 26, xx / 26 + 0.8, ac, ac + 0.8, -2, 2.0)
-G.box((236, 226, 206), 930 / 26, 1070 / 26, ac, ac + 0.8, 2.0, 3.0)
+    G.box((236, 226, 206), xx / 26, xx / 26 + 0.8, ac, ac + 0.8, P0, P0 + 4.0)
+G.box((236, 226, 206), 930 / 26, 1070 / 26, ac, ac + 0.8, P0 + 4.0, P0 + 5.0)
 tw = plan(-560, 575, 4.5)
 for dx in (-1.2, 1.2):
     for dy in (-1.0, 1.0):
@@ -419,9 +420,9 @@ for dx in (-1.2, 1.2):
 G.box((150, 220, 200), tw[0] - 1.7, tw[0] + 1.7, tw[1] - 1.4, tw[1] + 1.4, 9, 12.5)
 # fields: maize (arrival west), agave rows, coffee hedgerows (loop B)
 for yy in range(2310, 2840, 22):
-    p0 = plan(662, yy, -2); p1 = plan(900, yy, -2); G.box((170, 160, 70), p0[0], p1[0], p0[1] - 0.4, p0[1] + 0.4, -2, -0.4)
+    p0 = plan(662, yy, P0); p1 = plan(900, yy, P0); G.box((170, 160, 70), p0[0], p1[0], p0[1] - 0.4, p0[1] + 0.4, P0, P0 + 1.6)
 for yy in range(2420, 2490, 24):
-    p0 = plan(1350, yy, -2); p1 = plan(1995, yy, -2); G.box((70, 120, 110), p0[0], p1[0], p0[1] - 0.4, p0[1] + 0.4, -2, -1.3)
+    p0 = plan(1350, yy, P0); p1 = plan(1995, yy, P0); G.box((70, 120, 110), p0[0], p1[0], p0[1] - 0.4, p0[1] + 0.4, P0, P0 + 0.7)
 rng = np.random.default_rng(7)
 b_lane = cKDTree(np.array([q[:2] for L in V.LANES if L['name'].startswith('b_') for q in L['plan_samples']]))
 houseP = [(b['x0'] / 26 - 2, b['x1'] / 26 + 2, plan(0, b['ybase'], b['h_used'])[1] - 2, plan(0, b['ybase'], b['h_used'])[1] + b['dep'] + 2) for b in V.B]
@@ -436,17 +437,23 @@ def free(Xp, Yp, lane_tree=None, clear=2.5):
     return not any(pip(np.array([Xp]), np.array([Yp]), lp)[0] for lp in lotP)
 
 
+def no_plant(x, y):
+    return any(a <= x <= c and b <= y <= d for a, b, c, d in getattr(V, 'NO_PLANT', []))
+
+
 for yy in range(120, 1060, 36):
     for xs_ in range(2030, 3480, 7):
         hh = V.COFFEE[0] + V.COFFEE[1] * yy
         Xp, Yp = plan(xs_, yy, hh)
-        if free(Xp, Yp, b_lane, 2.4):
+        if free(Xp, Yp, b_lane, 2.4) and not no_plant(xs_, yy):
             G.box((40, 100, 60), Xp - 0.14, Xp + 0.14, Yp - 0.45, Yp + 0.45, hh - 0.2, hh + 1.0)
 # trees: forest on the hill and beyond the coffee, scattered elsewhere
 TREE_G, TREE_D = (66, 116, 62), (52, 96, 56)
 
 
 def tree(x, y, r=1.7, col=TREE_G, h=None):
+    if no_plant(x, y):
+        return
     h = h_ground(x, y) if h is None else h
     Xp, Yp = plan(x, y, h)
     G.box((96, 70, 52), Xp - .15, Xp + .15, Yp - .15, Yp + .15, h, h + 2.6)
@@ -469,6 +476,16 @@ for _ in range(90):   # shade trees in the coffee
 for (x, y) in [(800, 380), (1180, 380), (2350, 520), (-1300, 860), (-1200, 960), (-700, 840), (-600, 870), (-1050, 1360), (-400, 1320),
                (-1100, 560), (-1300, 520), (1150, 2560), (1200, 2700), (1280, 2620), (1700, 2690), (300, 1640), (-200, 1620), (2500, 1650), (3000, 1620)]:
     tree(x, y, 2.6 if (x, y) == (2350, 520) else 1.8)
+# draft 2 detail: yard walls and trees (village_data.YARD_WALLS, DETAIL_TREES)
+for wl in getattr(V, 'YARD_WALLS', []):
+    for (xa, ya), (xb, yb_) in zip(wl[:-1], wl[1:]):
+        n = max(1, int(math.hypot((xb - xa) / 26, (yb_ - ya) / 13)))
+        for k in range(n):
+            x = xa + (xb - xa) * (k + 0.5) / n; y = ya + (yb_ - ya) * (k + 0.5) / n
+            h = h_ground(x, y); Xp, Yp = plan(x, y, h)
+            G.box((206, 192, 170), Xp - 0.55, Xp + 0.55, Yp - 0.55, Yp + 0.55, h - 0.5, h + 1.8)
+for (x, y, r) in getattr(V, 'DETAIL_TREES', []) + getattr(V, 'RIVER_E_TREES', []):
+    tree(x, y, r, TREE_G if r < 2.4 else TREE_D)
 LABELS.append(('old liquidambar', 2350, 520 - 26 * 8, 8, 'tag'))
 # climbing lane: houses on the left of each flight, stream on the right wall, houses up the side lanes
 for f in range(C['flights']):

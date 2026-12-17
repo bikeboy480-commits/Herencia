@@ -16,12 +16,12 @@ def lin(y0, h0, y1, h1):
     b = (h1 - h0) / (y1 - y0)
     return (h0 - b * y0, b)
 
-MAIN_SLOPE = lin(1056, 0.0, 1850, -2.0)       # main street falls from the square to the river
+MAIN_SLOPE = lin(1056, 0.0, 1850, -5.0)       # main street falls 5 m from the square to the river (Matt 2026-12-17 20:46Z, draft 2)
 HILL = lin(-450, 6.0, -2600, 23.0)            # the hill above the village
 COFFEE = lin(1062, 0.0, -450, 6.0)            # coffee edge slope, east of the square
 CLIMB_E = lin(-180, 2.0, -700, 8.0)           # terrace east switchback hillside
-RIVER_W = -4.0                                # water surface
-PLAIN = -2.0                                  # river plain, arrival
+RIVER_W = -7.0                                # water surface (2 m below the bridge deck)
+PLAIN = -5.0                                  # river plain, arrival (= main street at the bridge)
 
 # ------------------------------------------------------------------ areas (outline rects, screen px)
 AREAS = [
@@ -30,9 +30,10 @@ AREAS = [
     dict(id='square', name='Square', status='built', rect=(0, 0, 2000, 1088), label_at=(1000, 860)),
     dict(id='main_street', name='Main street + bridge', status='built', rect=(656, 1056, 1344, 2144), label_at=(1000, 1450)),
     dict(id='arrival', name='Arrival', status='built', rect=(656, 2112, 2000, 2848), label_at=(1300, 2580)),
-    dict(id='loop_a', name='Hillside homes (loop A)', status='planned', rect=(-1312, 0, 0, 1440), extra=[(0, 1056, 688, 1440)], label_at=(-650, 40)),
+    dict(id='loop_a', name='Hillside homes (loop A)', status='planned', rect=(-1312, 0, 0, 1440), extra=[], label_at=(-650, 40)),
     dict(id='loop_b', name='Coffee edge (loop B)', status='proposed', rect=(2000, 0, 3312, 1440), extra=[(1344, 1056, 2000, 1440)], label_at=(2650, 40)),
-    dict(id='river_w', name='Riverside west', status='proposed', rect=(-1312, 1440, 656, 2144), label_at=(-150, 1520)),
+    dict(id='west_block', name='West block (draft 2)', status='proposed', rect=(-240, 1062, 656, 1880), label_at=(200, 1265)),
+    dict(id='river_w', name='Riverside west', status='proposed', rect=(-1312, 1440, -240, 2144), label_at=(-700, 1520)),
     dict(id='river_e', name='Riverside east', status='proposed', rect=(1344, 1440, 3312, 2112), label_at=(2900, 1520)),
 ]
 
@@ -57,8 +58,8 @@ zone('a_lower', [(-1500, 1090), (-1120, 1060), (-1000, 1070), (-900, 1110), (-60
 zone('a_backs', [(-170, 122), (32, 122), (32, 1062), (-170, 1062)], 0.0, (160, 136, 112), 'planned')
 # north of the square's NW corner the ground climbs to meet the hill (was a 0 m strip running up the hill: a canyon)
 zone('a_nw_slope', [(-170, -476), (32, -476), (32, 122), (-170, 122)], ('lin', lin(122, 0.0, -476, 6.5)), (104, 134, 78), 'planned')
-zone('a_south', [(-1500, 1240), (-500, 1230), (-200, 1215), (-200, 1310), (656, 1310), (656, 1500), (-1500, 1500)], -1.5, (98, 122, 74), 'planned')
-zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], 0.0, (124, 136, 92), 'planned')
+zone('a_south', [(-1500, 1240), (-500, 1230), (-200, 1215), (-200, 1310), (656, 1310), (656, 1500), (-1500, 1500)], ('lin', MAIN_SLOPE), (98, 122, 74), 'planned')
+zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], ('lin', MAIN_SLOPE), (124, 136, 92), 'planned')
 zone('a_court', [(-350, 560), (-170, 560), (-170, 1062), (-350, 1062)], 0.0, (160, 154, 146), 'planned')
 # built
 zone('square', [(0, -20), (2000, -20), (2000, 1062), (0, 1062)], 0.0, (150, 146, 140), 'built')
@@ -76,8 +77,8 @@ def river_poly(y_top, y_bot, amp=40, x0=-1500, x1=3500, step=100):
         k = 0 if 600 < x < 1400 else amp * math.sin((x - 1400) / 520.0)
         top.append((x, y_top + k)); bot.append((x, y_bot + k * 0.8))
     return top + bot[::-1]
-zone('bank', river_poly(1850, 2060), -3.2, (120, 116, 92), 'built')
-zone('riverbed', river_poly(1885, 2010), -5.0, (90, 96, 90), 'built')
+zone('bank', river_poly(1850, 2060), -6.2, (120, 116, 92), 'built')
+zone('riverbed', river_poly(1885, 2010), -8.0, (90, 96, 90), 'built')
 WATER = dict(poly=river_poly(1880, 2015), h=RIVER_W)
 
 # ------------------------------------------------------------------ fade, not stop (Matt 2026-12-17)
@@ -102,8 +103,12 @@ LANES = [
     # walk from the atrio up the church's west side to the grotto
     dict(name='grotto_walk', w=2.2, mat='stone', fixed=True, pts=[(715, -190, 2.5), (707, -340, 2.5), (692, -490, 2.5)]),
     # loop A (hillside thread v3)
-    dict(name='a_main', w=2.8, mat='dirt', stone={0, 1, 2, 10, 11, 12, 13}, stairs={1, 9},
-         pts=[(40, 700, 0), (-230, 702, 0), (-470, 688, 4.5), (-560, 670, 4.5), (-700, 700, 4.5), (-950, 790, 4.5), (-1090, 950, 3), (-980, 1110, 1.5), (-720, 1170, 1.5), (-480, 1200, 1.5), (-260, 1240, 0), (-60, 1260, 0), (180, 1240, 0), (430, 1195, 0), (700, 1170, 0)]),
+    dict(name='a_main', w=2.8, mat='dirt', stone={0, 1, 2, 10, 11, 12, 13, 14, 15}, stairs={1, 9},
+         pts=[(40, 700, 0), (-230, 702, 0), (-470, 688, 4.5), (-560, 670, 4.5), (-700, 700, 4.5), (-950, 790, 4.5), (-1090, 950, 3), (-980, 1110, 1.5), (-720, 1170, 1.5), (-480, 1200, 1.5), (-260, 1240, None), (-120, 1290, None)]),
+    # draft 2, west block: back lane behind the square's south row (their back doors and patios), then a stepped
+    # passage beside the painted orange house down to side street 1. (Was: ran into the orange house at x700.)
+    dict(name='w_back_lane', w=2.2, mat='stone', stairs={4},
+         pts=[(-120, 1290, None), (-60, 1215, None), (150, 1190, None), (400, 1186, None), (630, 1195, None), (632, 1345, None)]),
     dict(name='a_callejon', w=1.5, mat='stone', stairs={1, 2},
          pts=[(30, 408, 0), (-190, 402, 0), (-300, 310, 6), (-270, 160, 7.5), (-190, 20, 7.5)]),
     dict(name='a_gardens', w=1.3, mat='dirt', pts=[(-280, 230, 7.5), (-500, 200, 7.5), (-760, 230, 7.5), (-1000, 180, 7.5)]),
@@ -127,7 +132,7 @@ LANES = [
     dict(name='side_1575_w', w=4.0, carry_m=14, mat='lane', houses=True, pts=[(656, 1578, None), (450, 1590, None), (200, 1640, None), (-50, 1720, None), (-200, 1770, None)]),
     dict(name='side_1575_e', w=4.0, carry_m=14, mat='lane', houses=True, pts=[(1344, 1578, None), (1560, 1590, None), (1800, 1650, None), (2000, 1730, None), (2150, 1772, None)]),
     dict(name='river_walk_w', w=4.0, carry_m=10, mat='dirt', houses=True, north_only=True, pts=[(656, 1770, None), (300, 1780, None), (-200, 1760, None), (-700, 1770, None), (-1300, 1760, None)]),
-    dict(name='river_walk_e', w=4.0, carry_m=10, mat='dirt', houses=True, north_only=True, pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
+    dict(name='river_walk_e', w=4.0, carry_m=10, mat='dirt', houses=False, open_view=True, pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
     # arrival road out
     dict(name='road_out', w=4.0, mat='dirt', fixed=True, pts=[(1000, 2840, PLAIN), (1000, 3150, PLAIN)]),
 ]
@@ -165,9 +170,49 @@ bld('church_hill', 496, 656, -16, 0, 2, 9, 'gable'); bld('church_hill', 1344, 16
 LOOP_A_HOUSES = [(-160, 20, 200, 1, 6), (-160, 20, 385, 1, 6), (-170, -20, 655, 2, 6), (-340, -180, 650, 1, 6), (-160, 20, 890, 1.3, 6), (-760, -610, 640, 1, 7),
                  (-960, -800, 690, 2, 7), (-1300, -1150, 760, 1, 7), (-1300, -1170, 1062, 1, 6), (-860, -680, 1080, 1, 8),
                  (-580, -410, 1090, 1, 7), (-370, -200, 1128, 1, 7), (-1280, -1110, 1420, 1, 7), (-960, -790, 1430, 1, 7),
-                 (-640, -470, 1430, 1, 7), (-250, -90, 1440, 1, 7), (130, 310, 1440, 1, 6), (370, 600, 1440, 1, 6)]
+                 (-640, -470, 1430, 1, 7)]   # (-250..-90, 1440) removed: that spot is the OL7 plazuela
 for (x0, x1, yb, st, dep) in LOOP_A_HOUSES:
     bld('loop_a', x0, x1, yb, None, st, dep, 'gable', 'home' if x0 == -860 else ('neighbour' if x0 == -580 else ''))
+# ---- draft 2 detail: WEST BLOCK (between the square's south row, main street's west row and the river; Matt 20:46Z)
+# First ring, so wall to wall (fade rule: the gaps only start past the plazuela). Fronts face the camera (south)
+# like the painted main street: row W1 fronts side street 1, row W2 fronts side street 2; W2's backs are yard
+# walls along street 1 with trees over them. Bases staggered, mixed widths and storeys.
+WEST_BLOCK = [
+    # row W1 on side street 1 (painted orange house base y1295 sets the line)
+    (480, 610, 1300, 2, 7, 'flat'), (380, 480, 1296, 2, 7, 'gable'), (250, 380, 1304, 1, 7, 'gable'), (150, 250, 1299, 2, 7, 'flat'),
+    (30, 150, 1306, 1, 7, 'gable'), (-70, 30, 1312, 1, 6, 'gable'),
+    # row W2 on side street 2 (painted garage base y1545 sets the line; follows the street's curve). One storey, so
+    # their roofs stay below street 1 at this camera (the painted main street row does the same)
+    (540, 656, 1550, 1, 8, 'flat'), (430, 540, 1556, 1, 8, 'gable'), (300, 430, 1576, 1.4, 8, 'gable'), (190, 300, 1600, 1, 7, 'gable'),
+    (90, 190, 1628, 1, 7, 'flat'),
+    # row W3 on the river walk (north side only; the river side stays open)
+    (520, 656, 1748, 1, 7, 'gable'), (400, 520, 1752, 1, 7, 'flat'), (260, 340, 1756, 1, 6, 'gable'), (-60, 60, 1745, 1, 6, 'gable'),
+]
+for (x0, x1, yb, st, dep, rf) in WEST_BLOCK:
+    bld('west_block', x0, x1, yb, None, st, dep, rf)
+# yard walls (x, y polylines, follow the ground, 1.8 m): W2's back yards along street 1, and the square row's back patios
+YARD_WALLS = [
+    [(656, 1385), (520, 1388), (380, 1392), (240, 1398), (110, 1405)],            # south side of street 1
+    [(540, 1385), (540, 1450)], [(300, 1392), (300, 1470)], [(190, 1400), (190, 1500)],   # between W2 yards
+    [(560, 1170), (300, 1168), (60, 1170)],                                        # square south row's back patios
+    [(-300, 1800), (-200, 1802)], [(-700, 1798), (-600, 1800)], [(-1100, 1800), (-1020, 1802)],   # west river walk: retaining walls by the pinches
+    [(340, 1760), (400, 1760)], [(60, 1745), (260, 1758)],                         # garden walls between W3 houses
+]
+# trees: a big one on the plazuela, fruit trees in the yards, river trees
+# landmarks you can see from the square down each loop's mouth (ChatGPT review: find where each loop peels off):
+# loop A, a big tree just inside the west lane, over the roofs; loop B, one at the end of the east street's view
+DETAIL_TREES = [(-90, 640, 3.0), (2390, 745, 3.2), (-150, 1350, 2.8), (470, 1440, 1.6), (360, 1450, 1.5), (240, 1480, 1.6), (130, 1500, 1.4), (590, 1660, 1.6),
+                (180, 1700, 1.8), (360, 1690, 1.5), (-40, 1660, 1.7), (150, 1830, 2.0), (450, 1835, 1.8), (-250, 1835, 2.1)]
+# ---- draft 2: RIVERBANKS GET DIFFERENT RHYTHMS (ChatGPT review 2026-12-17)
+# West: houses back onto the river walk from the bank side and pinch it in three places (walk squeezes to ~2 m
+# between walls), with short retaining walls. East: no houses on the walk, open grass bank and a few trees so the
+# river stays in view; the walk is the place to look at the water.
+RIVER_PINCH_W = [(-160, -60, 1848, 1, 4, 'gable'), (-560, -430, 1846, 1, 4, 'flat'), (-980, -880, 1850, 1, 4, 'gable')]
+for (x0, x1, yb, st, dep, rf) in RIVER_PINCH_W:
+    bld('river_w', x0, x1, yb, None, st, dep, rf, 'pinch')
+# no trees or coffee rows on the painted square's east street as it carries on into loop B (screen rect)
+NO_PLANT = [(1990, 740, 2360, 930)]
+RIVER_E_TREES = [(1560, 1830, 2.4), (1900, 1840, 2.0), (2450, 1835, 2.6), (2950, 1830, 2.2)]
 # loop B (proposed): farmhouses in the coffee, beneficio (coffee mill) by the drying patio, plank house, lower street
 for (x0, x1, yb, st, dep, rf, tag) in [(2230, 2390, 745, 1, 8, 'gable', ''), (2900, 3060, 545, 1, 8, 'gable', ''),
                                        (3120, 3260, 820, 1, 7, 'gable', ''), (2720, 2920, 960, 1, 10, 'gable', 'beneficio'),
@@ -186,6 +231,8 @@ OPEN_LOTS = [
     dict(id='OL4', area='river_e', poly=[(2000, 1540), (2400, 1540), (2400, 1720), (2000, 1720)], note='riverside lot east: proposed home for W07 / EP-14 (brief left it unallocated)'),
     dict(id='OL5', area='main_street', poly=[(660, 1600), (940, 1600), (940, 1700), (660, 1700)], note='green lot (exists, painted)'),
     dict(id='OL6', area='climbing_lane', poly=None, note='end of upper side lane'),
+    dict(id='OL7', area='west_block', poly=[(-240, 1300), (-90, 1300), (-90, 1420), (-240, 1420)], note='plazuela where loop A, the back lane and side street 1 meet: big tree, public tap; room for one story place on its corner'),
+    dict(id='OL8', area='west_block', poly=[(60, 1650), (300, 1650), (300, 1735), (60, 1735)], note='walled huerto (fruit trees) between street 2 and the river walk'),
 ]
 
 # ------------------------------------------------------------------ edges: ways out of the village (arrows only)
@@ -230,4 +277,10 @@ FINDINGS = [
     (3, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
     (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt moved the grotto into the slot between the climbing lane and the church's west side"),
     (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
+    # draft 2: join zones still empty (detail these next, the way the west block was done)
+    (6, (1700, 1250), None, 'JOIN: east block between the square SE corner, main street east row and loop B lower street (mirror of the west block)'),
+    (7, (2050, 1560), None, 'JOIN: between loop B lower street and the open east river walk: yards and orchards, or open meadow down to the water'),
+    (8, (250, -330), None, 'JOIN: slope behind the square NW row, between loop A gardens and the climbing lane: only the garden link crosses it'),
+    (9, (1750, -300), None, 'JOIN: slope behind the square NE row, east of the terrace climb, up to the coffee: unplanned'),
+    (10, (300, 2300), None, 'JOIN: across the river west of the arrival: fields only; houses facing the village across the water?'),
 ]

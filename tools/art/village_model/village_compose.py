@@ -221,7 +221,7 @@ if '--clean' in sys.argv:   # plain map: paintings laid in, area names and ways 
         if kind == 'beyond' or t in ('church', 'grotto', 'old liquidambar', 'plank house', 'beneficio', 'portal cafe'):
             tag(d, gp(x, y - (70 if kind == 'beyond' else 0)), t, (255, 200, 150) if kind == 'beyond' else (255, 255, 255), f=F(int(18 * k)))
     im.convert('RGB').save(D / 'village-map-clean.png'); print('clean'); sys.exit()
-lg = legend(1500, 'Whole village: rough massing model v2 (fade, not stop)', 'Game camera. Heights vs the square (0 m). Grid = screens (cXrY). Rough boxes, not art.')
+lg = legend(1500, 'Whole village massing model, draft 2 (joins)', 'Game camera. Heights vs the square (0 m). Grid = screens (cXrY). Rough boxes, not art.')
 for painted, name in ((False, 'village-game-labelled.png'), (True, 'village-game-painted.png')):
     im = game(painted)
     k = im.width / lg.width; l2 = lg.resize((im.width, int(lg.height * k)), Image.LANCZOS) if k < 1 else lg
