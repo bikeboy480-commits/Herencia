@@ -23,7 +23,8 @@
       "name": "vgb.str.shop_cmp_initiation",
       "items": [
         "pdp.int.greet",
-        "pdp.int.thanks"
+        "pdp.int.thanks",
+        "vgb.int.shop_bread_compliment"
       ]
     },
     {
@@ -43,7 +44,8 @@
       "items": [
         "pdp.int.refuse",
         "vgb.int.shop_private",
-        "vgb.lex.shop_privado"
+        "vgb.lex.shop_privado",
+        "vgb.int.shop_bakery_leave"
       ]
     },
     {
@@ -118,7 +120,9 @@
         "vgb.lex.shop_elegir",
         "vgb.lex.shop_llevar",
         "vgb.lex.shop_tornillo",
-        "vgb.lex.shop_buscar"
+        "vgb.lex.shop_buscar",
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03"
       ]
     },
     {
@@ -565,6 +569,34 @@
       "type": "intent",
       "stage": "vgb.stg.shop_p0",
       "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bread_available",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bread_compliment",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_bakery_leave",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.cafe_01_i03",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
       "status": "authored"
     }
   ]

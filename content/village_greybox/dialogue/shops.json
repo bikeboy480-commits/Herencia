@@ -27,6 +27,18 @@
           "prompt": "vgb.str.shop_cajera_consulta_prompt",
           "accept": [
             {
+              "intent": "vgb.int.shop_bread_available",
+              "next": "oferta"
+            },
+            {
+              "intent": "vgb.int.cafe_01_i03",
+              "next": "oferta"
+            },
+            {
+              "intent": "vgb.int.shop_bread_compliment",
+              "next": "comentario"
+            },
+            {
               "intent": "vgb.int.shop_pay_where",
               "next": "pago"
             },
@@ -61,6 +73,10 @@
             {
               "intent": "vgb.int.shop_need_help",
               "next": "ayuda"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
             }
           ],
           "on_unclear": "aclara",
@@ -84,10 +100,6 @@
           "type": "choice",
           "options": [
             {
-              "text": "vgb.str.shop_option_greet",
-              "next": "saludo"
-            },
-            {
               "text": "vgb.str.shop_option_pay_where",
               "next": "pago"
             },
@@ -106,6 +118,18 @@
             {
               "text": "vgb.str.shop_option_repeat",
               "next": "aclara"
+            },
+            {
+              "text": "vgb.str.shop_option_bread_available",
+              "next": "oferta"
+            },
+            {
+              "text": "vgb.str.shop_option_bread_compliment",
+              "next": "comentario"
+            },
+            {
+              "text": "vgb.str.shop_option_greet",
+              "next": "saludo"
             },
             {
               "text": "vgb.str.shop_option_refuse",
@@ -162,6 +186,10 @@
             },
             {
               "intent": "pdp.int.refuse",
+              "next": "adios"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
               "next": "adios"
             }
           ],
@@ -266,6 +294,20 @@
           "speaker": "vgb.chr.shop_cajera",
           "text": "vgb.str.shop_cajera_ayuda",
           "next": "consulta"
+        },
+        {
+          "id": "oferta",
+          "type": "line",
+          "speaker": "vgb.chr.shop_cajera",
+          "text": "vgb.str.shop_cajera_oferta",
+          "next": "consulta"
+        },
+        {
+          "id": "comentario",
+          "type": "line",
+          "speaker": "vgb.chr.shop_cajera",
+          "text": "vgb.str.shop_cajera_comentario",
+          "next": "consulta"
         }
       ]
     },
@@ -293,6 +335,18 @@
           "speaker": "vgb.chr.shop_panadero",
           "prompt": "vgb.str.shop_panadero_consulta_prompt",
           "accept": [
+            {
+              "intent": "vgb.int.shop_bread_available",
+              "next": "oferta"
+            },
+            {
+              "intent": "vgb.int.cafe_01_i03",
+              "next": "oferta"
+            },
+            {
+              "intent": "vgb.int.shop_bread_compliment",
+              "next": "comentario"
+            },
             {
               "intent": "vgb.int.shop_bread_fresh",
               "next": "fresco"
@@ -324,6 +378,10 @@
             {
               "intent": "vgb.int.shop_need_help",
               "next": "ayuda"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
             }
           ],
           "on_unclear": "aclara",
@@ -347,10 +405,6 @@
           "type": "choice",
           "options": [
             {
-              "text": "vgb.str.shop_option_greet",
-              "next": "saludo"
-            },
-            {
               "text": "vgb.str.shop_option_bread_fresh",
               "next": "fresco"
             },
@@ -369,6 +423,18 @@
             {
               "text": "vgb.str.shop_option_repeat",
               "next": "aclara"
+            },
+            {
+              "text": "vgb.str.shop_option_bread_available",
+              "next": "oferta"
+            },
+            {
+              "text": "vgb.str.shop_option_bread_compliment",
+              "next": "comentario"
+            },
+            {
+              "text": "vgb.str.shop_option_greet",
+              "next": "saludo"
             },
             {
               "text": "vgb.str.shop_option_refuse",
@@ -427,6 +493,20 @@
           "type": "line",
           "speaker": "vgb.chr.shop_panadero",
           "text": "vgb.str.shop_panadero_ayuda",
+          "next": "consulta"
+        },
+        {
+          "id": "oferta",
+          "type": "line",
+          "speaker": "vgb.chr.shop_panadero",
+          "text": "vgb.str.shop_panadero_oferta",
+          "next": "consulta"
+        },
+        {
+          "id": "comentario",
+          "type": "line",
+          "speaker": "vgb.chr.shop_panadero",
+          "text": "vgb.str.shop_panadero_comentario",
           "next": "consulta"
         }
       ]
