@@ -8,6 +8,8 @@
 ## - Conversation framing (docs/framing.md): begin_conversation() moves the camera so every
 ##   speaker's full frame is on screen and clears the dialogue panel, then holds it until
 ##   end_conversation(). It stays inside the map when it can and passes the edge only when it must.
+## - Zoom (rooms): a zoom above 1 makes each world pixel bigger. Framing works in world
+##   pixels, so the view and the dialogue panel line are divided by the zoom.
 ## Built-in Camera2D smoothing and limits stay off; this script owns both.
 class_name PixelCamera2D
 extends Camera2D
@@ -64,10 +66,10 @@ func begin_conversation(speakers: Array) -> Dictionary:
 		anchors.append((n as Node2D).global_position)
 		# Map objects with a sprite (D-054) carry their frame rectangle relative to the anchor.
 		rects.append((n as Node2D).get_meta("frame_rect") if (n as Node2D).has_meta("frame_rect") else null)
-	var view := Vector2i(get_viewport_rect().size)
+	var view := world_view()
 	var preferred: Vector2i = desired_center() if target else Vector2i(global_position.round())
-	last_framing = compute_conversation_center(anchors, preferred, bounds, view, panel_top,
-			panel_clearance, speaker_frame, speaker_anchor, rects)
+	last_framing = compute_conversation_center(anchors, preferred, bounds, view,
+			floori(panel_top / zoom.y), ceili(panel_clearance / zoom.y), speaker_frame, speaker_anchor, rects)
 	_held = true
 	_exact = Vector2(last_framing["center"])
 	_initialized = true
@@ -101,8 +103,13 @@ func _process(delta: float) -> void:
 
 
 func desired_center() -> Vector2i:
-	var view := Vector2i(get_viewport_rect().size)
-	return compute_center(target.global_position, follow_offset, bounds, view)
+	return compute_center(target.global_position, follow_offset, bounds, world_view())
+
+
+## The view's size in world pixels (the viewport divided by the zoom, rounded down).
+func world_view() -> Vector2i:
+	var v := get_viewport_rect().size / zoom
+	return Vector2i(floori(v.x), floori(v.y))
 
 
 ## Pure framing rule, shared by runtime and tests.

@@ -191,3 +191,12 @@ func test_conversation_uses_per_speaker_rects() -> String:
 	if tall["fits"]:
 		return "a frame taller than the space above the panel cannot fit"
 	return ""
+
+
+func test_zoomed_framing_uses_world_view() -> String:
+	# A room drawn 4/3 closer sees 480x270 world px: a 336x256 room is centred across, not along.
+	var room := Rect2i(0, 0, 336, 300)
+	var view := Vector2i(Vector2(VIEW) / (4.0 / 3.0))
+	var r := _eq(view, Vector2i(480, 270), "world view")
+	if r: return r
+	return _eq(Cam.compute_center(Vector2(10, 10), OFF, room, view), Vector2i(168, 135), "zoomed room")
