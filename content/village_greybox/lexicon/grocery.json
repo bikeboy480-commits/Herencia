@@ -1,0 +1,138 @@
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "intents": [
+    {
+      "id": "vgb.int.grocery_01_i01",
+      "meaning": "vgb.str.grocery_01_i01",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f1_1",
+          "text": "Un refresco, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_2",
+          "text": "Quiero un refresco, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_3",
+          "text": "¿Me da un refresco, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_4",
+          "text": "¿Tiene un refresco?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.grocery_01_i02",
+      "meaning": "vgb.str.grocery_01_i02",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f2_1",
+          "text": "Un helado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_2",
+          "text": "Quiero un helado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_3",
+          "text": "¿Me da un helado, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_4",
+          "text": "¿Tiene un helado?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.grocery_01_i03",
+      "meaning": "vgb.str.grocery_01_i03",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f3_1",
+          "text": "Chiles secos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_2",
+          "text": "Quiero chiles secos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_3",
+          "text": "¿Me da chiles secos, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_4",
+          "text": "¿Tiene chiles secos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    }
+  ]
+}

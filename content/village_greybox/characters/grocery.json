@@ -1,0 +1,11 @@
+{
+  "kind": "characters",
+  "schema_version": "0.1",
+  "characters": [
+    {
+      "id": "vgb.chr.shop_tendero",
+      "name": "vgb.str.grocery_01_name",
+      "sprite": "vgb.spr.hombre_3"
+    }
+  ]
+}
