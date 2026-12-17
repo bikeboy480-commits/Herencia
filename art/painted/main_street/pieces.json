@@ -696,7 +696,15 @@
     "to": "vgb.screen.tlapaleria_01",
     "exit": "to_tlapaleria",
     "spawn": "from_street"
-   }
+   },
+   "open": [
+    [
+     36,
+     73,
+     86,
+     132
+    ]
+   ]
   },
   {
    "id": "t06_laundry",
