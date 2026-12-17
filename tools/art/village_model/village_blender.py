@@ -477,6 +477,11 @@ for (x, y) in [(800, 380), (1180, 380), (2350, 520), (-1300, 860), (-1200, 960),
                (-1100, 560), (-1300, 520), (1150, 2560), (1200, 2700), (1280, 2620), (1700, 2690), (300, 1640), (-200, 1620), (2500, 1650), (3000, 1620)]:
     tree(x, y, 2.6 if (x, y) == (2350, 520) else 1.8)
 # draft 2 detail: yard walls and trees (village_data.YARD_WALLS, DETAIL_TREES)
+AWN = [(214, 80, 70), (230, 170, 60), (70, 140, 170), (120, 170, 80), (200, 110, 160)]
+for i, (sx_, sy_) in enumerate(getattr(V, 'MARKET_STALLS', [])):
+    h = h_ground(sx_, sy_); Xp, Yp = plan(sx_, sy_, h)
+    G.box((150, 110, 80), Xp - 1.0, Xp + 1.0, Yp, Yp + 1.4, h, h + 1.0)
+    G.box(AWN[i % len(AWN)], Xp - 1.2, Xp + 1.2, Yp - 0.3, Yp + 1.6, h + 2.0, h + 2.2)
 all_lane = cKDTree(np.concatenate([_lane_pts, np.array([q[:2] for q in climb_samples])]))
 FIELD_COL = dict(milpa=(176, 168, 72), coffee=(40, 100, 60))
 for fr in getattr(V, 'FIELD_ROWS', []):

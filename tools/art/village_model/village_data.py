@@ -59,6 +59,8 @@ zone('a_lower', [(-1500, 1090), (-1120, 1060), (-1000, 1070), (-900, 1110), (-60
 zone('a_backs', [(-170, 122), (32, 122), (32, 1062), (-170, 1062)], 0.0, (160, 136, 112), 'planned')
 # north of the square's NW corner the ground climbs to meet the hill (was a 0 m strip running up the hill: a canyon)
 zone('a_nw_slope', [(-170, -476), (32, -476), (32, 122), (-170, 122)], ('lin', lin(122, 0.0, -476, 6.5)), (104, 134, 78), 'planned')
+# draft 2 (Matt 21:44Z): small market on a levelled terrace behind the square's NW row, at the climbing lane's foot (+2.5)
+zone('mercado', [(40, -330), (440, -335), (450, -90), (40, -80)], 2.5, (176, 164, 146), 'proposed')
 zone('a_south', [(-1500, 1240), (-500, 1230), (-200, 1215), (-200, 1310), (656, 1310), (656, 1500), (-1500, 1500)], ('lin', MAIN_SLOPE), (98, 122, 74), 'planned')
 zone('a_south_street', [(-200, 1215), (-170, 1062), (760, 1062), (760, 1310), (-200, 1310)], ('lin', MAIN_SLOPE), (124, 136, 92), 'planned')
 zone('a_court', [(-350, 560), (-170, 560), (-170, 1062), (-350, 1062)], 0.0, (160, 154, 146), 'planned')
@@ -103,6 +105,12 @@ LANES = [
     dict(name='lane_foot_walk', w=3.0, mat='stone', fixed=True, pts=[(690, -195, 2.5), (560, -225, 2.5), (455, -270, 2.5)]),
     # walk from the atrio up the church's west side to the grotto
     dict(name='grotto_walk', w=2.2, mat='stone', fixed=True, pts=[(715, -190, 2.5), (707, -340, 2.5), (692, -490, 2.5)]),
+    # small market (Matt 21:44Z): walk in from the lane foot, steps out west onto loop A's NW slope
+    dict(name='mercado_walk', w=3.0, mat='stone', fixed=True, pts=[(455, -270, 2.5), (250, -200, 2.5), (45, -205, 2.5)]),
+    dict(name='mercado_steps', w=1.8, mat='stone', stairs={0}, pts=[(45, -205, 2.5), (-60, -235, None), (-120, -300, None)]),
+    # riverside west (Matt: too empty): two callejones run from side street 1 down to the river walk, houses along them
+    dict(name='rw_callejon_1', w=2.6, carry_m=0, mat='lane', houses=True, pts=[(-470, 1350, None), (-490, 1500, None), (-520, 1640, None), (-500, 1765, None)]),
+    dict(name='rw_callejon_2', w=2.4, carry_m=0, mat='lane', houses=True, pts=[(-950, 1350, None), (-990, 1520, None), (-1060, 1650, None), (-1040, 1765, None)]),
     # loop A (hillside thread v3)
     dict(name='a_main', w=2.8, mat='dirt', stone={0, 1, 2, 10, 11, 12, 13, 14, 15}, stairs={1, 9},
          pts=[(40, 700, 0), (-230, 702, 0), (-470, 688, 4.5), (-560, 670, 4.5), (-700, 700, 4.5), (-950, 790, 4.5), (-1090, 950, 3), (-980, 1110, 1.5), (-720, 1170, 1.5), (-480, 1200, 1.5), (-260, 1240, None), (-120, 1290, None)]),
@@ -239,17 +247,30 @@ RIVER_E_TREES = [(1560, 1830, 2.4), (1900, 1840, 2.0), (2450, 1835, 2.6), (2950,
 # coffee (hedge rows). rect = screen px. Everything skips lanes, houses and open lots.
 FIELD_ROWS = [
     dict(pin=6, kind='orchard', rect=(2000, 1470, 2900, 1700), step=(70, 52)),   # walled orchards above the open east walk
-    dict(pin=7, kind='milpa', rect=(40, -430, 440, -70), step=(12, 30)),         # NW: terraced plots behind the square
     dict(pin=8, kind='coffee', rect=(1640, -440, 1990, -40), step=(7, 36)),      # NE: coffee comes down to the square's back
+    dict(pin=0, kind='orchard', rect=(-1280, 1470, -560, 1570), step=(60, 46)),   # riverside west huertos
     dict(pin=9, kind='milpa', rect=(-1000, 2150, 640, 2700), step=(12, 26)),     # across the river, west of the arrival
 ]
 YARD_WALLS_D2 = [
-    [(40, -130), (440, -140)], [(40, -240), (440, -250)], [(40, -340), (440, -350)],     # NW plot terraces
+    [(40, -70), (450, -78)],                                                             # market terrace retaining wall
     [(2000, 1475), (2900, 1475)], [(2300, 1475), (2300, 1700)], [(2600, 1475), (2600, 1700)],   # orchard walls
 ]
 # south bank, across from the village: two houses backing onto the river, fronts to the fields
 for (x0, x1, yb) in [(300, 430, 2165), (-260, -140, 2160)]:
     bld('river_w', x0, x1, yb, None, 1, 6, 'gable', 'south bank')
+# small market: a covered hall along the back, stalls along the edges, open aisle down the middle (tianguis rule)
+bld('mercado', 120, 380, -300, 2.5, 1, 4, 'flat', 'small market')
+MARKET_STALLS = [(70, -250), (70, -180), (415, -250), (415, -180), (110, -110), (180, -110), (300, -112), (370, -114)]   # (x, base y)
+# riverside west, filled out: houses facing the river walk, a public wash house (lavadero) on the bank, huertos
+for (x0, x1, yb, st, dep, rf, tag) in [(-460, -340, 1742, 1, 6, 'gable', ''), (-330, -250, 1748, 1, 6, 'flat', ''),
+                                       (-1010, -890, 1744, 1, 6, 'gable', ''), (-1250, -1130, 1750, 1, 6, 'flat', ''),
+                                       (-820, -720, 1842, 1, 3, 'flat', 'lavadero'),
+                                       # along the two callejones, both sides, staggered (plainer: fade)
+                                       (-470, -370, 1455, 1, 6, 'gable', ''), (-610, -525, 1470, 1, 6, 'flat', ''),
+                                       (-460, -360, 1590, 1.4, 6, 'gable', ''), (-1110, -1015, 1460, 1, 6, 'gable', ''),
+                                       (-955, -860, 1475, 1, 6, 'flat', ''), (-1170, -1085, 1600, 1, 5, 'gable', ''),
+                                       (-1020, -930, 1630, 1, 6, 'gable', ''), (-300, -200, 1600, 1, 6, 'flat', '')]:
+    bld('river_w', x0, x1, yb, None, st, dep, rf, tag)
 # loop B (proposed): farmhouses in the coffee, beneficio (coffee mill) by the drying patio, plank house, lower street
 for (x0, x1, yb, st, dep, rf, tag) in [(2230, 2390, 745, 1, 8, 'gable', ''), (2900, 3060, 545, 1, 8, 'gable', ''),
                                        (3120, 3260, 820, 1, 7, 'gable', ''), (2720, 2920, 960, 1, 10, 'gable', 'beneficio'),
@@ -315,7 +336,7 @@ FINDINGS = [
     (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
     # draft 2: join zones still empty (detail these next, the way the west block was done)
     (6, (2050, 1560), None, 'Draft 2 proposal: walled orchards between loop B lower street and the open east river walk'),
-    (7, (250, -330), None, 'Draft 2 proposal: terraced maize plots on the slope behind the square NW row (garden link crosses them)'),
+    (7, (250, -360), 2.5, 'Draft 2 (Matt): small market on a levelled terrace behind the square NW row, at the climbing lane foot'),
     (8, (1750, -300), None, 'Draft 2 proposal: coffee rows come down the slope behind the square NE row, east of the terrace climb'),
     (9, (300, 2300), None, 'Draft 2 proposal: maize fields across the river west of the arrival, two houses on the south bank'),
 ]
