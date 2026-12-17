@@ -426,7 +426,25 @@
     "sandbox",
     "interior"
    ],
-   "overhead": "assets/painted/cafe/overhead.png"
+   "overhead": "assets/painted/cafe/overhead.png",
+   "lights": [
+    {
+     "at": [
+      36,
+      70
+     ],
+     "radius": 110,
+     "strength": 0.8
+    },
+    {
+     "at": [
+      192,
+      70
+     ],
+     "radius": 110,
+     "strength": 0.8
+    }
+   ]
   }
  ]
 }
