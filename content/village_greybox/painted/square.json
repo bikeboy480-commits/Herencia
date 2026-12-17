@@ -725,7 +725,7 @@
       "w": 160,
       "h": 6
      },
-     "to": "vgb.screen.church_01",
+     "to": "vgb.screen.church_terrace_01",
      "spawn": "from_square"
     }
    ],

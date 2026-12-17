@@ -1,0 +1,345 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.church_terrace_01",
+   "section": "vgb.section.church_terrace",
+   "origin": [0, 0],
+   "size": [688, 736],
+   "image": "assets/painted/church_terrace/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/church_terrace/lookout_tree.png",
+     "base_y": 181
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_stone_parapet.png",
+     "base_y": 184
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_bougainvillea_east.png",
+     "base_y": 185
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_bougainvillea_west.png",
+     "base_y": 185
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_bench.png",
+     "base_y": 186
+    },
+    {
+     "image": "assets/painted/church_terrace/parish_church_locked.png",
+     "base_y": 520
+    },
+    {
+     "image": "assets/painted/church_terrace/atrio_west_bench.png",
+     "base_y": 620
+    },
+    {
+     "image": "assets/painted/church_terrace/tamales_atole_cart.png",
+     "base_y": 634
+    },
+    {
+     "image": "assets/painted/church_terrace/red_parked_motorcycle.png",
+     "base_y": 636
+    },
+    {
+     "image": "assets/painted/church_terrace/atrial_cross_votive_shrine.png",
+     "base_y": 637
+    },
+    {
+     "image": "assets/painted/church_terrace/atrio_flowering_hedge.png",
+     "base_y": 647
+    },
+    {
+     "image": "assets/painted/church_terrace/atrio_blue_ceramic_fern.png",
+     "base_y": 663
+    },
+    {
+     "image": "assets/painted/church_terrace/flower_candle_vendor_stall.png",
+     "base_y": 666
+    },
+    {
+     "image": "assets/painted/church_terrace/atrio_front_bench.png",
+     "base_y": 674
+    },
+    {
+     "image": "assets/painted/church_terrace/entrance_pier_east.png",
+     "base_y": 704
+    },
+    {
+     "image": "assets/painted/church_terrace/entrance_pier_west.png",
+     "base_y": 704
+    },
+    {
+     "image": "assets/painted/church_terrace/front_atrio_wall_east.png",
+     "base_y": 704
+    },
+    {
+     "image": "assets/painted/church_terrace/front_atrio_wall_west.png",
+     "base_y": 704
+    }
+   ],
+   "ground": [
+    [
+     [20, 160],
+     [100, 160],
+     [100, 520],
+     [20, 520]
+    ],
+    [
+     [448, 184],
+     [456, 184],
+     [456, 188],
+     [448, 188]
+    ],
+    [
+     [504, 184],
+     [532, 184],
+     [532, 188],
+     [504, 188]
+    ],
+    [
+     [596, 184],
+     [620, 184],
+     [620, 188],
+     [596, 188]
+    ],
+    [
+     [672, 184],
+     [688, 184],
+     [688, 188],
+     [672, 188]
+    ],
+    [
+     [448, 188],
+     [688, 188],
+     [688, 200],
+     [448, 200]
+    ],
+    [
+     [452, 200],
+     [688, 200],
+     [688, 204],
+     [452, 204]
+    ],
+    [
+     [596, 204],
+     [688, 204],
+     [688, 520],
+     [596, 520]
+    ],
+    [
+     [20, 520],
+     [688, 520],
+     [688, 524],
+     [20, 524]
+    ],
+    [
+     [24, 524],
+     [688, 524],
+     [688, 536],
+     [24, 536]
+    ],
+    [
+     [36, 536],
+     [688, 536],
+     [688, 576],
+     [36, 576]
+    ],
+    [
+     [36, 576],
+     [96, 576],
+     [96, 584],
+     [36, 584]
+    ],
+    [
+     [184, 576],
+     [688, 576],
+     [688, 600],
+     [184, 600]
+    ],
+    [
+     [36, 584],
+     [100, 584],
+     [100, 608],
+     [36, 608]
+    ],
+    [
+     [184, 600],
+     [412, 600],
+     [412, 612],
+     [184, 612]
+    ],
+    [
+     [540, 600],
+     [688, 600],
+     [688, 608],
+     [540, 608]
+    ],
+    [
+     [36, 608],
+     [112, 608],
+     [112, 612],
+     [36, 612]
+    ],
+    [
+     [540, 608],
+     [588, 608],
+     [588, 636],
+     [540, 636]
+    ],
+    [
+     [680, 608],
+     [688, 608],
+     [688, 640],
+     [680, 640]
+    ],
+    [
+     [88, 612],
+     [120, 612],
+     [120, 616],
+     [88, 616]
+    ],
+    [
+     [184, 612],
+     [188, 612],
+     [188, 624],
+     [184, 624]
+    ],
+    [
+     [272, 612],
+     [412, 612],
+     [412, 616],
+     [272, 616]
+    ],
+    [
+     [24, 616],
+     [28, 616],
+     [28, 668],
+     [24, 668]
+    ],
+    [
+     [88, 616],
+     [128, 616],
+     [128, 624],
+     [88, 624]
+    ],
+    [
+     [276, 616],
+     [412, 616],
+     [412, 636],
+     [276, 636]
+    ],
+    [
+     [160, 624],
+     [188, 624],
+     [188, 628],
+     [160, 628]
+    ],
+    [
+     [160, 628],
+     [184, 628],
+     [184, 640],
+     [160, 640]
+    ],
+    [
+     [276, 636],
+     [588, 636],
+     [588, 640],
+     [276, 640]
+    ],
+    [
+     [160, 640],
+     [536, 640],
+     [536, 648],
+     [160, 648]
+    ],
+    [
+     [576, 640],
+     [688, 640],
+     [688, 664],
+     [576, 664]
+    ],
+    [
+     [160, 648],
+     [532, 648],
+     [532, 652],
+     [160, 652]
+    ],
+    [
+     [160, 652],
+     [444, 652],
+     [444, 668],
+     [160, 668]
+    ],
+    [
+     [536, 664],
+     [688, 664],
+     [688, 672],
+     [536, 672]
+    ],
+    [
+     [24, 668],
+     [204, 668],
+     [204, 676],
+     [24, 676]
+    ],
+    [
+     [232, 668],
+     [416, 668],
+     [416, 736],
+     [232, 736]
+    ],
+    [
+     [540, 672],
+     [688, 672],
+     [688, 676],
+     [540, 676]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_square",
+     "at": [324, 712],
+     "facing": "up"
+    },
+    {
+     "id": "from_church",
+     "at": [327, 532],
+     "facing": "down"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "rect": {
+      "x": 236,
+      "y": 728,
+      "w": 178,
+      "h": 8
+     },
+     "to": "vgb.screen.square_02",
+     "spawn": "from_church"
+    },
+    {
+     "id": "to_church",
+     "rect": {
+      "x": 300,
+      "y": 520,
+      "w": 54,
+      "h": 6
+     },
+     "to": "vgb.screen.church_01",
+     "spawn": "from_square"
+    }
+   ],
+   "tags": [
+    "sandbox"
+   ]
+  }
+ ]
+}

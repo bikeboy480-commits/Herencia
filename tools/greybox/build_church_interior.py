@@ -152,7 +152,7 @@ def main() -> None:
         "first_look": first_look,
         "spawns": [{"id": "from_square", "at": [338, 700], "facing": "up"}],
         "exits": [{"id": "to_square", "rect": {"x": 300, "y": 726, "w": 76, "h": 10},
-                   "to": "vgb.screen.square_02", "spawn": "from_church"}],
+                   "to": "vgb.screen.church_terrace_01", "spawn": "from_church"}],
         "buildings": [{
             # the back (north) wall face: a nave about 9 m high, read as 3 storeys of 80 px
             "id": "north_wall", "wall": {"x": 30, "y": 0, "w": 630, "h": 240}, "storeys": 3,
