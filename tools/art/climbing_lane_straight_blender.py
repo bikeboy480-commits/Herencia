@@ -1,0 +1,188 @@
+"""Climbing lane, lane + wall only (Blender). python tools/art/climbing_lane_straight_blender.py [--samples=N] OUTDIR
+
+One STRAIGHT stepped lane (it only looks bent from the game angle): flights of steps with short flat
+landings, heading up the hill and to the right in plan. Stream channel along the right edge (small
+cascades at every step), stone retaining wall on the right holding the lane up, hillside below it. No houses.
+Same camera and scale as climbing_lane_blender.py: orthographic, depth half, 52 px/m at 2x.
+"""
+import math
+import sys
+from pathlib import Path
+
+
+import bpy
+import bmesh
+import numpy as np
+from mathutils import Vector
+
+OUT = Path(sys.argv[-1]); OUT.mkdir(parents=True, exist_ok=True)
+W_PX, H_PX, PPM = 2048, 2176, 52
+W_M, H_M = W_PX / PPM, H_PX / PPM
+TH = math.atan(0.5); K = 1 / math.cos(TH)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scn = bpy.context.scene
+root = bpy.data.objects.new("GAME_SCALE", None); scn.collection.objects.link(root); root.scale = (1, K, K)
+
+C = dict(step=(196, 184, 166), riser=(132, 120, 106), land=(180, 170, 152), curb=(214, 206, 188),
+         wall=(150, 142, 130), wallcap=(190, 182, 168), water=(70, 140, 205), hill=(112, 140, 78),
+         ground=(176, 150, 112))
+MATS = {}
+
+
+def mat(name):
+    if name not in MATS:
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*[(c / 255) ** 2.2 for c in C[name]], 1)
+        b.inputs["Roughness"].default_value = 1.0
+        MATS[name] = m
+    return MATS[name]
+
+
+N_ = [0]
+
+
+def obox(name, c, heading, lat, along, z0, z1, col):
+    """Box centred at plan point c, rotated so its 'along' axis follows heading (deg from north toward east)."""
+    N_[0] += 1
+    e = 0.002 * (1 + N_[0] % 4)      # tiny inset: Cycles renders coincident faces black
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    o = bpy.context.active_object; o.name = name
+    o.scale = (lat - 2 * e, along - 2 * e, z1 - z0)
+    o.location = (c[0], c[1], (z0 + z1) / 2)
+    o.rotation_euler = (0, 0, -math.radians(heading))
+    o.data.materials.append(mat(col)); o.parent = root
+    return o
+
+
+# ------------------------------------------------------------------ the lane
+HEAD = 30.0                       # straight, up the hill and to the right
+LANE_W = 3.6
+T, R = 0.45, 0.17                 # tread, riser
+FLIGHTS, STEPS, LAND = 9, 8, 1.6
+CH_W, WALL_W, PAR_H, DROP = 0.0, 1.1, 0.45, 3.5   # parapet above the lane, wall drop to the hillside
+a = math.radians(HEAD)
+D = np.array([math.sin(a), math.cos(a)])         # up the lane
+RT = np.array([math.cos(a), -math.sin(a)])       # to the right
+START = np.array([8.0, 4.0])
+
+off_ch = LANE_W / 2 + CH_W / 2
+off_wall = LANE_W / 2 + CH_W + WALL_W / 2
+off_curb = -(LANE_W / 2 + 0.15)
+s = 0.0                            # distance along the lane
+z = 0.0
+profile = []                       # (s, z) for the ground
+
+
+def piece(tag, s0, s1, top):
+    c = START + D * (s0 + s1) / 2
+    ln = s1 - s0
+    obox(tag, c, HEAD, LANE_W, ln, -2, top, "land" if tag.startswith("land") else "step")
+    obox(tag + "_wall", c + RT * off_wall, HEAD, WALL_W, ln, -8, top + PAR_H, "wall")
+    # stream runs in a channel along the top of the wall, between two cap stones
+    for side in (-1, 1):
+        obox(tag + "_cap", c + RT * (off_wall + side * 0.4), HEAD, 0.3, ln, top + PAR_H, top + PAR_H + 0.12, "wallcap")
+    obox(tag + "_water", c + RT * off_wall, HEAD, 0.5, ln, top + PAR_H, top + PAR_H + 0.05, "water")
+    obox(tag + "_curb", c + RT * off_curb, HEAD, 0.3, ln, -2, top + 0.25, "curb")
+
+
+piece("land_0", -4.0, 0.0, 0.0)                                  # foot of the lane
+profile.append((-4.0, 0.0))
+for f in range(FLIGHTS):
+    for k in range(STEPS):
+        top = z + (k + 1) * R
+        piece(f"step_{f}_{k}", s + k * T, s + (k + 1) * T, top)
+        # riser face strip (darker nosing) so every step reads
+        c = START + D * (s + k * T + 0.03)
+        obox(f"nose_{f}_{k}", c, HEAD, LANE_W, 0.08, top - R, top + 0.005, "riser")
+    s += STEPS * T; z += STEPS * R
+    profile.append((s, z))
+    ln = LAND if f < FLIGHTS - 1 else 12.0                       # top: runs on out of the picture
+    piece(f"land_{f + 1}", s, s + ln, z)
+    s += ln
+    profile.append((s, z))
+TOP_S, TOP_Z = s, z
+
+# ------------------------------------------------------------------ ground (plain), left low, right up behind the wall
+def lane_z(sv):
+    sv = float(np.clip(sv, -4.0, TOP_S))
+    if sv <= 0: return 0.0
+    ss = 0.0; zz = 0.0
+    for f in range(FLIGHTS):
+        fl = STEPS * T
+        if sv <= ss + fl:
+            return zz + math.ceil((sv - ss) / T - 1e-6) * R
+        ss += fl; zz += STEPS * R
+        ln = LAND if f < FLIGHTS - 1 else 12.0
+        if sv <= ss + ln: return zz
+        ss += ln
+    return zz
+
+
+PS = np.array([p[0] for p in profile]); PZ = np.array([p[1] for p in profile])
+
+
+def smooth_z(sv):
+    """Ground follows the lane's average slope (no stair steps in the terrain)."""
+    if sv > TOP_S:
+        return TOP_Z + 0.25 * (sv - TOP_S)
+    return float(np.interp(sv, PS, PZ))
+
+
+me = bpy.data.meshes.new("ground"); bm = bmesh.new()
+NX, NY = 90, 110
+X0, X1, Y0, Y1 = -1.0, W_M + 1, -20.0, 80.0
+verts = []
+for j in range(NY + 1):
+    row = []
+    for i in range(NX + 1):
+        p = np.array([X0 + (X1 - X0) * i / NX, Y0 + (Y1 - Y0) * j / NY])
+        q = p - START
+        sv, lat = float(q @ D), float(q @ RT)
+        lz = smooth_z(sv)
+        if lat > off_wall:                 # right: hillside falling away below the wall
+            hz = lz - DROP - 0.12 * (lat - off_wall)
+        elif lat < -(LANE_W / 2 + 0.3):    # left: ground just below lane level (houses later)
+            hz = lz - 0.25
+        else:                              # under the lane: keep the ground out of the steps
+            hz = lz - 2.0
+        row.append(bm.verts.new((p[0], p[1], hz)))
+    verts.append(row)
+for j in range(NY):
+    for i in range(NX):
+        bm.faces.new((verts[j][i], verts[j][i + 1], verts[j + 1][i + 1], verts[j + 1][i]))
+bm.to_mesh(me)
+g = bpy.data.objects.new("ground", me); scn.collection.objects.link(g); g.parent = root
+g.data.materials.append(mat("ground")); g.data.materials.append(mat("hill"))
+for poly in g.data.polygons:
+    poly.use_smooth = True
+for poly in g.data.polygons:      # right side green, left side bare earth
+    cx = sum(g.data.vertices[v].co.x for v in poly.vertices) / 4
+    cy = sum(g.data.vertices[v].co.y for v in poly.vertices) / 4
+    poly.material_index = 1 if float((np.array([cx, cy]) - START) @ RT) > off_wall else 0
+
+# ------------------------------------------------------------------ camera, sun, render (same as climbing_lane_blender.py)
+cd = bpy.data.cameras.new("game_camera"); cd.type = "ORTHO"; cd.sensor_fit = "HORIZONTAL"
+cd.ortho_scale = W_M; cd.clip_end = 1000
+cam = bpy.data.objects.new("game_camera", cd); scn.collection.objects.link(cam); scn.camera = cam
+cam.rotation_euler = (math.pi / 2 - TH, 0, 0)
+tx, tz = W_M / 2, (H_M / 2) / math.cos(TH)
+cam.location = (tx, -math.cos(TH) * 200, tz + math.sin(TH) * 200)
+sd = bpy.data.lights.new("sun", "SUN"); sd.energy = 4.5; sd.angle = math.radians(2)
+sun = bpy.data.objects.new("sun", sd); scn.collection.objects.link(sun)
+sun.rotation_euler = Vector((-0.5, 0.55, 0.75)).to_track_quat("Z", "Y").to_euler()
+w = bpy.data.worlds.new("sky"); w.use_nodes = True
+w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.68, 0.85, 1)
+w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.7
+scn.world = w
+scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"
+scn.cycles.samples = int(next((x.split("=")[1] for x in sys.argv if x.startswith("--samples=")), 24))
+scn.cycles.use_denoising = True
+scn.view_settings.view_transform = "Standard"
+scn.render.resolution_x, scn.render.resolution_y = W_PX, H_PX
+scn.render.filepath = str(OUT / "lane-straight-2x.png")
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "climbing-lane-straight.blend"))
+bpy.ops.render.render(write_still=True)
+end = START + D * TOP_S
+print("done; top at", end, "z", TOP_Z, "screen up", 0.5 * end[1] + TOP_Z)
