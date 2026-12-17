@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import village_data as V  # noqa: E402
 
 D = Path(sys.argv[1]); J = json.load(open(D / 'village-labels.json'))
-RAW = sys.argv[2] if len(sys.argv) > 2 else None
+RAW = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else None
 RAW_ORG = (-1200, -760)
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'
 
@@ -208,6 +208,19 @@ def top():
     return im
 
 
+if '--clean' in sys.argv:   # plain map: paintings laid in, area names and ways out only
+    im = Image.open(D / 'village-game.png').convert('RGBA')
+    if RAW:
+        raw = Image.open(RAW).convert('RGBA'); raw = raw.resize((int(raw.width * S), int(raw.height * S)), Image.LANCZOS)
+        im.alpha_composite(raw, (int((RAW_ORG[0] - SX0) * S), int((RAW_ORG[1] - SY0) * S)))
+    d = ImageDraw.Draw(im); k = S / 0.5
+    for a in J['areas']:
+        rc = a['rect']; la = a.get('label_at') or ((rc[0] + rc[2]) / 2, rc[3] - 60)
+        tag(d, gp(*la), a['name'], STATUS[a['status']], f=F(int(26 * k)), outline=STATUS[a['status']])
+    for (t, x, y, h, kind) in J['labels']:
+        if kind == 'beyond' or t in ('church', 'grotto', 'old liquidambar', 'plank house', 'beneficio', 'portal cafe'):
+            tag(d, gp(x, y - (70 if kind == 'beyond' else 0)), t, (255, 200, 150) if kind == 'beyond' else (255, 255, 255), f=F(int(18 * k)))
+    im.convert('RGB').save(D / 'village-map-clean.png'); print('clean'); sys.exit()
 lg = legend(1500, 'Whole village: rough massing model v2 (fade, not stop)', 'Game camera. Heights vs the square (0 m). Grid = screens (cXrY). Rough boxes, not art.')
 for painted, name in ((False, 'village-game-labelled.png'), (True, 'village-game-painted.png')):
     im = game(painted)
