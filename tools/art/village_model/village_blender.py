@@ -159,7 +159,7 @@ LM = np.full(GX.shape, '', dtype=object)
 LD = np.full(GX.shape, np.nan)
 
 
-def carve(samples, w, labels):
+def carve(samples, w, labels, carry=0.0):
     """samples: plan (X, Y, h); w: width or per-sample widths; labels: per-sample material."""
     S = np.asarray(samples, float); W = np.broadcast_to(np.asarray(w, float), (len(S),))
     d, idx = cKDTree(S[:, :2]).query(np.c_[GX.ravel(), GY.ravel()], distance_upper_bound=W.max() / 2 + 0.01)
@@ -167,7 +167,7 @@ def carve(samples, w, labels):
     ok = ok[d[ok] <= W[idx[ok]] / 2 + 0.01]
     H.ravel()[ok] = S[idx[ok], 2]
     LM.ravel()[ok] = np.asarray(labels, dtype=object)[idx[ok]]
-    LD.ravel()[ok] = DIST.ravel()[ok]
+    LD.ravel()[ok] = np.maximum(0, DIST.ravel()[ok] - carry)
 
 
 for L in V.LANES:
@@ -190,9 +190,9 @@ for L in V.LANES:
         wid = L['w']
     else:   # lanes narrow as they leave the centre
         f = V.FADE
-        wid = [L['w'] * float(np.clip(1 - dist_at(q[0], q[1]) / f['narrow_m'], f['min_w'], 1)) for q in S]
+        wid = [L['w'] * float(np.clip(1 - max(0, dist_at(q[0], q[1]) - L.get('carry_m', 0)) / f['narrow_m'], f['min_w'], 1)) for q in S]
     L['widths'] = wid
-    carve(S, wid, lab)
+    carve(S, wid, lab, L.get('carry_m', 0.0))
 # climbing lane + side lanes
 carve(climb_samples, C['w'], ['stair'] * len(climb_samples))
 for (p, h) in climb_sides:
@@ -382,6 +382,22 @@ G.box((90, 84, 96), 29.5, 33.5, yf, yf + 4, ch_h - 1, ch_h + 16)
 G.box((232, 222, 200), 30.0, 33.0, yf + 0.5, yf + 3.5, ch_h + 16, ch_h + 19)
 G.box((80, 52, 40), 36.2, 38.3, yf - 0.06, yf + 0.02, ch_h, ch_h + 4)
 LABELS.append(('church', 980, -186 - 26 * 21, ch_h + 21, 'tag'))
+# grotto: rocky recess in the hillside between the climbing lane and the church tower
+gz = V.GROTTO; gh = gz['h']; gx0, gx1 = gz['x0'] / 26, gz['x1'] / 26; gy = plan(0, gz['yfront'], gh)[1]
+ROCK = (128, 116, 100); ROCK2 = (112, 104, 92)
+G.box(ROCK, gx0, gx1, gy + 4.0, gy + 8.0, gh - 1, gh + 5.0)                       # back of the recess
+G.box(ROCK2, gx0 - 0.5, gx0 + 1.4, gy + 0.8, gy + 5.0, gh - 1, gh + 4.2)            # west cheek
+G.box(ROCK2, gx1 - 1.4, gx1 + 0.3, gy + 0.8, gy + 5.0, gh - 1, gh + 3.6)            # east cheek
+G.box(ROCK, gx0 + 0.6, gx1 - 0.6, gy + 1.2, gy + 4.4, gh + 3.4, gh + 4.6)           # overhang
+gm = (gx0 + gx1) / 2
+G.box((226, 226, 236), gm - 0.3, gm + 0.3, gy + 3.4, gy + 3.9, gh + 0.9, gh + 2.5)   # statue in the niche
+G.box((150, 140, 124), gm - 0.7, gm + 0.7, gy + 3.2, gy + 4.0, gh, gh + 0.9)        # niche ledge
+for k in range(-3, 4):
+    G.box((250, 214, 90), gm + k * 0.22 - 0.05, gm + k * 0.22 + 0.05, gy + 2.9, gy + 3.0, gh, gh + 0.3)   # candles
+for bx in (gx0 + 0.6, gx1 - 2.4):
+    G.box((120, 84, 56), bx, bx + 1.8, gy - 1.6, gy - 1.1, gh, gh + 0.45)              # benches outside
+G.sphere((70, 130, 70), (gx0 + 0.6, gy + 1.0, gh + 4.4), 1.0, 0.8, 6); G.sphere((70, 130, 70), (gx1 - 0.6, gy + 1.0, gh + 3.9), 0.9, 0.8, 6)
+LABELS.append(('grotto', (gz['x0'] + gz['x1']) / 2, gz['yfront'] - 26 * 6, gh + 6, 'tag'))
 # kiosk garden on the square
 for (gx0, gy0, gx1, gy1) in [(533, 560, 940, 760), (1060, 560, 1333, 760)]:
     a = plan(gx0, gy1, 0); c2 = plan(gx1, gy0, 0); G.box((80, 120, 64), a[0], c2[0], a[1], c2[1], 0, 0.5)

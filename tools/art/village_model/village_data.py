@@ -109,20 +109,21 @@ LANES = [
     dict(name='terrace_climb', w=2.4, mat='stone', fixed=True, stairs={0, 2},
          pts=[(1316, -196, 2.0), (1556, -376, 3.5), (1216, -476, 5.0), (1476, -620, 7.5)]),
     # loop B (proposed): square east street, up into the coffee, hairpin, down to main street
-    dict(name='b_main', w=2.8, mat='dirt', stone={0, 1, 9, 10}, stairs={6},
+    dict(name='b_main', w=3.6, carry_m=10, mat='dirt', stone={0, 1, 9, 10}, stairs={6},
          pts=[(2000, 835, 0), (2320, 835, 0), (2560, 760, None), (2820, 650, None), (3080, 580, None), (3220, 680, None),
               (3150, 900, None), (2850, 1010, None), (2500, 1120, None), (2150, 1200, None), (1700, 1215, None), (1344, 1100, None)]),
     dict(name='b_lookout', w=1.6, mat='dirt', pts=[(2820, 650, None), (2760, 420, None), (2700, 200, None)]),
     # riverside walks (proposed): continue main street's bottom cross street along the river
     # link from the climbing lane's lower side lane down to the loop A back gardens (Matt chose it 2026-12-17)
     dict(name='garden_link', w=1.8, mat='lane', pts=[(23, -819, 6.6), (-60, -640, 6.9), (-170, -430, 7.2), (-240, -200, 7.5), (-190, 20, 7.5)]),
-    # main street side streets carry on and peter out (no repaint: the painted mouths stay as they are)
-    dict(name='side_1340_w', w=3.6, mat='lane', houses=True, pts=[(656, 1345, None), (420, 1350, None), (100, 1340, None), (-300, 1350, None), (-800, 1345, None), (-1350, 1360, None)]),
-    dict(name='side_1340_e', w=3.6, mat='lane', houses=True, pts=[(1344, 1345, None), (1650, 1340, None), (2100, 1350, None), (2600, 1335, None), (3150, 1350, None), (3450, 1340, None)]),
-    dict(name='side_1575_w', w=3.0, mat='lane', houses=True, pts=[(656, 1578, None), (450, 1590, None), (200, 1640, None), (-50, 1720, None), (-200, 1770, None)]),
-    dict(name='side_1575_e', w=3.0, mat='lane', houses=True, pts=[(1344, 1578, None), (1560, 1590, None), (1800, 1650, None), (2000, 1730, None), (2150, 1772, None)]),
-    dict(name='river_walk_w', w=2.4, mat='dirt', houses=True, north_only=True, pts=[(656, 1770, None), (300, 1780, None), (-200, 1760, None), (-700, 1770, None), (-1300, 1760, None)]),
-    dict(name='river_walk_e', w=2.4, mat='dirt', houses=True, north_only=True, pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
+    # main street side streets carry on and peter out. carry_m: the painted street (width, kerbs, cobbles)
+    # continues unchanged this far past the painted edge before it starts to decay (Matt: no abrupt cut-off) (no repaint: the painted mouths stay as they are)
+    dict(name='side_1340_w', w=5.0, carry_m=14, mat='lane', houses=True, pts=[(656, 1345, None), (420, 1350, None), (100, 1340, None), (-300, 1350, None), (-800, 1345, None), (-1350, 1360, None)]),
+    dict(name='side_1340_e', w=5.0, carry_m=14, mat='lane', houses=True, pts=[(1344, 1345, None), (1650, 1340, None), (2100, 1350, None), (2600, 1335, None), (3150, 1350, None), (3450, 1340, None)]),
+    dict(name='side_1575_w', w=4.0, carry_m=14, mat='lane', houses=True, pts=[(656, 1578, None), (450, 1590, None), (200, 1640, None), (-50, 1720, None), (-200, 1770, None)]),
+    dict(name='side_1575_e', w=4.0, carry_m=14, mat='lane', houses=True, pts=[(1344, 1578, None), (1560, 1590, None), (1800, 1650, None), (2000, 1730, None), (2150, 1772, None)]),
+    dict(name='river_walk_w', w=4.0, carry_m=10, mat='dirt', houses=True, north_only=True, pts=[(656, 1770, None), (300, 1780, None), (-200, 1760, None), (-700, 1770, None), (-1300, 1760, None)]),
+    dict(name='river_walk_e', w=4.0, carry_m=10, mat='dirt', houses=True, north_only=True, pts=[(1344, 1770, None), (1800, 1780, None), (2400, 1760, None), (3300, 1770, None)]),
     # arrival road out
     dict(name='road_out', w=4.0, mat='dirt', fixed=True, pts=[(1000, 2840, PLAIN), (1000, 3150, PLAIN)]),
 ]
@@ -197,6 +198,10 @@ BEYOND = [
 CLIMB = dict(head=15.0, w=3.6, tread=0.45, riser=0.17, flights=9, steps=8, land=1.6, side_after=(2, 5), side_len=24.0,
              foot=(526, -446), foot_h=2.5)
 
+# ------------------------------------------------------------------ grotto (Matt 2026-12-17 20:17Z): between the climbing lane and the church,
+# where the terrace's west stairs are now. Screen px of the recess opening, ground at atrio/grotto level.
+GROTTO = dict(x0=600, x1=755, yfront=-215, h=2.5)
+
 # ------------------------------------------------------------------ place reservations (ChatGPT massing brief, 2026-12-17; IDs only)
 # (ids, screen x, screen y, status) status: required / likely / maybe
 RESERVE = [
@@ -206,7 +211,7 @@ RESERVE = [
     ('EP-07', 710, 1250, 'maybe'), ('EP-12 EP-18', 1275, 1505, 'likely'),
     ('W02', 1000, 800, 'required'), ('W02a EP-15', 620, 230, 'required'), ('EP-11', 450, 330, 'likely'), ('EP-05', 1680, 470, 'required'),
     ('test_store', 1296, 232, 'likely'), ('VM-02', 1000, -90, 'required'), ('EP-02', 980, -260, 'required'), ('EP-20', 820, -520, 'required'),
-    ('VM-03', 600, -300, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
+    ('VM-03 grotto', 680, -190, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
     ('W04a EP-01', -770, 1060, 'required'), ('W04b', -770, 1150, 'required'), ('EP-13', -495, 1070, 'maybe'),
     ('W05 EP-16', 2950, 600, 'likely'), ('c1r1 gardens', -700, 150, 'likely'), ('c5r1 lookout', 2710, 180, 'likely'),
     ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2200, 1630, 'maybe'),
@@ -218,6 +223,6 @@ FINDINGS = [
     (1, (500, 1940), RIVER_W, 'River stops at the main street screen edges; it must run the full width'),
     (2, (2000, 835), 0.0, 'Square: the east way out is the street at y770-900, not through the portal (loop B starts here)'),
     (3, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
-    (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt changed it to the grotto + climbing lane mouth"),
+    (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt moved the grotto here, between the lane and the church (old west stairs)"),
     (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
 ]
