@@ -1,0 +1,201 @@
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "vgb.dlg.shop_barista",
+      "start": "n01",
+      "participants": [
+        "vgb.chr.test_barista"
+      ],
+      "nodes": [
+        {
+          "id": "n01",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_01",
+          "next": "n03"
+        },
+        {
+          "id": "n02",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_02",
+          "next": "n03"
+        },
+        {
+          "id": "n03",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.cafe_01_03",
+              "next": "r01"
+            },
+            {
+              "text": "vgb.str.cafe_01_04",
+              "next": "r02"
+            },
+            {
+              "text": "vgb.str.cafe_01_05",
+              "next": "r03"
+            },
+            {
+              "text": "vgb.str.cafe_01_06",
+              "next": "n02"
+            },
+            {
+              "text": "vgb.str.cafe_01_07",
+              "next": "n10"
+            },
+            {
+              "text": "vgb.str.cafe_01_08",
+              "next": "n04"
+            }
+          ]
+        },
+        {
+          "id": "n04",
+          "type": "input",
+          "speaker": "vgb.chr.test_barista",
+          "prompt": "vgb.str.cafe_01_09",
+          "accept": [
+            {
+              "intent": "vgb.int.cafe_01_i01",
+              "next": "r01"
+            },
+            {
+              "intent": "vgb.int.cafe_01_i02",
+              "next": "r02"
+            },
+            {
+              "intent": "vgb.int.cafe_01_i03",
+              "next": "r03"
+            },
+            {
+              "intent": "pdp.int.greet",
+              "next": "n02"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "n02"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "n10"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "n10"
+            }
+          ],
+          "on_unclear": "n05",
+          "on_unmatched": "n05",
+          "menu": "n03",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.cafe_01_10"
+            }
+          ]
+        },
+        {
+          "id": "n05",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_11",
+          "next": "n06"
+        },
+        {
+          "id": "n06",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.cafe_01_12",
+              "next": "n04"
+            },
+            {
+              "text": "vgb.str.cafe_01_13",
+              "next": "n03"
+            },
+            {
+              "text": "vgb.str.cafe_01_14",
+              "next": "n10"
+            }
+          ]
+        },
+        {
+          "id": "r01",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_15",
+          "next": "n07"
+        },
+        {
+          "id": "r02",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_16",
+          "next": "n07"
+        },
+        {
+          "id": "r03",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_17",
+          "next": "n07"
+        },
+        {
+          "id": "n07",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_18",
+          "next": "n08"
+        },
+        {
+          "id": "n08",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.cafe_01_19",
+              "next": "n09"
+            },
+            {
+              "text": "vgb.str.cafe_01_20",
+              "next": "n11"
+            },
+            {
+              "text": "vgb.str.cafe_01_21",
+              "next": "n10"
+            }
+          ]
+        },
+        {
+          "id": "n09",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_22",
+          "next": "fin"
+        },
+        {
+          "id": "n11",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_23",
+          "next": "fin"
+        },
+        {
+          "id": "n10",
+          "type": "line",
+          "speaker": "vgb.chr.test_barista",
+          "text": "vgb.str.cafe_01_24",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}
