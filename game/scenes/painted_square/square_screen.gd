@@ -19,6 +19,8 @@
 ## closer than the street (room view, indoor_zoom) and their walls sink into soft shade, so the
 ## room does not sit as a small box on an empty screen. Open doors show
 ## their open doorway; a closed door's sign hangs on its own board and can be read.
+## Stairs (docs/painted/stairs.md): on a screen's stair flights the player slows, bobs with each
+## stride and the steps sound on stone.
 ## First look (D-065, docs/painted/first-look.md): arriving on a screen with a `first_look` for the
 ## first time plays its establishing shot over the scene; the player waits until it blends away.
 extends Node2D
@@ -127,8 +129,11 @@ var props: Array[Sprite2D] = []
 var talk: PaintedTalk
 ## The establishing shot on show, or null.
 var first_look: FirstLook
-## Plays first-look audio cues where the scene has an AudioDirector (none in the test build yet).
+## Footsteps on stairs and first-look audio cues.
 var audio: AudioDirector
+## The section's stair flights, and the player's walk speed off them.
+var stairs := PaintedStairs.new()
+var base_speed := 120.0
 
 
 func _ready() -> void:
@@ -142,6 +147,9 @@ func _ready() -> void:
 		section_id = str(trip["section"])
 	screens = registry.section_screens(section_id)
 	_read_screens()
+	stairs.build(screens, size, func(sc: Dictionary, path: String) -> Image:
+		var tex := registry.pack_texture(sc["_pack"], path)
+		return tex.get_image() if tex != null else null)
 	_arrive_at(trip)
 	_tint = CanvasModulate.new()
 	add_child(_tint)
@@ -170,6 +178,7 @@ func _ready() -> void:
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
 	player.setup(player.sprite_def, movement)
+	base_speed = player.walk_speed
 	player.facing = start_facing
 	player._apply_frame()
 	rng.randomize()
@@ -183,6 +192,8 @@ func _ready() -> void:
 	for d in crowd.get("people", []):
 		_add_walker(d)
 	_night()
+	audio = AudioDirector.new()
+	add_child(audio)
 	camera = PixelCamera2D.new()
 	camera.target = player
 	camera.bounds = Rect2i(Vector2i.ZERO, size)
@@ -907,6 +918,8 @@ func _next(w: Dictionary) -> void:
 ## Moves `who` and keeps the feet on open ground: inside the outline, out of pots and posts, and
 ## (for the player) out of other people. Pushing against an edge slides along it.
 func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
+	if who == player:
+		stairs.before_step(who, base_speed, input, delta)
 	who.step(input, delta)
 	var p := keep_out(who.position)
 	if who == player:
@@ -915,6 +928,10 @@ func _walk(who: PlayerController, input: Vector2, delta: float) -> void:
 				p = _round_person(p, (w["who"] as Node2D).position)
 		p = keep_out(p)
 	who.position = p
+	if who == player:
+		var surface := stairs.after_step(who, input)
+		if surface != "" and audio != null:
+			audio.play_footstep(surface)
 
 
 func on_ground(p: Vector2) -> bool:

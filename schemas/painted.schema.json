@@ -130,6 +130,89 @@
             },
             "description": "Areas feet may not enter: pots, posts, stalls."
           },
+          "stairs": {
+            "type": "array",
+            "description": "Stair flights (docs/painted/stairs.md): on a flight the walker slows, bobs with each stride and steps sound. Each flight is an area polygon or a mask image the size of the screen (opaque pixels are the flight), or both (their union).",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "area"
+                  ]
+                },
+                {
+                  "required": [
+                    "mask"
+                  ]
+                }
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "area": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "description": "Polygon [x, y] in screen pixels, corners inclusive like the walk outline."
+                },
+                "mask": {
+                  "type": "string",
+                  "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+                  "description": "Screen-sized mask; pixels with alpha above 0 are the flight. Not palette checked."
+                },
+                "rises": {
+                  "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                  ],
+                  "default": "up",
+                  "description": "Screen direction you walk to climb."
+                },
+                "climb_speed": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 1.0,
+                  "default": 0.5,
+                  "description": "Share of walk speed when heading straight up the flight."
+                },
+                "descend_speed": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 1.0,
+                  "default": 0.65,
+                  "description": "Share of walk speed when heading straight down it."
+                },
+                "bob_px": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4,
+                  "default": 2,
+                  "description": "How high the walker lifts between footfalls."
+                },
+                "surface": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$",
+                  "default": "stone",
+                  "description": "Footstep sound, a key of the footsteps table in game/config/audio.json."
+                }
+              }
+            }
+          },
           "lights": {
             "type": "array",
             "items": {

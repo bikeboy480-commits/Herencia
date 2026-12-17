@@ -62,6 +62,8 @@
   "footsteps": {
     "grass": "sfx.step.dirt",
     "path": "sfx.step.stone",
+    "stone": "sfx.step.stone",
+    "dirt": "sfx.step.dirt",
     "default": "sfx.step.dirt"
   },
   "typing": {
