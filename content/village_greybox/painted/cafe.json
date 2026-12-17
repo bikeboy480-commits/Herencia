@@ -17,68 +17,120 @@
    "image": "assets/painted/cafe/ground.png",
    "cutouts": [
     {
+     "image": "assets/painted/cafe/plant_0.png",
+     "base_y": 11
+    },
+    {
+     "image": "assets/painted/cafe/plant_1.png",
+     "base_y": 52
+    },
+    {
+     "image": "assets/painted/cafe/plant_2.png",
+     "base_y": 52
+    },
+    {
+     "image": "assets/painted/cafe/plant_3.png",
+     "base_y": 53
+    },
+    {
+     "image": "assets/painted/cafe/table_0.png",
+     "base_y": 69
+    },
+    {
+     "image": "assets/painted/cafe/table_1.png",
+     "base_y": 74
+    },
+    {
      "image": "assets/painted/cafe/fountain.png",
      "base_y": 83
     },
     {
+     "image": "assets/painted/cafe/table_2.png",
+     "base_y": 92
+    },
+    {
+     "image": "assets/painted/cafe/table_3.png",
+     "base_y": 95
+    },
+    {
+     "image": "assets/painted/cafe/plant_4.png",
+     "base_y": 97
+    },
+    {
      "image": "assets/painted/cafe/table_4.png",
-     "base_y": 96
+     "base_y": 97
     },
     {
-     "image": "assets/painted/cafe/table_8.png",
-     "base_y": 96
-    },
-    {
-     "image": "assets/painted/cafe/booth_0.png",
-     "base_y": 140
+     "image": "assets/painted/cafe/plant_5.png",
+     "base_y": 109
     },
     {
      "image": "assets/painted/cafe/table_5.png",
-     "base_y": 143
+     "base_y": 149
+    },
+    {
+     "image": "assets/painted/cafe/booth_0.png",
+     "base_y": 161
     },
     {
      "image": "assets/painted/cafe/front_bar.png",
      "base_y": 162
     },
     {
-     "image": "assets/painted/cafe/booth_1.png",
-     "base_y": 165
-    },
-    {
-     "image": "assets/painted/cafe/booth_2.png",
-     "base_y": 190
+     "image": "assets/painted/cafe/plant_6.png",
+     "base_y": 164
     },
     {
      "image": "assets/painted/cafe/table_6.png",
-     "base_y": 192
-    },
-    {
-     "image": "assets/painted/cafe/table_0.png",
-     "base_y": 206
-    },
-    {
-     "image": "assets/painted/cafe/table_2.png",
-     "base_y": 206
-    },
-    {
-     "image": "assets/painted/cafe/booth_3.png",
-     "base_y": 215
-    },
-    {
-     "image": "assets/painted/cafe/booth_4.png",
-     "base_y": 240
+     "base_y": 187
     },
     {
      "image": "assets/painted/cafe/table_7.png",
-     "base_y": 240
+     "base_y": 204
     },
     {
-     "image": "assets/painted/cafe/table_1.png",
-     "base_y": 244
+     "image": "assets/painted/cafe/booth_1.png",
+     "base_y": 207
     },
     {
-     "image": "assets/painted/cafe/table_3.png",
-     "base_y": 244
+     "image": "assets/painted/cafe/table_8.png",
+     "base_y": 210
+    },
+    {
+     "image": "assets/painted/cafe/table_9.png",
+     "base_y": 213
+    },
+    {
+     "image": "assets/painted/cafe/table_10.png",
+     "base_y": 217
+    },
+    {
+     "image": "assets/painted/cafe/table_11.png",
+     "base_y": 224
+    },
+    {
+     "image": "assets/painted/cafe/table_12.png",
+     "base_y": 242
+    },
+    {
+     "image": "assets/painted/cafe/table_13.png",
+     "base_y": 251
+    },
+    {
+     "image": "assets/painted/cafe/table_14.png",
+     "base_y": 251
+    },
+    {
+     "image": "assets/painted/cafe/booth_2.png",
+     "base_y": 254
+    },
+    {
+     "image": "assets/painted/cafe/plant_7.png",
+     "base_y": 256
+    },
+    {
+     "image": "assets/painted/cafe/table_15.png",
+     "base_y": 256
     }
    ],
    "ground": [
@@ -147,16 +199,10 @@
      "h": 8
     },
     {
-     "x": 14,
-     "y": 164,
-     "w": 20,
-     "h": 14
-    },
-    {
      "x": 268,
-     "y": 116,
+     "y": 115,
      "w": 68,
-     "h": 124
+     "h": 140
     },
     {
      "x": 253,
@@ -165,88 +211,130 @@
      "h": 13
     },
     {
-     "x": 208,
-     "y": 40,
-     "w": 22,
-     "h": 18
-    },
-    {
-     "x": 318,
-     "y": 40,
-     "w": 22,
-     "h": 18
-    },
-    {
-     "x": 322,
-     "y": 98,
-     "w": 14,
-     "h": 10
-    },
-    {
-     "x": 18,
-     "y": 246,
-     "w": 46,
-     "h": 10
-    },
-    {
      "x": 198,
      "y": 40,
      "w": 8,
      "h": 64
     },
     {
-     "x": 27,
-     "y": 197,
-     "w": 47,
-     "h": 8
+     "x": 225,
+     "y": 63,
+     "w": 8,
+     "h": 6
     },
     {
-     "x": 27,
-     "y": 235,
-     "w": 47,
-     "h": 8
+     "x": 292,
+     "y": 68,
+     "w": 32,
+     "h": 6
     },
     {
-     "x": 90,
-     "y": 197,
-     "w": 47,
-     "h": 8
+     "x": 209,
+     "y": 86,
+     "w": 32,
+     "h": 6
     },
     {
-     "x": 90,
-     "y": 235,
-     "w": 47,
-     "h": 8
+     "x": 323,
+     "y": 89,
+     "w": 10,
+     "h": 6
     },
     {
-     "x": 205,
-     "y": 87,
-     "w": 46,
-     "h": 8
+     "x": 289,
+     "y": 91,
+     "w": 31,
+     "h": 6
     },
     {
-     "x": 205,
-     "y": 134,
-     "w": 46,
-     "h": 8
+     "x": 202,
+     "y": 143,
+     "w": 48,
+     "h": 6
     },
     {
-     "x": 205,
-     "y": 183,
-     "w": 46,
-     "h": 8
+     "x": 229,
+     "y": 181,
+     "w": 11,
+     "h": 6
     },
     {
-     "x": 205,
-     "y": 231,
-     "w": 46,
-     "h": 8
+     "x": 207,
+     "y": 198,
+     "w": 10,
+     "h": 6
     },
     {
-     "x": 288,
-     "y": 87,
-     "w": 43,
-     "h": 8
+     "x": 249,
+     "y": 204,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "x": 92,
+     "y": 207,
+     "w": 51,
+     "h": 6
+    },
+    {
+     "x": 24,
+     "y": 211,
+     "w": 50,
+     "h": 6
+    },
+    {
+     "x": 222,
+     "y": 218,
+     "w": 24,
+     "h": 6
+    },
+    {
+     "x": 19,
+     "y": 236,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "x": 202,
+     "y": 245,
+     "w": 34,
+     "h": 6
+    },
+    {
+     "x": 240,
+     "y": 245,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "x": 36,
+     "y": 250,
+     "w": 93,
+     "h": 6
+    },
+    {
+     "x": 296,
+     "y": 47,
+     "w": 39,
+     "h": 6
+    },
+    {
+     "x": 323,
+     "y": 91,
+     "w": 12,
+     "h": 6
+    },
+    {
+     "x": 203,
+     "y": 103,
+     "w": 11,
+     "h": 6
+    },
+    {
+     "x": 17,
+     "y": 158,
+     "w": 16,
+     "h": 6
     }
    ],
    "spawns": [
