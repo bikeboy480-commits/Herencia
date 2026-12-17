@@ -452,6 +452,132 @@
       "tags": [
         "shop_practice"
       ]
+    },
+    {
+      "id": "vgb.lex.shop_garganta",
+      "lemma": "garganta",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_garganta",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "f"
+    },
+    {
+      "id": "vgb.lex.shop_estomago",
+      "lemma": "estómago",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_estomago",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "m"
+    },
+    {
+      "id": "vgb.lex.shop_fiebre",
+      "lemma": "fiebre",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_fiebre",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "f"
+    },
+    {
+      "id": "vgb.lex.shop_desde",
+      "lemma": "desde",
+      "pos": "preposition",
+      "gloss": "vgb.str.shop_lex_desde",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_ayer",
+      "lemma": "ayer",
+      "pos": "adverb",
+      "gloss": "vgb.str.shop_lex_ayer",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_hoy",
+      "lemma": "hoy",
+      "pos": "adverb",
+      "gloss": "vgb.str.shop_lex_hoy",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.shop_medicamento",
+      "lemma": "medicamento",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_medicamento",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "m"
+    },
+    {
+      "id": "vgb.lex.shop_banca",
+      "lemma": "banca",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_banca",
+      "usage": "mx_common",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "f"
+    },
+    {
+      "id": "vgb.lex.shop_bascula",
+      "lemma": "báscula",
+      "pos": "noun",
+      "gloss": "vgb.str.shop_lex_bascula",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ],
+      "gender": "f"
+    },
+    {
+      "id": "vgb.lex.shop_urgente",
+      "lemma": "urgente",
+      "pos": "adjective",
+      "gloss": "vgb.str.shop_lex_urgente",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice"
+      ]
     }
   ],
   "intents": [
@@ -1734,6 +1860,33 @@
             "vgb.lex.shop_dolor",
             "vgb.lex.shop_cabeza"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_headache_5",
+          "text": "Dolor de cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_headache_6",
+          "text": "Tengo mucho dolor de cabeza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_headache_7",
+          "text": "Me anda doliendo la cabeza",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -1805,6 +1958,78 @@
           "lexicon": [
             "vgb.lex.shop_alergia"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_allergy_6",
+          "text": "Alergia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_7",
+          "text": "Alergias",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_8",
+          "text": "Tengo alergia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_9",
+          "text": "Tengo alergia a medicamentos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_10",
+          "text": "Soy alérgico a un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_11",
+          "text": "Soy alérgica a un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_12",
+          "text": "Soy alérgico a algunos medicamentos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_allergy_13",
+          "text": "Soy alérgica a algunos medicamentos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -1880,6 +2105,132 @@
           "lexicon": [
             "vgb.lex.shop_medico"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_6",
+          "text": "Un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_7",
+          "text": "Un doctor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_8",
+          "text": "Necesito un doctor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_9",
+          "text": "Necesito un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_10",
+          "text": "Quiero ver a un doctor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_11",
+          "text": "Quiero ver a un médico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_12",
+          "text": "¿Dónde hay un doctor?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_13",
+          "text": "¿Dónde hay un médico?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_14",
+          "text": "¿Dónde puedo ver a un doctor?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_15",
+          "text": "¿Hay consulta médica?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_16",
+          "text": "¿Hay un doctor aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_17",
+          "text": "¿Hay médico?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_18",
+          "text": "¿Se puede consultar a un médico?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_see_doctor_19",
+          "text": "¿Tienen consultorio?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
         }
       ]
     },
@@ -1936,6 +2287,69 @@
           "lexicon": [
             "vgb.lex.shop_privado"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_private_5",
+          "text": "En privado, por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_6",
+          "text": "En privado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_7",
+          "text": "¿Podemos hablar en voz baja?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_8",
+          "text": "¿Podemos hablar bajito?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_9",
+          "text": "¿Podemos hablar tantito en privado?",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_10",
+          "text": "¿Puedo decirle algo en privado?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_private_11",
+          "text": "¿Podemos hablar sin que nos oigan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
         }
       ]
     },
@@ -2795,6 +3209,1255 @@
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_throat",
+      "meaning": "vgb.str.shop_intent_pharmacy_throat",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_1",
+          "text": "Me duele la garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_garganta",
+            "vgb.lex.shop_dolor"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_2",
+          "text": "Dolor de garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_3",
+          "text": "Tengo dolor de garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_4",
+          "text": "Me está doliendo la garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_5",
+          "text": "Me duele mucho la garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_6",
+          "text": "Me arde la garganta",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_7",
+          "text": "Tengo la garganta irritada",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_throat_8",
+          "text": "Traigo dolor de garganta",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_stomach",
+      "meaning": "vgb.str.shop_intent_pharmacy_stomach",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_1",
+          "text": "Me duele el estómago",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_estomago",
+            "vgb.lex.shop_dolor"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_2",
+          "text": "Dolor de estómago",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_3",
+          "text": "Tengo dolor de estómago",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_4",
+          "text": "Me está doliendo el estómago",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_5",
+          "text": "Me duele mucho el estómago",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_6",
+          "text": "Me duele la panza",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_7",
+          "text": "Me anda doliendo la panza",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_8",
+          "text": "Me duele el abdomen",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_stomach_9",
+          "text": "Tengo dolor abdominal",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_fever",
+      "meaning": "vgb.str.shop_intent_pharmacy_fever",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_1",
+          "text": "Tengo fiebre",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_fiebre"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_2",
+          "text": "Fiebre",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_3",
+          "text": "Me dio fiebre",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_4",
+          "text": "Tengo mucha fiebre",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_5",
+          "text": "Creo que tengo fiebre",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_6",
+          "text": "Traigo fiebre",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_fever_7",
+          "text": "Tengo calentura",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_unwell",
+      "meaning": "vgb.str.shop_intent_pharmacy_unwell",
+      "function": "describe_problem",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_1",
+          "text": "No me siento bien",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_2",
+          "text": "Me siento mal",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_3",
+          "text": "Me siento enfermo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_4",
+          "text": "Me siento enferma",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_5",
+          "text": "No me encuentro bien",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_6",
+          "text": "Estoy enfermo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_7",
+          "text": "Estoy enferma",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_8",
+          "text": "Me siento un poco mal",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unwell_9",
+          "text": "No sé cómo explicarlo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_today",
+      "meaning": "vgb.str.shop_intent_pharmacy_today",
+      "function": "time",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_today_1",
+          "text": "Desde hoy",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_desde",
+            "vgb.lex.shop_hoy"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_2",
+          "text": "Hoy",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_3",
+          "text": "Empezó hoy",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_4",
+          "text": "Esta mañana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_5",
+          "text": "Desde esta mañana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_6",
+          "text": "Hoy en la mañana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_7",
+          "text": "Desde hace unas horas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_8",
+          "text": "Hace unas horas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_9",
+          "text": "Desde hace rato",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_10",
+          "text": "Hace rato",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_today_11",
+          "text": "Desde hace una hora",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_yesterday",
+      "meaning": "vgb.str.shop_intent_pharmacy_yesterday",
+      "function": "time",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_1",
+          "text": "Desde ayer",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_desde",
+            "vgb.lex.shop_ayer"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_2",
+          "text": "Ayer",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_3",
+          "text": "Empezó ayer",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_4",
+          "text": "Desde anoche",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_5",
+          "text": "Anoche",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_6",
+          "text": "Ayer por la noche",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_7",
+          "text": "Desde ayer en la mañana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_yesterday_8",
+          "text": "Me empezó ayer",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_days",
+      "meaning": "vgb.str.shop_intent_pharmacy_days",
+      "function": "time",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_days_1",
+          "text": "Desde hace unos días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_2",
+          "text": "Hace unos días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_3",
+          "text": "Desde hace varios días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_4",
+          "text": "Hace varios días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_5",
+          "text": "Desde hace dos días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_6",
+          "text": "Hace dos días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_7",
+          "text": "Desde hace tres días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_8",
+          "text": "Hace tres días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_9",
+          "text": "Desde hace cuatro días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_10",
+          "text": "Hace cuatro días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_11",
+          "text": "Desde hace una semana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_12",
+          "text": "Hace una semana",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_days_13",
+          "text": "Llevo varios días",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_unsure",
+      "meaning": "vgb.str.shop_intent_pharmacy_unsure",
+      "function": "repair_mediation",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_1",
+          "text": "No sé",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_2",
+          "text": "No me acuerdo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_3",
+          "text": "No recuerdo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_4",
+          "text": "No estoy seguro",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_5",
+          "text": "No estoy segura",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_6",
+          "text": "No sé desde cuándo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_7",
+          "text": "No recuerdo cuándo empezó",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_unsure_8",
+          "text": "No sabría decirle",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_decline_detail",
+      "meaning": "vgb.str.shop_intent_pharmacy_decline_detail",
+      "function": "permission",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_1",
+          "text": "Prefiero no decirlo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_2",
+          "text": "Prefiero no hablar de eso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_3",
+          "text": "No quiero decirlo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_4",
+          "text": "No quisiera hablar de eso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_5",
+          "text": "No le quiero dar detalles",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_6",
+          "text": "Es privado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_7",
+          "text": "Es personal",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_decline_detail_8",
+          "text": "Prefiero no dar detalles",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_counter",
+      "meaning": "vgb.str.shop_intent_pharmacy_counter",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_1",
+          "text": "¿Dónde están los medicamentos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_medicamento"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_2",
+          "text": "¿Dónde pido los medicamentos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_3",
+          "text": "¿Se piden aquí los medicamentos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_4",
+          "text": "Busco un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_5",
+          "text": "Necesito un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_6",
+          "text": "¿Tiene medicamentos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_7",
+          "text": "Quiero preguntar por un medicamento",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_8",
+          "text": "¿Aquí pido la medicina?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_9",
+          "text": "¿Me puede orientar sobre un medicamento?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_counter_10",
+          "text": "¿Cómo pido un medicamento?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_wait",
+      "meaning": "vgb.str.shop_intent_pharmacy_wait",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_1",
+          "text": "¿Dónde puedo esperar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_banca"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_2",
+          "text": "¿Dónde me puedo sentar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_3",
+          "text": "¿Puedo sentarme aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_4",
+          "text": "¿Puedo esperar aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_5",
+          "text": "¿Me puedo sentar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_6",
+          "text": "¿Dónde está la banca?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_7",
+          "text": "¿Dónde está la sala de espera?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_wait_8",
+          "text": "¿Hay dónde sentarse?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_scale",
+      "meaning": "vgb.str.shop_intent_pharmacy_scale",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_1",
+          "text": "¿Dónde está la báscula?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_bascula"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_2",
+          "text": "Báscula",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_3",
+          "text": "¿Hay báscula?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_4",
+          "text": "¿Hay una báscula?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_5",
+          "text": "¿Dónde me puedo pesar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_6",
+          "text": "¿Puedo pesarme?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_scale_7",
+          "text": "¿Dónde me peso?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_pharmacy_urgent",
+      "meaning": "vgb.str.shop_intent_pharmacy_urgent",
+      "function": "request_help",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_1",
+          "text": "Necesito ayuda urgente",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_urgente"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_2",
+          "text": "Es una emergencia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_3",
+          "text": "Necesito atención urgente",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_4",
+          "text": "Necesito ayuda de emergencia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_5",
+          "text": "Es urgente",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_6",
+          "text": "Urgente",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_7",
+          "text": "Llame a emergencias",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_8",
+          "text": "¿Puede llamar a emergencias?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_9",
+          "text": "Necesito una ambulancia",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pharmacy_urgent_10",
+          "text": "No puedo respirar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
         }
       ]
     }
