@@ -240,3 +240,38 @@ func test_people_say_lines_and_go_indoors() -> String:
 	if not said:
 		return "no line above the speaker"
 	return "" if gone and back else "did not go indoors and come back (gone %s, back %s)" % [gone, back]
+
+
+func test_room_zoom_lands_on_whole_screen_pixels() -> String:
+	var script = load("res://scenes/painted_square/square_screen.gd")
+	for c in [[3, 4.0 / 3.0, 4.0 / 3.0], [2, 4.0 / 3.0, 1.5], [1, 4.0 / 3.0, 2.0], [3, 2.0, 2.0], [3, 1.0, 1.0],
+			[2, 1.1, 1.5]]:
+		var z: float = script.room_zoom(c[0], c[1])
+		if not is_equal_approx(z, c[2]):
+			return "scale %d want %s: zoom %s, expected %s" % [c[0], c[1], z, c[2]]
+		if not is_equal_approx(z * c[0], roundf(z * c[0])):
+			return "scale %d: world pixel is %s screen px" % [c[0], z * c[0]]
+	return ""
+
+
+func test_rooms_fade_into_the_backdrop() -> String:
+	PaintedTravel.go("vgb.section.cafe", "vgb.screen.cafe_01", "from_portal", 0.0)
+	var s := _spawn()
+	var edge: ColorRect = null
+	for c in s.get_children():
+		if c is ColorRect and c.material is ShaderMaterial:
+			edge = c
+	var msg := ""
+	if edge == null:
+		msg = "no soft edge round the room"
+	elif not Rect2(edge.position, edge.size).encloses(Rect2(Vector2.ZERO, Vector2(s.size))):
+		msg = "soft edge does not cover the room"
+	elif s.camera.zoom.x <= 1.0:
+		msg = "room is not drawn closer (zoom %s)" % s.camera.zoom
+	s.queue_free()
+	_reset_window()
+	return msg
+
+
+func _reset_window() -> void:
+	tree.root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
