@@ -1,0 +1,180 @@
+{
+  "size": [
+    352,
+    448
+  ],
+  "standalones": 23,
+  "floor_props": 12,
+  "palette_colors": 62,
+  "assets": [
+    {
+      "name": "patio_plants",
+      "layer": "background",
+      "speckle": 0.033,
+      "soft": 0.074,
+      "rim_dark": 0.679
+    },
+    {
+      "name": "bead_curtain",
+      "layer": "background",
+      "speckle": 0.049,
+      "soft": 0.047,
+      "rim_dark": 0.578
+    },
+    {
+      "name": "wall_baskets_and_plant",
+      "layer": "background",
+      "speckle": 0.029,
+      "soft": 0.06,
+      "rim_dark": 0.747
+    },
+    {
+      "name": "rear_stock_shelves",
+      "layer": "background",
+      "speckle": 0.032,
+      "soft": 0.032,
+      "rim_dark": 0.579
+    },
+    {
+      "name": "guadalupe_picture",
+      "layer": "background",
+      "speckle": 0.028,
+      "soft": 0.098,
+      "rim_dark": 0.601
+    },
+    {
+      "name": "calendar",
+      "layer": "background",
+      "speckle": 0.0,
+      "soft": 0.187,
+      "rim_dark": 0.607
+    },
+    {
+      "name": "hanging_chiles",
+      "layer": "overhead",
+      "speckle": 0.024,
+      "soft": 0.041,
+      "rim_dark": 0.696
+    },
+    {
+      "name": "hanging_snacks",
+      "layer": "overhead",
+      "speckle": 0.034,
+      "soft": 0.069,
+      "rim_dark": 0.642
+    },
+    {
+      "name": "bare_bulb",
+      "layer": "overhead",
+      "speckle": 0.006,
+      "soft": 0.043,
+      "rim_dark": 0.652
+    },
+    {
+      "name": "soda_fridge",
+      "layer": "prop",
+      "speckle": 0.03,
+      "soft": 0.013,
+      "rim_dark": 0.817
+    },
+    {
+      "name": "neighbor_chair",
+      "layer": "prop",
+      "speckle": 0.014,
+      "soft": 0.084,
+      "rim_dark": 0.698
+    },
+    {
+      "name": "cat_on_sack",
+      "layer": "prop",
+      "speckle": 0.023,
+      "soft": 0.078,
+      "rim_dark": 0.616
+    },
+    {
+      "name": "produce_run",
+      "layer": "prop",
+      "speckle": 0.031,
+      "soft": 0.029,
+      "rim_dark": 0.493
+    },
+    {
+      "name": "dry_goods_island_back",
+      "layer": "prop",
+      "speckle": 0.03,
+      "soft": 0.035,
+      "rim_dark": 0.535
+    },
+    {
+      "name": "dry_goods_island_front",
+      "layer": "prop",
+      "speckle": 0.037,
+      "soft": 0.053,
+      "rim_dark": 0.497
+    },
+    {
+      "name": "glass_counter",
+      "layer": "prop",
+      "speckle": 0.024,
+      "soft": 0.031,
+      "rim_dark": 0.63
+    },
+    {
+      "name": "ice_cream_chest",
+      "layer": "prop",
+      "speckle": 0.009,
+      "soft": 0.035,
+      "rim_dark": 0.544
+    },
+    {
+      "name": "soda_crates",
+      "layer": "prop",
+      "speckle": 0.02,
+      "soft": 0.008,
+      "rim_dark": 0.514
+    },
+    {
+      "name": "flower_pot",
+      "layer": "prop",
+      "speckle": 0.021,
+      "soft": 0.061,
+      "rim_dark": 0.709
+    },
+    {
+      "name": "street_gate_left",
+      "layer": "prop",
+      "speckle": 0.019,
+      "soft": 0.02,
+      "rim_dark": 0.559
+    },
+    {
+      "name": "street_gate_right",
+      "layer": "prop",
+      "speckle": 0.028,
+      "soft": 0.05,
+      "rim_dark": 0.644
+    },
+    {
+      "name": "rear_clip_string",
+      "layer": "overhead",
+      "speckle": 0.0,
+      "soft": 0.223,
+      "rim_dark": 0.784
+    },
+    {
+      "name": "front_clip_string",
+      "layer": "overhead",
+      "speckle": 0.0,
+      "soft": 0.223,
+      "rim_dark": 0.784
+    }
+  ],
+  "warnings": [
+    "The original floorplan's owner dot falls inside the approved broad counter; the owner standing position needs a layout review.",
+    "The supplied 62-color village palette is not the engine reference's 48-color master palette; registration as an allowed additional palette in the target content pack is unverified.",
+    "The separate tools/art/edge_check.py entrypoint is absent from this checkout; this report uses its shared validator measurement module."
+  ],
+  "layer_reconstruction": "pixel-exact",
+  "background_edge_check": "pass",
+  "standalone_edge_checks": "23/23 pass"
+}

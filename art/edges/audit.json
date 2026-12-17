@@ -42,11 +42,9 @@
   },
   "village_greybox:assets/painted/grocery/ground.png": {
    "miss": [
-    "shades",
-    "soft",
-    "speckle"
+    "shades"
    ],
-   "batch": "B3; v3 painting 2026-12-17, Chat redo pending"
+   "batch": "grocery v3 chat-v2 (2026-12-17): edges and speckle fixed; 6 shades per family in the packed wall stock"
   },
   "village_greybox:assets/painted/props/bin_0_70.png": {
    "miss": [
