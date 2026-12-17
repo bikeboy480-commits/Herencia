@@ -17,11 +17,11 @@ func _run() -> void:
 	current_scene = scene
 	await create_timer(0.5).timeout
 	var shots := [
-		["1_arrival", Vector2(114, 288), "up"],
-		["2_at_the_counter", Vector2(150, 236), "right"],
-		["3_under_the_strings", Vector2(80, 196), "up"],
-		["4_shopkeeper_side", Vector2(204, 200), "left"],
-		["5_patio_curtain", Vector2(68, 112), "up"],
+		["1_arrival", Vector2(176, 416), "up"],
+		["2_at_the_counter", Vector2(232, 260), "right"],
+		["3_produce_aisle", Vector2(62, 230), "left"],
+		["4_shopkeeper_side", Vector2(282, 400), "up"],
+		["5_back_by_the_fridge", Vector2(150, 175), "up"],
 	]
 	for shot in shots:
 		await _shot(scene, out, shot[0], shot[1], shot[2])
@@ -33,7 +33,7 @@ func _run() -> void:
 			best = t
 	scene.clock = best
 	await create_timer(0.3).timeout
-	await _shot(scene, out, "6_night", Vector2(120, 236), "up")
+	await _shot(scene, out, "6_night", Vector2(232, 260), "up")
 	quit()
 
 

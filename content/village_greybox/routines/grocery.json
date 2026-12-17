@@ -12,7 +12,10 @@
      "id": "tendero",
      "sprite": "vgb.spr.hombre_3",
      "speed": 0,
-     "start": [205, 200],
+     "start": [
+      334,
+      240
+     ],
      "routine": {
       "day": [
        [
@@ -30,12 +33,15 @@
      "id": "clienta",
      "sprite": "vgb.spr.mujer_2",
      "speed": 0,
-     "start": [140, 250],
+     "start": [
+      282,
+      372
+     ],
      "routine": {
       "day": [
        [
         "look",
-        "right"
+        "up"
        ],
        [
         "wait",
@@ -48,7 +54,10 @@
      "id": "vecino",
      "sprite": "vgb.spr.abuela_1",
      "speed": 0,
-     "start": [198, 300],
+     "start": [
+      110,
+      380
+     ],
      "routine": {
       "day": [
        [

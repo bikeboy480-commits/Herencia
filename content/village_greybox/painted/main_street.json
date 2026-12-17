@@ -932,6 +932,11 @@
      "facing": "down"
     },
     {
+     "id": "from_grocery",
+     "at": [497, 355],
+     "facing": "down"
+    },
+    {
      "id": "from_tlapaleria",
      "at": [59, 156],
      "facing": "down"
@@ -953,6 +958,17 @@
       "close": 21
      },
      "closed_sign": "panaderia_closed"
+    },
+    {
+     "id": "to_grocery",
+     "rect": {
+      "x": 484,
+      "y": 337,
+      "w": 26,
+      "h": 8
+     },
+     "to": "vgb.screen.grocery_01",
+     "spawn": "from_street"
     },
     {
      "id": "to_tlapaleria",

@@ -1,7 +1,8 @@
 """Grey-box plan of the main street grocery (tienda de abarrotes) interior, v2: gate 1, D-061;
 doors D-062. Zero generations.
 
-Behind the blue one-storey shop ms.c_e1 of the main street row (herencia-content PR 68 plan v3).
+Behind the blue one-storey shop ms.c_e1 of the main street row (herencia-content PR 68 plan v3); in game that is
+c1_abarrotes, whose door (art/painted/main_street/pieces.json) leads here.
 v2 (Matt 2026-12-14, "these are starting to get pretty repetitive"): not a box with a counter
 across it. A deep, narrow tiendita in the front room of a family house:
 - the back wall steps: the left part sits far back with a curtained doorway to the family's patio

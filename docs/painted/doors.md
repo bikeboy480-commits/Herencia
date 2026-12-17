@@ -121,9 +121,18 @@ by `tools/godot/capture_cafe.gd`. The portal itself is not in the building ledge
 main street row (content PR 68 plan v3), v2 240x320: a deep, narrow tiendita in the front room of
 a family house. Stepped back wall (curtained doorway to the family patio far back, stock shelves on
 the nearer face), counter running front to back with the shopkeeper behind it, goods and chiles
-hanging on strings overhead, cement floor with a red border, ice-cream chest, bench by the door. The main street is not in
-the game yet, so its way out is a `one_way` exit to the square for now. Built by
+hanging on strings overhead, cement floor with a red border, ice-cream chest, bench by the door. Its street door
+is the open doorway of `c1_abarrotes` on main street row C (screen 02, exit `to_grocery`, spawn `from_grocery`);
+the way out lands there (it was a `one_way` exit to the square before the main street existed). Built by
 `tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
+
+v3 (2026-12-17, Matt: "double this size", room for produce and dry goods): 352x448, Chat's kit
+(empty Saltillo-tile shell plus 21 pieces, `art/painted/grocery/chat-v1/`) built by
+`art/painted/grocery/integrate.py`: wall pieces and the produce run baked into the ground, hanging chiles,
+snacks and bulb on the overhead, floor pieces as cutouts. The front-to-back counter is cut in two at x 300 so
+shoppers in the aisle draw in front of its glass face and the owner behind it is hidden to the waist. The
+counter and islands sit 12 and 8 px left of Chat's spots to leave the owner a strip. Chat's pieces miss the
+D-063 edge check (painterly, soft edges); Matt approved the look, so they are kept as painted.
 
 Gate 2 (2026-12-14): the finished painting (ground and overhead, made by ChatGPT from the gate 2
 brief, engine PR 85, `docs/painted/grocery/INTEGRATION.md`) replaces the grey-box at the same

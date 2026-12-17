@@ -6,81 +6,213 @@
   {
    "id": "vgb.screen.grocery_01",
    "section": "vgb.section.grocery",
-   "origin": [0, 0],
-   "size": [240, 320],
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    352,
+    448
+   ],
    "image": "assets/painted/grocery/ground.png",
    "overhead": "assets/painted/grocery/overhead.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/grocery/front_soda_fridge.png",
+     "base_y": 155
+    },
+    {
+     "image": "assets/painted/grocery/front_neighbor_chair.png",
+     "base_y": 162
+    },
+    {
+     "image": "assets/painted/grocery/front_cat_on_sack.png",
+     "base_y": 162
+    },
+    {
+     "image": "assets/painted/grocery/front_dry_goods_island_back.png",
+     "base_y": 247
+    },
+    {
+     "image": "assets/painted/grocery/front_dry_goods_island_front.png",
+     "base_y": 341
+    },
+    {
+     "image": "assets/painted/grocery/front_glass_counter_west.png",
+     "base_y": 152
+    },
+    {
+     "image": "assets/painted/grocery/front_glass_counter_east.png",
+     "base_y": 345
+    },
+    {
+     "image": "assets/painted/grocery/front_ice_cream_chest.png",
+     "base_y": 431
+    },
+    {
+     "image": "assets/painted/grocery/front_soda_crates.png",
+     "base_y": 439
+    },
+    {
+     "image": "assets/painted/grocery/front_flower_pot.png",
+     "base_y": 438
+    },
+    {
+     "image": "assets/painted/grocery/front_street_gate_left.png",
+     "base_y": 448
+    },
+    {
+     "image": "assets/painted/grocery/front_street_gate_right.png",
+     "base_y": 448
+    }
+   ],
    "lights": [
     {
-     "at": [120, 136],
-     "radius": 170,
-     "strength": 1.2
+     "at": [
+      199,
+      150
+     ],
+     "radius": 230,
+     "strength": 1.1
     }
    ],
    "ground": [
     [
-     [17, 102],
-     [127, 102],
-     [127, 134],
-     [223, 134],
-     [223, 302],
-     [17, 302]
+     [
+      32,
+      154
+     ],
+     [
+      322,
+      154
+     ],
+     [
+      346,
+      422
+     ],
+     [
+      8,
+      422
+     ]
     ],
     [
-     [89, 300],
-     [139, 300],
-     [139, 319],
-     [89, 319]
+     [
+      150,
+      420
+     ],
+     [
+      202,
+      420
+     ],
+     [
+      202,
+      447
+     ],
+     [
+      150,
+      447
+     ]
+    ],
+    [
+     [
+      322,
+      190
+     ],
+     [
+      346,
+      190
+     ],
+     [
+      346,
+      340
+     ],
+     [
+      322,
+      340
+     ]
     ]
    ],
    "solids": [
     {
-     "x": 88,
-     "y": 100,
-     "w": 30,
+     "x": 129,
+     "y": 142,
+     "w": 39,
+     "h": 13
+    },
+    {
+     "x": 172,
+     "y": 148,
+     "w": 28,
      "h": 14
     },
     {
-     "x": 166,
-     "y": 142,
-     "w": 20,
-     "h": 138
+     "x": 204,
+     "y": 146,
+     "w": 42,
+     "h": 16
     },
     {
-     "x": 186,
-     "y": 134,
-     "w": 38,
-     "h": 8
+     "x": 0,
+     "y": 150,
+     "w": 50,
+     "h": 202
     },
     {
-     "x": 186,
-     "y": 276,
-     "w": 38,
-     "h": 8
+     "x": 75,
+     "y": 200,
+     "w": 148,
+     "h": 141
     },
     {
-     "x": 144,
-     "y": 160,
-     "w": 16,
-     "h": 66
+     "x": 243,
+     "y": 150,
+     "w": 80,
+     "h": 195
     },
     {
-     "x": 24,
-     "y": 262,
+     "x": 0,
+     "y": 392,
+     "w": 84,
+     "h": 39
+    },
+    {
+     "x": 306,
+     "y": 400,
+     "w": 46,
+     "h": 39
+    },
+    {
+     "x": 252,
+     "y": 418,
+     "w": 32,
+     "h": 20
+    },
+    {
+     "x": 108,
+     "y": 404,
      "w": 40,
-     "h": 22
+     "h": 18
     },
     {
-     "x": 180,
-     "y": 284,
-     "w": 36,
-     "h": 10
+     "x": 204,
+     "y": 404,
+     "w": 40,
+     "h": 18
+    },
+    {
+     "x": 323,
+     "y": 336,
+     "w": 26,
+     "h": 12
     }
    ],
    "spawns": [
     {
      "id": "from_street",
-     "at": [114, 288],
+     "at": [
+      176,
+      416
+     ],
      "facing": "up"
     }
    ],
@@ -88,43 +220,22 @@
     {
      "id": "to_street",
      "rect": {
-      "x": 88,
-      "y": 310,
-      "w": 52,
+      "x": 152,
+      "y": 438,
+      "w": 48,
       "h": 10
      },
-     "to": "vgb.screen.square_01",
-     "spawn": "start",
-     "one_way": true
+     "to": "vgb.screen.main_street_02",
+     "spawn": "from_grocery"
     }
    ],
    "buildings": [
     {
-     "id": "back_left",
+     "id": "back_wall",
      "wall": {
-      "x": 16,
-      "y": 8,
-      "w": 112,
-      "h": 90
-     },
-     "storeys": 1,
-     "doors": [
-      {
-       "x": 52,
-       "y": 42,
-       "w": 30,
-       "h": 56
-      }
-     ],
-     "windows": [],
-     "roof_kind": "flat"
-    },
-    {
-     "id": "back_right",
-     "wall": {
-      "x": 128,
-      "y": 40,
-      "w": 96,
+      "x": 24,
+      "y": 58,
+      "w": 304,
       "h": 90
      },
      "storeys": 1,
