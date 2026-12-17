@@ -127,12 +127,13 @@ the way out lands there (it was a `one_way` exit to the square before the main s
 `tools/greybox/build_grocery_interior.py`; screenshots by `tools/godot/capture_grocery.gd`.
 
 v3 (2026-12-17, Matt: "double this size", room for produce and dry goods): 352x448, Chat's kit
-(empty Saltillo-tile shell plus 21 pieces, `art/painted/grocery/chat-v1/`) built by
-`art/painted/grocery/integrate.py`: wall pieces and the produce run baked into the ground, hanging chiles,
-snacks and bulb on the overhead, floor pieces as cutouts. The front-to-back counter is cut in two at x 300 so
+(background, overhead and 12 floor props, `art/painted/grocery/chat-v2/`) built by
+`art/painted/grocery/integrate.py`: the produce run baked into the ground, the magenta-keyed overhead (chiles, snacks,
+bulb, clip strings), floor pieces as cutouts. The front-to-back counter is cut in two at x 300 so
 shoppers in the aisle draw in front of its glass face and the owner behind it is hidden to the waist. The
-counter and islands sit 12 and 8 px left of Chat's spots to leave the owner a strip. Chat's pieces miss the
-D-063 edge check (painterly, soft edges); Matt approved the look, so they are kept as painted.
+counter and islands sit 12 and 8 px left of Chat's spots to leave the owner a strip. Chat's first kit missed
+the D-063 edge check (soft, speckled); his redo (chat-v2) passes it except for 6 shades per colour family in the
+packed stock, tracked in art/edges/audit.json.
 
 Gate 2 (2026-12-14): the finished painting (ground and overhead, made by ChatGPT from the gate 2
 brief, engine PR 85, `docs/painted/grocery/INTEGRATION.md`) replaces the grey-box at the same
