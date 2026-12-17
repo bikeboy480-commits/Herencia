@@ -133,7 +133,7 @@ class PaintedChecker:
             for rel, rp in self._layers(s, p):
                 v.asset(rel, ctx, rp)
             seen = set()
-            for group in ("spawns", "spots", "exits", "signs", "buildings"):
+            for group in ("spawns", "spots", "exits", "signs", "buildings", "stairs"):
                 for j, it in enumerate(s.get(group, [])):
                     if it["id"] in seen:
                         v.err("E_LOCAL_DUPLICATE", ctx, f"{p}/{group}/{j}/id", "{loc} is defined twice in this screen",
@@ -146,6 +146,9 @@ class PaintedChecker:
                 v.ref(("screen", "map"), e["to"], ctx, f"{p}/exits/{j}/to")
             for j, sg in enumerate(s.get("signs", [])):
                 v.text(sg["text"], ctx, f"{p}/signs/{j}/text")
+            for j, st in enumerate(s.get("stairs", [])):
+                if "mask" in st:
+                    v.asset(st["mask"], ctx, f"{p}/stairs/{j}/mask")
             fl = s.get("first_look")
             if fl:
                 for key in ("image", "light"):
@@ -196,6 +199,7 @@ class PaintedChecker:
         for sec, items in by_section.items():
             self._check_reach(sec, items)
         self._check_returns(by_section)
+        self._check_closed_cutouts()
         self._check_placements(by_section)
         self._check_joins()
         for items in by_section.values():
@@ -555,8 +559,47 @@ class PaintedChecker:
             self._check_hours(s, e, ctx, f"{p}/exits/{j}")
         self._check_signs(s, ctx, p, palette, walk)
         self._check_doors(s, ctx, p)
+        self._check_stairs(s, ctx, p, walk)
         if "first_look" in s:
             self._check_first_look(s, ctx, p, palette)
+
+    # ------------------------------------------------------------------ stairs (docs/painted/stairs.md)
+    def _check_stairs(self, s, ctx, p, walk):
+        """Each flight is inside the screen, its mask matches the screen, it covers open ground (a flight
+        nobody can stand on does nothing), and its footstep surface is in the audio footsteps table."""
+        v = self.v
+        w, h = s["size"]
+        steps = self._footsteps()
+        for j, st in enumerate(s.get("stairs", [])):
+            sp = f"{p}/stairs/{j}"
+            m = np.zeros((h, w), dtype=bool)
+            if "area" in st:
+                for k, pt in enumerate(st["area"]):
+                    if not (0 <= pt[0] <= w and 0 <= pt[1] <= h):
+                        v.err("E_PAINTED_BOUNDS", ctx, f"{sp}/area/{k}", "point is outside the screen")
+                img = Image.new("1", (w, h), 0)
+                ImageDraw.Draw(img).polygon([tuple(pt) for pt in st["area"]], fill=1)
+                m |= np.array(img, dtype=bool)
+            if "mask" in st:
+                img = v.art.image(ctx.pack, st["mask"])
+                if img is not None:
+                    if img.size != (w, h):
+                        v.err("E_PAINTED_SIZE", ctx, f"{sp}/mask", "mask is {iw}x{ih}, screen is {w}x{h}",
+                              iw=img.size[0], ih=img.size[1], w=w, h=h)
+                    else:
+                        m |= np.asarray(img.getchannel("A")) > 0
+            if not (m & walk).any():
+                v.err("E_STAIRS_OFF_GROUND", ctx, sp, "flight {loc} covers no open ground", loc=Local(st["id"]))
+            surface = st.get("surface", "stone")
+            if steps is not None and surface not in steps:
+                v.warn("W_STAIRS_SURFACE", ctx, f"{sp}/surface", "surface {s} is not in the footsteps table; "
+                       "the default footstep plays", s=surface)
+
+    def _footsteps(self):
+        try:
+            return set(json.loads(AUDIO_CONFIG.read_text(encoding="utf-8")).get("footsteps", {}))
+        except (OSError, ValueError):
+            return None
 
     def _audio_cues(self):
         if getattr(self, "_cues", None) is None:
@@ -692,6 +735,21 @@ class PaintedChecker:
             v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "an exit with hours needs a closed_sign on its screen")
         elif "read_at" not in sg:
             v.err("E_EXIT_HOURS", ctx, f"{ep}/closed_sign", "the closed sign has no read_at")
+
+    def _check_closed_cutouts(self):
+        """D-070: a cutout drawn while a shop is closed names an exit with hours in its section."""
+        v = self.v
+        hours = defaultdict(set)
+        for s, _, _ in self.screens:
+            for e in s.get("exits", []):
+                if "hours" in e:
+                    hours[s["section"]].add(e["id"])
+        for s, ctx, p in self.screens:
+            for j, c in enumerate(s.get("cutouts", [])):
+                ex = c.get("while_closed")
+                if ex is not None and ex not in hours[s["section"]]:
+                    v.err("E_CUTOUT_CLOSED", ctx, f"{p}/cutouts/{j}/while_closed", "no exit {ex} with hours in this "
+                          "section, so the cutout would never show", ex=ex)
 
     def _check_returns(self, by_section):
         """D-062: an exit into another section needs a way back: some exit of the target section leads

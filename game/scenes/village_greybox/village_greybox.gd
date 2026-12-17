@@ -63,7 +63,7 @@ func simulate(delta: float) -> void:
 
 ## The part of the map on screen, in map pixels.
 func view_rect() -> Rect2:
-	var size := Vector2(640, 360)
+	var size := get_viewport_rect().size / (camera.zoom if camera != null else Vector2.ONE)
 	var center := camera.global_position if camera != null else player.position
 	return Rect2(center - size / 2.0, size)
 

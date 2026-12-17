@@ -10,8 +10,8 @@ Benchmark illustrations are references only and never go in a pack.
 
 | Setting | Value |
 |---|---|
-| Native viewport | 640x360 |
-| Stretch | `viewport` mode, `integer` scale (1280x720 = 2x, 1920x1080 = 3x, 2560x1440 = 4x). Other window sizes letterbox. |
+| Native viewport | 640x360 minimum. Wide view: always 360 tall, widened to fill wider screens up to 864x360 (2.4:1). Pixel 9 (2424x1080) = 808x360. |
+| Stretch | `viewport` mode, `integer` scale (1280x720 = 2x, 1920x1080 = 3x, 2560x1440 = 4x). The `ScreenFit` autoload sets the width (`ScreenMetrics.view_for`); bars remain only where the screen is not a whole multiple of 360 tall or is wider than 2.4:1. |
 | Texture filter | Nearest, project-wide |
 | Pixel snap | `snap_2d_transforms_to_pixel` and `snap_2d_vertices_to_pixel` on |
 | Visible area | 20 x 11.25 tiles. Partial tiles at the edges are expected. |
@@ -23,8 +23,9 @@ Camera: `game/scripts/camera/pixel_camera_2d.gd` (`PixelCamera2D`).
 - Bounded by the map rectangle `bounds` (pixels). When the map is narrower or shorter than the viewport on an axis, the camera centers the map on that axis. This covers small interiors and corridors.
 - Smoothing is off by default. When on (`smoothing_speed > 0`), it runs on an internal unrounded position and only the rounded value is applied, so it cannot produce subpixel offsets.
 - Godot's built-in Camera2D smoothing and limits stay off. Call `snap_now()` after teleports and room changes.
-- UI lives on `CanvasLayer` nodes, so it is positioned in viewport pixels independent of the camera.
-- Dialogue overlay and conversation framing follow `docs/framing.md` (approved): panel top edge at or below y = 196, both speakers' full 48x64 frames on screen with at least 10 px between frame bottoms and the panel top. With the `[24, 60]` anchor, each speaker's anchor must sit between screen y 60 and 182 and screen x 24 and 616.
+- UI lives on `CanvasLayer` nodes, so it is positioned in viewport pixels independent of the camera. Overlays (dialogue panel, sign view, menu, Field Guide) keep their 640x360 layout, centred in the wide view (`ScreenMetrics.center_ui`); their dim shades cover the whole view. Touch controls use the whole width (stick at the left edge, buttons at the right).
+- Section width: a section narrower than the view is centred with the backdrop showing at its sides. On a 20:9 phone a 688 px section shows about 60 px of backdrop per side. Outdoor sections meant to fill phones should be at least 864 px wide (or join neighbours across the screen edge).
+- Dialogue overlay and conversation framing follow `docs/framing.md` (approved): panel top edge at or below y = 196, both speakers' full 48x64 frames on screen with at least 10 px between frame bottoms and the panel top. With the `[24, 60]` anchor, each speaker's anchor must sit between screen y 60 and 182 and screen x 24 and (view width - 24), 616 on a 640 view.
 - `begin_conversation(speakers)` moves the camera the least distance that satisfies this, snaps there before the panel opens and holds until `end_conversation()`. It stays inside the map when it can. When it cannot, it passes the map edge (Matt, 2026-12-04) and reports `out_of_bounds`; the area past the edge shows the clear color, #191D27 (Art Studio Release 0.1). It reports `fits = false` if the speakers are too far apart to frame at all; the camera still holds a best-effort center, so the dialogue caller must check `fits` before opening the panel and apply a fallback that restores full visibility first (for example bringing the speakers closer).
 - Level design rule, so the fallback stays rare: in scrolling maps, conversation spots (speaker anchors) sit at least 178 px (about 6 tiles) above the map's bottom edge and 60 px below its top. In small centered interiors, they sit no lower than 2 px below the room's vertical center.
 

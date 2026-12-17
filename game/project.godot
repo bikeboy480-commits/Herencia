@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.7")
 config/icon="res://assets/icon/icon.png"
 run/main_scene.village="res://scenes/painted_square/square_screen.tscn"
 
+[autoload]
+
+ScreenFit="*res://scripts/ui/screen_fit.gd"
+
 [display]
 
 window/size/viewport_width=640

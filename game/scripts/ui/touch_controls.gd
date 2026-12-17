@@ -49,6 +49,10 @@ func _init() -> void:
 	font = load(FONT_PATH)
 
 
+func _enter_tree() -> void:
+	size = get_viewport_rect().size
+
+
 func talk_center() -> Vector2:
 	return Vector2(safe.end.x - MARGIN - TALK_RADIUS, safe.end.y - MARGIN - TALK_RADIUS)
 

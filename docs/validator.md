@@ -77,8 +77,10 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_SIGN_FIT / E_SIGN_GLYPH / E_SIGN_INK / E_SIGN_SURFACE / E_SIGN_EMPTY | Painted sign (D-058): letters of the Spanish text fall outside the sign rect in the sign font, a character has no glyph, ink colour outside the screen palette, no pixel of the rect has a `surface` colour, blank text. A sign rect outside the screen is E_PAINTED_BOUNDS; a `read_at` off open ground is E_PAINTED_BLOCKED |
 | E_FIRST_LOOK_SIZE / E_FIRST_LOOK_BOUNDS / E_FIRST_LOOK_PATH | First-look shot (D-065): canvas smaller than the 640x360 view, or a light layer not the canvas size; the view at a path key reaches past the canvas; keys do not start at t 0 or run forward, or the shot is over 20 s. The canvas must also be opaque (`E_PAINTED_ALPHA`) and in the screen palette (`E_PAINTED_PALETTE`) |
 | E_DOOR_STATE / E_DOOR_EXIT / E_DOOR_SIGN / E_DOOR_IMAGE | Building ledger door (D-062): an open door lacks `interior` or `exit`, a door that is not open names an exit, a `closed_sign` door lacks `sign`; the exit is more than 16 px from the door; the sign is not on the door or has no `read_at`; `open_image` is not the door rect's size |
+| E_STAIRS_OFF_GROUND | Stair flight (docs/painted/stairs.md) whose area and mask cover no open ground. An area point outside the screen is E_PAINTED_BOUNDS; a mask not the screen size is E_PAINTED_SIZE |
 | E_EXIT_RETURN | Exit into another painted section with no exit of that section leading back, and not marked `one_way` (D-062) |
 | E_EXIT_HOURS | Exit with `hours` whose open equals close, with no `closed_sign` on its screen, or whose closed sign has no `read_at`; or a `closed_sign` without hours (D-070) |
+| E_CUTOUT_CLOSED | Cutout `while_closed` names no exit with `hours` in its section (D-070) |
 | E_SIGN_BOARD | Sign `board` colour outside the palette, or a board sign that also sets `surface` (D-062) |
 | E_JOIN_GEOMETRY / E_JOIN_WALK / E_JOIN_LEDGER | Join ledger: screen b not placed where the join and overlap put it; the two walk outlines disagree on more than 8 px of the shared edge; either outline differs from the ledger `walk` (D-055) |
 | E_SEAM_PIXELS | Two screens of one section differ anywhere they overlap on the ground painting: screens must be crops of one section canvas (docs/ART_STANDARDS.md 3) |
@@ -140,6 +142,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_PLAN_SECTION_ISOLATED / W_PLAN_LINK_AREA / W_PLAN_NO_SCREENS / W_PLAN_NO_PALETTE | Section without links in a multi-section area, linked to another area's section, at `painted` or later with no screens, or with no palette (D-055) |
 | W_SIGN_HIDDEN | More than a quarter of a sign's letter pixels fall on pixels other than its blank face (wires, vines, frame), so the word is hard to read (D-058) |
 | W_FIRST_LOOK_LONG / W_FIRST_LOOK_FAST / W_FIRST_LOOK_CUE | First-look shot (D-065) over 12 s; a pan faster than 160 px/s between keys; audio cue not in game/config/audio.json |
+| W_STAIRS_SURFACE | Stair flight `surface` is not a key of the footsteps table in game/config/audio.json (the default footstep plays) |
 | W_PAINTED_NO_PALETTE / W_PAINTED_NO_SPAWN / W_PAINTED_LIGHTS / W_PAINTED_UNPLANNED / W_PALETTE_BASE | Painted screen colours not checked, section reachability not checked, more than 8 lights on a screen, spot placement not a need of its section, base palette that is itself a section palette (D-055) |
 
 Art asset codes (E_ASSET_PATH, E_IMAGE_*, E_PALETTE, E_SPRITE_*, E_TILESET_*, E_TILE_*, W_SPRITE_*, W_ASSET_UNUSED) are listed in [art-asset-contract.md](art-asset-contract.md#10-validation-codes). Reports show the palette status (`enforced`, `not_configured`, `invalid`) and per-pack image and audio counts. Pixel colors are never printed.
