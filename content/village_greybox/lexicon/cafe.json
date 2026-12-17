@@ -43,6 +43,360 @@
           "usage": "pan_hispanic",
           "difficulty": 2,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f1_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "espresso"
+                },
+                {
+                  "text": "un espresso"
+                },
+                {
+                  "text": "espressos"
+                },
+                {
+                  "text": "dos espressos"
+                },
+                {
+                  "text": "café espresso"
+                },
+                {
+                  "text": "un café espresso"
+                },
+                {
+                  "text": "expreso"
+                },
+                {
+                  "text": "un expreso"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -87,6 +441,495 @@
           "usage": "pan_hispanic",
           "difficulty": 2,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f2_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "americano"
+                },
+                {
+                  "text": "un americano"
+                },
+                {
+                  "text": "americanos"
+                },
+                {
+                  "text": "dos americanos"
+                },
+                {
+                  "text": "café americano"
+                },
+                {
+                  "text": "un café americano"
+                },
+                {
+                  "text": "cafés americanos"
+                },
+                {
+                  "text": "café"
+                },
+                {
+                  "text": "un café"
+                },
+                {
+                  "text": "cafecito"
+                },
+                {
+                  "text": "un cafecito"
+                },
+                {
+                  "text": "cafés"
+                },
+                {
+                  "text": "dos cafés"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -131,6 +974,360 @@
           "usage": "pan_hispanic",
           "difficulty": 2,
           "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_short",
+          "text": "{item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_please",
+          "text": "{item}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_want",
+          "text": "Quiero {item}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_would_like",
+          "text": "Quisiera {item}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_give",
+          "text": "¿Me da {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_give_please",
+          "text": "¿Me da {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_regala",
+          "text": "¿Me regala {item}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_regala_please",
+          "text": "¿Me regala {item}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.cafe_01_f3_have",
+          "text": "¿Tiene {item}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "item",
+              "values": [
+                {
+                  "text": "pan dulce"
+                },
+                {
+                  "text": "un pan dulce"
+                },
+                {
+                  "text": "panes dulces"
+                },
+                {
+                  "text": "dos panes dulces"
+                },
+                {
+                  "text": "concha"
+                },
+                {
+                  "text": "una concha"
+                },
+                {
+                  "text": "conchas"
+                },
+                {
+                  "text": "dos conchas"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
