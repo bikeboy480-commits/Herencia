@@ -2,7 +2,7 @@ extends RefCounted
 ## Talking on painted sections (D-069, docs/painted/talk.md): the café barista, behind the bar,
 ## is reached from the bar's front, the conversation runs through the shared DialogueRunner and
 ## DialoguePanel, typed replies match intents, the list of replies (choose instead) works, and
-## the dialogue help (hints, English meaning) is offered. Test content only (vgb.dlg.test_barista).
+## the dialogue help (hints, English meaning) is offered. Shop content: vgb.dlg.shop_barista (first-pass café exchange).
 
 const SCENE := "res://scenes/painted_square/square_screen.tscn"
 const CAFE := "vgb.section.cafe"
@@ -50,67 +50,152 @@ func test_conversation_opens_and_ends() -> String:
 	var opened: bool = s.talk.start()
 	var kind := str(s.talk.runner.view.get("kind", ""))
 	var speaker := str(s.talk.runner.view.get("speaker", ""))
+	var node := str(s.talk.runner.view.get("node", ""))
 	var barista_faces: String = s.talk.partner["who"].facing if opened else ""
 	s.end_talk()
 	var closed: bool = not s.talk.is_open()
 	s.queue_free()
 	if not opened:
 		return "conversation did not open"
-	if kind != "line" or speaker != "vgb.chr.test_barista":
-		return "first view %s by %s" % [kind, speaker]
+	if kind != "line" or speaker != "vgb.chr.test_barista" or not node.begins_with("vgb.dlg.shop_barista#"):
+		return "first view %s by %s at %s" % [kind, speaker, node]
 	if barista_faces != "down":
 		return "barista faces %s, not the player" % barista_faces
 	return "" if closed else "conversation still open after end_talk"
 
 
-func test_typed_order_is_understood() -> String:
+## Greeting, then the reply list; the last option opens typing.
+func _to_order_prompt(s: Node) -> Dictionary:
+	s.talk.start()
+	var menu: Dictionary = s.talk.runner.advance()
+	s.talk._show(menu)
+	var opts: Array = menu.get("options", [])
+	var v: Dictionary = s.talk.runner.choose(opts.size() - 1)
+	s.talk._show(v)
+	return v
+
+
+func _node(s: Node) -> String:
+	return str(s.talk.runner.view.get("node", "")).get_slice("#", 1)
+
+
+func test_menu_order_and_small_talk() -> String:
 	var s := _cafe()
 	s.talk.start()
-	var v: Dictionary = s.talk.runner.advance()
-	s.talk._show(v)
-	var input_kind := str(v.get("kind", ""))
-	s.talk._on_submitted("Quiero un pan, por favor")
-	var result := str(s.talk.runner.last_match.get("result", ""))
-	var node := str(s.talk.runner.view.get("node", ""))
+	var menu: Dictionary = s.talk.runner.advance()
+	var n_opts := (menu.get("options", []) as Array).size()
+	var path := PackedStringArray()
+	s.talk._show(s.talk.runner.choose(1))
+	path.append(_node(s))
+	s.talk._show(s.talk.runner.advance())
+	path.append(_node(s))
+	s.talk._show(s.talk.runner.advance())
+	path.append(_node(s))
+	s.talk._show(s.talk.runner.choose(0))
+	path.append(_node(s))
+	s.talk._show(s.talk.runner.advance())
+	var done: bool = not s.talk.runner.is_active()
 	s.end_talk()
 	s.queue_free()
-	if input_kind != "input":
-		return "second view is %s, expected input" % input_kind
+	if menu.get("kind") != "choice" or n_opts != 6:
+		return "after the greeting: %s with %d options" % [menu.get("kind"), n_opts]
+	if "/".join(path) != "r02/n07/n08/n09":
+		return "order by list went %s" % "/".join(path)
+	return "" if done else "conversation did not end after small talk"
+
+
+func test_typed_order_is_understood() -> String:
+	var s := _cafe()
+	var v := _to_order_prompt(s)
+	s.talk._on_submitted("Quiero un americano, por favor")
+	var result := str(s.talk.runner.last_match.get("result", ""))
+	var node := _node(s)
+	s.end_talk()
+	s.queue_free()
+	if v.get("kind") != "input":
+		return "typing option opened %s, expected input" % v.get("kind")
 	if result != "intent":
 		return "order matched as %s" % result
-	return "" if node.ends_with("#sirve") else "after the order the view is %s" % node
+	return "" if node == "r02" else "after the order the view is %s" % node
 
 
 func test_unclear_reply_asks_again() -> String:
 	var s := _cafe()
-	s.talk.start()
-	s.talk._show(s.talk.runner.advance())
+	_to_order_prompt(s)
 	s.talk._on_submitted("zzz")
-	var node := str(s.talk.runner.view.get("node", ""))
+	var mande := _node(s)
+	s.talk._show(s.talk.runner.advance())
+	s.talk._show(s.talk.runner.choose(0))
+	var retry := _node(s)
+	s.talk._on_submitted("Un pan dulce, por favor")
+	var served := _node(s)
 	s.end_talk()
 	s.queue_free()
-	return "" if node.ends_with("#mande") else "an unmatched reply went to %s" % node
+	if mande != "n05":
+		return "an unmatched reply went to %s" % mande
+	if retry != "n04":
+		return "try again went to %s" % retry
+	return "" if served == "r03" else "retry order went to %s" % served
+
+
+func test_goodbye_and_decline() -> String:
+	var s := _cafe()
+	_to_order_prompt(s)
+	s.talk._on_submitted("No, gracias")
+	var typed := _node(s)
+	s.end_talk()
+	s.talk.start()
+	s.talk._show(s.talk.runner.advance())
+	s.talk._show(s.talk.runner.choose(4))
+	var listed := _node(s)
+	s.talk._show(s.talk.runner.advance())
+	var done: bool = not s.talk.runner.is_active()
+	s.end_talk()
+	s.queue_free()
+	if typed != "n10":
+		return "typed decline went to %s" % typed
+	if listed != "n10":
+		return "listed goodbye went to %s" % listed
+	return "" if done else "conversation did not end after goodbye"
 
 
 func test_choose_instead_offers_the_list() -> String:
 	var s := _cafe()
-	s.talk.start()
-	s.talk._show(s.talk.runner.advance())
+	_to_order_prompt(s)
 	var ok: bool = s.talk.choose_instead()
 	var v: Dictionary = s.talk.runner.view
 	s.end_talk()
 	s.queue_free()
 	if not ok:
 		return "choose instead refused at the order prompt"
-	return "" if v.get("kind") == "choice" and (v.get("options", []) as Array).size() == 2 else "list view %s" % v.get("kind")
+	return "" if v.get("kind") == "choice" and _node_of(v) == "n03" else "list view %s" % v.get("kind")
+
+
+func _node_of(v: Dictionary) -> String:
+	return str(v.get("node", "")).get_slice("#", 1)
+
+
+func test_walking_away_cancels() -> String:
+	var s := _cafe()
+	_to_order_prompt(s)
+	s.end_talk()
+	var closed: bool = not s.talk.is_open() and not s.talk.runner.is_active()
+	var reopened: bool = s.talk.start()
+	var first := _node(s)
+	s.end_talk()
+	s.queue_free()
+	if not closed:
+		return "conversation still running after cancel"
+	return "" if reopened and first == "n01" else "reopening started at %s" % first
 
 
 func test_help_hints_and_english() -> String:
 	var s := _cafe()
 	s.talk.start()
 	var gloss_on_line: bool = s.talk.panel.has_gloss()
-	s.talk._show(s.talk.runner.advance())
-	var hints: Array = s.talk.runner.view.get("hints", [])
+	s.talk.end()
+	var v := _to_order_prompt(s)
+	var hints: Array = v.get("hints", [])
 	s.talk.panel.hints_enabled = false
 	s.talk.toggle_hints()
 	var hint_on: bool = s.talk.panel.hints_enabled
