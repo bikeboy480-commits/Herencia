@@ -18,8 +18,16 @@
    "overhead": "assets/painted/tlapaleria/overhead.png",
    "cutouts": [
     {
-     "image": "assets/painted/tlapaleria/front_counter.png",
-     "base_y": 182
+     "image": "assets/painted/tlapaleria/front_counter_stocked.png",
+     "base_y": 183
+    },
+    {
+     "image": "assets/painted/tlapaleria/front_upturned_bucket.png",
+     "base_y": 230
+    },
+    {
+     "image": "assets/painted/tlapaleria/front_sleeping_dog.png",
+     "base_y": 244
     }
    ],
    "lights": [
@@ -72,16 +80,16 @@
    ],
    "solids": [
     {
-     "x": 30,
-     "y": 228,
-     "w": 21,
-     "h": 11
+     "x": 31,
+     "y": 234,
+     "w": 26,
+     "h": 10
     },
     {
-     "x": 244,
-     "y": 214,
-     "w": 13,
-     "h": 13
+     "x": 245,
+     "y": 222,
+     "w": 14,
+     "h": 8
     }
    ],
    "spots": [
