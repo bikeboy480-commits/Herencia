@@ -43,9 +43,10 @@
   "village_greybox:assets/painted/grocery/ground.png": {
    "miss": [
     "shades",
-    "soft"
+    "soft",
+    "speckle"
    ],
-   "batch": "B3"
+   "batch": "B3; v3 painting 2026-12-17, Chat redo pending"
   },
   "village_greybox:assets/painted/props/bin_0_70.png": {
    "miss": [
