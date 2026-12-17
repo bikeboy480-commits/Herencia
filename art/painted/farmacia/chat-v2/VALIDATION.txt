@@ -1,0 +1,15 @@
+PASS: 304×224 native; six trimmed binary-alpha props; all visible pixels in village palette.
+PASS: existing placements, overhead, and five non-counter props byte-identical; counter dimensions and alpha identical.
+PASS: existing background untouched outside specified shelf merchandise masks; counter untouched outside the glass recess.
+PASS: reconstructed composite matches the native master exactly.
+ok   farmacia-readability/engine/farmacia_background.png: soft 0.27 ramp 0.03 speckle 0.04 line2 0.50 shades 5 (painting)
+ok   farmacia-readability/engine/farmacia_overhead.png: soft 0.08 ramp 0.00 speckle 0.00 line2 1.00 shades 1 (painting)
+ok   farmacia-readability/engine/props/coin_scale.png: rim 0.22 top 0.00 soft 0.09 ramp 0.01 speckle 0.00 line2 1.00 shades 2
+ok   farmacia-readability/engine/props/counter_stocked.png: rim 0.52 top 0.25 soft 0.21 ramp 0.03 speckle 0.04 line2 0.72 shades 3
+ok   farmacia-readability/engine/props/entry_mat.png: rim 0.36 top 0.00 soft 0.01 ramp 0.00 speckle 0.01 line2 0.96 shades 3
+ok   farmacia-readability/engine/props/potted_plant.png: rim 0.26 top 0.06 soft 0.11 ramp 0.00 speckle 0.01 line2 0.73 shades 2
+ok   farmacia-readability/engine/props/waiting_bench.png: rim 0.56 top 0.08 soft 0.17 ramp 0.00 speckle 0.06 line2 0.81 shades 3
+ok   farmacia-readability/engine/props/water_dispenser.png: rim 0.25 top 0.06 soft 0.10 ramp 0.00 speckle 0.00 line2 1.00 shades 3
+8 images, 0 miss the edge standard
+ok   farmacia-readability/source/farmacia_native_master.png: soft 0.23 ramp 0.02 speckle 0.04 line2 0.56 shades 5 (painting)
+1 images, 0 miss the edge standard
