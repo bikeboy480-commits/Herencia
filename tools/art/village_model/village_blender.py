@@ -482,6 +482,20 @@ for i, (sx_, sy_) in enumerate(getattr(V, 'MARKET_STALLS', [])):
     h = h_ground(sx_, sy_); Xp, Yp = plan(sx_, sy_, h)
     G.box((150, 110, 80), Xp - 1.0, Xp + 1.0, Yp, Yp + 1.4, h, h + 1.0)
     G.box(AWN[i % len(AWN)], Xp - 1.2, Xp + 1.2, Yp - 0.3, Yp + 1.6, h + 2.0, h + 2.2)
+if hasattr(V, 'CEMETERY'):
+    cx0, cy0, cx1, cy1 = V.CEMETERY['rect']; csx, csy = V.CEMETERY['step']
+    for yy in range(cy0 + 20, cy1 - 10, csy):
+        for xs_ in range(cx0 + 20, cx1 - 15, csx):
+            if 2290 < xs_ < 2400 and yy > -270:
+                continue   # chapel and gate
+            h = h_ground(xs_, yy); Xp, Yp = plan(xs_, yy, h)
+            G.box((236, 236, 230), Xp - 0.35, Xp + 0.35, Yp - 0.6, Yp + 0.6, h, h + 0.5)
+            G.box((236, 236, 230), Xp - 0.06, Xp + 0.06, Yp + 0.5, Yp + 0.62, h, h + 1.2)
+            G.box((236, 236, 230), Xp - 0.3, Xp + 0.3, Yp + 0.5, Yp + 0.62, h + 0.8, h + 0.92)
+for (hx, hy) in getattr(V, 'COURT_HOOPS', []):
+    h = h_ground(hx, hy); Xp, Yp = plan(hx, hy, h)
+    G.box((60, 60, 60), Xp - 0.08, Xp + 0.08, Yp - 0.08, Yp + 0.08, h, h + 3.0)
+    G.box((240, 240, 240), Xp - 0.6, Xp + 0.6, Yp - 0.05, Yp + 0.05, h + 2.8, h + 3.6)
 all_lane = cKDTree(np.concatenate([_lane_pts, np.array([q[:2] for q in climb_samples])]))
 FIELD_COL = dict(milpa=(176, 168, 72), coffee=(40, 100, 60))
 for fr in getattr(V, 'FIELD_ROWS', []):

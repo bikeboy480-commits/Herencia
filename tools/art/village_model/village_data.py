@@ -68,6 +68,8 @@ zone('a_court', [(-350, 560), (-170, 560), (-170, 1062), (-350, 1062)], 0.0, (16
 zone('square', [(0, -20), (2000, -20), (2000, 1062), (0, 1062)], 0.0, (150, 146, 140), 'built')
 zone('main_street', [(656, 1040), (1344, 1040), (1344, 1860), (656, 1860)], ('lin', MAIN_SLOPE), (150, 146, 140), 'built')
 zone('b_street', [(2000, 760), (2320, 760), (2320, 910), (2000, 910)], 0.0, (150, 146, 140), 'proposed')
+# edge places (Matt 2026-12-17 23:18Z, "we need them all"): basketball court levelled beside the small school
+zone('cancha', [(2070, 1510), (2600, 1510), (2600, 1690), (2070, 1690)], -3.4, (178, 124, 92), 'proposed')
 zone('terrace_e', [(1200, -900), (1600, -900), (1600, -170), (1200, -170)], ('lin', CLIMB_E), (110, 136, 82), 'built')
 zone('church_platform', [(656, -640), (1250, -640), (1250, -186), (656, -186)], 2.5, (196, 180, 150), 'built')
 zone('grotto', [(400, -620), (760, -620), (760, -186), (400, -186)], 2.5, (150, 140, 120), 'built')
@@ -134,6 +136,8 @@ LANES = [
          pts=[(2000, 835, 0), (2320, 835, 0), (2560, 760, None), (2820, 650, None), (3080, 580, None), (3220, 680, None),
               (3150, 900, None), (2850, 1010, None), (2500, 1120, None), (2150, 1165, None), (1750, 1125, None), (1344, 1116, None)]),   # draft 2: lower street = the painted top band (y1088-1145), so the east block fits below it
     dict(name='b_lookout', w=1.6, mat='dirt', pts=[(2820, 650, None), (2760, 420, None), (2700, 200, None)]),
+    # path on up from the lookout to the cemetery (uphill, out of town, away from the river)
+    dict(name='panteon_path', w=2.0, mat='dirt', pts=[(2700, 200, None), (2560, 40, None), (2420, -120, None), (2300, -190, None)]),
     # riverside walks (proposed): continue main street's bottom cross street along the river
     # link from the climbing lane's lower side lane down to the loop A back gardens (Matt chose it 2026-12-17)
     dict(name='garden_link', w=1.8, mat='lane', pts=[(-53, -649, 6.6), (-120, -500, 6.9), (-200, -330, 7.2), (-240, -160, 7.5), (-190, 20, 7.5)]),
@@ -239,21 +243,23 @@ DETAIL_TREES = [(-90, 640, 3.0), (2390, 745, 3.2), (1990, 1380, 2.8), (1560, 145
 # river stays in view; the walk is the place to look at the water.
 RIVER_PINCH_W = [(-160, -60, 1848, 1, 4, 'gable'), (-560, -430, 1846, 1, 4, 'flat'), (-980, -880, 1850, 1, 4, 'gable')]
 for (x0, x1, yb, st, dep, rf) in RIVER_PINCH_W:
-    bld('river_w', x0, x1, yb, None, st, dep, rf, 'pinch')
+    bld('river_w', x0, x1, yb, None, st, dep, rf, '')
 # no trees or coffee rows on the painted square's east street as it carries on into loop B (screen rect)
-NO_PLANT = [(1990, 740, 2360, 930)]
+NO_PLANT = [(1990, 740, 2360, 930), (2060, 1500, 2610, 1700)]   # square east street; school court
 RIVER_E_TREES = [(1560, 1830, 2.4), (1900, 1840, 2.0), (2450, 1835, 2.6), (2950, 1830, 2.2)]
 # ---- draft 2: the other empty joins get a use (pins 6-9). kind: orchard (tree grid), milpa (maize rows),
 # coffee (hedge rows). rect = screen px. Everything skips lanes, houses and open lots.
 FIELD_ROWS = [
-    dict(pin=6, kind='orchard', rect=(2000, 1470, 2900, 1700), step=(70, 52)),   # walled orchards above the open east walk
+    dict(pin=6, kind='orchard', rect=(2640, 1470, 3250, 1700), step=(70, 52)),   # walled orchards above the open east walk
     dict(pin=8, kind='coffee', rect=(1640, -440, 1990, -40), step=(7, 36)),      # NE: coffee comes down to the square's back
     dict(pin=0, kind='orchard', rect=(-1280, 1470, -560, 1570), step=(60, 46)),   # riverside west huertos
     dict(pin=9, kind='milpa', rect=(-1000, 2150, 640, 2700), step=(12, 26)),     # across the river, west of the arrival
 ]
 YARD_WALLS_D2 = [
+    [(2080, -210), (2290, -212)], [(2400, -214), (2420, -214)], [(2080, -430), (2420, -430)], [(2080, -430), (2080, -210)], [(2420, -430), (2420, -214)],   # cemetery wall
     [(40, -70), (450, -78)],                                                             # market terrace retaining wall
-    [(2000, 1475), (2900, 1475)], [(2300, 1475), (2300, 1700)], [(2600, 1475), (2600, 1700)],   # orchard walls
+    [(2640, 1475), (3250, 1475)], [(2950, 1475), (2950, 1700)],                          # orchard walls
+    [(2060, 1700), (2610, 1700)], [(2610, 1500), (2610, 1700)],                          # court fence/wall
 ]
 # south bank, across from the village: two houses backing onto the river, fronts to the fields
 for (x0, x1, yb) in [(300, 430, 2165), (-260, -140, 2160)]:
@@ -271,10 +277,23 @@ for (x0, x1, yb, st, dep, rf, tag) in [(-460, -340, 1742, 1, 6, 'gable', ''), (-
                                        (-955, -860, 1475, 1, 6, 'flat', ''), (-1170, -1085, 1600, 1, 5, 'gable', ''),
                                        (-1020, -930, 1630, 1, 6, 'gable', ''), (-300, -200, 1600, 1, 6, 'flat', '')]:
     bld('river_w', x0, x1, yb, None, st, dep, rf, tag)
+# ---- EDGE PLACES (village research, Matt 23:18Z wants all seven). Tags show on the map.
+EDGE_PLACES = [
+    # (area, x0, x1, ybase, h or None, storeys, depth, roof, tag)
+    ('loop_b', 2018, 2114, 1128, None, 1, 6, 'gable', 'molino (corn mill)'),     # one street off the square's SE corner
+    ('church_hill', 1450, 1540, -640, 7.5, 1, 4, 'gable', 'calvario chapel'),     # on the round look-out (mirador)
+    ('loop_a', -1040, -940, 935, None, 1.4, 7, 'gable', 'barrio chapel'),         # inside loop A's hairpin bend, facing the lane
+    ('river_e', 2060, 2330, 1488, None, 1, 8, 'flat', 'small school'),           # faces its court
+    ('loop_b', 2310, 2380, -205, None, 1, 4, 'gable', 'cemetery chapel'),
+]
+for (ar, x0, x1, yb, h, st, dep, rf, tag) in EDGE_PLACES:
+    bld(ar, x0, x1, yb, h, st, dep, rf, tag)
+CEMETERY = dict(rect=(2080, -430, 2420, -210), step=(22, 26))   # walled, rows of graves, uphill of loop B's lookout
+COURT_HOOPS = [(2090, 1600), (2580, 1600)]
+# lavaderos: the wash house on the riverside west bank (bld 'lavadero') covers this one
 # loop B (proposed): farmhouses in the coffee, beneficio (coffee mill) by the drying patio, plank house, lower street
 for (x0, x1, yb, st, dep, rf, tag) in [(2230, 2390, 745, 1, 8, 'gable', ''), (2900, 3060, 545, 1, 8, 'gable', ''),
                                        (3120, 3260, 820, 1, 7, 'gable', ''), (2720, 2920, 960, 1, 10, 'gable', 'beneficio'),
-                                       (2150, 2300, 1440, 1, 7, 'gable', ''),
                                        (2600, 2780, 1420, 1, 7, 'gable', 'plank house'), (2010, 2120, 1122, 1, 7, 'gable', '')]:
     bld('loop_b', x0, x1, yb, None, st, dep, rf, tag)
 # riverside (proposed): a few houses and sheds
@@ -282,10 +301,10 @@ for (x0, x1, yb, st, dep, rf, tag) in [(2230, 2390, 745, 1, 8, 'gable', ''), (29
 
 # ------------------------------------------------------------------ open lots (room kept for story and curriculum places)
 OPEN_LOTS = [
-    dict(id='OL1', area='loop_b', poly=[(2380, 880), (2700, 880), (2700, 1010), (2380, 1010)], note='drying patio, open ground'),
+    dict(id='OL1', area='loop_b', poly=[(2380, 880), (2700, 880), (2700, 1010), (2380, 1010)], note='beneficio drying patio (coffee processing yard, Matt 23:18Z)'),
     dict(id='OL2', area='loop_b', poly=[(2560, 120), (2860, 120), (2860, 300), (2560, 300)], note='forest lookout plateau'),
     dict(id='OL3', area='river_w', poly=[(-860, 1560), (-520, 1560), (-520, 1720), (-860, 1720)], note='riverside lot west'),
-    dict(id='OL4', area='river_e', poly=[(2000, 1540), (2400, 1540), (2400, 1720), (2000, 1720)], note='riverside lot east: proposed home for W07 / EP-14 (brief left it unallocated)'),
+    dict(id='OL4', area='river_e', poly=[(2660, 1540), (2940, 1540), (2940, 1720), (2660, 1720)], note='riverside lot east: proposed home for W07 / EP-14 (moved east of the school court)'),
     dict(id='OL5', area='main_street', poly=[(660, 1600), (940, 1600), (940, 1700), (660, 1700)], note='green lot (exists, painted)'),
     dict(id='OL6', area='climbing_lane', poly=None, note='end of upper side lane'),
     dict(id='OL7', area='west_block', poly=[(-240, 1300), (-90, 1300), (-90, 1420), (-240, 1420)], note='plazuela where loop A, the back lane and side street 1 meet: big tree, public tap; room for one story place on its corner'),
@@ -323,7 +342,7 @@ RESERVE = [
     ('VM-03 grotto', 679, -470, 'likely'), ('VM-04', 1450, -420, 'likely'), ('VM-05', 1490, -700, 'likely'),
     ('W04a EP-01', -770, 1060, 'required'), ('W04b', -770, 1150, 'required'), ('EP-13', -495, 1070, 'maybe'),
     ('W05 EP-16', 2950, 600, 'likely'), ('c1r1 gardens', -700, 150, 'likely'), ('c5r1 lookout', 2710, 180, 'likely'),
-    ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2200, 1630, 'maybe'),
+    ('VM-06 roof way', 1980, 60, 'maybe'), ('W07 EP-14', 2800, 1630, 'maybe'),
 ]
 
 # ------------------------------------------------------------------ findings: what has to change (numbered pins)
@@ -335,7 +354,7 @@ FINDINGS = [
     (4, (600, -380), None, "ChatGPT's brief keeps a walled garden west of the atrio (VM-03); Matt moved the grotto into the slot between the climbing lane and the church's west side"),
     (5, (1880, 400), 0.0, "ChatGPT's brief has loop B leave at c4r2 (portal); the painted square only opens east at c4r3 (y770-900), as modelled"),
     # draft 2: join zones still empty (detail these next, the way the west block was done)
-    (6, (2050, 1560), None, 'Draft 2 proposal: walled orchards between loop B lower street and the open east river walk'),
+    (6, (2050, 1560), None, 'Draft 2: small school + basketball court below loop B lower street; walled orchards further east; east river walk open'),
     (7, (250, -360), 2.5, 'Draft 2 (Matt): small market on a levelled terrace behind the square NW row, at the climbing lane foot'),
     (8, (1750, -300), None, 'Draft 2 proposal: coffee rows come down the slope behind the square NE row, east of the terrace climb'),
     (9, (300, 2300), None, 'Draft 2 proposal: maize fields across the river west of the arrival, two houses on the south bank'),
