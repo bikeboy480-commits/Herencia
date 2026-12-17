@@ -188,6 +188,5 @@ FINDINGS = [
     (9, (0, 225), 0.0, 'Square: top sidewalk reaches the west edge at y200-250 with nothing behind it'),
     (10, (656, 1110), None, 'Loop A street behind the square is at -1.5 m; main street top is at 0: needs 1.5 m of steps in loop A'),
     (11, (980, 20), 0.0, 'Square is kept as built: the terrace v5 front must meet the square\'s existing gate and stair (x880-1080), not a wider one'),
-    (12, (1150, 1650), None, 'Grocery interior has no door yet (EP-03 names a main street front)'),
-    (13, (-60, -700), None, 'Idea: climbing lane side lane 1 (+6.6 m) can reach loop A back gardens (+6 m) by a level path of about 30 m'),
+    (12, (-60, -700), None, 'Idea: climbing lane side lane 1 (+6.6 m) can reach loop A back gardens (+6 m) by a level path of about 30 m'),
 ]
