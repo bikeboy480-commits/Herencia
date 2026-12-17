@@ -28,6 +28,11 @@
      "base_y": 244
     },
     {
+     "image": "assets/painted/main_street/front_01_a4_house_night.png",
+     "base_y": 244,
+     "night": true
+    },
+    {
      "image": "assets/painted/main_street/front_01_pot_a4.png",
      "base_y": 253
     },
@@ -319,7 +324,34 @@
       "h": 8
      },
      "to": "vgb.screen.farmacia_01",
-     "spawn": "from_street"
+     "spawn": "from_street",
+     "hours": {
+      "open": 8,
+      "close": 22
+     },
+     "closed_sign": "farmacia_closed"
+    }
+   ],
+   "signs": [
+    {
+     "id": "farmacia_closed",
+     "rect": {
+      "x": 561,
+      "y": 199,
+      "w": 64,
+      "h": 24
+     },
+     "text": "vgb.str.sign_farmacia_closed",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [593, 263],
+     "tags": [
+      "test_only"
+     ]
     }
    ]
   },
@@ -350,6 +382,11 @@
     {
      "image": "assets/painted/main_street/front_02_t03_tin_shop.png",
      "base_y": 139
+    },
+    {
+     "image": "assets/painted/main_street/front_02_t03_tin_shop_closed.png",
+     "base_y": 139,
+     "while_closed": "to_tlapaleria"
     },
     {
      "image": "assets/painted/main_street/front_02_t06_laundry.png",
@@ -910,7 +947,12 @@
       "h": 8
      },
      "to": "vgb.screen.panaderia_01",
-     "spawn": "from_street"
+     "spawn": "from_street",
+     "hours": {
+      "open": 7,
+      "close": 21
+     },
+     "closed_sign": "panaderia_closed"
     },
     {
      "id": "to_tlapaleria",
@@ -921,7 +963,54 @@
       "h": 8
      },
      "to": "vgb.screen.tlapaleria_01",
-     "spawn": "from_street"
+     "spawn": "from_street",
+     "hours": {
+      "open": 9,
+      "close": 19
+     },
+     "closed_sign": "tlapaleria_closed"
+    }
+   ],
+   "signs": [
+    {
+     "id": "panaderia_closed",
+     "rect": {
+      "x": 172,
+      "y": 90,
+      "w": 64,
+      "h": 24
+     },
+     "text": "vgb.str.sign_panaderia_closed",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [204, 155],
+     "tags": [
+      "test_only"
+     ]
+    },
+    {
+     "id": "tlapaleria_closed",
+     "rect": {
+      "x": 27,
+      "y": 94,
+      "w": 64,
+      "h": 24
+     },
+     "text": "vgb.str.sign_tlapaleria_closed",
+     "ink": "#1b1725",
+     "board": {
+      "fill": "#f7f1e3",
+      "edge": "#3f2a22"
+     },
+     "case": "upper",
+     "read_at": [59, 156],
+     "tags": [
+      "test_only"
+     ]
     }
    ]
   },

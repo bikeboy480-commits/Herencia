@@ -143,6 +143,22 @@ section clock's `first_hour` (the hour when the looping day starts, default 9). 
 7:00 to 21:00. Not yet: a door in the building ledger switching between `open` and `closed_sign`
 by hours (the portal arch has no ledger door), and opening hours on a sign while open.
 
+Main street shops (2026-12-17): panadería 7-21, farmacia 8-22, tlapalería 9-19 (provisional, Matt
+can change them). In `art/painted/main_street/pieces.json` a piece's `door` takes `hours` and
+`closed_sign` {`rect` local to the piece, `text`}; `build_main_street.py` writes the exit hours and a
+board card (read from the doorstep spawn). Two piece layers follow the hours and the night:
+
+- `closed_image`: the piece as it looks shut (same size). The builder keeps only the pixels that
+  differ (the tin shop's shutter) as a cutout with `"while_closed": "<exit id>"`, drawn only while that
+  exit is closed (validator E_CUTOUT_CLOSED: the exit must have hours in the same section).
+- `night_image` {`image`, `at`}: a lit sign (the farmacia's green cross) as a cutout with
+  `"night": true`, drawn as light (added, unshaded) and faded in with the night like window glow.
+
+A board card over a piece people walk behind is moved into the depth-sorted layer at that piece's
+base line, so the piece does not hide it. Open-door light spill is baked into the night glow, so it
+is not used on doors with hours (it would shine on a closed door). Capture:
+`tools/godot/capture_shop_hours.gd` (each door at 12:00, 19:30, 21:30, 2:00).
+
 ## Main street shops (gate 1 grey-boxes)
 
 Matt (2026-12-16): open more main street shops, plot or not, for more chances to talk. Three rooms,
