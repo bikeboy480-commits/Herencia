@@ -12,6 +12,7 @@ const SHOTS := [
 	["vgb.section.church", "vgb.screen.church_01", "from_square", [[338, 480], [338, 250]]],
 	["vgb.section.church_terrace", "vgb.screen.church_terrace_01", "from_square", [[327, 600], [600, 330]]],
 	["vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", [[430, 330], [640, 800], [480, 960]]],
+	["vgb.section.market", "vgb.screen.market_01", "start", [[250, 300], [620, 280]]],
 	["vgb.section.riverside_west", "vgb.screen.riverside_west_01", "from_main_street", [[460, 380], [880, 330]]],
 ]
 
