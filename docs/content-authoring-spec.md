@@ -666,12 +666,12 @@ The tool floods walkable cells (blocked by solid tiles, solid objects and charac
 | person `dialogue` | Makes them talkable. Without it they are background |
 | person `greet`, `speed`, `tint`, `scale` | Line said when the player stops near them, walking speed (px/s, default 50), colour tint, size |
 | person `required` | A contact the story needs: never goes indoors, never leaves its frontage |
-| person `start`, `routine` | Start point or place; steps for each part of the day (`day` required). Each list loops |
+| person `start`, `routine` | Start point or place; steps for each part of the day (`day` required). Each list loops; a part without a list keeps the latest earlier one (D-072) |
 | creature `id`, `character`, `kind`, `start`, `spots` | Animals on maps: `flock`, `grazer`, `hunter`, `thief`, `shy`; `notice` px, `prey`, `out`/`until` (0 to 1), `run`, `speed` |
 
 Steps are `[op, args]`: `go` point or place; `wait` s; `work` s (busy in place); `look` up/down/left/right; `carry` item [colour] (`""` puts it down); `say` text key; `enter` s (goes indoors); `signal` name; `await` name s; `reply` text key (only if the await was answered); `near` px s (waits for the player); `drop` dx dy; `lamp` n; `dialogue` ID (changes their conversation); `chase` member s. Painted sections run `go`, `wait`, `work` and `look` for now, and people there walk straight from point to point.
 
-The validator checks: arguments of every step (`E_ROUTINE_STEP`), places (`E_ROUTINE_PLACE`), parts of the day (`E_ROUTINE_PHASE`, `E_ROUTINE_CLOCK`), points inside and on open ground (`E_ROUTINE_BOUNDS`, `E_ROUTINE_BLOCKED`) and reachable from the person's start (`E_ROUTINE_UNREACHABLE`), straight painted walks that cross blocked ground (`W_ROUTINE_PATH`), and the crowd limits in `game/config/tuning.json` `crowds`: talkable people who can be on one screen (`E_CROWD_TALKABLE`, start or any point they walk to) and people who start on one screen (`W_CROWD_DENSE`).
+The validator checks: arguments of every step (`E_ROUTINE_STEP`), places (`E_ROUTINE_PLACE`), parts of the day (`E_ROUTINE_PHASE`, `E_ROUTINE_CLOCK`), points inside and on open ground (`E_ROUTINE_BOUNDS`, `E_ROUTINE_BLOCKED`) and reachable from the person's start (`E_ROUTINE_UNREACHABLE`), straight painted walks that cross blocked ground (`W_ROUTINE_PATH`; on painted sections only `day` is walked from the start point, other parts start wherever the last left off and the engine finds the way), and the crowd limits in `game/config/tuning.json` `crowds`: talkable people who can be on one screen (`E_CROWD_TALKABLE`, start or any point they walk to) and people who start on one screen (`W_CROWD_DENSE`).
 
 ```json herencia:routines
 {

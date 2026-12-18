@@ -540,6 +540,22 @@
               "next": "dolor"
             },
             {
+              "intent": "vgb.int.shop_pharmacy_throat",
+              "next": "garganta"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_stomach",
+              "next": "estomago"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_fever",
+              "next": "fiebre"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_unwell",
+              "next": "malestar"
+            },
+            {
               "intent": "vgb.int.shop_allergy",
               "next": "alergia"
             },
@@ -570,6 +586,30 @@
             {
               "intent": "vgb.int.shop_need_help",
               "next": "ayuda"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_counter",
+              "next": "mostrador"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_wait",
+              "next": "espera"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_scale",
+              "next": "bascula"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_decline_detail",
+              "next": "reserva"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_urgent",
+              "next": "urgencia"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
             }
           ],
           "on_unclear": "aclara",
@@ -593,12 +633,8 @@
           "type": "choice",
           "options": [
             {
-              "text": "vgb.str.shop_option_greet",
-              "next": "saludo"
-            },
-            {
-              "text": "vgb.str.shop_option_headache",
-              "next": "dolor"
+              "text": "vgb.str.shop_farmaceutica_option_symptoms",
+              "next": "sintomas_menu"
             },
             {
               "text": "vgb.str.shop_option_allergy",
@@ -609,16 +645,16 @@
               "next": "consulta_medica"
             },
             {
+              "text": "vgb.str.shop_farmaceutica_option_service",
+              "next": "servicios_menu"
+            },
+            {
               "text": "vgb.str.shop_option_private",
               "next": "discrecion"
             },
             {
-              "text": "vgb.str.shop_option_need_help",
-              "next": "ayuda"
-            },
-            {
-              "text": "vgb.str.shop_option_repeat",
-              "next": "aclara"
+              "text": "vgb.str.shop_farmaceutica_option_urgent",
+              "next": "urgencia"
             },
             {
               "text": "vgb.str.shop_option_refuse",
@@ -638,7 +674,7 @@
           "type": "line",
           "speaker": "vgb.chr.shop_farmaceutica",
           "text": "vgb.str.shop_farmaceutica_dolor",
-          "next": "consulta"
+          "next": "duracion"
         },
         {
           "id": "alergia",
@@ -685,6 +721,273 @@
           "speaker": "vgb.chr.shop_farmaceutica",
           "text": "vgb.str.shop_farmaceutica_ayuda",
           "next": "consulta"
+        },
+        {
+          "id": "sintomas_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.shop_option_headache",
+              "next": "dolor"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_throat",
+              "next": "garganta"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_stomach",
+              "next": "estomago"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_fever",
+              "next": "fiebre"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_unwell",
+              "next": "malestar"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_back",
+              "next": "consulta_menu"
+            }
+          ]
+        },
+        {
+          "id": "servicios_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.shop_farmaceutica_option_counter",
+              "next": "mostrador"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_wait",
+              "next": "espera"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_scale",
+              "next": "bascula"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_decline",
+              "next": "reserva"
+            },
+            {
+              "text": "vgb.str.shop_option_need_help",
+              "next": "ayuda"
+            },
+            {
+              "text": "vgb.str.shop_option_repeat",
+              "next": "aclara"
+            },
+            {
+              "text": "vgb.str.shop_option_greet",
+              "next": "saludo"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_back",
+              "next": "consulta_menu"
+            }
+          ]
+        },
+        {
+          "id": "garganta",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_garganta",
+          "next": "duracion"
+        },
+        {
+          "id": "estomago",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_estomago",
+          "next": "duracion"
+        },
+        {
+          "id": "fiebre",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_fiebre",
+          "next": "duracion"
+        },
+        {
+          "id": "malestar",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_malestar",
+          "next": "consulta"
+        },
+        {
+          "id": "mostrador",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_mostrador",
+          "next": "consulta"
+        },
+        {
+          "id": "espera",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_espera",
+          "next": "consulta"
+        },
+        {
+          "id": "bascula",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_bascula",
+          "next": "consulta"
+        },
+        {
+          "id": "reserva",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_reserva",
+          "next": "consulta"
+        },
+        {
+          "id": "urgencia",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_urgencia",
+          "next": "fin"
+        },
+        {
+          "id": "hoy",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_hoy",
+          "next": "consulta"
+        },
+        {
+          "id": "ayer",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_ayer",
+          "next": "consulta"
+        },
+        {
+          "id": "dias",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_dias",
+          "next": "consulta"
+        },
+        {
+          "id": "incierto",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_incierto",
+          "next": "consulta"
+        },
+        {
+          "id": "aclara_duracion",
+          "type": "line",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "text": "vgb.str.shop_farmaceutica_aclara_duracion",
+          "next": "duracion"
+        },
+        {
+          "id": "duracion",
+          "type": "input",
+          "speaker": "vgb.chr.shop_farmaceutica",
+          "prompt": "vgb.str.shop_farmaceutica_duracion_prompt",
+          "accept": [
+            {
+              "intent": "vgb.int.shop_pharmacy_today",
+              "next": "hoy"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_yesterday",
+              "next": "ayer"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_days",
+              "next": "dias"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_unsure",
+              "next": "incierto"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_decline_detail",
+              "next": "reserva"
+            },
+            {
+              "intent": "vgb.int.shop_pharmacy_urgent",
+              "next": "urgencia"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "aclara_duracion"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "aclara_duracion",
+          "on_unmatched": "aclara_duracion",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.shop_farmaceutica_duracion_h1"
+            },
+            {
+              "id": "h2",
+              "tier": 2,
+              "text": "vgb.str.shop_farmaceutica_duracion_h2"
+            }
+          ],
+          "menu": "duracion_menu"
+        },
+        {
+          "id": "duracion_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.shop_farmaceutica_option_today",
+              "next": "hoy"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_yesterday",
+              "next": "ayer"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_days",
+              "next": "dias"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_unsure",
+              "next": "incierto"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_decline",
+              "next": "reserva"
+            },
+            {
+              "text": "vgb.str.shop_option_repeat",
+              "next": "aclara_duracion"
+            },
+            {
+              "text": "vgb.str.shop_farmaceutica_option_urgent",
+              "next": "urgencia"
+            },
+            {
+              "text": "vgb.str.shop_option_refuse",
+              "next": "adios"
+            }
+          ]
         }
       ]
     },
