@@ -1,0 +1,251 @@
+{
+ "pieces": [
+  {
+   "id": "rear_house",
+   "kind": "building",
+   "image": "art/painted/market/pieces/rear_house.png",
+   "source": "rear-house.png",
+   "at": [634, 195],
+   "footprint": [
+    -68,
+    -17,
+    137,
+    20
+   ]
+  },
+  {
+   "id": "hall",
+   "kind": "building",
+   "image": "art/painted/market/pieces/hall.png",
+   "source": "hall.png",
+   "at": [446, 232],
+   "footprint": [
+    -117,
+    -18,
+    234,
+    21
+   ]
+  },
+  {
+   "id": "lane_shop",
+   "kind": "building",
+   "image": "art/painted/market/pieces/lane_shop.png",
+   "source": "lane-shop.png",
+   "at": [623, 229],
+   "footprint": [
+    -74,
+    -17,
+    149,
+    20
+   ]
+  },
+  {
+   "id": "stall_blue_vegetables",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_blue_vegetables.png",
+   "source": "stall-blue-vegetables.png",
+   "at": [387, 395],
+   "footprint": [
+    -43,
+    -21,
+    87,
+    23
+   ]
+  },
+  {
+   "id": "stall_green_fruit",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_green_fruit.png",
+   "source": "stall-green-fruit.png",
+   "at": [482, 395],
+   "footprint": [
+    -43,
+    -21,
+    87,
+    23
+   ]
+  },
+  {
+   "id": "stall_rose_flowers",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_rose_flowers.png",
+   "source": "stall-rose-flowers.png",
+   "at": [577, 395],
+   "footprint": [
+    -43,
+    -21,
+    87,
+    23
+   ]
+  },
+  {
+   "id": "stall_orange_produce",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_orange_produce.png",
+   "source": "stall-orange-produce.png",
+   "at": [672, 395],
+   "footprint": [
+    -43,
+    -21,
+    87,
+    23
+   ]
+  },
+  {
+   "id": "stall_ochre_chiles",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_ochre_chiles.png",
+   "source": "stall-ochre-chiles.png",
+   "at": [226, 295],
+   "footprint": [
+    -40,
+    -21,
+    82,
+    23
+   ]
+  },
+  {
+   "id": "stall_burgundy_dry_goods",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_burgundy_dry_goods.png",
+   "source": "stall-burgundy-dry-goods.png",
+   "at": [303, 367],
+   "footprint": [
+    -39,
+    -21,
+    79,
+    24
+   ]
+  },
+  {
+   "id": "stall_turquoise_fruit",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_turquoise_fruit.png",
+   "source": "stall-turquoise-fruit.png",
+   "at": [796, 360],
+   "footprint": [
+    -37,
+    -21,
+    74,
+    23
+   ]
+  },
+  {
+   "id": "stall_fonda",
+   "kind": "stall",
+   "image": "art/painted/market/pieces/stall_fonda.png",
+   "source": "stall-fonda.png",
+   "at": [588, 270],
+   "footprint": [
+    -39,
+    -21,
+    79,
+    23
+   ]
+  },
+  {
+   "id": "public_tap",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/public_tap.png",
+   "source": "public-tap.png",
+   "at": [677, 275],
+   "footprint": [
+    -15,
+    -15,
+    30,
+    17
+   ]
+  },
+  {
+   "id": "lamp_west",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_west.png",
+   "source": "lamp-west.png",
+   "at": [543, 278],
+   "footprint": [
+    -9,
+    -11,
+    20,
+    13
+   ]
+  },
+  {
+   "id": "lamp_east",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_east.png",
+   "source": "lamp-east.png",
+   "at": [765, 280],
+   "footprint": [
+    -9,
+    -10,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "produce_crates",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/produce_crates.png",
+   "source": "produce-crates.png",
+   "at": [761, 395],
+   "footprint": [
+    -14,
+    -14,
+    28,
+    16
+   ]
+  },
+  {
+   "id": "motorcycle",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/motorcycle.png",
+   "source": "motorcycle.png",
+   "at": [264, 328],
+   "footprint": [
+    -17,
+    -19,
+    36,
+    21
+   ]
+  },
+  {
+   "id": "fonda_chairs",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/fonda_chairs.png",
+   "source": "fonda-chairs.png",
+   "at": [615, 272],
+   "footprint": [
+    -16,
+    -17,
+    34,
+    20
+   ]
+  },
+  {
+   "id": "chile_baskets",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/chile_baskets.png",
+   "source": "chile-baskets.png",
+   "at": [313, 395],
+   "footprint": [
+    -12,
+    -13,
+    25,
+    15
+   ]
+  },
+  {
+   "id": "flower_tins",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/flower_tins.png",
+   "source": "flower-tins.png",
+   "at": [197, 390],
+   "footprint": [
+    -15,
+    -15,
+    30,
+    17
+   ]
+  }
+ ]
+}

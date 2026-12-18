@@ -46,7 +46,13 @@ PALETTE = "vgb.palette.market"
 LOCKED = ("shadow", "stone", "ground", "structure")
 MAX_PAL = 80
 
-GROUND = {"objects/square-house-west.png", "objects/square-house-center.png", "objects/square-house-east.png"}
+GROUND = {"objects/square-house-west.png", "objects/square-house-center.png", "objects/square-house-east.png",
+          "objects/climbing-lane.png"}   # the lane stair is ground: people climb ON it, never behind it
+FIXED = {"objects/shade-tree-trunk.png"}   # its crown is in the overhead, so the trunk stays put
+PIECES = ROOT / "art/painted/market/pieces.json"      # movable pieces, edited by hand or with the Placer
+PIECE_REL = "art/painted/market/pieces"
+PIECE_DIR = ROOT / PIECE_REL
+PLACER = ROOT / "art/painted/market/placer"            # 1x canvas, overhead and walk for the Placer
 # The square's top rows are the tops of its facades seen head on; under Chat's back-yard roofs they read as a cut
 # stripe. The two sections never share the camera (no walk between them over the wall), so the market keeps Chat's
 # own bottom edge; set True to paste the exact strip (e.g. for a town-map compose).
@@ -74,6 +80,44 @@ def box_half(path: Path) -> np.ndarray:
     rgb = np.asarray(Image.fromarray(a[..., :3]).reduce(2))
     alpha = a[::2, ::2, 3]
     return np.dstack([rgb, alpha]).copy()
+
+
+def _rect(r) -> dict:
+    x0, y0, x1, y1 = (v // 2 for v in r)
+    return {"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0}
+
+
+def _piece_image(path: Path, pal, pal_lab) -> np.ndarray:
+    """Chat's 2x stand-alone sprite at 1x: padded to even size, box-halved, palette snapped."""
+    a = np.asarray(Image.open(path).convert("RGBA"))
+    h, w = a.shape[:2]
+    pad = np.zeros((h + h % 2, w + w % 2, 4), np.uint8)
+    pad[:h, :w] = a
+    rgb = np.asarray(Image.fromarray(pad[..., :3]).reduce(2))
+    alpha = np.maximum.reduce([pad[0::2, 0::2, 3], pad[1::2, 0::2, 3], pad[0::2, 1::2, 3], pad[1::2, 1::2, 3]])
+    out = snap(np.dstack([rgb, alpha]).copy(), pal, pal_lab)
+    return out
+
+
+def _initial_pieces(man: dict, pal, pal_lab) -> list[dict]:
+    """First run: one piece per object Chat registered, where he painted it."""
+    out = []
+    for a in man["assets"]:
+        if a["file"] in GROUND or a["file"] in FIXED:
+            continue
+        src = Path(a["standalone"]).name
+        img = _piece_image(SRC / "standalone" / src, pal, pal_lab)
+        h, w = img.shape[:2]
+        left, top = a["xy"][0] // 2, a["xy"][1] // 2
+        at = [left + (w - 1) // 2, top + h]
+        pc = {"id": Path(src).stem.replace("-", "_"), "kind": a["kind"], "image": f"{PIECE_REL}/{Path(src).stem.replace('-', '_')}.png",
+              "source": src, "at": at}
+        r = a.get("collision_footprint_2x", {}).get("rect")
+        if r:
+            q = _rect(r)
+            pc["footprint"] = [q["x"] - at[0], q["y"] - at[1], q["w"], q["h"]]
+        out.append(pc)
+    return out
 
 
 def flights(mask: np.ndarray) -> list[dict]:
@@ -112,44 +156,61 @@ def main() -> None:
     pal = np.vstack([locked, free]); pal_lab = _lab(pal)
 
     OUT.mkdir(parents=True, exist_ok=True)
+    PLACER.mkdir(parents=True, exist_ok=True)
+    PIECE_DIR.mkdir(parents=True, exist_ok=True)
     ground = Image.new("RGBA", (W, H))
-    cutouts, cut_px = [], {}
+    cutouts, solids = [], []
     assets = {a["file"]: a for a in man["assets"]}
-    solids = []
+    walk = box_half(SRC / "walk-mask.png") > 127
     for f in order:
-        a = snap(layers[f], pal, pal_lab)
         if f == "ground.png" or f in GROUND:
-            ground.alpha_composite(Image.fromarray(a))
-            continue
-        name = Path(f).stem.replace("-", "_")
-        if f == "overhead.png":
-            Image.fromarray(a).save(OUT / "overhead.png")
-            continue
-        base = int(assets[f]["base"][1]) // 2
-        cut_px[f] = a
-        cutouts.append({"image": f"{REL}/{name}.png", "base_y": min(base, H), "_f": f})
-        r = assets[f].get("collision_footprint_2x", {}).get("rect")
-        if r:
-            x0, y0, x1, y1 = (v // 2 for v in r)
-            solids.append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0})
+            ground.alpha_composite(Image.fromarray(snap(layers[f], pal, pal_lab)))
+        elif f == "overhead.png":
+            ov = snap(layers[f], pal, pal_lab)
+            Image.fromarray(ov).save(OUT / "overhead.png")
+            Image.fromarray(ov).save(PLACER / "overhead.png")
+        elif f in FIXED:
+            a = snap(layers[f], pal, pal_lab)
+            name = Path(f).stem.replace("-", "_")
+            Image.fromarray(a).save(OUT / f"{name}.png")
+            cutouts.append({"image": f"{REL}/{name}.png", "base_y": int(assets[f]["base"][1]) // 2})
+            solids.append(_rect(assets[f]["collision_footprint_2x"]["rect"]))
+        # every other object is a movable piece (below); its painted spot in Chat's walk mask is opened again
+        r = assets.get(f, {}).get("collision_footprint_2x", {}).get("rect")
+        if r and f not in FIXED:
+            q = _rect(r)
+            walk[q["y"]:q["y"] + q["h"], q["x"]:q["x"] + q["w"]] = True
     g = np.asarray(ground).copy()
     assert g[..., 3].min() == 255, "ground has holes"
     if PASTE_STRIP:
         g[sy:sy + strip.shape[0], sx:sx + strip.shape[1]] = strip   # the square's own top rows, exact
     Image.fromarray(g).save(OUT / "ground.png")
+    Image.fromarray(g).save(PLACER / "ground.png")
+
+    # movable pieces (Placer): Chat's complete stand-alone sprites, placed by "at" = image bottom centre
+    if not PIECES.exists():
+        PIECES.write_text(_dump({"pieces": _initial_pieces(man, pal, pal_lab)}), encoding="utf-8")
+    pieces = json.loads(PIECES.read_text(encoding="utf-8"))["pieces"]
+    for pc in pieces:
+        img = _piece_image(SRC / "standalone" / pc["source"], pal, pal_lab)
+        Image.fromarray(img).save(PIECE_DIR / f"{pc['id']}.png")
+        h, w = img.shape[:2]
+        x0, y0 = pc["at"][0] - (w - 1) // 2, pc["at"][1] - h
+        full = np.zeros((H, W, 4), np.uint8)
+        sx0, sy0 = max(0, -x0), max(0, -y0)
+        dx0, dy0 = max(0, x0), max(0, y0)
+        cw, ch = min(w - sx0, W - dx0), min(h - sy0, H - dy0)
+        if cw > 0 and ch > 0:
+            full[dy0:dy0 + ch, dx0:dx0 + cw] = img[sy0:sy0 + ch, sx0:sx0 + cw]
+        Image.fromarray(full).save(OUT / f"{pc['id']}.png")
+        cutouts.append({"image": f"{REL}/{pc['id']}.png", "base_y": max(0, min(int(pc["at"][1]), H))})
+        if pc.get("footprint"):
+            fx, fy, fw, fh = pc["footprint"]
+            q = {"x": pc["at"][0] + fx, "y": pc["at"][1] + fy, "w": fw, "h": fh}
+            solids.append(q)
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
-    # Where the game's base-line sort draws a cut-out over one Chat painted on top of it, give the overlap to the
-    # one Chat put in front (it is drawn underneath in game, so its pixels show through the hole).
-    rank = {c["_f"]: i for i, c in enumerate(cutouts)}
-    stack = [f for f in order if f in cut_px]
-    for i, under in enumerate(stack):
-        for over in stack[i + 1:]:
-            if rank[under] > rank[over]:
-                cut_px[under][cut_px[over][..., 3] > 0, 3] = 0
-    for c in cutouts:
-        Image.fromarray(cut_px[c["_f"]]).save(OUT / Path(c["image"]).name)
-        del c["_f"]
-    walk = box_half(SRC / "walk-mask.png") > 127
+    walk_img = Image.fromarray((walk * 255).astype(np.uint8))
+    walk_img.save(PLACER / "walk.png")
     stairs = box_half(SRC / "stairs-mask.png") > 127
     walk_rects = rects(walk)
 

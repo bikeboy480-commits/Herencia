@@ -40,7 +40,7 @@ func _run() -> void:
 	await _shot("3_stalls")
 	_at(scene, Vector2(200, 170), "up", 11.0)
 	await _shot("4_west_steps")
-	_at(scene, Vector2(770, 248), "up", 11.0)
+	_at(scene, Vector2(830, 120), "up", 11.0)
 	await _shot("5_lane_foot")
 	_at(scene, Vector2(450, 300), "down", 19.0)
 	await _shot("6_plaza_dusk")
