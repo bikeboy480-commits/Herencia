@@ -1158,6 +1158,10 @@
       "input": "Me duele la cabeza",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1165,7 +1169,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_headache"
@@ -1176,6 +1186,10 @@
       "input": "Tengo dolor de cabeza",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1183,7 +1197,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_headache"
@@ -1194,6 +1214,10 @@
       "input": "Me está doliendo la cabeza",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1201,7 +1225,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_headache"
@@ -1212,6 +1242,10 @@
       "input": "Me duele mucho la cabeza",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1219,7 +1253,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_headache"
@@ -1230,6 +1270,10 @@
       "input": "Tengo una alergia",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1237,7 +1281,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_allergy"
@@ -1248,6 +1298,10 @@
       "input": "Tengo alergias",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1255,7 +1309,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_allergy"
@@ -1266,6 +1326,10 @@
       "input": "Soy alérgico",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1273,7 +1337,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_allergy"
@@ -1284,6 +1354,10 @@
       "input": "Soy alérgica",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1291,7 +1365,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_allergy"
@@ -1302,6 +1382,10 @@
       "input": "Tengo alergia a un medicamento",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1309,7 +1393,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_allergy"
@@ -1320,6 +1410,10 @@
       "input": "Necesito ver a un médico",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1327,7 +1421,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_see_doctor"
@@ -1338,6 +1438,10 @@
       "input": "Necesito hablar con un médico",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1345,7 +1449,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_see_doctor"
@@ -1356,6 +1466,10 @@
       "input": "Quisiera consultar a un médico",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1363,7 +1477,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_see_doctor"
@@ -1374,6 +1494,10 @@
       "input": "¿Dónde puedo consultar a un médico?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1381,7 +1505,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_see_doctor"
@@ -1392,6 +1522,10 @@
       "input": "Busco un médico",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1399,7 +1533,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_see_doctor"
@@ -1410,6 +1550,10 @@
       "input": "¿Podemos hablar en privado?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1417,7 +1561,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_private"
@@ -1428,6 +1578,10 @@
       "input": "¿Puedo hablar con usted en privado?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1435,7 +1589,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_private"
@@ -1446,6 +1606,10 @@
       "input": "¿Podemos hablar a solas?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1453,7 +1617,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_private"
@@ -1464,6 +1634,10 @@
       "input": "Quisiera hablar en privado",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1471,7 +1645,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_private"
@@ -1482,6 +1662,10 @@
       "input": "¿Me repite, por favor?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1489,7 +1673,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -1500,6 +1690,10 @@
       "input": "Gracias.",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1507,7 +1701,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.thanks"
@@ -1518,6 +1718,10 @@
       "input": "No, gracias.",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1525,7 +1729,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.refuse"
@@ -1536,6 +1746,10 @@
       "input": "¡BUENOS DÍAS!",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1543,7 +1757,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.greet"
@@ -1554,6 +1774,10 @@
       "input": "No entendí",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1561,7 +1785,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -1572,6 +1802,10 @@
       "input": "No me duele la cabeza",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1579,7 +1813,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -1590,6 +1830,10 @@
       "input": "¿Dónde está la estación de tren?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -1597,7 +1841,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -2161,6 +2411,10 @@
       "input": "podemos hablar en privado",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2168,7 +2422,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_private"
@@ -2612,6 +2872,10 @@
       "input": "¿Me puede ayudar?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2619,7 +2883,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2630,6 +2900,10 @@
       "input": "Necesito ayuda",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2637,7 +2911,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2648,6 +2928,10 @@
       "input": "¿Me ayuda?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2655,7 +2939,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2666,6 +2956,10 @@
       "input": "¿Me podría ayudar?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2673,7 +2967,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2684,6 +2984,10 @@
       "input": "¿Me puede orientar?",
       "candidates": [
         "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
         "vgb.int.shop_allergy",
         "vgb.int.shop_see_doctor",
         "vgb.int.shop_private",
@@ -2691,7 +2995,13 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -6224,6 +6534,4583 @@
       ],
       "expect": {
         "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_325",
+      "input": "Dolor de cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_326",
+      "input": "Tengo mucho dolor de cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_327",
+      "input": "Me anda doliendo la cabeza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_headache"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_328",
+      "input": "Alergia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_329",
+      "input": "Alergias",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_330",
+      "input": "Tengo alergia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_331",
+      "input": "Tengo alergia a medicamentos",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_332",
+      "input": "Soy alérgico a un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_333",
+      "input": "Soy alérgica a un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_334",
+      "input": "Soy alérgico a algunos medicamentos",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_335",
+      "input": "Soy alérgica a algunos medicamentos",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_allergy"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_336",
+      "input": "Un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_337",
+      "input": "Un doctor",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_338",
+      "input": "Necesito un doctor",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_339",
+      "input": "Necesito un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_340",
+      "input": "Quiero ver a un doctor",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_341",
+      "input": "Quiero ver a un médico",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_342",
+      "input": "¿Dónde hay un doctor?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_343",
+      "input": "¿Dónde hay un médico?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_344",
+      "input": "¿Dónde puedo ver a un doctor?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_345",
+      "input": "¿Hay consulta médica?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_346",
+      "input": "¿Hay un doctor aquí?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_347",
+      "input": "¿Hay médico?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_348",
+      "input": "¿Se puede consultar a un médico?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_349",
+      "input": "¿Tienen consultorio?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_see_doctor"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_350",
+      "input": "En privado, por favor",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_351",
+      "input": "En privado",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_352",
+      "input": "¿Podemos hablar en voz baja?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_353",
+      "input": "¿Podemos hablar bajito?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_354",
+      "input": "¿Podemos hablar tantito en privado?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_355",
+      "input": "¿Puedo decirle algo en privado?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_356",
+      "input": "¿Podemos hablar sin que nos oigan?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_private"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_357",
+      "input": "Me duele la garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_358",
+      "input": "Dolor de garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_359",
+      "input": "Tengo dolor de garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_360",
+      "input": "Me está doliendo la garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_361",
+      "input": "Me duele mucho la garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_362",
+      "input": "Me arde la garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_363",
+      "input": "Tengo la garganta irritada",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_364",
+      "input": "Traigo dolor de garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_throat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_365",
+      "input": "Me duele el estómago",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_366",
+      "input": "Dolor de estómago",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_367",
+      "input": "Tengo dolor de estómago",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_368",
+      "input": "Me está doliendo el estómago",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_369",
+      "input": "Me duele mucho el estómago",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_370",
+      "input": "Me duele la panza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_371",
+      "input": "Me anda doliendo la panza",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_372",
+      "input": "Me duele el abdomen",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_373",
+      "input": "Tengo dolor abdominal",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_stomach"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_374",
+      "input": "Tengo fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_375",
+      "input": "Fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_376",
+      "input": "Me dio fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_377",
+      "input": "Tengo mucha fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_378",
+      "input": "Creo que tengo fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_379",
+      "input": "Traigo fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_380",
+      "input": "Tengo calentura",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_fever"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_381",
+      "input": "No me siento bien",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_382",
+      "input": "Me siento mal",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_383",
+      "input": "Me siento enfermo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_384",
+      "input": "Me siento enferma",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_385",
+      "input": "No me encuentro bien",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_386",
+      "input": "Estoy enfermo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_387",
+      "input": "Estoy enferma",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_388",
+      "input": "Me siento un poco mal",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_389",
+      "input": "No sé cómo explicarlo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unwell"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_390",
+      "input": "Desde hoy",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_391",
+      "input": "Hoy",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_392",
+      "input": "Empezó hoy",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_393",
+      "input": "Esta mañana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_394",
+      "input": "Desde esta mañana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_395",
+      "input": "Hoy en la mañana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_396",
+      "input": "Desde hace unas horas",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_397",
+      "input": "Hace unas horas",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_398",
+      "input": "Desde hace rato",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_399",
+      "input": "Hace rato",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_400",
+      "input": "Desde hace una hora",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_today"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_401",
+      "input": "Desde ayer",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_402",
+      "input": "Ayer",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_403",
+      "input": "Empezó ayer",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_404",
+      "input": "Desde anoche",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_405",
+      "input": "Anoche",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_406",
+      "input": "Ayer por la noche",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_407",
+      "input": "Desde ayer en la mañana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_408",
+      "input": "Me empezó ayer",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_yesterday"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_409",
+      "input": "Desde hace unos días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_410",
+      "input": "Hace unos días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_411",
+      "input": "Desde hace varios días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_412",
+      "input": "Hace varios días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_413",
+      "input": "Desde hace dos días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_414",
+      "input": "Hace dos días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_415",
+      "input": "Desde hace tres días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_416",
+      "input": "Hace tres días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_417",
+      "input": "Desde hace cuatro días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_418",
+      "input": "Hace cuatro días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_419",
+      "input": "Desde hace una semana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_420",
+      "input": "Hace una semana",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_421",
+      "input": "Llevo varios días",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_days"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_422",
+      "input": "No sé",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_423",
+      "input": "No me acuerdo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_424",
+      "input": "No recuerdo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_425",
+      "input": "No estoy seguro",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_426",
+      "input": "No estoy segura",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_427",
+      "input": "No sé desde cuándo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_428",
+      "input": "No recuerdo cuándo empezó",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_429",
+      "input": "No sabría decirle",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_unsure"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_430",
+      "input": "Prefiero no decirlo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_431",
+      "input": "Prefiero no decirlo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_432",
+      "input": "Prefiero no hablar de eso",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_433",
+      "input": "Prefiero no hablar de eso",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_434",
+      "input": "No quiero decirlo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_435",
+      "input": "No quiero decirlo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_436",
+      "input": "No quisiera hablar de eso",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_437",
+      "input": "No quisiera hablar de eso",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_438",
+      "input": "No le quiero dar detalles",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_439",
+      "input": "No le quiero dar detalles",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_440",
+      "input": "Es privado",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_441",
+      "input": "Es privado",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_442",
+      "input": "Es personal",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_443",
+      "input": "Es personal",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_444",
+      "input": "Prefiero no dar detalles",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_445",
+      "input": "Prefiero no dar detalles",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_decline_detail"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_446",
+      "input": "¿Dónde están los medicamentos?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_447",
+      "input": "¿Dónde pido los medicamentos?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_448",
+      "input": "¿Se piden aquí los medicamentos?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_449",
+      "input": "Busco un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_450",
+      "input": "Necesito un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_451",
+      "input": "¿Tiene medicamentos?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_452",
+      "input": "Quiero preguntar por un medicamento",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_453",
+      "input": "¿Aquí pido la medicina?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_454",
+      "input": "¿Me puede orientar sobre un medicamento?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_455",
+      "input": "¿Cómo pido un medicamento?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_counter"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_456",
+      "input": "¿Dónde puedo esperar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_457",
+      "input": "¿Dónde me puedo sentar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_458",
+      "input": "¿Puedo sentarme aquí?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_459",
+      "input": "¿Puedo esperar aquí?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_460",
+      "input": "¿Me puedo sentar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_461",
+      "input": "¿Dónde está la banca?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_462",
+      "input": "¿Dónde está la sala de espera?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_463",
+      "input": "¿Hay dónde sentarse?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_wait"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_464",
+      "input": "¿Dónde está la báscula?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_465",
+      "input": "Báscula",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_466",
+      "input": "¿Hay báscula?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_467",
+      "input": "¿Hay una báscula?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_468",
+      "input": "¿Dónde me puedo pesar?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_469",
+      "input": "¿Puedo pesarme?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_470",
+      "input": "¿Dónde me peso?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_scale"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_471",
+      "input": "Necesito ayuda urgente",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_472",
+      "input": "Necesito ayuda urgente",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_473",
+      "input": "Es una emergencia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_474",
+      "input": "Es una emergencia",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_475",
+      "input": "Necesito atención urgente",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_476",
+      "input": "Necesito atención urgente",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_477",
+      "input": "Necesito ayuda de emergencia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_478",
+      "input": "Necesito ayuda de emergencia",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_479",
+      "input": "Es urgente",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_480",
+      "input": "Es urgente",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_481",
+      "input": "Urgente",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_482",
+      "input": "Urgente",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_483",
+      "input": "Llame a emergencias",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_484",
+      "input": "Llame a emergencias",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_485",
+      "input": "¿Puede llamar a emergencias?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_486",
+      "input": "¿Puede llamar a emergencias?",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_487",
+      "input": "Necesito una ambulancia",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_488",
+      "input": "Necesito una ambulancia",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_exp_489",
+      "input": "No puedo respirar",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_exp_490",
+      "input": "No puedo respirar",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pharmacy_urgent"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_shared_491",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_shared_492",
+      "input": "Eso es todo",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_shared_493",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_shared_494",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_shared_495",
+      "input": "Muchas gracias",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative_496",
+      "input": "No me duele la garganta",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative_497",
+      "input": "No tengo fiebre",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative_498",
+      "input": "¿Dónde está la estación del tren?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative_499",
+      "input": "Quiero un refresco",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_consulta_negative_500",
+      "input": "¿Dónde está la panadería?",
+      "candidates": [
+        "vgb.int.shop_headache",
+        "vgb.int.shop_pharmacy_throat",
+        "vgb.int.shop_pharmacy_stomach",
+        "vgb.int.shop_pharmacy_fever",
+        "vgb.int.shop_pharmacy_unwell",
+        "vgb.int.shop_allergy",
+        "vgb.int.shop_see_doctor",
+        "vgb.int.shop_private",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_pharmacy_counter",
+        "vgb.int.shop_pharmacy_wait",
+        "vgb.int.shop_pharmacy_scale",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_shared_501",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_shared_502",
+      "input": "Eso es todo",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_shared_503",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_shared_504",
+      "input": "¿Me repite, por favor?",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_shared_505",
+      "input": "Muchas gracias",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_negative_506",
+      "input": "No empezó ayer",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_negative_507",
+      "input": "No empezó hoy",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_negative_508",
+      "input": "¿Cuánto cuesta el pan?",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "farmaceutica_duracion_negative_509",
+      "input": "Quiero tres tornillos",
+      "candidates": [
+        "vgb.int.shop_pharmacy_today",
+        "vgb.int.shop_pharmacy_yesterday",
+        "vgb.int.shop_pharmacy_days",
+        "vgb.int.shop_pharmacy_unsure",
+        "vgb.int.shop_pharmacy_decline_detail",
+        "vgb.int.shop_pharmacy_urgent",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
       }
     }
   ]
