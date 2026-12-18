@@ -46,6 +46,11 @@ func _run() -> void:
 	talk.panel.listening = false
 	talk._on_heard("quiero un americano por favor", 0.98)
 	await _shot("4_heard_and_served")
+	for i in 6:
+		if talk.runner.view.get("kind") == "choice":
+			break
+		talk.panel.advanced.emit()
+	await _shot("4b_reply_list_with_mic")
 	scene.end_talk()
 	scene.interact(true)
 	talk.panel.advanced.emit()

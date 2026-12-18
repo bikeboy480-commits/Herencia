@@ -235,3 +235,20 @@ func test_walk_up_offers_talk_and_type_buttons_clear_of_the_corner() -> String:
 	if corner < 70.0 or stick < 80.0:
 		return "too close to the corner: talk %.0f stick %.0f" % [corner, stick]
 	return ""
+
+
+func test_reply_lists_can_be_spoken() -> String:
+	var opts := [{"index": 0, "text": "Sí, muy bonito."}, {"index": 1, "text": "Todavía no."}]
+	var got := [PaintedTalk.pick_option("si muy bonito", opts), PaintedTalk.pick_option("sí, muy bonito, gracias", opts),
+		PaintedTalk.pick_option("todavia no", opts), PaintedTalk.pick_option("quiero un taco", opts)]
+	if got != [0, 0, 1, -1]:
+		return "picked %s" % [got]
+	var p := DialoguePanel.new()
+	p.touch_mode = true
+	p.talk_enabled = true
+	p.show_view({"kind": "choice", "text": "¿Ya vio el patio?", "options": opts})
+	var mic := p.mic_visible()
+	p.typing = true
+	var typed := p.mic_visible()
+	p.free()
+	return "" if mic and not typed else "choice mic %s (typing %s)" % [mic, typed]

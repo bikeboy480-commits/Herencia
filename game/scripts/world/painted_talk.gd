@@ -238,7 +238,7 @@ func toggle_talk() -> void:
 
 ## The hold-to-talk mic (touch) and F5 held: starts recording. Without a key, asks for one.
 func talk_down() -> void:
-	if not runner.is_active() or runner.view.get("kind") != "input" or speech.listening:
+	if not runner.is_active() or not runner.view.get("kind") in ["input", "choice"] or speech.listening:
 		return
 	if not speech.has_key():
 		panel.set_typing(true)
@@ -259,16 +259,53 @@ func talk_up() -> void:
 
 ## A heard reply: shown, then matched like typing. Unsure recognition asks again, no penalty.
 func _on_heard(text: String, confidence: float) -> void:
-	if not runner.is_active() or runner.view.get("kind") != "input":
+	if not runner.is_active() or not runner.view.get("kind") in ["input", "choice"]:
 		return
 	if text.strip_edges() == "":
 		panel.set_note(TesterLanguage.ui("No te oí bien. Inténtalo otra vez."))
+		return
+	if runner.view.get("kind") == "choice":
+		var i := pick_option(text, runner.view.get("options", []))
+		if i < 0:
+			panel.set_note(TesterLanguage.ui("Te oí: ") + text + TesterLanguage.ui(". Di una de las respuestas."))
+			return
+		_show(runner.choose(i))
+		if panel.is_open():
+			panel.set_note(TesterLanguage.ui("Te oí: ") + text)
 		return
 	runner.hint_visible = not panel.current_hint().is_empty() or panel.english_shown()
 	var v := runner.submit(text, SpeechInput.is_unsure(text, confidence))
 	_show(v)
 	if panel.is_open():
 		panel.set_note(TesterLanguage.ui("Te oí: ") + text)
+
+
+## The reply list option the spoken words name: its `index`, or -1 when none is close enough.
+## Words are compared without case, accents or punctuation; the heard words may also contain the
+## whole option ("sí, muy bonito, gracias"). Two options about as close is -1 (say it again).
+static func pick_option(heard: String, options: Array) -> int:
+	var h := SpanishText.normalize(heard)
+	if h == "":
+		return -1
+	var best := -1
+	var best_score := 0.0
+	var second := 0.0
+	for o in options:
+		var t := SpanishText.normalize(str(o.get("text", "")))
+		if t == "":
+			continue
+		var score := 1.0 - float(IntentMatcher._distance(h, t, maxi(h.length(), t.length()))) / maxi(h.length(), t.length())
+		if (" " + h + " ").contains(" " + t + " "):
+			score = maxf(score, 0.95)
+		if score > best_score:
+			second = best_score
+			best_score = score
+			best = int(o.get("index", -1))
+		elif score > second:
+			second = score
+	if best_score < 0.6 or best_score - second < 0.1:
+		return -1
+	return best
 
 
 func _on_speech_failed(reason: String) -> void:

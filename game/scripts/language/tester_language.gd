@@ -48,6 +48,8 @@ const EN := {
 	"   F3: oír  F4: lento": "   F3: hear  F4: slow",
 	"   F5 (mantén): hablar": "   F5 (hold): speak",
 	"Mantén el micro y habla": "Hold the mic and speak",
+	"Mantén el micro y di una respuesta, o tócala": "Hold the mic and say a reply, or tap it",
+	". Di una de las respuestas.": ". Say one of the replies.",
 	"Te escucho... suelta para enviar": "I'm listening... let go to send",
 	"Entendiendo...": "Understanding...",
 	"Te oí: ": "I heard: ",

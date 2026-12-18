@@ -72,7 +72,9 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
 - **Talk or type.** On touch, walking up to a person shows two buttons, "Hablar" (also signs)
   and "Escribir". Hablar replies by voice: input prompts show a big hold-to-talk mic above the
   panel's right end and the keyboard stays closed. Escribir opens the keyboard as before. A footer
-  button ("Escribir" / "Hablar") switches mid-conversation. Desktop: E talks, the field is always
+  button ("Escribir" / "Hablar") switches mid-conversation. Reply lists (choice views) show the
+  mic too: the heard words pick the closest option (case, accents and punctuation ignored;
+  PaintedTalk.pick_option), or ask to say one of the replies; tapping still works. Desktop: E talks, the field is always
   there, and F5 is held to speak.
 - **Spoken replies.** Holding the mic (or F5) records; letting go stops after a 0.25 s tail and
   sends it to Deepgram Nova-3 (Spanish). The words heard go to the same matcher as typing and

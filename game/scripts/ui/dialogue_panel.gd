@@ -597,7 +597,7 @@ func set_typing(on: bool) -> void:
 ## The big hold-to-talk mic is shown: touch, an input view's last page, keyboard closed.
 func mic_visible() -> bool:
 	return visible and touch_mode and talk_enabled and not compact and not key_entry \
-		and view.get("kind") == "input" and on_last_page() and not _keyboard_wanted()
+		and view.get("kind") in ["input", "choice"] and on_last_page() and not _keyboard_wanted()
 
 
 func mic_center() -> Vector2:
@@ -1099,6 +1099,8 @@ func _touch_footer(last: bool) -> String:
 		"line":
 			return TesterLanguage.ui("Toca para seguir")
 		"choice":
+			if mic_visible():
+				return TesterLanguage.ui("Te escucho... suelta para enviar") if listening else TesterLanguage.ui("Mantén el micro y di una respuesta, o tócala")
 			return TesterLanguage.ui("Toca una respuesta y tócala otra vez para decirla")
 		"input":
 			if not _keyboard_wanted():
