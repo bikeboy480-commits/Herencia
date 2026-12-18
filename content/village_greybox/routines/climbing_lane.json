@@ -1,0 +1,625 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.climbing_lane",
+   "section": "vgb.section.climbing_lane",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "abuela_escalera",
+     "sprite": "vgb.spr.abuela_1",
+     "speed": 18,
+     "start": [
+      626,
+      1072
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         760,
+         700
+        ]
+       ],
+       [
+        "go",
+        [
+         820,
+         420
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        [
+         760,
+         700
+        ]
+       ],
+       [
+        "go",
+        [
+         626,
+         1072
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         626,
+         1072
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cargador",
+     "sprite": "vgb.spr.res_repair",
+     "speed": 30,
+     "start": [
+      990,
+      20
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         820,
+         420
+        ]
+       ],
+       [
+        "go",
+        [
+         626,
+         1072
+        ]
+       ],
+       [
+        "go",
+        [
+         820,
+         420
+        ]
+       ],
+       [
+        "go",
+        [
+         990,
+         20
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         990,
+         20
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "nino_lado_1",
+     "sprite": "vgb.spr.nino_0",
+     "speed": 54,
+     "start": [
+      200,
+      385
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         560,
+         407
+        ]
+       ],
+       [
+        "go",
+        [
+         762,
+         426
+        ]
+       ],
+       [
+        "go",
+        [
+         780,
+         425
+        ]
+       ],
+       [
+        "go",
+        [
+         570,
+         414
+        ]
+       ],
+       [
+        "go",
+        [
+         560,
+         407
+        ]
+       ],
+       [
+        "go",
+        [
+         200,
+         385
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         160,
+         359
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "nina_lado_1",
+     "sprite": "vgb.spr.nino_3",
+     "speed": 50,
+     "start": [
+      560,
+      407
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         200,
+         385
+        ]
+       ],
+       [
+        "go",
+        [
+         120,
+         375
+        ]
+       ],
+       [
+        "go",
+        [
+         200,
+         385
+        ]
+       ],
+       [
+        "go",
+        [
+         560,
+         407
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         160,
+         359
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vecinas_1",
+     "sprite": "vgb.spr.mujer_4",
+     "speed": 24,
+     "start": [
+      300,
+      392
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         300,
+         392
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         160,
+         359
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         300,
+         392
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vecinas_2",
+     "sprite": "vgb.spr.abuela_4",
+     "speed": 24,
+     "start": [
+      326,
+      394
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         326,
+         394
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         420,
+         391
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         326,
+         394
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tendero_esquina",
+     "sprite": "vgb.spr.res_produce",
+     "speed": 24,
+     "start": [
+      489,
+      399
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         489,
+         399
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         480,
+         399
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         489,
+         399
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vecino_lado_2",
+     "sprite": "vgb.spr.hombre_3",
+     "speed": 26,
+     "start": [
+      10,
+      680
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         400,
+         691
+        ]
+       ],
+       [
+        "go",
+        [
+         674,
+         730
+        ]
+       ],
+       [
+        "go",
+        [
+         671,
+         723
+        ]
+       ],
+       [
+        "go",
+        [
+         662,
+         734
+        ]
+       ],
+       [
+        "go",
+        [
+         400,
+         691
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        8
+       ],
+       [
+        "go",
+        [
+         10,
+         680
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         10,
+         680
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cafe_cliente",
+     "sprite": "vgb.spr.hombre_4",
+     "speed": 0,
+     "start": [
+      560,
+      1066
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "paseo_noche",
+     "sprite": "vgb.spr.mujer_0",
+     "speed": 24,
+     "start": [
+      626,
+      1072
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         700,
+         880
+        ]
+       ],
+       [
+        "go",
+        [
+         780,
+         640
+        ]
+       ],
+       [
+        "go",
+        [
+         700,
+         880
+        ]
+       ],
+       [
+        "go",
+        [
+         626,
+         1072
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         626,
+         1072
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

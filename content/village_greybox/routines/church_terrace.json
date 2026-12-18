@@ -1,0 +1,656 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.church_terrace",
+   "section": "vgb.section.church_terrace",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "chela_flores",
+     "sprite": "vgb.spr.abuela_2",
+     "speed": 24,
+     "start": [
+      116,
+      630
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         116,
+         630
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         116,
+         630
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tamalera",
+     "sprite": "vgb.spr.res_food",
+     "speed": 24,
+     "start": [
+      418,
+      626
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         418,
+         626
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         418,
+         626
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rezando_cruz",
+     "sprite": "vgb.spr.abuela_0",
+     "speed": 24,
+     "start": [
+      231,
+      648
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         231,
+         648
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         327,
+         526
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         231,
+         648
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "senor_banca",
+     "sprite": "vgb.spr.hombre_1",
+     "speed": 24,
+     "start": [
+      168,
+      612
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         168,
+         612
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         168,
+         612
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "feligresa_1",
+     "sprite": "vgb.spr.mujer_2",
+     "speed": 26,
+     "start": [
+      324,
+      724
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         327,
+         526
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        10
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "feligres_2",
+     "sprite": "vgb.spr.hombre_0",
+     "speed": 28,
+     "start": [
+      327,
+      526
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         380,
+         660
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        10
+       ],
+       [
+        "go",
+        [
+         327,
+         526
+        ]
+       ],
+       [
+        "enter",
+        10
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         327,
+         526
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ninos_atrio_1",
+     "sprite": "vgb.spr.nino_1",
+     "speed": 52,
+     "start": [
+      280,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         420,
+         580
+        ]
+       ],
+       [
+        "go",
+        [
+         400,
+         680
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         670
+        ]
+       ],
+       [
+        "go",
+        [
+         280,
+         560
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ninos_atrio_2",
+     "sprite": "vgb.spr.nino_4",
+     "speed": 50,
+     "start": [
+      420,
+      580
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         400,
+         680
+        ]
+       ],
+       [
+        "go",
+        [
+         270,
+         670
+        ]
+       ],
+       [
+        "go",
+        [
+         280,
+         560
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         580
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pareja_mirador",
+     "sprite": "vgb.spr.mujer_3",
+     "speed": 22,
+     "start": [
+      600,
+      560
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         642,
+         400
+        ]
+       ],
+       [
+        "go",
+        [
+         594,
+         198
+        ]
+       ],
+       [
+        "go",
+        [
+         560,
+         195
+        ]
+       ],
+       [
+        "go",
+        [
+         500,
+         195
+        ]
+       ],
+       [
+        "go",
+        [
+         560,
+         195
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        12
+       ],
+       [
+        "go",
+        [
+         606,
+         206
+        ]
+       ],
+       [
+        "go",
+        [
+         642,
+         400
+        ]
+       ],
+       [
+        "go",
+        [
+         600,
+         560
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         324,
+         724
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sacristan",
+     "sprite": "vgb.spr.res_municipal",
+     "speed": 30,
+     "start": [
+      543,
+      526
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         600,
+         600
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        [
+         543,
+         526
+        ]
+       ],
+       [
+        "enter",
+        10
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         543,
+         526
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

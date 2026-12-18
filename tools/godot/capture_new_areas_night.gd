@@ -1,4 +1,4 @@
-## Night screenshots of the newer painted areas (church, terrace, climbing lane, market, riverside west):
+## Night (or any hour) screenshots of the newer painted areas (church, terrace, climbing lane, riverside west):
 ## lit windows and lamp pools from art/painted/<area>/night.json (tools/art/night_kit.py).
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_new_areas_night.gd -- <out_dir> [hour]
 extends SceneTree
@@ -9,7 +9,6 @@ const SHOTS := [
 	["vgb.section.church", "vgb.screen.church_01", "from_square", [[338, 480], [338, 250]]],
 	["vgb.section.church_terrace", "vgb.screen.church_terrace_01", "from_square", [[327, 600], [600, 330]]],
 	["vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", [[430, 330], [640, 800], [480, 960]]],
-	["vgb.section.market", "vgb.screen.market_01", "start", [[560, 300]]],
 	["vgb.section.riverside_west", "vgb.screen.riverside_west_01", "from_main_street", [[460, 380], [880, 330]]],
 ]
 
