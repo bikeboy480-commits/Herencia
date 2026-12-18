@@ -523,6 +523,60 @@
           "lexicon": [
             "vgb.lex.shop_caja"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_6",
+          "text": "¿Aquí se paga?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_7",
+          "text": "¿Dónde puedo pagar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_8",
+          "text": "¿Dónde cobran?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_9",
+          "text": "¿Aquí cobran?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_10",
+          "text": "¿La caja?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_pay_where_11",
+          "text": "¿Dónde hay que pagar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -583,6 +637,78 @@
         {
           "id": "vgb.frm.shop_checkout_5",
           "text": "Vengo a pagar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_6",
+          "text": "¿Me cobra porfa?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_7",
+          "text": "¿Me puede cobrar, por favor?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_8",
+          "text": "Quiero pagar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_9",
+          "text": "Voy a pagar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_10",
+          "text": "Ya escogí mi pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_11",
+          "text": "Ya elegí mi pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_12",
+          "text": "Ya terminé",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_checkout_13",
+          "text": "¿Me hace la cuenta?",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -660,6 +786,117 @@
           "lexicon": [
             "vgb.lex.shop_una"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_6",
+          "text": "1",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_7",
+          "text": "1 pieza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_8",
+          "text": "Llevo una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_9",
+          "text": "Llevo una pieza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_10",
+          "text": "Una pieza por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_11",
+          "text": "Quiero una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_12",
+          "text": "Me llevo una pieza",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_14",
+          "text": "Un pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_one_63",
+          "text": "Una pieza de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_64",
+          "text": "Llevo una pieza de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_one_65",
+          "text": "1 pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
         }
       ]
     },
@@ -732,6 +969,108 @@
           "review_status": "draft",
           "lexicon": [
             "vgb.lex.shop_dos"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_6",
+          "text": "2",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_7",
+          "text": "2 piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_8",
+          "text": "Llevo dos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_9",
+          "text": "Dos piezas por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_10",
+          "text": "Quiero dos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_11",
+          "text": "Me llevo dos piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_13",
+          "text": "Dos panes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_two_62",
+          "text": "Dos piezas de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_63",
+          "text": "Llevo dos piezas de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_two_64",
+          "text": "2 panes dulces",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
           ]
         }
       ]
@@ -806,6 +1145,117 @@
           "lexicon": [
             "vgb.lex.shop_tres"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_6",
+          "text": "3",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_7",
+          "text": "3 piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_8",
+          "text": "Llevo tres",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_9",
+          "text": "Tres piezas por favor",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_10",
+          "text": "Quiero tres",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_11",
+          "text": "Me llevo tres piezas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_12",
+          "text": "Tres panes dulces",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_13",
+          "text": "Tres panes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_count_three_63",
+          "text": "Tres piezas de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_64",
+          "text": "Llevo tres piezas de pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.shop_count_three_65",
+          "text": "3 panes dulces",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_pieza",
+            "vgb.lex.shop_pan_dulce"
+          ]
         }
       ]
     },
@@ -863,6 +1313,87 @@
         {
           "id": "vgb.frm.shop_bread_fresh_5",
           "text": "¿Tiene pan fresco?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_6",
+          "text": "Pan fresco",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_7",
+          "text": "Pan recién hecho",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_8",
+          "text": "¿Está fresco el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_9",
+          "text": "¿Qué salió del horno?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_10",
+          "text": "¿Cuál está recién hecho?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_11",
+          "text": "¿Cuál pan está fresco?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_12",
+          "text": "¿Tiene pan calientito?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_13",
+          "text": "¿Hay pan calientito?",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_fresh_14",
+          "text": "¿Todavía está caliente el pan?",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -930,6 +1461,105 @@
           "lexicon": [
             "vgb.lex.shop_charola"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_6",
+          "text": "¿Cómo escojo el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_7",
+          "text": "¿Cómo agarro el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_8",
+          "text": "¿Me sirvo yo?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_9",
+          "text": "¿Puedo agarrar el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_10",
+          "text": "¿Dónde está la charola?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_11",
+          "text": "¿Dónde están las pinzas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_12",
+          "text": "Charola",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_13",
+          "text": "Pinzas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_14",
+          "text": "¿Uso las pinzas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_15",
+          "text": "¿Dónde tomo una charola?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_choose_16",
+          "text": "¿Agarro una charola?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
         }
       ]
     },
@@ -982,6 +1612,60 @@
         {
           "id": "vgb.frm.shop_bakery_access_4",
           "text": "¿Puedo entrar a donde hacen el pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_5",
+          "text": "¿Puedo pasar?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_6",
+          "text": "¿Puedo entrar al horno?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_7",
+          "text": "¿Puedo entrar aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_8",
+          "text": "¿Puedo entrar atrás?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_9",
+          "text": "¿Puedo ver el horno?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 2,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_access_10",
+          "text": "¿Se puede entrar?",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -1646,6 +2330,87 @@
             "vgb.lex.shop_pan_dulce",
             "vgb.lex.shop_precio"
           ]
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_6",
+          "text": "¿Cuánto vale el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_7",
+          "text": "¿Cuánto sale el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_8",
+          "text": "¿A cómo el pan dulce?",
+          "formality": "neutral",
+          "register": "colloquial",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_9",
+          "text": "¿Cuánto cuesta cada pieza?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_10",
+          "text": "¿Cuánto por pieza?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_11",
+          "text": "¿Cuánto vale una pieza?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_12",
+          "text": "¿Precio del pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_13",
+          "text": "¿Cuánto cuesta un pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_price_14",
+          "text": "¿Cuánto cuestan los panes dulces?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -1703,6 +2468,330 @@
           "text": "¿Me puede orientar?",
           "formality": "neutral",
           "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bread_available",
+      "meaning": "vgb.str.shop_intent_bread_available",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bread_available_1",
+          "text": "¿Qué pan tiene?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_2",
+          "text": "¿Qué panes tiene?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_3",
+          "text": "¿Qué pan hay?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_4",
+          "text": "¿Qué venden aquí?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_6",
+          "text": "¿Hay pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_8",
+          "text": "Pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_14",
+          "text": "¿Dónde está el pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_15",
+          "text": "¿Tienen pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_16",
+          "text": "Busco pan dulce",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_17",
+          "text": "¿Me puede dar pan dulce?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_19",
+          "text": "¿Qué tipo de pan hay?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_20",
+          "text": "¿Qué hay de pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_available_21",
+          "text": "¿Hay pan?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bread_compliment",
+      "meaning": "vgb.str.shop_intent_bread_compliment",
+      "function": "social",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bread_compliment_1",
+          "text": "¡Qué rico huele!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_2",
+          "text": "Huele rico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_3",
+          "text": "Huele muy rico",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_4",
+          "text": "¡Qué bien huele!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_5",
+          "text": "Me gusta el olor a pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_6",
+          "text": "Huele a pan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_7",
+          "text": "Huele delicioso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_8",
+          "text": "¡Qué buen olor!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bread_compliment_9",
+          "text": "¡Qué rico!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_bakery_leave",
+      "meaning": "vgb.str.shop_intent_bakery_leave",
+      "function": "farewell",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.shop_bakery_leave_2",
+          "text": "Nada más estoy viendo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_3",
+          "text": "Solo estoy viendo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_4",
+          "text": "Estoy viendo nada más",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_5",
+          "text": "Hasta luego",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_6",
+          "text": "Adiós",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_7",
+          "text": "Que tenga buen día",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_8",
+          "text": "Eso es todo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_9",
+          "text": "Por ahora nada",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_10",
+          "text": "Luego regreso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.shop_bakery_leave_11",
+          "text": "Gracias, hasta luego",
+          "formality": "neutral",
+          "register": "neutral",
           "usage": "pan_hispanic",
           "difficulty": 1,
           "review_status": "draft"

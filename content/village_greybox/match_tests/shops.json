@@ -6,6 +6,9 @@
       "id": "cajera_consulta_pay_where_1",
       "input": "¿Dónde pago?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -14,7 +17,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -24,6 +28,9 @@
       "id": "cajera_consulta_pay_where_2",
       "input": "¿Dónde se paga?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -32,7 +39,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -42,6 +50,9 @@
       "id": "cajera_consulta_pay_where_3",
       "input": "¿Se paga aquí?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -50,7 +61,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -60,6 +72,9 @@
       "id": "cajera_consulta_pay_where_4",
       "input": "¿Aquí pago?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -68,7 +83,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -78,6 +94,9 @@
       "id": "cajera_consulta_pay_where_5",
       "input": "¿Dónde está la caja?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -86,7 +105,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -96,6 +116,9 @@
       "id": "cajera_consulta_checkout_1",
       "input": "¿Me cobra, por favor?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -104,7 +127,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_checkout"
@@ -114,6 +138,9 @@
       "id": "cajera_consulta_checkout_2",
       "input": "¿Me puede cobrar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -122,7 +149,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_checkout"
@@ -132,6 +160,9 @@
       "id": "cajera_consulta_checkout_3",
       "input": "¿Me cobra?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -140,7 +171,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_checkout"
@@ -150,6 +182,9 @@
       "id": "cajera_consulta_checkout_4",
       "input": "Quisiera pagar",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -158,7 +193,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_checkout"
@@ -168,6 +204,9 @@
       "id": "cajera_consulta_checkout_5",
       "input": "Vengo a pagar",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -176,7 +215,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_checkout"
@@ -186,6 +226,9 @@
       "id": "cajera_consulta_repeat_1",
       "input": "¿Me repite, por favor?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -194,7 +237,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -204,6 +248,9 @@
       "id": "cajera_consulta_thanks_1",
       "input": "Gracias.",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -212,7 +259,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.thanks"
@@ -222,6 +270,9 @@
       "id": "cajera_consulta_refuse_1",
       "input": "No, gracias.",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -230,7 +281,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.refuse"
@@ -240,6 +292,9 @@
       "id": "cajera_consulta_greet",
       "input": "¡BUENOS DÍAS!",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -248,7 +303,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.greet"
@@ -258,6 +314,9 @@
       "id": "cajera_consulta_repair_no_entendi",
       "input": "No entendí",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -266,7 +325,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -276,6 +336,9 @@
       "id": "cajera_consulta_negative",
       "input": "No quiero pagar todavía",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -284,7 +347,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -294,6 +358,9 @@
       "id": "cajera_consulta_off_topic",
       "input": "¿Dónde está la estación de tren?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -302,7 +369,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -317,7 +385,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_one"
@@ -332,7 +401,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_one"
@@ -347,7 +417,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_one"
@@ -362,7 +433,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_one"
@@ -377,7 +449,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_one"
@@ -392,7 +465,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_two"
@@ -407,7 +481,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_two"
@@ -422,7 +497,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_two"
@@ -437,7 +513,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_two"
@@ -452,7 +529,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_two"
@@ -467,7 +545,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_three"
@@ -482,7 +561,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_three"
@@ -497,7 +577,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_three"
@@ -512,7 +593,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_three"
@@ -527,7 +609,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_count_three"
@@ -542,7 +625,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -557,7 +641,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.thanks"
@@ -572,7 +657,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.refuse"
@@ -587,7 +673,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -602,7 +689,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -617,7 +705,8 @@
         "vgb.int.shop_count_three",
         "pdp.int.repeat",
         "pdp.int.thanks",
-        "pdp.int.refuse"
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -627,6 +716,9 @@
       "id": "panadero_consulta_bread_fresh_1",
       "input": "¿Hay pan recién hecho?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -634,7 +726,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -644,6 +737,9 @@
       "id": "panadero_consulta_bread_fresh_2",
       "input": "¿Tiene pan recién hecho?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -651,7 +747,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -661,6 +758,9 @@
       "id": "panadero_consulta_bread_fresh_3",
       "input": "¿Qué pan acaba de salir?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -668,7 +768,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -678,6 +779,9 @@
       "id": "panadero_consulta_bread_fresh_4",
       "input": "¿Hay pan fresco?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -685,7 +789,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -695,6 +800,9 @@
       "id": "panadero_consulta_bread_fresh_5",
       "input": "¿Tiene pan fresco?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -702,7 +810,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -712,6 +821,9 @@
       "id": "panadero_consulta_bread_choose_1",
       "input": "¿Cómo elijo el pan?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -719,7 +831,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_choose"
@@ -729,6 +842,9 @@
       "id": "panadero_consulta_bread_choose_2",
       "input": "¿Cómo le hago para escoger el pan?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -736,7 +852,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_choose"
@@ -746,6 +863,9 @@
       "id": "panadero_consulta_bread_choose_3",
       "input": "¿Puedo escoger el pan yo?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -753,7 +873,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_choose"
@@ -763,6 +884,9 @@
       "id": "panadero_consulta_bread_choose_4",
       "input": "¿Cómo se compra el pan aquí?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -770,7 +894,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_choose"
@@ -780,6 +905,9 @@
       "id": "panadero_consulta_bread_choose_5",
       "input": "¿Dónde están las charolas?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -787,7 +915,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_choose"
@@ -797,6 +926,9 @@
       "id": "panadero_consulta_bakery_access_1",
       "input": "¿Puedo pasar al horno?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -804,7 +936,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bakery_access"
@@ -814,6 +947,9 @@
       "id": "panadero_consulta_bakery_access_2",
       "input": "¿Puedo pasar por aquí?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -821,7 +957,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bakery_access"
@@ -831,6 +968,9 @@
       "id": "panadero_consulta_bakery_access_3",
       "input": "¿Se puede pasar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -838,7 +978,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bakery_access"
@@ -848,6 +989,9 @@
       "id": "panadero_consulta_bakery_access_4",
       "input": "¿Puedo entrar a donde hacen el pan?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -855,7 +999,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bakery_access"
@@ -865,6 +1010,9 @@
       "id": "panadero_consulta_repeat_1",
       "input": "¿Me repite, por favor?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -872,7 +1020,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -882,6 +1031,9 @@
       "id": "panadero_consulta_thanks_1",
       "input": "Gracias.",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -889,7 +1041,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.thanks"
@@ -899,6 +1052,9 @@
       "id": "panadero_consulta_refuse_1",
       "input": "No, gracias.",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -906,7 +1062,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.refuse"
@@ -916,6 +1073,9 @@
       "id": "panadero_consulta_greet",
       "input": "¡BUENOS DÍAS!",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -923,7 +1083,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.greet"
@@ -933,6 +1094,9 @@
       "id": "panadero_consulta_repair_no_entendi",
       "input": "No entendí",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -940,7 +1104,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.repeat"
@@ -950,6 +1115,9 @@
       "id": "panadero_consulta_negative",
       "input": "No hay pan fresco",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -957,7 +1125,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -967,6 +1136,9 @@
       "id": "panadero_consulta_off_topic",
       "input": "¿Dónde está la estación de tren?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -974,7 +1146,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "result": "no_match"
@@ -1944,6 +2117,9 @@
       "id": "cajera_consulta_normalized",
       "input": "DONDE PAGO",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -1952,7 +2128,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_pay_where"
@@ -1962,6 +2139,9 @@
       "id": "panadero_consulta_normalized",
       "input": "hay pan recien hecho",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -1969,7 +2149,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_fresh"
@@ -2039,6 +2220,9 @@
       "id": "cajera_consulta_bread_price_1",
       "input": "¿Cuánto cuesta el pan dulce?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2047,7 +2231,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_price"
@@ -2057,6 +2242,9 @@
       "id": "cajera_consulta_bread_price_2",
       "input": "¿A cómo está el pan dulce?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2065,7 +2253,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_price"
@@ -2075,6 +2264,9 @@
       "id": "cajera_consulta_bread_price_3",
       "input": "¿Cuánto cuesta una pieza?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2083,7 +2275,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_price"
@@ -2093,6 +2286,9 @@
       "id": "cajera_consulta_bread_price_4",
       "input": "¿A cómo la pieza?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2101,7 +2297,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_price"
@@ -2111,6 +2308,9 @@
       "id": "cajera_consulta_bread_price_5",
       "input": "¿Qué precio tiene el pan dulce?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2119,7 +2319,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_bread_price"
@@ -2129,6 +2330,9 @@
       "id": "cajera_consulta_common_price_1",
       "input": "¿Cuánto cuesta?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2137,7 +2341,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.ask_price"
@@ -2147,6 +2352,9 @@
       "id": "cajera_consulta_common_price_2",
       "input": "¿Cuánto es?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2155,7 +2363,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.ask_price"
@@ -2165,6 +2374,9 @@
       "id": "cajera_consulta_common_price_3",
       "input": "¿Cuánto cuesta el pan?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2173,7 +2385,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "pdp.int.ask_price"
@@ -2183,6 +2396,9 @@
       "id": "cajera_consulta_help_1",
       "input": "¿Me puede ayudar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2191,7 +2407,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2201,6 +2418,9 @@
       "id": "cajera_consulta_help_2",
       "input": "Necesito ayuda",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2209,7 +2429,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2219,6 +2440,9 @@
       "id": "cajera_consulta_help_3",
       "input": "¿Me ayuda?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2227,7 +2451,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2237,6 +2462,9 @@
       "id": "cajera_consulta_help_4",
       "input": "¿Me podría ayudar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2245,7 +2473,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2255,6 +2484,9 @@
       "id": "cajera_consulta_help_5",
       "input": "¿Me puede orientar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_pay_where",
         "vgb.int.shop_bread_price",
         "pdp.int.ask_price",
@@ -2263,7 +2495,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2273,6 +2506,9 @@
       "id": "panadero_consulta_help_1",
       "input": "¿Me puede ayudar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -2280,7 +2516,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2290,6 +2527,9 @@
       "id": "panadero_consulta_help_2",
       "input": "Necesito ayuda",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -2297,7 +2537,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2307,6 +2548,9 @@
       "id": "panadero_consulta_help_3",
       "input": "¿Me ayuda?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -2314,7 +2558,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2324,6 +2569,9 @@
       "id": "panadero_consulta_help_4",
       "input": "¿Me podría ayudar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -2331,7 +2579,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2341,6 +2590,9 @@
       "id": "panadero_consulta_help_5",
       "input": "¿Me puede orientar?",
       "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
         "vgb.int.shop_bread_fresh",
         "vgb.int.shop_bread_choose",
         "vgb.int.shop_bakery_access",
@@ -2348,7 +2600,8 @@
         "pdp.int.thanks",
         "pdp.int.refuse",
         "pdp.int.greet",
-        "vgb.int.shop_need_help"
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
@@ -2522,6 +2775,3455 @@
       ],
       "expect": {
         "intent": "vgb.int.shop_need_help"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_153",
+      "input": "¿Aquí se paga?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_154",
+      "input": "¿Dónde puedo pagar?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_155",
+      "input": "¿Dónde cobran?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_156",
+      "input": "¿Aquí cobran?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_157",
+      "input": "¿La caja?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_158",
+      "input": "¿Dónde hay que pagar?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_pay_where"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_159",
+      "input": "¿Me cobra porfa?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_160",
+      "input": "¿Me puede cobrar, por favor?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_161",
+      "input": "Quiero pagar",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_162",
+      "input": "Voy a pagar",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_163",
+      "input": "Ya escogí mi pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_164",
+      "input": "Ya elegí mi pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_165",
+      "input": "Ya terminé",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_166",
+      "input": "¿Me hace la cuenta?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_checkout"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_167",
+      "input": "¿Cuánto vale el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_168",
+      "input": "¿Cuánto sale el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_169",
+      "input": "¿A cómo el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_170",
+      "input": "¿Cuánto cuesta cada pieza?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_171",
+      "input": "¿Cuánto por pieza?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_172",
+      "input": "¿Cuánto vale una pieza?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_173",
+      "input": "¿Precio del pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_174",
+      "input": "¿Cuánto cuesta un pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_175",
+      "input": "¿Cuánto cuestan los panes dulces?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_price"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_176",
+      "input": "1",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_177",
+      "input": "1 pieza",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_178",
+      "input": "Llevo una",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_179",
+      "input": "Llevo una pieza",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_180",
+      "input": "Una pieza por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_181",
+      "input": "Quiero una",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_182",
+      "input": "Me llevo una pieza",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_184",
+      "input": "Un pan",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_185",
+      "input": "2",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_186",
+      "input": "2 piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_187",
+      "input": "Llevo dos",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_188",
+      "input": "Dos piezas por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_189",
+      "input": "Quiero dos",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_190",
+      "input": "Me llevo dos piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_192",
+      "input": "Dos panes",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_193",
+      "input": "3",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_194",
+      "input": "3 piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_195",
+      "input": "Llevo tres",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_196",
+      "input": "Tres piezas por favor",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_197",
+      "input": "Quiero tres",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_198",
+      "input": "Me llevo tres piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_199",
+      "input": "Tres panes dulces",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_200",
+      "input": "Tres panes",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_201",
+      "input": "Pan fresco",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_202",
+      "input": "Pan recién hecho",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_203",
+      "input": "¿Está fresco el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_204",
+      "input": "¿Qué salió del horno?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_205",
+      "input": "¿Cuál está recién hecho?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_206",
+      "input": "¿Cuál pan está fresco?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_207",
+      "input": "¿Tiene pan calientito?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_208",
+      "input": "¿Hay pan calientito?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_209",
+      "input": "¿Todavía está caliente el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_fresh"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_210",
+      "input": "¿Cómo escojo el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_211",
+      "input": "¿Cómo agarro el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_212",
+      "input": "¿Me sirvo yo?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_213",
+      "input": "¿Puedo agarrar el pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_214",
+      "input": "¿Dónde está la charola?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_215",
+      "input": "¿Dónde están las pinzas?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_216",
+      "input": "Charola",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_217",
+      "input": "Pinzas",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_218",
+      "input": "¿Uso las pinzas?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_219",
+      "input": "¿Dónde tomo una charola?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_220",
+      "input": "¿Agarro una charola?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_choose"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_221",
+      "input": "¿Puedo pasar?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_222",
+      "input": "¿Puedo entrar al horno?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_223",
+      "input": "¿Puedo entrar aquí?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_224",
+      "input": "¿Puedo entrar atrás?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_225",
+      "input": "¿Puedo ver el horno?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_226",
+      "input": "¿Se puede entrar?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_access"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_227",
+      "input": "¿Qué pan tiene?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_228",
+      "input": "¿Qué pan tiene?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_229",
+      "input": "¿Qué panes tiene?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_230",
+      "input": "¿Qué panes tiene?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_231",
+      "input": "¿Qué pan hay?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_232",
+      "input": "¿Qué pan hay?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_233",
+      "input": "¿Qué venden aquí?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_234",
+      "input": "¿Qué venden aquí?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_237",
+      "input": "¿Hay pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_238",
+      "input": "¿Hay pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_241",
+      "input": "Pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_242",
+      "input": "Pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_253",
+      "input": "¿Dónde está el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_254",
+      "input": "¿Dónde está el pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_255",
+      "input": "¿Tienen pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_256",
+      "input": "¿Tienen pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_257",
+      "input": "Busco pan dulce",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_258",
+      "input": "Busco pan dulce",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_259",
+      "input": "¿Me puede dar pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_260",
+      "input": "¿Me puede dar pan dulce?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_263",
+      "input": "¿Qué tipo de pan hay?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_264",
+      "input": "¿Qué tipo de pan hay?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_265",
+      "input": "¿Qué hay de pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_266",
+      "input": "¿Qué hay de pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_267",
+      "input": "¿Hay pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_268",
+      "input": "¿Hay pan?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_available"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_269",
+      "input": "¡Qué rico huele!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_270",
+      "input": "¡Qué rico huele!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_271",
+      "input": "Huele rico",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_272",
+      "input": "Huele rico",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_273",
+      "input": "Huele muy rico",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_274",
+      "input": "Huele muy rico",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_275",
+      "input": "¡Qué bien huele!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_276",
+      "input": "¡Qué bien huele!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_277",
+      "input": "Me gusta el olor a pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_278",
+      "input": "Me gusta el olor a pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_279",
+      "input": "Huele a pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_280",
+      "input": "Huele a pan",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_281",
+      "input": "Huele delicioso",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_282",
+      "input": "Huele delicioso",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_283",
+      "input": "¡Qué buen olor!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_284",
+      "input": "¡Qué buen olor!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_285",
+      "input": "¡Qué rico!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_286",
+      "input": "¡Qué rico!",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bread_compliment"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_290",
+      "input": "Nada más estoy viendo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_291",
+      "input": "Nada más estoy viendo",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_292",
+      "input": "Nada más estoy viendo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_293",
+      "input": "Solo estoy viendo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_294",
+      "input": "Solo estoy viendo",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_295",
+      "input": "Solo estoy viendo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_296",
+      "input": "Estoy viendo nada más",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_297",
+      "input": "Estoy viendo nada más",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_298",
+      "input": "Estoy viendo nada más",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_299",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_300",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_301",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_302",
+      "input": "Adiós",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_303",
+      "input": "Adiós",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_304",
+      "input": "Adiós",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_305",
+      "input": "Que tenga buen día",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_306",
+      "input": "Que tenga buen día",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_307",
+      "input": "Que tenga buen día",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_308",
+      "input": "Eso es todo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_309",
+      "input": "Eso es todo",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_310",
+      "input": "Eso es todo",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_311",
+      "input": "Por ahora nada",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_312",
+      "input": "Por ahora nada",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_313",
+      "input": "Por ahora nada",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_314",
+      "input": "Luego regreso",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_315",
+      "input": "Luego regreso",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_316",
+      "input": "Luego regreso",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_expanded_317",
+      "input": "Gracias, hasta luego",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_expanded_318",
+      "input": "Gracias, hasta luego",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_expanded_319",
+      "input": "Gracias, hasta luego",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_negative_320",
+      "input": "No quiero pan dulce",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_negative_321",
+      "input": "¿Vende teléfonos?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_consulta_bakery_negative_322",
+      "input": "¿Dónde está la estación?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_negative_323",
+      "input": "No quiero tres piezas",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_negative_324",
+      "input": "Cuatro millones de panes",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_negative_325",
+      "input": "¿Dónde está el tren?",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_negative_326",
+      "input": "No quiero pan dulce",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_negative_327",
+      "input": "¿Vende teléfonos?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "panadero_consulta_bakery_negative_328",
+      "input": "¿Dónde está la estación?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_63_shop_count_one",
+      "input": "Una pieza de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_64_shop_count_one",
+      "input": "Llevo una pieza de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_65_shop_count_one",
+      "input": "1 pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_one"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_62_shop_count_two",
+      "input": "Dos piezas de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_63_shop_count_two",
+      "input": "Llevo dos piezas de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_64_shop_count_two",
+      "input": "2 panes dulces",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_two"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_63_shop_count_three",
+      "input": "Tres piezas de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_64_shop_count_three",
+      "input": "Llevo tres piezas de pan dulce",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_contar_bakery_count_65_shop_count_three",
+      "input": "3 panes dulces",
+      "candidates": [
+        "vgb.int.shop_count_one",
+        "vgb.int.shop_count_two",
+        "vgb.int.shop_count_three",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_count_three"
+      }
+    },
+    {
+      "id": "cajera_consulta_shared_pan_317",
+      "input": "Un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "cajera_consulta_shared_pan_318",
+      "input": "Quiero un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "cajera_consulta_shared_pan_319",
+      "input": "¿Me da un pan dulce, por favor?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "cajera_consulta_shared_pan_320",
+      "input": "Quisiera un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_pay_where",
+        "vgb.int.shop_bread_price",
+        "pdp.int.ask_price",
+        "vgb.int.shop_checkout",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "panadero_consulta_shared_pan_321",
+      "input": "Un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "panadero_consulta_shared_pan_322",
+      "input": "Quiero un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "panadero_consulta_shared_pan_323",
+      "input": "¿Me da un pan dulce, por favor?",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "panadero_consulta_shared_pan_324",
+      "input": "Quisiera un pan dulce, por favor",
+      "candidates": [
+        "vgb.int.shop_bread_available",
+        "vgb.int.cafe_01_i03",
+        "vgb.int.shop_bread_compliment",
+        "vgb.int.shop_bread_fresh",
+        "vgb.int.shop_bread_choose",
+        "vgb.int.shop_bakery_access",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
       }
     }
   ]
