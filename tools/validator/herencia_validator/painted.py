@@ -573,6 +573,7 @@ class PaintedChecker:
         for j, st in enumerate(s.get("stairs", [])):
             sp = f"{p}/stairs/{j}"
             m = np.zeros((h, w), dtype=bool)
+            unread = False
             if "area" in st:
                 for k, pt in enumerate(st["area"]):
                     if not (0 <= pt[0] <= w and 0 <= pt[1] <= h):
@@ -582,13 +583,16 @@ class PaintedChecker:
                 m |= np.array(img, dtype=bool)
             if "mask" in st:
                 img = v.art.image(ctx.pack, st["mask"])
+                # No pixels to read (e.g. the APK check, where images ship imported): skip the
+                # ground test rather than call the flight off-ground.
+                unread = img is None
                 if img is not None:
                     if img.size != (w, h):
                         v.err("E_PAINTED_SIZE", ctx, f"{sp}/mask", "mask is {iw}x{ih}, screen is {w}x{h}",
                               iw=img.size[0], ih=img.size[1], w=w, h=h)
                     else:
                         m |= np.asarray(img.getchannel("A")) > 0
-            if not (m & walk).any():
+            if not unread and walk is not None and not (m & walk).any():
                 v.err("E_STAIRS_OFF_GROUND", ctx, sp, "flight {loc} covers no open ground", loc=Local(st["id"]))
             surface = st.get("surface", "stone")
             if steps is not None and surface not in steps:
