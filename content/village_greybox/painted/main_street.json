@@ -1204,6 +1204,11 @@
      "id": "from_arrival",
      "at": [602, 360],
      "facing": "up"
+    },
+    {
+     "id": "from_riverside",
+     "at": [16, 38],
+     "facing": "right"
     }
    ],
    "exits": [
@@ -1216,6 +1221,17 @@
       "h": 6
      },
      "to": "vgb.screen.arrival_01",
+     "spawn": "from_main_street"
+    },
+    {
+     "id": "to_riverside_west",
+     "rect": {
+      "x": 0,
+      "y": 4,
+      "w": 6,
+      "h": 66
+     },
+     "to": "vgb.screen.riverside_west_01",
      "spawn": "from_main_street"
     }
    ]

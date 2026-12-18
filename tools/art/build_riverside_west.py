@@ -55,7 +55,11 @@ SPAWNS = [
     {"id": "from_main_street", "at": [1052, 334], "facing": "left"},
     {"id": "start", "at": [560, 330], "facing": "down"},
 ]
-EXITS: list[dict] = []          # east edge joins the west block / main street wing once that area exists
+# East edge: the river walk carries on east, past the west block, to main street's river walk.
+EXITS = [
+    {"id": "to_main_street", "rect": {"x": 1066, "y": 300, "w": 6, "h": 40}, "to": "vgb.screen.main_street_03",
+     "spawn": "from_riverside"},
+]
 
 
 # ------------------------------------------------------------------ colour

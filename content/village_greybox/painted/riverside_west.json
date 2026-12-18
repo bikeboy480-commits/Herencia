@@ -543,7 +543,19 @@
      "facing": "down"
     }
    ],
-   "exits": [],
+   "exits": [
+    {
+     "id": "to_main_street",
+     "rect": {
+      "x": 1066,
+      "y": 300,
+      "w": 6,
+      "h": 40
+     },
+     "to": "vgb.screen.main_street_03",
+     "spawn": "from_riverside"
+    }
+   ],
    "tags": [
     "sandbox"
    ]
