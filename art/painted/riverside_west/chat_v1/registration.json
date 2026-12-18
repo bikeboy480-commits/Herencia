@@ -22,6 +22,7 @@
     "house-ochre-bank.png",
     "juice-stand.png",
     "sabino-tree.png",
+    "bench.png",
     "scene-figures.png",
     "overhead.png"
   ],
@@ -207,6 +208,20 @@
         1408
       ],
       "alpha": "binary"
+    },
+    {
+      "file": "bench.png",
+      "kind": "furniture",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary",
+      "note": "Chat's fix-1 bench, split from sabino-tree.png by Claude when the tree moved back (2026-12-18)"
     }
   ],
   "walk_region_count": 1,

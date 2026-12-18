@@ -49,7 +49,7 @@ SKIP = {"scene-figures.png"}
 OVERHEAD = "overhead.png"
 FOOT = 10                                   # cut-out footprint depth (1x px) kept out of the walk area
 # What blocks feet on the hangout platform: (x, y, w, h) in 1x px, from the stand's and the trunk's bases.
-SOLID_LAYERS = {"juice-stand.png": (12, 10), "sabino-tree.png": (22, 8)}   # (half width, depth) at the base centre
+SOLID_LAYERS = {"juice-stand.png": (12, 10), "sabino-tree.png": (22, 8), "bench.png": (46, 6)}   # (half width, depth) at the base centre
 
 SPAWNS = [
     {"id": "from_main_street", "at": [1052, 334], "facing": "left"},
