@@ -83,6 +83,11 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
   sends it to Deepgram Nova-3 (Spanish). The words heard go to the same matcher as typing and
   are shown as "Te oí: ...". Confidence under 0.55, or nothing heard, routes to `on_unclear`
   (never a penalty). Nothing is stored; the recording is sent and dropped.
+- **Android mic.** On Android, speech is recorded with Android's own MediaRecorder (AndroidMic,
+  via JavaClassWrapper + AndroidRuntime), pinned to the built-in mic, AAC .m4a sent as audio/mp4.
+  Godot's mic stream could pull Bluetooth earbuds into call mode (phone-quality game audio, and
+  a "play" that started Spotify when the mic closed; Matt plays with earbuds). Falls back to the
+  Godot mic stream if the Android recorder fails.
 - **Key.** The first mic hold without a key turns the field into a key prompt; the pasted key is
   kept in `user://voice.cfg` on that device only. Android needs the RECORD_AUDIO and INTERNET
   permissions (export presets) and `audio/driver/enable_input`.

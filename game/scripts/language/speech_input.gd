@@ -31,6 +31,9 @@ var _record: AudioEffectRecord
 var _mic: AudioStreamPlayer
 var _http: HTTPRequest
 var _started_ms := 0
+## Android: Android's own recorder on the built-in mic (keeps Bluetooth earbuds out of call mode).
+var _android: AndroidMic = AndroidMic.new() if AndroidMic.available() else null
+var _android_on := false
 
 
 func _ready() -> void:
@@ -96,6 +99,16 @@ func start() -> bool:
 		OS.request_permissions()
 		failed.emit("permission")
 		return false
+	_android_on = _android != null and _android.start()
+	if not _android_on:
+		_start_godot_mic()
+	_started_ms = Time.get_ticks_msec()
+	listening = true
+	listening_changed.emit(true)
+	return true
+
+
+func _start_godot_mic() -> void:
 	_record = ensure_mic_bus()
 	if _mic == null:
 		_mic = AudioStreamPlayer.new()
@@ -104,10 +117,6 @@ func start() -> bool:
 		add_child(_mic)
 	_mic.play()
 	_record.set_recording_active(true)
-	_started_ms = Time.get_ticks_msec()
-	listening = true
-	listening_changed.emit(true)
-	return true
 
 
 ## Stops recording and sends it. Returns false when there was nothing to send.
@@ -116,9 +125,16 @@ func stop() -> bool:
 		return false
 	listening = false
 	listening_changed.emit(false)
+	var secs := (Time.get_ticks_msec() - _started_ms) / 1000.0
+	if _android_on:
+		_android_on = false
+		var m4a: PackedByteArray = _android.stop()
+		if m4a.is_empty() or secs < MIN_SECONDS:
+			failed.emit("too_short")
+			return false
+		return send_audio(m4a, "audio/mp4")
 	_record.set_recording_active(false)
 	_mic.stop()
-	var secs := (Time.get_ticks_msec() - _started_ms) / 1000.0
 	var wav: AudioStreamWAV = _record.get_recording()
 	if wav == null or secs < MIN_SECONDS:
 		failed.emit("too_short")
@@ -129,8 +145,12 @@ func stop() -> bool:
 func cancel() -> void:
 	if listening:
 		listening = false
-		_record.set_recording_active(false)
-		_mic.stop()
+		if _android_on:
+			_android_on = false
+			_android.cancel()
+		else:
+			_record.set_recording_active(false)
+			_mic.stop()
 		listening_changed.emit(false)
 	if busy:
 		_http.cancel_request()
@@ -177,7 +197,11 @@ static func _u16(v: int) -> PackedByteArray:
 
 
 func send_wav(bytes: PackedByteArray) -> bool:
-	var headers := PackedStringArray(["Authorization: Token " + api_key, "Content-Type: audio/wav"])
+	return send_audio(bytes, "audio/wav")
+
+
+func send_audio(bytes: PackedByteArray, mime: String) -> bool:
+	var headers := PackedStringArray(["Authorization: Token " + api_key, "Content-Type: " + mime])
 	if _http.request_raw(URL, headers, HTTPClient.METHOD_POST, bytes) != OK:
 		failed.emit("network")
 		return false
