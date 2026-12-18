@@ -61,14 +61,15 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
   `assets/audio/voice/<locale>/<key>.ogg` (lower case, `-` and `.` as `_`), e.g.
   `content/village_greybox/assets/audio/voice/es_mx/vgb_str_cafe_01_01.ogg`. Each new line plays
   once; a choice or input that repeats the line stays quiet. "Oír" / F3 replays, "Lento" / F4
-  plays the recorded slow take in `<locale>/slow/<key>.ogg` (Aura-2 `speed` 0.85, a real slower
+  plays the recorded slow take in `<locale>/slow/<key>.ogg` (provider `speed` 0.85, a real slower
   reading); a line without one falls back to 0.8 speed with the pitch kept (Voice bus pitch
   shift, sounds processed). Audio is fetched as 24 kHz PCM, resampled once (soxr) to 44.1 kHz,
   the game's output rate, and encoded once (Vorbis q8). Two earlier mistakes made it sound
   digital: mp3 48 kb/s re-encoded to Vorbis 45 kb/s, and 24 kHz files resampled in-game by
   Godot's cubic interpolator (no anti-imaging filter: ~39 dB more hiss above 12.5 kHz). Player reply options are not
-  voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (Deepgram
-  Aura-2, voice per character in `tools/voice/voices.json`; cloud sessions authenticate through
+  voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (voice per
+  character in `tools/voice/voices.json`: ElevenLabs `elevenlabs:<voice id>` for the cast, Matt
+  2026-12-18, or a Deepgram Aura-2 model; cloud sessions authenticate through
   the environment's network secret for api.deepgram.com, elsewhere set `DEEPGRAM_API_KEY`).
   Validator `E_VOICE_KEY`: a voice file must name a string key of that locale.
 - **Talk or type.** On touch, walking up to a person shows two buttons, "Hablar" (also signs)

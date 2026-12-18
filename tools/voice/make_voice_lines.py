@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Voice a dialogue's spoken lines with Deepgram Aura-2 (listening practice).
+"""Voice a dialogue's spoken lines (listening practice) with ElevenLabs or Deepgram Aura-2.
+
+voices.json maps a speaking character to a voice: "elevenlabs:<voice id>" (the cast voices; any
+ElevenLabs library or designed voice) or a Deepgram Aura-2 model such as "aura-2-selena-es". The
+game only plays the files, so the provider can change per character.
 
 For each line node (and input/choice prompt) spoken by a character listed in voices.json, writes
 <pack>/assets/audio/voice/<locale, e.g. es_mx>/<text key with dots as _>.ogg (Ogg Vorbis via ffmpeg,
@@ -10,8 +14,8 @@ output rate) and encoded once at high quality: the earlier
 mp3 (48 kb/s) to Vorbis path was lossy twice and sounded digital. Player reply options are not voiced. Existing files
 are kept unless --force. Prints string keys and counts only (spoiler-safe), never the text.
 
-Auth: in a cloud session the network secret for api.deepgram.com adds the key. Elsewhere set
-DEEPGRAM_API_KEY.
+Auth: in a cloud session the network secrets for api.deepgram.com / api.elevenlabs.io add the
+keys. Elsewhere set DEEPGRAM_API_KEY / ELEVENLABS_API_KEY.
 
 Usage:
   python tools/voice/make_voice_lines.py vgb.dlg.shop_barista
@@ -85,7 +89,34 @@ def to_ogg(wav: bytes, dest: Path) -> None:
                     "-c:a", "libvorbis", "-q:a", OGG_QUALITY, str(dest)], input=wav, check=True)
 
 
+EL_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_24000"
+EL_MODEL = "eleven_multilingual_v2"
+
+
 def speak(text: str, model: str, speed: float = 1.0) -> bytes:
+    if model.startswith("elevenlabs:"):
+        return speak_elevenlabs(text, model.split(":", 1)[1], speed)
+    return speak_deepgram(text, model, speed)
+
+
+def speak_elevenlabs(text: str, voice: str, speed: float) -> bytes:
+    """ElevenLabs: raw 24 kHz PCM (the highest PCM rate below the Pro tier), wrapped as WAV."""
+    body = {"text": text, "model_id": EL_MODEL, "voice_settings": {"speed": speed}}
+    req = urllib.request.Request(EL_URL.format(voice=voice), data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    key = os.environ.get("ELEVENLABS_API_KEY", "")
+    if key:
+        req.add_header("xi-api-key", key)
+    with urllib.request.urlopen(req, timeout=90) as r:
+        pcm = r.read()
+    head = (b"RIFF" + (36 + len(pcm)).to_bytes(4, "little") + b"WAVEfmt " + (16).to_bytes(4, "little")
+            + (1).to_bytes(2, "little") + (1).to_bytes(2, "little") + (24000).to_bytes(4, "little")
+            + (48000).to_bytes(4, "little") + (2).to_bytes(2, "little") + (16).to_bytes(2, "little")
+            + b"data" + len(pcm).to_bytes(4, "little"))
+    return head + pcm
+
+
+def speak_deepgram(text: str, model: str, speed: float = 1.0) -> bytes:
     req = urllib.request.Request(URL.format(model=model, speed=speed), data=json.dumps({"text": text}).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     key = os.environ.get("DEEPGRAM_API_KEY", "")
