@@ -5,7 +5,7 @@ extends RefCounted
 
 const SCENE := "res://scenes/painted_square/square_screen.tscn"
 const TERRACE := "vgb.section.church_terrace"
-const WEST := Vector2(60, 480)    # foot of the west flight
+const EAST := Vector2(642, 500)   # foot of the east flight (the west walk closed 2026-12-18)
 const ATRIO := Vector2(330, 690)  # open paving between the square stair and the gate
 
 var tree: SceneTree
@@ -41,23 +41,30 @@ func _drive(s: Node, at: Vector2, input: Vector2, frames: int) -> Dictionary:
 	return {"moved": s.player.position.distance_to(at), "max_lift": lift, "footfalls": falls}
 
 
-func test_terrace_has_both_side_flights() -> String:
+## The west stepped walk is closed (it doubled the climbing lane): only the east flight to the mirador is left,
+## no feet can go up the west walk, and the lane is reached off the atrio's west end.
+func test_terrace_has_the_east_flight_and_a_west_mouth_to_the_lane() -> String:
 	var s := _terrace()
 	var ids: Array = s.stairs.flights.map(func(f): return f["id"])
-	var west: Dictionary = s.stairs.flight_at(WEST)
 	var east: Dictionary = s.stairs.flight_at(Vector2(640, 400))
 	var flat: Dictionary = s.stairs.flight_at(ATRIO)
+	var west_walk: bool = s.on_ground(Vector2(60, 400))
+	var lane: Dictionary = s._exit_named("to_lane")
 	s.queue_free()
-	if ids != ["east_stairs", "west_stairs"]:
+	if ids != ["east_stairs"]:
 		return "flights %s" % [ids]
-	if west.get("id") != "west_stairs" or east.get("id") != "east_stairs":
-		return "flight lookup wrong: %s / %s" % [west.get("id"), east.get("id")]
+	if east.get("id") != "east_stairs":
+		return "flight lookup wrong: %s" % east.get("id")
+	if west_walk:
+		return "the closed west walk is still walkable"
+	if lane.is_empty() or lane["rect"].position.y < 520:
+		return "the lane mouth is not at atrio level: %s" % [lane]
 	return "" if flat.is_empty() else "atrio paving reads as stairs"
 
 
 func test_climbing_is_slower_than_paving() -> String:
 	var s := _terrace()
-	var stairs: Dictionary = _drive(s, WEST, Vector2.UP, 60)
+	var stairs: Dictionary = _drive(s, EAST, Vector2.UP, 60)
 	var flat: float = s.base_speed  # one second at walk speed
 	s.queue_free()
 	var ratio: float = stairs["moved"] / flat
@@ -67,15 +74,15 @@ func test_climbing_is_slower_than_paving() -> String:
 
 func test_descending_is_quicker_than_climbing() -> String:
 	var s := _terrace()
-	var up: Dictionary = _drive(s, Vector2(60, 400), Vector2.UP, 90)
-	var down: Dictionary = _drive(s, Vector2(60, 300), Vector2.DOWN, 90)
+	var up: Dictionary = _drive(s, Vector2(642, 440), Vector2.UP, 90)
+	var down: Dictionary = _drive(s, Vector2(642, 340), Vector2.DOWN, 90)
 	s.queue_free()
 	return "" if down["moved"] > up["moved"] * 1.15 else "down %.0f px, up %.0f px" % [down["moved"], up["moved"]]
 
 
 func test_bob_and_footfalls_on_stairs_only() -> String:
 	var s := _terrace()
-	var stairs: Dictionary = _drive(s, WEST, Vector2.UP, 120)
+	var stairs: Dictionary = _drive(s, EAST, Vector2.UP, 120)
 	var flat: Dictionary = _drive(s, ATRIO, Vector2.LEFT, 60)
 	var rest_y: float = s.player.sprite.position.y
 	s.queue_free()

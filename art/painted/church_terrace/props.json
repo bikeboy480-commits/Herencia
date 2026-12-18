@@ -1,31 +1,5 @@
 [
  {
-  "id": "stairs_west",
-  "section": "vgb.section.church_terrace",
-  "image": "assets/painted/props/atrio_stairs_left_lane.png",
-  "at": [
-   59,
-   568
-  ],
-  "owner": "Parroquia",
-  "purpose": "Steps up to the west lane",
-  "anchor": "wall",
-  "flat": true
- },
- {
-  "id": "stairs_east",
-  "section": "vgb.section.church_terrace",
-  "image": "assets/painted/props/atrio_stairs_right_lane.png",
-  "at": [
-   643,
-   568
-  ],
-  "owner": "Parroquia",
-  "purpose": "Steps up to the mirador",
-  "anchor": "wall",
-  "flat": true
- },
- {
   "id": "hedge_west",
   "section": "vgb.section.church_terrace",
   "image": "assets/painted/props/atrio_bougainvillea_hedge.png",

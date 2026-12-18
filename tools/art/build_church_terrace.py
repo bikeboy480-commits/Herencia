@@ -66,20 +66,24 @@ FOOT = {
 REV1_FILL = {"atrial-cross-votive-shrine": (185, 520)}
 # Stair flights (docs/painted/stairs.md): each stair layer's box becomes a flight area, so the player
 # slows, bobs and is heard on exactly the painted steps.
-STAIR_LAYERS = {"west-side-stairs": "west_stairs", "east-side-stairs": "east_stairs"}
+STAIR_LAYERS = {"east-side-stairs": "east_stairs"}
+# Matt 2026-12-18 (village map review): the west stepped walk and the climbing lane are the same path, so the
+# west walk is closed (still painted until the v5 west side lands) and the lane is reached straight off the
+# atrio's west end, at atrio level. The step stubs at both atrio corners are gone.
+WEST_WALK_CLOSED = (0, 0, 104, 520)   # x0, y0, x1, y1: no feet here
+WEST_MOUTH = (0, 592, 24, 636)        # open gap between the hedge and the flower stall
 
 SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
     {"id": "from_square", "at": [324, 712], "facing": "up"},
     {"id": "from_church", "at": [327, 532], "facing": "down"},
-    {"id": "from_lane", "at": [60, 176], "facing": "down"},
+    {"id": "from_lane", "at": [18, 614], "facing": "right"},
 ]
 EXITS = [
     {"id": "to_square", "rect": {"x": 236, "y": 728, "w": 178, "h": 8}, "to": "vgb.screen.square_02", "spawn": "from_church"},
     {"id": "to_church", "rect": {"x": 300, "y": 520, "w": 54, "h": 6}, "to": "vgb.screen.church_01", "spawn": "from_square"},
-    # Provisional (2026-12-18): the top of the west walk leads to the climbing lane's foot until terrace v5 moves
-    # the lane mouth beside the grotto.
-    {"id": "to_lane", "rect": {"x": 20, "y": 160, "w": 80, "h": 6}, "to": "vgb.screen.climbing_lane_01",
+    # The atrio's west end leads to the climbing lane's foot (Matt 2026-12-18).
+    {"id": "to_lane", "rect": {"x": 0, "y": 594, "w": 5, "h": 40}, "to": "vgb.screen.climbing_lane_01",
      "spawn": "from_terrace"},
 ]
 
@@ -185,6 +189,10 @@ def main() -> None:
     walk[ATRIO[0]:ATRIO[1]] = False
     walk[ATRIO[0]:ATRIO[1] - 4, 4:W - 4] = True
     walk[ATRIO[1] - 4:, ENTRANCE[0]:ENTRANCE[1]] = True
+    x0, y0, x1, y1 = WEST_WALK_CLOSED
+    walk[y0:y1, x0:x1] = False
+    x0, y0, x1, y1 = WEST_MOUTH
+    walk[y0:y1, x0:x1] = True
     walk_rects = rects(walk)
     solids = []
     for pr in props:
