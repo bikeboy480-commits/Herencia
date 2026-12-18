@@ -147,6 +147,8 @@ var _frame_times: Array[float] = []
 var props: Array[Sprite2D] = []
 ## Talking to crowd people who have a dialogue (D-069).
 var talk: PaintedTalk
+## The pause menu (settings). The painted village has no way back to the old test village.
+var menu: PauseMenu
 ## The establishing shot on show, or null.
 var first_look: FirstLook
 ## Footsteps on stairs and first-look audio cues.
@@ -238,7 +240,7 @@ func _ready() -> void:
 	touch = TouchControls.new()
 	touch.safe = ScreenMetrics.safe_view_rect()
 	touch.show_controls = OS.has_feature("mobile")
-	touch.menu_pressed.connect(leave)
+	touch.menu_pressed.connect(open_menu)
 	touch.interact_pressed.connect(interact)
 	touch.type_pressed.connect(func(): interact(true))
 	ui.add_child(touch)
@@ -248,6 +250,13 @@ func _ready() -> void:
 	talk = PaintedTalk.new()
 	add_child(talk)
 	talk.setup(registry, ui, player, camera)
+	menu = PauseMenu.new()
+	menu.activated.connect(_on_menu)
+	var menu_layer := CanvasLayer.new()
+	menu_layer.layer = 20
+	add_child(menu_layer)
+	menu_layer.add_child(menu)
+	_apply_settings()
 	for w in walkers:
 		talk.add_person(str(w["id"]), w["who"], w["entry"])
 	readout = Label.new()
@@ -799,7 +808,7 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	var held := reading != null or travelling or first_look != null or talk.is_open()
+	var held := reading != null or travelling or first_look != null or talk.is_open() or menu.visible
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
 	_fade_behind(delta)
 	var person := not held and not talk.in_reach().is_empty()
@@ -1278,9 +1287,66 @@ func _measure(delta: float) -> void:
 
 
 ## The menu button opens the grey-box village.
-func leave() -> void:
+## Menu rows in the painted village: sound, text and language settings only.
+static func menu_items() -> Array:
+	var items: Array = ["music", "sfx", "large_text", "menus_spanish"]
+	if TesterLanguage.available():
+		items.append(PauseMenu.TESTER_ITEM)
+	items.append("close")
+	return items
+
+
+func open_menu() -> void:
+	if menu.visible or talk.is_open() or travelling:
+		return
+	if reading != null:
+		close_reading()
 	touch.release_all()
-	get_tree().change_scene_to_file("res://scenes/village_greybox/village_greybox.tscn")
+	touch.set_active(false)
+	menu.items = menu_items()
+	_refresh_menu()
+	menu.open()
+
+
+func close_menu() -> void:
+	menu.close()
+	touch.set_active(true)
+
+
+func _refresh_menu() -> void:
+	var yes := func(k: String) -> String: return TesterLanguage.ui("sí") if talk.settings.get_flag(k) else TesterLanguage.ui("no")
+	menu.labels = {
+		"music": TesterLanguage.ui("Música: %d%%") % roundi(audio.volumes.get("music", 0) * 100),
+		"sfx": TesterLanguage.ui("Efectos: %d%%") % roundi(audio.volumes.get("sfx", 0) * 100),
+		"large_text": TesterLanguage.ui("Letra grande: %s") % yes.call("large_text"),
+		"menus_spanish": TesterLanguage.menu_language_label(),
+		PauseMenu.TESTER_ITEM: TesterLanguage.menu_label(),
+		"close": TesterLanguage.ui("Volver"),
+	}
+	menu.info = "%s\nHerencia %s" % [ScreenMetrics.report(),
+		ProjectSettings.get_setting("application/config/version", "dev")]
+	menu.queue_redraw()
+
+
+func _on_menu(id: String) -> void:
+	match id:
+		"music", "sfx":
+			audio.cycle_volume(id)
+		"large_text", "menus_spanish", PauseMenu.TESTER_ITEM:
+			talk.settings.set_flag(id, not talk.settings.get_flag(id))
+			_apply_settings()
+		"close":
+			close_menu()
+			return
+	_refresh_menu()
+
+
+func _apply_settings() -> void:
+	var s: UiSettings = talk.settings
+	TesterLanguage.english = s.get_flag("tester_english") and TesterLanguage.available()
+	TesterLanguage.menus_spanish = s.get_flag("menus_spanish")
+	talk.panel.set_large_text(s.get_flag("large_text"))
+	touch.queue_redraw()
 
 
 ## E or the talk button: talk to the person in reach (spoken replies), else read the sign in
@@ -1306,6 +1372,14 @@ func end_talk() -> void:
 ## F3 / F4 hear the line again (normal / slow), F5 (hold) records a spoken reply;
 ## other keys and touches go to the panel.
 func _input(event: InputEvent) -> void:
+	if menu != null and menu.visible:
+		if event is InputEventKey:
+			menu.handle_key(event)
+			get_viewport().set_input_as_handled()
+		elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+			menu.handle_touch(event)
+			get_viewport().set_input_as_handled()
+		return
 	if talk != null and talk.is_open():
 		if event is InputEventKey and event.pressed and not event.echo:
 			match event.physical_keycode:
@@ -1360,5 +1434,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		touch.handle_touch(event)
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 		interact()
-	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
-		leave()
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_ESCAPE, KEY_TAB]:
+		open_menu()

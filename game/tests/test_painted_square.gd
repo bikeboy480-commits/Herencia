@@ -363,3 +363,28 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 				msg = "coral house did not come back solid"
 	s.queue_free()
 	return msg
+
+
+## The menu button opens a settings menu in the painted village (it used to drop the player into the
+## old test village); the player stands still while it is open, and Escape closes it.
+func test_menu_opens_settings_and_stays_in_the_village() -> String:
+	var s := _spawn()
+	s.touch.menu_pressed.emit()
+	var msg := ""
+	if not s.menu.visible:
+		msg = "menu button did not open the menu; "
+	elif s.menu.items.has("load") or s.menu.items.has("reset"):
+		msg = "painted menu offers old test village rows %s; " % [s.menu.items]
+	if s.is_queued_for_deletion() or not s.is_inside_tree():
+		msg += "menu left the painted village; "
+	var esc := InputEventKey.new()
+	esc.physical_keycode = KEY_ESCAPE
+	esc.pressed = true
+	s._input(esc)
+	if s.menu.visible:
+		msg += "Escape did not close the menu; "
+	s._unhandled_input(esc)
+	if not s.menu.visible:
+		msg += "Escape did not open the menu; "
+	s.queue_free()
+	return msg
