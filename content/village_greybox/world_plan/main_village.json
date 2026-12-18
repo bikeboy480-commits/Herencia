@@ -189,6 +189,165 @@
    ]
   },
   {
+   "id": "vgb.palette.riverside_west",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#ac777a",
+      "#dd7e6b",
+      "#454140",
+      "#6a3d2f",
+      "#964e38",
+      "#73635d",
+      "#574a45",
+      "#794e3c",
+      "#99857b",
+      "#a96945",
+      "#da7d42",
+      "#ac866b"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#1f1c1a",
+      "#d2ab8f",
+      "#c98952",
+      "#eca44b",
+      "#ebccac",
+      "#61513f",
+      "#d0ac50",
+      "#eac644",
+      "#45402d",
+      "#e3d525",
+      "#a0964b",
+      "#7d7837"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#f1ea58",
+      "#abaa27",
+      "#b0b343",
+      "#5f602a",
+      "#939b5b",
+      "#7d8f25",
+      "#64782d",
+      "#3d4d26",
+      "#567d2f",
+      "#546f46",
+      "#3e642d",
+      "#22361f"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#293228",
+      "#345b39",
+      "#82bb88",
+      "#22482a",
+      "#163525",
+      "#15271f",
+      "#20817f",
+      "#026262",
+      "#026f70",
+      "#517070",
+      "#055b61",
+      "#103439"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#054850",
+      "#282c30"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vgb.palette.arrival",
    "base": "vgb.palette.village",
    "ramps": [
@@ -641,6 +800,26 @@
      "id": "vgb.screen.tlapaleria_01",
      "origin": [0, 0],
      "size": [288, 272]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.riverside_west",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.main_street"
+   ],
+   "palette": "vgb.palette.riverside_west",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.riverside_west_01",
+     "origin": [0, 0],
+     "size": [1072, 704]
     }
    ]
   }

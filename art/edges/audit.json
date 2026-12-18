@@ -163,6 +163,13 @@
     "speckle"
    ],
    "batch": "B9"
+  },
+  "village_greybox:assets/painted/riverside_west/ground.png": {
+   "miss": [
+    "soft",
+    "speckle"
+   ],
+   "batch": "riverside west chat-v1 (2026-12-18): Chat's painterly ground, same as the arrival screens (B7); revisit with the B7 fix"
   }
  }
 }

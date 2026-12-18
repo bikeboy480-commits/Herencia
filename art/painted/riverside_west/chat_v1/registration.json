@@ -1,0 +1,215 @@
+{
+  "canvas_2x": [
+    2144,
+    1408
+  ],
+  "logical_canvas": [
+    1072,
+    704
+  ],
+  "assembly_order": [
+    "ground.png",
+    "house-west-edge.png",
+    "house-pink-upper-west.png",
+    "house-green-west.png",
+    "house-block-upper-west.png",
+    "house-plaster-middle-west.png",
+    "house-blue-bank.png",
+    "house-yellow-upper-east.png",
+    "house-peach-middle-east.png",
+    "house-purple-upper-east.png",
+    "house-purple-middle-east.png",
+    "house-ochre-bank.png",
+    "juice-stand.png",
+    "sabino-tree.png",
+    "scene-figures.png",
+    "overhead.png"
+  ],
+  "objects": [
+    {
+      "file": "house-west-edge.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-pink-upper-west.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-green-west.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-block-upper-west.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-plaster-middle-west.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-blue-bank.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-yellow-upper-east.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-peach-middle-east.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-purple-upper-east.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-purple-middle-east.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "house-ochre-bank.png",
+      "kind": "building",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "juice-stand.png",
+      "kind": "stand",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "sabino-tree.png",
+      "kind": "tree",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    },
+    {
+      "file": "scene-figures.png",
+      "kind": "reference-figures",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        2144,
+        1408
+      ],
+      "alpha": "binary"
+    }
+  ],
+  "walk_region_count": 1,
+  "stairs_region_count": 3,
+  "assembly_changed_rgb_pixels": 0
+}
