@@ -46,8 +46,10 @@ func test_new_line_plays_once_and_replays_slow() -> String:
 	s.talk.start()
 	var first: bool = s.talk.panel.voice_available and s.talk.voice_player.stream != null
 	var greet_stream: AudioStream = s.talk.voice_player.stream
-	s.talk._show(s.talk.runner.advance())
+	# The greeting folds into the order prompt: one view, voiced once with the greeting.
 	var prompt_key := str(s.talk.runner.view.get("text_key", ""))
+	var kind := str(s.talk.runner.view.get("kind", ""))
+	s.talk._show(s.talk.runner.advance())
 	var changed: bool = s.talk.voice_player.stream != greet_stream
 	var slow: bool = s.talk.replay(true)
 	var pitch: float = s.talk.voice_player.pitch_scale
@@ -59,8 +61,8 @@ func test_new_line_plays_once_and_replays_slow() -> String:
 	s.queue_free()
 	if not first:
 		return "greeting not voiced"
-	if prompt_key != "vgb.str.cafe_01_09" or not changed:
-		return "order prompt %s did not play its own voice" % prompt_key
+	if kind != "input" or prompt_key != "vgb.str.cafe_01_01" or changed:
+		return "greeting not folded into the order prompt (%s %s, replayed %s)" % [kind, prompt_key, changed]
 	# Slow plays the recorded slow take at normal pitch, not a stretched copy.
 	if not slow or pitch != 1.0 or normal != 1.0 or slow_stream == normal_stream:
 		return "replay slow %s pitch %s then %s" % [slow, pitch, normal]
@@ -147,7 +149,7 @@ func test_unsure_recognition_asks_again() -> String:
 	var empty := _node(s)
 	s.end_talk()
 	s.queue_free()
-	if unsure != "n05":
+	if unsure != "n06":
 		return "low-confidence reply went to %s, not the ask-again line" % unsure
 	return "" if empty == "n04" else "nothing heard moved the talk to %s" % empty
 
@@ -204,9 +206,9 @@ func test_panel_offers_voice_and_talk_buttons() -> String:
 	var s := _cafe()
 	s.talk.panel.touch_mode = true
 	s.talk.start()
-	var on_line: Dictionary = s.talk.panel.footer_buttons()
-	s.talk._show(s.talk.runner.advance())
 	var on_input: Dictionary = s.talk.panel.footer_buttons()
+	s.talk._on_heard("un americano por favor", 0.95)
+	var on_line: Dictionary = s.talk.panel.footer_buttons()
 	s.end_talk()
 	s.queue_free()
 	if not on_line.has("voice") or not on_line.has("slow") or on_line.has("talk"):

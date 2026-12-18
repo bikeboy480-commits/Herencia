@@ -51,14 +51,17 @@ func test_conversation_opens_and_ends() -> String:
 	var kind := str(s.talk.runner.view.get("kind", ""))
 	var speaker := str(s.talk.runner.view.get("speaker", ""))
 	var node := str(s.talk.runner.view.get("node", ""))
+	var key := str(s.talk.runner.view.get("text_key", ""))
 	var barista_faces: String = s.talk.partner["who"].facing if opened else ""
 	s.end_talk()
 	var closed: bool = not s.talk.is_open()
 	s.queue_free()
 	if not opened:
 		return "conversation did not open"
-	if kind != "line" or speaker != "vgb.chr.test_barista" or not node.begins_with("vgb.dlg.shop_barista#"):
-		return "first view %s by %s at %s" % [kind, speaker, node]
+	# The greeting ends with the order question, so it opens as the order prompt itself (folded).
+	if kind != "input" or speaker != "vgb.chr.test_barista" or node != "vgb.dlg.shop_barista#n04" \
+			or key != "vgb.str.cafe_01_01":
+		return "first view %s by %s at %s (%s)" % [kind, speaker, node, key]
 	if barista_faces != "down":
 		return "barista faces %s, not the player" % barista_faces
 	return "" if closed else "conversation still open after end_talk"
@@ -92,8 +95,7 @@ func test_menu_order_and_small_talk() -> String:
 	var path := PackedStringArray()
 	s.talk._show(s.talk.runner.choose(1))
 	path.append(_node(s))
-	s.talk._show(s.talk.runner.advance())
-	path.append(_node(s))
+	# n07 (small talk question) folds into its reply list n08.
 	s.talk._show(s.talk.runner.advance())
 	path.append(_node(s))
 	s.talk._show(s.talk.runner.choose(0))
@@ -102,7 +104,7 @@ func test_menu_order_and_small_talk() -> String:
 	var done: bool = not s.talk.runner.is_active()
 	s.end_talk()
 	s.queue_free()
-	if "/".join(path) != "r02/n07/n08/n09":
+	if "/".join(path) != "r02/n08/n09":
 		return "order by list went %s" % "/".join(path)
 	return "" if done else "conversation did not end after small talk"
 
@@ -145,14 +147,14 @@ func test_unclear_reply_asks_again() -> String:
 	s.talk._on_submitted("americnao")
 	var result := str(s.talk.runner.last_match.get("result", ""))
 	var mande := _node(s)
-	s.talk._show(s.talk.runner.advance())
 	s.talk._show(s.talk.runner.choose(0))
 	var retry := _node(s)
 	s.talk._on_submitted("Un pan dulce, por favor")
 	var served := _node(s)
 	s.end_talk()
 	s.queue_free()
-	if result != "unclear" or mande != "n05":
+	# The "¿Mande?" line n05 folds into its try-again list n06.
+	if result != "unclear" or mande != "n06":
 		return "a near miss matched as %s and went to %s" % [result, mande]
 	if retry != "n04":
 		return "try again went to %s" % retry
@@ -210,7 +212,7 @@ func test_walking_away_cancels() -> String:
 	s.queue_free()
 	if not closed:
 		return "conversation still running after cancel"
-	return "" if reopened and first == "n01" else "reopening started at %s" % first
+	return "" if reopened and first == "n04" else "reopening started at %s" % first
 
 
 func test_help_hints_and_english() -> String:

@@ -182,6 +182,7 @@ func _show(v: Dictionary) -> void:
 		push_warning(warnings[-1])
 		end()
 		return
+	v = _fold_line_into_prompt(v)
 	var key := str(v.get("text_key", ""))
 	panel.voice_available = voices != null and voices.has_voice(key)
 	if not panel.show_view(v):
@@ -190,6 +191,29 @@ func _show(v: Dictionary) -> void:
 	if panel.voice_available and key != _voiced_key:
 		_voiced_key = key
 		play_voice(key, false)
+
+
+## A line that leads straight into a reply prompt repeating it (the greeting "¡Buenas! ¿Qué le
+## sirvo?" then the prompt "¿Qué le sirvo?") is shown as that prompt with the line's words: one
+## view, voiced once, and the reply (mic or keyboard) is up at once instead of after a tap.
+func _fold_line_into_prompt(v: Dictionary) -> Dictionary:
+	if v.get("kind") != "line":
+		return v
+	var nxt := runner.peek_next()
+	if not str(nxt.get("type", "")) in ["input", "choice"]:
+		return v
+	if nxt.has("prompt"):
+		var said := SpanishText.normalize(str(v.get("text", "")))
+		var asked := SpanishText.normalize(registry.text(str(nxt["prompt"])))
+		if asked == "" or not (" " + said + " ").contains(" " + asked + " "):
+			return v
+	var line := v
+	var p := runner.advance()
+	if not str(p.get("kind", "")) in ["input", "choice"]:
+		return p
+	for k in ["text", "text_en", "text_key"]:
+		p[k] = line.get(k, "")
+	return p
 
 
 ## Plays the voice for `key`. Slow plays the recorded slow take; a line without one falls back

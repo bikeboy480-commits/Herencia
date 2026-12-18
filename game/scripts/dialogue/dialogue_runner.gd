@@ -96,6 +96,13 @@ func advance() -> Dictionary:
 	return _goto(str(_node.get("next", "")))
 
 
+## The raw node a line continues to (its `next`), or {}. Read-only peek, nothing is applied.
+func peek_next() -> Dictionary:
+	if view.get("kind") != "line":
+		return {}
+	return _dialogue.get("_nodes", {}).get(str(_node.get("next", "")), {})
+
+
 ## Pick a visible option by its `index` (as listed in view.options).
 func choose(index: int) -> Dictionary:
 	if view.get("kind") != "choice":
