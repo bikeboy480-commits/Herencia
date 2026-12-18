@@ -185,7 +185,11 @@ def main() -> None:
     if PASTE_STRIP:
         g[sy:sy + strip.shape[0], sx:sx + strip.shape[1]] = strip   # the square's own top rows, exact
     Image.fromarray(g).save(OUT / "ground.png")
-    Image.fromarray(g).save(PLACER / "ground.png")
+    # the Placer shows ground + pieces + overhead only, so fixed cut-outs (the tree trunk) go on its canvas
+    canvas = Image.fromarray(g)
+    for c in cutouts:
+        canvas.alpha_composite(Image.open(OUT / Path(c["image"]).name).convert("RGBA"))
+    canvas.save(PLACER / "ground.png")
 
     # movable pieces (Placer): Chat's complete stand-alone sprites, placed by "at" = image bottom centre
     if not PIECES.exists():
