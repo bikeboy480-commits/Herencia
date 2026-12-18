@@ -55,10 +55,15 @@ SIGN_SLOT = (357, 119, 173, 18)               # hall sign band, 1x (x, y, w, h),
 
 SPAWNS = [
     {"id": "from_atrio", "at": [868, 287], "facing": "left"},
-    {"id": "from_lane", "at": [770, 248], "facing": "down"},
+    {"id": "from_lane", "at": [610, 310], "facing": "left"},
     {"id": "start", "at": [560, 300], "facing": "down"},
 ]
-EXITS: list[dict] = []          # atrio (east edge), lane foot and the garden path join once those sections are wired
+# Up the lane stair: the market shows the lane's first flights; their top (world y -512) is lane-local y 832.
+# The atrio (east edge) and the garden path (west steps) join once those sections are rebuilt.
+EXITS = [
+    {"id": "to_lane", "rect": {"x": 804, "y": 0, "w": 72, "h": 6}, "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_market"},
+]
 
 
 def box_half(path: Path) -> np.ndarray:
@@ -180,7 +185,7 @@ def main() -> None:
         at = ids.index("vgb.palette.arrival") if "vgb.palette.arrival" in ids else len(ids)
         plan["palettes"].insert(at, pentry)
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
-             "links": ["vgb.section.church_terrace"], "palette": PALETTE, "tags": ["sandbox"],
+             "links": ["vgb.section.church_terrace", "vgb.section.climbing_lane"], "palette": PALETTE, "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if SECTION in ids:

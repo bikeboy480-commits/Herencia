@@ -1375,6 +1375,11 @@
      "id": "from_terrace",
      "at": [626, 1072],
      "facing": "up"
+    },
+    {
+     "id": "from_market",
+     "at": [696, 850],
+     "facing": "up"
     }
    ],
    "exits": [
@@ -1387,6 +1392,17 @@
       "h": 8
      },
      "to": "vgb.screen.church_terrace_01",
+     "spawn": "from_lane"
+    },
+    {
+     "id": "to_market",
+     "rect": {
+      "x": 444,
+      "y": 1040,
+      "w": 8,
+      "h": 48
+     },
+     "to": "vgb.screen.market_01",
      "spawn": "from_lane"
     }
    ],

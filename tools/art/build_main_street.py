@@ -68,9 +68,13 @@ EXTRA = {
     1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"}],
         "exits": [{"id": "to_square", "rect": {"x": 552, "y": 0, "w": 100, "h": 6},
                    "to": "vgb.screen.square_08", "spawn": "from_main_street"}]},
-    3: {"spawns": [{"id": "from_arrival", "at": [602, 360], "facing": "up"}],
+    3: {"spawns": [{"id": "from_arrival", "at": [602, 360], "facing": "up"},
+                   {"id": "from_riverside", "at": [16, 38], "facing": "right"}],
         "exits": [{"id": "to_arrival", "rect": {"x": 552, "y": 378, "w": 100, "h": 6},
-                   "to": "vgb.screen.arrival_01", "spawn": "from_main_street"}]},
+                   "to": "vgb.screen.arrival_01", "spawn": "from_main_street"},
+                  # the river walk carries on west, past the west block, to riverside west
+                  {"id": "to_riverside_west", "rect": {"x": 0, "y": 4, "w": 6, "h": 66},
+                   "to": "vgb.screen.riverside_west_01", "spawn": "from_main_street"}]},
 }
 
 
@@ -428,7 +432,7 @@ def main() -> None:
     plan_path = PACK / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
-             "links": ["vgb.section.arrival", "vgb.section.square"], "palette": PALETTE,
+             "links": ["vgb.section.arrival", "vgb.section.square", "vgb.section.riverside_west"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"], "size": s["size"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]

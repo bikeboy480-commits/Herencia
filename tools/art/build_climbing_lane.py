@@ -58,9 +58,13 @@ FOOT = (626, 1068)
 TOP = (940, 160)
 SPAWNS = [
     {"id": "from_terrace", "at": [626, 1072], "facing": "up"},
+    {"id": "from_market", "at": [696, 850], "facing": "up"},      # top of the market's view of the lane stair
 ]
 EXITS = [
     {"id": "to_terrace", "rect": {"x": 600, "y": 1080, "w": 56, "h": 8}, "to": "vgb.screen.church_terrace_01",
+     "spawn": "from_lane"},
+    # the lane's foot opens west onto the market plaza (the market painting owns that ground)
+    {"id": "to_market", "rect": {"x": 444, "y": 1040, "w": 8, "h": 48}, "to": "vgb.screen.market_01",
      "spawn": "from_lane"},
 ]
 
@@ -175,7 +179,7 @@ def main() -> None:
     else:  # right after the village palette: build_arrival.py moves its own palette to the end on every run
         plan["palettes"].insert(ids.index("vgb.palette.village") + 1, pal_entry)
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
-             "links": ["vgb.section.church_terrace"], "palette": PALETTE, "tags": ["sandbox"],
+             "links": ["vgb.section.church_terrace", "vgb.section.market"], "palette": PALETTE, "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if SECTION in ids:

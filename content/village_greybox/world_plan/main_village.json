@@ -1065,7 +1065,8 @@
    "status": "painted",
    "screens_estimate": 1,
    "links": [
-    "vgb.section.church_terrace"
+    "vgb.section.church_terrace",
+    "vgb.section.market"
    ],
    "palette": "vgb.palette.climbing_lane",
    "tags": [
@@ -1114,7 +1115,8 @@
    "screens_estimate": 3,
    "links": [
     "vgb.section.arrival",
-    "vgb.section.square"
+    "vgb.section.square",
+    "vgb.section.riverside_west"
    ],
    "palette": "vgb.palette.arrival",
    "screens": [
@@ -1218,7 +1220,8 @@
    "status": "painted",
    "screens_estimate": 1,
    "links": [
-    "vgb.section.church_terrace"
+    "vgb.section.church_terrace",
+    "vgb.section.climbing_lane"
    ],
    "palette": "vgb.palette.market",
    "tags": [
