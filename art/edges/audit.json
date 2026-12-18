@@ -166,6 +166,7 @@
   },
   "village_greybox:assets/painted/riverside_west/ground.png": {
    "miss": [
+    "shades",
     "soft",
     "speckle"
    ],
