@@ -58,6 +58,12 @@ signal menu_requested
 signal hints_toggled(on: bool)
 ## English meaning was toggled (D-052).
 signal english_toggled(on: bool)
+## The "Oír" / "Lento" button (F3 / F4): play the line's voice again, `slow` at reduced speed.
+signal replay_requested(slow: bool)
+## The "Hablar" / "Listo" button (F5): start or stop a spoken reply.
+signal talk_toggled
+## A Deepgram key typed or pasted while the field asked for one (key_entry).
+signal key_submitted(text: String)
 
 const PANEL := Rect2i(8, 196, 624, 160)
 const PAD := 10
@@ -101,6 +107,16 @@ const C_GLOSS := Color("#2f5d8a")
 var font: Font
 var frame: Texture2D
 var hints_enabled := false
+## The shown line or prompt has a recorded voice: "Oír" and "Lento" buttons (owner sets).
+var voice_available := false
+## Spoken replies offered at input prompts: "Hablar" button (owner sets).
+var talk_enabled := false
+## Recording a spoken reply now: the button reads "Listo" (owner sets).
+var listening := false
+## The field asks for the Deepgram key instead of a reply (owner sets via ask_key()).
+var key_entry := false
+## A short note shown in place of the footer hint (e.g. "Escuchando..."), "" for none.
+var note := ""
 ## Show the English meaning under Spanish text (D-052). Player choice, kept by the owner.
 var english_help := false
 ## Index in prompt_lines (all pages) of the first English line, or -1 when none is shown.
@@ -303,6 +319,7 @@ func _layout_input() -> void:
 ## Shows a runner view. Returns false (and hides) for an `end` view.
 func show_view(v: Dictionary) -> bool:
 	view = v
+	note = ""
 	if v.is_empty() or v.get("kind") == "end":
 		close()
 		return false
@@ -507,7 +524,11 @@ func footer_buttons() -> Dictionary:
 			bx -= 4
 		return out
 	var x := panel_rect.end.x - PAD
-	for id in ["exit", "hints", "menu", "english"]:
+	for id in ["exit", "hints", "menu", "english", "voice", "slow", "talk"]:
+		if id in ["voice", "slow"] and not voice_available:
+			continue
+		if id == "talk" and (view.get("kind") != "input" or not talk_enabled):
+			continue
 		if id == "hints" and (view.get("kind") != "input" or view.get("hints", []).is_empty()):
 			continue
 		if id == "english" and not has_gloss():
@@ -528,6 +549,9 @@ func _button_label(id: String) -> String:
 		"hints": return TesterLanguage.ui("Pistas: sí") if hints_enabled else TesterLanguage.ui("Pistas: no")
 		"menu": return TesterLanguage.ui("Elegir")
 		"english": return TesterLanguage.ui("Inglés: sí") if english_help else TesterLanguage.ui("Inglés: no")
+		"voice": return TesterLanguage.ui("Oír")
+		"slow": return TesterLanguage.ui("Lento")
+		"talk": return TesterLanguage.ui("Listo") if listening else TesterLanguage.ui("Hablar")
 	return id
 
 
@@ -576,6 +600,10 @@ func tap(pos: Vector2) -> bool:
 				menu_requested.emit()
 			elif id == "english":
 				toggle_english()
+			elif id == "voice" or id == "slow":
+				replay_requested.emit(id == "slow")
+			elif id == "talk":
+				talk_toggled.emit()
 			else:
 				hints_enabled = not hints_enabled
 				hints_toggled.emit(hints_enabled)
@@ -760,7 +788,25 @@ func _on_input_submitted(text: String) -> void:
 		return
 	input.text = ""
 	_last_input = ""
+	if key_entry:
+		set_key_entry(false)
+		key_submitted.emit(text)
+		return
 	submitted.emit(text)
+
+
+## Turns the field into a Deepgram key prompt (paste, then Decir / Enter) or back.
+func set_key_entry(on: bool) -> void:
+	key_entry = on
+	input.placeholder_text = TesterLanguage.ui("Pega tu clave de Deepgram y pulsa Decir") if on else TesterLanguage.ui("Escribe en español...")
+	input.secret = on
+	queue_redraw()
+
+
+## Shows `text` in the footer until the next view (or "" to clear).
+func set_note(text: String) -> void:
+	note = text
+	queue_redraw()
 
 
 ## Word-boundary wrap. A single word wider than the line is split by characters.
@@ -867,7 +913,14 @@ func _draw() -> void:
 	var hint := current_hint()
 	if last and not hint.is_empty():
 		_body(x, hint_y, TesterLanguage.ui("Pista: ") + str(hint["text"]), C_HINT)
-	_text(x, footer_y, _footer(last), C_DIM)
+	var foot := note if note != "" else _footer(last)
+	if touch_mode:
+		var left := panel_rect.end.x
+		for b in footer_buttons().values():
+			left = mini(left, b.position.x)
+		while foot != "" and x + _w(foot) > left - 6:
+			foot = foot.substr(0, foot.length() - 1)
+	_text(x, footer_y, foot, C_HINT if note != "" else C_DIM)
 	if touch_mode:
 		var fb := footer_buttons()
 		for id in fb:
@@ -927,7 +980,12 @@ func _line_color(i: int) -> Color:
 func _footer(last: bool) -> String:
 	if touch_mode:
 		return _touch_footer(last)
-	return _key_footer(last) + (TesterLanguage.ui("   F2: inglés") if has_gloss() else "")
+	var extra := TesterLanguage.ui("   F2: inglés") if has_gloss() else ""
+	if voice_available:
+		extra += TesterLanguage.ui("   F3: oír  F4: lento")
+	if talk_enabled and str(view.get("kind")) == "input" and last:
+		extra += TesterLanguage.ui("   F5: listo") if listening else TesterLanguage.ui("   F5: hablar")
+	return _key_footer(last) + extra
 
 
 func _key_footer(last: bool) -> String:

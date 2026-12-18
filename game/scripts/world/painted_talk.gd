@@ -27,6 +27,15 @@ var people: Array[Dictionary] = []
 var partner: Dictionary = {}
 ## Unsupported node kinds met, for tests and the debug readout. IDs only.
 var warnings: PackedStringArray = []
+## Recorded voices for lines (listening). Plays each new line or prompt once; Oír / Lento replay.
+var voices: VoiceLines
+var voice_player: AudioStreamPlayer
+## Spoken replies (speaking): Deepgram speech-to-text into the matcher.
+var speech: SpeechInput
+## Text key of the last voiced view, so a choice or input that repeats the line stays quiet.
+var _voiced_key := ""
+## Slow replay speed (pitch kept by the Voice bus pitch shift).
+const SLOW := 0.8
 
 
 func setup(reg: ContentRegistry, ui: CanvasLayer, who: PlayerController, cam: PixelCamera2D,
@@ -47,6 +56,21 @@ func setup(reg: ContentRegistry, ui: CanvasLayer, who: PlayerController, cam: Pi
 	panel.hints_toggled.connect(func(on: bool): settings.set_flag("hints", on))
 	panel.english_toggled.connect(func(on: bool): settings.set_flag("english_help", on))
 	ui.add_child(panel)
+	voices = VoiceLines.new(registry)
+	voice_player = AudioStreamPlayer.new()
+	voice_player.bus = _voice_bus()
+	add_child(voice_player)
+	speech = SpeechInput.new()
+	add_child(speech)
+	panel.talk_enabled = true
+	panel.replay_requested.connect(replay)
+	panel.talk_toggled.connect(toggle_talk)
+	panel.key_submitted.connect(_on_key_submitted)
+	speech.listening_changed.connect(func(on: bool):
+		panel.listening = on
+		panel.set_note(TesterLanguage.ui("Escuchando... pulsa Listo al terminar") if on else TesterLanguage.ui("Entendiendo...")))
+	speech.heard.connect(_on_heard)
+	speech.failed.connect(_on_speech_failed)
 	panel.touch_mode = settings.get_flag("touch_controls") or OS.has_feature("mobile")
 	panel.set_large_text(settings.get_flag("large_text"))
 	panel.hints_enabled = settings.get_flag("hints")
@@ -103,6 +127,11 @@ func start() -> bool:
 
 
 func end() -> void:
+	if speech != null:
+		speech.cancel()
+	if voice_player != null:
+		voice_player.stop()
+	_voiced_key = ""
 	if runner.is_active():
 		runner.abort()
 	panel.close()
@@ -146,5 +175,95 @@ func _show(v: Dictionary) -> void:
 		push_warning(warnings[-1])
 		end()
 		return
+	var key := str(v.get("text_key", ""))
+	panel.voice_available = voices != null and voices.has_voice(key)
 	if not panel.show_view(v):
 		end()
+		return
+	if panel.voice_available and key != _voiced_key:
+		_voiced_key = key
+		play_voice(key, false)
+
+
+## Plays the voice for `key` (slow: SLOW speed, same pitch). Returns false when unvoiced.
+func play_voice(key: String, slow: bool) -> bool:
+	var st := voices.stream_for(key) if voices != null else null
+	if st == null:
+		return false
+	voice_player.stream = st
+	voice_player.pitch_scale = SLOW if slow else 1.0
+	var bi := AudioServer.get_bus_index(voice_player.bus)
+	if bi >= 0 and AudioServer.get_bus_effect_count(bi) > 0:
+		var shift := AudioServer.get_bus_effect(bi, 0) as AudioEffectPitchShift
+		if shift != null:
+			shift.pitch_scale = 1.0 / SLOW if slow else 1.0
+			AudioServer.set_bus_effect_enabled(bi, 0, slow)
+	voice_player.play()
+	return true
+
+
+## The Oír / Lento buttons and F3 / F4.
+func replay(slow: bool = false) -> bool:
+	return play_voice(str(runner.view.get("text_key", "")), slow)
+
+
+## The Hablar / Listo button and F5: start recording, or stop and send.
+func toggle_talk() -> void:
+	if not runner.is_active() or runner.view.get("kind") != "input":
+		return
+	if speech.listening:
+		speech.stop()
+		return
+	if not speech.has_key():
+		panel.set_key_entry(true)
+		panel.input.grab_focus()
+		return
+	voice_player.stop()
+	speech.start()
+
+
+## A heard reply: shown, then matched like typing. Unsure recognition asks again, no penalty.
+func _on_heard(text: String, confidence: float) -> void:
+	if not runner.is_active() or runner.view.get("kind") != "input":
+		return
+	if text.strip_edges() == "":
+		panel.set_note(TesterLanguage.ui("No te oí bien. Inténtalo otra vez."))
+		return
+	runner.hint_visible = not panel.current_hint().is_empty() or panel.english_shown()
+	var v := runner.submit(text, SpeechInput.is_unsure(text, confidence))
+	_show(v)
+	if panel.is_open():
+		panel.set_note(TesterLanguage.ui("Te oí: ") + text)
+
+
+func _on_speech_failed(reason: String) -> void:
+	match reason:
+		"no_key":
+			panel.set_key_entry(true)
+		"bad_key":
+			panel.set_note(TesterLanguage.ui("La clave de Deepgram no funciona."))
+			panel.set_key_entry(true)
+		"permission":
+			panel.set_note(TesterLanguage.ui("Permite el micrófono y pulsa Hablar otra vez."))
+		"too_short":
+			panel.set_note(TesterLanguage.ui("No te oí bien. Inténtalo otra vez."))
+		_:
+			panel.set_note(TesterLanguage.ui("Sin conexión con el servicio de voz."))
+
+
+func _on_key_submitted(text: String) -> void:
+	panel.set_note(TesterLanguage.ui("Clave guardada. Pulsa Hablar.") if speech.set_key(text) else TesterLanguage.ui("Esa clave no parece válida."))
+
+
+## "Voice" bus (under Master) with a disabled pitch shift for slow replay.
+static func _voice_bus() -> String:
+	var i := AudioServer.get_bus_index("Voice")
+	if i < 0:
+		AudioServer.add_bus()
+		i = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(i, "Voice")
+		AudioServer.set_bus_send(i, "Master")
+	if AudioServer.get_bus_effect_count(i) == 0:
+		AudioServer.add_bus_effect(i, AudioEffectPitchShift.new())
+		AudioServer.set_bus_effect_enabled(i, 0, false)
+	return "Voice"

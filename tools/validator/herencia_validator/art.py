@@ -294,6 +294,9 @@ class ArtChecker:
     # The painted prop library (tools/placer/placer.py LIBRARY) holds spares for hand placement in the Placer,
     # so a library prop that no document uses yet is not a stray asset.
     LIBRARY_PREFIX = "assets/painted/props/"
+    # Dialogue voices are found by string key (game/scripts/language/voice_lines.gd), not referenced by a
+    # document; semantic._check_voice_keys checks each names a real string.
+    VOICE_PREFIX = "assets/audio/voice/"
 
     def check_files(self, pack, referenced: set[str], warn_unused: bool = True):
         err, warn = self.v.err, self.v.warn
@@ -313,7 +316,7 @@ class ArtChecker:
                     self._check_pixels(pack, rel, category, img)
             else:
                 audio += 1
-            if warn_unused and rel not in referenced and not rel.startswith(self.LIBRARY_PREFIX):
+            if warn_unused and rel not in referenced and not rel.startswith((self.LIBRARY_PREFIX, self.VOICE_PREFIX)):
                 warn("W_ASSET_UNUSED", pack, "", "asset is not referenced by any document", file=rel)
         self.stats[pack.id] = {"images": images, "audio": audio}
 

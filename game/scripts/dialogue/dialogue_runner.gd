@@ -264,8 +264,9 @@ func _show_line() -> Dictionary:
 	view = _base_view("line", speaker)
 	view["text"] = _t(str(keys[idx]))
 	view["text_en"] = _g(str(keys[idx]))
+	view["text_key"] = str(keys[idx])
 	view["variant"] = idx
-	_last_line = {"speaker": speaker, "text": view["text"], "text_en": view["text_en"]}
+	_last_line = {"speaker": speaker, "text": view["text"], "text_en": view["text_en"], "text_key": view["text_key"]}
 	return view
 
 
@@ -315,9 +316,11 @@ func _prompt() -> void:
 	if _node.has("prompt"):
 		view["text"] = _t(str(_node["prompt"]))
 		view["text_en"] = _g(str(_node["prompt"]))
+		view["text_key"] = str(_node["prompt"])
 	else:
 		view["text"] = _last_line["text"]
 		view["text_en"] = _last_line["text_en"]
+		view["text_key"] = str(_last_line.get("text_key", ""))
 
 
 func _finish() -> Dictionary:

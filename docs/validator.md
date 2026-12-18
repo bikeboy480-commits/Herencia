@@ -98,6 +98,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_TRIGGER_LOOP | A repeating `ready` trigger without conditions (D-038) |
 | E_STAGE_ACTION | Staging action missing a field its `do` needs (D-039) |
 | E_SLOT_VALUE | `accept` slot routing names a slot or value ID the intent's formulations do not have (D-040) |
+| E_VOICE_KEY | A dialogue voice file (`assets/audio/voice/<locale>/<key>.ogg`, lower case, `-` and `.` as `_`) names no string key of that locale (docs/painted/talk.md) |
 | W_SEAM_PIXELS / W_SEAM_LAYER | Overhead layers of two screens differ where they overlap, or only one screen has one (both draw there, so wires double) |
 | W_BUILDING_ROOF | Tile roof whose tiles repeat outside 9 to 16 px across, or with no repeat at all (mark flat roofs `roof_kind: flat`) |
 | W_BUILDING_DETAIL / W_BUILDING_LEDGER | A wall face with under 70% of its section's median detail (flatter than its neighbours); a screen of a section at status data or approved with no building ledger |

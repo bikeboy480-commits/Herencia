@@ -1,0 +1,4 @@
+{
+  "_doc": "Deepgram Aura-2 voice per speaking character (tools/voice/make_voice_lines.py). Mexican voices: aura-2-olivia-es, aura-2-estrella-es (f), aura-2-luciano-es, aura-2-sirio-es, aura-2-valerio-es (m).",
+  "vgb.chr.test_barista": "aura-2-olivia-es"
+}

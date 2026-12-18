@@ -54,3 +54,22 @@ do not save progress yet (no save system there).
 (`vgb.crowd.cafe`, person `barista`). Uses the test village intents `pdp.int.request_item`
 (items: pan, agua), `greet`, `thanks`, `refuse`, `repeat`; a tier 1 hint; a two-option list.
 Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk.gd`.
+
+## Listening and speaking (Deepgram)
+
+- **Voices.** A line or prompt is voiced when its pack holds
+  `assets/audio/voice/<locale>/<key>.ogg` (lower case, `-` and `.` as `_`), e.g.
+  `content/village_greybox/assets/audio/voice/es_mx/vgb_str_cafe_01_01.ogg`. Each new line plays
+  once; a choice or input that repeats the line stays quiet. "Oír" / F3 replays, "Lento" / F4
+  replays at 0.8 speed with the pitch kept (Voice bus pitch shift). Player reply options are not
+  voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (Deepgram
+  Aura-2, voice per character in `tools/voice/voices.json`; cloud sessions authenticate through
+  the environment's network secret for api.deepgram.com, elsewhere set `DEEPGRAM_API_KEY`).
+  Validator `E_VOICE_KEY`: a voice file must name a string key of that locale.
+- **Spoken replies.** At an input prompt "Hablar" / F5 starts recording, "Listo" / F5 stops and
+  sends it to Deepgram Nova-3 (Spanish). The words heard go to the same matcher as typing and
+  are shown as "Te oí: ...". Confidence under 0.55, or nothing heard, routes to `on_unclear`
+  (never a penalty). Nothing is stored; the recording is sent and dropped.
+- **Key.** The first "Hablar" without a key turns the field into a key prompt; the pasted key is
+  kept in `user://voice.cfg` on that device only. Android needs the RECORD_AUDIO and INTERNET
+  permissions (export presets) and `audio/driver/enable_input`.

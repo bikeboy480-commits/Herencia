@@ -1102,7 +1102,8 @@ func end_talk() -> void:
 
 
 ## While a sign is open it takes every key and touch: Esc closes it, T switches language.
-## While a conversation is open: Esc ends it, F1 hints, F2 English, Tab chooses from a list;
+## While a conversation is open: Esc ends it, F1 hints, F2 English, Tab chooses from a list,
+## F3 / F4 hear the line again (normal / slow), F5 starts and stops a spoken reply;
 ## other keys and touches go to the panel.
 func _input(event: InputEvent) -> void:
 	if talk != null and talk.is_open():
@@ -1120,6 +1121,12 @@ func _input(event: InputEvent) -> void:
 				KEY_TAB:
 					if talk.choose_instead():
 						get_viewport().set_input_as_handled()
+				KEY_F3, KEY_F4:
+					talk.replay(event.physical_keycode == KEY_F4)
+					get_viewport().set_input_as_handled()
+				KEY_F5:
+					talk.toggle_talk()
+					get_viewport().set_input_as_handled()
 		return
 	if reading == null:
 		return
