@@ -88,5 +88,23 @@
     "anchor": "sidewalk"
    }
   }
+ },
+ "market": {
+  "title": "Small market",
+  "canvas": "art/painted/market/placer/ground.png",
+  "overhead": "art/painted/market/placer/overhead.png",
+  "walk": "art/painted/market/placer/walk.png",
+  "sources": [
+   {
+    "file": "art/painted/market/pieces.json",
+    "list": "pieces",
+    "kind": "piece",
+    "image_root": "",
+    "anchor": "image"
+   }
+  ],
+  "build": [
+   "tools/art/build_market.py"
+  ]
  }
 }
