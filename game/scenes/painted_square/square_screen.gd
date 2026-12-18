@@ -127,6 +127,9 @@ var _tint: CanvasModulate
 var _light_mats: Dictionary = {}
 ## True in a room (a screen tagged "interior"): rooms are lamp-lit, so the night grade stays off.
 var indoors := false
+## True in a small outdoor place drawn like a room (a screen tagged "closeup", e.g. the grotto garden):
+## room zoom and soft dark edges, but the outdoor day and night.
+var closeup := false
 ## [screen id, sprite, base_y] for every painted cutout, so the night glow can be drawn on them too.
 var _cutout_sprites: Array = []
 ## [sprite, exit id]: cutouts drawn only while that exit is closed (a shutter pulled down).
@@ -176,6 +179,7 @@ func _ready() -> void:
 	_tint = CanvasModulate.new()
 	add_child(_tint)
 	indoors = is_interior(registry, section_id)
+	closeup = indoors or has_tag(registry, section_id, "closeup")
 	_backdrop()
 	for sc in screens:
 		_light(_layer(sc, "image", 0, self), sc)
@@ -340,7 +344,7 @@ func _arrive_at(trip: Dictionary) -> void:
 ## Dark ground round a section smaller than the view (a small room, centred by the camera). In a
 ## room it is one rectangle that is solid outside the walls and fades in over them (room_edge).
 func _backdrop() -> void:
-	if indoors:
+	if closeup:
 		var edge := ColorRect.new()
 		var mat := ShaderMaterial.new()
 		mat.shader = ROOM_EDGE_SHADER
@@ -373,7 +377,7 @@ func _backdrop() -> void:
 ## resolution (canvas items stretch); the street keeps the plain 640x360 viewport stretch.
 func _room_view() -> void:
 	var win := get_window()
-	var z := room_zoom(ScreenMetrics.integer_scale(win.size), indoor_zoom if indoors else 1.0)
+	var z := room_zoom(ScreenMetrics.integer_scale(win.size), indoor_zoom if closeup else 1.0)
 	camera.zoom = Vector2(z, z)
 	win.content_scale_mode = (Window.CONTENT_SCALE_MODE_VIEWPORT if is_equal_approx(z, roundf(z))
 			else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
@@ -695,8 +699,12 @@ static func soft_copy(img: Image) -> ImageTexture:
 
 ## Whether `section` is a room (a screen tagged "interior": cafe, grocery, church, test store).
 static func is_interior(reg: ContentRegistry, section: String) -> bool:
+	return has_tag(reg, section, "interior")
+
+
+static func has_tag(reg: ContentRegistry, section: String, tag: String) -> bool:
 	for sc in reg.section_screens(section):
-		if "interior" in sc.get("tags", []):
+		if tag in sc.get("tags", []):
 			return true
 	return false
 

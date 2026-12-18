@@ -1045,7 +1045,8 @@
    "links": [
     "vgb.section.square",
     "vgb.section.church",
-    "vgb.section.climbing_lane"
+    "vgb.section.climbing_lane",
+    "vgb.section.grotto"
    ],
    "palette": "vgb.palette.arrival",
    "tags": [
@@ -1055,7 +1056,27 @@
     {
      "id": "vgb.screen.church_terrace_01",
      "origin": [0, 0],
-     "size": [688, 736]
+     "size": [688, 704]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.grotto",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.church_terrace"
+   ],
+   "palette": "vgb.palette.arrival",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.grotto_01",
+     "origin": [0, 0],
+     "size": [160, 176]
     }
    ]
   },

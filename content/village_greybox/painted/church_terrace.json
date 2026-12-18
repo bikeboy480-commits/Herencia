@@ -7,7 +7,7 @@
    "id": "vgb.screen.church_terrace_01",
    "section": "vgb.section.church_terrace",
    "origin": [0, 0],
-   "size": [688, 736],
+   "size": [688, 704],
    "image": "assets/painted/church_terrace/ground.png",
    "night_glow": "assets/painted/church_terrace/night_glow.png",
    "lights": [
@@ -100,12 +100,6 @@
    ],
    "ground": [
     [
-     [20, 160],
-     [100, 160],
-     [100, 520],
-     [20, 520]
-    ],
-    [
      [448, 184],
      [456, 184],
      [456, 188],
@@ -150,6 +144,18 @@
     [
      [4, 520],
      [684, 520],
+     [684, 592],
+     [4, 592]
+    ],
+    [
+     [0, 592],
+     [684, 592],
+     [684, 636],
+     [0, 636]
+    ],
+    [
+     [4, 636],
+     [684, 636],
      [684, 700],
      [4, 700]
     ],
@@ -158,12 +164,6 @@
      [412, 700],
      [412, 704],
      [236, 704]
-    ],
-    [
-     [232, 704],
-     [416, 704],
-     [416, 736],
-     [232, 736]
     ]
    ],
    "solids": [
@@ -291,21 +291,12 @@
       [687, 553],
       [598, 553]
      ]
-    },
-    {
-     "id": "west_stairs",
-     "area": [
-      [20, 160],
-      [97, 160],
-      [97, 521],
-      [20, 521]
-     ]
     }
    ],
    "spawns": [
     {
      "id": "from_square",
-     "at": [324, 712],
+     "at": [324, 694],
      "facing": "up"
     },
     {
@@ -315,7 +306,12 @@
     },
     {
      "id": "from_lane",
-     "at": [60, 176],
+     "at": [18, 614],
+     "facing": "right"
+    },
+    {
+     "id": "from_grotto",
+     "at": [60, 532],
      "facing": "down"
     }
    ],
@@ -324,9 +320,9 @@
      "id": "to_square",
      "rect": {
       "x": 236,
-      "y": 728,
+      "y": 698,
       "w": 178,
-      "h": 8
+      "h": 6
      },
      "to": "vgb.screen.square_02",
      "spawn": "from_church"
@@ -345,12 +341,23 @@
     {
      "id": "to_lane",
      "rect": {
-      "x": 20,
-      "y": 160,
-      "w": 80,
-      "h": 6
+      "x": 0,
+      "y": 594,
+      "w": 5,
+      "h": 40
      },
      "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"
+    },
+    {
+     "id": "to_grotto",
+     "rect": {
+      "x": 24,
+      "y": 520,
+      "w": 72,
+      "h": 4
+     },
+     "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"
     }
    ],
