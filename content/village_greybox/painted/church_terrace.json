@@ -9,6 +9,69 @@
    "origin": [0, 0],
    "size": [688, 736],
    "image": "assets/painted/church_terrace/ground.png",
+   "night_glow": "assets/painted/church_terrace/night_glow.png",
+   "lights": [
+    {
+     "at": [327, 515],
+     "radius": 130,
+     "strength": 1.1,
+     "height": 70
+    },
+    {
+     "at": [543, 520],
+     "radius": 70,
+     "strength": 0.8,
+     "height": 50
+    },
+    {
+     "at": [246, 640],
+     "radius": 60,
+     "strength": 0.9,
+     "height": 10
+    },
+    {
+     "at": [218, 640],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 60
+    },
+    {
+     "at": [430, 640],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 60
+    },
+    {
+     "at": [475, 612],
+     "radius": 70,
+     "strength": 0.8,
+     "height": 30
+    },
+    {
+     "at": [62, 600],
+     "radius": 60,
+     "strength": 0.6,
+     "height": 30
+    },
+    {
+     "at": [560, 175],
+     "radius": 100,
+     "strength": 0.8,
+     "height": 60
+    },
+    {
+     "at": [642, 380],
+     "radius": 80,
+     "strength": 0.6,
+     "height": 60
+    },
+    {
+     "at": [60, 340],
+     "radius": 80,
+     "strength": 0.6,
+     "height": 60
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/church_terrace/lookout_tree.png",

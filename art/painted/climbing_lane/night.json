@@ -1,0 +1,336 @@
+{
+ "about": "Night lighting, section pixels (tools/art/night_kit.py). windows: rects whose dark pixels (glass, open doorways, shop fronts) glow warm at night (strength 0-1, default 1). lights: warm pools (PointLight2D): at = where the light hangs, radius px, strength 0-2, height px above the ground. Hand placed on painted lanterns, lit windows and doorways.",
+ "windows": [
+  {
+   "id": "pink_w1",
+   "rect": [
+    398,
+    213,
+    422,
+    247
+   ]
+  },
+  {
+   "id": "pink_w2",
+   "rect": [
+    453,
+    213,
+    481,
+    247
+   ]
+  },
+  {
+   "id": "cream_w1",
+   "rect": [
+    143,
+    198,
+    168,
+    222
+   ]
+  },
+  {
+   "id": "cream_w2",
+   "rect": [
+    203,
+    198,
+    228,
+    222
+   ]
+  },
+  {
+   "id": "cream_w3",
+   "rect": [
+    198,
+    273,
+    226,
+    301
+   ],
+   "strength": 0.8
+  },
+  {
+   "id": "shop_front",
+   "rect": [
+    466,
+    298,
+    532,
+    346
+   ],
+   "strength": 0.6
+  },
+  {
+   "id": "lower_blue_w1",
+   "rect": [
+    148,
+    488,
+    172,
+    508
+   ]
+  },
+  {
+   "id": "lower_blue_w2",
+   "rect": [
+    198,
+    488,
+    228,
+    508
+   ]
+  },
+  {
+   "id": "lower_yellow_w1",
+   "rect": [
+    408,
+    518,
+    432,
+    544
+   ]
+  },
+  {
+   "id": "lower_yellow_w2",
+   "rect": [
+    472,
+    518,
+    498,
+    544
+   ]
+  },
+  {
+   "id": "iron_window",
+   "rect": [
+    63,
+    553,
+    107,
+    592
+   ]
+  },
+  {
+   "id": "blue_window",
+   "rect": [
+    195,
+    553,
+    232,
+    592
+   ]
+  },
+  {
+   "id": "corner_shop",
+   "rect": [
+    268,
+    575,
+    352,
+    612
+   ],
+   "strength": 0.55
+  },
+  {
+   "id": "coral_balcony",
+   "rect": [
+    476,
+    783,
+    504,
+    816
+   ]
+  },
+  {
+   "id": "cafe_inside",
+   "rect": [
+    378,
+    948,
+    492,
+    1042
+   ],
+   "strength": 0.5
+  },
+  {
+   "id": "lantern_glass_1",
+   "rect": [
+    431,
+    294,
+    444,
+    310
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_2",
+   "rect": [
+    814,
+    227,
+    827,
+    243
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_3",
+   "rect": [
+    389,
+    567,
+    402,
+    583
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_4",
+   "rect": [
+    626,
+    662,
+    639,
+    678
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_5",
+   "rect": [
+    561,
+    787,
+    574,
+    803
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_6",
+   "rect": [
+    519,
+    932,
+    532,
+    948
+   ],
+   "strength": 0.9
+  },
+  {
+   "id": "lantern_glass_7",
+   "rect": [
+    689,
+    552,
+    702,
+    568
+   ],
+   "strength": 0.9
+  }
+ ],
+ "lights": [
+  {
+   "id": "lantern_shop",
+   "at": [
+    437,
+    305
+   ],
+   "radius": 90,
+   "strength": 1.1,
+   "height": 60
+  },
+  {
+   "id": "lantern_corner",
+   "at": [
+    820,
+    238
+   ],
+   "radius": 100,
+   "strength": 1.1,
+   "height": 70
+  },
+  {
+   "id": "lantern_lane_1",
+   "at": [
+    757,
+    398
+   ],
+   "radius": 80,
+   "strength": 0.9,
+   "height": 60
+  },
+  {
+   "id": "lantern_blue",
+   "at": [
+    395,
+    578
+   ],
+   "radius": 100,
+   "strength": 1.1,
+   "height": 60
+  },
+  {
+   "id": "lantern_top_flight",
+   "at": [
+    695,
+    562
+   ],
+   "radius": 90,
+   "strength": 0.9,
+   "height": 60
+  },
+  {
+   "id": "lantern_teal",
+   "at": [
+    632,
+    672
+   ],
+   "radius": 100,
+   "strength": 1.1,
+   "height": 60
+  },
+  {
+   "id": "lantern_coral",
+   "at": [
+    567,
+    797
+   ],
+   "radius": 100,
+   "strength": 1.1,
+   "height": 60
+  },
+  {
+   "id": "lantern_cafe",
+   "at": [
+    525,
+    942
+   ],
+   "radius": 110,
+   "strength": 1.2,
+   "height": 60
+  },
+  {
+   "id": "cafe_tables",
+   "at": [
+    430,
+    1010
+   ],
+   "radius": 90,
+   "strength": 0.7,
+   "height": 30
+  },
+  {
+   "id": "side_lane_1",
+   "at": [
+    250,
+    340
+   ],
+   "radius": 90,
+   "strength": 0.6,
+   "height": 50
+  },
+  {
+   "id": "side_lane_2",
+   "at": [
+    150,
+    640
+   ],
+   "radius": 90,
+   "strength": 0.6,
+   "height": 50
+  },
+  {
+   "id": "stair_mid",
+   "at": [
+    790,
+    860
+   ],
+   "radius": 80,
+   "strength": 0.5,
+   "height": 60
+  }
+ ]
+}

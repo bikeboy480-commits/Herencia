@@ -131,6 +131,54 @@
      "radius": 150,
      "strength": 1.5,
      "height": 100
+    },
+    {
+     "at": [115, 170],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [210, 165],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [1010, 205],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [1080, 205],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [900, 320],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [865, 170],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [300, 380],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [850, 380],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
     }
    ],
    "ground": [
@@ -599,6 +647,48 @@
      "radius": 150,
      "strength": 1.5,
      "height": 100
+    },
+    {
+     "at": [50, 68],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [205, 68],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [70, 208],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [1105, 83],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [1025, 248],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [870, 228],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [300, 208],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
     }
    ],
    "ground": [

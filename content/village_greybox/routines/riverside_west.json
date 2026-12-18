@@ -1,0 +1,517 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.riverside_west",
+   "section": "vgb.section.riverside_west",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "juguera",
+     "sprite": "vgb.spr.res_cafe",
+     "speed": 24,
+     "start": [
+      465,
+      333
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         465,
+         333
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         259,
+         71
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         465,
+         333
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "banca_1",
+     "sprite": "vgb.spr.nino_1",
+     "speed": 24,
+     "start": [
+      545,
+      352
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         545,
+         352
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         259,
+         71
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         545,
+         352
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "banca_2",
+     "sprite": "vgb.spr.nino_4",
+     "speed": 24,
+     "start": [
+      575,
+      352
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         575,
+         352
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         820,
+         8
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         575,
+         352
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pescador",
+     "sprite": "vgb.spr.hombre_0",
+     "speed": 24,
+     "start": [
+      655,
+      455
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         655,
+         455
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         820,
+         8
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         655,
+         455
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "paseante",
+     "sprite": "vgb.spr.mujer_3",
+     "speed": 24,
+     "start": [
+      4,
+      322
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         222,
+         314
+        ]
+       ],
+       [
+        "go",
+        [
+         400,
+         322
+        ]
+       ],
+       [
+        "go",
+        [
+         700,
+         325
+        ]
+       ],
+       [
+        "go",
+        [
+         1000,
+         313
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        [
+         700,
+         325
+        ]
+       ],
+       [
+        "go",
+        [
+         400,
+         322
+        ]
+       ],
+       [
+        "go",
+        [
+         10,
+         318
+        ]
+       ],
+       [
+        "go",
+        [
+         4,
+         322
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         4,
+         322
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ninos_callejon",
+     "sprite": "vgb.spr.nino_0",
+     "speed": 50,
+     "start": [
+      259,
+      71
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         230,
+         300
+        ]
+       ],
+       [
+        "go",
+        [
+         390,
+         326
+        ]
+       ],
+       [
+        "go",
+        [
+         420,
+         330
+        ]
+       ],
+       [
+        "go",
+        [
+         230,
+         302
+        ]
+       ],
+       [
+        "go",
+        [
+         259,
+         71
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         259,
+         71
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "abuelo_escalera",
+     "sprite": "vgb.spr.hombre_4",
+     "speed": 18,
+     "start": [
+      820,
+      8
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         814,
+         306
+        ]
+       ],
+       [
+        "go",
+        [
+         820,
+         303
+        ]
+       ],
+       [
+        "go",
+        [
+         900,
+         322
+        ]
+       ],
+       [
+        "go",
+        [
+         820,
+         303
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        10
+       ],
+       [
+        "go",
+        [
+         810,
+         294
+        ]
+       ],
+       [
+        "go",
+        [
+         820,
+         8
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         820,
+         8
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
