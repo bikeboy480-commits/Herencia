@@ -34,19 +34,40 @@ def _picture(screen: dict) -> Image.Image:
     return im
 
 
-def light(screen: dict, name: str) -> dict:
-    """Adds night_glow and lights to `screen` (in place) from art/painted/<name>/night.json, if present."""
+def light(screen: dict, name: str, extra: dict | None = None) -> dict:
+    """Adds night_glow and lights to `screen` (in place) from art/painted/<name>/night.json, if present, plus
+    `extra` from the section builder (things that move with Placer pieces): "windows" and "lights" as in
+    night.json, "lanterns" (rects whose bright, warm pixels glow: a lamp's own lantern), and the optional
+    hand-painted glow art/painted/<name>/night_paint.png (transparent PNG, section sized: what is painted
+    glows as painted)."""
     src = ROOT / "art/painted" / name / "night.json"
-    if not src.exists():
-        return screen
-    night = json.loads(src.read_text(encoding="utf-8"))
-    glow = night_glow(np.asarray(_picture(screen)), night.get("windows", []))
+    night = json.loads(src.read_text(encoding="utf-8")) if src.exists() else {}
+    extra = extra or {}
+    windows = night.get("windows", []) + extra.get("windows", [])
+    pic = np.asarray(_picture(screen))
+    glow = np.asarray(night_glow(pic, windows)).copy()
+    lum = (pic[..., :3].astype(np.float32) / 255) @ np.array([0.299, 0.587, 0.114], np.float32)
+    for x0, y0, x1, y1 in extra.get("lanterns", []):
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(pic.shape[1], x1), min(pic.shape[0], y1)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        rgb = pic[y0:y1, x0:x1, :3].astype(int)
+        lit = (lum[y0:y1, x0:x1] > 0.55) & (rgb[..., 0] > rgb[..., 2] + 30) & (pic[y0:y1, x0:x1, 3] > 0)
+        box = glow[y0:y1, x0:x1]
+        box[lit, :3] = (255, 200, 110)
+        box[lit, 3] = np.maximum(box[lit, 3], 210)
+    paint = ROOT / "art/painted" / name / "night_paint.png"
+    if paint.exists():
+        p = np.asarray(Image.open(paint).convert("RGBA").resize((pic.shape[1], pic.shape[0]), Image.NEAREST))
+        over = p[..., 3] > glow[..., 3]
+        glow[over] = p[over]
+    glow_img = Image.fromarray(glow)
     rel = f"assets/painted/{name}/night_glow.png"
-    if glow.getbbox():
-        glow.save(PACK / rel)
+    if glow_img.getbbox():
+        glow_img.save(PACK / rel)
         screen["night_glow"] = rel
     lights = [{"at": l["at"], "radius": l["radius"], "strength": l.get("strength", 1.0), "height": l.get("height", 0)}
-              for l in night.get("lights", [])]
+              for l in night.get("lights", []) + extra.get("lights", [])]
     if lights:
         screen["lights"] = lights
     return screen
