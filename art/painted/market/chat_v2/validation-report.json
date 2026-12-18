@@ -1,0 +1,29 @@
+{
+  "canvas_2x": [
+    1760,
+    1088
+  ],
+  "full_canvas_layers_correct_size": true,
+  "standalone_sprites_complete": true,
+  "standalone_binary_alpha": true,
+  "standalone_registration_matches_full_layers": true,
+  "preview_reconstructs_from_layers": true,
+  "walk_connected_regions": 1,
+  "stairs_connected_regions": 2,
+  "stairs_outside_walk_pixels": 0,
+  "lane_foot_2x": [
+    1540,
+    472
+  ],
+  "atrio_edge_open": true,
+  "atrio_edge_clear_of_objects": true,
+  "npc_spawns_on_walk": true,
+  "interactions_on_walk": true,
+  "bottom_strip_reference_size": [
+    1120,
+    64
+  ],
+  "bottom_strip_reference_byte_identical": true,
+  "approved_composition_pixel_identical": false,
+  "in_engine_tested": false
+}
