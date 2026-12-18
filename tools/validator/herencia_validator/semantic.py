@@ -1517,12 +1517,15 @@ class Validator:
                 self.warn("W_CALL_NOT_FRAGMENT", ctx, ptr, "{id} is called but not marked as a fragment", id=Id(did))
 
     def _check_voice_keys(self, packs):
-        """Voice files (assets/audio/voice/<locale>/<key>.ogg, lower case, '-' and '.' as '_') must name a string key."""
+        """Voice files (assets/audio/voice/<locale>/<key>.ogg, lower case, '-' and '.' as '_') must name a string key.
+        Slow takes live in assets/audio/voice/<locale>/slow/<key>.ogg under the same rule."""
         names = {loc.lower().replace("-", "_"): {k.lower().replace(".", "_") for k in table}
                  for loc, table in self.strings.items()}
         for pack in packs:
             for rel in pack.asset_files:
                 parts = rel.split("/")
+                if len(parts) == 6 and parts[4] == "slow":
+                    parts = parts[:4] + parts[5:]
                 if len(parts) != 5 or parts[:3] != ["assets", "audio", "voice"]:
                     continue
                 stem = parts[4].rsplit(".", 1)[0]

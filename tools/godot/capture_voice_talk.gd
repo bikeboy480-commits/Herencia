@@ -1,5 +1,6 @@
-## Screenshots of listening and speaking at the café counter (phone buttons): voiced line with
-## Oír / Lento, the order prompt with Hablar, listening, and a heard reply matched.
+## Screenshots of listening and speaking at the café counter (phone buttons): the walk-up
+## Hablar / Escribir buttons, voiced line with Oír / Lento, the order prompt with the hold-to-talk
+## mic, listening (mic held), a heard reply matched, and the typing alternative.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_voice_talk.gd -- <out_dir>
 extends SceneTree
 
@@ -34,15 +35,20 @@ func _run() -> void:
 	scene.player.facing = "up"
 	scene.player._apply_frame()
 	scene.camera.snap_now()
+	scene.touch.show_controls = true
+	await _shot("0_walk_up_buttons")
 	scene.interact()
 	await _shot("1_voiced_greeting")
 	talk.panel.advanced.emit()
-	talk.panel.input.release_focus()
-	await _shot("2_order_prompt_hablar")
+	await _shot("2_order_prompt_mic")
 	talk.panel.listening = true
-	talk.panel.set_note(TesterLanguage.ui("Escuchando... pulsa Listo al terminar"))
 	await _shot("3_listening")
 	talk.panel.listening = false
 	talk._on_heard("quiero un americano por favor", 0.98)
 	await _shot("4_heard_and_served")
+	scene.end_talk()
+	scene.interact(true)
+	talk.panel.advanced.emit()
+	talk.panel.input.release_focus()
+	await _shot("5_typing_instead")
 	quit()

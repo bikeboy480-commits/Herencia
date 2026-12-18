@@ -34,8 +34,10 @@ var voice_player: AudioStreamPlayer
 var speech: SpeechInput
 ## Text key of the last voiced view, so a choice or input that repeats the line stays quiet.
 var _voiced_key := ""
-## Slow replay speed (pitch kept by the Voice bus pitch shift).
+## Slow replay speed when a line has no recorded slow take (pitch kept by the Voice bus shift).
 const SLOW := 0.8
+## Recording keeps going this long after the talk button is let go, so the last syllable is kept.
+const TAIL := 0.25
 
 
 func setup(reg: ContentRegistry, ui: CanvasLayer, who: PlayerController, cam: PixelCamera2D,
@@ -65,10 +67,12 @@ func setup(reg: ContentRegistry, ui: CanvasLayer, who: PlayerController, cam: Pi
 	panel.talk_enabled = true
 	panel.replay_requested.connect(replay)
 	panel.talk_toggled.connect(toggle_talk)
+	panel.talk_pressed.connect(talk_down)
+	panel.talk_released.connect(talk_up)
 	panel.key_submitted.connect(_on_key_submitted)
 	speech.listening_changed.connect(func(on: bool):
 		panel.listening = on
-		panel.set_note(TesterLanguage.ui("Escuchando... pulsa Listo al terminar") if on else TesterLanguage.ui("Entendiendo...")))
+		panel.set_note("" if on else TesterLanguage.ui("Entendiendo...")))
 	speech.heard.connect(_on_heard)
 	speech.failed.connect(_on_speech_failed)
 	panel.touch_mode = settings.get_flag("touch_controls") or OS.has_feature("mobile")
@@ -107,8 +111,10 @@ func in_reach() -> Dictionary:
 	return best
 
 
-## Starts talking to the person in reach. Returns true when a conversation opened.
-func start() -> bool:
+## Starts talking to the person in reach. Replies are spoken (the hold-to-talk mic) unless
+## `typing`, which opens the keyboard instead; either can switch to the other mid-conversation.
+## Returns true when a conversation opened.
+func start(typing: bool = false) -> bool:
 	var p := in_reach()
 	if p.is_empty():
 		return false
@@ -122,6 +128,7 @@ func start() -> bool:
 	player.step(Vector2.ZERO, 0.0)
 	player.face_toward(who.position)
 	who.face_toward(player.position)
+	panel.typing = typing
 	_show(runner.start(str(p["dialogue"])))
 	return panel.is_open()
 
@@ -185,12 +192,19 @@ func _show(v: Dictionary) -> void:
 		play_voice(key, false)
 
 
-## Plays the voice for `key` (slow: SLOW speed, same pitch). Returns false when unvoiced.
+## Plays the voice for `key`. Slow plays the recorded slow take; a line without one falls back
+## to the normal take at SLOW speed with the pitch kept (sounds processed, so only a fallback).
+## Returns false when unvoiced.
 func play_voice(key: String, slow: bool) -> bool:
-	var st := voices.stream_for(key) if voices != null else null
+	var st: AudioStream = voices.stream_for(key, ContentRegistry.LOCALE, true) if voices != null and slow else null
+	var stretch := false
+	if st == null:
+		st = voices.stream_for(key) if voices != null else null
+		stretch = slow
 	if st == null:
 		return false
 	voice_player.stream = st
+	slow = stretch
 	voice_player.pitch_scale = SLOW if slow else 1.0
 	var bi := AudioServer.get_bus_index(voice_player.bus)
 	if bi >= 0 and AudioServer.get_bus_effect_count(bi) > 0:
@@ -222,6 +236,27 @@ func toggle_talk() -> void:
 	speech.start()
 
 
+## The hold-to-talk mic (touch) and F5 held: starts recording. Without a key, asks for one.
+func talk_down() -> void:
+	if not runner.is_active() or runner.view.get("kind") != "input" or speech.listening:
+		return
+	if not speech.has_key():
+		panel.set_typing(true)
+		panel.set_key_entry(true)
+		return
+	voice_player.stop()
+	speech.start()
+
+
+## Mic or F5 let go: stops after TAIL and sends.
+func talk_up() -> void:
+	if not speech.listening:
+		return
+	get_tree().create_timer(TAIL).timeout.connect(func():
+		if speech.listening:
+			speech.stop())
+
+
 ## A heard reply: shown, then matched like typing. Unsure recognition asks again, no penalty.
 func _on_heard(text: String, confidence: float) -> void:
 	if not runner.is_active() or runner.view.get("kind") != "input":
@@ -244,7 +279,7 @@ func _on_speech_failed(reason: String) -> void:
 			panel.set_note(TesterLanguage.ui("La clave de Deepgram no funciona."))
 			panel.set_key_entry(true)
 		"permission":
-			panel.set_note(TesterLanguage.ui("Permite el micrófono y pulsa Hablar otra vez."))
+			panel.set_note(TesterLanguage.ui("Permite el micrófono y vuelve a mantener el botón."))
 		"too_short":
 			panel.set_note(TesterLanguage.ui("No te oí bien. Inténtalo otra vez."))
 		_:
@@ -252,7 +287,7 @@ func _on_speech_failed(reason: String) -> void:
 
 
 func _on_key_submitted(text: String) -> void:
-	panel.set_note(TesterLanguage.ui("Clave guardada. Pulsa Hablar.") if speech.set_key(text) else TesterLanguage.ui("Esa clave no parece válida."))
+	panel.set_note(TesterLanguage.ui("Clave guardada. Mantén el micro para hablar.") if speech.set_key(text) else TesterLanguage.ui("Esa clave no parece válida."))
 
 
 ## "Voice" bus (under Master) with a disabled pitch shift for slow replay.

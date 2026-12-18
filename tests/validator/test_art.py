@@ -416,6 +416,8 @@ def test_voice_file_must_name_a_string_key(ws):
     voice = ws.root / "tst_core" / "assets" / "audio" / "voice" / "es_mx"
     voice.mkdir(parents=True)
     (voice / "tst_str_chr_a.ogg").write_bytes(b"OggS")
+    (voice / "slow").mkdir()
+    (voice / "slow" / "tst_str_chr_a.ogg").write_bytes(b"OggS")
     codes = ws.codes()
     assert "E_VOICE_KEY" not in codes and "W_ASSET_UNUSED" not in codes
     (voice / "tst_str_no_such_line.ogg").write_bytes(b"OggS")

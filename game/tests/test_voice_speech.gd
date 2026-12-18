@@ -51,17 +51,73 @@ func test_new_line_plays_once_and_replays_slow() -> String:
 	var changed: bool = s.talk.voice_player.stream != greet_stream
 	var slow: bool = s.talk.replay(true)
 	var pitch: float = s.talk.voice_player.pitch_scale
+	var slow_stream: AudioStream = s.talk.voice_player.stream
 	s.talk.replay(false)
 	var normal: float = s.talk.voice_player.pitch_scale
+	var normal_stream: AudioStream = s.talk.voice_player.stream
 	s.end_talk()
 	s.queue_free()
 	if not first:
 		return "greeting not voiced"
 	if prompt_key != "vgb.str.cafe_01_09" or not changed:
 		return "order prompt %s did not play its own voice" % prompt_key
-	if not slow or absf(pitch - PaintedTalk.SLOW) > 0.01 or normal != 1.0:
+	# Slow plays the recorded slow take at normal pitch, not a stretched copy.
+	if not slow or pitch != 1.0 or normal != 1.0 or slow_stream == normal_stream:
 		return "replay slow %s pitch %s then %s" % [slow, pitch, normal]
+	if slow_stream.get_length() <= normal_stream.get_length():
+		return "slow take is not longer than the normal one"
 	return ""
+
+
+func test_touch_talk_shows_hold_mic_and_keyboard_stays_closed() -> String:
+	var s := _cafe()
+	s.talk.panel.touch_mode = true
+	s.talk.start()
+	s.talk._show(s.talk.runner.advance())
+	var p: DialoguePanel = s.talk.panel
+	var mic := p.mic_visible()
+	var field := p.input.visible
+	var switch_label := p._button_label("talk") if p.footer_buttons().has("talk") else ""
+	s.end_talk()
+	s.queue_free()
+	if not mic or field:
+		return "talk start: mic %s field %s" % [mic, field]
+	return "" if switch_label == TesterLanguage.ui("Escribir") else "no Escribir switch (%s)" % switch_label
+
+
+func test_type_button_opens_keyboard_and_can_switch_back() -> String:
+	var s := _cafe()
+	s.talk.panel.touch_mode = true
+	s.talk.start(true)
+	s.talk._show(s.talk.runner.advance())
+	var p: DialoguePanel = s.talk.panel
+	var typed_field := p.input.visible and not p.mic_visible()
+	p.set_typing(false)
+	var back := p.mic_visible() and not p.input.visible
+	s.end_talk()
+	s.queue_free()
+	if not typed_field:
+		return "Escribir start did not open the field"
+	return "" if back else "switching back to talk did not show the mic"
+
+
+func test_hold_mic_without_key_asks_for_it() -> String:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(KEY_FILE))
+	var s := _cafe()
+	s.talk.panel.touch_mode = true
+	s.talk.start()
+	s.talk._show(s.talk.runner.advance())
+	var p: DialoguePanel = s.talk.panel
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	press.position = p.mic_center()
+	var used := p.handle_touch(press)
+	var asking := p.key_entry and p.input.visible
+	s.end_talk()
+	s.queue_free()
+	if not used:
+		return "mic press not taken"
+	return "" if asking else "no key prompt after holding the mic"
 
 
 func test_heard_reply_is_matched_like_typing() -> String:
@@ -156,3 +212,26 @@ func test_panel_offers_voice_and_talk_buttons() -> String:
 	if not on_line.has("voice") or not on_line.has("slow") or on_line.has("talk"):
 		return "line buttons %s" % [on_line.keys()]
 	return "" if on_input.has("talk") and on_input.has("voice") else "input buttons %s" % [on_input.keys()]
+
+
+func test_walk_up_offers_talk_and_type_buttons_clear_of_the_corner() -> String:
+	var t := TouchControls.new()
+	t.safe = Rect2i(0, 0, 640, 360)
+	t.type_ready = true
+	var got := []
+	t.type_pressed.connect(func(): got.append("type"))
+	t.interact_pressed.connect(func(): got.append("talk"))
+	for c in [t.type_center(), t.talk_center()]:
+		for pressed in [true, false]:
+			var e := InputEventScreenTouch.new()
+			e.pressed = pressed
+			e.position = c
+			t.handle_touch(e)
+	var corner := Vector2(640, 360).distance_to(t.talk_center())
+	var stick := Vector2(0, 360).distance_to(t.stick_home())
+	t.free()
+	if got != ["type", "talk"]:
+		return "buttons emitted %s" % [got]
+	if corner < 70.0 or stick < 80.0:
+		return "too close to the corner: talk %.0f stick %.0f" % [corner, stick]
+	return ""

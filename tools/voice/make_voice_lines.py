@@ -3,7 +3,10 @@
 
 For each line node (and input/choice prompt) spoken by a character listed in voices.json, writes
 <pack>/assets/audio/voice/<locale, e.g. es_mx>/<text key with dots as _>.ogg (Ogg Vorbis via ffmpeg,
-the asset naming convention). Player reply options are not voiced. Existing files
+the asset naming convention) and a slow take of the same line in .../<locale>/slow/ (Aura-2 `speed`,
+so slow replay is a real slower reading, not a pitch-shifted stretch). Audio is fetched as
+uncompressed 24 kHz PCM (the model's native rate) and encoded once at high quality: the earlier
+mp3 (48 kb/s) to Vorbis path was lossy twice and sounded digital. Player reply options are not voiced. Existing files
 are kept unless --force. Prints string keys and counts only (spoiler-safe), never the text.
 
 Auth: in a cloud session the network secret for api.deepgram.com adds the key. Elsewhere set
@@ -25,7 +28,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent
 VOICES = Path(__file__).resolve().parent / "voices.json"
-URL = "https://api.deepgram.com/v1/speak?model={model}&encoding=mp3"
+URL = ("https://api.deepgram.com/v1/speak?model={model}&encoding=linear16&sample_rate=24000"
+       "&container=wav&speed={speed}")
+## Slow take speed. Deepgram supports 0.7-1.5 and recommends >= 0.9 for Spanish; 0.85 is
+## clearly slower and still natural.
+SLOW_SPEED = 0.85
+## Vorbis quality (0-10). 8 is ~ 110 kb/s mono at 24 kHz: transparent for speech.
+OGG_QUALITY = "8"
 
 
 def find_dialogue(did: str):
@@ -64,13 +73,13 @@ def voice_name(key: str) -> str:
     return key.lower().replace(".", "_")
 
 
-def to_ogg(mp3: bytes, dest: Path) -> None:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", "4", str(dest)],
-                   input=mp3, check=True)
+def to_ogg(wav: bytes, dest: Path) -> None:
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", OGG_QUALITY,
+                    str(dest)], input=wav, check=True)
 
 
-def speak(text: str, model: str) -> bytes:
-    req = urllib.request.Request(URL.format(model=model), data=json.dumps({"text": text}).encode(),
+def speak(text: str, model: str, speed: float = 1.0) -> bytes:
+    req = urllib.request.Request(URL.format(model=model, speed=speed), data=json.dumps({"text": text}).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     key = os.environ.get("DEEPGRAM_API_KEY", "")
     if key:
@@ -99,12 +108,14 @@ def main() -> int:
             missing += 1
             continue
         dest = out_dir / f"{voice_name(key)}.ogg"
-        if dest.exists() and not a.force:
+        slow = out_dir / "slow" / f"{voice_name(key)}.ogg"
+        if dest.exists() and slow.exists() and not a.force:
             kept += 1
             continue
         if not a.dry_run:
-            out_dir.mkdir(parents=True, exist_ok=True)
+            slow.parent.mkdir(parents=True, exist_ok=True)
             to_ogg(speak(text, model), dest)
+            to_ogg(speak(text, model, SLOW_SPEED), slow)
         print(f"  {key} <- {model}")
         made += 1
     print(f"{a.dialogue}: made {made}, kept {kept}, missing text {missing}")

@@ -61,15 +61,23 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
   `assets/audio/voice/<locale>/<key>.ogg` (lower case, `-` and `.` as `_`), e.g.
   `content/village_greybox/assets/audio/voice/es_mx/vgb_str_cafe_01_01.ogg`. Each new line plays
   once; a choice or input that repeats the line stays quiet. "Oír" / F3 replays, "Lento" / F4
-  replays at 0.8 speed with the pitch kept (Voice bus pitch shift). Player reply options are not
+  plays the recorded slow take in `<locale>/slow/<key>.ogg` (Aura-2 `speed` 0.85, a real slower
+  reading); a line without one falls back to 0.8 speed with the pitch kept (Voice bus pitch
+  shift, sounds processed). Audio is fetched as 24 kHz PCM and encoded once (Vorbis q8): the
+  first batch went mp3 48 kb/s to Vorbis 45 kb/s and sounded digital. Player reply options are not
   voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (Deepgram
   Aura-2, voice per character in `tools/voice/voices.json`; cloud sessions authenticate through
   the environment's network secret for api.deepgram.com, elsewhere set `DEEPGRAM_API_KEY`).
   Validator `E_VOICE_KEY`: a voice file must name a string key of that locale.
-- **Spoken replies.** At an input prompt "Hablar" / F5 starts recording, "Listo" / F5 stops and
+- **Talk or type.** On touch, walking up to a person shows two buttons, "Hablar" (also signs)
+  and "Escribir". Hablar replies by voice: input prompts show a big hold-to-talk mic above the
+  panel's right end and the keyboard stays closed. Escribir opens the keyboard as before. A footer
+  button ("Escribir" / "Hablar") switches mid-conversation. Desktop: E talks, the field is always
+  there, and F5 is held to speak.
+- **Spoken replies.** Holding the mic (or F5) records; letting go stops after a 0.25 s tail and
   sends it to Deepgram Nova-3 (Spanish). The words heard go to the same matcher as typing and
   are shown as "Te oí: ...". Confidence under 0.55, or nothing heard, routes to `on_unclear`
   (never a penalty). Nothing is stored; the recording is sent and dropped.
-- **Key.** The first "Hablar" without a key turns the field into a key prompt; the pasted key is
+- **Key.** The first mic hold without a key turns the field into a key prompt; the pasted key is
   kept in `user://voice.cfg` on that device only. Android needs the RECORD_AUDIO and INTERNET
   permissions (export presets) and `audio/driver/enable_input`.
