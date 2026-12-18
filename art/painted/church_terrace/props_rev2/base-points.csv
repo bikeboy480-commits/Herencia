@@ -1,0 +1,4 @@
+id,name,filename,width_2x,height_2x,body_width_2x,body_height_2x,margin_2x,base_x_2x,base_y_2x,base_x_native,base_y_native,world_base_x_2x,world_base_y_2x,placement_x_2x,placement_y_2x,sha256
+atrial-cross-votive-shrine,Cross shrine,atrial-cross-votive-shrine.png,202,256,186,240,8,98,248,49,124,460,1274,362,1026,328fbfcf98fe1ea6358a38eb6b551a1f2445c00fba5c80bf6c7296cbf70f981b
+mirador-bougainvillea-west,Mirador west pot,mirador-bougainvillea-west.png,144,124,128,108,8,66,116,33,58,960,370,894,254,bf7fe2ddd013f6325e7b01cde57eb85aec671dc68efc84706408c409f1108b67
+mirador-bougainvillea-east,Mirador east pot,mirador-bougainvillea-east.png,138,122,122,106,8,68,114,34,57,1290,370,1222,256,6a8f6f5e6fa2fee751ac4fa9cb71082aa16aa744c8f7e7493191b6b96f639571

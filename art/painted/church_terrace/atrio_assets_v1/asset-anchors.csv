@@ -1,0 +1,22 @@
+filename,use,width_1x,height_1x,anchor_x_1x,anchor_y_1x,width_2x,height_2x,anchor_x_2x,anchor_y_2x,description
+flower_stall.png,prop,88,104,44,104,176,208,88,208,Four-pole canvas stall with flower stock.
+candle_table.png,prop,62,40,31,40,124,80,62,80,Separate checked table with five votives.
+tamales_cart.png,prop,92,83,46,83,184,166,92,166,"Stocked wooden cart, rust canvas canopy, wheel and pots."
+flower_bucket.png,prop,21,26,10,26,42,52,20,52,Daisies and marigolds in a galvanized pail.
+votive_group.png,prop,15,12,7,12,30,24,14,24,Three candles for the cross or tabletop.
+wicker_basket.png,prop,17,15,8,15,34,30,16,30,Open basket for the stall or courtyard.
+atrial_cross.png,prop,74,103,37,103,148,206,74,206,Cross and carved plinth with a two-step base.
+bench_backed.png,prop,58,37,29,37,116,74,58,74,Rear bench with a full slatted back.
+bench_backless.png,prop,58,19,29,19,116,38,58,38,"Low front bench, the same seating span."
+fern_blue_pot.png,prop,58,54,29,54,116,108,58,108,Arching fern in blue floral glazed pottery.
+motorcycle_red.png,prop,67,41,33,41,134,82,66,82,"Parked side-on red motorcycle, facing right."
+bougainvillea_hedge.png,prop,107,68,53,68,214,136,106,136,Flowering hedge with no ground or pot.
+gate_pier_left.png,architecture,28,68,14,68,56,136,28,136,Cream post with a right-hand hinge plate.
+gate_pier_right.png,architecture,28,68,14,68,56,136,28,136,Matching post with a left-hand hinge plate.
+parapet_module.png,architecture,112,42,56,42,224,84,112,84,Straight low wall; butt modules together on a shared baseline.
+stairs_left_lane.png,architecture,77,48,38,48,154,96,76,96,"Six steps, 8 px per step. Walking strip x=6–71 (end exclusive)."
+stairs_right_lane.png,architecture,84,48,42,48,168,96,84,96,"Six steps, 8 px per step. Walking strip x=6–78 (end exclusive)."
+groundcover.png,prop,78,37,39,37,156,74,78,74,Low ferns and foliage for the lane edges.
+cobblestone_patch.png,ground,64,48,0,0,128,96,0,0,Repeating cobble patch for layout mockups; existing surfaces can keep their own material.
+gate_leaf_left.png,architecture,12,49,6,49,24,98,12,98,"Left open iron leaf, hinged on the left."
+gate_leaf_right.png,architecture,12,49,6,49,24,98,12,98,"Right open iron leaf, hinged on the right."

@@ -64,5 +64,29 @@
     "kind": "prop"
    }
   }
+ },
+ "church_terrace": {
+  "title": "Church terrace (atrio)",
+  "canvas": "art/painted/church_terrace/placer_canvas.png",
+  "sources": [
+   {
+    "file": "art/painted/church_terrace/props.json",
+    "list": "",
+    "kind": "prop",
+    "image_root": "content/village_greybox"
+   }
+  ],
+  "build": [
+   "tools/art/build_church_terrace.py"
+  ],
+  "add": {
+   "source": 0,
+   "defaults": {
+    "section": "vgb.section.church_terrace",
+    "owner": "Parroquia",
+    "purpose": "Placed by hand on the atrio",
+    "anchor": "sidewalk"
+   }
+  }
  }
 }

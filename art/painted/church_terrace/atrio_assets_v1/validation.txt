@@ -1,0 +1,43 @@
+HERENCIA · CHURCH ATRIO · EXPORT VERIFICATION
+
+21 distinct PNGs in each of the 1x and 2x sets.
+The PNGs use the 77-color vgb.palette.arrival section palette from the engine repository.
+Binary alpha throughout. The cobblestone patch is intentionally opaque.
+Each 2x file is the exact nearest-neighbor 2x expansion of the matching 1x file.
+Cobblestone patch opposite edges match pixel for pixel.
+Locked church and square-edge pixels checked against the supplied 2x reference in the preview assembly.
+Prop and architecture style checks below are run at native 1x.
+Godot placement, geometry, and collision playtest remain for integration.
+
+ok   png-1x/flower_stall.png: rim 0.56 top 0.03 soft 0.00 ramp 0.00 speckle 0.00 line2 0.79 shades 4
+ok   png-1x/candle_table.png: rim 0.51 top 0.02 soft 0.00 ramp 0.00 speckle 0.02 line2 0.87 shades 4
+ok   png-1x/tamales_cart.png: rim 0.56 top 0.07 soft 0.00 ramp 0.00 speckle 0.00 line2 0.82 shades 3
+ok   png-1x/flower_bucket.png: rim 0.51 top 0.07 soft 0.00 ramp 0.00 speckle 0.00 line2 0.70 shades 2
+ok   png-1x/votive_group.png: rim 0.52 top 0.00 soft 0.01 ramp 0.00 speckle 0.00 line2 1.00 shades 1
+ok   png-1x/wicker_basket.png: rim 0.55 top 0.00 soft 0.00 ramp 0.00 speckle 0.00 line2 0.87 shades 1
+ok   png-1x/atrial_cross.png: rim 0.55 top 0.05 soft 0.00 ramp 0.00 speckle 0.01 line2 0.82 shades 2
+ok   png-1x/bench_backed.png: rim 0.53 top 0.01 soft 0.00 ramp 0.03 speckle 0.00 line2 0.90 shades 2
+ok   png-1x/bench_backless.png: rim 0.52 top 0.03 soft 0.00 ramp 0.00 speckle 0.00 line2 0.91 shades 2
+ok   png-1x/fern_blue_pot.png: rim 0.50 top 0.00 soft 0.00 ramp 0.00 speckle 0.01 line2 0.76 shades 2
+ok   png-1x/motorcycle_red.png: rim 0.58 top 0.14 soft 0.00 ramp 0.00 speckle 0.00 line2 0.76 shades 2
+ok   png-1x/bougainvillea_hedge.png: rim 0.53 top 0.06 soft 0.00 ramp 0.00 speckle 0.00 line2 0.74 shades 2
+ok   png-1x/groundcover.png: rim 0.48 top 0.05 soft 0.00 ramp 0.00 speckle 0.00 line2 0.75 shades 1
+13 images, 0 miss the edge standard
+
+ok   png-1x/gate_pier_left.png: rim 0.51 top 0.00 soft 0.00 ramp 0.01 speckle 0.01 line2 0.91 shades 2
+ok   png-1x/gate_pier_right.png: rim 0.55 top 0.00 soft 0.00 ramp 0.01 speckle 0.00 line2 0.88 shades 2
+ok   png-1x/parapet_module.png: rim 0.52 top 0.00 soft 0.00 ramp 0.00 speckle 0.00 line2 0.75 shades 2
+ok   png-1x/stairs_left_lane.png: rim 0.51 top 0.01 soft 0.00 ramp 0.00 speckle 0.00 line2 0.91 shades 2
+ok   png-1x/stairs_right_lane.png: rim 0.51 top 0.01 soft 0.00 ramp 0.00 speckle 0.00 line2 0.97 shades 2
+ok   png-1x/gate_leaf_left.png: rim 0.28 top 0.12 soft 0.00 ramp 0.00 speckle 0.00 line2 0.22 shades 2
+ok   png-1x/gate_leaf_right.png: rim 0.31 top 0.12 soft 0.00 ramp 0.00 speckle 0.00 line2 0.19 shades 2
+7 images, 0 miss the edge standard
+
+ok   png-1x/cobblestone_patch.png: soft 0.00 ramp 0.03 speckle 0.00 line2 0.00 shades 1 (painting)
+1 images, 0 miss the edge standard
+
+ok   carved stone plinth: not-stone ramps 4% (limit 15%); Cantera stone 52%, Shadow and ink 32%, Foliage 7%, Wood and iron 3%
+ok   wall cap and face: not-stone ramps 0% (limit 15%); Cantera stone 83%, Shadow and ink 13%, Foliage 2%, Cobbles and concrete 1%
+ok   left stone stair treads: not-stone ramps 1% (limit 15%); Cantera stone 59%, Shadow and ink 30%, Foliage 8%, Cobbles and concrete 2%
+ok   right stone stair treads: not-stone ramps 0% (limit 15%); Cantera stone 58%, Shadow and ink 30%, Foliage 9%, Cobbles and concrete 2%
+ok   cobblestone patch: not-stone ramps 0% (limit 15%); Cantera stone 100%, Shadow and ink 0%
