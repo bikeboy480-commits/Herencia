@@ -1,7 +1,9 @@
 ## On-screen touch controls for the field (viewport pixels, inside the display safe area):
 ## - floating stick: touch anywhere in the left part of the screen and drag; it drives the
 ##   move_* input actions with analog strength, so PlayerController needs no changes
-## - "Hablar" button (bottom right): talks to the nearest character in range
+## - "Hablar" button (bottom right, inset from the corner): talks to the nearest character in
+##   range by voice (or reads a sign); with a person in range an "Escribir" button beside it
+##   starts the same conversation with the keyboard instead
 ## - menu button (top right), drawn even when the touch controls are hidden; buttons act on release
 ## - a short tap elsewhere is reported as world_tapped (tap a character to talk)
 ## The owner routes InputEventScreenTouch / InputEventScreenDrag to handle_touch().
@@ -9,17 +11,25 @@ class_name TouchControls
 extends Control
 
 signal interact_pressed
+## The "Escribir" button: talk to the person in range by typing.
+signal type_pressed
 signal menu_pressed
 signal world_tapped(pos: Vector2)
 
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
-const STICK_RADIUS := 30.0
-const KNOB_RADIUS := 12.0
+const STICK_RADIUS := 38.0
+const KNOB_RADIUS := 15.0
+## The idle stick rests this far in from the left and bottom of the safe area.
+const STICK_INSET := Vector2(44, 30)
 const TALK_RADIUS := 27.0
 ## Width of the stick zone from the left edge of the safe area.
 const STICK_ZONE_W := 300
 const TAP_SLOP := 10.0
 const MARGIN := 14.0
+## Talk buttons sit this far in from the right and bottom of the safe area (thumb reach, clear
+## of the rounded corner and the gesture bar).
+const TALK_INSET := Vector2(44, 30)
+const TALK_GAP := 10.0
 const C_FILL := Color("#f8ebc5")
 const C_INK := Color("#50392c")
 
@@ -32,11 +42,14 @@ var show_controls := true
 var active := true
 ## Someone is in range: the talk button lights up.
 var talk_ready := false
+## A person (not a sign) is in range: the "Escribir" button is shown beside "Hablar".
+var type_ready := false
 
 var stick_index := -1
 var stick_center := Vector2.ZERO
 var stick_vec := Vector2.ZERO
 var _talk_index := -1
+var _type_index := -1
 var _menu_index := -1
 ## touch index -> press position, for taps.
 var _taps: Dictionary = {}
@@ -54,7 +67,11 @@ func _enter_tree() -> void:
 
 
 func talk_center() -> Vector2:
-	return Vector2(safe.end.x - MARGIN - TALK_RADIUS, safe.end.y - MARGIN - TALK_RADIUS)
+	return Vector2(safe.end.x - TALK_INSET.x - TALK_RADIUS, safe.end.y - TALK_INSET.y - TALK_RADIUS)
+
+
+func type_center() -> Vector2:
+	return talk_center() - Vector2(2 * TALK_RADIUS + TALK_GAP, 0)
 
 
 func menu_rect() -> Rect2:
@@ -63,7 +80,7 @@ func menu_rect() -> Rect2:
 
 ## Where the stick rests when idle (drawn faintly as a hint).
 func stick_home() -> Vector2:
-	return Vector2(safe.position.x + MARGIN + STICK_RADIUS + 6, safe.end.y - MARGIN - STICK_RADIUS - 6)
+	return Vector2(safe.position.x + STICK_INSET.x + STICK_RADIUS, safe.end.y - STICK_INSET.y - STICK_RADIUS)
 
 
 func set_active(on: bool) -> void:
@@ -78,6 +95,7 @@ func set_active(on: bool) -> void:
 func release_all() -> void:
 	stick_index = -1
 	_talk_index = -1
+	_type_index = -1
 	_menu_index = -1
 	_taps.clear()
 	_set_stick(Vector2.ZERO)
@@ -96,6 +114,10 @@ func handle_touch(event: InputEvent) -> bool:
 				return false
 			if show_controls and pos.distance_to(talk_center()) <= TALK_RADIUS + 6:
 				_talk_index = idx
+				queue_redraw()
+				return true
+			if show_controls and type_ready and pos.distance_to(type_center()) <= TALK_RADIUS + 4:
+				_type_index = idx
 				queue_redraw()
 				return true
 			if show_controls and stick_index < 0 and pos.x < safe.position.x + STICK_ZONE_W and safe.has_point(Vector2i(pos)):
@@ -119,6 +141,12 @@ func handle_touch(event: InputEvent) -> bool:
 			queue_redraw()
 			if pos.distance_to(talk_center()) <= TALK_RADIUS + 10:
 				interact_pressed.emit()
+			return true
+		if idx == _type_index:
+			_type_index = -1
+			queue_redraw()
+			if pos.distance_to(type_center()) <= TALK_RADIUS + 10:
+				type_pressed.emit()
 			return true
 		var was_stick := idx == stick_index
 		if was_stick:
@@ -173,13 +201,15 @@ func _draw() -> void:
 	draw_circle(c, STICK_RADIUS, Color(C_INK, a), false, 2.0)
 	draw_circle(c + stick_vec * STICK_RADIUS, KNOB_RADIUS, Color(C_FILL, a + 0.2))
 	draw_circle(c + stick_vec * STICK_RADIUS, KNOB_RADIUS, Color(C_INK, a + 0.2), false, 1.0)
-	# Talk button
-	var t := talk_center()
-	var ta := 0.85 if talk_ready else 0.3
-	if _talk_index >= 0:
-		ta = 1.0
+	# Talk (and type) buttons
+	_round_button(talk_center(), TesterLanguage.ui("Hablar"), talk_ready, _talk_index >= 0)
+	if type_ready:
+		_round_button(type_center(), TesterLanguage.ui("Escribir"), true, _type_index >= 0)
+
+
+func _round_button(t: Vector2, label: String, ready: bool, held: bool) -> void:
+	var ta := 1.0 if held else (0.85 if ready else 0.3)
 	draw_circle(t, TALK_RADIUS, Color(C_FILL, ta * 0.8))
 	draw_circle(t, TALK_RADIUS, Color(C_INK, ta), false, 2.0)
-	var label := TesterLanguage.ui("Hablar")
 	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(font, t + Vector2(-w / 2.0, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(C_INK, ta))

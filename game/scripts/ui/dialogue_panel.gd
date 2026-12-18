@@ -58,6 +58,15 @@ signal menu_requested
 signal hints_toggled(on: bool)
 ## English meaning was toggled (D-052).
 signal english_toggled(on: bool)
+## The "Oír" / "Lento" button (F3 / F4): play the line's voice again, `slow` at reduced speed.
+signal replay_requested(slow: bool)
+## The "Hablar" / "Listo" button (F5): start or stop a spoken reply.
+signal talk_toggled
+## The hold-to-talk mic pressed / let go (touch). Keyboard players hold F5 (the owner routes it).
+signal talk_pressed
+signal talk_released
+## A Deepgram key typed or pasted while the field asked for one (key_entry).
+signal key_submitted(text: String)
 
 const PANEL := Rect2i(8, 196, 624, 160)
 const PAD := 10
@@ -97,10 +106,28 @@ const C_DIM := Color("#76513b")
 const C_SELECT := Color("#d4ae80")
 const C_HINT := Color("#235461")
 const C_GLOSS := Color("#2f5d8a")
+const C_MIC := Color("#a8483a")
+## Hold-to-talk mic: radius and gap from the panel's right edge and top (viewport px).
+const MIC_R := 26
+const MIC_INSET := Vector2(36, 12)
 
 var font: Font
 var frame: Texture2D
 var hints_enabled := false
+## The shown line or prompt has a recorded voice: "Oír" and "Lento" buttons (owner sets).
+var voice_available := false
+## Spoken replies offered at input prompts: "Hablar" button (owner sets).
+var talk_enabled := false
+## Recording a spoken reply now: the button reads "Listo" (owner sets).
+var listening := false
+## The field asks for the Deepgram key instead of a reply (owner sets via ask_key()).
+var key_entry := false
+## Touch: this conversation's replies are typed (the "Escribir" button) rather than spoken.
+## While false an input view shows the big hold-to-talk mic and the keyboard stays closed.
+var typing := false
+var _mic_index := -1
+## A short note shown in place of the footer hint (e.g. "Escuchando..."), "" for none.
+var note := ""
 ## Show the English meaning under Spanish text (D-052). Player choice, kept by the owner.
 var english_help := false
 ## Index in prompt_lines (all pages) of the first English line, or -1 when none is shown.
@@ -200,6 +227,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if listening and visible:
+		queue_redraw()
 	if visible and input.visible:
 		fit_above_keyboard(ScreenMetrics.keyboard_top())
 	elif keyboard_lift != 0:
@@ -303,6 +332,7 @@ func _layout_input() -> void:
 ## Shows a runner view. Returns false (and hides) for an `end` view.
 func show_view(v: Dictionary) -> bool:
 	view = v
+	note = ""
 	if v.is_empty() or v.get("kind") == "end":
 		close()
 		return false
@@ -496,8 +526,10 @@ func footer_buttons() -> Dictionary:
 	var out := {}
 	if compact and not compact_header:
 		var bx := say_button_rect().position.x - 4
-		for id in ["exit", "menu", "english"]:
+		for id in ["exit", "menu", "english", "talk"]:
 			if id == "menu" and (view.get("kind") != "input" or not view.get("menu", false)):
+				continue
+			if id == "talk" and not _offers_switch():
 				continue
 			if id == "english" and not has_gloss():
 				continue
@@ -507,7 +539,11 @@ func footer_buttons() -> Dictionary:
 			bx -= 4
 		return out
 	var x := panel_rect.end.x - PAD
-	for id in ["exit", "hints", "menu", "english"]:
+	for id in ["exit", "hints", "menu", "english", "voice", "slow", "talk"]:
+		if id in ["voice", "slow"] and not voice_available:
+			continue
+		if id == "talk" and not _offers_switch():
+			continue
 		if id == "hints" and (view.get("kind") != "input" or view.get("hints", []).is_empty()):
 			continue
 		if id == "english" and not has_gloss():
@@ -528,7 +564,44 @@ func _button_label(id: String) -> String:
 		"hints": return TesterLanguage.ui("Pistas: sí") if hints_enabled else TesterLanguage.ui("Pistas: no")
 		"menu": return TesterLanguage.ui("Elegir")
 		"english": return TesterLanguage.ui("Inglés: sí") if english_help else TesterLanguage.ui("Inglés: no")
+		"voice": return TesterLanguage.ui("Oír")
+		"slow": return TesterLanguage.ui("Lento")
+		"talk": return TesterLanguage.ui("Hablar") if _keyboard_wanted() else TesterLanguage.ui("Escribir")
 	return id
+
+
+## Touch input views offer a switch between speaking and typing ("talk" button): "Escribir"
+## while the mic shows, "Hablar" while the keyboard is open.
+func _offers_switch() -> bool:
+	return touch_mode and talk_enabled and not key_entry and view.get("kind") == "input"
+
+
+## True when the reply field (and on touch the keyboard) should be up: always on desktop,
+## on touch only when typing was chosen or a key is being entered.
+func _keyboard_wanted() -> bool:
+	return not touch_mode or not talk_enabled or typing or key_entry
+
+
+## Switches this conversation between typed and spoken replies (touch).
+func set_typing(on: bool) -> void:
+	typing = on
+	_update_input()
+	if not _keyboard_wanted():
+		input.release_focus()
+		DisplayServer.virtual_keyboard_hide()
+		if compact:
+			_set_compact(false)
+	queue_redraw()
+
+
+## The big hold-to-talk mic is shown: touch, an input view's last page, keyboard closed.
+func mic_visible() -> bool:
+	return visible and touch_mode and talk_enabled and not compact and not key_entry \
+		and view.get("kind") in ["input", "choice"] and on_last_page() and not _keyboard_wanted()
+
+
+func mic_center() -> Vector2:
+	return Vector2(panel_rect.end.x - MIC_INSET.x - MIC_R, panel_rect.position.y - MIC_INSET.y - MIC_R)
 
 
 ## Touch and mouse taps while open, in viewport pixels (before the keyboard lift). Routed by
@@ -538,6 +611,8 @@ func handle_touch(event: InputEvent) -> bool:
 		return false
 	var pos: Vector2 = event.position - Vector2(position.x, -keyboard_lift)
 	if event is InputEventScreenDrag:
+		if event.index == _mic_index:
+			return true
 		if compact and _compact_text_area().has_point(Vector2i(_drag_from)):
 			var lines := int((pos.y - _drag_from.y) / row)
 			if lines != 0:
@@ -553,6 +628,16 @@ func handle_touch(event: InputEvent) -> bool:
 		return true
 	if not event is InputEventScreenTouch:
 		return false
+	if event.pressed and mic_visible() and pos.distance_to(mic_center()) <= MIC_R + 6:
+		_mic_index = event.index
+		talk_pressed.emit()
+		queue_redraw()
+		return true
+	if not event.pressed and event.index == _mic_index:
+		_mic_index = -1
+		talk_released.emit()
+		queue_redraw()
+		return true
 	if event.pressed:
 		_drag_from = pos
 		_drag_scrolled = false
@@ -576,6 +661,10 @@ func tap(pos: Vector2) -> bool:
 				menu_requested.emit()
 			elif id == "english":
 				toggle_english()
+			elif id == "voice" or id == "slow":
+				replay_requested.emit(id == "slow")
+			elif id == "talk":
+				set_typing(not _keyboard_wanted())
 			else:
 				hints_enabled = not hints_enabled
 				hints_toggled.emit(hints_enabled)
@@ -608,6 +697,8 @@ func tap(pos: Vector2) -> bool:
 					return true
 		"input":
 			var area := _compact_text_area()
+			if not _keyboard_wanted():
+				return true
 			if say_button_rect().grow(3).has_point(p) and (touch_mode or compact):
 				_on_input_submitted(input.text)
 			elif compact and area.has_point(p) and compact_rows < prompt_lines.size():
@@ -737,7 +828,7 @@ func _hint_for_view() -> Dictionary:
 
 
 func _update_input() -> void:
-	var show: bool = visible and view.get("kind") == "input" and on_last_page()
+	var show: bool = visible and view.get("kind") == "input" and on_last_page() and _keyboard_wanted()
 	input.visible = show
 	if show:
 		input.grab_focus.call_deferred()
@@ -760,7 +851,26 @@ func _on_input_submitted(text: String) -> void:
 		return
 	input.text = ""
 	_last_input = ""
+	if key_entry:
+		set_key_entry(false)
+		key_submitted.emit(text)
+		return
 	submitted.emit(text)
+
+
+## Turns the field into a Deepgram key prompt (paste, then Decir / Enter) or back.
+func set_key_entry(on: bool) -> void:
+	key_entry = on
+	input.placeholder_text = TesterLanguage.ui("Pega tu clave de Deepgram y pulsa Decir") if on else TesterLanguage.ui("Escribe en español...")
+	input.secret = on
+	_update_input()
+	queue_redraw()
+
+
+## Shows `text` in the footer until the next view (or "" to clear).
+func set_note(text: String) -> void:
+	note = text
+	queue_redraw()
 
 
 ## Word-boundary wrap. A single word wider than the line is split by characters.
@@ -857,7 +967,9 @@ func _draw() -> void:
 			_text(panel_rect.end.x - PAD - 7, reply_y, "▲", C_DIM)
 		if scroll + reply_rows_shown < reply_rows.size():
 			_text(panel_rect.end.x - PAD - 7, reply_y + row * (reply_rows_shown - 1), "▼", C_DIM)
-	if last and view.get("kind") == "input":
+	if last and view.get("kind") == "input" and not _keyboard_wanted():
+		_body(x, reply_y, TesterLanguage.ui("Mantén el micro y habla") if not listening else TesterLanguage.ui("Te escucho... suelta para enviar"), C_DIM)
+	elif last and view.get("kind") == "input":
 		_body(x, reply_y, ">", C_NAME)
 		if touch_mode:
 			var b := say_button_rect()
@@ -867,7 +979,14 @@ func _draw() -> void:
 	var hint := current_hint()
 	if last and not hint.is_empty():
 		_body(x, hint_y, TesterLanguage.ui("Pista: ") + str(hint["text"]), C_HINT)
-	_text(x, footer_y, _footer(last), C_DIM)
+	var foot := note if note != "" else _footer(last)
+	if touch_mode:
+		var left := panel_rect.end.x
+		for b in footer_buttons().values():
+			left = mini(left, b.position.x)
+		while foot != "" and x + _w(foot) > left - 6:
+			foot = foot.substr(0, foot.length() - 1)
+	_text(x, footer_y, foot, C_HINT if note != "" else C_DIM)
 	if touch_mode:
 		var fb := footer_buttons()
 		for id in fb:
@@ -875,6 +994,28 @@ func _draw() -> void:
 			draw_rect(Rect2(b), C_SELECT)
 			draw_rect(Rect2(b), C_BORDER, false, 1.0)
 			_text(b.position.x + 5, b.position.y + 1, _button_label(id), C_INK)
+	if mic_visible():
+		_draw_mic(mic_center())
+
+
+## The hold-to-talk mic: a round button with a microphone; red with a pulsing ring while
+## listening.
+func _draw_mic(c: Vector2) -> void:
+	var on := listening or _mic_index >= 0
+	if listening:
+		var t := fmod(Time.get_ticks_msec() / 900.0, 1.0)
+		draw_circle(c, MIC_R + 3 + t * 8, Color(C_MIC, 0.5 * (1.0 - t)), false, 2.0)
+	draw_circle(c, MIC_R, C_MIC if on else C_FILL)
+	draw_circle(c, MIC_R, C_BORDER, false, 2.0)
+	var ink := C_FILL if on else C_BORDER
+	# capsule
+	draw_rect(Rect2(c.x - 5, c.y - 12, 10, 14), ink)
+	draw_circle(c + Vector2(0, -12), 5, ink)
+	draw_circle(c + Vector2(0, 2), 5, ink)
+	# holder, stem, base
+	draw_arc(c + Vector2(0, 1), 9, 0.0, PI, 12, ink, 2.0)
+	draw_line(c + Vector2(0, 10), c + Vector2(0, 15), ink, 2.0)
+	draw_line(c + Vector2(-6, 16), c + Vector2(6, 16), ink, 2.0)
 
 
 func _draw_compact(x: int) -> void:
@@ -927,7 +1068,12 @@ func _line_color(i: int) -> Color:
 func _footer(last: bool) -> String:
 	if touch_mode:
 		return _touch_footer(last)
-	return _key_footer(last) + (TesterLanguage.ui("   F2: inglés") if has_gloss() else "")
+	var extra := TesterLanguage.ui("   F2: inglés") if has_gloss() else ""
+	if voice_available:
+		extra += TesterLanguage.ui("   F3: oír  F4: lento")
+	if talk_enabled and str(view.get("kind")) == "input" and last:
+		extra += TesterLanguage.ui("   F5 (mantén): hablar")
+	return _key_footer(last) + extra
 
 
 func _key_footer(last: bool) -> String:
@@ -953,7 +1099,11 @@ func _touch_footer(last: bool) -> String:
 		"line":
 			return TesterLanguage.ui("Toca para seguir")
 		"choice":
+			if mic_visible():
+				return TesterLanguage.ui("Te escucho... suelta para enviar") if listening else TesterLanguage.ui("Mantén el micro y di una respuesta, o tócala")
 			return TesterLanguage.ui("Toca una respuesta y tócala otra vez para decirla")
 		"input":
+			if not _keyboard_wanted():
+				return ""
 			return TesterLanguage.ui("Toca el campo para escribir")
 	return ""

@@ -96,6 +96,23 @@ func advance() -> Dictionary:
 	return _goto(str(_node.get("next", "")))
 
 
+## The raw node a line continues to (its `next`), or {}. Read-only peek, nothing is applied.
+func peek_next() -> Dictionary:
+	if view.get("kind") != "line":
+		return {}
+	return _dialogue.get("_nodes", {}).get(str(_node.get("next", "")), {})
+
+
+## The raw node a choice option leads to, or {}. Read-only peek.
+func peek_option(index: int) -> Dictionary:
+	if view.get("kind") != "choice":
+		return {}
+	var opts: Array = _node.get("options", [])
+	if index < 0 or index >= opts.size():
+		return {}
+	return _dialogue.get("_nodes", {}).get(str(opts[index].get("next", "")), {})
+
+
 ## Pick a visible option by its `index` (as listed in view.options).
 func choose(index: int) -> Dictionary:
 	if view.get("kind") != "choice":
@@ -264,8 +281,9 @@ func _show_line() -> Dictionary:
 	view = _base_view("line", speaker)
 	view["text"] = _t(str(keys[idx]))
 	view["text_en"] = _g(str(keys[idx]))
+	view["text_key"] = str(keys[idx])
 	view["variant"] = idx
-	_last_line = {"speaker": speaker, "text": view["text"], "text_en": view["text_en"]}
+	_last_line = {"speaker": speaker, "text": view["text"], "text_en": view["text_en"], "text_key": view["text_key"]}
 	return view
 
 
@@ -315,9 +333,11 @@ func _prompt() -> void:
 	if _node.has("prompt"):
 		view["text"] = _t(str(_node["prompt"]))
 		view["text_en"] = _g(str(_node["prompt"]))
+		view["text_key"] = str(_node["prompt"])
 	else:
 		view["text"] = _last_line["text"]
 		view["text_en"] = _last_line["text_en"]
+		view["text_key"] = str(_last_line.get("text_key", ""))
 
 
 func _finish() -> Dictionary:

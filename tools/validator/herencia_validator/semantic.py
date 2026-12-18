@@ -202,6 +202,7 @@ class Validator:
         for pack in packs:
             self.art.check_files(pack, self.asset_refs[pack.id],
                                  warn_unused=all(d.schema_ok for d in pack.documents))
+        self._check_voice_keys(packs)
         stats = self._stats(packs)
         order = {ERROR: 0, WARNING: 1}
         self.issues.sort(key=lambda i: (order[i.severity], i.pack or "", i.file or "", i.pointer, i.code))
@@ -1514,6 +1515,22 @@ class Validator:
             d = self.defs.get(did)
             if d and d.type == "dialogue" and not d.data.get("fragment", False):
                 self.warn("W_CALL_NOT_FRAGMENT", ctx, ptr, "{id} is called but not marked as a fragment", id=Id(did))
+
+    def _check_voice_keys(self, packs):
+        """Voice files (assets/audio/voice/<locale>/<key>.ogg, lower case, '-' and '.' as '_') must name a string key.
+        Slow takes live in assets/audio/voice/<locale>/slow/<key>.ogg under the same rule."""
+        names = {loc.lower().replace("-", "_"): {k.lower().replace(".", "_") for k in table}
+                 for loc, table in self.strings.items()}
+        for pack in packs:
+            for rel in pack.asset_files:
+                parts = rel.split("/")
+                if len(parts) == 6 and parts[4] == "slow":
+                    parts = parts[:4] + parts[5:]
+                if len(parts) != 5 or parts[:3] != ["assets", "audio", "voice"]:
+                    continue
+                stem = parts[4].rsplit(".", 1)[0]
+                if stem not in names.get(parts[3], set()):
+                    self.err("E_VOICE_KEY", pack, "", "voice file names no {loc} string key", file=rel, loc=parts[3])
 
     def _run_match_tests(self):
         """Exact matching after normalization, with slots expanded. Fuzzy cases ('unclear') are skipped."""

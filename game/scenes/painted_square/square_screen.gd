@@ -240,6 +240,7 @@ func _ready() -> void:
 	touch.show_controls = OS.has_feature("mobile")
 	touch.menu_pressed.connect(leave)
 	touch.interact_pressed.connect(interact)
+	touch.type_pressed.connect(func(): interact(true))
 	ui.add_child(touch)
 	readable = ReadableView.new()
 	readable.advanced.connect(close_reading)
@@ -801,9 +802,11 @@ func _process(delta: float) -> void:
 	var held := reading != null or travelling or first_look != null or talk.is_open()
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
 	_fade_behind(delta)
-	var ready := not held and (not talk.in_reach().is_empty() or sign_in_reach() != null)
-	if ready != touch.talk_ready:
+	var person := not held and not talk.in_reach().is_empty()
+	var ready := person or (not held and sign_in_reach() != null)
+	if ready != touch.talk_ready or person != touch.type_ready:
 		touch.talk_ready = ready
+		touch.type_ready = person
 		touch.queue_redraw()
 	if not travelling and first_look == null:
 		_update_hours()
@@ -1280,11 +1283,12 @@ func leave() -> void:
 	get_tree().change_scene_to_file("res://scenes/village_greybox/village_greybox.tscn")
 
 
-## E or the talk button: talk to the person in reach, else read the sign in reach.
-func interact() -> void:
+## E or the talk button: talk to the person in reach (spoken replies), else read the sign in
+## reach. The "Escribir" button (`typing`) starts the conversation with the keyboard instead.
+func interact(typing: bool = false) -> void:
 	if talk.is_open():
 		return
-	if reading == null and talk.start():
+	if reading == null and talk.start(typing):
 		touch.release_all()
 		touch.set_active(false)
 		return
@@ -1298,7 +1302,8 @@ func end_talk() -> void:
 
 
 ## While a sign is open it takes every key and touch: Esc closes it, T switches language.
-## While a conversation is open: Esc ends it, F1 hints, F2 English, Tab chooses from a list;
+## While a conversation is open: Esc ends it, F1 hints, F2 English, Tab chooses from a list,
+## F3 / F4 hear the line again (normal / slow), F5 (hold) records a spoken reply;
 ## other keys and touches go to the panel.
 func _input(event: InputEvent) -> void:
 	if talk != null and talk.is_open():
@@ -1316,6 +1321,15 @@ func _input(event: InputEvent) -> void:
 				KEY_TAB:
 					if talk.choose_instead():
 						get_viewport().set_input_as_handled()
+				KEY_F3, KEY_F4:
+					talk.replay(event.physical_keycode == KEY_F4)
+					get_viewport().set_input_as_handled()
+				KEY_F5:
+					talk.talk_down()
+					get_viewport().set_input_as_handled()
+		elif event is InputEventKey and not event.pressed and event.physical_keycode == KEY_F5:
+			talk.talk_up()
+			get_viewport().set_input_as_handled()
 		return
 	if reading == null:
 		return

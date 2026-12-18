@@ -54,3 +54,43 @@ do not save progress yet (no save system there).
 (`vgb.crowd.cafe`, person `barista`). Uses the test village intents `pdp.int.request_item`
 (items: pan, agua), `greet`, `thanks`, `refuse`, `repeat`; a tier 1 hint; a two-option list.
 Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk.gd`.
+
+## Listening and speaking (Deepgram)
+
+- **Voices.** A line or prompt is voiced when its pack holds
+  `assets/audio/voice/<locale>/<key>.ogg` (lower case, `-` and `.` as `_`), e.g.
+  `content/village_greybox/assets/audio/voice/es_mx/vgb_str_cafe_01_01.ogg`. Each new line plays
+  once; a choice or input that repeats the line stays quiet. "Oír" / F3 replays, "Lento" / F4
+  plays the recorded slow take in `<locale>/slow/<key>.ogg` (provider `speed` 0.85, a real slower
+  reading); a line without one falls back to 0.8 speed with the pitch kept (Voice bus pitch
+  shift, sounds processed). Audio is fetched as 24 kHz PCM, resampled once (soxr) to 44.1 kHz,
+  the game's output rate, and encoded once (Vorbis q8). Two earlier mistakes made it sound
+  digital: mp3 48 kb/s re-encoded to Vorbis 45 kb/s, and 24 kHz files resampled in-game by
+  Godot's cubic interpolator (no anti-imaging filter: ~39 dB more hiss above 12.5 kHz). Player reply options are not
+  voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (voice per
+  character in `tools/voice/voices.json`: ElevenLabs `elevenlabs:<voice id>` for the cast, Matt
+  2026-12-18, or a Deepgram Aura-2 model; cloud sessions authenticate through
+  the environment's network secret for api.deepgram.com, elsewhere set `DEEPGRAM_API_KEY`).
+  Validator `E_VOICE_KEY`: a voice file must name a string key of that locale.
+- **Talk or type.** On touch, walking up to a person shows two buttons, "Hablar" (also signs)
+  and "Escribir". Hablar replies by voice: input prompts show a big hold-to-talk mic above the
+  panel's right end and the keyboard stays closed. Escribir opens the keyboard as before. A footer
+  button ("Escribir" / "Hablar") switches mid-conversation. Reply lists (choice views) show the
+  mic too: the heard words pick the closest option (case, accents and punctuation ignored;
+  PaintedTalk.pick_option), or ask to say one of the replies; tapping still works. Desktop: E talks, the field is always
+  there, and F5 is held to speak.
+- **Spoken replies.** Holding the mic (or F5) records; letting go stops after a 0.25 s tail and
+  sends it to Deepgram Nova-3 (Spanish). The words heard go to the same matcher as typing and
+  are shown as "Te oí: ...". Confidence under 0.55, or nothing heard, routes to `on_unclear`
+  (never a penalty). Nothing is stored; the recording is sent and dropped.
+- **Android mic.** On Android, speech is recorded with Android's own MediaRecorder (AndroidMic,
+  via JavaClassWrapper + AndroidRuntime), pinned to the built-in mic, AAC .m4a sent as audio/mp4.
+  Godot's mic stream could pull Bluetooth earbuds into call mode (phone-quality game audio, and
+  a "play" that started Spotify when the mic closed; Matt plays with earbuds). Falls back to the
+  Godot mic stream if the Android recorder fails.
+- **Audio claim (Android).** Autoload AndroidAudioClaim takes audio focus (other music pauses)
+  and holds an active "playing" MediaSession so earbud play/pause buttons reach the game and are
+  ignored instead of starting Spotify. Released in the background, claimed again on resume.
+- **Key.** The first mic hold without a key turns the field into a key prompt; the pasted key is
+  kept in `user://voice.cfg` on that device only. Android needs the RECORD_AUDIO and INTERNET
+  permissions (export presets) and `audio/driver/enable_input`.

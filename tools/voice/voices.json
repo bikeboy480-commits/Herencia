@@ -1,0 +1,4 @@
+{
+  "_doc": "Voice per speaking character (tools/voice/make_voice_lines.py). Cast voices come from ElevenLabs: 'elevenlabs:<voice id>' (library or designed voices; Matt 2026-12-18). Deepgram Aura-2 models (e.g. aura-2-selena-es) also work. Barista = ElevenLabs library 'Camila - Inviting, Rich and Warm' (Mexican, Matt's pick).",
+  "vgb.chr.test_barista": "elevenlabs:spPXlKT5a4JMfbhPRAzA"
+}

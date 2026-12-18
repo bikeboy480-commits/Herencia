@@ -410,3 +410,15 @@ def test_short_build_accepts_a_squat_adult(ws):
     ws.edit(SPR, lambda d: sprite(d).update(build="short"))
     issues = [i for i in ws.run().issues if i.code == "W_SPRITE_HEIGHT"]
     assert issues and issues[0].args["lo"] == 32 and issues[0].args["hi"] == 40
+
+
+def test_voice_file_must_name_a_string_key(ws):
+    voice = ws.root / "tst_core" / "assets" / "audio" / "voice" / "es_mx"
+    voice.mkdir(parents=True)
+    (voice / "tst_str_chr_a.ogg").write_bytes(b"OggS")
+    (voice / "slow").mkdir()
+    (voice / "slow" / "tst_str_chr_a.ogg").write_bytes(b"OggS")
+    codes = ws.codes()
+    assert "E_VOICE_KEY" not in codes and "W_ASSET_UNUSED" not in codes
+    (voice / "tst_str_no_such_line.ogg").write_bytes(b"OggS")
+    assert "E_VOICE_KEY" in ws.codes()

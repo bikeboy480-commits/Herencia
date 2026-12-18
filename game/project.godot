@@ -18,9 +18,14 @@ config/features=PackedStringArray("4.7")
 config/icon="res://assets/icon/icon.png"
 run/main_scene.village="res://scenes/painted_square/square_screen.tscn"
 
+[audio]
+
+driver/enable_input=true
+
 [autoload]
 
 ScreenFit="*res://scripts/ui/screen_fit.gd"
+AndroidAudioClaim="*res://scripts/audio/android_audio_claim.gd"
 
 [display]
 
