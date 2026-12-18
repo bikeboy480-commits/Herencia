@@ -63,8 +63,10 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
   once; a choice or input that repeats the line stays quiet. "Oír" / F3 replays, "Lento" / F4
   plays the recorded slow take in `<locale>/slow/<key>.ogg` (Aura-2 `speed` 0.85, a real slower
   reading); a line without one falls back to 0.8 speed with the pitch kept (Voice bus pitch
-  shift, sounds processed). Audio is fetched as 24 kHz PCM and encoded once (Vorbis q8): the
-  first batch went mp3 48 kb/s to Vorbis 45 kb/s and sounded digital. Player reply options are not
+  shift, sounds processed). Audio is fetched as 24 kHz PCM, resampled once (soxr) to 44.1 kHz,
+  the game's output rate, and encoded once (Vorbis q8). Two earlier mistakes made it sound
+  digital: mp3 48 kb/s re-encoded to Vorbis 45 kb/s, and 24 kHz files resampled in-game by
+  Godot's cubic interpolator (no anti-imaging filter: ~39 dB more hiss above 12.5 kHz). Player reply options are not
   voiced. Make files with `python tools/voice/make_voice_lines.py <dialogue id>` (Deepgram
   Aura-2, voice per character in `tools/voice/voices.json`; cloud sessions authenticate through
   the environment's network secret for api.deepgram.com, elsewhere set `DEEPGRAM_API_KEY`).

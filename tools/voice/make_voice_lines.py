@@ -5,7 +5,8 @@ For each line node (and input/choice prompt) spoken by a character listed in voi
 <pack>/assets/audio/voice/<locale, e.g. es_mx>/<text key with dots as _>.ogg (Ogg Vorbis via ffmpeg,
 the asset naming convention) and a slow take of the same line in .../<locale>/slow/ (Aura-2 `speed`,
 so slow replay is a real slower reading, not a pitch-shifted stretch). Audio is fetched as
-uncompressed 24 kHz PCM (the model's native rate) and encoded once at high quality: the earlier
+uncompressed 24 kHz PCM (the model's native rate), resampled once to 44.1 kHz (the game's
+output rate) and encoded once at high quality: the earlier
 mp3 (48 kb/s) to Vorbis path was lossy twice and sounded digital. Player reply options are not voiced. Existing files
 are kept unless --force. Prints string keys and counts only (spoiler-safe), never the text.
 
@@ -33,8 +34,13 @@ URL = ("https://api.deepgram.com/v1/speak?model={model}&encoding=linear16&sample
 ## Slow take speed. Deepgram supports 0.7-1.5 and recommends >= 0.9 for Spanish; 0.85 is
 ## clearly slower and still natural.
 SLOW_SPEED = 0.85
-## Vorbis quality (0-10). 8 is ~ 110 kb/s mono at 24 kHz: transparent for speech.
+## Vorbis quality (0-10). 8 is transparent for speech.
 OGG_QUALITY = "8"
+## Files are resampled (soxr, high precision) to the game's output rate. Godot resamples with a
+## cubic interpolator and no anti-imaging filter, so a 24 kHz file played at 44.1 kHz gets a
+## hissy, "digital" edge; at the output rate nothing is resampled in the game. (Android's
+## OpenSL output in Godot is fixed at 44.1 kHz.)
+OUT_RATE = "44100"
 
 
 def find_dialogue(did: str):
@@ -74,8 +80,9 @@ def voice_name(key: str) -> str:
 
 
 def to_ogg(wav: bytes, dest: Path) -> None:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", OGG_QUALITY,
-                    str(dest)], input=wav, check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0",
+                    "-af", f"aresample={OUT_RATE}:resampler=soxr:precision=28", "-ar", OUT_RATE,
+                    "-c:a", "libvorbis", "-q:a", OGG_QUALITY, str(dest)], input=wav, check=True)
 
 
 def speak(text: str, model: str, speed: float = 1.0) -> bytes:
