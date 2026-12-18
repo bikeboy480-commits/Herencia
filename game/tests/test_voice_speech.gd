@@ -254,3 +254,17 @@ func test_reply_lists_can_be_spoken() -> String:
 	var typed := p.mic_visible()
 	p.free()
 	return "" if mic and not typed else "choice mic %s (typing %s)" % [mic, typed]
+
+
+func test_order_spoken_at_the_try_again_list_is_taken() -> String:
+	var s := _cafe()
+	s.talk.start()
+	s.talk._on_heard("americnao", 0.9)
+	var mande := _node(s)
+	s.talk._on_heard("americano por favor", 0.95)
+	var served := _node(s)
+	s.end_talk()
+	s.queue_free()
+	if mande != "n06":
+		return "near miss went to %s" % mande
+	return "" if served == "r02" else "order at the try-again list went to %s" % served

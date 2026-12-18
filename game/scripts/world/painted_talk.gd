@@ -291,6 +291,13 @@ func _on_heard(text: String, confidence: float) -> void:
 	if runner.view.get("kind") == "choice":
 		var i := pick_option(text, runner.view.get("options", []))
 		if i < 0:
+			# A list that leads back to a reply prompt ("¿Mande?" > "Intentar otra vez"): words
+			# that name no option are taken as that reply, as if "try again" had been picked.
+			for o in runner.view.get("options", []):
+				if str(runner.peek_option(int(o["index"])).get("type", "")) == "input":
+					_show(runner.choose(int(o["index"])))
+					_on_heard(text, confidence)
+					return
 			panel.set_note(TesterLanguage.ui("Te oí: ") + text + TesterLanguage.ui(". Di una de las respuestas."))
 			return
 		_show(runner.choose(i))

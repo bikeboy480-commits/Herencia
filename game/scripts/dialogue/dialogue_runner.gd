@@ -103,6 +103,16 @@ func peek_next() -> Dictionary:
 	return _dialogue.get("_nodes", {}).get(str(_node.get("next", "")), {})
 
 
+## The raw node a choice option leads to, or {}. Read-only peek.
+func peek_option(index: int) -> Dictionary:
+	if view.get("kind") != "choice":
+		return {}
+	var opts: Array = _node.get("options", [])
+	if index < 0 or index >= opts.size():
+		return {}
+	return _dialogue.get("_nodes", {}).get(str(opts[index].get("next", "")), {})
+
+
 ## Pick a visible option by its `index` (as listed in view.options).
 func choose(index: int) -> Dictionary:
 	if view.get("kind") != "choice":
