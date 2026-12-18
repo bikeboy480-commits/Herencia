@@ -133,6 +133,12 @@ var _cutout_sprites: Array = []
 var _closed_cutouts: Array = []
 ## Cutouts that light up at night (lit signs), drawn like the night glow.
 var _night_cutouts: Array = []
+## [sprite, image, screen origin, base_y] for cutouts marked fade_behind: they turn see-through while
+## the player stands behind them (a lane passing behind a corner house).
+var _fade_cutouts: Array = []
+## How see-through a fade_behind cutout gets with the player behind it, and how fast (per second).
+const BEHIND_ALPHA := 0.4
+const BEHIND_FADE_RATE := 4.0
 var _glow: Sprite2D
 var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
@@ -185,6 +191,8 @@ func _ready() -> void:
 			piece.offset.y = -base
 			if c.has("while_closed"):
 				_closed_cutouts.append([piece, str(c["while_closed"])])
+			if c.get("fade_behind", false) and piece.texture != null:
+				_fade_cutouts.append([piece, piece.texture.get_image(), _origin(sc), base])
 			if c.get("night", false):
 				# a lit sign: light itself, faded in with the night like the window glow
 				_night_cutouts.append(piece)
@@ -792,6 +800,7 @@ func _process(delta: float) -> void:
 	live(delta)
 	var held := reading != null or travelling or first_look != null or talk.is_open()
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
+	_fade_behind(delta)
 	var ready := not held and (not talk.in_reach().is_empty() or sign_in_reach() != null)
 	if ready != touch.talk_ready:
 		touch.talk_ready = ready
@@ -811,6 +820,28 @@ func _process(delta: float) -> void:
 					touch.release_all()
 					touch.set_active(false)
 	_measure(delta)
+
+
+## Eases each fade_behind cutout toward see-through while the player is behind it, back to solid after.
+func _fade_behind(delta: float) -> void:
+	for fc in _fade_cutouts:
+		var piece: Sprite2D = fc[0]
+		var want := BEHIND_ALPHA if hides(fc[1], player.position - fc[2], fc[3]) else 1.0
+		piece.modulate.a = move_toward(piece.modulate.a, want, BEHIND_FADE_RATE * delta)
+
+
+## True when someone with feet at [param feet] (screen px) is behind the cutout and its art covers
+## them: feet above the base line, and the art opaque at the feet, waist or head.
+static func hides(img: Image, feet: Vector2, base: float) -> bool:
+	if img == null or feet.y >= base:
+		return false
+	for dy in [-2, -20, -40]:
+		for dx in [-6, 0, 6]:
+			var px := Vector2i(int(feet.x) + dx, int(feet.y) + dy)
+			if px.x >= 0 and px.y >= 0 and px.x < img.get_width() and px.y < img.get_height() \
+					and img.get_pixelv(px).a > 0.5:
+				return true
+	return false
 
 
 ## Everything that happens without the player: the time of day and the villagers' rounds.

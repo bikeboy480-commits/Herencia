@@ -189,6 +189,212 @@
    ]
   },
   {
+   "id": "vgb.palette.climbing_lane",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "foliage",
+     "label": "foliage",
+     "colors": [
+      "#17301f",
+      "#234a2a",
+      "#33663a",
+      "#4f8644",
+      "#79a653",
+      "#a9c46a"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall rosa mexicano",
+     "colors": [
+      "#8a1f4f",
+      "#c4336f",
+      "#e8669a"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall anil blue",
+     "colors": [
+      "#1f3170",
+      "#3452a8",
+      "#5f82d0"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall amarillo",
+     "colors": [
+      "#a8741c",
+      "#e0a92f",
+      "#f4d36a"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall turquesa",
+     "colors": [
+      "#14666a",
+      "#2a9c98",
+      "#6cccc0"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall naranja and rojo",
+     "colors": [
+      "#7a1e22",
+      "#b8322e",
+      "#c45a24",
+      "#ef8a3c"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "wall verde and lila",
+     "colors": [
+      "#2f7a55",
+      "#58ad7e",
+      "#6a4f8f",
+      "#9a7cc0"
+     ]
+    },
+    {
+     "group": "water_sky",
+     "label": "water and sky",
+     "colors": [
+      "#2c5470",
+      "#4f86a0",
+      "#9cc6cf"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
+     ]
+    },
+    {
+     "group": "light",
+     "label": "lamp and window light",
+     "colors": [
+      "#ffb84a",
+      "#ffd98a",
+      "#fff2c8"
+     ]
+    },
+    {
+     "group": "foliage",
+     "label": "lane leaf greens",
+     "colors": [
+      "#27382d",
+      "#404a2e",
+      "#41582f",
+      "#5f742d",
+      "#829229",
+      "#b7b924"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "lane warm walls",
+     "colors": [
+      "#f37445",
+      "#f7a46c",
+      "#ee7b74",
+      "#edbf9d",
+      "#d1a68f",
+      "#edc21b"
+     ]
+    },
+    {
+     "group": "accent",
+     "label": "lane stair stone and bougainvillea",
+     "colors": [
+      "#776980",
+      "#aa908b",
+      "#8488c8",
+      "#a25575",
+      "#dd84a7",
+      "#ed3493"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vgb.palette.arrival",
    "base": "vgb.palette.village",
    "ramps": [
@@ -520,7 +726,8 @@
    "screens_estimate": 1,
    "links": [
     "vgb.section.square",
-    "vgb.section.church"
+    "vgb.section.church",
+    "vgb.section.climbing_lane"
    ],
    "palette": "vgb.palette.arrival",
    "tags": [
@@ -531,6 +738,26 @@
      "id": "vgb.screen.church_terrace_01",
      "origin": [0, 0],
      "size": [688, 736]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.climbing_lane",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.church_terrace"
+   ],
+   "palette": "vgb.palette.climbing_lane",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.climbing_lane_01",
+     "origin": [0, 0],
+     "size": [1056, 1088]
     }
    ]
   },

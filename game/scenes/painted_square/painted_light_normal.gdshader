@@ -10,6 +10,10 @@ uniform sampler2D normal_tex : filter_nearest, repeat_disable;
 
 void fragment() {
 	vec2 at = screen_at(UV, TEXTURE_PIXEL_SIZE);
+	// COLOR comes in as texture x vertex colour, so its alpha carries the sprite's modulate (a cutout
+	// fading while someone stands behind it).
+	float alpha = COLOR.a;
 	COLOR = painted_grade(texture(TEXTURE, UV), at);
+	COLOR.a = alpha;
 	NORMAL_MAP = texture(normal_tex, at).rgb;
 }
