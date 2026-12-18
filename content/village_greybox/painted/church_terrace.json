@@ -7,7 +7,7 @@
    "id": "vgb.screen.church_terrace_01",
    "section": "vgb.section.church_terrace",
    "origin": [0, 0],
-   "size": [688, 736],
+   "size": [688, 704],
    "image": "assets/painted/church_terrace/ground.png",
    "cutouts": [
     {
@@ -101,12 +101,6 @@
      [412, 700],
      [412, 704],
      [236, 704]
-    ],
-    [
-     [232, 704],
-     [416, 704],
-     [416, 736],
-     [232, 736]
     ]
    ],
    "solids": [
@@ -239,7 +233,7 @@
    "spawns": [
     {
      "id": "from_square",
-     "at": [324, 712],
+     "at": [324, 694],
      "facing": "up"
     },
     {
@@ -258,9 +252,9 @@
      "id": "to_square",
      "rect": {
       "x": 236,
-      "y": 728,
+      "y": 698,
       "w": 178,
-      "h": 8
+      "h": 6
      },
      "to": "vgb.screen.square_02",
      "spawn": "from_church"
