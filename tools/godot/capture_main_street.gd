@@ -44,23 +44,29 @@ func _run() -> void:
 	await create_timer(0.4).timeout
 	scene.camera.snap_now()
 	await _shot("1_in_from_the_square")
-	_face(scene, Vector2(346, 230), "down")
+	_face(scene, Vector2(602, 230), "down")
 	await _shot("2_row_a")
-	_face(scene, Vector2(200, 318), "left")
+	_face(scene, Vector2(456, 318), "left")
 	await _shot("3_lane_behind_row_a")
-	_face(scene, Vector2(346, 460), "down")
+	_face(scene, Vector2(602, 460), "down")
 	await _shot("4_row_b")
-	_face(scene, Vector2(600, 470), "up")
+	_face(scene, Vector2(856, 470), "up")
 	await _shot("5_behind_estetica")
-	_face(scene, Vector2(346, 640), "down")
+	_face(scene, Vector2(602, 640), "down")
 	await _shot("6_row_c_and_garden")
-	_face(scene, Vector2(346, 740), "down")
+	_face(scene, Vector2(602, 740), "down")
 	await _shot("7_river_walk")
-	_face(scene, Vector2(346, 900), "down")
+	_face(scene, Vector2(602, 900), "down")
 	await _shot("8_on_the_bridge")
-	scene.player.position = Vector2(346, 1070)
+	# the wings (2026-12-18): side streets carry on past the old edge
+	for w in [["w1_top_band_west", Vector2(80, 70), "left"], ["w2_street_1_west", Vector2(90, 338), "left"],
+			["w3_street_2_west", Vector2(90, 556), "left"], ["w4_street_1_east", Vector2(1110, 338), "right"],
+			["w5_street_2_east", Vector2(1110, 556), "right"], ["w6_river_walk_east", Vector2(1110, 740), "right"]]:
+		_face(scene, w[1], w[2])
+		await _shot(w[0])
+	scene.player.position = Vector2(602, 1070)
 	await process_frame
-	await _walk_through(Vector2(346, 1087))
+	await _walk_through(Vector2(602, 1087))
 	await _shot("9_into_arrival")
 	var s2: Node = current_scene
 	s2.player.position = Vector2(346, 24)
@@ -68,8 +74,8 @@ func _run() -> void:
 	await _walk_through(Vector2(346, 2))
 	await _shot("10_back_on_main_street")
 	var s3: Node = current_scene
-	s3.player.position = Vector2(346, 20)
+	s3.player.position = Vector2(602, 20)
 	await process_frame
-	await _walk_through(Vector2(346, 1))
+	await _walk_through(Vector2(602, 1))
 	await _shot("11_into_the_square")
 	quit()

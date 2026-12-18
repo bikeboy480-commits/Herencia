@@ -72,10 +72,15 @@ SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
     {"id": "from_square", "at": [324, 712], "facing": "up"},
     {"id": "from_church", "at": [327, 532], "facing": "down"},
+    {"id": "from_lane", "at": [60, 176], "facing": "down"},
 ]
 EXITS = [
     {"id": "to_square", "rect": {"x": 236, "y": 728, "w": 178, "h": 8}, "to": "vgb.screen.square_02", "spawn": "from_church"},
     {"id": "to_church", "rect": {"x": 300, "y": 520, "w": 54, "h": 6}, "to": "vgb.screen.church_01", "spawn": "from_square"},
+    # Provisional (2026-12-18): the top of the west walk leads to the climbing lane's foot until terrace v5 moves
+    # the lane mouth beside the grotto.
+    {"id": "to_lane", "rect": {"x": 20, "y": 160, "w": 80, "h": 6}, "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"},
 ]
 
 
@@ -211,7 +216,7 @@ def main() -> None:
     plan_path = ROOT / "content/village_greybox/world_plan/main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": "vgb.section.church_terrace", "area": "vgb.area.main_village", "status": "painted",
-             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church"],
+             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane"],
              "palette": "vgb.palette.arrival", "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]

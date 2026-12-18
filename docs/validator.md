@@ -134,7 +134,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_MAP_SPAWN_OCCUPIED / W_MAP_TREE_CROWN | Spawn shares a cell with a placement, or a tree on the top row has its crown off the map |
 | W_MAP_EXIT_BLOCKED | No cell of an exit is walkable, so the player can never take it |
 | W_MAP_OBJECT_EMPTY | Map object with no dialogue, encounter, tile or sprite |
-| W_ROUTINE_PATH / W_ROUTINE_SIGNAL / W_ROUTINE_REPLY / W_ROUTINE_REQUIRED / W_CROWD_DENSE | Straight painted walk crosses blocked ground; await of a signal nobody in the crowd sends; reply before any await; required contact with an `enter` step; more people start on one screen than tuning `crowds.max_people_per_screen` (D-057) |
+| W_ROUTINE_PATH / W_ROUTINE_SIGNAL / W_ROUTINE_REPLY / W_ROUTINE_REQUIRED / W_CROWD_DENSE | Straight painted walk crosses blocked ground (sections: `day` from the start point; other parts from their first stop, D-072); await of a signal nobody in the crowd sends; reply before any await; required contact with an `enter` step; more people start on one screen than tuning `crowds.max_people_per_screen` (D-057) |
 | W_MAP_DROP | A drop with no open ground above it, so nobody can take it (D-059) |
 | W_TRIGGER_CELL | `cell` on a trigger that is not `step` |
 | W_EXIT_NEVER_CLOSED | Exit has a `closed_dialogue` but no conditions |

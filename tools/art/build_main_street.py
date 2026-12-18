@@ -7,8 +7,10 @@ first (Matt, 2026-12-15): one ChatGPT painting of the whole street ground, then 
 over a 3D blockout at the game camera (herencia-content art-src/main_village/main_street/). The buildings are
 kept as movable pieces so they can be placed by hand. art/painted/main_street/ holds:
 
-- ground.png      the ground painting (688 x 1088, origin = square canvas (656, 1056)); rows 0-32 square,
-                  760-1056 river + bridge, 1056-1088 arrival top
+- ground.png      the ground painting (1200 x 1088, origin = square canvas (400, 1056)); rows 0-32 square,
+                  760-1056 river + bridge, 1056-1088 arrival top. The painted street is x 256..944; the 256 px
+                  wings each side (2026-12-18, tools/art/widen_main_street.py) carry the side streets on, quilted
+                  from the painted ground (tools/art/main_street_wings_ground.py)
 - pieces.json     {"pieces": [{id, kind, image, at, shadow?, shadow_offset?, footprint?}]}; at = bottom centre of
                   the image's box in section px. Kinds: yard (drawn on the ground), building, lamp, prop.
 - pieces/*.png    trimmed RGBA images; *_shadow.png = masks darkening the ground under them
@@ -53,21 +55,21 @@ PACK = REPO / "content" / "village_greybox"
 OUT = PACK / "assets" / "painted" / "main_street"
 SECTION = "vgb.section.main_street"
 PALETTE = "vgb.palette.arrival"
-SIZE = (688, 384)
+SIZE = (1200, 384)
 OVERLAP = 32
 CELLS = {1: (0, 0), 2: (0, 352), 3: (0, 704)}
 SHADOW = np.array([0.74, 0.74, 0.80])
 DEFAULT_DEPTH = {"building": 40, "lamp": 4, "prop": 6}
 
 # ground you can't walk on: river water and bank walls outside the bridge deck, bridge parapets
-BLOCKED = [(0, 780, 270, 1000), (422, 780, 688, 1000), (270, 780, 288, 1024), (403, 780, 422, 1024)]
+BLOCKED = [(0, 780, 526, 1000), (678, 780, 1200, 1000), (526, 780, 544, 1024), (659, 780, 678, 1024)]
 
 EXTRA = {
-    1: {"spawns": [{"id": "from_square", "at": [346, 40], "facing": "down"}],
-        "exits": [{"id": "to_square", "rect": {"x": 296, "y": 0, "w": 100, "h": 6},
+    1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"}],
+        "exits": [{"id": "to_square", "rect": {"x": 552, "y": 0, "w": 100, "h": 6},
                    "to": "vgb.screen.square_08", "spawn": "from_main_street"}]},
-    3: {"spawns": [{"id": "from_arrival", "at": [346, 360], "facing": "up"}],
-        "exits": [{"id": "to_arrival", "rect": {"x": 296, "y": 378, "w": 100, "h": 6},
+    3: {"spawns": [{"id": "from_arrival", "at": [602, 360], "facing": "up"}],
+        "exits": [{"id": "to_arrival", "rect": {"x": 552, "y": 378, "w": 100, "h": 6},
                    "to": "vgb.screen.arrival_01", "spawn": "from_main_street"}]},
 }
 
@@ -427,7 +429,7 @@ def main() -> None:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
              "links": ["vgb.section.arrival", "vgb.section.square"], "palette": PALETTE,
-             "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
+             "screens": [{"id": s["id"], "origin": s["origin"], "size": s["size"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]
     if SECTION in ids:
