@@ -329,7 +329,7 @@
     "vgb.str.shop_farmaceutica_option_unsure": "I don't remember.",
     "vgb.str.shop_tlapalero_intent_padlock": "Request a padlock",
     "vgb.str.shop_tlapalero_lex_candado": "padlock",
-    "vgb.str.shop_tlapalero_op_small": "I need small screws.",
+    "vgb.str.shop_tlapalero_op_small": "I'd like small screws.",
     "vgb.str.shop_tlapalero_op_large": "I need large screws.",
     "vgb.str.shop_tlapalero_op_padlock": "A padlock, please.",
     "vgb.str.shop_tlapalero_op_goodbye": "Thanks, see you later.",

@@ -329,7 +329,7 @@
     "vgb.str.shop_farmaceutica_option_unsure": "No me acuerdo.",
     "vgb.str.shop_tlapalero_intent_padlock": "Pedir un candado",
     "vgb.str.shop_tlapalero_lex_candado": "candado",
-    "vgb.str.shop_tlapalero_op_small": "Necesito tornillos chicos.",
+    "vgb.str.shop_tlapalero_op_small": "Quiero tornillos chicos.",
     "vgb.str.shop_tlapalero_op_large": "Necesito tornillos grandes.",
     "vgb.str.shop_tlapalero_op_padlock": "Un candado, por favor.",
     "vgb.str.shop_tlapalero_op_goodbye": "Gracias, hasta luego.",
