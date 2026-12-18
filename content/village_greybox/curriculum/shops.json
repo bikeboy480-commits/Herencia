@@ -141,7 +141,9 @@
         "vgb.int.shop_bread_available",
         "vgb.int.cafe_01_i03",
         "vgb.int.shop_pharmacy_counter",
-        "vgb.lex.shop_medicamento"
+        "vgb.lex.shop_medicamento",
+        "vgb.lex.shop_candado",
+        "vgb.int.shop_padlock"
       ]
     },
     {
@@ -780,6 +782,20 @@
       "ref": "vgb.lex.shop_urgente",
       "type": "unit",
       "stage": "vgb.stg.shop_p0",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.shop_candado",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "familiar",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.shop_padlock",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
       "tier": "familiar",
       "status": "authored"
     }

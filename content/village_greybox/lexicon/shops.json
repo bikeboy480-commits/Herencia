@@ -578,6 +578,20 @@
       "tags": [
         "shop_practice"
       ]
+    },
+    {
+      "id": "vgb.lex.shop_candado",
+      "lemma": "candado",
+      "pos": "noun",
+      "gender": "m",
+      "gloss": "vgb.str.shop_tlapalero_lex_candado",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ]
     }
   ],
   "intents": [
@@ -2435,6 +2449,126 @@
           "lexicon": [
             "vgb.lex.shop_tornillo"
           ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_7",
+          "text": "Tornillos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_8",
+          "text": "Tornillos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_9",
+          "text": "Quiero unos tornillos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_10",
+          "text": "¿Me da tornillos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_11",
+          "text": "¿Me da unos tornillos, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_12",
+          "text": "¿Tiene tornillos por aquí?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_13",
+          "text": "¿Hay tornillos?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_14",
+          "text": "Unos tornillos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_15",
+          "text": "¿Me puede dar tornillos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_screws_16",
+          "text": "Quisiera unos tornillos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
         }
       ]
     },
@@ -2486,6 +2620,90 @@
         {
           "id": "vgb.frm.shop_tools_where_4",
           "text": "Busco las herramientas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_5",
+          "text": "Herramientas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_6",
+          "text": "¿Tiene herramientas?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_7",
+          "text": "Busco herramientas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_8",
+          "text": "¿Me muestra las herramientas?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_9",
+          "text": "¿Me puede mostrar las herramientas?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_10",
+          "text": "¿Qué herramientas tiene?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_herramienta"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_tools_where_11",
+          "text": "¿Hay herramientas?",
           "formality": "neutral",
           "register": "neutral",
           "usage": "pan_hispanic",
@@ -2587,6 +2805,117 @@
           "lexicon": [
             "vgb.lex.shop_chico"
           ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_8",
+          "text": "Chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_9",
+          "text": "Pequeños",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_10",
+          "text": "Tornillos pequeños",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_11",
+          "text": "Quiero tornillos chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_12",
+          "text": "Busco tornillos chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_13",
+          "text": "¿Tiene tornillos chicos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_14",
+          "text": "Unos tornillos chicos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_15",
+          "text": "Tornillos chicos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_small_16",
+          "text": "¿Me da tornillos chicos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_chico"
+          ]
         }
       ]
     },
@@ -2670,6 +2999,96 @@
           "difficulty": 1,
           "review_status": "draft",
           "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_7",
+          "text": "Grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_8",
+          "text": "Quiero tornillos grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_9",
+          "text": "Busco tornillos grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_10",
+          "text": "¿Tiene tornillos grandes?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_11",
+          "text": "Unos tornillos grandes",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_12",
+          "text": "Tornillos grandes, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
+            "vgb.lex.shop_grande"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_size_large_13",
+          "text": "¿Me da tornillos grandes?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_tornillo",
             "vgb.lex.shop_grande"
           ]
         }
@@ -4458,6 +4877,162 @@
           "difficulty": 1,
           "review_status": "draft",
           "negated": true
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.shop_padlock",
+      "meaning": "vgb.str.shop_tlapalero_intent_padlock",
+      "function": "request",
+      "difficulty": 1,
+      "tags": [
+        "shop_practice",
+        "test_only"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.tlapaleria_padlock_1",
+          "text": "Candado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_2",
+          "text": "Un candado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_3",
+          "text": "Un candado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_4",
+          "text": "Quiero un candado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_5",
+          "text": "Quiero un candado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_6",
+          "text": "Busco un candado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_7",
+          "text": "Necesito un candado",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_8",
+          "text": "¿Tiene candados?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_9",
+          "text": "¿Tiene un candado?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_10",
+          "text": "¿Me da un candado?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_11",
+          "text": "¿Me da un candado, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
+        },
+        {
+          "id": "vgb.frm.tlapaleria_padlock_12",
+          "text": "¿Me muestra un candado?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.shop_candado"
+          ]
         }
       ]
     }
