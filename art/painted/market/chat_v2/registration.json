@@ -1,0 +1,917 @@
+{
+  "canvas_2x": [
+    1760,
+    1088
+  ],
+  "units": "2x image pixels from top-left; divide positions by two for Godot",
+  "origin": "top-left",
+  "base": "ground.png",
+  "overhead": "overhead.png",
+  "bottom_strip": {
+    "file": "locked-bottom-reference.png",
+    "xy": [
+      640,
+      1024
+    ],
+    "size": [
+      1120,
+      64
+    ],
+    "application": "Paste after market layers during conversion"
+  },
+  "masks": [
+    "walk-mask.png",
+    "stairs-mask.png"
+  ],
+  "layer_order": [
+    "objects/rear-house.png",
+    "objects/hall.png",
+    "objects/lane-shop.png",
+    "objects/square-house-west.png",
+    "objects/square-house-center.png",
+    "objects/square-house-east.png",
+    "objects/climbing-lane.png",
+    "objects/stall-blue-vegetables.png",
+    "objects/stall-green-fruit.png",
+    "objects/stall-rose-flowers.png",
+    "objects/stall-orange-produce.png",
+    "objects/stall-ochre-chiles.png",
+    "objects/stall-burgundy-dry-goods.png",
+    "objects/stall-turquoise-fruit.png",
+    "objects/stall-fonda.png",
+    "objects/public-tap.png",
+    "objects/lamp-west.png",
+    "objects/lamp-east.png",
+    "objects/produce-crates.png",
+    "objects/motorcycle.png",
+    "objects/fonda-chairs.png",
+    "objects/chile-baskets.png",
+    "objects/flower-tins.png",
+    "objects/shade-tree-trunk.png"
+  ],
+  "sign_slots_2x": {
+    "market_hall": [
+      715,
+      238,
+      1060,
+      273
+    ]
+  },
+  "door_feet_2x": {
+    "hall_arcade": [
+      [
+        755,
+        456
+      ],
+      [
+        850,
+        456
+      ],
+      [
+        945,
+        456
+      ],
+      [
+        1040,
+        456
+      ]
+    ],
+    "lane_shop": [
+      1350,
+      450
+    ],
+    "atrio_entry": [
+      1755,
+      574
+    ]
+  },
+  "npc_spawn_feet_2x": [
+    [
+      735,
+      515
+    ],
+    [
+      920,
+      535
+    ],
+    [
+      1035,
+      555
+    ],
+    [
+      1190,
+      580
+    ],
+    [
+      1390,
+      570
+    ]
+  ],
+  "interaction_feet_2x": {
+    "public_tap": [
+      1355,
+      575
+    ],
+    "fonda": [
+      1170,
+      560
+    ],
+    "lane_shop": [
+      1350,
+      470
+    ]
+  },
+  "assets": [
+    {
+      "file": "objects/rear-house.png",
+      "standalone": "standalone-assets/rear-house.png",
+      "kind": "building",
+      "xy": [
+        1125,
+        -42
+      ],
+      "size": [
+        290,
+        432
+      ],
+      "base": [
+        1270,
+        390
+      ],
+      "base_in_image": [
+        145,
+        432
+      ],
+      "clips_canvas": true,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1133,
+          356,
+          1407,
+          397
+        ]
+      }
+    },
+    {
+      "file": "objects/hall.png",
+      "standalone": "standalone-assets/hall.png",
+      "kind": "building",
+      "xy": [
+        650,
+        98
+      ],
+      "size": [
+        485,
+        365
+      ],
+      "base": [
+        892,
+        463
+      ],
+      "base_in_image": [
+        242,
+        365
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          658,
+          429,
+          1127,
+          470
+        ]
+      }
+    },
+    {
+      "file": "objects/lane-shop.png",
+      "standalone": "standalone-assets/lane-shop.png",
+      "kind": "building",
+      "xy": [
+        1090,
+        214
+      ],
+      "size": [
+        315,
+        244
+      ],
+      "base": [
+        1247,
+        458
+      ],
+      "base_in_image": [
+        157,
+        244
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1098,
+          424,
+          1397,
+          465
+        ]
+      }
+    },
+    {
+      "file": "objects/square-house-west.png",
+      "standalone": "standalone-assets/square-house-west.png",
+      "kind": "building",
+      "xy": [
+        315,
+        873
+      ],
+      "size": [
+        420,
+        387
+      ],
+      "base": [
+        525,
+        1260
+      ],
+      "base_in_image": [
+        210,
+        387
+      ],
+      "clips_canvas": true,
+      "full_canvas": [
+        1760,
+        1088
+      ]
+    },
+    {
+      "file": "objects/square-house-center.png",
+      "standalone": "standalone-assets/square-house-center.png",
+      "kind": "building",
+      "xy": [
+        755,
+        865
+      ],
+      "size": [
+        440,
+        395
+      ],
+      "base": [
+        975,
+        1260
+      ],
+      "base_in_image": [
+        220,
+        395
+      ],
+      "clips_canvas": true,
+      "full_canvas": [
+        1760,
+        1088
+      ]
+    },
+    {
+      "file": "objects/square-house-east.png",
+      "standalone": "standalone-assets/square-house-east.png",
+      "kind": "building",
+      "xy": [
+        1350,
+        878
+      ],
+      "size": [
+        425,
+        382
+      ],
+      "base": [
+        1562,
+        1260
+      ],
+      "base_in_image": [
+        212,
+        382
+      ],
+      "clips_canvas": true,
+      "full_canvas": [
+        1760,
+        1088
+      ]
+    },
+    {
+      "file": "objects/climbing-lane.png",
+      "standalone": "standalone-assets/climbing-lane.png",
+      "kind": "lane",
+      "xy": [
+        1490,
+        0
+      ],
+      "size": [
+        270,
+        500
+      ],
+      "base": [
+        1540,
+        472
+      ],
+      "base_in_image": [
+        50,
+        472
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ]
+    },
+    {
+      "file": "objects/stall-blue-vegetables.png",
+      "standalone": "standalone-assets/stall-blue-vegetables.png",
+      "kind": "stall",
+      "xy": [
+        680,
+        598
+      ],
+      "size": [
+        190,
+        192
+      ],
+      "base": [
+        775,
+        790
+      ],
+      "base_in_image": [
+        95,
+        192
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          688,
+          748,
+          862,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-green-fruit.png",
+      "standalone": "standalone-assets/stall-green-fruit.png",
+      "kind": "stall",
+      "xy": [
+        870,
+        601
+      ],
+      "size": [
+        190,
+        189
+      ],
+      "base": [
+        965,
+        790
+      ],
+      "base_in_image": [
+        95,
+        189
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          878,
+          748,
+          1052,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-rose-flowers.png",
+      "standalone": "standalone-assets/stall-rose-flowers.png",
+      "kind": "stall",
+      "xy": [
+        1060,
+        611
+      ],
+      "size": [
+        190,
+        179
+      ],
+      "base": [
+        1155,
+        790
+      ],
+      "base_in_image": [
+        95,
+        179
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1068,
+          748,
+          1242,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-orange-produce.png",
+      "standalone": "standalone-assets/stall-orange-produce.png",
+      "kind": "stall",
+      "xy": [
+        1251,
+        607
+      ],
+      "size": [
+        189,
+        183
+      ],
+      "base": [
+        1345,
+        790
+      ],
+      "base_in_image": [
+        94,
+        183
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1259,
+          748,
+          1432,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-ochre-chiles.png",
+      "standalone": "standalone-assets/stall-ochre-chiles.png",
+      "kind": "stall",
+      "xy": [
+        365,
+        423
+      ],
+      "size": [
+        180,
+        167
+      ],
+      "base": [
+        455,
+        590
+      ],
+      "base_in_image": [
+        90,
+        167
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          373,
+          548,
+          537,
+          595
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-burgundy-dry-goods.png",
+      "standalone": "standalone-assets/stall-burgundy-dry-goods.png",
+      "kind": "stall",
+      "xy": [
+        520,
+        563
+      ],
+      "size": [
+        175,
+        172
+      ],
+      "base": [
+        607,
+        735
+      ],
+      "base_in_image": [
+        87,
+        172
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          528,
+          693,
+          687,
+          740
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-turquoise-fruit.png",
+      "standalone": "standalone-assets/stall-turquoise-fruit.png",
+      "kind": "stall",
+      "xy": [
+        1510,
+        563
+      ],
+      "size": [
+        165,
+        157
+      ],
+      "base": [
+        1592,
+        720
+      ],
+      "base_in_image": [
+        82,
+        157
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1518,
+          678,
+          1667,
+          725
+        ]
+      }
+    },
+    {
+      "file": "objects/stall-fonda.png",
+      "standalone": "standalone-assets/stall-fonda.png",
+      "kind": "stall",
+      "xy": [
+        1090,
+        378
+      ],
+      "size": [
+        175,
+        162
+      ],
+      "base": [
+        1177,
+        540
+      ],
+      "base_in_image": [
+        87,
+        162
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1098,
+          498,
+          1257,
+          545
+        ]
+      }
+    },
+    {
+      "file": "objects/public-tap.png",
+      "standalone": "standalone-assets/public-tap.png",
+      "kind": "prop",
+      "xy": [
+        1310,
+        449
+      ],
+      "size": [
+        90,
+        101
+      ],
+      "base": [
+        1355,
+        550
+      ],
+      "base_in_image": [
+        45,
+        101
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1325,
+          520,
+          1385,
+          555
+        ]
+      }
+    },
+    {
+      "file": "objects/lamp-west.png",
+      "standalone": "standalone-assets/lamp-west.png",
+      "kind": "prop",
+      "xy": [
+        1070,
+        382
+      ],
+      "size": [
+        36,
+        173
+      ],
+      "base": [
+        1088,
+        555
+      ],
+      "base_in_image": [
+        18,
+        173
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1068,
+          535,
+          1108,
+          560
+        ]
+      }
+    },
+    {
+      "file": "objects/lamp-east.png",
+      "standalone": "standalone-assets/lamp-east.png",
+      "kind": "prop",
+      "xy": [
+        1515,
+        387
+      ],
+      "size": [
+        36,
+        173
+      ],
+      "base": [
+        1533,
+        560
+      ],
+      "base_in_image": [
+        18,
+        173
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1513,
+          540,
+          1553,
+          565
+        ]
+      }
+    },
+    {
+      "file": "objects/produce-crates.png",
+      "standalone": "standalone-assets/produce-crates.png",
+      "kind": "prop",
+      "xy": [
+        1480,
+        723
+      ],
+      "size": [
+        86,
+        67
+      ],
+      "base": [
+        1523,
+        790
+      ],
+      "base_in_image": [
+        43,
+        67
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1495,
+          762,
+          1551,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/motorcycle.png",
+      "standalone": "standalone-assets/motorcycle.png",
+      "kind": "prop",
+      "xy": [
+        475,
+        562
+      ],
+      "size": [
+        110,
+        93
+      ],
+      "base": [
+        530,
+        655
+      ],
+      "base_in_image": [
+        55,
+        93
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          494,
+          619,
+          566,
+          660
+        ]
+      }
+    },
+    {
+      "file": "objects/fonda-chairs.png",
+      "standalone": "standalone-assets/fonda-chairs.png",
+      "kind": "prop",
+      "xy": [
+        1180,
+        475
+      ],
+      "size": [
+        104,
+        70
+      ],
+      "base": [
+        1232,
+        545
+      ],
+      "base_in_image": [
+        52,
+        70
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          1198,
+          511,
+          1266,
+          550
+        ]
+      }
+    },
+    {
+      "file": "objects/chile-baskets.png",
+      "standalone": "standalone-assets/chile-baskets.png",
+      "kind": "prop",
+      "xy": [
+        590,
+        722
+      ],
+      "size": [
+        76,
+        68
+      ],
+      "base": [
+        628,
+        790
+      ],
+      "base_in_image": [
+        38,
+        68
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          603,
+          765,
+          653,
+          795
+        ]
+      }
+    },
+    {
+      "file": "objects/flower-tins.png",
+      "standalone": "standalone-assets/flower-tins.png",
+      "kind": "prop",
+      "xy": [
+        350,
+        704
+      ],
+      "size": [
+        91,
+        76
+      ],
+      "base": [
+        395,
+        780
+      ],
+      "base_in_image": [
+        45,
+        76
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          365,
+          750,
+          425,
+          785
+        ]
+      }
+    },
+    {
+      "file": "objects/shade-tree-trunk.png",
+      "standalone": "standalone-assets/shade-tree-trunk.png",
+      "kind": "tree",
+      "xy": [
+        485,
+        478
+      ],
+      "size": [
+        110,
+        112
+      ],
+      "base": [
+        557,
+        590
+      ],
+      "base_in_image": [
+        72,
+        112
+      ],
+      "clips_canvas": false,
+      "full_canvas": [
+        1760,
+        1088
+      ],
+      "collision_footprint_2x": {
+        "rect": [
+          512,
+          545,
+          602,
+          595
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The hall sign band is deliberately blank for localized engine text.",
+    "Bottom square roofs are loose artwork; replace/blend with the locked square strip during conversion.",
+    "All runtime PNG layers use the full 1760x1088 2x canvas and origin (0,0).",
+    "The assembled preview is for visual review; ground and objects are the runtime pieces.",
+    "Approved render geometry governs the left stair and parapet. The lane foot and atrio entry remain anchored."
+  ]
+}
