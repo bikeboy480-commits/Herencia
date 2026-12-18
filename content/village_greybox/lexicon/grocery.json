@@ -1,0 +1,1116 @@
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "intents": [
+    {
+      "id": "vgb.int.grocery_01_i01",
+      "meaning": "vgb.str.grocery_01_i01",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f1_1",
+          "text": "Un refresco, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_2",
+          "text": "Quiero un refresco, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_3",
+          "text": "¿Me da un refresco, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_4",
+          "text": "¿Tiene un refresco?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_short",
+          "text": "{refresco}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_please",
+          "text": "{refresco}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_want",
+          "text": "Quiero {refresco}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_would_like",
+          "text": "Quisiera {refresco}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_give",
+          "text": "¿Me da {refresco}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_give_please",
+          "text": "¿Me da {refresco}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_regala",
+          "text": "¿Me regala {refresco}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_regala_please",
+          "text": "¿Me regala {refresco}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "un refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f1_have",
+          "text": "¿Tiene {refresco}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "refresco",
+              "values": [
+                {
+                  "text": "refresco"
+                },
+                {
+                  "text": "refrescos"
+                },
+                {
+                  "text": "dos refrescos"
+                },
+                {
+                  "text": "coca"
+                },
+                {
+                  "text": "una coca"
+                },
+                {
+                  "text": "cocas"
+                },
+                {
+                  "text": "dos cocas"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.grocery_01_i02",
+      "meaning": "vgb.str.grocery_01_i02",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f2_1",
+          "text": "Un helado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_2",
+          "text": "Quiero un helado, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_3",
+          "text": "¿Me da un helado, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_4",
+          "text": "¿Tiene un helado?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_short",
+          "text": "{helado}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_please",
+          "text": "{helado}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_want",
+          "text": "Quiero {helado}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_would_like",
+          "text": "Quisiera {helado}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_give",
+          "text": "¿Me da {helado}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_give_please",
+          "text": "¿Me da {helado}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_regala",
+          "text": "¿Me regala {helado}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_regala_please",
+          "text": "¿Me regala {helado}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "un helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f2_have",
+          "text": "¿Tiene {helado}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "helado",
+              "values": [
+                {
+                  "text": "helado"
+                },
+                {
+                  "text": "helados"
+                },
+                {
+                  "text": "dos helados"
+                },
+                {
+                  "text": "paleta"
+                },
+                {
+                  "text": "una paleta"
+                },
+                {
+                  "text": "paletas"
+                },
+                {
+                  "text": "dos paletas"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.grocery_01_i03",
+      "meaning": "vgb.str.grocery_01_i03",
+      "function": "request",
+      "difficulty": 1,
+      "formulations": [
+        {
+          "id": "vgb.frm.grocery_01_f3_1",
+          "text": "Chiles secos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_2",
+          "text": "Quiero chiles secos, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_3",
+          "text": "¿Me da chiles secos, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_4",
+          "text": "¿Tiene chiles secos?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_short",
+          "text": "{chile_seco}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_please",
+          "text": "{chile_seco}, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_want",
+          "text": "Quiero {chile_seco}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_would_like",
+          "text": "Quisiera {chile_seco}",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 2,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_give",
+          "text": "¿Me da {chile_seco}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_give_please",
+          "text": "¿Me da {chile_seco}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_regala",
+          "text": "¿Me regala {chile_seco}?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_regala_please",
+          "text": "¿Me regala {chile_seco}, por favor?",
+          "formality": "formal",
+          "register": "polite",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "chiles secos"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.grocery_01_f3_have",
+          "text": "¿Tiene {chile_seco}?",
+          "formality": "formal",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "chile_seco",
+              "values": [
+                {
+                  "text": "chile seco"
+                },
+                {
+                  "text": "un chile seco"
+                },
+                {
+                  "text": "unos chiles secos"
+                },
+                {
+                  "text": "dos chiles secos"
+                },
+                {
+                  "text": "chiles"
+                },
+                {
+                  "text": "chile"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

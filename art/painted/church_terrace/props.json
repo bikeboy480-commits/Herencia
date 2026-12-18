@@ -1,0 +1,292 @@
+[
+ {
+  "id": "stairs_west",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_stairs_left_lane.png",
+  "at": [
+   59,
+   568
+  ],
+  "owner": "Parroquia",
+  "purpose": "Steps up to the west lane",
+  "anchor": "wall",
+  "flat": true
+ },
+ {
+  "id": "stairs_east",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_stairs_right_lane.png",
+  "at": [
+   643,
+   568
+  ],
+  "owner": "Parroquia",
+  "purpose": "Steps up to the mirador",
+  "anchor": "wall",
+  "flat": true
+ },
+ {
+  "id": "hedge_west",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_bougainvillea_hedge.png",
+  "at": [
+   112,
+   592
+  ],
+  "owner": "Parroquia",
+  "purpose": "Bougainvillea against the tower",
+  "anchor": "wall"
+ },
+ {
+  "id": "bench_west",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_bench_backed.png",
+  "at": [
+   168,
+   604
+  ],
+  "owner": "Parroquia",
+  "purpose": "Seat by the cross",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "flower_stall",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_flower_stall.png",
+  "at": [
+   62,
+   650
+  ],
+  "owner": "Doña Chela (flowers)",
+  "purpose": "Flowers for Mass, sold at the gate",
+  "anchor": "stall"
+ },
+ {
+  "id": "candle_table",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_candle_table.png",
+  "at": [
+   128,
+   672
+  ],
+  "owner": "Doña Chela (flowers)",
+  "purpose": "Candles for the cross and the saints",
+  "anchor": "stall"
+ },
+ {
+  "id": "basket_stall",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_wicker_basket.png",
+  "at": [
+   24,
+   670
+  ],
+  "owner": "Doña Chela (flowers)",
+  "purpose": "Stock basket under the stall",
+  "anchor": "stall"
+ },
+ {
+  "id": "cross",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_atrial_cross.png",
+  "at": [
+   231,
+   637
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrial cross",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "flowers_cross_w",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_flower_bucket.png",
+  "at": [
+   201,
+   642
+  ],
+  "owner": "Parroquia",
+  "purpose": "Offering at the cross",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "flowers_cross_e",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_flower_bucket.png",
+  "at": [
+   261,
+   642
+  ],
+  "owner": "Parroquia",
+  "purpose": "Offering at the cross",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "votives_cross",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_votive_group.png",
+  "at": [
+   246,
+   646
+  ],
+  "owner": "Parroquia",
+  "purpose": "Votive candles at the cross",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "tamales_cart",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_tamales_cart.png",
+  "at": [
+   475,
+   634
+  ],
+  "owner": "Tamales vendor",
+  "purpose": "Tamales and atole after Mass",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "fern_pot",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_fern_blue_pot.png",
+  "at": [
+   551,
+   663
+  ],
+  "owner": "Parroquia",
+  "purpose": "Potted fern by the wall",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "moto",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_motorcycle_red.png",
+  "at": [
+   634,
+   636
+  ],
+  "owner": "Sacristan",
+  "purpose": "Parked by the sacristy",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "bench_front",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_bench_backless.png",
+  "at": [
+   491,
+   674
+  ],
+  "owner": "Parroquia",
+  "purpose": "Seat by the front wall",
+  "anchor": "sidewalk"
+ },
+ {
+  "id": "pier_west",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_gate_pier_left.png",
+  "at": [
+   218,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio gate pier",
+  "anchor": "wall"
+ },
+ {
+  "id": "pier_east",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_gate_pier_right.png",
+  "at": [
+   430,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio gate pier",
+  "anchor": "wall"
+ },
+ {
+  "id": "gate_leaf_west",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_gate_leaf_left.png",
+  "at": [
+   239,
+   702
+  ],
+  "owner": "Parroquia",
+  "purpose": "Open iron gate",
+  "anchor": "wall"
+ },
+ {
+  "id": "gate_leaf_east",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_gate_leaf_right.png",
+  "at": [
+   410,
+   702
+  ],
+  "owner": "Parroquia",
+  "purpose": "Open iron gate",
+  "anchor": "wall"
+ },
+ {
+  "id": "wall_west_1",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_parapet_module.png",
+  "at": [
+   56,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio front wall",
+  "anchor": "wall"
+ },
+ {
+  "id": "wall_west_2",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_parapet_module.png",
+  "at": [
+   148,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio front wall",
+  "anchor": "wall"
+ },
+ {
+  "id": "wall_east_1",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_parapet_module.png",
+  "at": [
+   501,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio front wall",
+  "anchor": "wall"
+ },
+ {
+  "id": "wall_east_2",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_parapet_module.png",
+  "at": [
+   613,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio front wall",
+  "anchor": "wall"
+ },
+ {
+  "id": "wall_east_3",
+  "section": "vgb.section.church_terrace",
+  "image": "assets/painted/props/atrio_parapet_module.png",
+  "at": [
+   632,
+   704
+  ],
+  "owner": "Parroquia",
+  "purpose": "Atrio front wall",
+  "anchor": "wall"
+ }
+]

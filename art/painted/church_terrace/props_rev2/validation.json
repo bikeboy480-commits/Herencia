@@ -1,0 +1,14 @@
+{
+  "sprites": 3,
+  "checks": {
+    "canvas_dimensions": "pass",
+    "8px_margin": "pass",
+    "native_grid_exact_2x": "pass",
+    "binary_alpha": "pass",
+    "approved_palette_only": "pass",
+    "single_8_connected_component": "pass",
+    "dark_material_aware_contours": "pass",
+    "scene_unchanged_outside_affected_layer_rectangles": "pass"
+  },
+  "note": "Artistic review at actual 2x and framed in original scene; no Godot runtime test performed."
+}

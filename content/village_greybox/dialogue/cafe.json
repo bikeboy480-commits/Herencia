@@ -14,14 +14,14 @@
           "type": "line",
           "speaker": "vgb.chr.test_barista",
           "text": "vgb.str.cafe_01_01",
-          "next": "n03"
+          "next": "n04"
         },
         {
           "id": "n02",
           "type": "line",
           "speaker": "vgb.chr.test_barista",
           "text": "vgb.str.cafe_01_02",
-          "next": "n03"
+          "next": "n04"
         },
         {
           "id": "n03",
@@ -46,10 +46,6 @@
             {
               "text": "vgb.str.cafe_01_07",
               "next": "n10"
-            },
-            {
-              "text": "vgb.str.cafe_01_08",
-              "next": "n04"
             }
           ]
         },

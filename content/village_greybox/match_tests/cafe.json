@@ -305,6 +305,422 @@
       "expect": {
         "intent": "pdp.int.greet"
       }
+    },
+    {
+      "id": "m_variant_1",
+      "input": "espresso por favor",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_2",
+      "input": "espresso",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_3",
+      "input": "un espresso",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_4",
+      "input": "dos espressos",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_5",
+      "input": "¿Me da un espresso?",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_6",
+      "input": "un expreso, por favor",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i01"
+      }
+    },
+    {
+      "id": "m_variant_7",
+      "input": "un americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_8",
+      "input": "americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_9",
+      "input": "quiero un americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_10",
+      "input": "me da un americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_11",
+      "input": "un café",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_12",
+      "input": "un cafecito",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_13",
+      "input": "me regala un americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_14",
+      "input": "dos americanos",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_15",
+      "input": "café americano, por favor",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_16",
+      "input": "¿Me regala un cafecito, por favor?",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_17",
+      "input": "un CAFE",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i02"
+      }
+    },
+    {
+      "id": "m_variant_18",
+      "input": "pan dulce",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_19",
+      "input": "un pan dulce",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_20",
+      "input": "una concha",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_21",
+      "input": "panes dulces",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_22",
+      "input": "¿Me da dos conchas?",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_variant_23",
+      "input": "una concha por favor",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.cafe_01_i03"
+      }
+    },
+    {
+      "id": "m_nada_gracias",
+      "input": "nada gracias",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "m_negated_request",
+      "input": "No quiero un americano",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "m_other_counter",
+      "input": "Una paleta, por favor",
+      "candidates": [
+        "vgb.int.cafe_01_i01",
+        "vgb.int.cafe_01_i02",
+        "vgb.int.cafe_01_i03",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
     }
   ]
 }
