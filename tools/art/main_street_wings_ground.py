@@ -2,6 +2,7 @@
 
 python tools/art/main_street_wings_ground.py OUT.png [--seed=N]
 
+The painted 688 px ground is kept as art/painted/main_street/sources/ground_688.png.
 Main street's ground runs in straight horizontal bands (sidewalks, cobble streets, lots, river). Each wing band is
 grown outward from the painted edge by image quilting: chunks of the same band, taken from clean parts of the
 painted ground, joined with a minimum-error vertical cut so no seam or repeat lines up. Rows 0-32 come from the
@@ -74,7 +75,7 @@ def grow(src, y0, y1, edge, ranges, n, rng, direction, OV=OV):
 
 
 def main():
-    g = np.asarray(Image.open(REPO / 'art/painted/main_street/ground.png').convert('RGB')).astype(np.int32)
+    g = np.asarray(Image.open(REPO / 'art/painted/main_street/sources/ground_688.png').convert('RGB')).astype(np.int32)
     sq = np.asarray(Image.open(REPO / 'art/painted/square/ground.png').convert('RGB')).astype(np.int32)
     rng = np.random.default_rng(SEED)
     out = np.zeros((H, W, 3), np.int32)
