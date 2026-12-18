@@ -11112,6 +11112,1521 @@
       "expect": {
         "result": "no_match"
       }
+    },
+    {
+      "id": "tlapaleria_001",
+      "input": "Tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_002",
+      "input": "Tornillos, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_003",
+      "input": "Quiero unos tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_004",
+      "input": "¿Me da tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_005",
+      "input": "¿Me da unos tornillos, por favor?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_006",
+      "input": "¿Tiene tornillos por aquí?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_007",
+      "input": "¿Hay tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_008",
+      "input": "Unos tornillos, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_009",
+      "input": "¿Me puede dar tornillos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_010",
+      "input": "Quisiera unos tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_011",
+      "input": "Herramientas",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_012",
+      "input": "¿Tiene herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_013",
+      "input": "Busco herramientas",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_014",
+      "input": "¿Me muestra las herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_015",
+      "input": "¿Me puede mostrar las herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_016",
+      "input": "¿Qué herramientas tiene?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_017",
+      "input": "¿Hay herramientas?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_tools_where"
+      }
+    },
+    {
+      "id": "tlapaleria_018",
+      "input": "Chicos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_019",
+      "input": "Chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_020",
+      "input": "Pequeños",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_021",
+      "input": "Pequeños",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_022",
+      "input": "Tornillos pequeños",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_023",
+      "input": "Tornillos pequeños",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_024",
+      "input": "Quiero tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_025",
+      "input": "Quiero tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_026",
+      "input": "Busco tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_027",
+      "input": "Busco tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_028",
+      "input": "¿Tiene tornillos chicos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_029",
+      "input": "¿Tiene tornillos chicos?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_030",
+      "input": "Unos tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_031",
+      "input": "Unos tornillos chicos",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_032",
+      "input": "Tornillos chicos, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_033",
+      "input": "Tornillos chicos, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_034",
+      "input": "¿Me da tornillos chicos?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_035",
+      "input": "¿Me da tornillos chicos?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_small"
+      }
+    },
+    {
+      "id": "tlapaleria_036",
+      "input": "Grandes",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_037",
+      "input": "Grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_038",
+      "input": "Quiero tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_039",
+      "input": "Quiero tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_040",
+      "input": "Busco tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_041",
+      "input": "Busco tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_042",
+      "input": "¿Tiene tornillos grandes?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_043",
+      "input": "¿Tiene tornillos grandes?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_044",
+      "input": "Unos tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_045",
+      "input": "Unos tornillos grandes",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_046",
+      "input": "Tornillos grandes, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_047",
+      "input": "Tornillos grandes, por favor",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_048",
+      "input": "¿Me da tornillos grandes?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_049",
+      "input": "¿Me da tornillos grandes?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_size_large"
+      }
+    },
+    {
+      "id": "tlapaleria_050",
+      "input": "Candado",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_051",
+      "input": "Un candado",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_052",
+      "input": "Un candado, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_053",
+      "input": "Quiero un candado",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_054",
+      "input": "Quiero un candado, por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_055",
+      "input": "Busco un candado",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_056",
+      "input": "Necesito un candado",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_057",
+      "input": "¿Tiene candados?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_058",
+      "input": "¿Tiene un candado?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_059",
+      "input": "¿Me da un candado?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_060",
+      "input": "¿Me da un candado, por favor?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_061",
+      "input": "¿Me muestra un candado?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_062",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_063",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_064",
+      "input": "Adiós",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_065",
+      "input": "Adiós",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_066",
+      "input": "Gracias, hasta luego",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_067",
+      "input": "Gracias, hasta luego",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "tlapaleria_068",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapaleria_069",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapaleria_070",
+      "input": "Nada, gracias",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapaleria_071",
+      "input": "Nada, gracias",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "tlapaleria_072",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapaleria_073",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapaleria_074",
+      "input": "No entiendo",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapaleria_075",
+      "input": "No entiendo",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "tlapaleria_076",
+      "input": "TORNILLOS POR FAVOR",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_screws"
+      }
+    },
+    {
+      "id": "tlapaleria_077",
+      "input": "un candado por favor",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_padlock"
+      }
+    },
+    {
+      "id": "tlapaleria_078",
+      "input": "tornilloss",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "unclear"
+      }
+    },
+    {
+      "id": "tlapaleria_079",
+      "input": "quiero un capuchino",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapaleria_080",
+      "input": "no necesito tornillos",
+      "candidates": [
+        "vgb.int.shop_screws",
+        "vgb.int.shop_tools_where",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "pdp.int.greet",
+        "vgb.int.shop_need_help",
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "vgb.int.shop_padlock",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapaleria_081",
+      "input": "un candado",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "no_match"
+      }
+    },
+    {
+      "id": "tlapaleria_082",
+      "input": "chicoss",
+      "candidates": [
+        "vgb.int.shop_size_small",
+        "vgb.int.shop_size_large",
+        "pdp.int.repeat",
+        "pdp.int.thanks",
+        "pdp.int.refuse",
+        "vgb.int.shop_bakery_leave"
+      ],
+      "expect": {
+        "result": "unclear"
+      }
     }
   ]
 }
