@@ -745,6 +745,18 @@
             "pdp.lex.no",
             "pdp.lex.querer"
           ]
+        },
+        {
+          "id": "pdp.frm.refuse_nada_gracias",
+          "text": "Nada, gracias",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "pdp.lex.gracias"
+          ]
         }
       ]
     },
