@@ -11,7 +11,7 @@
 class_name PaintedTalk
 extends Node
 
-## How close (px, feet to feet) the player must be to talk.
+## How close (px, feet to feet) the player must be to talk, unless the person sets `reach`.
 const RANGE := 44.0
 
 var registry: ContentRegistry
@@ -58,7 +58,8 @@ func add_person(id: String, who: PlayerController, entry: Dictionary) -> bool:
 	var dlg := str(entry.get("dialogue", ""))
 	if dlg == "" or not runner.can_start(dlg):
 		return false
-	people.append({"id": id, "who": who, "dialogue": dlg, "facing": who.facing})
+	people.append({"id": id, "who": who, "dialogue": dlg, "facing": who.facing,
+		"reach": float(entry.get("reach", RANGE))})
 	return true
 
 
@@ -66,16 +67,17 @@ func is_open() -> bool:
 	return panel.is_open()
 
 
-## The talkable person nearest the player within RANGE, or {}.
+## The talkable person nearest the player within their reach (RANGE unless the routine sets
+## `reach`, for a shopkeeper behind a deep counter), or {}.
 func in_reach() -> Dictionary:
 	var best: Dictionary = {}
-	var best_d := RANGE
+	var best_d := INF
 	for p in people:
 		var who: PlayerController = p["who"]
 		if not who.visible:
 			continue
 		var d := who.position.distance_to(player.position)
-		if d <= best_d:
+		if d <= float(p.get("reach", RANGE)) and d < best_d:
 			best = p
 			best_d = d
 	return best

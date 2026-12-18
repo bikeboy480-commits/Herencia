@@ -349,7 +349,9 @@ class RoutineChecker:
                 continue
             part = self._reach(space, starts[0], cache)
             for phase, steps in pe["routine"].items():
-                at = starts[0] if isinstance(pe["start"], list) else None
+                # Other parts of the day begin wherever the last part left the person; painted sections
+                # find their way from there (D-072), so only `day` is walked from the start point.
+                at = starts[0] if isinstance(pe["start"], list) and (phase == "day" or space["kind"] == "map") else None
                 walk = []
                 for k, s in enumerate(steps):
                     if s[0] != "go" or len(s) != 2 or not (_point(s[1]) or _local(s[1])):

@@ -55,6 +55,15 @@ const GRADES := {
 const SOFT_HALVINGS := 4
 ## How long a step that takes time can stretch or shrink, so people drift out of step.
 const VARY := Vector2(0.8, 1.25)
+## People start the new part of the day's routine up to this long apart, so a street does not move as one.
+const SWITCH_STAGGER_S := 4.0
+## Grid cell (px) for finding a way round buildings when a straight walk is blocked (D-072).
+const NAV_CELL := 4
+## Way-finding keeps this far (px) from solids such as lamp posts, so walks do not graze them.
+const NAV_SOLID_PAD := 3.0
+## A walker held in place this long looks for a new way; this long, gives up on the step.
+const STUCK_REROUTE_S := 0.8
+const STUCK_GIVE_UP_S := 4.0
 ## How near the player must be to overhear a line said aloud.
 const HEAR_PX := 190.0
 ## How far (px) nearest_ground looks pixel by pixel before falling back to the outline edges.
@@ -99,6 +108,7 @@ var camera: PixelCamera2D
 var touch: TouchControls
 var actors: Node2D
 var walkers: Array[Dictionary] = []
+var _nav: AStarGrid2D
 ## The section's crowd and its clock (routines content).
 var crowd: Dictionary = {}
 var day: Dictionary = {}
@@ -202,6 +212,8 @@ func _ready() -> void:
 	_update_hours()
 	for d in crowd.get("people", []):
 		_add_walker(d)
+	if not walkers.is_empty():
+		_build_nav()
 	_night()
 	audio = AudioDirector.new()
 	add_child(audio)
@@ -823,7 +835,10 @@ func live(delta: float) -> void:
 	for l in _lights:
 		l.energy = float(l.get_meta("strength")) * on * (1.0 + 0.03 * sin(clock * 9.0 + l.position.x))
 		l.enabled = l.energy > 0.01
+	var part := str(phase_at(clock)[0])
 	for w in walkers:
+		if w["phase"] != part and (talk == null or talk.partner.is_empty() or talk.partner["who"] != w["who"]):
+			_switch_routine(w, part)
 		_round(w, delta)
 		_tick_speech(w, delta)
 
@@ -864,20 +879,161 @@ func darkness(t: float) -> float:
 	return 0.0
 
 
-## A person from the crowd data, standing at their start, with their day routine.
+## A person from the crowd data, standing at their start, with the routine for the part of the day.
 func _add_walker(d: Dictionary) -> void:
 	var at := _point(d["start"])
 	var tint := Color(str(d.get("tint", "#ffffff")))
 	var who := _person(registry, str(d.get("sprite", "")), at, tint)
 	who.scale = Vector2.ONE * float(d.get("scale", 1.0))
-	var steps: Array = d["routine"]["day"]
+	var part := str(phase_at(clock)[0])
+	var steps: Array = routine_for(d, part)
 	var w := {"id": str(d["id"]), "who": who, "speed": float(d.get("speed", 50.0)), "steps": steps, "i": 0,
-		"wait": 0.0, "to": null, "entry": d}
+		"wait": 0.0, "to": null, "entry": d, "phase": part}
 	# Start part way through the first wait, so people do not all set off together.
 	if str(steps[0][0]) in ["wait", "work"]:
 		w["wait"] = float(steps[0][1]) * rng.randf()
 		w["i"] = 1 % steps.size()
 	walkers.append(w)
+
+
+## The steps a person follows in part of the day `part`: their own list for it, else the list of the
+## latest earlier part they have one for (`day` at the latest), so a person without a `night` list
+## keeps doing what they did at dusk (D-057; the grey-box village behaves the same).
+func routine_for(d: Dictionary, part: String) -> Array:
+	var routine: Dictionary = d["routine"]
+	var order: Array = ["day"]
+	for ph in day.get("phases", []):
+		order.append(str(ph["name"]))
+	var k := order.rfind(part)
+	while k > 0 and not routine.has(order[k]):
+		k -= 1
+	return routine.get(order[maxi(k, 0)], routine["day"])
+
+
+## The part of the day changed: start that part's list from the top, a moment apart, from wherever
+## the person is. Someone indoors comes out when their new list moves them (or goes on waiting
+## inside when it starts with `enter`).
+func _switch_routine(w: Dictionary, part: String) -> void:
+	w["phase"] = part
+	var steps := routine_for(w["entry"], part)
+	if steps == w["steps"]:
+		return
+	w["steps"] = steps
+	w["i"] = 0
+	w["to"] = null
+	w["wait"] = rng.randf_range(0.0, SWITCH_STAGGER_S)
+
+
+## The way from `a` to `b` as points to walk to in turn: straight when the line is open ground,
+## otherwise round buildings and solids on a coarse grid (D-072), so someone sent home mid-walk
+## when the part of the day changes does not slide along a wall. No way found: straight.
+func route(a: Vector2, b: Vector2) -> PackedVector2Array:
+	if clear_line(a, b):
+		return PackedVector2Array([b])
+	if _nav == null:
+		_build_nav()
+	var ca := _nav_cell(a)
+	var cb := _nav_cell(b)
+	if ca.x < 0 or cb.x < 0:
+		return PackedVector2Array([b])
+	var cells := _nav.get_id_path(ca, cb)
+	if cells.is_empty():
+		return PackedVector2Array([b])
+	# Keep only the cells where the path turns, then skip every corner a straight line can cut.
+	var half := Vector2.ONE * NAV_CELL * 0.5
+	var pts: Array[Vector2] = [a]
+	for k in cells.size():
+		var turn := k == 0 or k == cells.size() - 1 or cells[k] - cells[k - 1] != cells[k + 1] - cells[k]
+		if turn:
+			pts.append(Vector2(cells[k]) * NAV_CELL + half)
+	pts.append(b)
+	var out := PackedVector2Array()
+	var i := 0
+	while i < pts.size() - 1:
+		var j := pts.size() - 1
+		while j > i + 1 and not _grid_clear(pts[i], pts[j]):
+			j -= 1
+		out.append(pts[j])
+		i = j
+	return out
+
+
+## Like clear_line, read from the way-finding grid (cheap enough to test many corners).
+func _grid_clear(a: Vector2, b: Vector2) -> bool:
+	var n := maxi(1, ceili(a.distance_to(b) / 2.0))
+	for k in n + 1:
+		var c := Vector2i((a.lerp(b, float(k) / n) / NAV_CELL).floor())
+		if not _nav.is_in_boundsv(c) or _nav.is_point_solid(c):
+			if k > 0 and k < n:
+				return false
+	return true
+
+
+## Someone pushing against an edge without moving looks for a new way from where they stand; if
+## they are still held after a few seconds they give up on that step.
+func _unstick(w: Dictionary, held: bool, delta: float) -> void:
+	w["stuck"] = float(w.get("stuck", 0.0)) + delta if held else 0.0
+	if w["stuck"] > STUCK_GIVE_UP_S:
+		w["to"] = null
+		w["stuck"] = 0.0
+		_next(w)
+	elif w["stuck"] > STUCK_REROUTE_S and not w.get("rerouted", false):
+		w["legs"] = route((w["who"] as Node2D).position, w["to"])
+		w["rerouted"] = true
+	elif w["stuck"] == 0.0:
+		w["rerouted"] = false
+
+
+## Every point every 2 px along a to b is open ground outside the solids.
+func clear_line(a: Vector2, b: Vector2) -> bool:
+	var n := maxi(1, ceili(a.distance_to(b) / 2.0))
+	for k in n + 1:
+		var p := a.lerp(b, float(k) / n)
+		if not on_ground(p) or _in_solid(p):
+			return false
+	return true
+
+
+func _in_solid(p: Vector2) -> bool:
+	for r: Rect2 in solids:
+		if r.grow(NAV_SOLID_PAD).has_point(p):
+			return true
+	return false
+
+
+func _build_nav() -> void:
+	_nav = AStarGrid2D.new()
+	_nav.region = Rect2i(0, 0, ceili(size.x / float(NAV_CELL)), ceili(size.y / float(NAV_CELL)))
+	_nav.cell_size = Vector2.ONE * NAV_CELL
+	_nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_nav.update()
+	# A cell is open only when its corners and centre are all open ground, so a path never runs
+	# through a gap narrower than a cell (people would snag there).
+	var probes: Array[Vector2] = [Vector2(0.5, 0.5), Vector2(NAV_CELL - 0.5, 0.5), Vector2(0.5, NAV_CELL - 0.5),
+		Vector2(NAV_CELL - 0.5, NAV_CELL - 0.5), Vector2.ONE * NAV_CELL * 0.5]
+	for cy in _nav.region.size.y:
+		for cx in _nav.region.size.x:
+			for q in probes:
+				if not on_ground(Vector2(cx, cy) * NAV_CELL + q):
+					_nav.set_point_solid(Vector2i(cx, cy))
+					break
+	for solid: Rect2 in solids:
+		var r := solid.grow(NAV_SOLID_PAD)
+		var c0 := Vector2i(floori(r.position.x / NAV_CELL), floori(r.position.y / NAV_CELL))
+		var c1 := Vector2i(ceili(r.end.x / NAV_CELL), ceili(r.end.y / NAV_CELL)) - Vector2i.ONE
+		_nav.fill_solid_region(Rect2i(c0, c1 - c0 + Vector2i.ONE).intersection(_nav.region))
+
+
+## The open grid cell at p, or the nearest open one within a few cells; (-1, -1) if none.
+func _nav_cell(p: Vector2) -> Vector2i:
+	var c := Vector2i(floori(p.x / NAV_CELL), floori(p.y / NAV_CELL))
+	for r in 6:
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var q := c + Vector2i(dx, dy)
+				if _nav.is_in_boundsv(q) and not _nav.is_point_solid(q):
+					return q
+	return Vector2i(-1, -1)
 
 
 ## A section point, or one point of a named place at random.
@@ -911,13 +1067,22 @@ func _round(w: Dictionary, delta: float) -> void:
 		"go":
 			if w["to"] == null:
 				w["to"] = _point(op[1])
-			var to: Vector2 = w["to"]
-			if who.position.distance_to(to) < 2.0 or float(w["speed"]) <= 0.0:
+				w["legs"] = route(who.position, w["to"])
+			var legs: PackedVector2Array = w["legs"]
+			var reach := maxf(1.5, float(w["speed"]) * delta)
+			while legs.size() > 1 and who.position.distance_to(legs[0]) < reach:
+				legs.remove_at(0)
+			w["legs"] = legs
+			var to: Vector2 = legs[0] if not legs.is_empty() else w["to"]
+			if who.position.distance_to(w["to"]) < 2.0 or float(w["speed"]) <= 0.0:
 				w["to"] = null
+				w["stuck"] = 0.0
 				_next(w)
 				return
 			who.walk_speed = w["speed"]
+			var was := who.position
 			_walk(who, (to - who.position).normalized(), delta)
+			_unstick(w, was.distance_to(who.position) < float(w["speed"]) * delta * 0.2, delta)
 			return
 		"wait", "work":
 			w["wait"] = float(op[1]) * rng.randf_range(VARY.x, VARY.y)

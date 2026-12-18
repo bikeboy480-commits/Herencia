@@ -117,6 +117,10 @@
           "$ref": "common.schema.json#/$defs/id",
           "description": "Makes the person talkable. Everyone without one is background."
         },
+        "reach": {
+          "type": "number", "minimum": 24, "maximum": 96,
+          "description": "Talk range in px, feet to feet (default 44). For a shopkeeper behind a deep counter."
+        },
         "greet": {
           "$ref": "common.schema.json#/$defs/text_key",
           "description": "A short line said aloud when the player stops near them."

@@ -11,6 +11,9 @@
     {
      "id": "tendero",
      "sprite": "vgb.spr.hombre_3",
+     "character": "vgb.chr.shop_tendero",
+     "dialogue": "vgb.dlg.shop_tendero",
+     "reach": 88,
      "speed": 0,
      "start": [
       334,
