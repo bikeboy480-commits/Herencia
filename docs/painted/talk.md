@@ -21,7 +21,7 @@ In a `routines` crowd (`schemas/routines.schema.json`), on the person:
 
 ## In the game
 
-- Range: the player's feet within 44 px of the person's feet (`PaintedTalk.RANGE`). Behind a
+- Range: the player's feet within 44 px of the person's feet (`PaintedTalk.RANGE`), or the person's `reach` (24-96 px) when a deep counter needs more: the grocery tendero uses 88 across the long front-to-back counter. Behind a
   counter, the counter's depth must be under that: the café bar puts the barista's feet 24 px
   from a customer at the bar front.
 - E, Enter or Space (or the talk button on a phone, which lights up in range) starts the

@@ -235,3 +235,60 @@ func test_help_hints_and_english() -> String:
 	if not hint_on:
 		return "hints did not switch on"
 	return "" if english and shown else "English meaning did not show at the prompt"
+
+
+# --- Grocery: the tendero behind the long front-to-back counter (vgb.dlg.shop_tendero) ---
+
+const GROCERY := "vgb.section.grocery"
+const GROCERY_SCREEN := "vgb.screen.grocery_01"
+## Customer side of the counter, level with the till (tendero feet at 334,240).
+const AT_GROCERY_COUNTER := Vector2(250, 240)
+
+
+func _grocery() -> Node:
+	PaintedTravel.go(GROCERY, GROCERY_SCREEN, "from_street", 0.0)
+	var s: Node = load(SCENE).instantiate()
+	tree.root.add_child(s)
+	s.set_process(false)
+	s.talk.settings = UiSettings.new().load_file("")
+	s.player.position = s.keep_out(AT_GROCERY_COUNTER)
+	return s
+
+
+func test_tendero_is_talkable_from_the_counter() -> String:
+	var s := _grocery()
+	var at: Vector2 = s.player.position
+	var near: Dictionary = s.talk.in_reach()
+	s.player.position = Vector2(176, 380)
+	var aisle: Dictionary = s.talk.in_reach()
+	s.player.position = Vector2(232, 300)
+	var island: Dictionary = s.talk.in_reach()
+	s.queue_free()
+	if at.distance_to(AT_GROCERY_COUNTER) > 6.0:
+		return "counter front spot is blocked (moved to %s)" % at
+	if near.is_empty() or near["id"] != "tendero":
+		return "tendero not in reach from the counter"
+	if not aisle.is_empty() or not island.is_empty():
+		return "tendero in reach from the aisle or the island"
+	return ""
+
+
+func test_tendero_conversation_and_typed_order() -> String:
+	var s := _grocery()
+	var opened: bool = s.talk.start()
+	var speaker := str(s.talk.runner.view.get("speaker", ""))
+	var input: Dictionary = s.talk.runner.advance()
+	s.talk._show(input)
+	s.talk._on_submitted("Un refresco, por favor")
+	var result := str(s.talk.runner.last_match.get("result", ""))
+	var node := _node(s)
+	s.end_talk()
+	var closed: bool = not s.talk.is_open()
+	s.queue_free()
+	if not opened or speaker != "vgb.chr.shop_tendero":
+		return "conversation opened=%s speaker %s" % [opened, speaker]
+	if input.get("kind") != "input" or not input.get("menu", false):
+		return "after the greeting: %s (typing first, list as fallback expected)" % input.get("kind")
+	if result != "intent" or node != "r01":
+		return "typed order matched %s, went to %s" % [result, node]
+	return "" if closed else "conversation still open after end_talk"
