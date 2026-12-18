@@ -11,120 +11,23 @@ Coordinates: plan metres X east, Y north, h up (square = 0). Screen px (1x, squa
 x = 26 X, y = -13 Y - 26 h. Window = market section (SX0, SY0)-(SX1, SY1).
 Writes OUTDIR/market.blend, market-model-2x.png, market-marks.json (screen points for labels).
 """
-import json
 import math
 import sys
 from pathlib import Path
 
-import bpy
-import bmesh  # noqa: F401  (import after bpy)
+import bpy  # noqa: F401
 import numpy as np
-from mathutils import Vector
 
 ARGS = {a.split('=')[0][2:]: a.split('=')[1] for a in sys.argv if a.startswith('--') and '=' in a}
 OUT = Path(sys.argv[-1]); OUT.mkdir(parents=True, exist_ok=True)
 SAMPLES = int(ARGS.get('samples', 20)); SCALE = float(ARGS.get('scale', 2))
 SX0, SY0, SX1, SY1 = -320, -512, 560, 32          # market section window (screen px, 1x)
-TH = math.atan(0.5); K = 1 / math.cos(TH)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guide_kit import COL, HOUSE, LONA, BOXF, Scene, frame, plan  # noqa: E402
 
-
-def scr(X, Y, h):
-    return (26.0 * X, -13.0 * Y - 26.0 * h)
-
-
-def plan(x, y, h):
-    return (x / 26.0, -(y + 26.0 * h) / 13.0)
-
-
-# ------------------------------------------------------------------ scene + batched geometry
-bpy.ops.wm.read_factory_settings(use_empty=True)
-scn = bpy.context.scene
-root = bpy.data.objects.new('GAME_SCALE', None); scn.collection.objects.link(root)
-MATS = {}
-
-
-def mat(col):
-    key = 'c%d_%d_%d' % tuple(int(c) for c in col)
-    if key not in MATS:
-        m = bpy.data.materials.new(key); m.use_nodes = True
-        b = m.node_tree.nodes['Principled BSDF']
-        b.inputs['Base Color'].default_value = (*[(c / 255) ** 2.2 for c in col], 1); b.inputs['Roughness'].default_value = 1
-        MATS[key] = m
-    return MATS[key]
-
-
-PARTS = {}
-_n = [0]
-
-
-def add(col, verts, faces):
-    v, f = PARTS.setdefault(tuple(int(c) for c in col), ([], []))
-    o = len(v); v.extend(verts); f.extend([[i + o for i in fc] for fc in faces])
-
-
-BOXF = [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
-
-
-def quad_box(col, pts, z0, z1):
-    """pts: 4 plan corners (counter-clockwise)."""
-    _n[0] += 1; e = 0.002 * (1 + _n[0] % 4)            # coincident faces render black in Cycles
-    cx = sum(p[0] for p in pts) / 4; cy = sum(p[1] for p in pts) / 4
-    pts = [(x + (cx - x) * e, y + (cy - y) * e) for x, y in pts]
-    add(col, [(x, y, z0 + e) for x, y in pts] + [(x, y, z1 - e) for x, y in pts], BOXF)
-
-
-def box(col, X0, X1, Y0, Y1, z0, z1):
-    quad_box(col, [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)], z0, z1)
-
-
-def frame(O, U, F):
-    """Local frame: O origin (plan), U unit along the front, F unit pointing OUT of the front."""
-    O, U, F = map(np.asarray, (O, U, F))
-    return lambda u, v: tuple(O + U * u - F * v)
-
-
-def lbox(col, P, u0, u1, v0, v1, z0, z1):
-    quad_box(col, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], z0, z1)
-
-
-def gable(col, P, u0, u1, v0, v1, z, rise, o=0.35):
-    vm = (v0 + v1) / 2
-    a, b = P(u0 - o, v0 - o), P(u1 + o, v0 - o); c, d = P(u1 + o, vm), P(u0 - o, vm); e_, f_ = P(u1 + o, v1 + o), P(u0 - o, v1 + o)
-    add(col, [(*a, z), (*b, z), (*c, z + rise), (*d, z + rise), (*e_, z), (*f_, z)], [[0, 1, 2, 3], [3, 2, 4, 5], [0, 3, 5], [1, 4, 2]])
-
-
-def sphere(col, c, r, sz=0.85, n=8):
-    v, f = [], []
-    for i in range(n + 1):
-        th = math.pi * i / n
-        for j in range(n * 2):
-            ph = 2 * math.pi * j / (n * 2)
-            v.append((c[0] + r * math.sin(th) * math.cos(ph), c[1] + r * math.sin(th) * math.sin(ph), c[2] + r * sz * math.cos(th)))
-    for i in range(n):
-        for j in range(n * 2):
-            a = i * n * 2 + j; b = i * n * 2 + (j + 1) % (n * 2)
-            f.append([a, b, b + n * 2, a + n * 2])
-    add(col, v, f)
-
-
-def cyl(col, c, r, z0, z1, n=12):
-    v = [(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n), z) for z in (z0, z1) for k in range(n)]
-    add(col, v, [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)] + [list(range(n))[::-1], list(range(n, 2 * n))])
-
-
-COL = dict(pave=(204, 194, 176), pave2=(188, 178, 160), yard=(176, 152, 116), grass=(112, 142, 80), garden=(124, 150, 86),
-           path=(184, 160, 120), stone=(156, 146, 132), cap=(196, 188, 172), roof=(178, 88, 58), flat=(200, 192, 178),
-           door=(86, 56, 40), win=(52, 44, 44), wood=(132, 96, 64), water=(70, 140, 205), step=(198, 186, 166),
-           riser=(132, 120, 106), trunk=(96, 70, 52), leaf=(66, 116, 62), leaf2=(84, 130, 66), person=(236, 236, 240),
-           tank=(60, 90, 140), iron=(50, 50, 54))
-HOUSE = [(230, 214, 190), (214, 150, 120), (120, 170, 160), (226, 196, 120), (200, 120, 140), (150, 160, 200),
-         (236, 236, 228), (200, 170, 130), (170, 110, 150), (226, 170, 110)]
-LONA = [(214, 80, 70), (230, 170, 60), (70, 140, 170), (120, 170, 80), (200, 110, 160), (236, 120, 60), (90, 110, 190)]
-MARKS = {}           # name -> screen (x, y) 1x, for the labelled sheet
-
-
-def mark(name, X, Y, h):
-    MARKS[name] = scr(X, Y, h)
+S = Scene()
+add, quad_box, box, lbox, gable, sphere, cyl, mark, wall_run = (S.add, S.quad_box, S.box, S.lbox, S.gable, S.sphere, S.cyl,
+                                                                 S.mark, S.wall_run)
 
 
 # ------------------------------------------------------------------ levels (village model draft 2)
@@ -160,42 +63,9 @@ def zone_col(X, Y, h):
     return COL['grass']
 
 
-# terrain grid with per-face colours; steep faces read as stone walls
-RES = 0.2
-gx = np.arange(SX0 / 26 - 2, SX1 / 26 + 2, RES); gy = np.arange(-24, 42, RES)
-GX, GY = np.meshgrid(gx, gy); H = ground(GX, GY)
-ny, nx = H.shape
-verts = np.c_[GX.ravel(), GY.ravel(), H.ravel()]
-ii = np.arange(ny * nx).reshape(ny, nx)
-faces = np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1).reshape(-1, 4)
-cxs = (GX[:-1, :-1] + RES / 2).ravel(); cys = (GY[:-1, :-1] + RES / 2).ravel()
-hq = np.stack([H[:-1, :-1], H[:-1, 1:], H[1:, 1:], H[1:, :-1]], -1).reshape(-1, 4)
-steep = (hq.max(1) - hq.min(1)) > 0.5
-fcol = np.array([zone_col(x, y, 0) for x, y in zip(cxs, cys)], float)
-fcol[steep] = COL['stone']
-fcol *= (0.96 + 0.08 * np.random.default_rng(3).random((len(fcol), 1)))
-me = bpy.data.meshes.new('terrain')
-me.vertices.add(len(verts)); me.vertices.foreach_set('co', verts.ravel())
-me.loops.add(len(faces) * 4); me.loops.foreach_set('vertex_index', faces.ravel())
-me.polygons.add(len(faces)); me.polygons.foreach_set('loop_start', np.arange(0, len(faces) * 4, 4)); me.polygons.foreach_set('loop_total', np.full(len(faces), 4))
-me.update(); me.validate()
-ca = me.color_attributes.new('col', 'FLOAT_COLOR', 'CORNER')
-ca.data.foreach_set('color', np.repeat(np.c_[(fcol / 255) ** 2.2, np.ones(len(fcol))], 4, axis=0).ravel())
-terr = bpy.data.objects.new('terrain', me); scn.collection.objects.link(terr); terr.parent = root
-mt = bpy.data.materials.new('terrain'); mt.use_nodes = True
-bs = mt.node_tree.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = 1.0
-vc = mt.node_tree.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'col'; mt.node_tree.links.new(vc.outputs['Color'], bs.inputs['Base Color'])
-terr.data.materials.append(mt)
+S.terrain(ground, lambda X, Y, h: np.array([zone_col(x, y, 0) for x, y in zip(X, Y)]), SX0 / 26 - 2, SX1 / 26 + 2, -24, 42)
 
 # ------------------------------------------------------------------ retaining walls with caps (crisp edges over the terrain steps)
-def wall_run(X0, Y0, X1, Y1, z_top, z_bot, w=0.5, cap=True, par=0.0):
-    L = math.hypot(X1 - X0, Y1 - Y0); U = ((X1 - X0) / L, (Y1 - Y0) / L); N = (-U[1], U[0])
-    p = lambda a, b: (X0 + U[0] * a + N[0] * b, Y0 + U[1] * a + N[1] * b)  # noqa: E731
-    quad_box(COL['stone'], [p(0, -w / 2), p(L, -w / 2), p(L, w / 2), p(0, w / 2)], z_bot, z_top + par)
-    if cap:
-        quad_box(COL['cap'], [p(-0.05, -w / 2 - 0.08), p(L + 0.05, -w / 2 - 0.08), p(L + 0.05, w / 2 + 0.08), p(-0.05, w / 2 + 0.08)], z_top + par, z_top + par + 0.12)
-
-
 wall_run(T_X0, T_Y0, T_X1, T_Y0, TERR, -0.5, 0.6, par=0.75)            # front wall + parapet over the back yards
 wall_run(T_X0, T_Y0, T_X0, 9.6, TERR, -0.5, 0.6, par=0.75)             # west parapet (low end of the slope)
 wall_run(T_X0, 12.4, T_X0, HALL['Y0'], 0.197 * 16 + 1.85, TERR - 0.5, 0.6)   # west side cut into the slope
@@ -276,20 +146,7 @@ def lane_z(sv):
 
 
 def house(O, F, w, depth, base, height, col, shop=False):
-    U = np.array([-F[1], F[0]]); P = frame(O, U, F); hw = w / 2
-    lbox(col, P, -hw, hw, 0, depth, base - 6, base + height)
-    gable(COL['roof'], P, -hw, hw, 0, depth, base + height, 1.3, 0.35)
-    du = -w * 0.22
-    lbox(COL['door'], P, du - 0.5, du + 0.5, -0.06, 0.01, base, base + 2.2)
-    for fl in range(4):
-        if 1.0 + fl * 3.0 + 1.2 > height - 0.3:
-            break
-        for wu in ((w * 0.22,) if fl == 0 else (-w * 0.22, w * 0.22)):
-            z0 = base + 1.0 + fl * 3.0
-            lbox(COL['win'], P, wu - 0.45, wu + 0.45, -0.06, 0.01, z0, z0 + 1.2)
-    if shop:
-        lbox((226, 150, 70), P, du - 1.0, du + 1.9, -1.0, 0.0, base + 2.5, base + 2.7)
-    return P
+    return S.house(O, F, w, depth, base, height, col, 'gable', shop)
 
 
 MAIN = [(1.0, 4.4, 3.4, True), (5.7, 4.6, 6.2, False), (10.9, 5.4, 8.6, False), (20.0, 3.8, 3.4, False)]
@@ -383,30 +240,5 @@ for (X, Y) in [(-11.0, 10), (-11.4, 13), (-10.8, 21)]:              # huerto row
     for k in range(5):
         h = 7.5; box((90, 140, 70), X - 0.3 + k * 0.7 - 1.4, X + 0.0 + k * 0.7 - 1.4, Y - 1.2, Y + 1.2, h, h + 0.5)
 
-# ------------------------------------------------------------------ build meshes, light, camera, render
-for col, (v, f) in PARTS.items():
-    me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); me.update()
-    o = bpy.data.objects.new('m', me); scn.collection.objects.link(o); o.parent = root
-    o.data.materials.append(mat(col))
-sd = bpy.data.lights.new('sun', 'SUN'); sd.energy = 4.5; sd.angle = math.radians(2)
-sun = bpy.data.objects.new('sun', sd); scn.collection.objects.link(sun)
-sun.rotation_euler = Vector((-0.5, 0.55, 0.75)).to_track_quat('Z', 'Y').to_euler()
-w = bpy.data.worlds.new('sky'); w.use_nodes = True
-w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.55, 0.68, 0.85, 1)
-w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.7
-scn.world = w
-scn.render.engine = 'CYCLES'; scn.cycles.device = 'CPU'; scn.cycles.samples = SAMPLES; scn.cycles.use_denoising = True
-scn.view_settings.view_transform = 'Standard'
-root.scale = (1, K, K)
-cd = bpy.data.cameras.new('game_camera'); cd.type = 'ORTHO'; cd.sensor_fit = 'HORIZONTAL'; cd.clip_end = 3000
-cd.ortho_scale = (SX1 - SX0) / 26
-cam = bpy.data.objects.new('game_camera', cd); scn.collection.objects.link(cam); scn.camera = cam
-cam.rotation_euler = (math.pi / 2 - TH, 0, 0)
-up = Vector((0, math.sin(TH), math.cos(TH))); fwd = Vector((0, math.cos(TH), -math.sin(TH)))
-cam.location = Vector(((SX0 + SX1) / 2 / 26, 0, 0)) + up * (-((SY0 + SY1) / 2) / 26.0) - fwd * 900
-scn.render.resolution_x, scn.render.resolution_y = int((SX1 - SX0) * SCALE), int((SY1 - SY0) * SCALE)
-scn.render.filepath = str(OUT / 'market-model-2x.png')
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'market.blend'))
-json.dump(dict(window=[SX0, SY0, SX1, SY1], scale=SCALE, marks=MARKS), open(OUT / 'market-marks.json', 'w'), indent=1)
-bpy.ops.render.render(write_still=True)
+S.render(OUT, 'market', (SX0, SY0, SX1, SY1), SCALE, SAMPLES)
 print('done')
