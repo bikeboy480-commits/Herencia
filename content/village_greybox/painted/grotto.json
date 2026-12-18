@@ -1,0 +1,89 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.grotto_01",
+   "section": "vgb.section.grotto",
+   "origin": [0, 0],
+   "size": [160, 176],
+   "image": "assets/painted/grotto/ground.png",
+   "overhead": "assets/painted/grotto/overhead.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/grotto/gate_leaf_left_open.png",
+     "base_y": 146
+    },
+    {
+     "image": "assets/painted/grotto/gate_leaf_right_open.png",
+     "base_y": 147
+    },
+    {
+     "image": "assets/painted/grotto/front_wall.png",
+     "base_y": 149
+    },
+    {
+     "image": "assets/painted/grotto/gate_arch.png",
+     "base_y": 149
+    }
+   ],
+   "ground": [
+    [
+     [88, 100],
+     [116, 100],
+     [116, 140],
+     [88, 140]
+    ],
+    [
+     [84, 140],
+     [116, 140],
+     [116, 144],
+     [84, 144]
+    ],
+    [
+     [84, 144],
+     [120, 144],
+     [120, 152],
+     [84, 152]
+    ],
+    [
+     [4, 152],
+     [156, 152],
+     [156, 176],
+     [4, 176]
+    ]
+   ],
+   "spawns": [
+    {
+     "id": "from_terrace",
+     "at": [102, 168],
+     "facing": "up"
+    }
+   ],
+   "spots": [
+    {
+     "id": "shrine",
+     "at": [103, 104]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_terrace",
+     "rect": {
+      "x": 60,
+      "y": 172,
+      "w": 84,
+      "h": 4
+     },
+     "to": "vgb.screen.church_terrace_01",
+     "spawn": "from_grotto"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "closeup"
+   ]
+  }
+ ]
+}

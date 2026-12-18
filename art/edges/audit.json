@@ -179,6 +179,14 @@
     "speckle"
    ],
    "batch": "market chat-v2 (2026-12-18): Chat's painterly 2x render, box-halved; same as the arrival screens (B7); revisit with the B7 fix"
+  },
+  "village_greybox:assets/painted/grotto/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B10 grotto (Chat VM-03, Matt-approved art; repaint with terrace v5)"
   }
  }
 }

@@ -30,6 +30,9 @@ OUT = ROOT / "content/village_greybox/assets/painted/church_terrace"
 DATA = ROOT / "content/village_greybox/painted/church_terrace.json"
 REL = "assets/painted/church_terrace"
 W, H = 688, 736
+# Matt 2026-12-18: the bottom 32 rows (a strip of the square's rooftops, kept to line up with the square canvas) read
+# as broken art below the front wall. The screen now ends at the wall's foot; the pack keeps its 736 rows.
+VIEW_H = 704
 GRID = 4
 
 # Flattened into the ground: things beside the walk lines (side walls, stairs, far scenery) that a person
@@ -66,20 +69,29 @@ FOOT = {
 REV1_FILL = {"atrial-cross-votive-shrine": (185, 520)}
 # Stair flights (docs/painted/stairs.md): each stair layer's box becomes a flight area, so the player
 # slows, bobs and is heard on exactly the painted steps.
-STAIR_LAYERS = {"west-side-stairs": "west_stairs", "east-side-stairs": "east_stairs"}
+STAIR_LAYERS = {"east-side-stairs": "east_stairs"}
+# Matt 2026-12-18 (village map review): the west stepped walk and the climbing lane are the same path, so the
+# west walk is closed (still painted until the v5 west side lands) and the lane is reached straight off the
+# atrio's west end, at atrio level. The step stubs at both atrio corners are gone.
+WEST_WALK_CLOSED = (0, 0, 104, 520)   # x0, y0, x1, y1: no feet here
+WEST_MOUTH = (0, 592, 24, 636)        # open gap between the hedge and the flower stall
 
 SCREEN = "vgb.screen.church_terrace_01"
 SPAWNS = [
-    {"id": "from_square", "at": [324, 712], "facing": "up"},
+    {"id": "from_square", "at": [324, 694], "facing": "up"},
     {"id": "from_church", "at": [327, 532], "facing": "down"},
-    {"id": "from_lane", "at": [60, 176], "facing": "down"},
+    {"id": "from_lane", "at": [18, 614], "facing": "right"},
+    {"id": "from_grotto", "at": [60, 532], "facing": "down"},
 ]
 EXITS = [
-    {"id": "to_square", "rect": {"x": 236, "y": 728, "w": 178, "h": 8}, "to": "vgb.screen.square_02", "spawn": "from_church"},
+    {"id": "to_square", "rect": {"x": 236, "y": 698, "w": 178, "h": 6}, "to": "vgb.screen.square_02", "spawn": "from_church"},
     {"id": "to_church", "rect": {"x": 300, "y": 520, "w": 54, "h": 6}, "to": "vgb.screen.church_01", "spawn": "from_square"},
-    # Provisional (2026-12-18): the top of the west walk leads to the climbing lane's foot until terrace v5 moves
-    # the lane mouth beside the grotto.
-    {"id": "to_lane", "rect": {"x": 20, "y": 160, "w": 80, "h": 6}, "to": "vgb.screen.climbing_lane_01",
+    # The atrio's west end leads to the climbing lane's foot (Matt 2026-12-18).
+    {"id": "to_lane", "rect": {"x": 0, "y": 594, "w": 5, "h": 40}, "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"},
+    # The old west stair at the atrio's top-left corner leads up to the grotto garden (Matt 2026-12-18), its own
+    # small place until terrace v5 paints the grotto in behind the tower.
+    {"id": "to_grotto", "rect": {"x": 24, "y": 520, "w": 72, "h": 4}, "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"},
 ]
 
@@ -149,7 +161,7 @@ def main() -> None:
         assert im.size == (layer["width"] // 2, layer["height"] // 2), lid
         if lid in STAIR_LAYERS:
             bx0, by0, bx1, by1 = im.getchannel("A").getbbox()
-            x0, y0, x1, y1 = x + bx0, y + by0, min(W, x + bx1) - 1, min(H, y + by1) - 1
+            x0, y0, x1, y1 = x + bx0, y + by0, min(W, x + bx1) - 1, min(VIEW_H, y + by1) - 1
             stairs.append({"id": STAIR_LAYERS[lid], "area": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]})
         if lid == "parish-church-locked":
             im = snap(im, pal)
@@ -160,7 +172,7 @@ def main() -> None:
         full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         full.alpha_composite(im, (x, y))
         name = lid.replace("-", "_")
-        full.save(OUT / f"{name}.png")
+        full.crop((0, 0, W, VIEW_H)).save(OUT / f"{name}.png")
         cutouts.append({"image": f"{REL}/{name}.png", "base_y": layer["base_y"] // 2})
     filled = whole.copy()
     filled.alpha_composite(ground)
@@ -170,14 +182,14 @@ def main() -> None:
     paving = snap(paving.resize((paving.width // 2, paving.height // 2), Image.NEAREST), pal)
     ground.alpha_composite(paving)
     props = json.loads(PROPS.read_text(encoding="utf-8"))
-    ground.save(ROOT / "art/painted/church_terrace/placer_canvas.png")  # the Placer's canvas: no props at all
+    ground.crop((0, 0, W, VIEW_H)).save(ROOT / "art/painted/church_terrace/placer_canvas.png")  # the Placer's canvas: no props at all
     for pr in props:
         if pr.get("flat"):
             im = Image.open(PACK / pr["image"]).convert("RGBA")
             box = im.getbbox()
             x, y = pr["at"]
             ground.alpha_composite(im, (x - (box[0] + box[2]) // 2, y - box[3]))
-    ground.save(OUT / "ground.png")
+    ground.crop((0, 0, W, VIEW_H)).save(OUT / "ground.png")
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
 
     walk = np.asarray(Image.open(SRC / "walk.png").convert("L")) > 127
@@ -185,7 +197,11 @@ def main() -> None:
     walk[ATRIO[0]:ATRIO[1]] = False
     walk[ATRIO[0]:ATRIO[1] - 4, 4:W - 4] = True
     walk[ATRIO[1] - 4:, ENTRANCE[0]:ENTRANCE[1]] = True
-    walk_rects = rects(walk)
+    x0, y0, x1, y1 = WEST_WALK_CLOSED
+    walk[y0:y1, x0:x1] = False
+    x0, y0, x1, y1 = WEST_MOUTH
+    walk[y0:y1, x0:x1] = True
+    walk_rects = rects(walk[:VIEW_H])
     solids = []
     for pr in props:
         stem = Path(pr["image"]).stem.removeprefix("atrio_")
@@ -198,7 +214,7 @@ def main() -> None:
         "id": SCREEN,
         "section": "vgb.section.church_terrace",
         "origin": [0, 0],
-        "size": [W, H],
+        "size": [W, VIEW_H],
         "image": f"{REL}/ground.png",
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
@@ -218,9 +234,10 @@ def main() -> None:
     plan_path = ROOT / "content/village_greybox/world_plan/main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": "vgb.section.church_terrace", "area": "vgb.area.main_village", "status": "painted",
-             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane"],
+             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane",
+                       "vgb.section.grotto"],
              "palette": "vgb.palette.arrival", "tags": ["sandbox"],
-             "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
+             "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, VIEW_H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if entry["id"] in ids:  # replaced where it stands, so rebuilding never reorders the plan
         plan["sections"][ids.index(entry["id"])] = entry
