@@ -33,7 +33,8 @@ set "KEY="
 "%ADB%" push "%CFG%" /data/local/tmp/herencia-voice.cfg >nul
 del "%CFG%"
 "%ADB%" shell chmod 644 /data/local/tmp/herencia-voice.cfg
-"%ADB%" shell run-as %PKG% sh -c "mkdir -p files; cp /data/local/tmp/herencia-voice.cfg files/voice.cfg"
+"%ADB%" shell run-as %PKG% mkdir -p files
+"%ADB%" shell run-as %PKG% cp /data/local/tmp/herencia-voice.cfg files/voice.cfg
 "%ADB%" shell rm /data/local/tmp/herencia-voice.cfg
 "%ADB%" shell run-as %PKG% ls files/voice.cfg >nul 2>&1 && (
   echo Done. The key is on the phone. Restarting the game...
