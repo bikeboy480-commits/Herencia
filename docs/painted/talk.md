@@ -88,6 +88,9 @@ Tests: `game/tests/test_painted_talk.gd`. Screenshots: `tools/godot/capture_talk
   Godot's mic stream could pull Bluetooth earbuds into call mode (phone-quality game audio, and
   a "play" that started Spotify when the mic closed; Matt plays with earbuds). Falls back to the
   Godot mic stream if the Android recorder fails.
+- **Audio claim (Android).** Autoload AndroidAudioClaim takes audio focus (other music pauses)
+  and holds an active "playing" MediaSession so earbud play/pause buttons reach the game and are
+  ignored instead of starting Spotify. Released in the background, claimed again on resume.
 - **Key.** The first mic hold without a key turns the field into a key prompt; the pasted key is
   kept in `user://voice.cfg` on that device only. Android needs the RECORD_AUDIO and INTERNET
   permissions (export presets) and `audio/driver/enable_input`.
