@@ -10,6 +10,69 @@
    "size": [880, 544],
    "image": "assets/painted/market/ground.png",
    "overhead": "assets/painted/market/overhead.png",
+   "night_glow": "assets/painted/market/night_glow.png",
+   "lights": [
+    {
+     "at": [543, 212],
+     "radius": 120,
+     "strength": 1.2,
+     "height": 70
+    },
+    {
+     "at": [765, 216],
+     "radius": 120,
+     "strength": 1.2,
+     "height": 70
+    },
+    {
+     "at": [659, 163],
+     "radius": 80,
+     "strength": 1.0,
+     "height": 50
+    },
+    {
+     "at": [450, 205],
+     "radius": 130,
+     "strength": 0.8,
+     "height": 30
+    },
+    {
+     "at": [600, 228],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 30
+    },
+    {
+     "at": [380, 340],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 40
+    },
+    {
+     "at": [560, 340],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 40
+    },
+    {
+     "at": [700, 340],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 40
+    },
+    {
+     "at": [130, 330],
+     "radius": 80,
+     "strength": 0.5,
+     "height": 50
+    },
+    {
+     "at": [440, 505],
+     "radius": 80,
+     "strength": 0.6,
+     "height": 40
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/market/rear_house.png",

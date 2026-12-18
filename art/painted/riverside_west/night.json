@@ -1,0 +1,189 @@
+{
+ "about": "Night lighting, section pixels (tools/art/night_kit.py). windows: rects whose dark pixels (glass, open doorways, shop fronts) glow warm at night (strength 0-1, default 1). lights: warm pools (PointLight2D): at = where the light hangs, radius px, strength 0-2, height px above the ground. Hand placed on painted lanterns, lit windows and doorways.",
+ "windows": [
+  {
+   "id": "pink_upper",
+   "rect": [
+    173,
+    78,
+    202,
+    120
+   ]
+  },
+  {
+   "id": "green_house",
+   "rect": [
+    98,
+    223,
+    142,
+    262
+   ]
+  },
+  {
+   "id": "grey_house",
+   "rect": [
+    296,
+    223,
+    332,
+    257
+   ]
+  },
+  {
+   "id": "grey_upper",
+   "rect": [
+    303,
+    103,
+    330,
+    127
+   ],
+   "strength": 0.8
+  },
+  {
+   "id": "white_house",
+   "rect": [
+    308,
+    343,
+    352,
+    377
+   ]
+  },
+  {
+   "id": "peach_house",
+   "rect": [
+    783,
+    363,
+    817,
+    397
+   ]
+  },
+  {
+   "id": "yellow_upper",
+   "rect": [
+    873,
+    58,
+    907,
+    97
+   ]
+  },
+  {
+   "id": "peach_upper",
+   "rect": [
+    926,
+    218,
+    962,
+    252
+   ]
+  },
+  {
+   "id": "east_house",
+   "rect": [
+    1036,
+    223,
+    1070,
+    257
+   ]
+  },
+  {
+   "id": "juice_stand",
+   "rect": [
+    428,
+    323,
+    502,
+    352
+   ],
+   "strength": 0.6
+  }
+ ],
+ "lights": [
+  {
+   "id": "juice_stand",
+   "at": [
+    462,
+    352
+   ],
+   "radius": 90,
+   "strength": 1.0,
+   "height": 40
+  },
+  {
+   "id": "hangout",
+   "at": [
+    565,
+    345
+   ],
+   "radius": 110,
+   "strength": 0.6,
+   "height": 70
+  },
+  {
+   "id": "white_door",
+   "at": [
+    385,
+    362
+   ],
+   "radius": 60,
+   "strength": 0.8,
+   "height": 45
+  },
+  {
+   "id": "peach_door",
+   "at": [
+    850,
+    388
+   ],
+   "radius": 60,
+   "strength": 0.8,
+   "height": 45
+  },
+  {
+   "id": "porch_east",
+   "at": [
+    920,
+    285
+   ],
+   "radius": 70,
+   "strength": 0.8,
+   "height": 45
+  },
+  {
+   "id": "west_yard",
+   "at": [
+    115,
+    292
+   ],
+   "radius": 70,
+   "strength": 0.7,
+   "height": 45
+  },
+  {
+   "id": "river_steps",
+   "at": [
+    650,
+    405
+   ],
+   "radius": 70,
+   "strength": 0.6,
+   "height": 50
+  },
+  {
+   "id": "lane_foot",
+   "at": [
+    820,
+    300
+   ],
+   "radius": 80,
+   "strength": 0.7,
+   "height": 60
+  },
+  {
+   "id": "top_lane",
+   "at": [
+    300,
+    160
+   ],
+   "radius": 70,
+   "strength": 0.5,
+   "height": 45
+  }
+ ]
+}

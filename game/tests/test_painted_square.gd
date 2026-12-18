@@ -135,8 +135,9 @@ func test_rooms_skip_the_night_grade() -> String:
 	var reg := ContentRegistry.new()
 	reg.load_roots(ContentRegistry.default_roots())
 	var script = load("res://scenes/painted_square/square_screen.gd")
-	if not script.is_interior(reg, "vgb.section.cafe"):
-		return "the cafe is not seen as a room"
+	for room in ["vgb.section.cafe", "vgb.section.church"]:
+		if not script.is_interior(reg, room):
+			return "%s is not seen as a room" % room
 	if script.is_interior(reg, "vgb.section.square") or script.is_interior(reg, "vgb.section.arrival"):
 		return "a street is seen as a room"
 	return ""
