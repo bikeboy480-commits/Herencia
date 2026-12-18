@@ -427,6 +427,8 @@ def main() -> None:
 
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": screens}
+    import night_kit  # extra lit windows and lamps (art/painted/main_street/night_extra.json)
+    night_kit.light_sections(doc, "main_street")
     (PACK / "painted" / "main_street.json").write_text(_dump(doc), encoding="utf-8")
 
     plan_path = PACK / "world_plan" / "main_village.json"

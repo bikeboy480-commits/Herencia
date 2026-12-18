@@ -1,0 +1,117 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.church",
+   "section": "vgb.section.church",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "vela_rezo",
+     "sprite": "vgb.spr.abuela_3",
+     "speed": 0,
+     "start": [
+      115,
+      266
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rezo_pasillo",
+     "sprite": "vgb.spr.hombre_2",
+     "speed": 0,
+     "start": [
+      338,
+      470
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sacristana",
+     "sprite": "vgb.spr.mujer_1",
+     "speed": 20,
+     "start": [
+      260,
+      320
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         560,
+         320
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        8
+       ],
+       [
+        "go",
+        [
+         560,
+         300
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        [
+         378,
+         314
+        ]
+       ],
+       [
+        "go",
+        [
+         260,
+         320
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

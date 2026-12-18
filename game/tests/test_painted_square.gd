@@ -42,7 +42,7 @@ func test_screens_load_from_data_and_layers_share_one_size() -> String:
 		return msg
 	if size != Vector2i(2000, 1088):
 		return "section is %s, expected 2000x1088" % size
-	return "" if lights == 18 else "expected 18 lights, got %d" % lights
+	return "" if lights == 48 else "expected 48 lights (18 lamps + 30 windows and doors), got %d" % lights
 
 
 func test_props_stand_at_their_base_among_the_people() -> String:
@@ -135,8 +135,9 @@ func test_rooms_skip_the_night_grade() -> String:
 	var reg := ContentRegistry.new()
 	reg.load_roots(ContentRegistry.default_roots())
 	var script = load("res://scenes/painted_square/square_screen.gd")
-	if not script.is_interior(reg, "vgb.section.cafe"):
-		return "the cafe is not seen as a room"
+	for room in ["vgb.section.cafe", "vgb.section.church"]:
+		if not script.is_interior(reg, room):
+			return "%s is not seen as a room" % room
 	if script.is_interior(reg, "vgb.section.square") or script.is_interior(reg, "vgb.section.arrival"):
 		return "a street is seen as a room"
 	return ""
@@ -361,5 +362,30 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 				s._fade_behind(STEP)
 			if msg == "" and (coral[0] as Sprite2D).modulate.a < 0.99:
 				msg = "coral house did not come back solid"
+	s.queue_free()
+	return msg
+
+
+## The menu button opens a settings menu in the painted village (it used to drop the player into the
+## old test village); the player stands still while it is open, and Escape closes it.
+func test_menu_opens_settings_and_stays_in_the_village() -> String:
+	var s := _spawn()
+	s.touch.menu_pressed.emit()
+	var msg := ""
+	if not s.menu.visible:
+		msg = "menu button did not open the menu; "
+	elif s.menu.items.has("load") or s.menu.items.has("reset"):
+		msg = "painted menu offers old test village rows %s; " % [s.menu.items]
+	if s.is_queued_for_deletion() or not s.is_inside_tree():
+		msg += "menu left the painted village; "
+	var esc := InputEventKey.new()
+	esc.physical_keycode = KEY_ESCAPE
+	esc.pressed = true
+	s._input(esc)
+	if s.menu.visible:
+		msg += "Escape did not close the menu; "
+	s._unhandled_input(esc)
+	if not s.menu.visible:
+		msg += "Escape did not open the menu; "
 	s.queue_free()
 	return msg

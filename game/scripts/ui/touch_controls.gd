@@ -14,6 +14,9 @@ signal interact_pressed
 ## The "Escribir" button: talk to the person in range by typing.
 signal type_pressed
 signal menu_pressed
+
+const MENU_SIZE := Vector2(52, 24)
+const MENU_INSET := Vector2(16, 10)
 signal world_tapped(pos: Vector2)
 
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
@@ -74,8 +77,9 @@ func type_center() -> Vector2:
 	return talk_center() - Vector2(2 * TALK_RADIUS + TALK_GAP, 0)
 
 
+## Menu button: kept well inside the safe area so rounded phone corners never clip it.
 func menu_rect() -> Rect2:
-	return Rect2(safe.end.x - 6 - 30, safe.position.y + 6, 30, 22)
+	return Rect2(safe.end.x - MENU_INSET.x - MENU_SIZE.x, safe.position.y + MENU_INSET.y, MENU_SIZE.x, MENU_SIZE.y)
 
 
 ## Where the stick rests when idle (drawn faintly as a hint).
@@ -188,10 +192,12 @@ func _set_stick(v: Vector2) -> void:
 
 func _draw() -> void:
 	var m := menu_rect()
-	draw_rect(m, Color(C_FILL, 0.7))
-	draw_rect(m, C_INK, false, 1.0)
+	draw_rect(m, Color(C_FILL, 0.95 if _menu_index >= 0 else 0.85))
+	draw_rect(m, C_INK, false, 2.0)
 	for i in 3:
-		draw_rect(Rect2(m.position.x + 8, m.position.y + 6 + i * 4, 14, 2), C_INK)
+		draw_rect(Rect2(m.position.x + 6, m.position.y + 7 + i * 4, 10, 2), C_INK)
+	draw_string(font, Vector2(m.position.x + 19, m.position.y + 16), TesterLanguage.ui("Menú"),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_INK)
 	if not (show_controls and active):
 		return
 	# Stick

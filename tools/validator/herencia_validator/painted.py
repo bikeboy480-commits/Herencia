@@ -533,9 +533,11 @@ class PaintedChecker:
         for j, c in enumerate(s.get("cutouts", [])):
             if c["base_y"] > h:
                 v.err("E_PAINTED_BOUNDS", ctx, f"{p}/cutouts/{j}/base_y", "base line is below the screen")
-        if len(s.get("lights", [])) > MAX_LIGHTS:
-            v.warn("W_PAINTED_LIGHTS", ctx, p + "/lights", "{n} lights, the phone budget is {m} per screen",
-                   n=len(s["lights"]), m=MAX_LIGHTS)
+        # the budget is per 688x384 screen; a one-screen section bigger than that (lane, market) gets more
+        budget = max(MAX_LIGHTS, round(MAX_LIGHTS * s["size"][0] * s["size"][1] / (688 * 384)))
+        if len(s.get("lights", [])) > budget:
+            v.warn("W_PAINTED_LIGHTS", ctx, p + "/lights", "{n} lights, the phone budget is {m} for this screen",
+                   n=len(s["lights"]), m=budget)
         walk = self.walk_mask(s)
         for j, sp in enumerate(s.get("spawns", [])):
             if not self._open(walk, sp["at"]):

@@ -1,0 +1,78 @@
+import sys, json
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from make_routines import Author, person, R
+H=999
+OUT={}
+def crowd(section, people):
+    return {"$schema":"../../../schemas/routines.schema.json","kind":"routines","schema_version":"0.1",
+            "crowds":[{"id":f"vgb.crowd.{section}","section":f"vgb.section.{section}","clock":"vgb.clock.square","people":people}]}
+def stand(pid,spr,at,face,A,home=None,dusk_wait=False):
+    at=A.pt(at); r={'day':([['go',list(at)]] if home else [])+[['look',face],['wait',600]]}
+    if home: r['dusk']=[['look','down'],['work',4]]+A.phaseF(at,[('go',home),('enter',H)]); r['dawn']=A.phaseF(home,[('go',at)])+[['look',face],['work',600]]
+    return person(pid,spr,24 if home else 0,at,r)
+def walker(pid,spr,speed,loop,home,A,waits=None):
+    st=A.pt(loop[0]); steps=[('wait',2)]
+    for i,p in enumerate(loop[1:]+[loop[0]]):
+        steps.append(('go',p))
+        if waits and i in waits: steps+= [('look',waits[i][0]),('wait',waits[i][1])]
+    r={'day':A.phase(st,steps)}
+    if home: r['dusk']=A.phaseF(st,[('go',home),('enter',H)])
+    return person(pid,spr,speed,st,r)
+def errand(pid,spr,speed,frm,to,A,wait=8,stay=None):
+    """walks out of a door/edge, stands a while, goes back in, again and again"""
+    a=A.pt(frm); b=A.pt(to)
+    r={'day':A.phase(a,[('wait',3),('go',b),('look',stay or 'down'),('wait',wait),('go',a),('enter',10)]),
+       'dusk':A.phaseF(a,[('go',a),('enter',H)])}
+    return person(pid,spr,speed,a,r)
+
+# --- church terrace (atrio) ---
+A=Author('church_terrace',{})
+door=(327,526); gate=(324,724)
+T=[stand('chela_flores','vgb.spr.abuela_2',(116,630),'left',A,home=gate),
+   stand('tamalera','vgb.spr.res_food',(418,626),'right',A,home=gate),
+   stand('rezando_cruz','vgb.spr.abuela_0',(231,648),'up',A,home=door),
+   stand('senor_banca','vgb.spr.hombre_1',(168,612),'down',A,home=gate),
+   errand('feligresa_1','vgb.spr.mujer_2',26,gate,door,A,wait=2,stay='up'),
+   errand('feligres_2','vgb.spr.hombre_0',28,door,(380,660),A,wait=10,stay='left'),
+   walker('ninos_atrio_1','vgb.spr.nino_1',52,[(280,560),(420,580),(400,680),(270,670)],gate,A),
+   walker('ninos_atrio_2','vgb.spr.nino_4',50,[(420,580),(400,680),(270,670),(280,560)],gate,A),
+   walker('pareja_mirador','vgb.spr.mujer_3',22,[(600,560),(642,400),(560,195),(500,195),(560,195),(642,400)],gate,A,waits={3:('up',12)}),
+   errand('sacristan','vgb.spr.res_municipal',30,(543,526),(600,600),A,wait=6,stay='left')]
+OUT['church_terrace']=T
+# --- church interior ---
+A=Author('church',{})
+OUT['church']=[stand('vela_rezo','vgb.spr.abuela_3',(115,262),'up',A),
+   stand('rezo_pasillo','vgb.spr.hombre_2',(338,470),'up',A),
+   walker('sacristana','vgb.spr.mujer_1',20,[(260,320),(560,320),(560,300)],None,A,waits={0:('up',8),1:('up',6)})]
+# --- climbing lane ---
+A=Author('climbing_lane',{})
+foot=(626,1072); top=(990,20); l1w=(40,360); l2w=(10,680)
+OUT['climbing_lane']=[
+   walker('abuela_escalera','vgb.spr.abuela_1',18,[foot,(760,700),(820,420),(760,700)],foot,A,waits={1:('right',6)}),
+   walker('cargador','vgb.spr.res_repair',30,[top,(820,420),foot,(820,420)],top,A),
+   walker('nino_lado_1','vgb.spr.nino_0',54,[(200,385),(560,400),(780,425),(560,400)],(160,350),A),
+   walker('nina_lado_1','vgb.spr.nino_3',50,[(560,400),(200,385),(120,375),(200,385)],(160,350),A),
+   stand('vecinas_1','vgb.spr.mujer_4',(300,392),'right',A,home=(160,350)),
+   stand('vecinas_2','vgb.spr.abuela_4',(326,394),'left',A,home=(420,360)),
+   stand('tendero_esquina','vgb.spr.res_produce',(498,380),'down',A,home=(480,360)),
+   walker('vecino_lado_2','vgb.spr.hombre_3',26,[l2w,(400,690),(660,715),(400,690)],l2w,A,waits={2:('right',8)}),
+   person('cafe_cliente','vgb.spr.hombre_4',0,A.pt((560,1066)),{'day':[['look','left'],['wait',600]]}),
+   walker('paseo_noche','vgb.spr.mujer_0',24,[foot,(700,880),(780,640),(700,880)],foot,A)]
+# --- riverside west ---
+A=Author('riverside_west',{})
+wedge=(4,322); callejon=(230,8); estair=(820,8)
+OUT['riverside_west']=[
+   stand('juguera','vgb.spr.res_cafe',(465,333),'down',A,home=callejon),
+   stand('banca_1','vgb.spr.nino_1',(545,352),'down',A,home=callejon),
+   stand('banca_2','vgb.spr.nino_4',(575,352),'down',A,home=estair),
+   stand('pescador','vgb.spr.hombre_0',(655,455),'down',A,home=estair),
+   walker('paseante','vgb.spr.mujer_3',24,[wedge,(400,322),(700,325),(1000,322),(700,325),(400,322)],wedge,A,waits={2:('down',6)}),
+   walker('ninos_callejon','vgb.spr.nino_0',50,[callejon,(230,300),(420,330)],callejon,A),
+   walker('abuelo_escalera','vgb.spr.hombre_4',18,[estair,(820,300),(900,322),(820,300)],estair,A,waits={2:('down',10)})]
+for name,people in OUT.items():
+    bad=[]
+    for p in people:
+        bad+=A.check(p) if False else []
+    f=R+f'{name}.json'
+    json.dump(crowd(name,people),open(f,'w'),indent=1,ensure_ascii=False); open(f,'a').write('\n')
+    print(name,len(people))

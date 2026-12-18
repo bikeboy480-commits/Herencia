@@ -208,6 +208,8 @@ def main() -> None:
         "exits": EXITS,
         "tags": ["sandbox"],
     }
+    import night_kit  # windows and lamps that light up at night (art/painted/church_terrace/night.json)
+    screen = night_kit._order(night_kit.light(screen, "church_terrace"))
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen], "props": [{k: v for k, v in pr.items() if k != "flat"} for pr in props
                                            if not pr.get("flat")]}

@@ -10,6 +10,81 @@
    "size": [1056, 1088],
    "image": "assets/painted/climbing_lane/ground.png",
    "overhead": "assets/painted/climbing_lane/overhead.png",
+   "night_glow": "assets/painted/climbing_lane/night_glow.png",
+   "lights": [
+    {
+     "at": [437, 305],
+     "radius": 90,
+     "strength": 1.1,
+     "height": 60
+    },
+    {
+     "at": [820, 238],
+     "radius": 100,
+     "strength": 1.1,
+     "height": 70
+    },
+    {
+     "at": [757, 398],
+     "radius": 80,
+     "strength": 0.9,
+     "height": 60
+    },
+    {
+     "at": [395, 578],
+     "radius": 100,
+     "strength": 1.1,
+     "height": 60
+    },
+    {
+     "at": [695, 562],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 60
+    },
+    {
+     "at": [632, 672],
+     "radius": 100,
+     "strength": 1.1,
+     "height": 60
+    },
+    {
+     "at": [567, 797],
+     "radius": 100,
+     "strength": 1.1,
+     "height": 60
+    },
+    {
+     "at": [525, 942],
+     "radius": 110,
+     "strength": 1.2,
+     "height": 60
+    },
+    {
+     "at": [430, 1010],
+     "radius": 90,
+     "strength": 0.7,
+     "height": 30
+    },
+    {
+     "at": [250, 340],
+     "radius": 90,
+     "strength": 0.6,
+     "height": 50
+    },
+    {
+     "at": [150, 640],
+     "radius": 90,
+     "strength": 0.6,
+     "height": 50
+    },
+    {
+     "at": [790, 860],
+     "radius": 80,
+     "strength": 0.5,
+     "height": 60
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/climbing_lane/house_01_upper_indigo.png",
