@@ -16,7 +16,7 @@ import numpy as np
 from mathutils import Vector
 
 OUT = Path(sys.argv[-1]); OUT.mkdir(parents=True, exist_ok=True)
-W_PX, H_PX, PPM = 2048, 2176, 52
+W_PX, H_PX, PPM = int(next((x.split("=")[1] for x in sys.argv if x.startswith("--wpx=")), 2048)), 2176, 52
 W_M, H_M = W_PX / PPM, H_PX / PPM
 TH = math.atan(0.5); K = 1 / math.cos(TH)
 
@@ -71,7 +71,8 @@ CH_W, WALL_W, PAR_H, DROP = 0.0, 1.1, 0.45, 3.5   # parapet above the lane, wall
 a = math.radians(HEAD)
 D = np.array([math.sin(a), math.cos(a)])         # up the lane
 RT = np.array([math.cos(a), -math.sin(a)])       # to the right
-START = np.array([float(next((x.split("=")[1] for x in sys.argv if x.startswith("--startx=")), 8)), 4.0])
+START = np.array([float(next((x.split("=")[1] for x in sys.argv if x.startswith("--startx=")), 8)),
+                  float(next((x.split("=")[1] for x in sys.argv if x.startswith("--starty=")), 4.0))])
 
 off_ch = LANE_W / 2 + CH_W / 2
 off_wall = LANE_W / 2 + CH_W + WALL_W / 2

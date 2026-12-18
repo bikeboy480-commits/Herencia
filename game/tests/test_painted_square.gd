@@ -328,3 +328,38 @@ func test_people_find_a_way_round_buildings() -> String:
 			msg = "route does not end at the goal"
 	s.queue_free()
 	return msg
+
+
+func test_a_house_fades_while_the_player_is_behind_it() -> String:
+	PaintedTravel.go("vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", 0.0)
+	var s := _spawn()
+	var msg := ""
+	if s._fade_cutouts.size() != 14:
+		msg = "expected 14 houses that fade, got %d" % s._fade_cutouts.size()
+	# The lower side lane leaves the stair behind the coral corner house (base 976).
+	var coral: Array = []
+	for fc in s._fade_cutouts:
+		if is_equal_approx(float(fc[3]), 976.0):
+			coral = fc
+	if msg == "" and coral.is_empty():
+		msg = "coral corner house is not a fading cutout"
+	if msg == "":
+		var behind := Vector2(500, 712)
+		var front := Vector2(626, 1072)
+		if not s.hides(coral[1], behind, coral[3]):
+			msg = "player on the side lane at %s is not hidden by the coral house" % behind
+		elif s.hides(coral[1], front, coral[3]):
+			msg = "player at the lane foot counts as behind the coral house"
+		else:
+			s.player.position = behind
+			for i in 20:
+				s._fade_behind(STEP)
+			if (coral[0] as Sprite2D).modulate.a > s.BEHIND_ALPHA + 0.01:
+				msg = "coral house did not fade (alpha %.2f)" % (coral[0] as Sprite2D).modulate.a
+			s.player.position = front
+			for i in 20:
+				s._fade_behind(STEP)
+			if msg == "" and (coral[0] as Sprite2D).modulate.a < 0.99:
+				msg = "coral house did not come back solid"
+	s.queue_free()
+	return msg

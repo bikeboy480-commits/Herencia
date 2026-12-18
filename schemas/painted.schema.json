@@ -110,6 +110,11 @@
                   "type": "boolean",
                   "default": false,
                   "description": "A lit sign: drawn as light (added, unshaded) and faded in with the night like the window glow."
+                },
+                "fade_behind": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Turns see-through while the player stands behind the piece and it covers them (a lane passing behind a corner house)."
                 }
               }
             }

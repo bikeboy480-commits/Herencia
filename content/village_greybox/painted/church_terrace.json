@@ -249,6 +249,11 @@
      "id": "from_church",
      "at": [327, 532],
      "facing": "down"
+    },
+    {
+     "id": "from_lane",
+     "at": [60, 176],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -273,6 +278,17 @@
      },
      "to": "vgb.screen.church_01",
      "spawn": "from_square"
+    },
+    {
+     "id": "to_lane",
+     "rect": {
+      "x": 20,
+      "y": 160,
+      "w": 80,
+      "h": 6
+     },
+     "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"
     }
    ],
    "tags": [
