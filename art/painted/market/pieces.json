@@ -31,7 +31,7 @@
    "kind": "building",
    "image": "art/painted/market/pieces/lane_shop.png",
    "source": "lane-shop.png",
-   "at": [623, 229],
+   "at": [616, 237],
    "footprint": [
     -74,
     -17,
@@ -44,7 +44,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_blue_vegetables.png",
    "source": "stall-blue-vegetables.png",
-   "at": [387, 395],
+   "at": [388, 368],
    "footprint": [
     -43,
     -21,
@@ -57,7 +57,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_green_fruit.png",
    "source": "stall-green-fruit.png",
-   "at": [482, 395],
+   "at": [481, 371],
    "footprint": [
     -43,
     -21,
@@ -70,7 +70,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_rose_flowers.png",
    "source": "stall-rose-flowers.png",
-   "at": [577, 395],
+   "at": [569, 369],
    "footprint": [
     -43,
     -21,
@@ -83,7 +83,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_orange_produce.png",
    "source": "stall-orange-produce.png",
-   "at": [672, 395],
+   "at": [661, 369],
    "footprint": [
     -43,
     -21,
@@ -96,7 +96,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_ochre_chiles.png",
    "source": "stall-ochre-chiles.png",
-   "at": [226, 295],
+   "at": [748, 364],
    "footprint": [
     -40,
     -21,
@@ -109,7 +109,7 @@
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_burgundy_dry_goods.png",
    "source": "stall-burgundy-dry-goods.png",
-   "at": [303, 367],
+   "at": [299, 361],
    "footprint": [
     -39,
     -21,
@@ -118,24 +118,11 @@
    ]
   },
   {
-   "id": "stall_turquoise_fruit",
-   "kind": "stall",
-   "image": "art/painted/market/pieces/stall_turquoise_fruit.png",
-   "source": "stall-turquoise-fruit.png",
-   "at": [796, 360],
-   "footprint": [
-    -37,
-    -21,
-    74,
-    23
-   ]
-  },
-  {
    "id": "stall_fonda",
    "kind": "stall",
    "image": "art/painted/market/pieces/stall_fonda.png",
    "source": "stall-fonda.png",
-   "at": [588, 270],
+   "at": [599, 240],
    "footprint": [
     -39,
     -21,
@@ -157,24 +144,63 @@
    ]
   },
   {
-   "id": "lamp_west",
-   "kind": "prop",
-   "image": "art/painted/market/pieces/lamp_west.png",
-   "source": "lamp-west.png",
-   "at": [543, 278],
-   "footprint": [
-    -9,
-    -11,
-    20,
-    13
-   ]
-  },
-  {
    "id": "lamp_east",
    "kind": "prop",
    "image": "art/painted/market/pieces/lamp_east.png",
    "source": "lamp-east.png",
-   "at": [765, 280],
+   "at": [709, 269],
+   "footprint": [
+    -9,
+    -10,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "lamp_east_3",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_east.png",
+   "source": "lamp-east.png",
+   "at": [428, 265],
+   "footprint": [
+    -9,
+    -10,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "lamp_east_4",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_east.png",
+   "source": "lamp-east.png",
+   "at": [66, 141],
+   "footprint": [
+    -9,
+    -10,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "lamp_east3",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_east.png",
+   "source": "lamp-east.png",
+   "at": [59, 263],
+   "footprint": [
+    -9,
+    -10,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "lamp_east4",
+   "kind": "prop",
+   "image": "art/painted/market/pieces/lamp_east.png",
+   "source": "lamp-east.png",
+   "at": [49, 386],
    "footprint": [
     -9,
     -10,
@@ -187,7 +213,7 @@
    "kind": "prop",
    "image": "art/painted/market/pieces/produce_crates.png",
    "source": "produce-crates.png",
-   "at": [761, 395],
+   "at": [785, 377],
    "footprint": [
     -14,
     -14,
@@ -200,7 +226,7 @@
    "kind": "prop",
    "image": "art/painted/market/pieces/motorcycle.png",
    "source": "motorcycle.png",
-   "at": [264, 328],
+   "at": [536, 251],
    "footprint": [
     -17,
     -19,
@@ -226,7 +252,7 @@
    "kind": "prop",
    "image": "art/painted/market/pieces/chile_baskets.png",
    "source": "chile-baskets.png",
-   "at": [313, 395],
+   "at": [288, 378],
    "footprint": [
     -12,
     -13,
