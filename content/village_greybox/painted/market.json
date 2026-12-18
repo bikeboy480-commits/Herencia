@@ -12,20 +12,40 @@
    "overhead": "assets/painted/market/overhead.png",
    "cutouts": [
     {
-     "image": "assets/painted/market/rear_house.png",
-     "base_y": 195
+     "image": "assets/painted/market/lamp_east_4.png",
+     "base_y": 141
     },
     {
-     "image": "assets/painted/market/lane_shop.png",
-     "base_y": 229
+     "image": "assets/painted/market/rear_house.png",
+     "base_y": 195
     },
     {
      "image": "assets/painted/market/hall.png",
      "base_y": 232
     },
     {
+     "image": "assets/painted/market/lane_shop.png",
+     "base_y": 237
+    },
+    {
      "image": "assets/painted/market/stall_fonda.png",
-     "base_y": 270
+     "base_y": 240
+    },
+    {
+     "image": "assets/painted/market/motorcycle.png",
+     "base_y": 251
+    },
+    {
+     "image": "assets/painted/market/lamp_east3.png",
+     "base_y": 263
+    },
+    {
+     "image": "assets/painted/market/lamp_east_3.png",
+     "base_y": 265
+    },
+    {
+     "image": "assets/painted/market/lamp_east.png",
+     "base_y": 269
     },
     {
      "image": "assets/painted/market/fonda_chairs.png",
@@ -36,60 +56,48 @@
      "base_y": 275
     },
     {
-     "image": "assets/painted/market/lamp_west.png",
-     "base_y": 278
-    },
-    {
-     "image": "assets/painted/market/lamp_east.png",
-     "base_y": 280
-    },
-    {
      "image": "assets/painted/market/shade_tree_trunk.png",
      "base_y": 295
     },
     {
-     "image": "assets/painted/market/stall_ochre_chiles.png",
-     "base_y": 295
-    },
-    {
-     "image": "assets/painted/market/motorcycle.png",
-     "base_y": 328
-    },
-    {
-     "image": "assets/painted/market/stall_turquoise_fruit.png",
-     "base_y": 360
-    },
-    {
      "image": "assets/painted/market/stall_burgundy_dry_goods.png",
-     "base_y": 367
+     "base_y": 361
+    },
+    {
+     "image": "assets/painted/market/stall_ochre_chiles.png",
+     "base_y": 364
+    },
+    {
+     "image": "assets/painted/market/stall_blue_vegetables.png",
+     "base_y": 368
+    },
+    {
+     "image": "assets/painted/market/stall_orange_produce.png",
+     "base_y": 369
+    },
+    {
+     "image": "assets/painted/market/stall_rose_flowers.png",
+     "base_y": 369
+    },
+    {
+     "image": "assets/painted/market/stall_green_fruit.png",
+     "base_y": 371
+    },
+    {
+     "image": "assets/painted/market/produce_crates.png",
+     "base_y": 377
+    },
+    {
+     "image": "assets/painted/market/chile_baskets.png",
+     "base_y": 378
+    },
+    {
+     "image": "assets/painted/market/lamp_east4.png",
+     "base_y": 386
     },
     {
      "image": "assets/painted/market/flower_tins.png",
      "base_y": 390
-    },
-    {
-     "image": "assets/painted/market/chile_baskets.png",
-     "base_y": 395
-    },
-    {
-     "image": "assets/painted/market/produce_crates.png",
-     "base_y": 395
-    },
-    {
-     "image": "assets/painted/market/stall_blue_vegetables.png",
-     "base_y": 395
-    },
-    {
-     "image": "assets/painted/market/stall_green_fruit.png",
-     "base_y": 395
-    },
-    {
-     "image": "assets/painted/market/stall_orange_produce.png",
-     "base_y": 395
-    },
-    {
-     "image": "assets/painted/market/stall_rose_flowers.png",
-     "base_y": 395
     }
    ],
    "ground": [
@@ -504,56 +512,50 @@
      "h": 21
     },
     {
-     "x": 549,
-     "y": 212,
+     "x": 542,
+     "y": 220,
      "w": 149,
      "h": 20
     },
     {
-     "x": 344,
-     "y": 374,
+     "x": 345,
+     "y": 347,
      "w": 87,
      "h": 23
     },
     {
-     "x": 439,
-     "y": 374,
+     "x": 438,
+     "y": 350,
      "w": 87,
      "h": 23
     },
     {
-     "x": 534,
-     "y": 374,
+     "x": 526,
+     "y": 348,
      "w": 87,
      "h": 23
     },
     {
-     "x": 629,
-     "y": 374,
+     "x": 618,
+     "y": 348,
      "w": 87,
      "h": 23
     },
     {
-     "x": 186,
-     "y": 274,
+     "x": 708,
+     "y": 343,
      "w": 82,
      "h": 23
     },
     {
-     "x": 264,
-     "y": 346,
+     "x": 260,
+     "y": 340,
      "w": 79,
      "h": 24
     },
     {
-     "x": 759,
-     "y": 339,
-     "w": 74,
-     "h": 23
-    },
-    {
-     "x": 549,
-     "y": 249,
+     "x": 560,
+     "y": 219,
      "w": 79,
      "h": 23
     },
@@ -564,26 +566,44 @@
      "h": 17
     },
     {
-     "x": 534,
-     "y": 267,
-     "w": 20,
-     "h": 13
-    },
-    {
-     "x": 756,
-     "y": 270,
+     "x": 700,
+     "y": 259,
      "w": 20,
      "h": 12
     },
     {
-     "x": 747,
-     "y": 381,
+     "x": 419,
+     "y": 255,
+     "w": 20,
+     "h": 12
+    },
+    {
+     "x": 57,
+     "y": 131,
+     "w": 20,
+     "h": 12
+    },
+    {
+     "x": 50,
+     "y": 253,
+     "w": 20,
+     "h": 12
+    },
+    {
+     "x": 40,
+     "y": 376,
+     "w": 20,
+     "h": 12
+    },
+    {
+     "x": 771,
+     "y": 363,
      "w": 28,
      "h": 16
     },
     {
-     "x": 247,
-     "y": 309,
+     "x": 519,
+     "y": 232,
      "w": 36,
      "h": 21
     },
@@ -594,8 +614,8 @@
      "h": 20
     },
     {
-     "x": 301,
-     "y": 382,
+     "x": 276,
+     "y": 365,
      "w": 25,
      "h": 15
     },
