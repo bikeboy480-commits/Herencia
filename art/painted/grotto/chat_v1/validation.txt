@@ -1,0 +1,8 @@
+Canvas: 160 × 176 native. 14 registered PNGs, assembled at (0,0).
+Reconstruction: zero differing RGB pixels against the approved composition at 1x and exact 2x.
+Removing the shrine alone reproduces the pre-shrine garden exactly.
+Texture palette: all art RGB values are within the approved v5 church terrace composition palette.
+Alpha: opaque backdrop; all cut layers contain only 0 and 255 alpha, with clear RGB in transparent pixels.
+Walk guide: connected approach, threshold and rear stopping point. An illustrative
+24 x 12 px projected foot ellipse passes all three in the guide. In-engine collider placement is pending.
+Approved 2x source file SHA-256: 3408b9f3ed30f40f9b5e4a3d66cd1690811a8add1d968819b354c16386839cb4

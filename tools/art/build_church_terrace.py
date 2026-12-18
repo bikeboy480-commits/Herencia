@@ -81,12 +81,17 @@ SPAWNS = [
     {"id": "from_square", "at": [324, 694], "facing": "up"},
     {"id": "from_church", "at": [327, 532], "facing": "down"},
     {"id": "from_lane", "at": [18, 614], "facing": "right"},
+    {"id": "from_grotto", "at": [60, 532], "facing": "down"},
 ]
 EXITS = [
     {"id": "to_square", "rect": {"x": 236, "y": 698, "w": 178, "h": 6}, "to": "vgb.screen.square_02", "spawn": "from_church"},
     {"id": "to_church", "rect": {"x": 300, "y": 520, "w": 54, "h": 6}, "to": "vgb.screen.church_01", "spawn": "from_square"},
     # The atrio's west end leads to the climbing lane's foot (Matt 2026-12-18).
     {"id": "to_lane", "rect": {"x": 0, "y": 594, "w": 5, "h": 40}, "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"},
+    # The old west stair at the atrio's top-left corner leads up to the grotto garden (Matt 2026-12-18), its own
+    # small place until terrace v5 paints the grotto in behind the tower.
+    {"id": "to_grotto", "rect": {"x": 24, "y": 520, "w": 72, "h": 4}, "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"},
 ]
 
@@ -227,7 +232,8 @@ def main() -> None:
     plan_path = ROOT / "content/village_greybox/world_plan/main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": "vgb.section.church_terrace", "area": "vgb.area.main_village", "status": "painted",
-             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane"],
+             "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane",
+                       "vgb.section.grotto"],
              "palette": "vgb.palette.arrival", "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, VIEW_H]}]}
     ids = [s["id"] for s in plan["sections"]]

@@ -245,6 +245,11 @@
      "id": "from_lane",
      "at": [18, 614],
      "facing": "right"
+    },
+    {
+     "id": "from_grotto",
+     "at": [60, 532],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -279,6 +284,17 @@
       "h": 40
      },
      "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"
+    },
+    {
+     "id": "to_grotto",
+     "rect": {
+      "x": 24,
+      "y": 520,
+      "w": 72,
+      "h": 4
+     },
+     "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"
     }
    ],
