@@ -6,6 +6,9 @@ extends SceneTree
 var out := ""
 var hour := 22.0
 const SHOTS := [
+	["vgb.section.square", "vgb.screen.square_01", "start", [[330, 190], [990, 190], [1650, 190], [330, 540], [990, 540], [1650, 540], [330, 900], [990, 900], [1650, 900]]],
+	["vgb.section.main_street", "vgb.screen.main_street_01", "from_square", [[300, 190], [900, 190], [300, 540], [900, 540], [300, 900], [900, 900]]],
+	["vgb.section.arrival", "vgb.screen.arrival_01", "from_main_street", [[330, 190], [990, 190]]],
 	["vgb.section.church", "vgb.screen.church_01", "from_square", [[338, 480], [338, 250]]],
 	["vgb.section.church_terrace", "vgb.screen.church_terrace_01", "from_square", [[327, 600], [600, 330]]],
 	["vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", [[430, 330], [640, 800], [480, 960]]],
@@ -29,7 +32,10 @@ func _run() -> void:
 	if args.size() > 1:
 		hour = float(args[1])
 	DirAccess.make_dir_recursive_absolute(out)
+	var only: String = args[2] if args.size() > 2 else ""
 	for shot in SHOTS:
+		if only != "" and not str(shot[0]).ends_with(only):
+			continue
 		PaintedTravel.go(shot[0], shot[1], shot[2], 0.4)
 		var s: Node = load("res://scenes/painted_square/square_screen.tscn").instantiate()
 		root.add_child(s)

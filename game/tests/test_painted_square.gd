@@ -42,7 +42,7 @@ func test_screens_load_from_data_and_layers_share_one_size() -> String:
 		return msg
 	if size != Vector2i(2000, 1088):
 		return "section is %s, expected 2000x1088" % size
-	return "" if lights == 18 else "expected 18 lights, got %d" % lights
+	return "" if lights == 48 else "expected 48 lights (18 lamps + 30 windows and doors), got %d" % lights
 
 
 func test_props_stand_at_their_base_among_the_people() -> String:

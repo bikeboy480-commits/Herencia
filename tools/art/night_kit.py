@@ -52,6 +52,46 @@ def light(screen: dict, name: str) -> dict:
     return screen
 
 
+def light_sections(doc: dict, name: str) -> dict:
+    """Multi-screen sections (square, main street): art/painted/<name>/night_extra.json adds windows and
+    lamps on top of what the section's own builder lights. Window rects and lamp points are in section
+    pixels; each window is lit on every screen it shows on (screens overlap), merged into that screen's
+    night_glow; each lamp goes to the first screen holding it."""
+    src = ROOT / "art/painted" / name / "night_extra.json"
+    if not src.exists():
+        return doc
+    night = json.loads(src.read_text(encoding="utf-8"))
+    placed = set()
+    for sc in doc["screens"]:
+        ox, oy = sc["origin"]
+        w, h = sc["size"]
+        wins = []
+        for win in night.get("windows", []):
+            x0, y0, x1, y1 = win["rect"]
+            if x1 > ox and x0 < ox + w and y1 > oy and y0 < oy + h:
+                wins.append({**win, "rect": [max(0, x0 - ox), max(0, y0 - oy), min(w, x1 - ox), min(h, y1 - oy)]})
+        if wins:
+            glow = night_glow(np.asarray(_picture(sc)), wins)
+            rel = sc.get("night_glow") or f"assets/painted/{name}/night_glow_extra_{sc['id'].rsplit('_', 1)[-1]}.png"
+            if (PACK / rel).exists() and "night_glow" in sc:
+                old = Image.open(PACK / rel).convert("RGBA")
+                a = np.maximum(np.asarray(old)[..., 3], np.asarray(glow)[..., 3])
+                rgb = np.where((np.asarray(glow)[..., 3] >= np.asarray(old)[..., 3])[..., None],
+                               np.asarray(glow)[..., :3], np.asarray(old)[..., :3])
+                glow = Image.fromarray(np.dstack([rgb, a]).astype(np.uint8))
+            glow.save(PACK / rel)
+            sc["night_glow"] = rel
+        for l in night.get("lights", []):
+            if l["id"] in placed:
+                continue
+            x, y = l["at"]
+            if ox <= x < ox + w and oy <= y < oy + h:
+                placed.add(l["id"])
+                sc.setdefault("lights", []).append({"at": [x - ox, y - oy], "radius": l["radius"],
+                                                    "strength": l.get("strength", 1.0), "height": l.get("height", 0)})
+    return doc
+
+
 def _order(screen: dict) -> dict:
     """Keeps night_glow beside the other layers and lights after it, as the builders lay screens out."""
     out = {}
