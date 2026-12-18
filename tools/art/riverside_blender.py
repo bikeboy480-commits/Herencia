@@ -1,12 +1,12 @@
-"""Riverside west (with the lavadero): Blender guide at the game camera.
+"""Riverside west: Blender guide at the game camera.
 
 python tools/art/riverside_blender.py [--samples=20] [--scale=2] OUTDIR
 
 Layout source: village model draft 2 (approved 2026-12-18, engine PR 137, tools/art/village_model/village_data.py):
 area 'river_w' rect x -1312..-240, y 1440..2144. River walk west along the north bank (narrows and turns to dirt
-going west: fade, not stop), houses on its north side, three bank-side houses that pinch it, the lavadero
-(public wash house) on the bank, two callejones down from side street 1, huertos, open lot OL3, south bank fields.
-House positions are the model's (values copied from a draft 2 run); detail (doors, windows, lavadero) is added here.
+going west: fade, not stop), houses on its north side, bank-side houses that pinch it, a riverside
+hangout on the bank (benches, juice stand, big tree; the model's lavadero was dropped by Matt 2026-12-18), two callejones down from side street 1, huertos, open lot OL3, south bank fields.
+House positions are the model's (values copied from a draft 2 run); detail (doors, windows, roof lavaderos, the hangout) is added here.
 Writes OUTDIR/riverside.blend, riverside-model-2x.png, riverside-marks.json.
 """
 import math
@@ -132,8 +132,8 @@ S.add(COL['water'], [(x, y_water_n(x) + 0.3, WATER) for x in Xs] + [(x, y_water_
 
 # ------------------------------------------------------------------ river wall along the walk, with a low parapet where it is open
 PINCH = [(-560, -430, 1846, 'flat'), (-980, -880, 1850, 'tin')]
-LAV = (-870, -690)                                         # lavadero x range (model -820..-720, widened to 7 m for 8 tubs)
-gaps = [(x0 / 26 - 0.3, x1 / 26 + 0.3) for x0, x1, _, _ in PINCH] + [(LAV[0] / 26 - 0.3, LAV[1] / 26 + 0.3)]
+SPOT = (-870, -690)                                        # riverside hangout (was the model's lavadero, -820..-720; dropped by Matt 2026-12-18)
+gaps = [(x0 / 26 - 0.3, x1 / 26 + 0.3) for x0, x1, _, _ in PINCH] + [(SPOT[0] / 26 - 0.3, SPOT[1] / 26 + 0.3)]
 xs = np.arange(SX0 / 26 - 2, SX1 / 26 + 2, 1.0)
 for xa, xb in zip(xs[:-1], xs[1:]):
     xm = (xa + xb) / 2
@@ -160,6 +160,13 @@ for n, (x0, x1, yb, h, st, dep, rf) in enumerate(HOUSES):
     fd = float(np.clip((-Xc - 8) / 40, 0, 1)) * 0.7                # plainer going west (fade)
     col = tuple(np.array(HOUSE[(n * 7) % len(HOUSE)], float) * (1 - fd) + np.array(RAW[n % 4], float) * fd)
     S.house((Xc, Yf), (0, -1), w, dep, h, 3.5 * st, col, rf)
+    top = h + 3.5 * st + 0.2
+    if rf == 'flat':                                     # everyday laundry: home lavadero, tinaco and a line on the azotea
+        S.box((200, 200, 196), Xc - w / 2 + 0.4, Xc - w / 2 + 1.4, Yf + 1.0, Yf + 1.7, top, top + 0.9)
+        S.cyl(COL['tank'], (Xc + w / 2 - 1.0, Yf + dep - 1.2), 0.55, top, top + 1.2)
+        S.box((236, 236, 240), Xc - w / 2 + 0.5, Xc + w / 2 - 1.8, Yf + dep / 2, Yf + dep / 2 + 0.05, top + 0.6, top + 1.5)
+    else:                                                # back yards get the lavadero and the line
+        S.box((200, 200, 196), Xc + w / 2 - 1.4, Xc + w / 2 - 0.4, Yf + dep + 0.6, Yf + dep + 1.3, h, h + 0.9)
     if n == 2:
         S.mark('house_top', Xc, Yf, h + 4.5)
 # bank-side houses that pinch the walk: their backs on the walk edge, feet on the bank, fronts to the water
@@ -170,27 +177,29 @@ for x0, x1, yb, rf in PINCH:
     S.lbox(COL['door'], frame((Xc, Yb), (-1, 0), (0, 1)), -0.5, 0.5, -0.06, 0.01, -4.5, -2.4)   # back door onto the walk
     S.mark('pinch_%d' % x0, Xc, Yf, BANK + 5.5)
 
-# ------------------------------------------------------------------ lavadero: roofed public wash house on the bank
-LX0, LX1 = LAV[0] / 26, LAV[1] / 26; LYb = float(walk_edge((LX0 + LX1) / 2)) - 0.1; LYf = LYb - 3.4; LZ = -4.6
+# ------------------------------------------------------------------ riverside hangout on the bank (Matt 2026-12-18: no public lavadero)
+# paved platform out over the bank under a big riverside tree, benches facing the water, a juice stand, steps to the water
+LX0, LX1 = SPOT[0] / 26, SPOT[1] / 26; LYb = float(walk_edge((LX0 + LX1) / 2)) - 0.1; LYf = LYb - 3.4; LZ = -4.6
 S.box(COL['stone'], LX0, LX1, LYf, LYb, BANK - 0.8, LZ)                         # stone platform out over the bank
-S.box(COL['cap'], LX0, LX1, LYf, LYb, LZ, LZ + 0.08)
-for X in np.linspace(LX0 + 0.25, LX1 - 0.25, 5):                                # posts
-    for Y in (LYf + 0.25, LYb - 0.25):
-        S.box(COL['wood'], X - 0.12, X + 0.12, Y - 0.12, Y + 0.12, LZ, LZ + 2.6)
-S.gable(COL['roof'], frame(((LX0 + LX1) / 2, LYf), (1, 0), (0, -1)), -(LX1 - LX0) / 2, (LX1 - LX0) / 2, 0, LYb - LYf, LZ + 2.6, 0.9, 0.4)
-for k in range(8):                                                              # row of stone wash tubs (pilas) with ribbed boards
-    X = LX0 + 0.45 + k * (LX1 - LX0 - 0.9) / 7.6
-    S.box(COL['stone'], X, X + 0.55, LYf + 0.6, LYf + 1.5, LZ, LZ + 0.85)
-    S.box(COL['water'], X + 0.08, X + 0.47, LYf + 0.7, LYf + 1.4, LZ + 0.85, LZ + 0.87)
-S.box(COL['stone'], LX0 + 0.3, LX1 - 0.3, LYb - 1.2, LYb - 0.8, LZ, LZ + 0.5)  # feed channel along the back
-S.box(COL['water'], LX0 + 0.35, LX1 - 0.35, LYb - 1.15, LYb - 0.85, LZ + 0.5, LZ + 0.52)
+S.box(COL['pave'], LX0, LX1, LYf, LYb, LZ, LZ + 0.08)
+for X in np.arange(LX0 + 0.1, LX1 - 0.1, 0.9):                                  # iron railing on the river side
+    S.box(COL['iron'], X - 0.03, X + 0.03, LYf + 0.05, LYf + 0.11, LZ, LZ + 1.0)
+S.box(COL['iron'], LX0 + 0.1, LX1 - 0.1, LYf + 0.05, LYf + 0.11, LZ + 0.95, LZ + 1.02)
+for X in (LX0 + 1.0, LX0 + 3.6):                                                # benches facing the water
+    S.box(COL['wood'], X, X + 1.8, LYf + 0.8, LYf + 1.2, LZ, LZ + 0.45)
+    S.box(COL['wood'], X, X + 1.8, LYf + 1.15, LYf + 1.25, LZ + 0.45, LZ + 0.9)
+TXs = LX1 - 1.0                                                                 # big riverside tree (sabino) at the east end
+S.cyl(COL['stone'], (TXs, LYf + 1.7), 0.9, LZ, LZ + 0.4, 12)
+S.tree(TXs, LYf + 1.7, LZ, 2.6, COL['leaf'], 3.2)
+JX = LX0 + 0.3                                                                   # juice stand (jugos y licuados) at the west end, under a lona
+S.box((214, 214, 220), JX, JX + 1.6, LYb - 1.3, LYb - 0.6, LZ, LZ + 1.0)
+S.box((70, 140, 170), JX - 0.2, JX + 1.8, LYb - 1.6, LYb - 0.3, LZ + 2.2, LZ + 2.3)
+for X in (JX - 0.1, JX + 1.7):
+    S.box(COL['iron'], X - 0.03, X + 0.03, LYb - 1.5, LYb - 1.44, LZ, LZ + 2.2)
 for k in range(8):                                                              # steps down to the water at the east end
     S.box(COL['step'], LX1 + 0.1, LX1 + 1.4, LYf + 2.6 - k * 0.42 - 0.42, LYf + 2.6 - k * 0.42, BANK - 1, LZ - k * 0.25)
-for X in (LX0 + 1.0, LX0 + 2.4):                                                # washing line between two posts
-    S.box(COL['wood'], X - 0.06, X + 0.06, LYb + 0.6, LYb + 0.72, -4.5, -2.6)
-S.box((236, 236, 240), LX0 + 1.0, LX0 + 2.4, LYb + 0.64, LYb + 0.68, -2.75, -2.7)
-S.mark('lavadero', (LX0 + LX1) / 2, LYf, LZ + 4.0)
-S.person(LX0 + 1.3, LYf + 1.9, LZ); S.person(LX0 + 2.9, LYf + 1.9, LZ)
+S.mark('spot', (LX0 + LX1) / 2, LYf, LZ + 4.0)
+S.person(LX0 + 1.6, LYf + 1.0, LZ); S.person(JX + 0.8, LYb - 0.2, LZ)
 
 # ------------------------------------------------------------------ callejon edges: low garden walls, a few steps where they drop
 for n, pts in CALLEJON.items():

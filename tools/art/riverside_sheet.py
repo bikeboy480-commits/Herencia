@@ -27,7 +27,7 @@ def at(name, text, dx=0, dy=0, col=(255, 255, 255), font=F):
     x, y = M[name]; tag(text, (x - SX0) * S + dx, (y - SY0) * S + dy, col, font)
 
 
-at('lavadero', 'LAVADERO: public wash house (tubs, roof, steps to the water)', 60, 190, (255, 220, 90))
+at('spot', 'RIVERSIDE HANGOUT: benches, juice stand, big tree, steps to the water', 60, 190, (255, 220, 90))
 at('pinch_-560', 'bank-side house: walk squeezes behind it', 0, -40)
 at('pinch_-980', 'bank-side house', 0, -40)
 at('walk', 'river walk behind the parapet', -140, 0, font=FS)
@@ -36,7 +36,7 @@ at('callejon_1', 'callejon 1 down from side street 1', 0, -60, font=FS)
 at('callejon_2', 'callejon 2', 0, -60, font=FS)
 at('huertos', 'huertos (fruit trees behind low walls)', 0, 0)
 at('lot', 'OPEN LOT OL3: keep open (future place)', 0, 0, (255, 220, 90))
-at('house_top', 'houses face the river side, plainer going west', 0, -40, font=FS)
+at('house_top', 'houses face the river side, plainer going west; lavaderos + tinacos on azoteas', 0, -40, font=FS)
 at('south', 'south bank: path, a few trees, milpa', 0, -40)
 at('upstream', '<- river upstream (later)', 140, 0, (255, 220, 90))
 at('east', 'on to main street ->', -130, 60, (255, 220, 90), FS)
