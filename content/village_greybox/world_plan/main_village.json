@@ -575,15 +575,18 @@
    "screens": [
     {
      "id": "vgb.screen.main_street_01",
-     "origin": [0, 0]
+     "origin": [0, 0],
+     "size": [1200, 384]
     },
     {
      "id": "vgb.screen.main_street_02",
-     "origin": [0, 352]
+     "origin": [0, 352],
+     "size": [1200, 384]
     },
     {
      "id": "vgb.screen.main_street_03",
-     "origin": [0, 704]
+     "origin": [0, 704],
+     "size": [1200, 384]
     }
    ]
   },
@@ -699,7 +702,7 @@
    "overlap": 32,
    "first": "a",
    "walk": [
-    [0, 688]
+    [0, 1200]
    ]
   },
   {
@@ -710,7 +713,7 @@
    "overlap": 32,
    "first": "a",
    "walk": [
-    [0, 688]
+    [0, 1200]
    ]
   },
   {

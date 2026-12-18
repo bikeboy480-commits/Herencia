@@ -1,7 +1,7 @@
 {
  "section": "vgb.section.main_street",
  "size": [
-  688,
+  1200,
   1088
  ],
  "pieces": [
@@ -10,7 +10,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/a1_house.png",
    "at": [
-    57,
+    313,
     239
    ],
    "shadow": "art/painted/main_street/pieces/a1_house_shadow.png",
@@ -58,7 +58,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/a4_house.png",
    "at": [
-    622,
+    878,
     244
    ],
    "shadow": "art/painted/main_street/pieces/a4_house_shadow.png",
@@ -105,7 +105,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/b2_panaderia.png",
    "at": [
-    181,
+    437,
     491
    ],
    "shadow": "art/painted/main_street/pieces/b2_panaderia_shadow.png",
@@ -169,7 +169,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/b4_estetica.png",
    "at": [
-    618,
+    874,
     491
    ],
    "shadow": "art/painted/main_street/pieces/b4_estetica_shadow.png",
@@ -185,7 +185,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/c1_abarrotes.png",
    "at": [
-    496,
+    752,
     692
    ],
    "shadow": "art/painted/main_street/pieces/c1_abarrotes_shadow.png",
@@ -222,8 +222,7 @@
      82,
      148
     ]
-   ]
-,
+   ],
    "door": {
     "rect": [
      52,
@@ -241,7 +240,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_2.png",
    "at": [
-    278,
+    534,
     308
    ],
    "footprint": [
@@ -260,7 +259,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_1.png",
    "at": [
-    410,
+    666,
     308
    ],
    "footprint": [
@@ -279,7 +278,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_2.png",
    "at": [
-    278,
+    534,
     526
    ],
    "footprint": [
@@ -298,7 +297,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_1.png",
    "at": [
-    410,
+    666,
     526
    ],
    "footprint": [
@@ -317,7 +316,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_2.png",
    "at": [
-    278,
+    534,
     705
    ],
    "footprint": [
@@ -336,7 +335,7 @@
    "kind": "lamp",
    "image": "art/painted/main_street/pieces/lamp_1.png",
    "at": [
-    410,
+    666,
     705
    ],
    "footprint": [
@@ -355,7 +354,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/pole.png",
    "at": [
-    407,
+    663,
     202
    ],
    "footprint": [
@@ -378,7 +377,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/pole.png",
    "at": [
-    407,
+    663,
     442
    ],
    "footprint": [
@@ -401,7 +400,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/pole.png",
    "at": [
-    407,
+    663,
     652
    ],
    "footprint": [
@@ -424,7 +423,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/car_white.png",
    "at": [
-    575,
+    831,
     755
    ]
   },
@@ -433,7 +432,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bench.png",
    "at": [
-    144,
+    400,
     666
    ]
   },
@@ -442,7 +441,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
    "at": [
-    556,
+    812,
     500
    ]
   },
@@ -451,7 +450,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_s_pink.png",
    "at": [
-    683,
+    939,
     500
    ]
   },
@@ -460,7 +459,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_talavera_agave.png",
    "at": [
-    660,
+    916,
     701
    ]
   },
@@ -469,7 +468,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_herbs.png",
    "at": [
-    10,
+    266,
     492
    ]
   },
@@ -478,7 +477,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
    "at": [
-    675,
+    931,
     253
    ]
   },
@@ -487,7 +486,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/crates_0_85.png",
    "at": [
-    548,
+    804,
     695
    ]
   },
@@ -496,7 +495,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/crates_2_85.png",
    "at": [
-    447,
+    703,
     695
    ]
   },
@@ -505,7 +504,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
    "at": [
-    432,
+    688,
     523
    ]
   },
@@ -514,7 +513,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
    "at": [
-    447,
+    703,
     534
    ]
   },
@@ -523,7 +522,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
    "at": [
-    258,
+    514,
     304
    ]
   },
@@ -532,7 +531,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
    "at": [
-    17,
+    273,
     243
    ]
   },
@@ -541,7 +540,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/shine_2.png",
    "at": [
-    66,
+    322,
     675
    ]
   },
@@ -550,7 +549,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_s_ivy.png",
    "at": [
-    444,
+    700,
     493
    ]
   },
@@ -559,7 +558,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_yellow_cactus.png",
    "at": [
-    461,
+    717,
     493
    ]
   },
@@ -568,7 +567,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_palm.png",
    "at": [
-    124,
+    380,
     502
    ]
   },
@@ -577,7 +576,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_herbs.png",
    "at": [
-    134,
+    390,
     497
    ]
   },
@@ -586,7 +585,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/planter.png",
    "at": [
-    106,
+    362,
     492
    ]
   },
@@ -595,7 +594,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/crates_1_80.png",
    "at": [
-    153,
+    409,
     503
    ]
   },
@@ -604,7 +603,7 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/baskets_80.png",
    "at": [
-    649,
+    905,
     259
    ]
   },
@@ -613,7 +612,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t02_raw_block.png",
    "at": [
-    155,
+    411,
     255
    ],
    "shadow": "art/painted/main_street/pieces/t02_raw_block_shadow.png",
@@ -643,7 +642,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t15_lilac.png",
    "at": [
-    231,
+    487,
     255
    ],
    "shadow": "art/painted/main_street/pieces/t15_lilac_shadow.png",
@@ -673,7 +672,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t13_adobe.png",
    "at": [
-    498,
+    754,
     255
    ],
    "shadow": "art/painted/main_street/pieces/t13_adobe_shadow.png",
@@ -707,7 +706,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t03_tin_shop.png",
    "at": [
-    47,
+    303,
     491
    ],
    "shadow": "art/painted/main_street/pieces/t03_tin_shop_shadow.png",
@@ -754,7 +753,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t06_laundry.png",
    "at": [
-    500,
+    756,
     491
    ],
    "shadow": "art/painted/main_street/pieces/t06_laundry_shadow.png",
@@ -784,7 +783,7 @@
    "kind": "building",
    "image": "art/painted/main_street/pieces/t07_zaguan.png",
    "at": [
-    616,
+    872,
     692
    ],
    "shadow": "art/painted/main_street/pieces/t07_zaguan_shadow.png",
@@ -820,7 +819,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/produce_stall.png",
    "at": [
-    60,
+    316,
     600
    ],
    "shadow": "art/painted/main_street/pieces/produce_stall_shadow.png",
@@ -839,7 +838,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/clothing_rack.png",
    "at": [
-    225,
+    481,
     600
    ],
    "shadow": "art/painted/main_street/pieces/clothing_rack_shadow.png",
@@ -858,7 +857,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/food_cart_glass_shaded.png",
    "at": [
-    60,
+    316,
     668
    ],
    "shadow": "art/painted/main_street/pieces/food_cart_glass_shaded_shadow.png",
@@ -877,7 +876,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/garrafon_rack_stocked.png",
    "at": [
-    522,
+    778,
     695
    ],
    "shadow": "art/painted/main_street/pieces/garrafon_rack_stocked_shadow.png",
@@ -896,7 +895,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/garrafon.png",
    "at": [
-    539,
+    795,
     695
    ],
    "shadow": "art/painted/main_street/pieces/garrafon_shadow.png",
@@ -915,7 +914,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/car_van_cream_back.png",
    "at": [
-    378,
+    634,
     338
    ],
    "shadow": "art/painted/main_street/pieces/car_van_cream_back_shadow.png",
@@ -934,7 +933,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/car_pickup_terracotta_front.png",
    "at": [
-    378,
+    634,
     420
    ],
    "shadow": "art/painted/main_street/pieces/car_pickup_terracotta_front_shadow.png",
@@ -953,7 +952,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/car_sedan_blue_front.png",
    "at": [
-    378,
+    634,
     592
    ],
    "shadow": "art/painted/main_street/pieces/car_sedan_blue_front_shadow.png",
@@ -972,7 +971,7 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/car_vocho_sage_front.png",
    "at": [
-    310,
+    566,
     628
    ],
    "shadow": "art/painted/main_street/pieces/car_vocho_sage_front_shadow.png",
@@ -984,6 +983,195 @@
    "footprint": [
     43,
     40
+   ]
+  },
+  {
+   "id": "t08_counter",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t08_counter.png",
+   "at": [
+    211,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t08_counter_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     37,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t05_posters",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t05_posters.png",
+   "at": [
+    123,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t05_posters_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     37,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t10_blue_band",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t10_blue_band.png",
+   "at": [
+    39,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/t10_blue_band_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     33,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "alt06_pink_passage",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/alt06_pink_passage.png",
+   "at": [
+    128,
+    491
+   ],
+   "shadow": "art/painted/main_street/pieces/alt06_pink_passage_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     120,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "alt03_turquoise_pair",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/alt03_turquoise_pair.png",
+   "at": [
+    1069,
+    255
+   ],
+   "shadow": "art/painted/main_street/pieces/alt03_turquoise_pair_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -120,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t17_zinc_fence",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t17_zinc_fence.png",
+   "at": [
+    987,
+    491
+   ],
+   "shadow": "art/painted/main_street/pieces/t17_zinc_fence_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -37,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t16_corner_store",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t16_corner_store.png",
+   "at": [
+    1091,
+    491
+   ],
+   "shadow": "art/painted/main_street/pieces/t16_corner_store_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -53,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "alt04_produce_pair",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/alt04_produce_pair.png",
+   "at": [
+    1055,
+    692
+   ],
+   "shadow": "art/painted/main_street/pieces/alt04_produce_pair_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     -120,
+     -74
+    ]
+   ]
+  },
+  {
+   "id": "t12_shutter",
+   "kind": "building",
+   "image": "art/painted/main_street/pieces/t12_shutter.png",
+   "at": [
+    68,
+    692
+   ],
+   "shadow": "art/painted/main_street/pieces/t12_shutter_shadow.png",
+   "shadow_offset": [
+    0,
+    0
+   ],
+   "margin": 1,
+   "hook": [
+    [
+     41,
+     -74
+    ]
    ]
   }
  ],
