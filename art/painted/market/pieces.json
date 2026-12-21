@@ -348,7 +348,7 @@
    "kind": "prop",
    "image": "art/painted/market/pieces/produce_crates.png",
    "source": "produce-crates.png",
-   "at": [785, 377],
+   "at": [785, 374],
    "footprint": [
     -14,
     -14,
@@ -387,7 +387,7 @@
    "kind": "prop",
    "image": "art/painted/market/pieces/chile_baskets.png",
    "source": "chile-baskets.png",
-   "at": [288, 378],
+   "at": [288, 374],
    "footprint": [
     -12,
     -13,

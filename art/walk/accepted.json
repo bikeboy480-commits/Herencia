@@ -1,0 +1,32 @@
+{
+ "about": "Walk path findings looked at and kept on purpose (docs/painted/walk-paths.md). at = middle of the finding, section px.",
+ "sections": {
+  "vgb.section.arrival": [
+   {"check": "through", "at": [617, 162], "why": "root flare of the jacaranda: the trunk itself is closed"}
+  ],
+  "vgb.section.cafe": [
+   {"check": "through", "at": [213, 50], "why": "foot of a garden chair, 4 px deep"}
+  ],
+  "vgb.section.church": [
+   {"check": "island", "at": [577, 594], "why": "sacristy, closed room"},
+   {"check": "island", "at": [577, 693], "why": "closed corner behind the front wall"}
+  ],
+  "vgb.section.church_terrace": [
+   {"check": "stairs", "at": [19, 838], "why": "the lane goes on in the climbing lane section; its foot turns right"},
+   {"check": "water", "at": [36, 884], "why": "the only way across the stream until the drain is repainted (flag 191)"},
+   {"check": "roof", "at": [141, 974], "why": "red bougainvillea over the front wall"}
+  ],
+  "vgb.section.grocery": [
+   {"check": "island", "at": [335, 248], "why": "shopkeeper's side of the counter"}
+  ],
+  "vgb.section.riverside_west": [
+   {"check": "stairs", "at": [654, 422], "why": "steps down to the water: they end at the river"}
+  ],
+  "vgb.section.square": [
+   {"check": "solid_empty", "at": [32, 194], "why": "pots painted into the ground"},
+   {"check": "solid_empty", "at": [160, 194], "why": "agave pot painted into the ground"},
+   {"check": "through", "at": [680, 229], "why": "pot behind the drinks stall, out of reach"},
+   {"check": "through", "at": [669, 265], "why": "pots behind the drinks stall, out of reach"}
+  ]
+ }
+}

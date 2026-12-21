@@ -180,7 +180,7 @@ class Glow:
             return
         top = self.top[b:d, a:c]
         owners, count = np.unique(top[m], return_counts=True)
-        m &= top == owners[np.argmax(count)]
+        m = drop_small(m & (top == owners[np.argmax(count)]), 3)      # no speck left between a tree's leaves
         self.rgb[b:d, a:c][m] = rgb[b - y0:d - y0, a - x0:c - x0][m]
         self.lit[b:d, a:c] |= m
         self.shine[b:d, a:c] = np.maximum(self.shine[b:d, a:c], m * shine)

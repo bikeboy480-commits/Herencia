@@ -358,12 +358,17 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 	PaintedTravel.go("vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", 0.0)
 	var s := _spawn()
 	var msg := ""
-	if s._fade_cutouts.size() != 14:
-		msg = "expected 14 houses that fade, got %d" % s._fade_cutouts.size()
-	# The lower side lane leaves the stair behind the coral corner house (base 976).
+	if s._fade_cutouts.size() != 3:
+		msg = "expected 3 houses that fade, got %d" % s._fade_cutouts.size()
+	# In front of the tortilleria (playtest flag 194) and on the stair beside a corner house nothing fades.
+	for front_of: Vector2 in [Vector2(512, 380), Vector2(760, 640)]:
+		for fc in s._fade_cutouts:
+			if s.hides(fc[1], front_of, fc[3]):
+				msg = "a house fades for a player in front of it at %s" % front_of
+	# The lower side lane leaves the stair behind the coral corner house.
 	var coral: Array = []
 	for fc in s._fade_cutouts:
-		if is_equal_approx(float(fc[3]), 976.0):
+		if s.hides(fc[1], Vector2(500, 712), fc[3]):
 			coral = fc
 	if msg == "" and coral.is_empty():
 		msg = "coral corner house is not a fading cutout"
@@ -385,6 +390,25 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 				s._fade_behind(STEP)
 			if msg == "" and (coral[0] as Sprite2D).modulate.a < 0.99:
 				msg = "coral house did not come back solid"
+	s.queue_free()
+	return msg
+
+
+## Behind a solid house the player shows faintly through it (the house stays solid); in the open not.
+func test_player_shows_faintly_behind_a_house() -> String:
+	PaintedTravel.go("vgb.section.main_street", "", "", 0.3)
+	var s := _spawn()
+	var msg := ""
+	var spots := [[Vector2(860, 395), true], [Vector2(740, 215), true], [Vector2(600, 500), false]]
+	for spot in spots:
+		s.player.position = spot[0]
+		for i in 20:
+			s._update_ghost(STEP)
+		if msg == "" and s.ghost.visible != spot[1]:
+			msg = "faint player at %s: %s, covered %.2f" % [spot[0], s.ghost.visible, s.covered(spot[0])]
+	for c in s._covers:
+		if msg == "" and (c[0] as Sprite2D).modulate.a < 1.0:
+			msg = "a house went see-through"
 	s.queue_free()
 	return msg
 

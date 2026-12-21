@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import night_kit  # noqa: E402
@@ -45,6 +45,14 @@ GROUND = {"layers/ground.png", "layers/lane-water-channel.png"}
 OVERHEAD = "layers/overhead.png"
 FADE = {"layers/tree-back-corner.png", "layers/tree-left-fig.png", "layers/amate-trunk-and-roots.png"}
 FOOT = 6                                      # cut-out footprint depth (1x px) kept out of the walk area
+
+# Walk, 1x, traced by hand on the painting (Chat's mask left out the paving on the right and ran over the wheelbarrow).
+WALK = [
+    [(216, 344), (290, 344), (302, 358), (334, 360), (332, 398), (350, 406), (280, 406), (280, 462), (258, 468),
+     (256, 500), (258, 560), (264, 604), (240, 606), (236, 626), (222, 650), (222, 769), (184, 769), (184, 668),
+     (132, 672), (128, 664), (128, 640), (176, 640), (176, 584), (174, 578), (174, 500), (150, 500), (152, 476),
+     (164, 452), (186, 424), (196, 400), (212, 372)],
+]
 
 SPAWNS = [{"id": "from_terrace", "at": [200, 752], "facing": "up"}]
 EXITS = [{"id": "to_terrace", "rect": {"x": 184, "y": 764, "w": 37, "h": 6}, "to": "vgb.screen.church_terrace_01",
@@ -75,7 +83,10 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ground = Image.new("RGBA", (W, H))
     cutouts = []
-    walk = half(SRC / "walk-mask.png") > 127
+    trace = Image.new("L", (W, H), 0)
+    for poly in WALK:
+        ImageDraw.Draw(trace).polygon(poly, fill=255)
+    walk = np.asarray(trace) > 0
     for f in order:
         a = snap(layers[f], pal, pal_lab)
         if f in GROUND:

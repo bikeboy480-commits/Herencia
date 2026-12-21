@@ -59,7 +59,8 @@ SHADOW = np.array([0.74, 0.74, 0.80])
 DEFAULT_DEPTH = {"building": 40, "lamp": 4, "prop": 6}
 
 # ground you can't walk on: river water and bank walls outside the bridge deck, bridge parapets
-BLOCKED = [(0, 780, 526, 1000), (678, 780, 1200, 1000), (526, 780, 544, 1024), (659, 780, 678, 1024)]
+BLOCKED = [(0, 780, 526, 1000), (678, 780, 1200, 1000), (526, 780, 544, 1024), (659, 780, 678, 1024),
+           (288, 1060, 472, 1088), (692, 1060, 856, 1088)]     # roofs of the first arrival houses, painted into the bottom edge
 
 EXTRA = {
     1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"}],

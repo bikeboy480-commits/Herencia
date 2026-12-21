@@ -12,8 +12,7 @@ grotto gate's glow). Ground = the opaque backing. Buildings, gate, balustrades, 
 their registered base lines; the look-out tree's canopy is the overhead layer; benches, pots, the flower stall and the
 candle stool are movable props (props.json, Placer).
 
-Walk: Chat's route guide (review/walk-guide-2x.png) plus the paved places it only crosses (atrio, look-out floor, bench
-alcove landing, lane foot, grotto threshold). Stairs: the lane, the front stair and the east climb are flights.
+Walk: outlines traced by hand on the painted paving (Chat's review/walk-guide-2x.png is offset from the painting). Stairs: the lane, the front stair and the east climb are flights.
 
 Writes content/village_greybox/assets/painted/church_terrace/, assets/painted/props/terrace_*.png,
 content/village_greybox/painted/church_terrace.json, art/painted/church_terrace/props.json (when missing) and the
@@ -43,7 +42,7 @@ SCREEN = "vgb.screen.church_terrace_01"
 
 # Who owns each movable prop (painted props ledger: owner, purpose, anchor; docs/painted/scale-and-props.md).
 PROP_INFO = {
-    "atrio_flower_stall": ("Doña Chela (flowers)", "Flowers and candles for Mass, by the lane foot", "stall"),
+    "atrio_flower_stall": ("Doña Chela (flowers)", "Flowers and candles for Mass, by the bell tower", "stall"),
     "atrio_candle_stool": ("Doña Chela (flowers)", "Votive candles beside the stall", "stall"),
     "atrio_pot_west_rear": ("Parroquia", "Geraniums by the grotto gate", "wall"),
     "atrio_pot_west_front": ("Doña Chela (flowers)", "Bougainvillea pot at the stall", "stall"),
@@ -63,27 +62,79 @@ PROP_INFO = {
     "teal_pot_fern_right": ("Familia de la casa turquesa", "Fern at the house front", "wall"),
 }
 # What a prop blocks above its base: (width, depth) at 1x.
-FOOT = {"atrio_flower_stall": (140, 16), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
-        "alcove_bench": (60, 8), "mirador_bench": (56, 8)}
+FOOT = {"atrio_flower_stall": (140, 24), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
+        "alcove_bench": (60, 8), "mirador_bench": (56, 8),
+        "atrio_pot_west_rear": (26, 8), "atrio_pot_west_front": (24, 5), "atrio_pot_east": (26, 8),
+        "alcove_pot": (22, 8), "mirador_pot_east": (30, 8), "mirador_pot_west": (30, 8)}
 OVERHEAD = {"mirador_tree_canopy"}
 # Pots on the teal house's raised front ledge: no feet reach them, so they join the house cut-out.
 FLATTEN = {"teal_pot_bougainvillea": "house_east_teal", "teal_pot_fern_left": "house_east_teal",
            "teal_pot_fern_right": "house_east_teal"}
 
-# Walk, 1x (Chat's route guide is drawn along the centres; these are the paved places around it).
-ATRIO = [(20, 842), (330, 842), (330, 840), (720, 840), (724, 978), (20, 978)]
-GROTTO_APRON = [(108, 800), (300, 800), (300, 845), (108, 845)]
-LANE_FOOT = [(30, 870), (110, 870), (110, 978), (52, 978), (52, 940), (30, 940)]
-FRONT_STAIR = (338, 976, 532, 1115)            # x0, y0, x1, y1: the stair down to the square's top street
-ALCOVE = [(900, 788), (1060, 788), (1064, 840), (930, 840)]
-LOOKOUT = ((985, 428), (112, 30))              # floor ellipse: centre, radii
-NOT_WALK = [(0, 905, 52, 940)]                 # the lane's catch basin
+# Walk, 1x, traced by hand on the painting (Matt's flags 181 and 190: Chat's route guide sits left of the painted
+# climb, so the walk ran over walls and grass). Outlines follow the paving: feet stop at wall bases and wall tops.
+ATRIO = [(112, 808), (262, 808), (262, 842), (754, 842), (754, 838), (766, 838), (722, 862), (716, 889), (716, 978),
+         (60, 978), (60, 898), (80, 868), (96, 836)]
+GROTTO_DOOR = [(176, 800), (232, 800), (232, 810), (176, 810)]   # between the grotto gate's piers
+LANE_FOOT = [(0, 868), (84, 868), (84, 900), (0, 900)]          # over the stream's foot, between steps and atrio
+LANE_FRONT = [(0, 944), (62, 944), (62, 978), (34, 978), (34, 1000), (0, 1000)]
+FRONT_STAIR = (340, 960, 532, 1115)            # x0, y0, x1, y1: the stair down to the square's top street
+CLIMB = [
+    # foot of the climb and the first flight, up to the bench landing
+    [(700, 891), (738, 891), (738, 878), (768, 860), (800, 844), (830, 829), (860, 812), (878, 806), (922, 812),
+     (896, 826), (850, 848), (815, 869), (788, 886), (752, 888), (745, 904), (700, 904)],
+    # landing, and the ramp back up to the lantern steps
+    [(878, 808), (878, 764), (853, 760), (835, 750), (810, 740), (780, 728), (754, 718), (750, 692), (732, 692),
+     (742, 670), (794, 670), (796, 714), (806, 716), (840, 733), (865, 743), (890, 756), (920, 768), (938, 778),
+     (950, 790), (950, 814), (922, 814)],
+    # lantern steps, ramp up to the right
+    [(738, 680), (742, 670), (764, 653), (774, 643), (804, 622), (846, 604), (924, 601), (932, 603), (908, 613),
+     (888, 625), (867, 637), (835, 656), (812, 671), (797, 680)],
+    # the long flight up to the left
+    [(844, 608), (844, 562), (820, 553), (787, 538), (757, 521), (727, 505), (694, 491), (773, 489), (787, 498),
+     (820, 514), (853, 531), (887, 551), (916, 573), (924, 584), (927, 603)],
+    # steps up to the look-out
+    [(696, 494), (697, 468), (724, 428), (752, 412), (792, 434), (780, 443), (768, 456), (773, 468), (773, 494)],
+    # look-out floor
+    [(748, 414), (868, 415), (886, 405), (1064, 399), (1085, 403), (1087, 410), (1070, 421), (1040, 432), (1000, 440),
+     (917, 442), (853, 435), (790, 435)],
+    # steps and ramp up to the garden gate
+    [(748, 416), (748, 374), (735, 370), (707, 354), (673, 338), (642, 322), (642, 317), (676, 318), (717, 320),
+     (740, 336), (773, 350), (797, 366), (808, 382), (840, 414)],
+]
+GARDEN = [                                     # parish garden: gate, dirt path, the strip by the house, fountain path
+    [(646, 320), (646, 280), (644, 240), (636, 228), (430, 228), (430, 216), (640, 216), (662, 226), (670, 250), (670, 320)],
+    [(434, 216), (470, 216), (470, 276), (434, 276)],
+]
+ALCOVE = [(944, 790), (1050, 790), (1072, 834), (1066, 838), (964, 838), (944, 814)]
+CROSS = (384, 926, 452, 948)                   # the atrial cross's stone base
+TREE_TRUNK = (984, 408, 1018, 417)             # the look-out tree
+PIERS = [(302, 958, 341, 1100), (531, 958, 570, 1100), (148, 800, 174, 813), (234, 800, 256, 813)]   # stair and grotto gate
+# Painted into the ground, but people pass behind them: cut out of the ground again, pixel for pixel, at their base
+# line. name -> (base_y, polygons).
+STANDING = {
+    "atrial_cross": (945, [[(411, 832), (427, 832), (427, 847), (442, 847), (442, 861), (427, 861), (427, 900),
+                            (431, 900), (431, 908), (436, 908), (436, 914), (442, 914), (442, 921), (451, 921),
+                            (451, 945), (385, 945), (385, 921), (393, 921), (393, 914), (401, 914), (401, 908),
+                            (407, 908), (407, 900), (411, 900), (411, 861), (396, 861), (396, 847), (411, 847)]]),
+    "stair_pier_west": (1000, [[(310, 945), (337, 945), (338, 961), (336, 964), (336, 1097), (306, 1097), (306, 1060),
+                                (310, 1048), (310, 964), (308, 961)]]),
+    "stair_pier_east": (1000, [[(533, 945), (561, 945), (563, 961), (561, 964), (561, 1048), (564, 1060), (564, 1097),
+                                (536, 1097), (536, 964), (532, 961)]]),
+    # The stair's inner wall stands in front of the church's corner (flag 180). It climbs away to the right, so only
+    # its foot is a cut-out, at a base line above the feet of anyone on the steps beside it.
+    "climb_wall_post": (876, [[(719, 852), (722, 849), (734, 845), (737, 844), (737, 890), (719, 890)]]),
+    "climb_wall": (856, [[(738, 843), (750, 837), (757, 833), (757, 861), (738, 873)]]),
+}
+NOT_WALK = [(0, 901, 56, 943)]                 # the lane's catch basin
 LANE_EXIT_Y = 800                              # the lane is walked up to here, then the lane section takes over
 # Flights (docs/painted/stairs.md): the walk inside these polygons is stairs.
 FLIGHTS = {
-    "lane_flights": [(0, 0), (276, 0), (36, 900), (0, 900)],         # west of the stream
+    "lane_flights": [(0, 760), (48, 760), (18, 876), (0, 876)],       # west of the stream
     "front_stair": [(334, 980), (536, 980), (536, 1098), (334, 1098)],
-    "east_climb": [(728, 230), (930, 230), (1000, 560), (960, 760), (900, 790), (930, 840), (760, 892), (728, 892)],
+    "east_climb": [(728, 326), (860, 326), (860, 414), (790, 414), (790, 484), (960, 560), (960, 760), (900, 790),
+                   (930, 840), (760, 892), (744, 892), (744, 870), (790, 838), (790, 740),
+                   (690, 740), (690, 416), (728, 416)],
 }
 CARVE_FROM_CLIMB = [((985, 428), (122, 40))]   # the look-out floor is flat, not stairs
 
@@ -163,21 +214,28 @@ def poly_mask(polys, ellipses=()) -> np.ndarray:
 
 
 def walk_mask() -> np.ndarray:
-    guide = Image.open(SRC / "review/walk-guide-2x.png").convert("L").resize((W, H), Image.NEAREST)
-    walk = np.asarray(guide) > 127
-    for _ in range(5):                         # the guide is a thin centre line; the painted walks are wider
-        g = walk.copy()
-        g[1:] |= walk[:-1]; g[:-1] |= walk[1:]; g[:, 1:] |= walk[:, :-1]; g[:, :-1] |= walk[:, 1:]
-        walk = g
-    walk &= ~poly_mask([[(0, 0), (300, 0), (300, 330), (130, 760), (100, 905), (0, 905)]]) | poly_mask([FLIGHTS["lane_flights"]])
-    walk = walk | poly_mask([ATRIO, GROTTO_APRON, LANE_FOOT, ALCOVE], [LOOKOUT])
+    walk = poly_mask([ATRIO, GROTTO_DOOR, ALCOVE, LANE_FRONT, FLIGHTS["lane_flights"], *CLIMB, *GARDEN])
+    for x0, y0, x1, y1 in NOT_WALK:
+        walk[y0:y1, x0:x1] = False
+    walk |= poly_mask([LANE_FOOT])
     x0, y0, x1, y1 = FRONT_STAIR
     walk[y0:y1, x0:x1] = True
-    for x0, y0, x1, y1 in NOT_WALK:
+    for x0, y0, x1, y1 in PIERS + [CROSS]:
         walk[y0:y1, x0:x1] = False
     lane = poly_mask([FLIGHTS["lane_flights"]])
     walk[:LANE_EXIT_Y][lane[:LANE_EXIT_Y]] = False        # above the exit the lane section takes over
     return walk
+
+
+def standing_cutouts(ground: Image.Image) -> list[dict]:
+    """STANDING things copied out of the ground, so people behind them are covered."""
+    out = []
+    for name, (base, polys) in STANDING.items():
+        a = np.array(ground)
+        a[~poly_mask(polys)] = 0
+        Image.fromarray(a).save(OUT / f"{name}.png")
+        out.append({"image": f"{REL}/{name}.png", "base_y": base})
+    return out
 
 
 def main() -> None:
@@ -225,6 +283,7 @@ def main() -> None:
     ground.save(OUT / "ground.png")
     ground.save(ROOT / "art/painted/church_terrace/placer_canvas.png")
     overhead.save(OUT / "overhead.png")
+    cutouts += standing_cutouts(ground)
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
 
     # Props: the Placer owns props.json once it exists (Matt moves things); a fresh build seeds it from Chat's spots.
@@ -266,6 +325,8 @@ def main() -> None:
             w, dpt = FOOT[pr["id"]]
             x, y = pr["at"]
             solids.append({"x": x - w // 2, "y": y - dpt, "w": w, "h": dpt})
+    x0, y0, x1, y1 = TREE_TRUNK
+    solids.append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0})
     walk_rects = rects(walk)
     screen = {
         "id": SCREEN,

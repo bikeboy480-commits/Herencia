@@ -370,7 +370,7 @@
   "image": "assets/painted/props/side2_household.png",
   "at": [
    345,
-   734
+   838
   ],
   "owner": "Market vendor (household)",
   "purpose": "Weekly tianguis stall",
@@ -761,7 +761,7 @@
   "section": "vgb.section.square",
   "image": "assets/painted/props/paletas_y.png",
   "at": [
-   620,
+   664,
    790
   ],
   "owner": "Paletero",
