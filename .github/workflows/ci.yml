@@ -41,11 +41,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt pytest-xdist
-      # The placer tests rebuild shipped files in place, so they run alone, before the rest.
-      - name: Placer tests
-        run: python -m pytest -q tests/placer
+      - run: pip install -r requirements.txt
       - name: Validator tests
-        run: python -m pytest -q -n auto --ignore=tests/placer
+        run: python -m pytest -q
       - name: Validate content
         run: python tools/validate.py content --strict
