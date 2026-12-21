@@ -47,7 +47,7 @@ OUT['church']=[stand('vela_rezo','vgb.spr.abuela_3',(115,262),'up',A),
    walker('sacristana','vgb.spr.mujer_1',20,[(260,320),(560,320),(560,300)],None,A,waits={0:('up',8),1:('up',6)})]
 # --- climbing lane ---
 A=Author('climbing_lane',{})
-foot=(626,1072); top=(990,20); l1w=(40,360); l2w=(10,680)
+foot=(626,1072); top=(1020,20); l1w=(40,360); l2w=(10,680)
 OUT['climbing_lane']=[
    walker('abuela_escalera','vgb.spr.abuela_1',18,[foot,(760,700),(820,420),(760,700)],foot,A,waits={1:('right',6)}),
    walker('cargador','vgb.spr.res_repair',30,[top,(820,420),foot,(820,420)],top,A),

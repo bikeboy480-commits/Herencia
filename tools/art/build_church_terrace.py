@@ -64,7 +64,7 @@ PROP_INFO = {
 # What a prop blocks above its base: (width, depth) at 1x.
 FOOT = {"atrio_flower_stall": (140, 16), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
         "alcove_bench": (60, 8), "mirador_bench": (56, 8),
-        "atrio_pot_west_rear": (26, 8), "atrio_pot_west_front": (24, 8), "atrio_pot_east": (26, 8),
+        "atrio_pot_west_rear": (26, 8), "atrio_pot_west_front": (24, 5), "atrio_pot_east": (26, 8),
         "alcove_pot": (22, 8), "mirador_pot_east": (30, 8), "mirador_pot_west": (30, 8)}
 OVERHEAD = {"mirador_tree_canopy"}
 # Pots on the teal house's raised front ledge: no feet reach them, so they join the house cut-out.
@@ -103,11 +103,11 @@ CLIMB = [
      (740, 336), (773, 350), (797, 366), (808, 382), (840, 414)],
 ]
 GARDEN = [                                     # parish garden: gate, dirt path, the strip by the house, fountain path
-    [(646, 320), (646, 280), (644, 240), (636, 220), (430, 220), (430, 208), (640, 208), (662, 222), (670, 250), (670, 320)],
-    [(434, 210), (470, 210), (470, 276), (434, 276)],
+    [(646, 320), (646, 280), (644, 240), (636, 228), (430, 228), (430, 216), (640, 216), (662, 226), (670, 250), (670, 320)],
+    [(434, 216), (470, 216), (470, 276), (434, 276)],
 ]
 ALCOVE = [(944, 790), (1050, 790), (1072, 834), (1066, 838), (964, 838), (944, 814)]
-CROSS = (386, 926, 452, 945)                   # the atrial cross's stone base
+CROSS = (384, 926, 452, 948)                   # the atrial cross's stone base
 TREE_TRUNK = (984, 408, 1018, 417)             # the look-out tree
 PIERS = [(302, 958, 341, 1100), (531, 958, 570, 1100), (148, 800, 174, 813), (234, 800, 256, 813)]   # stair and grotto gate
 # Painted into the ground, but people pass behind them: cut out of the ground again, pixel for pixel, at their base
@@ -133,7 +133,8 @@ FLIGHTS = {
     "lane_flights": [(0, 760), (48, 760), (18, 876), (0, 876)],       # west of the stream
     "front_stair": [(334, 980), (536, 980), (536, 1098), (334, 1098)],
     "east_climb": [(728, 326), (860, 326), (860, 414), (790, 414), (790, 484), (960, 560), (960, 760), (900, 790),
-                   (930, 840), (760, 892), (690, 892), (690, 416), (728, 416)],
+                   (930, 840), (760, 892), (744, 892), (744, 870), (790, 838), (790, 740),
+                   (690, 740), (690, 416), (728, 416)],
 }
 CARVE_FROM_CLIMB = [((985, 428), (122, 40))]   # the look-out floor is flat, not stairs
 

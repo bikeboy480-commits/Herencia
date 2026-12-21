@@ -143,6 +143,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_PLAN_SECTION_ISOLATED / W_PLAN_LINK_AREA / W_PLAN_NO_SCREENS / W_PLAN_NO_PALETTE | Section without links in a multi-section area, linked to another area's section, at `painted` or later with no screens, or with no palette (D-055) |
 | W_SIGN_HIDDEN | More than a quarter of a sign's letter pixels fall on pixels other than its blank face (wires, vines, frame), so the word is hard to read (D-058) |
 | W_FIRST_LOOK_LONG / W_FIRST_LOOK_FAST / W_FIRST_LOOK_CUE | First-look shot (D-065) over 12 s; a pan faster than 160 px/s between keys; audio cue not in game/config/audio.json |
+| W_WALK_ISLAND / _TRAP / _PINCH / _EXIT / _STAIRS / _SOLID_EMPTY / _SOLID_PUSH / _THROUGH / _ROOF / _WATER / _STALE | Walk path checks on painted sections: unreachable ground, traps, openings under 10 px, exits and stairs without a way on, invisible walls, walking through things or over painted roofs and water (docs/painted/walk-paths.md). Findings kept on purpose are in `art/walk/accepted.json` |
 | W_STAIRS_SURFACE | Stair flight `surface` is not a key of the footsteps table in game/config/audio.json (the default footstep plays) |
 | W_PAINTED_NO_PALETTE / W_PAINTED_NO_SPAWN / W_PAINTED_LIGHTS / W_PAINTED_UNPLANNED / W_PALETTE_BASE | Painted screen colours not checked, section reachability not checked, more than 8 lights on a screen, spot placement not a need of its section, base palette that is itself a section palette (D-055) |
 

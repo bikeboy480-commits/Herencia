@@ -50,7 +50,7 @@ FOOT = [
     ("planter", (40, 14)), ("bench", (52, 12)), ("food_cart", (56, 16)), ("front_", (None, 24)),
     ("side2_", (None, 40)), ("cafe", (50, 16)), ("fuente", (80, 30)), ("paletas", (38, 12)),
     ("news", (50, 14)), ("shine", (30, 10)), ("car", (106, 22)), ("globos", (20, 8)),
-    ("tamales", (50, 12)), ("", (None, 8)),
+    ("tamales", (50, 6)), ("flowers", (None, 4)), ("", (None, 8)),
 ]
 
 # Screen ids by grid cell (column, row); square_01/02 keep the ids of the first two paintings.
@@ -86,7 +86,7 @@ EXTRA = {
         ],
     },
     "vgb.screen.square_02": {
-        "solids": [[0, 232, 46, 30], [166, 240, 12, 12], [484, 240, 12, 12], [588, 266, 52, 22], [547, 372, 14, 14]],
+        "solids": [[0, 232, 46, 30]],
     },
     # the main street mouth leads down the main street (tools/art/build_main_street.py)
     "vgb.screen.square_08": {

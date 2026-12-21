@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import night_kit  # noqa: E402
@@ -121,12 +121,42 @@ def _initial_pieces(man: dict, pal, pal_lab) -> list[dict]:
     return out
 
 
+# Walk, 1x, corrected by hand on the painting: Chat's mask ran over the hillside, the stair's walls and the inside of
+# the mill, and left out half of the ramp's paving.
+WEST_STAIR = [(138, 142), (158, 142), (170, 158), (200, 177), (225, 193), (246, 200), (246, 224), (236, 222),
+              (200, 203), (170, 184), (158, 174), (138, 164)]          # treads between the two stair walls
+WALK_CLOSED = [
+    [(131, 92), (243, 92), (243, 228), (131, 228)],                    # hillside and stair walls (the stair is added back)
+    [(236, 150), (236, 186), (246, 184), (262, 174), (290, 169), (330, 167), (330, 150)],     # kerb by the ramp
+    [(327, 150), (693, 150), (693, 214), (327, 214)],                  # inside the mill, the stall kitchen and the house
+    [(690, 150), (704, 168), (716, 174), (728, 184), (731, 202), (741, 214), (757, 221), (776, 224), (776, 150)],
+    [(176, 372), (232, 372), (232, 400), (176, 400)],                  # flower tins on the slope
+    [(135, 388), (879, 388), (879, 400), (135, 400)],                  # the parapet's face
+]
+WALK_OPEN = [
+    WEST_STAIR,
+    [(128, 142), (140, 142), (140, 164), (128, 164)],                  # from the lane through the gate
+    [(162, 228), (252, 228), (252, 384), (244, 374), (226, 356), (196, 344), (178, 338), (170, 310), (162, 285)],
+]
+
+
+def trace(walk: np.ndarray) -> np.ndarray:
+    for polys, value in ((WALK_CLOSED, False), (WALK_OPEN, True)):
+        for poly in polys:
+            im = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(im).polygon(poly, fill=255)
+            walk[np.asarray(im) > 0] = value
+    return walk
+
+
 def flights(mask: np.ndarray) -> list[dict]:
     from build_riverside_west import flights as _f
     out = _f(mask)
     names = ["west_steps", "lane_stair"] if len(out) == 2 else [f"steps_{i}" for i in range(len(out))]
     for f, nm in zip(out, names):
         f["id"] = nm
+        if nm == "west_steps":          # climbs to the left, and only the treads are stairs
+            f["area"], f["rises"] = [list(p) for p in WEST_STAIR], "left"
     return out
 
 
@@ -210,6 +240,7 @@ def main() -> None:
         if r and f not in FIXED:
             q = _rect(r)
             walk[q["y"]:q["y"] + q["h"], q["x"]:q["x"] + q["w"]] = True
+    walk = trace(walk)
     g = np.asarray(ground).copy()
     assert g[..., 3].min() == 255, "ground has holes"
     if PASTE_STRIP:

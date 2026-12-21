@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 from . import buildings as bld
 from . import density, edges
 from . import signs as sign_text
+from . import walk as walk_paths
 from .model import Id, Local, pointer
 
 PLAN_GROUPS = (("areas", "area"), ("routes", "route"), ("palettes", "palette"), ("sections", "section"),
@@ -26,6 +27,19 @@ JOIN_TOLERANCE = 8      # pixels along a shared edge where the two walk outlines
 SIGN_HIDDEN = 0.25      # share of a sign's letters that may fall on pixels other than its blank face
 SIZE_TABLE = Path(__file__).resolve().parents[3] / "art" / "scale" / "size-table.json"
 EDGE_AUDIT = Path(__file__).resolve().parents[3] / "art" / "edges" / "audit.json"
+WALK_ACCEPTED = Path(__file__).resolve().parents[3] / "art" / "walk" / "accepted.json"
+WALK_SAY = {
+    "island": "{n} px of walkable ground cannot be reached (box {box})",
+    "trap": "feet can get in but not out again (box {box})",
+    "pinch": "{n} px of ground lies behind an opening narrower than the player can steer through (box {box})",
+    "exit": "feet reach only {n} px of exit {loc} (box {box})",
+    "stairs": "flight {loc} has no way on at its foot or its head (box {box})",
+    "solid_push": "solids push the feet onto closed ground (box {box})",
+    "solid_empty": "a solid with nothing standing in it: feet stop at thin air (box {box})",
+    "through": "feet walk through the foot of {loc} (box {box})",
+    "roof": "{n} px of walkable ground is painted as roof (box {box})",
+    "water": "{n} px of walkable ground is painted as water (box {box})",
+}
 PROP_REACH = 12         # a ground prop's base must be on, or this close to, the walk outline
 OFF_GROUND_ANCHORS = ("roof", "eave", "lawn", "bed")   # props that stand away from the walk outline by design
 NO_OWNER = {"none", "nobody", "n/a", "na", "unknown", "tbd", "-", "--"}
@@ -198,6 +212,7 @@ class PaintedChecker:
             by_section[s["section"]].append((s, ctx, p))
         for sec, items in by_section.items():
             self._check_reach(sec, items)
+            self._check_walk_paths(sec, items)
         self._check_returns(by_section)
         self._check_closed_cutouts()
         self._check_placements(by_section)
@@ -955,6 +970,37 @@ class PaintedChecker:
                 if not reach[max(0, r0):r1 + 1, max(0, c0):c1 + 1].any():
                     v.err("E_PAINTED_UNREACHABLE", ctx, f"{p}/exits/{j}", "exit {loc} cannot be reached",
                           loc=Local(e["id"]))
+
+    # ------------------------------------------------------------------ walk paths (docs/painted/walk-paths.md)
+    def _check_walk_paths(self, section, items):
+        """Walks the section as the game does and warns where the outline and the picture disagree. Findings kept on
+        purpose are listed in art/walk/accepted.json."""
+        v = self.v
+        s, ctx, p = items[0]
+        if any(not poly for scr, _, _ in items for poly in scr["ground"]):
+            return
+        area = walk_paths.Section([scr for scr, _, _ in items],
+                                  [pr for pr, pctx, _ in self.props if pr["section"] == section and pctx.pack is ctx.pack],
+                                  lambda rel: v.art.image(ctx.pack, rel))
+        if not area.reached.any():
+            return      # no spawn on open ground: reported above
+        new, stale = walk_paths.split_accepted(area.findings(), self.walk_accepted().get(section, []))
+        for f in new:
+            v.warn("W_WALK_" + f.check.upper(), ctx, p + "/ground", "{id}: " + WALK_SAY[f.check], id=Id(section), n=f.n,
+                   box="{},{}-{},{}".format(*f.box), loc=Local(f.name.replace(" ", "_") or "-"))
+        if area.complete:
+            for a in stale:
+                v.warn("W_WALK_STALE", ctx, p + "/ground", "{id}: nothing matches the accepted {check} at {at} any more; "
+                       "remove it from art/walk/accepted.json", id=Id(section), check=a["check"],
+                       at="{},{}".format(*a["at"]))
+
+    def walk_accepted(self):
+        if getattr(self, "_walk_accepted", None) is None:
+            try:
+                self._walk_accepted = json.loads(WALK_ACCEPTED.read_text(encoding="utf-8")).get("sections", {})
+            except (OSError, ValueError):
+                self._walk_accepted = {}
+        return self._walk_accepted
 
     # ------------------------------------------------------------------ plan placements
     def _check_placements(self, by_section):

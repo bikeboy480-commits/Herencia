@@ -146,6 +146,33 @@ def widen_side_lanes(walk: np.ndarray) -> np.ndarray:
     return walk
 
 
+# Above the flights Chat's mask ran over the bushes; the paving's left edge, traced (x, y) from the top down.
+TOP_EDGE = [(1012, 0), (1006, 20), (990, 34), (975, 52), (962, 66), (955, 80), (940, 95), (925, 112), (910, 122),
+            (897, 138), (895, 150), (888, 158), (882, 171)]
+KERB = 10                # the raised kerb stones along both sides of the main lane, kept out of the walk
+MOUTHS = ((360, 452), (664, 760), (1056, 1088))      # rows where a side lane or the foot opens on the left: no kerb there
+
+
+def trim_main_lane(walk: np.ndarray) -> np.ndarray:
+    """Feet stay on the steps: off the kerb stones and, at the top, off the bushes."""
+    walk = walk.copy()
+    ys = [y for _, y in TOP_EDGE]
+    for y in range(H):
+        xs = np.nonzero(walk[y])[0]
+        if not len(xs):
+            continue
+        right = int(xs[-1])
+        gaps = np.nonzero(~walk[y, :right + 1])[0]
+        left = int(gaps[-1]) + 1 if len(gaps) else 0
+        if y < 1056:
+            walk[y, right - KERB + 1:right + 1] = False
+        if y < ys[-1]:
+            walk[y, :int(np.interp(y, ys, [x for x, _ in TOP_EDGE]))] = False
+        elif not any(a <= y < b for a, b in MOUTHS):
+            walk[y, left:left + KERB] = False
+    return walk
+
+
 # Houses a side lane passes behind -> (first, last) row of that lane's walk behind the house. The cut-out sorts at
 # the last row: people on the stair further down are always in front.
 BEHIND = {
@@ -200,6 +227,7 @@ def main() -> None:
             Image.fromarray(a).save(OUT / f"{name}.png")
             cutouts.append({"image": f"{REL}/{name}.png", "base_y": BEHIND[stem][1], "fade_behind": True})
         walk &= ~(art & ~hidden)                         # nobody stands on a wall, a doorstep pot or a basket
+    walk = trim_main_lane(walk)
     for _, _, im in houses:
         ground.alpha_composite(im)
     ground.save(OUT / "ground.png")
