@@ -29,7 +29,7 @@ Art assets follow [art-asset-contract.md](art-asset-contract.md) and the dialogu
 | Step | Who | Where |
 |---|---|---|
 | Author or edit a pack | Assigned content specialist under Headquarters | `herencia-content`, on a feature branch |
-| Validate | CI on every push and PR (see 9.4) | GitHub Actions |
+| Validate | CI on PRs and main when content changes (see 9.4) | GitHub Actions |
 | Review and merge | Matt, without reading sealed content | GitHub PR |
 | Engine, schema and validator changes | Claude | `herencia` |
 
@@ -768,11 +768,16 @@ Each issue line is `SEVERITY CODE pack file#pointer [object id]: message`. The p
 
 ### 9.4 CI for herencia-content (setup needed)
 
-`herencia` is private, so the content repo's workflow needs read access to it. Matt adds a repository secret `HERENCIA_READ_TOKEN` (a fine-grained token with read-only Contents access to `Herencia`) to `herencia-content`, then this workflow runs the validator, redacted, on every push and PR:
+`Herencia` is public (2026-12-21) and `herencia-content` stays private. The content workflow still checks `Herencia` out with the repository secret `HERENCIA_READ_TOKEN` (read-only Contents), set up while it was private; it can be dropped now. Then this workflow runs the validator, redacted, on PRs (not drafts) and pushes to main that change `content/` (the core of it; the live file also cancels replaced runs):
 
 ```yaml
 name: Validate content
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  pull_request:
+    paths: ["content/**"]
 jobs:
   validate:
     runs-on: ubuntu-latest

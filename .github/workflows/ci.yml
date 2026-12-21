@@ -1,42 +1,48 @@
 name: CI
 
+# Python side: validator tests and content validation. The Godot tests are in godot.yml.
+# Each job costs whole Actions minutes, so runs are limited to files that can change the result.
+# If a test starts reading a new folder, add that folder to the paths below.
 on:
   push:
     branches: [main]
+    paths: &paths
+      - ".github/workflows/ci.yml"
+      - "art/**"
+      - "content/**"
+      - "game/**"
+      - "schemas/**"
+      - "tests/**"
+      - "tools/**"
+      - "docs/content-authoring-spec.md"
+      - "status/board.json"
+      - "requirements.txt"
+      - "pyproject.toml"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: *paths
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run it replaces. Runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 
 jobs:
   validator:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+          cache: pip
       - run: pip install -r requirements.txt
       - name: Validator tests
         run: python -m pytest -q
       - name: Validate content
         run: python tools/validate.py content --strict
-
-  godot:
-    runs-on: ubuntu-latest
-    env:
-      GODOT_VERSION: "4.7.2"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
-        id: godot-cache
-        with:
-          path: ~/godot
-          key: godot-${{ env.GODOT_VERSION }}
-      - name: Download Godot
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p ~/godot && cd ~/godot
-          curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          unzip -q g.zip && rm g.zip && mv Godot_v*_linux.x86_64 godot
-      - name: Import project
-        run: ~/godot/godot --headless --path game --import
-      - name: Godot tests
-        run: ~/godot/godot --headless --path game --script res://tests/run_tests.gd
