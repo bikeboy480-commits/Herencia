@@ -255,12 +255,15 @@ def ground_h(X, Y):
         h = PLAT_H                                                    # grotto enclosure, against the lane wall
     elif GARD["x0"] <= X <= GARD["x1"] and GARD["y0"] <= Y <= GARD["y1"]:
         h = GARD["h"]
-    elif X <= 48.0 and Y < GARD["y0"]:
-        h = PLAT_H if Y < GARD["y0"] - 5.0 else hill_h(X, Y)
-    elif X > 48.0:
-        h = east_h(Y)
+    elif (X <= 48.0 and Y < GARD["y0"]) or X > 48.0:
+        # Matt 16:35Z: no hard cliff between the church ground and the east slope. A soft bank: flat church
+        # ground west of X45, the terraced east slope from X51, smoothstep between.
+        west = PLAT_H if Y < GARD["y0"] - 5.0 else hill_h(X, Y)
+        east = east_h(Y)
         if Y > P_Y1:
-            h = max(h, hill_h(X, Y))
+            east = max(east, hill_h(X, Y))
+        t = min(1.0, max(0.0, (X - 45.0) / 6.0)); t = t * t * (3 - 2 * t)
+        h = west + (east - west) * t
     else:
         h = hill_h(X, Y)
     dc, zc, _ = climb_near(p)
