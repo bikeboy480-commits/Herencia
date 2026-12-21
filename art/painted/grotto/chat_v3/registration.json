@@ -68,6 +68,23 @@
       ]
     },
     {
+      "file": "layers/gate-wall.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        468,
+        1150
+      ],
+      "visible_bounds_2x_xywh": [
+        416,
+        996,
+        104,
+        154
+      ]
+    },
+    {
       "file": "layers/grille-and-piers.png",
       "origin": [
         0,

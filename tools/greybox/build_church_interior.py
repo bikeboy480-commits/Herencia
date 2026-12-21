@@ -46,14 +46,29 @@ WALL_LAYERS = {
     "piers_350": ("crossing_pier",),
 }
 
-# Walkable floor (feet), section pixels. The sanctuary (steps, platform, altar) stays off limits.
+# Walkable floor (feet), section pixels. The altar steps and platform are open (flag 198).
 GROUND = [
     [[34, 244], [200, 244], [200, 304], [488, 304], [488, 244], [654, 244], [654, 338], [34, 338]],
+    [[214, 226], [474, 226], [474, 306], [214, 306]],   # up the altar steps to the platform, in front of the vases
     [[84, 338], [604, 338], [604, 708], [84, 708]],
     [[300, 708], [376, 708], [376, 735], [300, 735]],
 ]
+# Lamps, candles and window light after dark.
+LIGHTS = [
+    {"at": [340, 150], "radius": 200, "strength": 1.0, "height": 60},
+    {"at": [115, 228], "radius": 70, "strength": 1.0, "height": 15},
+    {"at": [122, 150], "radius": 60, "strength": 0.6, "height": 40},
+    {"at": [568, 150], "radius": 60, "strength": 0.6, "height": 40},
+    {"at": [560, 232], "radius": 50, "strength": 0.6, "height": 20},
+    {"at": [250, 430], "radius": 140, "strength": 0.6, "height": 120},
+    {"at": [430, 430], "radius": 140, "strength": 0.6, "height": 120},
+    {"at": [250, 600], "radius": 130, "strength": 0.5, "height": 120},
+    {"at": [430, 600], "radius": 130, "strength": 0.5, "height": 120},
+    {"at": [110, 630], "radius": 60, "strength": 0.6, "height": 20},
+    {"at": [580, 610], "radius": 60, "strength": 0.6, "height": 20},
+]
 SOLIDS = [
-    (200, 226, 288, 80),          # sanctuary: platform, steps, altar
+    (294, 226, 102, 16),          # altar table
     (204, 345, 104, 320),         # west pew block
     (380, 345, 104, 320),         # east pew block
     (142, 332, 24, 20), (522, 332, 24, 20),          # crossing piers
@@ -146,9 +161,11 @@ def main() -> None:
         "origin": [0, 0],
         "size": [W, H],
         "image": "assets/painted/church/ground.png",
+        "lights": LIGHTS,
         "cutouts": cutouts,
         "ground": GROUND,
         "solids": solids,
+        "stairs": [{"id": "altar_steps", "area": [[214, 250], [474, 250], [474, 301], [214, 301]]}],
         "first_look": first_look,
         "spawns": [{"id": "from_square", "at": [338, 700], "facing": "up"}],
         "exits": [{"id": "to_square", "rect": {"x": 300, "y": 726, "w": 76, "h": 10},
@@ -158,7 +175,7 @@ def main() -> None:
             "id": "north_wall", "wall": {"x": 30, "y": 0, "w": 630, "h": 240}, "storeys": 3,
             "doors": [], "windows": [], "roof_kind": "flat",
         }],
-        "tags": ["sandbox"],
+        "tags": ["sandbox", "interior"],
     }
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
