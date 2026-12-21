@@ -137,8 +137,9 @@ for o in bpy.data.objects:
         o.data.materials.clear(); o.data.materials.append(mat(C["cap"]))
 
 # CUTAWAY, church: from the game camera the church (tower 15 m, nave 9 m, dome) hides the whole passage and the back
-# yard, so inside the grotto it is cut down to a 4 m stub with a dark cut top, the way room views drop near walls.
-CUT = GH + 4.0
+# yard. This is its own area, so the church is not drawn (Matt 16:43Z): only a 1 m plinth of its walls stays as the
+# passage's east edge, and everything past it is dark (fades out like the edges of the room views).
+CUT = GH + 1.0
 for o in list(bpy.data.objects):
     if o.type != "MESH" or o.name == "ground" or o.name.startswith(("lane", "climb", "grotto", "gate", "garden")):
         continue
@@ -146,12 +147,12 @@ for o in list(bpy.data.objects):
     cx = (min(v.x for v in lc) + max(v.x for v in lc)) / 2; cy = (min(v.y for v in lc) + max(v.y for v in lc)) / 2
     if 29.0 <= cx <= 49.0 and 8.0 <= cy <= 39.0 and max(v.z for v in lc) > GH + 0.3:
         bpy.data.objects.remove(o, do_unlink=True)
-for (col, x0, x1, y0, y1) in (((104, 98, 108), 29.5, 34.1, 8.7, 13.3), ((228, 214, 186), 30.5, 44.0, 9.3, 33.3),
-                              ((228, 214, 186), 27.5, 47.0, 20.3, 28.3), ((236, 228, 210), 44.0, 48.6, 11.3, 19.8)):
+for (col, x0, x1, y0, y1) in (((104, 98, 108), 29.5, 34.1, 8.7, 13.3), ((150, 140, 126), 30.5, 44.0, 9.3, 33.3),
+                              ((150, 140, 126), 27.5, 47.0, 20.3, 28.3), ((150, 140, 126), 44.0, 48.6, 11.3, 19.8)):
     box(col, x0, x1, y0, y1, GH - 1, CUT, "church_stub")
-    box((34, 30, 34), x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, CUT, CUT + 0.05, "church_cut")
-cyl((228, 214, 186), (37.25, 33.3), 5.0, GH - 1, CUT, 24, "apse_stub")
-cyl((34, 30, 34), (37.25, 33.3), 4.95, CUT, CUT + 0.05, 24, "apse_cut")
+    box((14, 12, 16), x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, CUT, CUT + 0.05, "church_cut")
+cyl((150, 140, 126), (37.25, 33.3), 5.0, GH - 1, CUT, 24, "apse_stub")
+cyl((14, 12, 16), (37.25, 33.3), 4.95, CUT, CUT + 0.05, 24, "apse_cut")
 
 # ---------------------------------------------------------------- front: the shrine garden
 RX0, RX1, RY0, RY1 = 21.0, 25.0, 18.6, 21.0                 # rock shrine in the NW corner, facing the gate
