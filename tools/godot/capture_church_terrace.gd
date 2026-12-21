@@ -1,5 +1,5 @@
-## Screenshots of the church terrace (vgb.section.church_terrace): up from the square, the atrio, walking behind the
-## stall and the cart, both side stairways, the look-out, into the church and back out, then down to the square.
+## Screenshots of the church terrace v8 (vgb.section.church_terrace): up from the square, the atrio, the grotto gate,
+## the lane foot, the east climb, the look-out, the parish garden, through the grotto gate and up the lane.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_church_terrace.gd -- <out_dir>
 extends SceneTree
 
@@ -43,31 +43,27 @@ func _run() -> void:
 	await create_timer(0.4).timeout
 	scene.camera.snap_now()
 	await _shot("1_up_from_the_square")
-	_face(scene, Vector2(330, 600), "up")
-	await _shot("2_atrio")
-	_face(scene, Vector2(90, 640), "left")
-	await _shot("3_behind_the_flower_stall")
-	_face(scene, Vector2(480, 610), "right")
-	await _shot("4_behind_the_cart")
-	_face(scene, Vector2(60, 300), "up")
-	await _shot("5_west_stairs")
-	_face(scene, Vector2(640, 330), "up")
-	await _shot("6_east_stairs")
-	_face(scene, Vector2(560, 200), "left")
-	await _shot("7_lookout")
-	scene.player.position = Vector2(327, 534)
+	for shot in [["2_atrio", Vector2(435, 900), "up"], ["3_grotto_gate", Vector2(203, 832), "up"],
+			["4_lane_foot", Vector2(40, 880), "up"], ["5_behind_the_stall", Vector2(130, 940), "left"],
+			["6_climb_low", Vector2(820, 830), "up"], ["7_climb_mid", Vector2(800, 600), "up"],
+			["8_lookout", Vector2(960, 430), "up"], ["9_parish_gate", Vector2(660, 330), "up"],
+			["10_parish_garden", Vector2(520, 240), "up"]]:
+		_face(scene, shot[1], shot[2])
+		await _shot(shot[0])
+	scene.player.position = Vector2(203, 840)
 	await process_frame
-	await _walk_through(Vector2(327, 522))
-	await create_timer(14.0).timeout  # first entry plays the church's first-look sweep (D-065)
-	await _shot("8_into_the_church")
-	var s2: Node = current_scene
-	s2.player.position = Vector2(338, 715)
+	await _walk_through(Vector2(203, 805))
+	await _shot("11_into_the_grotto")
+	PaintedTravel.go("vgb.section.church_terrace", "vgb.screen.church_terrace_01", "from_lane", 0.4)
+	var t: Node = load("res://scenes/painted_square/square_screen.tscn").instantiate()
+	current_scene.queue_free()
+	root.add_child(t)
+	current_scene = t
+	await create_timer(0.4).timeout
+	t.camera.snap_now()
+	await _shot("12_back_from_the_lane")
+	t.player.position = Vector2(22, 820)
 	await process_frame
-	await _walk_through(Vector2(338, 731))
-	await _shot("9_back_out_on_the_atrio")
-	var s3: Node = current_scene
-	s3.player.position = Vector2(324, 720)
-	await process_frame
-	await _walk_through(Vector2(324, 733))
-	await _shot("10_down_to_the_square")
+	await _walk_through(Vector2(22, 803))
+	await _shot("13_up_into_the_lane")
 	quit()

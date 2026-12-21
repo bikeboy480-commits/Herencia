@@ -7,311 +7,1402 @@
    "id": "vgb.screen.church_terrace_01",
    "section": "vgb.section.church_terrace",
    "origin": [0, 0],
-   "size": [688, 704],
+   "size": [1220, 1115],
    "image": "assets/painted/church_terrace/ground.png",
+   "overhead": "assets/painted/church_terrace/overhead.png",
    "night_glow": "assets/painted/church_terrace/night_glow.png",
    "lights": [
     {
-     "at": [327, 515],
-     "radius": 130,
+     "at": [490, 830],
+     "radius": 150,
      "strength": 1.1,
      "height": 70
     },
     {
-     "at": [543, 520],
+     "at": [708, 830],
      "radius": 70,
      "strength": 0.8,
      "height": 50
     },
     {
-     "at": [246, 640],
-     "radius": 60,
-     "strength": 0.9,
-     "height": 10
-    },
-    {
-     "at": [218, 640],
+     "at": [203, 770],
      "radius": 90,
      "strength": 0.9,
-     "height": 60
+     "height": 30
     },
     {
-     "at": [430, 640],
-     "radius": 90,
-     "strength": 0.9,
-     "height": 60
-    },
-    {
-     "at": [475, 612],
+     "at": [130, 880],
      "radius": 70,
-     "strength": 0.8,
-     "height": 30
-    },
-    {
-     "at": [62, 600],
-     "radius": 60,
      "strength": 0.6,
      "height": 30
     },
     {
-     "at": [560, 175],
-     "radius": 100,
-     "strength": 0.8,
-     "height": 60
+     "at": [802, 672],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 50
     },
     {
-     "at": [642, 380],
+     "at": [833, 565],
      "radius": 80,
-     "strength": 0.6,
-     "height": 60
+     "strength": 0.7,
+     "height": 50
     },
     {
-     "at": [60, 340],
+     "at": [686, 457],
      "radius": 80,
+     "strength": 0.7,
+     "height": 50
+    },
+    {
+     "at": [737, 380],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 50
+    },
+    {
+     "at": [857, 380],
+     "radius": 90,
+     "strength": 0.7,
+     "height": 50
+    },
+    {
+     "at": [720, 272],
+     "radius": 80,
+     "strength": 0.7,
+     "height": 50
+    },
+    {
+     "at": [985, 800],
+     "radius": 70,
      "strength": 0.6,
-     "height": 60
+     "height": 40
     }
    ],
    "cutouts": [
     {
-     "image": "assets/painted/church_terrace/lookout_tree.png",
-     "base_y": 181
+     "image": "assets/painted/church_terrace/house_parish.png",
+     "base_y": 214,
+     "fade_behind": true
     },
     {
-     "image": "assets/painted/church_terrace/mirador_stone_parapet.png",
-     "base_y": 184
+     "image": "assets/painted/church_terrace/parish_orange_east.png",
+     "base_y": 215,
+     "fade_behind": true
     },
     {
-     "image": "assets/painted/church_terrace/mirador_bougainvillea_east.png",
-     "base_y": 185
+     "image": "assets/painted/church_terrace/parish_orange_west.png",
+     "base_y": 238,
+     "fade_behind": true
     },
     {
-     "image": "assets/painted/church_terrace/mirador_bougainvillea_west.png",
-     "base_y": 185
+     "image": "assets/painted/church_terrace/parish_orange_far_east.png",
+     "base_y": 269,
+     "fade_behind": true
     },
     {
-     "image": "assets/painted/church_terrace/mirador_bench.png",
-     "base_y": 186
+     "image": "assets/painted/church_terrace/house_east_roof_upper.png",
+     "base_y": 405,
+     "fade_behind": true
     },
     {
-     "image": "assets/painted/church_terrace/parish_church_locked.png",
-     "base_y": 520
+     "image": "assets/painted/church_terrace/mirador_balustrade_rear.png",
+     "base_y": 405
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_tree_trunk.png",
+     "base_y": 417,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/church_terrace/mirador_balustrade_front.png",
+     "base_y": 465
+    },
+    {
+     "image": "assets/painted/church_terrace/house_east_roof_middle.png",
+     "base_y": 541,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/church_terrace/house_east_upper.png",
+     "base_y": 741,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/church_terrace/grotto_gate_arch_and_piers.png",
+     "base_y": 811
+    },
+    {
+     "image": "assets/painted/church_terrace/grotto_gate_leaf_left.png",
+     "base_y": 811
+    },
+    {
+     "image": "assets/painted/church_terrace/grotto_gate_leaf_right.png",
+     "base_y": 811
+    },
+    {
+     "image": "assets/painted/church_terrace/church.png",
+     "base_y": 839,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/church_terrace/tower.png",
+     "base_y": 839
+    },
+    {
+     "image": "assets/painted/church_terrace/house_east_white.png",
+     "base_y": 859,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/church_terrace/house_east_teal.png",
+     "base_y": 1041,
+     "fade_behind": true
     }
    ],
    "ground": [
     [
-     [448, 184],
-     [456, 184],
-     [456, 188],
-     [448, 188]
+     [492, 208],
+     [644, 208],
+     [644, 212],
+     [492, 212]
     ],
     [
-     [504, 184],
-     [532, 184],
-     [532, 188],
-     [504, 188]
+     [468, 212],
+     [660, 212],
+     [660, 216],
+     [468, 216]
     ],
     [
-     [596, 184],
-     [620, 184],
-     [620, 188],
-     [596, 188]
+     [464, 216],
+     [668, 216],
+     [668, 220],
+     [464, 220]
     ],
     [
-     [672, 184],
-     [688, 184],
-     [688, 188],
-     [672, 188]
+     [460, 220],
+     [672, 220],
+     [672, 224],
+     [460, 224]
     ],
     [
-     [448, 188],
-     [688, 188],
-     [688, 200],
-     [448, 200]
+     [456, 224],
+     [676, 224],
+     [676, 228],
+     [456, 228]
     ],
     [
-     [452, 200],
-     [688, 200],
-     [688, 204],
-     [452, 204]
+     [452, 228],
+     [676, 228],
+     [676, 232],
+     [452, 232]
     ],
     [
-     [596, 204],
-     [688, 204],
-     [688, 520],
-     [596, 520]
+     [452, 232],
+     [492, 232],
+     [492, 236],
+     [452, 236]
     ],
     [
-     [4, 520],
-     [684, 520],
-     [684, 592],
-     [4, 592]
+     [640, 232],
+     [676, 232],
+     [676, 236],
+     [640, 236]
     ],
     [
-     [0, 592],
-     [684, 592],
-     [684, 636],
-     [0, 636]
+     [448, 236],
+     [476, 236],
+     [476, 240],
+     [448, 240]
     ],
     [
-     [4, 636],
-     [684, 636],
-     [684, 700],
-     [4, 700]
+     [652, 236],
+     [676, 236],
+     [676, 248],
+     [652, 248]
     ],
     [
-     [236, 700],
-     [412, 700],
-     [412, 704],
-     [236, 704]
+     [448, 240],
+     [472, 240],
+     [472, 244],
+     [448, 244]
+    ],
+    [
+     [444, 244],
+     [472, 244],
+     [472, 248],
+     [444, 248]
+    ],
+    [
+     [440, 248],
+     [468, 248],
+     [468, 280],
+     [440, 280]
+    ],
+    [
+     [648, 248],
+     [676, 248],
+     [676, 252],
+     [648, 252]
+    ],
+    [
+     [648, 252],
+     [672, 252],
+     [672, 276],
+     [648, 276]
+    ],
+    [
+     [644, 276],
+     [672, 276],
+     [672, 304],
+     [644, 304]
+    ],
+    [
+     [444, 280],
+     [464, 280],
+     [464, 284],
+     [444, 284]
+    ],
+    [
+     [448, 284],
+     [460, 284],
+     [460, 288],
+     [448, 288]
+    ],
+    [
+     [644, 304],
+     [680, 304],
+     [680, 308],
+     [644, 308]
+    ],
+    [
+     [644, 308],
+     [704, 308],
+     [704, 312],
+     [644, 312]
+    ],
+    [
+     [644, 312],
+     [720, 312],
+     [720, 316],
+     [644, 316]
+    ],
+    [
+     [648, 316],
+     [736, 316],
+     [736, 320],
+     [648, 320]
+    ],
+    [
+     [648, 320],
+     [748, 320],
+     [748, 324],
+     [648, 324]
+    ],
+    [
+     [652, 324],
+     [752, 324],
+     [752, 328],
+     [652, 328]
+    ],
+    [
+     [652, 328],
+     [760, 328],
+     [760, 332],
+     [652, 332]
+    ],
+    [
+     [656, 332],
+     [768, 332],
+     [768, 336],
+     [656, 336]
+    ],
+    [
+     [672, 336],
+     [776, 336],
+     [776, 340],
+     [672, 340]
+    ],
+    [
+     [692, 340],
+     [780, 340],
+     [780, 344],
+     [692, 344]
+    ],
+    [
+     [712, 344],
+     [784, 344],
+     [784, 348],
+     [712, 348]
+    ],
+    [
+     [728, 348],
+     [788, 348],
+     [788, 352],
+     [728, 352]
+    ],
+    [
+     [736, 352],
+     [792, 352],
+     [792, 356],
+     [736, 356]
+    ],
+    [
+     [744, 356],
+     [796, 356],
+     [796, 360],
+     [744, 360]
+    ],
+    [
+     [752, 360],
+     [800, 360],
+     [800, 364],
+     [752, 364]
+    ],
+    [
+     [760, 364],
+     [804, 364],
+     [804, 368],
+     [760, 368]
+    ],
+    [
+     [764, 368],
+     [808, 368],
+     [808, 372],
+     [764, 372]
+    ],
+    [
+     [772, 372],
+     [808, 372],
+     [808, 388],
+     [772, 388]
+    ],
+    [
+     [768, 388],
+     [816, 388],
+     [816, 392],
+     [768, 392]
+    ],
+    [
+     [764, 392],
+     [832, 392],
+     [832, 396],
+     [764, 396]
+    ],
+    [
+     [760, 396],
+     [848, 396],
+     [848, 400],
+     [760, 400]
+    ],
+    [
+     [968, 396],
+     [1004, 396],
+     [1004, 400],
+     [968, 400]
+    ],
+    [
+     [1072, 396],
+     [1076, 396],
+     [1076, 400],
+     [1072, 400]
+    ],
+    [
+     [752, 400],
+     [868, 400],
+     [868, 404],
+     [752, 404]
+    ],
+    [
+     [928, 400],
+     [1044, 400],
+     [1044, 404],
+     [928, 404]
+    ],
+    [
+     [1052, 400],
+     [1080, 400],
+     [1080, 404],
+     [1052, 404]
+    ],
+    [
+     [748, 404],
+     [884, 404],
+     [884, 408],
+     [748, 408]
+    ],
+    [
+     [908, 404],
+     [1080, 404],
+     [1080, 408],
+     [908, 408]
+    ],
+    [
+     [744, 408],
+     [1080, 408],
+     [1080, 412],
+     [744, 412]
+    ],
+    [
+     [740, 412],
+     [1084, 412],
+     [1084, 416],
+     [740, 416]
+    ],
+    [
+     [736, 416],
+     [784, 416],
+     [784, 420],
+     [736, 420]
+    ],
+    [
+     [800, 416],
+     [1092, 416],
+     [1092, 420],
+     [800, 420]
+    ],
+    [
+     [732, 420],
+     [776, 420],
+     [776, 424],
+     [732, 424]
+    ],
+    [
+     [808, 420],
+     [1096, 420],
+     [1096, 424],
+     [808, 424]
+    ],
+    [
+     [728, 424],
+     [772, 424],
+     [772, 428],
+     [728, 428]
+    ],
+    [
+     [824, 424],
+     [1096, 424],
+     [1096, 428],
+     [824, 428]
+    ],
+    [
+     [724, 428],
+     [768, 428],
+     [768, 432],
+     [724, 432]
+    ],
+    [
+     [840, 428],
+     [1096, 428],
+     [1096, 432],
+     [840, 432]
+    ],
+    [
+     [720, 432],
+     [764, 432],
+     [764, 436],
+     [720, 436]
+    ],
+    [
+     [856, 432],
+     [1096, 432],
+     [1096, 436],
+     [856, 436]
+    ],
+    [
+     [720, 436],
+     [760, 436],
+     [760, 440],
+     [720, 440]
+    ],
+    [
+     [876, 436],
+     [1092, 436],
+     [1092, 440],
+     [876, 440]
+    ],
+    [
+     [716, 440],
+     [756, 440],
+     [756, 444],
+     [716, 444]
+    ],
+    [
+     [884, 440],
+     [1088, 440],
+     [1088, 444],
+     [884, 444]
+    ],
+    [
+     [716, 444],
+     [752, 444],
+     [752, 448],
+     [716, 448]
+    ],
+    [
+     [892, 444],
+     [1076, 444],
+     [1076, 448],
+     [892, 448]
+    ],
+    [
+     [712, 448],
+     [748, 448],
+     [748, 456],
+     [712, 456]
+    ],
+    [
+     [904, 448],
+     [1064, 448],
+     [1064, 452],
+     [904, 452]
+    ],
+    [
+     [924, 452],
+     [1048, 452],
+     [1048, 456],
+     [924, 456]
+    ],
+    [
+     [708, 456],
+     [744, 456],
+     [744, 464],
+     [708, 464]
+    ],
+    [
+     [952, 456],
+     [1020, 456],
+     [1020, 460],
+     [952, 460]
+    ],
+    [
+     [708, 464],
+     [748, 464],
+     [748, 468],
+     [708, 468]
+    ],
+    [
+     [712, 468],
+     [752, 468],
+     [752, 472],
+     [712, 472]
+    ],
+    [
+     [716, 472],
+     [768, 472],
+     [768, 476],
+     [716, 476]
+    ],
+    [
+     [716, 476],
+     [780, 476],
+     [780, 480],
+     [716, 480]
+    ],
+    [
+     [720, 480],
+     [792, 480],
+     [792, 484],
+     [720, 484]
+    ],
+    [
+     [724, 484],
+     [804, 484],
+     [804, 488],
+     [724, 488]
+    ],
+    [
+     [724, 488],
+     [812, 488],
+     [812, 492],
+     [724, 492]
+    ],
+    [
+     [728, 492],
+     [824, 492],
+     [824, 496],
+     [728, 496]
+    ],
+    [
+     [736, 496],
+     [832, 496],
+     [832, 500],
+     [736, 500]
+    ],
+    [
+     [740, 500],
+     [840, 500],
+     [840, 504],
+     [740, 504]
+    ],
+    [
+     [760, 504],
+     [848, 504],
+     [848, 508],
+     [760, 508]
+    ],
+    [
+     [776, 508],
+     [856, 508],
+     [856, 512],
+     [776, 512]
+    ],
+    [
+     [788, 512],
+     [860, 512],
+     [860, 516],
+     [788, 516]
+    ],
+    [
+     [800, 516],
+     [868, 516],
+     [868, 520],
+     [800, 520]
+    ],
+    [
+     [808, 520],
+     [876, 520],
+     [876, 524],
+     [808, 524]
+    ],
+    [
+     [816, 524],
+     [880, 524],
+     [880, 528],
+     [816, 528]
+    ],
+    [
+     [828, 528],
+     [888, 528],
+     [888, 532],
+     [828, 532]
+    ],
+    [
+     [832, 532],
+     [892, 532],
+     [892, 536],
+     [832, 536]
+    ],
+    [
+     [840, 536],
+     [896, 536],
+     [896, 540],
+     [840, 540]
+    ],
+    [
+     [848, 540],
+     [900, 540],
+     [900, 544],
+     [848, 544]
+    ],
+    [
+     [856, 544],
+     [908, 544],
+     [908, 548],
+     [856, 548]
+    ],
+    [
+     [860, 548],
+     [912, 548],
+     [912, 552],
+     [860, 552]
+    ],
+    [
+     [868, 552],
+     [916, 552],
+     [916, 556],
+     [868, 556]
+    ],
+    [
+     [872, 556],
+     [916, 556],
+     [916, 560],
+     [872, 560]
+    ],
+    [
+     [876, 560],
+     [920, 560],
+     [920, 564],
+     [876, 564]
+    ],
+    [
+     [880, 564],
+     [920, 564],
+     [920, 568],
+     [880, 568]
+    ],
+    [
+     [884, 568],
+     [920, 568],
+     [920, 572],
+     [884, 572]
+    ],
+    [
+     [888, 572],
+     [920, 572],
+     [920, 576],
+     [888, 576]
+    ],
+    [
+     [884, 576],
+     [920, 576],
+     [920, 580],
+     [884, 580]
+    ],
+    [
+     [880, 580],
+     [920, 580],
+     [920, 584],
+     [880, 584]
+    ],
+    [
+     [876, 584],
+     [920, 584],
+     [920, 588],
+     [876, 588]
+    ],
+    [
+     [868, 588],
+     [916, 588],
+     [916, 592],
+     [868, 592]
+    ],
+    [
+     [864, 592],
+     [916, 592],
+     [916, 596],
+     [864, 596]
+    ],
+    [
+     [856, 596],
+     [912, 596],
+     [912, 600],
+     [856, 600]
+    ],
+    [
+     [844, 600],
+     [908, 600],
+     [908, 604],
+     [844, 604]
+    ],
+    [
+     [840, 604],
+     [904, 604],
+     [904, 608],
+     [840, 608]
+    ],
+    [
+     [832, 608],
+     [896, 608],
+     [896, 612],
+     [832, 612]
+    ],
+    [
+     [824, 612],
+     [888, 612],
+     [888, 616],
+     [824, 616]
+    ],
+    [
+     [816, 616],
+     [884, 616],
+     [884, 620],
+     [816, 620]
+    ],
+    [
+     [808, 620],
+     [876, 620],
+     [876, 624],
+     [808, 624]
+    ],
+    [
+     [804, 624],
+     [868, 624],
+     [868, 628],
+     [804, 628]
+    ],
+    [
+     [796, 628],
+     [864, 628],
+     [864, 632],
+     [796, 632]
+    ],
+    [
+     [788, 632],
+     [856, 632],
+     [856, 636],
+     [788, 636]
+    ],
+    [
+     [784, 636],
+     [848, 636],
+     [848, 640],
+     [784, 640]
+    ],
+    [
+     [776, 640],
+     [840, 640],
+     [840, 644],
+     [776, 644]
+    ],
+    [
+     [768, 644],
+     [836, 644],
+     [836, 648],
+     [768, 648]
+    ],
+    [
+     [764, 648],
+     [828, 648],
+     [828, 652],
+     [764, 652]
+    ],
+    [
+     [756, 652],
+     [820, 652],
+     [820, 656],
+     [756, 656]
+    ],
+    [
+     [748, 656],
+     [812, 656],
+     [812, 660],
+     [748, 660]
+    ],
+    [
+     [744, 660],
+     [804, 660],
+     [804, 664],
+     [744, 664]
+    ],
+    [
+     [740, 664],
+     [796, 664],
+     [796, 668],
+     [740, 668]
+    ],
+    [
+     [736, 668],
+     [788, 668],
+     [788, 672],
+     [736, 672]
+    ],
+    [
+     [732, 672],
+     [784, 672],
+     [784, 676],
+     [732, 676]
+    ],
+    [
+     [728, 676],
+     [776, 676],
+     [776, 680],
+     [728, 680]
+    ],
+    [
+     [724, 680],
+     [768, 680],
+     [768, 684],
+     [724, 684]
+    ],
+    [
+     [720, 684],
+     [764, 684],
+     [764, 688],
+     [720, 688]
+    ],
+    [
+     [716, 688],
+     [760, 688],
+     [760, 692],
+     [716, 692]
+    ],
+    [
+     [716, 692],
+     [756, 692],
+     [756, 696],
+     [716, 696]
+    ],
+    [
+     [712, 696],
+     [752, 696],
+     [752, 700],
+     [712, 700]
+    ],
+    [
+     [716, 700],
+     [760, 700],
+     [760, 704],
+     [716, 704]
+    ],
+    [
+     [716, 704],
+     [768, 704],
+     [768, 708],
+     [716, 708]
+    ],
+    [
+     [720, 708],
+     [776, 708],
+     [776, 712],
+     [720, 712]
+    ],
+    [
+     [724, 712],
+     [780, 712],
+     [780, 716],
+     [724, 716]
+    ],
+    [
+     [728, 716],
+     [788, 716],
+     [788, 720],
+     [728, 720]
+    ],
+    [
+     [732, 720],
+     [800, 720],
+     [800, 724],
+     [732, 724]
+    ],
+    [
+     [736, 724],
+     [804, 724],
+     [804, 728],
+     [736, 728]
+    ],
+    [
+     [744, 728],
+     [812, 728],
+     [812, 732],
+     [744, 732]
+    ],
+    [
+     [752, 732],
+     [820, 732],
+     [820, 736],
+     [752, 736]
+    ],
+    [
+     [760, 736],
+     [828, 736],
+     [828, 740],
+     [760, 740]
+    ],
+    [
+     [764, 740],
+     [836, 740],
+     [836, 744],
+     [764, 744]
+    ],
+    [
+     [776, 744],
+     [848, 744],
+     [848, 748],
+     [776, 748]
+    ],
+    [
+     [780, 748],
+     [856, 748],
+     [856, 752],
+     [780, 752]
+    ],
+    [
+     [788, 752],
+     [868, 752],
+     [868, 756],
+     [788, 756]
+    ],
+    [
+     [796, 756],
+     [880, 756],
+     [880, 760],
+     [796, 760]
+    ],
+    [
+     [804, 760],
+     [884, 760],
+     [884, 764],
+     [804, 764]
+    ],
+    [
+     [812, 764],
+     [884, 764],
+     [884, 768],
+     [812, 768]
+    ],
+    [
+     [820, 768],
+     [888, 768],
+     [888, 772],
+     [820, 772]
+    ],
+    [
+     [828, 772],
+     [888, 772],
+     [888, 776],
+     [828, 776]
+    ],
+    [
+     [840, 776],
+     [884, 776],
+     [884, 784],
+     [840, 784]
+    ],
+    [
+     [828, 784],
+     [880, 784],
+     [880, 788],
+     [828, 788]
+    ],
+    [
+     [824, 788],
+     [880, 788],
+     [880, 792],
+     [824, 792]
+    ],
+    [
+     [900, 788],
+     [1060, 788],
+     [1060, 792],
+     [900, 792]
+    ],
+    [
+     [816, 792],
+     [876, 792],
+     [876, 796],
+     [816, 796]
+    ],
+    [
+     [904, 792],
+     [1060, 792],
+     [1060, 796],
+     [904, 796]
+    ],
+    [
+     [804, 796],
+     [872, 796],
+     [872, 800],
+     [804, 800]
+    ],
+    [
+     [904, 796],
+     [1064, 796],
+     [1064, 800],
+     [904, 800]
+    ],
+    [
+     [0, 800],
+     [44, 800],
+     [44, 816],
+     [0, 816]
+    ],
+    [
+     [108, 800],
+     [300, 800],
+     [300, 840],
+     [108, 840]
+    ],
+    [
+     [796, 800],
+     [872, 800],
+     [872, 804],
+     [796, 804]
+    ],
+    [
+     [908, 800],
+     [1064, 800],
+     [1064, 808],
+     [908, 808]
+    ],
+    [
+     [788, 804],
+     [868, 804],
+     [868, 808],
+     [788, 808]
+    ],
+    [
+     [784, 808],
+     [856, 808],
+     [856, 812],
+     [784, 812]
+    ],
+    [
+     [912, 808],
+     [1064, 808],
+     [1064, 812],
+     [912, 812]
+    ],
+    [
+     [776, 812],
+     [848, 812],
+     [848, 816],
+     [776, 816]
+    ],
+    [
+     [916, 812],
+     [1064, 812],
+     [1064, 820],
+     [916, 820]
+    ],
+    [
+     [0, 816],
+     [40, 816],
+     [40, 840],
+     [0, 840]
+    ],
+    [
+     [772, 816],
+     [840, 816],
+     [840, 820],
+     [772, 820]
+    ],
+    [
+     [764, 820],
+     [828, 820],
+     [828, 824],
+     [764, 824]
+    ],
+    [
+     [920, 820],
+     [1064, 820],
+     [1064, 828],
+     [920, 828]
+    ],
+    [
+     [760, 824],
+     [820, 824],
+     [820, 828],
+     [760, 828]
+    ],
+    [
+     [756, 828],
+     [812, 828],
+     [812, 832],
+     [756, 832]
+    ],
+    [
+     [924, 828],
+     [1064, 828],
+     [1064, 832],
+     [924, 832]
+    ],
+    [
+     [748, 832],
+     [804, 832],
+     [804, 836],
+     [748, 836]
+    ],
+    [
+     [928, 832],
+     [1064, 832],
+     [1064, 840],
+     [928, 840]
+    ],
+    [
+     [744, 836],
+     [796, 836],
+     [796, 840],
+     [744, 840]
+    ],
+    [
+     [0, 840],
+     [724, 840],
+     [724, 844],
+     [0, 844]
+    ],
+    [
+     [736, 840],
+     [792, 840],
+     [792, 844],
+     [736, 844]
+    ],
+    [
+     [0, 844],
+     [728, 844],
+     [728, 848],
+     [0, 848]
+    ],
+    [
+     [732, 844],
+     [788, 844],
+     [788, 848],
+     [732, 848]
+    ],
+    [
+     [0, 848],
+     [780, 848],
+     [780, 852],
+     [0, 852]
+    ],
+    [
+     [0, 852],
+     [776, 852],
+     [776, 856],
+     [0, 856]
+    ],
+    [
+     [0, 856],
+     [772, 856],
+     [772, 860],
+     [0, 860]
+    ],
+    [
+     [0, 860],
+     [764, 860],
+     [764, 864],
+     [0, 864]
+    ],
+    [
+     [0, 864],
+     [760, 864],
+     [760, 868],
+     [0, 868]
+    ],
+    [
+     [0, 868],
+     [752, 868],
+     [752, 872],
+     [0, 872]
+    ],
+    [
+     [0, 872],
+     [748, 872],
+     [748, 876],
+     [0, 876]
+    ],
+    [
+     [0, 876],
+     [744, 876],
+     [744, 880],
+     [0, 880]
+    ],
+    [
+     [0, 880],
+     [736, 880],
+     [736, 884],
+     [0, 884]
+    ],
+    [
+     [0, 884],
+     [732, 884],
+     [732, 888],
+     [0, 888]
+    ],
+    [
+     [0, 888],
+     [728, 888],
+     [728, 900],
+     [0, 900]
+    ],
+    [
+     [20, 900],
+     [728, 900],
+     [728, 904],
+     [20, 904]
+    ],
+    [
+     [52, 904],
+     [728, 904],
+     [728, 916],
+     [52, 916]
+    ],
+    [
+     [52, 916],
+     [724, 916],
+     [724, 940],
+     [52, 940]
+    ],
+    [
+     [20, 940],
+     [728, 940],
+     [728, 968],
+     [20, 968]
+    ],
+    [
+     [20, 968],
+     [724, 968],
+     [724, 980],
+     [20, 980]
+    ],
+    [
+     [336, 980],
+     [532, 980],
+     [532, 1044],
+     [336, 1044]
+    ],
+    [
+     [336, 1044],
+     [536, 1044],
+     [536, 1088],
+     [336, 1088]
+    ],
+    [
+     [336, 1088],
+     [532, 1088],
+     [532, 1112],
+     [336, 1112]
     ]
    ],
    "solids": [
     {
-     "x": 62,
-     "y": 578,
-     "w": 100,
-     "h": 14
-    },
-    {
-     "x": 142,
-     "y": 594,
-     "w": 52,
-     "h": 10
-    },
-    {
-     "x": 22,
-     "y": 636,
-     "w": 80,
-     "h": 14
-    },
-    {
-     "x": 100,
-     "y": 662,
-     "w": 56,
-     "h": 10
-    },
-    {
-     "x": 17,
-     "y": 664,
-     "w": 14,
-     "h": 6
-    },
-    {
-     "x": 201,
-     "y": 621,
+     "x": 975,
+     "y": 826,
      "w": 60,
-     "h": 16
-    },
-    {
-     "x": 193,
-     "y": 636,
-     "w": 16,
-     "h": 6
-    },
-    {
-     "x": 253,
-     "y": 636,
-     "w": 16,
-     "h": 6
-    },
-    {
-     "x": 435,
-     "y": 620,
-     "w": 80,
-     "h": 14
-    },
-    {
-     "x": 531,
-     "y": 651,
-     "w": 40,
-     "h": 12
-    },
-    {
-     "x": 604,
-     "y": 626,
-     "w": 60,
-     "h": 10
-    },
-    {
-     "x": 465,
-     "y": 666,
-     "w": 52,
      "h": 8
     },
     {
-     "x": 204,
-     "y": 694,
-     "w": 28,
-     "h": 10
+     "x": 939,
+     "y": 409,
+     "w": 56,
+     "h": 8
     },
     {
-     "x": 416,
-     "y": 694,
-     "w": 28,
-     "h": 10
+     "x": 56,
+     "y": 947,
+     "w": 140,
+     "h": 16
     },
     {
-     "x": 0,
-     "y": 694,
-     "w": 112,
-     "h": 10
+     "x": 636,
+     "y": 929,
+     "w": 56,
+     "h": 8
     },
     {
-     "x": 92,
-     "y": 694,
-     "w": 112,
-     "h": 10
-    },
-    {
-     "x": 445,
-     "y": 694,
-     "w": 112,
-     "h": 10
-    },
-    {
-     "x": 557,
-     "y": 694,
-     "w": 112,
-     "h": 10
-    },
-    {
-     "x": 576,
-     "y": 694,
-     "w": 112,
-     "h": 10
+     "x": 221,
+     "y": 924,
+     "w": 60,
+     "h": 8
     }
    ],
    "stairs": [
     {
-     "id": "east_stairs",
-     "area": [
-      [598, 219],
-      [687, 219],
-      [687, 553],
-      [598, 553]
-     ]
+     "id": "terrace_flights",
+     "mask": "assets/painted/church_terrace/stairs.png",
+     "rises": "up",
+     "surface": "stone"
     }
    ],
    "spawns": [
     {
      "id": "from_square",
-     "at": [324, 694],
+     "at": [435, 1090],
      "facing": "up"
     },
     {
      "id": "from_church",
-     "at": [327, 532],
+     "at": [490, 856],
      "facing": "down"
     },
     {
      "id": "from_lane",
-     "at": [18, 614],
-     "facing": "right"
+     "at": [20, 824],
+     "facing": "down"
     },
     {
      "id": "from_grotto",
-     "at": [60, 532],
+     "at": [203, 826],
      "facing": "down"
     }
    ],
@@ -319,10 +1410,10 @@
     {
      "id": "to_square",
      "rect": {
-      "x": 236,
-      "y": 698,
-      "w": 178,
-      "h": 6
+      "x": 338,
+      "y": 1106,
+      "w": 194,
+      "h": 8
      },
      "to": "vgb.screen.square_02",
      "spawn": "from_church"
@@ -330,34 +1421,34 @@
     {
      "id": "to_church",
      "rect": {
-      "x": 300,
-      "y": 520,
-      "w": 54,
+      "x": 462,
+      "y": 838,
+      "w": 56,
       "h": 6
      },
      "to": "vgb.screen.church_01",
      "spawn": "from_square"
     },
     {
-     "id": "to_lane",
+     "id": "to_grotto",
      "rect": {
-      "x": 0,
-      "y": 594,
-      "w": 5,
-      "h": 40
+      "x": 182,
+      "y": 802,
+      "w": 44,
+      "h": 6
      },
-     "to": "vgb.screen.climbing_lane_01",
+     "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"
     },
     {
-     "id": "to_grotto",
+     "id": "to_lane",
      "rect": {
-      "x": 24,
-      "y": 520,
-      "w": 72,
-      "h": 4
+      "x": 0,
+      "y": 800,
+      "w": 44,
+      "h": 6
      },
-     "to": "vgb.screen.grotto_01",
+     "to": "vgb.screen.climbing_lane_01",
      "spawn": "from_terrace"
     }
    ],
@@ -368,202 +1459,139 @@
  ],
  "props": [
   {
-   "id": "hedge_west",
+   "id": "alcove_pot",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_bougainvillea_hedge.png",
-   "at": [112, 592],
-   "owner": "Parroquia",
-   "purpose": "Bougainvillea against the tower",
+   "image": "assets/painted/props/terrace_alcove_pot.png",
+   "at": [963, 835],
+   "owner": "Familia del alcove",
+   "purpose": "Pot at the bench alcove",
    "anchor": "wall"
   },
   {
-   "id": "bench_west",
+   "id": "alcove_bench",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_bench_backed.png",
-   "at": [168, 604],
+   "image": "assets/painted/props/terrace_alcove_bench.png",
+   "at": [1005, 834],
    "owner": "Parroquia",
-   "purpose": "Seat by the cross",
-   "anchor": "sidewalk"
+   "purpose": "Rest on the way up the climb",
+   "anchor": "wall"
   },
   {
-   "id": "flower_stall",
+   "id": "parish_pot_right",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_flower_stall.png",
-   "at": [62, 650],
+   "image": "assets/painted/props/terrace_parish_pot_right.png",
+   "at": [551, 218],
+   "owner": "Padre (casa cural)",
+   "purpose": "Herbs at the parish house",
+   "anchor": "wall"
+  },
+  {
+   "id": "parish_pot_middle",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_parish_pot_middle.png",
+   "at": [521, 216],
+   "owner": "Padre (casa cural)",
+   "purpose": "Herbs at the parish house",
+   "anchor": "wall"
+  },
+  {
+   "id": "parish_pot_left",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_parish_pot_left.png",
+   "at": [449, 218],
+   "owner": "Padre (casa cural)",
+   "purpose": "Herbs at the parish house",
+   "anchor": "wall"
+  },
+  {
+   "id": "mirador_bench",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_mirador_bench.png",
+   "at": [967, 417],
+   "owner": "Parroquia",
+   "purpose": "Seat at the look-out",
+   "anchor": "wall"
+  },
+  {
+   "id": "mirador_pot_east",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_mirador_pot_east.png",
+   "at": [1044, 416],
+   "owner": "Parroquia",
+   "purpose": "Bougainvillea on the look-out rail",
+   "anchor": "wall"
+  },
+  {
+   "id": "mirador_pot_west",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_mirador_pot_west.png",
+   "at": [907, 415],
+   "owner": "Parroquia",
+   "purpose": "Bougainvillea on the look-out rail",
+   "anchor": "wall"
+  },
+  {
+   "id": "atrio_flower_stall",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_atrio_flower_stall.png",
+   "at": [126, 963],
    "owner": "Doña Chela (flowers)",
-   "purpose": "Flowers for Mass, sold at the gate",
+   "purpose": "Flowers and candles for Mass, by the lane foot",
    "anchor": "stall"
   },
   {
-   "id": "candle_table",
+   "id": "atrio_candle_stool",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_candle_table.png",
-   "at": [128, 672],
+   "image": "assets/painted/props/terrace_atrio_candle_stool.png",
+   "at": [192, 946],
    "owner": "Doña Chela (flowers)",
-   "purpose": "Candles for the cross and the saints",
+   "purpose": "Votive candles beside the stall",
    "anchor": "stall"
   },
   {
-   "id": "basket_stall",
+   "id": "atrio_pot_west_rear",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_wicker_basket.png",
-   "at": [24, 670],
+   "image": "assets/painted/props/terrace_atrio_pot_west_rear.png",
+   "at": [221, 925],
+   "owner": "Parroquia",
+   "purpose": "Geraniums by the grotto gate",
+   "anchor": "wall"
+  },
+  {
+   "id": "atrio_pot_west_front",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_atrio_pot_west_front.png",
+   "at": [69, 977],
    "owner": "Doña Chela (flowers)",
-   "purpose": "Stock basket under the stall",
+   "purpose": "Bougainvillea pot at the stall",
    "anchor": "stall"
   },
   {
-   "id": "cross",
+   "id": "atrio_pot_east",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_atrial_cross.png",
-   "at": [231, 637],
+   "image": "assets/painted/props/terrace_atrio_pot_east.png",
+   "at": [699, 935],
    "owner": "Parroquia",
-   "purpose": "Atrial cross",
+   "purpose": "Geraniums at the foot of the east climb",
+   "anchor": "wall"
+  },
+  {
+   "id": "atrio_bench_east",
+   "section": "vgb.section.church_terrace",
+   "image": "assets/painted/props/terrace_atrio_bench_east.png",
+   "at": [664, 937],
+   "owner": "Parroquia",
+   "purpose": "Seat by the east climb",
    "anchor": "sidewalk"
   },
   {
-   "id": "flowers_cross_w",
+   "id": "atrio_bench_west",
    "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_flower_bucket.png",
-   "at": [201, 642],
+   "image": "assets/painted/props/terrace_atrio_bench_west.png",
+   "at": [251, 932],
    "owner": "Parroquia",
-   "purpose": "Offering at the cross",
+   "purpose": "Seat facing the cross",
    "anchor": "sidewalk"
-  },
-  {
-   "id": "flowers_cross_e",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_flower_bucket.png",
-   "at": [261, 642],
-   "owner": "Parroquia",
-   "purpose": "Offering at the cross",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "votives_cross",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_votive_group.png",
-   "at": [246, 646],
-   "owner": "Parroquia",
-   "purpose": "Votive candles at the cross",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "tamales_cart",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_tamales_cart.png",
-   "at": [475, 634],
-   "owner": "Tamales vendor",
-   "purpose": "Tamales and atole after Mass",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "fern_pot",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_fern_blue_pot.png",
-   "at": [551, 663],
-   "owner": "Parroquia",
-   "purpose": "Potted fern by the wall",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "moto",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_motorcycle_red.png",
-   "at": [634, 636],
-   "owner": "Sacristan",
-   "purpose": "Parked by the sacristy",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "bench_front",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_bench_backless.png",
-   "at": [491, 674],
-   "owner": "Parroquia",
-   "purpose": "Seat by the front wall",
-   "anchor": "sidewalk"
-  },
-  {
-   "id": "pier_west",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_gate_pier_left.png",
-   "at": [218, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio gate pier",
-   "anchor": "wall"
-  },
-  {
-   "id": "pier_east",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_gate_pier_right.png",
-   "at": [430, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio gate pier",
-   "anchor": "wall"
-  },
-  {
-   "id": "gate_leaf_west",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_gate_leaf_left.png",
-   "at": [239, 702],
-   "owner": "Parroquia",
-   "purpose": "Open iron gate",
-   "anchor": "wall"
-  },
-  {
-   "id": "gate_leaf_east",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_gate_leaf_right.png",
-   "at": [410, 702],
-   "owner": "Parroquia",
-   "purpose": "Open iron gate",
-   "anchor": "wall"
-  },
-  {
-   "id": "wall_west_1",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_parapet_module.png",
-   "at": [56, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio front wall",
-   "anchor": "wall"
-  },
-  {
-   "id": "wall_west_2",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_parapet_module.png",
-   "at": [148, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio front wall",
-   "anchor": "wall"
-  },
-  {
-   "id": "wall_east_1",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_parapet_module.png",
-   "at": [501, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio front wall",
-   "anchor": "wall"
-  },
-  {
-   "id": "wall_east_2",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_parapet_module.png",
-   "at": [613, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio front wall",
-   "anchor": "wall"
-  },
-  {
-   "id": "wall_east_3",
-   "section": "vgb.section.church_terrace",
-   "image": "assets/painted/props/atrio_parapet_module.png",
-   "at": [632, 704],
-   "owner": "Parroquia",
-   "purpose": "Atrio front wall",
-   "anchor": "wall"
   }
  ]
 }
