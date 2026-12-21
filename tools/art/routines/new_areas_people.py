@@ -27,7 +27,7 @@ def errand(pid,spr,speed,frm,to,A,wait=8,stay=None):
 
 # --- church terrace (atrio) ---
 A=Author('church_terrace',{})
-door=(327,526); gate=(324,724)
+door=(327,526); gate=(324,700)
 T=[stand('chela_flores','vgb.spr.abuela_2',(116,630),'left',A,home=gate),
    stand('tamalera','vgb.spr.res_food',(418,626),'right',A,home=gate),
    stand('rezando_cruz','vgb.spr.abuela_0',(231,648),'up',A,home=door),
