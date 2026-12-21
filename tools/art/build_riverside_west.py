@@ -12,8 +12,8 @@ Palette: the pack has 192 colours, none in the village palette. The section gets
 plus up to 50 of Chat's own colours, chosen by a weighted k-means in Lab with the locked colours held fixed and each
 free centre then moved to the nearest colour Chat actually used. Every pixel takes its nearest palette colour (Lab).
 
-Layers: the bank-side houses sit below the walk (people walk past their roofs), so they are flattened into the ground
-with the terrain; the upper houses, the juice stand and the sabino trunk are cut-outs at their base lines; the sabino
+Layers: the bank-side houses sit below the walk; their roofs rise into it on screen, so they are cut-outs that fade
+while someone on the walk is behind them; the upper houses, the juice stand and the sabino trunk are cut-outs at their base lines; the sabino
 crown is the overhead. Chat's illustrated people and dog (scene-figures.png) are left out: villagers come from routines.
 
 Writes content/village_greybox/assets/painted/riverside_west/, content/village_greybox/painted/riverside_west.json and
@@ -44,7 +44,10 @@ PALETTE = "vgb.palette.riverside_west"
 LOCKED = ("shadow", "stone", "ground", "structure")
 FREE = 50                                   # 80 per section palette (D-066) minus the 30 locked village colours
 
-GROUND = {"ground.png", "house-blue-bank.png", "house-ochre-bank.png"}   # flattened: people only ever stand above them
+GROUND = {"ground.png"}
+# The bank houses stand below the walk, but their roofs rise into it on screen: cut-outs, so people on the walk pass
+# BEHIND their roofs (Matt: the walk went over them when they were flattened); the roof fades while someone is behind.
+FADE_BEHIND = {"house-blue-bank.png", "house-ochre-bank.png"}
 SKIP = {"scene-figures.png"}
 OVERHEAD = "overhead.png"
 FOOT = 10                                   # cut-out footprint depth (1x px) kept out of the walk area
@@ -210,7 +213,10 @@ def main() -> None:
         alpha = a[..., 3] > 0
         ys, xs = np.nonzero(alpha)
         base = int(ys.max())
-        cutouts.append({"image": f"{REL}/{name}.png", "base_y": base})
+        cut = {"image": f"{REL}/{name}.png", "base_y": base}
+        if f in FADE_BEHIND:
+            cut["fade_behind"] = True
+        cutouts.append(cut)
         foot = alpha.copy(); foot[: max(0, base - FOOT)] = False      # feet never stand inside a cut-out's footprint
         walk &= ~foot
         if f in SOLID_LAYERS:
