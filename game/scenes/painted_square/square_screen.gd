@@ -1318,7 +1318,7 @@ func flag_context() -> Dictionary:
 			break
 	var h := hour_at(clock)
 	var ctx := {
-		"build": str(ProjectSettings.get_setting("application/config/version", "dev")),
+		"build": PlaytestFlags.build_version(),
 		"section": section_id,
 		"screen": screen,
 		"position": "%d, %d" % [roundi(at.x), roundi(at.y)],
@@ -1375,8 +1375,7 @@ func _refresh_menu() -> void:
 		PauseMenu.TESTER_ITEM: TesterLanguage.menu_label(),
 		"close": TesterLanguage.ui("Volver"),
 	}
-	menu.info = "%s\nHerencia %s" % [ScreenMetrics.report(),
-		ProjectSettings.get_setting("application/config/version", "dev")]
+	menu.info = "%s\nHerencia %s" % [ScreenMetrics.report(), PlaytestFlags.build_version()]
 	menu.queue_redraw()
 
 
