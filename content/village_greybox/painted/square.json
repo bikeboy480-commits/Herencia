@@ -11,6 +11,50 @@
    "image": "assets/painted/square/screen_01.png",
    "overhead": "assets/painted/square/overhead_01.png",
    "night_glow": "assets/painted/square/night_glow_01.png",
+   "lights": [
+    {
+     "at": [91, 123],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [217, 137],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
+    },
+    {
+     "at": [304, 190],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
+    },
+    {
+     "at": [493, 145],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [682, 122],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [124, 380],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
+    },
+    {
+     "at": [30, 317],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/square/front_pole.png",
@@ -199,41 +243,6 @@
      "h": 24
     }
    ],
-   "lights": [
-    {
-     "at": [282, 168],
-     "radius": 190,
-     "strength": 0.9
-    },
-    {
-     "at": [588, 132],
-     "radius": 90,
-     "strength": 0.5
-    },
-    {
-     "at": [32, 132],
-     "radius": 90,
-     "strength": 0.5
-    },
-    {
-     "at": [92, 128],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [493, 148],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [30, 325],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
-   ],
    "spawns": [
     {
      "id": "start",
@@ -301,6 +310,38 @@
    "image": "assets/painted/square/screen_02.png",
    "overhead": "assets/painted/square/overhead_02.png",
    "night_glow": "assets/painted/square/night_glow_02.png",
+   "lights": [
+    {
+     "at": [77, 119],
+     "radius": 70,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [187, 127],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [467, 128],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [590, 167],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [655, 225],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
+    }
+   ],
    "cutouts": [
     {
      "image": "assets/painted/square/front_posts.png",
@@ -409,50 +450,6 @@
      "h": 24
     }
    ],
-   "lights": [
-    {
-     "at": [26, 132],
-     "radius": 150,
-     "strength": 1.1
-    },
-    {
-     "at": [209, 92],
-     "radius": 160,
-     "strength": 1.0
-    },
-    {
-     "at": [441, 92],
-     "radius": 160,
-     "strength": 1.0
-    },
-    {
-     "at": [172, 198],
-     "radius": 70,
-     "strength": 0.6
-    },
-    {
-     "at": [644, 200],
-     "radius": 150,
-     "strength": 0.8
-    },
-    {
-     "at": [77, 120],
-     "radius": 90,
-     "strength": 0.6
-    },
-    {
-     "at": [654, 150],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [584, 150],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
-   ],
    "spawns": [
     {
      "id": "from_store",
@@ -524,6 +521,50 @@
    "image": "assets/painted/square/screen_03.png",
    "overhead": "assets/painted/square/overhead_03.png",
    "night_glow": "assets/painted/square/night_glow_03.png",
+   "lights": [
+    {
+     "at": [186, 170],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [342, 171],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [425, 171],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [503, 227],
+     "radius": 64,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [641, 169],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [150, 144],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [560, 144],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    }
+   ],
    "ground": [
     [
      [452, 232],
@@ -695,42 +736,6 @@
      "w": 22,
      "h": 8
     }
-   ],
-   "lights": [
-    {
-     "at": [150, 144],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [560, 144],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [158, 165],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [348, 165],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [498, 165],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [638, 165],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
    ]
   },
   {
@@ -741,6 +746,26 @@
    "image": "assets/painted/square/screen_04.png",
    "overhead": "assets/painted/square/overhead_04.png",
    "night_glow": "assets/painted/square/night_glow_04.png",
+   "lights": [
+    {
+     "at": [41, 246],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [205, 246],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [262, 118],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    }
+   ],
    "ground": [
     [
      [280, 0],
@@ -1098,30 +1123,6 @@
      "w": 77,
      "h": 40
     }
-   ],
-   "lights": [
-    {
-     "at": [124, 0],
-     "radius": 150,
-     "strength": 0.8
-    },
-    {
-     "at": [262, 118],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [40, 248],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [205, 248],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
    ]
   },
   {
@@ -1131,7 +1132,32 @@
    "size": [688, 384],
    "image": "assets/painted/square/screen_05.png",
    "overhead": "assets/painted/square/overhead_05.png",
-   "night_glow": "assets/painted/square/night_glow_05.png",
+   "lights": [
+    {
+     "at": [222, 134],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [466, 134],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [274, 292],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    },
+    {
+     "at": [424, 292],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    }
+   ],
    "ground": [
     [
      [0, 0],
@@ -1933,28 +1959,6 @@
      "w": 52,
      "h": 12
     }
-   ],
-   "lights": [
-    {
-     "at": [222, 134],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [466, 134],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [274, 292],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [424, 292],
-     "radius": 150,
-     "strength": 1.0
-    }
    ]
   },
   {
@@ -1965,6 +1969,38 @@
    "image": "assets/painted/square/screen_06.png",
    "overhead": "assets/painted/square/overhead_06.png",
    "night_glow": "assets/painted/square/night_glow_06.png",
+   "lights": [
+    {
+     "at": [571, 131],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [268, 88],
+     "radius": 64,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [376, 88],
+     "radius": 64,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [486, 88],
+     "radius": 64,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [120, 182],
+     "radius": 140,
+     "strength": 0.95,
+     "height": 70
+    }
+   ],
    "ground": [
     [
      [0, 0],
@@ -2215,37 +2251,6 @@
      "h": 2
     }
    ],
-   "lights": [
-    {
-     "at": [120, 182],
-     "radius": 150,
-     "strength": 1.0
-    },
-    {
-     "at": [568, 118],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [288, 88],
-     "radius": 90,
-     "strength": 0.9,
-     "height": 60
-    },
-    {
-     "at": [388, 88],
-     "radius": 90,
-     "strength": 0.9,
-     "height": 60
-    },
-    {
-     "at": [478, 88],
-     "radius": 90,
-     "strength": 0.9,
-     "height": 60
-    }
-   ],
    "spawns": [
     {
      "id": "from_cafe",
@@ -2302,6 +2307,44 @@
    "image": "assets/painted/square/screen_07.png",
    "overhead": "assets/painted/square/overhead_07.png",
    "night_glow": "assets/painted/square/night_glow_07.png",
+   "lights": [
+    {
+     "at": [108, 124],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [66, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [186, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [317, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [510, 292],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [632, 305],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    }
+   ],
    "ground": [
     [
      [0, 0],
@@ -2551,44 +2594,6 @@
      "w": 10,
      "h": 8
     }
-   ],
-   "lights": [
-    {
-     "at": [100, 111],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [65, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [185, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [315, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [505, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [630, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
    ]
   },
   {
@@ -2599,6 +2604,32 @@
    "image": "assets/painted/square/screen_08.png",
    "overhead": "assets/painted/square/overhead_08.png",
    "night_glow": "assets/painted/square/night_glow_08.png",
+   "lights": [
+    {
+     "at": [47, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [154, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [519, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [634, 304],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    }
+   ],
    "ground": [
     [
      [0, 0],
@@ -2964,32 +2995,6 @@
      "to": "vgb.screen.main_street_01",
      "spawn": "from_square"
     }
-   ],
-   "lights": [
-    {
-     "at": [44, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [154, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [514, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [624, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    }
    ]
   },
   {
@@ -3000,6 +3005,38 @@
    "image": "assets/painted/square/screen_09.png",
    "overhead": "assets/painted/square/overhead_09.png",
    "night_glow": "assets/painted/square/night_glow_09.png",
+   "lights": [
+    {
+     "at": [58, 290],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [180, 287],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [328, 295],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [457, 295],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [605, 295],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    }
+   ],
    "ground": [
     [
      [20, 0],
@@ -3302,38 +3339,6 @@
      "y": 372,
      "w": 11,
      "h": 8
-    }
-   ],
-   "lights": [
-    {
-     "at": [58, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [178, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [318, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [458, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
-    },
-    {
-     "at": [603, 296],
-     "radius": 55,
-     "strength": 0.8,
-     "height": 45
     }
    ]
   }

@@ -1,189 +1,20 @@
 {
- "about": "Night lighting, section pixels (tools/art/night_kit.py). windows: rects whose dark pixels (glass, open doorways, shop fronts) glow warm at night (strength 0-1, default 1). lights: warm pools (PointLight2D): at = where the light hangs, radius px, strength 0-2, height px above the ground. Hand placed on painted lanterns, lit windows and doorways.",
- "windows": [
-  {
-   "id": "pink_upper",
-   "rect": [
-    173,
-    78,
-    202,
-    120
-   ]
-  },
-  {
-   "id": "green_house",
-   "rect": [
-    98,
-    223,
-    142,
-    262
-   ]
-  },
-  {
-   "id": "grey_house",
-   "rect": [
-    296,
-    223,
-    332,
-    257
-   ]
-  },
-  {
-   "id": "grey_upper",
-   "rect": [
-    303,
-    103,
-    330,
-    127
-   ],
-   "strength": 0.8
-  },
-  {
-   "id": "white_house",
-   "rect": [
-    308,
-    343,
-    352,
-    377
-   ]
-  },
-  {
-   "id": "peach_house",
-   "rect": [
-    783,
-    363,
-    817,
-    397
-   ]
-  },
-  {
-   "id": "yellow_upper",
-   "rect": [
-    873,
-    58,
-    907,
-    97
-   ]
-  },
-  {
-   "id": "peach_upper",
-   "rect": [
-    926,
-    218,
-    962,
-    252
-   ]
-  },
-  {
-   "id": "east_house",
-   "rect": [
-    1036,
-    223,
-    1070,
-    257
-   ]
-  },
-  {
-   "id": "juice_stand",
-   "rect": [
-    428,
-    323,
-    502,
-    352
-   ],
-   "strength": 0.6
-  }
- ],
- "lights": [
-  {
-   "id": "juice_stand",
-   "at": [
-    462,
-    352
-   ],
-   "radius": 90,
-   "strength": 1.0,
-   "height": 40
-  },
-  {
-   "id": "hangout",
-   "at": [
-    565,
-    345
-   ],
-   "radius": 110,
-   "strength": 0.6,
-   "height": 70
-  },
-  {
-   "id": "white_door",
-   "at": [
-    385,
-    362
-   ],
-   "radius": 60,
-   "strength": 0.8,
-   "height": 45
-  },
-  {
-   "id": "peach_door",
-   "at": [
-    850,
-    388
-   ],
-   "radius": 60,
-   "strength": 0.8,
-   "height": 45
-  },
-  {
-   "id": "porch_east",
-   "at": [
-    920,
-    285
-   ],
-   "radius": 70,
-   "strength": 0.8,
-   "height": 45
-  },
-  {
-   "id": "west_yard",
-   "at": [
-    115,
-    292
-   ],
-   "radius": 70,
-   "strength": 0.7,
-   "height": 45
-  },
-  {
-   "id": "river_steps",
-   "at": [
-    650,
-    405
-   ],
-   "radius": 70,
-   "strength": 0.6,
-   "height": 50
-  },
-  {
-   "id": "lane_foot",
-   "at": [
-    820,
-    300
-   ],
-   "radius": 80,
-   "strength": 0.7,
-   "height": 60
-  },
-  {
-   "id": "top_lane",
-   "at": [
-    300,
-    160
-   ],
-   "radius": 70,
-   "strength": 0.5,
-   "height": 45
-  }
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. No source, no light.",
+ "sources": [
+  {"id": "pink_upper", "kind": "window", "rect": [176, 84, 198, 119], "grille": true},
+  {"id": "green_house", "kind": "window", "rect": [103, 231, 139, 254], "grille": true},
+  {"id": "grey_upper", "kind": "window", "rect": [305, 112, 329, 131], "panes": [2, 2]},
+  {"id": "grey_house", "kind": "window", "rect": [302, 225, 330, 256], "grille": true},
+  {"id": "white_house", "kind": "window", "rect": [314, 346, 349, 368], "grille": true},
+  {"id": "white_door", "kind": "bulb", "at": [381, 360]},
+  {"id": "juice_stand_1", "kind": "bulb", "at": [447, 320]},
+  {"id": "juice_stand_2", "kind": "bulb", "at": [480, 320]},
+  {"id": "peach_house", "kind": "window", "rect": [786, 367, 813, 389], "grille": true},
+  {"id": "peach_door", "kind": "bulb", "at": [850, 382]},
+  {"id": "yellow_upper", "kind": "window", "rect": [880, 68, 901, 88], "grille": true},
+  {"id": "peach_upper", "kind": "window", "rect": [931, 225, 959, 247], "grille": true},
+  {"id": "peach_upper_door", "kind": "bulb", "at": [888, 238]},
+  {"id": "east_house", "kind": "window", "rect": [1043, 232, 1070, 258], "grille": true},
+  {"id": "east_door", "kind": "bulb", "at": [1006, 243]}
  ]
 }

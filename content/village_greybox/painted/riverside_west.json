@@ -13,57 +13,39 @@
    "night_glow": "assets/painted/riverside_west/night_glow.png",
    "lights": [
     {
-     "at": [462, 352],
-     "radius": 90,
-     "strength": 1.0,
-     "height": 40
-    },
-    {
-     "at": [565, 345],
-     "radius": 110,
-     "strength": 0.6,
-     "height": 70
-    },
-    {
-     "at": [385, 362],
+     "at": [381, 362],
      "radius": 60,
      "strength": 0.8,
      "height": 45
     },
     {
-     "at": [850, 388],
+     "at": [447, 322],
      "radius": 60,
      "strength": 0.8,
      "height": 45
     },
     {
-     "at": [920, 285],
-     "radius": 70,
+     "at": [480, 322],
+     "radius": 60,
      "strength": 0.8,
      "height": 45
     },
     {
-     "at": [115, 292],
-     "radius": 70,
-     "strength": 0.7,
+     "at": [850, 384],
+     "radius": 60,
+     "strength": 0.8,
      "height": 45
     },
     {
-     "at": [650, 405],
-     "radius": 70,
-     "strength": 0.6,
-     "height": 50
+     "at": [888, 240],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
     },
     {
-     "at": [820, 300],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 60
-    },
-    {
-     "at": [300, 160],
-     "radius": 70,
-     "strength": 0.5,
+     "at": [1006, 245],
+     "radius": 60,
+     "strength": 0.8,
      "height": 45
     }
    ],

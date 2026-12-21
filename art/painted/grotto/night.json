@@ -1,0 +1,8 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. No source, no light.",
+ "sources": [
+  {"id": "altar", "kind": "candles", "flames": [[91, 591], [97, 594], [104, 592], [112, 594], [120, 591]]},
+  {"id": "votive_rack", "kind": "candles", "flames": [[157, 594], [162, 594], [167, 594], [172, 594]]},
+  {"id": "cave_grate", "kind": "candles", "flames": [[230, 333], [234, 332], [243, 332]]}
+ ]
+}

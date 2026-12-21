@@ -13,69 +13,70 @@
    "night_glow": "assets/painted/church_terrace/night_glow.png",
    "lights": [
     {
-     "at": [490, 830],
-     "radius": 150,
-     "strength": 1.1,
-     "height": 70
+     "at": [204, 730],
+     "radius": 48,
+     "strength": 0.7,
+     "height": 14,
+     "flicker": true
     },
     {
-     "at": [708, 830],
+     "at": [437, 786],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [543, 786],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [708, 765],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [479, 148],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [804, 678],
      "radius": 70,
      "strength": 0.8,
-     "height": 50
+     "height": 40
     },
     {
-     "at": [203, 770],
-     "radius": 90,
-     "strength": 0.9,
-     "height": 30
-    },
-    {
-     "at": [130, 880],
+     "at": [835, 569],
      "radius": 70,
-     "strength": 0.6,
-     "height": 30
+     "strength": 0.8,
+     "height": 40
     },
     {
-     "at": [802, 672],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [833, 565],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [686, 457],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [737, 380],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [857, 380],
-     "radius": 90,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [720, 272],
-     "radius": 80,
-     "strength": 0.7,
-     "height": 50
-    },
-    {
-     "at": [985, 800],
+     "at": [686, 462],
      "radius": 70,
-     "strength": 0.6,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [739, 383],
+     "radius": 70,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [857, 382],
+     "radius": 70,
+     "strength": 0.8,
+     "height": 40
+    },
+    {
+     "at": [721, 276],
+     "radius": 70,
+     "strength": 0.8,
      "height": 40
     }
    ],
