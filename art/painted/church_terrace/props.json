@@ -75,16 +75,16 @@
   "id": "atrio_flower_stall",
   "section": "vgb.section.church_terrace",
   "image": "assets/painted/props/terrace_atrio_flower_stall.png",
-  "at": [126, 963],
+  "at": [322, 863],
   "owner": "Doña Chela (flowers)",
-  "purpose": "Flowers and candles for Mass, by the lane foot",
+  "purpose": "Flowers and candles for Mass, by the bell tower",
   "anchor": "stall"
  },
  {
   "id": "atrio_candle_stool",
   "section": "vgb.section.church_terrace",
   "image": "assets/painted/props/terrace_atrio_candle_stool.png",
-  "at": [192, 946],
+  "at": [388, 847],
   "owner": "Doña Chela (flowers)",
   "purpose": "Votive candles beside the stall",
   "anchor": "stall"
@@ -102,7 +102,7 @@
   "id": "atrio_pot_west_front",
   "section": "vgb.section.church_terrace",
   "image": "assets/painted/props/terrace_atrio_pot_west_front.png",
-  "at": [69, 977],
+  "at": [258, 872],
   "owner": "Doña Chela (flowers)",
   "purpose": "Bougainvillea pot at the stall",
   "anchor": "stall"

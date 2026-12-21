@@ -394,6 +394,25 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 	return msg
 
 
+## Behind a solid house the player shows faintly through it (the house stays solid); in the open not.
+func test_player_shows_faintly_behind_a_house() -> String:
+	PaintedTravel.go("vgb.section.main_street", "", "", 0.3)
+	var s := _spawn()
+	var msg := ""
+	var spots := [[Vector2(860, 395), true], [Vector2(740, 215), true], [Vector2(600, 500), false]]
+	for spot in spots:
+		s.player.position = spot[0]
+		for i in 20:
+			s._update_ghost(STEP)
+		if msg == "" and s.ghost.visible != spot[1]:
+			msg = "faint player at %s: %s, covered %.2f" % [spot[0], s.ghost.visible, s.covered(spot[0])]
+	for c in s._covers:
+		if msg == "" and (c[0] as Sprite2D).modulate.a < 1.0:
+			msg = "a house went see-through"
+	s.queue_free()
+	return msg
+
+
 ## The menu button opens a settings menu in the painted village (it used to drop the player into the
 ## old test village); the player stands still while it is open, and Escape closes it.
 func test_menu_opens_settings_and_stays_in_the_village() -> String:

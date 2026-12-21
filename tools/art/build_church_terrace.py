@@ -42,7 +42,7 @@ SCREEN = "vgb.screen.church_terrace_01"
 
 # Who owns each movable prop (painted props ledger: owner, purpose, anchor; docs/painted/scale-and-props.md).
 PROP_INFO = {
-    "atrio_flower_stall": ("Doña Chela (flowers)", "Flowers and candles for Mass, by the lane foot", "stall"),
+    "atrio_flower_stall": ("Doña Chela (flowers)", "Flowers and candles for Mass, by the bell tower", "stall"),
     "atrio_candle_stool": ("Doña Chela (flowers)", "Votive candles beside the stall", "stall"),
     "atrio_pot_west_rear": ("Parroquia", "Geraniums by the grotto gate", "wall"),
     "atrio_pot_west_front": ("Doña Chela (flowers)", "Bougainvillea pot at the stall", "stall"),
@@ -62,7 +62,7 @@ PROP_INFO = {
     "teal_pot_fern_right": ("Familia de la casa turquesa", "Fern at the house front", "wall"),
 }
 # What a prop blocks above its base: (width, depth) at 1x.
-FOOT = {"atrio_flower_stall": (140, 16), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
+FOOT = {"atrio_flower_stall": (140, 24), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
         "alcove_bench": (60, 8), "mirador_bench": (56, 8),
         "atrio_pot_west_rear": (26, 8), "atrio_pot_west_front": (24, 5), "atrio_pot_east": (26, 8),
         "alcove_pot": (22, 8), "mirador_pot_east": (30, 8), "mirador_pot_west": (30, 8)}

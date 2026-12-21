@@ -29,14 +29,14 @@ def errand(pid,spr,speed,frm,to,A,wait=8,stay=None):
 A=Author('church_terrace',{})
 # terrace v8 (2026-12-21): 1220x1115, atrio rows 842-978, front stair to the square x338-532
 door=(490,846); gate=(435,1096)
-T=[stand('chela_flores','vgb.spr.abuela_2',(208,950),'left',A,home=gate),
+T=[stand('chela_flores','vgb.spr.abuela_2',(406,856),'left',A,home=gate),
    stand('tamalera','vgb.spr.res_food',(650,930),'left',A,home=gate),
    stand('rezando_cruz','vgb.spr.abuela_0',(415,934),'up',A,home=door),
    stand('senor_banca','vgb.spr.hombre_1',(251,930),'down',A,home=gate),
    errand('feligresa_1','vgb.spr.mujer_2',26,gate,door,A,wait=2,stay='up'),
    errand('feligres_2','vgb.spr.hombre_0',28,door,(560,920),A,wait=10,stay='left'),
-   walker('ninos_atrio_1','vgb.spr.nino_1',52,[(380,870),(620,870),(620,950),(380,955)],gate,A),
-   walker('ninos_atrio_2','vgb.spr.nino_4',50,[(620,950),(380,955),(380,870),(620,870)],gate,A),
+   walker('ninos_atrio_1','vgb.spr.nino_1',52,[(420,884),(620,884),(620,950),(366,955)],gate,A),
+   walker('ninos_atrio_2','vgb.spr.nino_4',50,[(620,950),(366,955),(420,884),(620,884)],gate,A),
    stand('pareja_mirador','vgb.spr.mujer_3',(960,432),'up',A),
    errand('sacristan','vgb.spr.res_municipal',30,(708,846),(660,880),A,wait=6,stay='left')]
 OUT['church_terrace']=T

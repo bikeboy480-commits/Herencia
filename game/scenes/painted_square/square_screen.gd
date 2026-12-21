@@ -79,6 +79,7 @@ static var indoor_zoom := 2.0
 ## How far the soft shade reaches in from a room's walls (left, top, right, front), world px.
 static var room_fade := Vector4(22, 22, 22, 10)
 const ROOM_BACKDROP := Color("#0c0a0f")
+const GHOST_SHADER := preload("res://scenes/painted_square/ghost.gdshader")
 const ROOM_EDGE_SHADER := preload("res://scenes/painted_square/room_edge.gdshader")
 ## Margin of backdrop drawn round a room (covers the view at any zoom).
 const ROOM_MARGIN := 1024
@@ -146,6 +147,17 @@ var _fade_cutouts: Array = []
 ## house is painted on the ground below, so the house itself stays solid and the player shows through it.
 const BEHIND_ALPHA := 0.15
 const BEHIND_FADE_RATE := 4.0
+## The player drawn again, faintly, over whatever stands in front (houses, stalls, roofs), so nobody
+## loses them behind it while the house stays solid. Same picture on the same spot, with a light edge.
+const GHOST_ALPHA := 0.6
+## How much of the body (share of the points sampled) must be covered first: a lamp post or a flower pot is not enough.
+const GHOST_COVERED := 0.6
+## Covers are kept as small shapes, one bit per GHOST_CELL x GHOST_CELL pixels.
+const GHOST_CELL := 4
+var ghost: Sprite2D
+var ghost_show := 0.0
+## [sprite, shape, shape's top left, base line (INF for overhead), both in section pixels] for all that can cover the player.
+var _covers: Array = []
 var _glow: Sprite2D
 var _glow_mats: Array[ShaderMaterial] = []
 var _glows: Array[Sprite2D] = []
@@ -206,6 +218,8 @@ func _ready() -> void:
 				_closed_cutouts.append([piece, str(c["while_closed"])])
 			if c.get("fade_behind", false) and piece.texture != null:
 				_fade_cutouts.append([piece, piece.texture.get_image(), _origin(sc), base])
+			elif not c.get("night", false):
+				_cover(piece, _origin(sc).y + base)
 			if c.get("night", false):
 				# a lit sign: light itself, faded in with the night like the window glow
 				_night_cutouts.append(piece)
@@ -215,7 +229,9 @@ func _ready() -> void:
 	_lift_signs()
 	_props()
 	for sc in screens:
-		_light(_layer(sc, "overhead", 20, self), sc)
+		var above := _layer(sc, "overhead", 20, self)
+		_light(above, sc)
+		_cover(above, INF)
 	_read_exits()
 	var movement := Tuning.load_section("movement")
 	player = _person(registry, PLAYER_SPRITE, start, Color.WHITE)
@@ -223,6 +239,7 @@ func _ready() -> void:
 	base_speed = player.walk_speed
 	player.facing = start_facing
 	player._apply_frame()
+	_add_ghost()
 	rng.randomize()
 	crowd = registry.crowd_for(section_id)
 	if crowd.is_empty():
@@ -668,6 +685,7 @@ func _props() -> void:
 		s.name = "prop_" + str(pr["id"])
 		_light(s, {})
 		props.append(s)
+		_cover(s, INF if overhead else s.position.y)
 
 
 func _layer(sc: Dictionary, key: String, z: int, parent: Node) -> Sprite2D:
@@ -879,6 +897,7 @@ func _process(delta: float) -> void:
 		or (flag_sheet != null and flag_sheet.is_open)
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
 	_fade_behind(delta)
+	_update_ghost(delta)
 	var person := not held and not talk.in_reach().is_empty()
 	var ready := person or (not held and sign_in_reach() != null)
 	if ready != touch.talk_ready or person != touch.type_ready:
@@ -926,6 +945,61 @@ static func hides(img: Image, feet: Vector2, base: float) -> bool:
 					and img.get_pixelv(px).a > 0.5:
 				return true
 	return false
+
+
+func _add_ghost() -> void:
+	ghost = _sprite(player.sprite.texture, 0, player.sprite)
+	ghost.name = "Ghost"
+	ghost.z_as_relative = false
+	ghost.z_index = 21  # over the overhead layer (20)
+	ghost.hframes = player.sprite.hframes
+	ghost.vframes = player.sprite.vframes
+	var mat := ShaderMaterial.new()
+	mat.shader = GHOST_SHADER
+	ghost.material = mat
+	ghost.visible = false
+
+
+## Remembers a sprite that can stand in front of the player.
+func _cover(s: Sprite2D, base: float) -> void:
+	if s == null or s.texture == null:
+		return
+	var img := s.texture.get_image().duplicate() as Image  # it may be the texture's own copy
+	if img.is_compressed():
+		img.decompress()
+	if s.flip_h:
+		img.flip_x()
+	img.resize(maxi(1, img.get_width() / GHOST_CELL), maxi(1, img.get_height() / GHOST_CELL), Image.INTERPOLATE_NEAREST)
+	var shape := BitMap.new()
+	shape.create_from_image_alpha(img, 0.5)
+	_covers.append([s, shape, s.position + s.offset, base])
+
+
+## The share (0 to 1) of someone with feet at [param feet] that things in front of them cover.
+func covered(feet: Vector2) -> float:
+	var near: Array = _covers.filter(func(c: Array) -> bool: return feet.y < c[3] and (c[0] as Sprite2D).visible)
+	var hit := 0
+	var all := 0
+	for dy in range(-44, 0, 8):
+		for dx in [-8, 0, 8]:
+			all += 1
+			for c in near:
+				var cell := Vector2i(((feet + Vector2(dx, dy) - c[2]) / GHOST_CELL).floor())
+				if Rect2i(Vector2i.ZERO, (c[1] as BitMap).get_size()).has_point(cell) and (c[1] as BitMap).get_bitv(cell):
+					hit += 1
+					break
+	return float(hit) / all
+
+
+## Eases the faint player in while something hides them, and out after.
+func _update_ghost(delta: float) -> void:
+	var want := GHOST_ALPHA if covered(player.position) >= GHOST_COVERED else 0.0
+	ghost_show = move_toward(ghost_show, want, BEHIND_FADE_RATE * delta)
+	(ghost.material as ShaderMaterial).set_shader_parameter("show", ghost_show)
+	ghost.visible = ghost_show > 0.0
+	ghost.frame = player.sprite.frame
+	ghost.offset = player.sprite.offset
+	ghost.flip_h = player.sprite.flip_h
 
 
 ## Everything that happens without the player: the time of day and the villagers' rounds.

@@ -40,3 +40,7 @@ Reaching is worked out with the game's own movement (2 px steps, landing on the 
 A finding that is right as it is goes into `art/walk/accepted.json` with its middle point and one line on why. An entry matches findings of the same check within 16 px.
 
 The sheets also mark places where the player is completely out of sight behind something. That is not a warning.
+
+## Behind houses
+
+Walking behind a house is allowed. The engine shows the player faintly through whatever covers them (D-074), so ground behind a building does not need closing just because it is out of sight. Pictures: `tools/godot/capture_behind_houses.gd`.
