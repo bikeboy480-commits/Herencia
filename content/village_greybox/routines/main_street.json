@@ -13,18 +13,11 @@
      "sprite": "vgb.spr.res_produce",
      "speed": 26,
      "start": [
-      368,
-      606
+      172,
+      672
      ],
      "routine": {
       "day": [
-       [
-        "go",
-        [
-         368,
-         606
-        ]
-       ],
        [
         "look",
         "left"
@@ -59,8 +52,8 @@
        [
         "go",
         [
-         368,
-         606
+         172,
+         672
         ]
        ],
        [
@@ -79,21 +72,14 @@
      "sprite": "vgb.spr.hombre_3",
      "speed": 26,
      "start": [
-      434,
-      606
+      236,
+      284
      ],
      "routine": {
       "day": [
        [
-        "go",
-        [
-         434,
-         606
-        ]
-       ],
-       [
         "look",
-        "right"
+        "left"
        ],
        [
         "wait",
@@ -125,13 +111,13 @@
        [
         "go",
         [
-         434,
-         606
+         236,
+         284
         ]
        ],
        [
         "look",
-        "right"
+        "left"
        ],
        [
         "work",
@@ -145,21 +131,14 @@
      "sprite": "vgb.spr.hombre_2",
      "speed": 26,
      "start": [
-      360,
-      672
+      30,
+      684
      ],
      "routine": {
       "day": [
        [
-        "go",
-        [
-         360,
-         672
-        ]
-       ],
-       [
         "look",
-        "left"
+        "up"
        ],
        [
         "wait",
@@ -191,13 +170,13 @@
        [
         "go",
         [
-         360,
-         672
+         30,
+         684
         ]
        ],
        [
         "look",
-        "left"
+        "up"
        ],
        [
         "work",
@@ -870,6 +849,13 @@
        [
         "go",
         [
+         522,
+         560
+        ]
+       ],
+       [
+        "go",
+        [
          315,
          508
         ]
@@ -877,6 +863,13 @@
        [
         "enter",
         8
+       ],
+       [
+        "go",
+        [
+         522,
+         560
+        ]
        ],
        [
         "go",
@@ -927,62 +920,22 @@
      }
     },
     {
-     "id": "senor_banca",
+     "id": "tamalero",
      "sprite": "vgb.spr.hombre_4",
-     "speed": 22,
+     "speed": 24,
      "start": [
-      401,
-      672
+      392,
+      716
      ],
      "routine": {
       "day": [
        [
         "look",
-        "down"
+        "left"
        ],
        [
         "wait",
-        14
-       ],
-       [
-        "go",
-        [
-         438,
-         666
-        ]
-       ],
-       [
-        "go",
-        [
-         484,
-         606
-        ]
-       ],
-       [
-        "look",
-        "up"
-       ],
-       [
-        "wait",
-        5
-       ],
-       [
-        "go",
-        [
-         426,
-         674
-        ]
-       ],
-       [
-        "go",
-        [
-         401,
-         672
-        ]
-       ],
-       [
-        "look",
-        "down"
+        600
        ]
       ],
       "dusk": [
@@ -996,6 +949,23 @@
        [
         "enter",
         999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         392,
+         716
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
        ]
       ]
      }
@@ -1503,6 +1473,183 @@
        ],
        [
         "wait",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vend_fruta",
+     "sprite": "vgb.spr.mujer_2",
+     "speed": 24,
+     "start": [
+      280,
+      672
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         2,
+         560
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         280,
+         672
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vend_flores",
+     "sprite": "vgb.spr.abuela_4",
+     "speed": 24,
+     "start": [
+      380,
+      672
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         2,
+         560
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         380,
+         672
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "vend_verdura",
+     "sprite": "vgb.spr.res_food",
+     "speed": 24,
+     "start": [
+      480,
+      672
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         2,
+         560
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         480,
+         672
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
         600
        ]
       ]

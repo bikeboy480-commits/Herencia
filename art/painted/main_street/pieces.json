@@ -428,15 +428,6 @@
    ]
   },
   {
-   "id": "garden_bench",
-   "kind": "prop",
-   "image": "content/village_greybox/assets/painted/props/bench.png",
-   "at": [
-    400,
-    666
-   ]
-  },
-  {
    "id": "pot_estetica",
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/pot_m_geranium.png",
@@ -540,8 +531,8 @@
    "kind": "prop",
    "image": "content/village_greybox/assets/painted/props/shine_2.png",
    "at": [
-    322,
-    675
+    500,
+    526
    ]
   },
   {
@@ -819,8 +810,8 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/produce_stall.png",
    "at": [
-    316,
-    600
+    124,
+    664
    ],
    "shadow": "art/painted/main_street/pieces/produce_stall_shadow.png",
    "shadow_offset": [
@@ -838,8 +829,8 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/clothing_rack.png",
    "at": [
-    481,
-    600
+    200,
+    282
    ],
    "shadow": "art/painted/main_street/pieces/clothing_rack_shadow.png",
    "shadow_offset": [
@@ -857,8 +848,8 @@
    "kind": "prop",
    "image": "art/painted/main_street/pieces/food_cart_glass_shaded.png",
    "at": [
-    316,
-    668
+    48,
+    666
    ],
    "shadow": "art/painted/main_street/pieces/food_cart_glass_shaded_shadow.png",
    "shadow_offset": [
@@ -1154,24 +1145,96 @@
    ]
   },
   {
-   "id": "t12_shutter",
-   "kind": "building",
-   "image": "art/painted/main_street/pieces/t12_shutter.png",
+   "id": "crate_greens_park",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/street_crate_green_greens.png",
    "at": [
-    68,
-    692
+    104,
+    663
+   ]
+  },
+  {
+   "id": "crate_citrus_park",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/street_crate_green_citrus.png",
+   "at": [
+    144,
+    662
+   ]
+  },
+  {
+   "id": "price_card_park",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/street_price_card_orange.png",
+   "at": [
+    127,
+    662
+   ]
+  },
+  {
+   "id": "tamales_trike",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/tamales_0.png",
+   "at": [
+    362,
+    711
+   ]
+  },
+  {
+   "id": "cart_elotes",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/food_cart.png",
+   "at": [
+    100,
+    535
+   ]
+  },
+  {
+   "id": "bin_row_a",
+   "kind": "prop",
+   "image": "content/village_greybox/assets/painted/props/bin_0_70.png",
+   "at": [
+    514,
+    304
+   ]
+  },
+  {
+   "id": "stall_fruta",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/market_stall_green_fruit.png",
+   "at": [
+    230,
+    664
    ],
-   "shadow": "art/painted/main_street/pieces/t12_shutter_shadow.png",
-   "shadow_offset": [
-    0,
-    0
+   "footprint": [
+    87,
+    21
+   ]
+  },
+  {
+   "id": "stall_flores",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/market_stall_rose_flowers.png",
+   "at": [
+    330,
+    664
    ],
-   "margin": 1,
-   "hook": [
-    [
-     41,
-     -74
-    ]
+   "footprint": [
+    87,
+    21
+   ]
+  },
+  {
+   "id": "stall_verdura",
+   "kind": "prop",
+   "image": "art/painted/main_street/pieces/market_stall_blue_vegetables.png",
+   "at": [
+    430,
+    664
+   ],
+   "footprint": [
+    87,
+    21
    ]
   }
  ],
