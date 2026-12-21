@@ -65,6 +65,15 @@ static func enabled() -> bool:
 	return OS.has_feature("village") or OS.has_feature("editor")
 
 
+## The build's version: the village build's own (config/version.village; the export does not
+## swap it in for config/version at run time), else config/version.
+static func build_version() -> String:
+	var key := "application/config/version.village"
+	if OS.has_feature("village") and ProjectSettings.has_setting(key):
+		return str(ProjectSettings.get_setting(key))
+	return str(ProjectSettings.get_setting("application/config/version", "dev"))
+
+
 func has_token() -> bool:
 	return token.strip_edges() != ""
 
