@@ -343,7 +343,7 @@ def main() -> None:
         "tags": ["sandbox"],
     }
     import night_kit  # windows and lamps that light up at night (art/painted/church_terrace/night.json)
-    screen = night_kit._order(night_kit.light(screen, "church_terrace"))
+    screen = night_kit.light_doc({"screens": [screen]}, "church_terrace")["screens"][0]
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen], "props": props}
     DATA.write_text(_dump(doc), encoding="utf-8")

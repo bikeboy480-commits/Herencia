@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
 
 from . import buildings as bld
 from . import density, edges
@@ -46,6 +47,52 @@ ANY_TYPE = ("character", "dialogue", "encounter", "quest", "guide_entry", "regio
 
 def _rect(r):
     return (r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])
+
+
+# Night light standard (docs/night-light-standard.md). tools/art/night_kit.py draws the layer.
+GLOW_SOFT_MAX = 110         # alpha of light on walls and ground at most; lit shapes are 255
+GLOW_STRAY = 3              # a lit shape smaller than this is a stray pixel (a candle flame is 3)
+GLOW_STEP = 32              # soft light changes by at most this much from one pixel to the next
+GLOW_RAGGED = 0.12          # share of a lit shape's pixels that stick out by themselves
+GLOW_FAULTS = {
+    "E_GLOW_HALF": "{n} half-lit pixels (first at {x},{y}): lit shapes are fully opaque, soft light stays faint",
+    "E_GLOW_STRAY": "{n} stray lit specks (first at {x},{y}): light stays inside the window or lamp",
+    "E_GLOW_RAGGED": "{n} lit shapes with ragged edges (first at {x},{y}): trace the opening, not its dark pixels",
+    "E_GLOW_PATCHY": "{n} hard jumps in the soft light (first at {x},{y}): halos fall off smoothly",
+}
+
+
+def glow_faults(alpha: np.ndarray) -> dict:
+    """Code -> (count, first [x, y]) for each way a night_glow layer breaks the standard."""
+    out = {}
+
+    def note(code, mask):
+        ys, xs = np.nonzero(mask)
+        if len(ys):
+            out[code] = (len(ys), (int(xs[0]), int(ys[0])))
+
+    lit = alpha == 255
+    note("E_GLOW_HALF", (alpha > GLOW_SOFT_MAX) & ~lit)
+    lab, n = ndimage.label(lit, np.ones((3, 3)))
+    if n:
+        size = np.bincount(lab.ravel(), minlength=n + 1)
+        boxes = ndimage.find_objects(lab)
+        first = [(int(b[1].start), int(b[0].start)) for b in boxes]
+        stray = [i for i in range(1, n + 1) if size[i] < GLOW_STRAY]
+        if stray:
+            out["E_GLOW_STRAY"] = (len(stray), first[stray[0] - 1])
+        pad = np.pad(lit, 1).astype(np.uint8)
+        around = pad[:-2, 1:-1] + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]
+        spurs = np.bincount(lab[lit & (around <= 1)], minlength=n + 1)
+        ragged = [i for i in range(1, n + 1) if size[i] >= 24 and spurs[i] > GLOW_RAGGED * size[i]]
+        if ragged:
+            out["E_GLOW_RAGGED"] = (len(ragged), first[ragged[0] - 1])
+    soft = alpha.astype(np.int16)
+    jumps = np.zeros(alpha.shape, bool)
+    jumps[:, 1:] |= (np.abs(np.diff(soft, axis=1)) > GLOW_STEP) & ~lit[:, 1:] & ~lit[:, :-1]
+    jumps[1:] |= (np.abs(np.diff(soft, axis=0)) > GLOW_STEP) & ~lit[1:] & ~lit[:-1]
+    note("E_GLOW_PATCHY", jumps)
+    return out
 
 
 class PaintedChecker:
@@ -509,6 +556,8 @@ class PaintedChecker:
                       n=sum(alpha[1:255]))
             if not rp.endswith(("/night_glow", "/normal")):
                 self._check_density(img, ctx, rp)
+            if rp.endswith("/night_glow"):
+                self._check_glow(img, ctx, rp)
             if rp == p + "/image":
                 self._check_edges(img, ctx, rp, rel, painting=True)
             if palette is not None and not rp.endswith(("/night_glow", "/normal")):
@@ -799,6 +848,13 @@ class PaintedChecker:
             found = [(k, m) for k, m in found if k not in entry]
         for _, msg in found:
             self.v.warn(code, ctx, ptr, "{msg} (edge standard, ART_STANDARDS section 9)", msg=msg)
+
+    def _check_glow(self, img, ctx, rp):
+        """Night light standard (D-073): lit shapes are whole and opaque, soft light is faint and smooth,
+        nothing in between, no stray pixels, no ragged edges."""
+        found = glow_faults(np.asarray(img)[..., 3])
+        for code, (n, at) in found.items():
+            self.v.err(code, ctx, rp, GLOW_FAULTS[code], n=n, x=at[0], y=at[1])
 
     def _check_density(self, img, ctx, rp):
         """T-38: a painting with a part made of 2x2 (or larger) blocks has a scaled asset in it (mixels)."""

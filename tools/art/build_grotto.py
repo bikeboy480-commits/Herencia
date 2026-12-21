@@ -51,12 +51,6 @@ EXITS = [{"id": "to_terrace", "rect": {"x": 184, "y": 764, "w": 37, "h": 6}, "to
           "spawn": "from_grotto"}]
 # Where a visitor stops to look (Chat's review feet positions, halved).
 SPOTS = [{"id": "shrine", "at": [139, 644]}, {"id": "cave_mouth", "at": [259, 352]}]
-# Night: the shrine's candles, the votive rack and the candle stubs at the grate glow (rects 1x).
-NIGHT = {"lanterns": [[84, 584, 124, 606], [150, 594, 180, 616], [224, 326, 252, 344]],
-         "lights": [{"id": "shrine_candles", "at": [104, 596], "radius": 60, "strength": 0.8, "height": 12},
-                    {"id": "votive_rack", "at": [165, 604], "radius": 44, "strength": 0.7, "height": 14},
-                    {"id": "cave_candles", "at": [238, 336], "radius": 40, "strength": 0.6, "height": 6}]}
-
 
 def half(path: Path) -> np.ndarray:
     a = np.asarray(Image.open(path))
@@ -115,7 +109,7 @@ def main() -> None:
         "exits": EXITS,
         "tags": ["sandbox", "closeup"],
     }
-    screen = night_kit._order(night_kit.light(screen, "grotto", NIGHT))
+    screen = night_kit.light_doc({"screens": [screen]}, "grotto")["screens"][0]  # candles: art/painted/grotto/night.json
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")

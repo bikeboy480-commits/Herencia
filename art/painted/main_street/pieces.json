@@ -20,37 +20,65 @@
    ],
    "margin": 1,
    "wall_top": 58,
-   "glow": [
-    [
-     23,
-     78,
-     50,
-     109
-    ],
-    [
-     68,
-     78,
-     96,
-     109
-    ],
-    [
-     44,
-     98,
-     76,
-     132
-    ],
-    [
-     12,
-     172,
-     38,
-     204
-    ],
-    [
-     82,
-     172,
-     108,
-     204
-    ]
+   "night": [
+    {
+     "id": "a1_up_1",
+     "kind": "window",
+     "rect": [
+      27,
+      82,
+      47,
+      106
+     ],
+     "panes": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "a1_up_2",
+     "kind": "window",
+     "rect": [
+      73,
+      82,
+      93,
+      106
+     ],
+     "panes": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "a1_grille_1",
+     "kind": "window",
+     "rect": [
+      15,
+      174,
+      34,
+      200
+     ],
+     "grille": true
+    },
+    {
+     "id": "a1_grille_2",
+     "kind": "window",
+     "rect": [
+      86,
+      174,
+      105,
+      200
+     ],
+     "grille": true
+    },
+    {
+     "id": "a1_door",
+     "kind": "bulb",
+     "at": [
+      59,
+      165
+     ]
+    }
    ]
   },
   {
@@ -98,7 +126,17 @@
      58,
      82
     ]
-   }
+   },
+   "night": [
+    {
+     "id": "farmacia_door",
+     "kind": "bulb",
+     "at": [
+      40,
+      93
+     ]
+    }
+   ]
   },
   {
    "id": "b2_panaderia",
@@ -125,20 +163,6 @@
     75,
     120
    ],
-   "glow": [
-    [
-     68,
-     100,
-     86,
-     116
-    ],
-    [
-     18,
-     160,
-     68,
-     205
-    ]
-   ],
    "door": {
     "rect": [
      82,
@@ -162,7 +186,34 @@
      ],
      "text": "vgb.str.sign_panaderia_closed"
     }
-   }
+   },
+   "night": [
+    {
+     "id": "b2_attic",
+     "kind": "window",
+     "rect": [
+      70,
+      102,
+      84,
+      114
+     ],
+     "panes": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "b2_window",
+     "kind": "shop",
+     "rect": [
+      29,
+      162,
+      80,
+      199
+     ],
+     "spill": false
+    }
+   ]
   },
   {
    "id": "b4_estetica",
@@ -178,7 +229,17 @@
     0
    ],
    "margin": 1,
-   "wall_top": 70
+   "wall_top": 70,
+   "night": [
+    {
+     "id": "zaguan_door",
+     "kind": "bulb",
+     "at": [
+      34,
+      90
+     ]
+    }
+   ]
   },
   {
    "id": "c1_abarrotes",
@@ -201,28 +262,6 @@
     ]
    ],
    "wall_top": 50,
-   "glow": [
-    [
-     6,
-     97,
-     34,
-     147
-    ],
-    [
-     99,
-     97,
-     127,
-     147
-    ]
-   ],
-   "open": [
-    [
-     52,
-     96,
-     82,
-     148
-    ]
-   ],
    "door": {
     "rect": [
      52,
@@ -233,7 +272,41 @@
     "to": "vgb.screen.grocery_01",
     "exit": "to_grocery",
     "spawn": "from_street"
-   }
+   },
+   "night": [
+    {
+     "id": "c1_grille_1",
+     "kind": "window",
+     "rect": [
+      15,
+      102,
+      36,
+      125
+     ],
+     "grille": true
+    },
+    {
+     "id": "c1_grille_2",
+     "kind": "window",
+     "rect": [
+      99,
+      102,
+      119,
+      125
+     ],
+     "grille": true
+    },
+    {
+     "id": "c1_doorway",
+     "kind": "open",
+     "rect": [
+      54,
+      97,
+      80,
+      147
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_1",
@@ -247,12 +320,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      12,
+      21,
+      23,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_2",
@@ -266,12 +345,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     -5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      1,
+      21,
+      12,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_3",
@@ -285,12 +370,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      12,
+      21,
+      23,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_4",
@@ -304,12 +395,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     -5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      1,
+      21,
+      12,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_5",
@@ -323,12 +420,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      12,
+      21,
+      23,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "lamp_6",
@@ -342,12 +445,18 @@
     4,
     4
    ],
-   "light": {
-    "at": [
-     -5,
-     -112
-    ]
-   }
+   "night": [
+    {
+     "id": "glass",
+     "kind": "post",
+     "rect": [
+      1,
+      21,
+      12,
+      30
+     ]
+    }
+   ]
   },
   {
    "id": "pole_1",
@@ -619,13 +728,26 @@
     ]
    ],
    "wall_top": 45,
-   "glow": [
-    [
-     53,
-     77,
-     71,
-     97
-    ]
+   "night": [
+    {
+     "id": "grey_window",
+     "kind": "window",
+     "rect": [
+      55,
+      77,
+      69,
+      95
+     ],
+     "grille": true
+    },
+    {
+     "id": "grey_door",
+     "kind": "bulb",
+     "at": [
+      30,
+      70
+     ]
+    }
    ]
   },
   {
@@ -649,13 +771,26 @@
     ]
    ],
    "wall_top": 38,
-   "glow": [
-    [
-     43,
-     66,
-     61,
-     88
-    ]
+   "night": [
+    {
+     "id": "lilac_window",
+     "kind": "window",
+     "rect": [
+      44,
+      68,
+      60,
+      87
+     ],
+     "grille": true
+    },
+    {
+     "id": "lilac_door",
+     "kind": "bulb",
+     "at": [
+      19,
+      65
+     ]
+    }
    ]
   },
   {
@@ -683,13 +818,26 @@
     42,
     80
    ],
-   "glow": [
-    [
-     22,
-     91,
-     42,
-     115
-    ]
+   "night": [
+    {
+     "id": "adobe_window",
+     "kind": "window",
+     "rect": [
+      23,
+      93,
+      42,
+      114
+     ],
+     "grille": true
+    },
+    {
+     "id": "adobe_door",
+     "kind": "bulb",
+     "at": [
+      88,
+      88
+     ]
+    }
    ]
   },
   {
@@ -760,13 +908,26 @@
     ]
    ],
    "wall_top": 45,
-   "glow": [
-    [
-     16,
-     168,
-     35,
-     200
-    ]
+   "night": [
+    {
+     "id": "t06_window",
+     "kind": "window",
+     "rect": [
+      17,
+      169,
+      35,
+      198
+     ],
+     "grille": true
+    },
+    {
+     "id": "t06_door",
+     "kind": "bulb",
+     "at": [
+      67,
+      174
+     ]
+    }
    ]
   },
   {
@@ -790,19 +951,43 @@
     ]
    ],
    "wall_top": 45,
-   "glow": [
-    [
-     7,
-     75,
-     17,
-     87
-    ],
-    [
-     95,
-     75,
-     105,
-     87
-    ]
+   "night": [
+    {
+     "id": "t07_slot_1",
+     "kind": "window",
+     "rect": [
+      10,
+      77,
+      15,
+      85
+     ],
+     "panes": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "t07_slot_2",
+     "kind": "window",
+     "rect": [
+      98,
+      77,
+      103,
+      85
+     ],
+     "panes": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "t07_gate",
+     "kind": "bulb",
+     "at": [
+      57,
+      65
+     ]
+    }
    ]
   },
   {
@@ -995,6 +1180,19 @@
      37,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "counter",
+     "kind": "shop",
+     "rect": [
+      17,
+      78,
+      76,
+      104
+     ],
+     "spill": false
+    }
    ]
   },
   {
@@ -1016,6 +1214,18 @@
      37,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "doorway",
+     "kind": "open",
+     "rect": [
+      40,
+      106,
+      64,
+      137
+     ]
+    }
    ]
   },
   {
@@ -1037,6 +1247,27 @@
      33,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "cream_window",
+     "kind": "window",
+     "rect": [
+      48,
+      74,
+      67,
+      99
+     ],
+     "grille": true
+    },
+    {
+     "id": "cream_door",
+     "kind": "bulb",
+     "at": [
+      23,
+      70
+     ]
+    }
    ]
   },
   {
@@ -1058,6 +1289,27 @@
      120,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "pink_window",
+     "kind": "window",
+     "rect": [
+      112,
+      94,
+      140,
+      115
+     ],
+     "grille": true
+    },
+    {
+     "id": "pink_door",
+     "kind": "bulb",
+     "at": [
+      51,
+      78
+     ]
+    }
    ]
   },
   {
@@ -1079,6 +1331,50 @@
      -120,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "teal_window",
+     "kind": "window",
+     "rect": [
+      27,
+      109,
+      53,
+      130
+     ],
+     "grille": true
+    },
+    {
+     "id": "teal_lantern_1",
+     "kind": "wall",
+     "rect": [
+      64,
+      111,
+      75,
+      122
+     ]
+    },
+    {
+     "id": "teal_lantern_2",
+     "kind": "wall",
+     "rect": [
+      135,
+      111,
+      146,
+      122
+     ]
+    },
+    {
+     "id": "chile_window",
+     "kind": "window",
+     "rect": [
+      190,
+      109,
+      216,
+      130
+     ],
+     "grille": true
+    }
    ]
   },
   {
@@ -1142,6 +1438,26 @@
      -120,
      -74
     ]
+   ],
+   "night": [
+    {
+     "id": "fruit_shop",
+     "kind": "shop",
+     "rect": [
+      45,
+      103,
+      153,
+      150
+     ]
+    },
+    {
+     "id": "fruit_door",
+     "kind": "bulb",
+     "at": [
+      207,
+      91
+     ]
+    }
    ]
   },
   {

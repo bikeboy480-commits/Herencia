@@ -13,22 +13,25 @@
    "night_glow": "assets/painted/grotto/night_glow.png",
    "lights": [
     {
-     "at": [104, 596],
-     "radius": 60,
-     "strength": 0.8,
-     "height": 12
-    },
-    {
-     "at": [165, 604],
-     "radius": 44,
+     "at": [105, 592],
+     "radius": 48,
      "strength": 0.7,
-     "height": 14
+     "height": 14,
+     "flicker": true
     },
     {
-     "at": [238, 336],
-     "radius": 40,
-     "strength": 0.6,
-     "height": 6
+     "at": [164, 594],
+     "radius": 48,
+     "strength": 0.7,
+     "height": 14,
+     "flicker": true
+    },
+    {
+     "at": [236, 332],
+     "radius": 48,
+     "strength": 0.7,
+     "height": 14,
+     "flicker": true
     }
    ],
    "cutouts": [

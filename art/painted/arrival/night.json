@@ -1,102 +1,15 @@
 {
- "about": "Night lighting for the arrival area, section pixels. windows: rects whose dark pixels (glass, open doorways, shutter gaps) glow warm at night (strength 0-1, default 1). lights: warm pools on the ground and walls (PointLight2D), at = where the light falls, radius px, strength 0-1, height = how high the light hangs (px), so it lights walls by shape.",
- "windows": [
-  {
-   "id": "farm_shutters",
-   "rect": [
-    144,
-    102,
-    176,
-    134
-   ]
-  },
-  {
-   "id": "tienda_window",
-   "rect": [
-    539,
-    116,
-    569,
-    143
-   ]
-  },
-  {
-   "id": "tienda_doorway",
-   "rect": [
-    461,
-    119,
-    507,
-    174
-   ],
-   "strength": 0.55
-  },
-  {
-   "id": "caseta_window",
-   "rect": [
-    757,
-    120,
-    789,
-    144
-   ]
-  },
-  {
-   "id": "fonda_window_w",
-   "rect": [
-    1079,
-    125,
-    1114,
-    142
-   ]
-  },
-  {
-   "id": "fonda_window_e",
-   "rect": [
-    1122,
-    125,
-    1155,
-    142
-   ]
-  }
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. No source, no light.",
+ "sources": [
+  {"id": "tienda_window", "kind": "window", "rect": [541, 119, 568, 142], "panes": [2, 2]},
+  {"id": "tienda_doorway", "kind": "open", "rect": [462, 119, 508, 173], "floor": 180},
+  {"id": "caseta_window", "kind": "window", "rect": [760, 125, 787, 142], "panes": [2, 1]},
+  {"id": "fonda_window_w", "kind": "window", "rect": [1082, 127, 1113, 140], "panes": [2, 1]},
+  {"id": "fonda_window_e", "kind": "window", "rect": [1126, 127, 1153, 140], "panes": [2, 1]}
  ],
- "lights": [
-  {
-   "id": "farm_door",
-   "at": [
-    92,
-    160
-   ],
-   "radius": 40,
-   "strength": 0.4,
-   "height": 40
-  },
-  {
-   "id": "tienda_front",
-   "at": [
-    484,
-    186
-   ],
-   "radius": 60,
-   "strength": 0.7,
-   "height": 48
-  },
-  {
-   "id": "caseta_door",
-   "at": [
-    733,
-    165
-   ],
-   "radius": 45,
-   "strength": 0.45,
-   "height": 40
-  },
-  {
-   "id": "fonda_porch",
-   "at": [
-    1101,
-    192
-   ],
-   "radius": 120,
-   "strength": 0.8,
-   "height": 60
-  }
+ "bulbs": [
+  {"id": "farm_door", "kind": "bulb", "at": [92, 97]},
+  {"id": "caseta_door", "kind": "bulb", "at": [733, 112]},
+  {"id": "fonda_porch", "kind": "bulb", "at": [1120, 129]}
  ]
 }

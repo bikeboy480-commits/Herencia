@@ -674,3 +674,57 @@ def test_closed_sign_without_hours(dws):
 def test_exit_hours_out_of_range_is_schema_error(dws):
     _strings(dws)
     assert "E_SCHEMA" in _hours(dws, {"open": 7, "close": 25}, signs=[SIGN])
+
+
+# ------------------------------------------------------------------ night light (docs/night-light-standard.md)
+GLOW = "assets/painted/p1_glow.png"
+
+
+def _glow(ws, paint):
+    """Codes for screen p1 with a night glow layer: one clean lit window and its halo, then `paint(alpha)`."""
+    yy, xx = np.mgrid[0:H, 0:W]
+    away = np.hypot(np.maximum(np.maximum(20 - xx, xx - 31), 0), np.maximum(np.maximum(20 - yy, yy - 35), 0))
+    alpha = np.clip(96 - 8 * away, 0, 255).astype(np.uint8)
+    alpha[20:36, 20:32] = 255
+    paint(alpha)
+    rgba = np.dstack([np.full((H, W, 3), (255, 210, 136), np.uint8), alpha])
+    path = ws.root / "tst_core" / GLOW
+    Image.fromarray(rgba, "RGBA").save(path)
+    ws.edit(PAINTED, lambda d: d["screens"][0].update(night_glow=GLOW))
+    return _issues(ws, "E_GLOW")
+
+
+def test_clean_night_glow(pws):
+    assert _glow(pws, lambda a: None) == []
+
+
+def test_night_glow_candle_flame_is_not_stray(pws):
+    def flame(a):
+        a[50:53, 70] = 255
+    assert _glow(pws, flame) == []
+
+
+def test_night_glow_half_lit_window(pws):
+    def half(a):
+        a[24:30, 22:28] = 180
+    assert "E_GLOW_HALF" in _glow(pws, half)
+
+
+def test_night_glow_stray_pixel(pws):
+    def stray(a):
+        a[50, 70] = 255
+    assert _glow(pws, stray) == ["E_GLOW_STRAY"]
+
+
+def test_night_glow_ragged_window(pws):
+    def fringe(a):   # single pixels sticking out all round, as a mask cut by brightness has
+        a[20:36, 20:32] = 60
+        a[20:36, 26:28] = 255
+        a[20:36:2, 24:30] = 255
+    assert "E_GLOW_RAGGED" in _glow(pws, fringe)
+
+
+def test_night_glow_patchy_halo(pws):
+    def hole(a):
+        a[22:30, 33:36] = 0
+    assert _glow(pws, hole) == ["E_GLOW_PATCHY"]

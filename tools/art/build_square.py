@@ -7,7 +7,7 @@ the section layers in section pixels (2000 x 1088):
 
 - ground.png      the ground painting (materials laid by script, facades, roofs)
 - overhead.png    wires and papel picado strings drawn over people
-- night_glow.png  window and lamp glow (added at night)
+- night.json      what lights up at night (night_kit.py draws the glow and places the lights)
 - walk.png        where feet may go (white), on a 4 px grid so every screen cuts it the same way
 - cutouts/*.png   masks of painted things people walk behind (poles, posts, a roof edge)
 - props.json      the placed prop library pieces with owner, purpose and anchor
@@ -60,13 +60,7 @@ ORDER = [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
 GENERATED = {"id", "section", "origin", "size", "image", "overhead", "night_glow", "cutouts", "ground", "solids",
              "lights"}
 
-# Lights that are not street lamps (windows, shop fronts, church lamps), in section pixels.
-WINDOW_LIGHTS = [
-    (282, 168, 190, 0.9), (124, 352, 150, 0.8), (588, 132, 90, 0.5), (32, 132, 90, 0.5),
-    (682, 132, 150, 1.1), (865, 92, 160, 1.0), (1097, 92, 160, 1.0), (828, 198, 70, 0.6),
-    (1300, 200, 150, 0.8), (733, 120, 90, 0.6),
-]
-LAMP_LIGHT = (-118, 150, 1.0)   # light above a lamp prop's base: dy, radius, strength
+LAMP_GLASS = -118   # the light of a lamp prop, above its base (its glass is painted lit)
 
 # Hand-placed data of the first two screens (screen-local), kept through rebuilds. Their solids
 # are painted pots, posts and pole bases; prop footprints are added after them.
@@ -144,10 +138,15 @@ def clip(r, ox, oy):
     return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
 
 
+def lamp_sources(props: list) -> list:
+    """The street lamps placed as props, as light sources (night_kit)."""
+    return [{"id": p["id"], "kind": "post", "at": [p["at"][0], p["at"][1] + LAMP_GLASS]}
+            for p in props if Path(p["image"]).stem == "lamp"]
+
+
 def main() -> None:
     ground = Image.open(SRC / "ground.png").convert("RGB")
     overhead = Image.open(SRC / "overhead.png").convert("RGBA")
-    glow = Image.open(SRC / "night_glow.png").convert("RGBA")
     walk = np.asarray(Image.open(SRC / "walk.png").convert("L")) > 127
     props = json.loads((SRC / "props.json").read_text(encoding="utf-8"))
     assert ground.size == (STEP[0] * (COLS - 1) + SIZE[0], STEP[1] * (ROWS - 1) + SIZE[1])
@@ -159,8 +158,6 @@ def main() -> None:
     kept = {sc["id"]: sc for sc in json.loads(shipped.read_text(encoding="utf-8"))["screens"]} \
         if shipped.exists() else {}
     feet = [footprint(p) for p in props]
-    lamps = [(p["at"][0], p["at"][1] + LAMP_LIGHT[0], LAMP_LIGHT[1], LAMP_LIGHT[2])
-             for p in props if Path(p["image"]).stem == "lamp"]
     cut_masks = {k: np.asarray(Image.open(SRC / "cutouts" / f"{k}.png").convert("L")) > 127 for k in CUTOUTS}
     g_rgba = np.asarray(ground.convert("RGBA"))
 
@@ -172,12 +169,10 @@ def main() -> None:
         n = f"{i + 1:02d}"
         ground.crop(box).convert("RGBA").save(OUT / f"screen_{n}.png")
         overhead.crop(box).save(OUT / f"overhead_{n}.png")
-        glow.crop(box).save(OUT / f"night_glow_{n}.png")
         sc = {
             "id": sid, "section": SECTION, "origin": [ox, oy], "size": list(SIZE),
             "image": f"assets/painted/square/screen_{n}.png",
             "overhead": f"assets/painted/square/overhead_{n}.png",
-            "night_glow": f"assets/painted/square/night_glow_{n}.png",
         }
         cutouts = []
         for k, (base, owner) in CUTOUTS.items():
@@ -201,14 +196,6 @@ def main() -> None:
                 solids.append({"x": cr[0], "y": cr[1], "w": cr[2] - cr[0], "h": cr[3] - cr[1]})
         if solids:
             sc["solids"] = solids
-        lights = []
-        for x, y, rad, st in WINDOW_LIGHTS + lamps:
-            # each light belongs to one screen: the cell its point falls in
-            if ox <= x < ox + STEP[0] + (OVERLAP if c == COLS - 1 else 0) and \
-                    oy <= y < oy + STEP[1] + (OVERLAP if r == ROWS - 1 else 0):
-                lights.append({"at": [x - ox, y - oy], "radius": rad, "strength": st})
-        if lights:
-            sc["lights"] = lights
         sc.update(extra)
         # hand-authored data added straight to square.json (doors, exits, spawns, signs) is kept:
         # a key that neither the canvas nor EXTRA makes comes back from the shipped file
@@ -219,8 +206,8 @@ def main() -> None:
 
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": screens, "props": props}
-    import night_kit  # extra lit windows and lamps (art/painted/square/night_extra.json)
-    night_kit.light_sections(doc, "square")
+    import night_kit  # lit windows, lamps and shop fronts (art/painted/square/night.json)
+    night_kit.light_doc(doc, "square", lamp_sources(props))
     (PACK / "painted" / "square.json").write_text(_dump(doc), encoding="utf-8")
 
     plan_path = PACK / "world_plan" / "main_village.json"

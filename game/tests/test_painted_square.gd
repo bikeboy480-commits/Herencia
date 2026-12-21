@@ -28,7 +28,9 @@ func test_screens_load_from_data_and_layers_share_one_size() -> String:
 		msg = "expected 9 painted screens, got %d" % s.screens.size()
 	for sc in s.screens:
 		var want := Vector2i(sc["size"][0], sc["size"][1])
-		var rels: Array = [sc["image"], sc["overhead"], sc["night_glow"]]
+		var rels: Array = [sc["image"], sc["overhead"]]
+		if sc.has("night_glow"):   # a screen without a light has no glow layer
+			rels.append(sc["night_glow"])
 		for c in sc.get("cutouts", []):
 			rels.append(c["image"])
 		for rel in rels:
@@ -42,7 +44,7 @@ func test_screens_load_from_data_and_layers_share_one_size() -> String:
 		return msg
 	if size != Vector2i(2000, 1088):
 		return "section is %s, expected 2000x1088" % size
-	return "" if lights == 48 else "expected 48 lights (18 lamps + 30 windows and doors), got %d" % lights
+	return "" if lights == 46 else "expected 46 lights (lamps, shops, open doors), got %d" % lights
 
 
 func test_props_stand_at_their_base_among_the_people() -> String:
@@ -143,22 +145,43 @@ func test_rooms_skip_the_night_grade() -> String:
 	return ""
 
 
-func test_night_glow_keeps_its_own_colour() -> String:
-	# Raising the glow by 1 / tint clipped it to near white (warm glass read yellow and lime).
+func test_night_glow_is_light_itself() -> String:
+	# D-073: one shader draws every lit window and lamp; it fades in with the dark and is never tinted.
 	var s := _spawn()
-	s.dark = 1.0
 	s.clock = 0.0
 	for i in int(s.loop_s() / STEP):
 		s.live(STEP)
 		if s.dark >= 1.0:
 			break
-	var bad := 0
+	var msg := ""
+	if s._glow_mats.is_empty():
+		msg = "no night layer"
+	for m in s._glow_mats:
+		if m.get_shader_parameter("on") != 1.0:
+			msg = "glow not fully on at night"
 	for g in s._glows:
-		var c: Color = g.self_modulate
-		if c.r != 1.0 or c.g != 1.0 or c.b != 1.0:
-			bad += 1
+		if not g.material in s._glow_mats:
+			msg = "a glow layer without the night shader"
 	s.queue_free()
-	return "" if bad == 0 else "%d glow layers recoloured at night" % bad
+	return msg
+
+
+func test_electric_light_is_steady() -> String:
+	# D-073: only candles flicker.
+	var s := _spawn()
+	s.clock = 0.0
+	for i in int(s.loop_s() / STEP):
+		s.live(STEP)
+		if s.dark >= 1.0:
+			break
+	var before: Array = s._lights.map(func(l: PointLight2D) -> float: return l.energy)
+	s.live(0.2)
+	var moved := 0
+	for i in s._lights.size():
+		if s.dark >= 1.0 and not s._lights[i].get_meta("flicker") and not is_equal_approx(before[i], s._lights[i].energy):
+			moved += 1
+	s.queue_free()
+	return "" if moved == 0 else "%d electric lights flicker" % moved
 
 
 func _grade(d: float) -> Dictionary:
