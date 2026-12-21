@@ -33,7 +33,7 @@
   "sources": [
    {
     "file": "art/painted/arrival/night.json",
-    "list": "lights",
+    "list": "bulbs",
     "kind": "light"
    }
   ],

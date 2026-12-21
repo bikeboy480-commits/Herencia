@@ -38,6 +38,9 @@ const PERSON := Vector2(12, 7)
 const NIGHT := Color("#3c4374")
 const LIGHT_SHADER := preload("res://scenes/painted_square/painted_light.gdshader")
 ## The same grade, lit by shape, for screens that carry a `normal` layer (main street).
+const GLOW_SHADER := preload("res://scenes/painted_square/night_glow.gdshader")
+## The one colour of lamp light on walls, ground and people (D-073).
+const LAMP_COLOUR := Color("#ffbe6e")
 const NORMAL_SHADER := preload("res://scenes/painted_square/painted_light_normal.gdshader")
 ## The grade at day, mid dusk (and mid dawn) and night (D-068): how much painted sun light is
 ## flattened, saturation, colour, gamma and lift. Night colour stays the old NIGHT tint.
@@ -144,6 +147,7 @@ var _fade_cutouts: Array = []
 const BEHIND_ALPHA := 0.15
 const BEHIND_FADE_RATE := 4.0
 var _glow: Sprite2D
+var _glow_mats: Array[ShaderMaterial] = []
 var _glows: Array[Sprite2D] = []
 var _lights: Array[PointLight2D] = []
 var _frame_times: Array[float] = []
@@ -547,6 +551,7 @@ func _lift_signs() -> void:
 			if Rect2(Vector2.ZERO, img.get_size()).has_point(local) and img.get_pixelv(Vector2i(local)).a > 0.5:
 				base = maxf(base, piece.position.y)
 		if base < 0.0:
+			sg.z_index = 2 # over the night glow (a card hung in a lit arch)
 			continue
 		var at: Vector2 = sg.position
 		var holder := Node2D.new()
@@ -775,34 +780,52 @@ func _person(registry: ContentRegistry, sprite: String, at: Vector2, tint: Color
 	return who
 
 
-## The night layer: window and lamp glow drawn over the painting but under people (its color is
-## raised against the night tint so it stays bright), and warm lights that brighten the ground
-## and walls around them.
+## The night layer (D-073, docs/night-light-standard.md): lit windows and lamps drawn over the
+## painting but under people, and warm lights that brighten the ground and walls around them.
 func _night() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	# glow is light itself: lamps must not light it again (that turned lit glass lime)
+	# a lit sign is light itself: lamps must not light it again
 	add.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	for sc in screens:
-		var g := _layer(sc, "night_glow", 1, self)
-		if g == null:
+		var tex_all := registry.pack_texture(sc["_pack"], str(sc["night_glow"])) if sc.has("night_glow") else null
+		if tex_all == null:
 			continue
-		g.material = add
-		_glows.append(g)
-		# Windows on pieces people walk behind glow on the piece itself, clipped to its shape, so
-		# they draw in the piece's depth order (over someone behind the house, under someone in front).
-		for cs in _cutout_sprites:
-			if cs[0] != str(sc["id"]):
-				continue
-			var piece: Sprite2D = cs[1]
+		# A window belongs to the piece it is painted on (the front-most one there). It is drawn on that
+		# piece, clipped to its shape, so it sorts with it (over someone behind the house, under someone
+		# in front) and fades with it: no windows left hanging in the air when a house turns see-through.
+		# `owner` holds, for each pixel, which piece that is: 0 the painting, else its place in `pieces`.
+		var pieces: Array = _cutout_sprites.filter(func(cs: Array) -> bool:
+			# a closed shop's door is drawn over its lit doorway: no light on it
+			return cs[0] == str(sc["id"]) and (cs[1] as Sprite2D).texture != null \
+				and not _closed_cutouts.any(func(c: Array) -> bool: return c[0] == cs[1]))
+		var order := range(pieces.size())
+		order.sort_custom(func(a: int, b: int) -> bool:
+			return a < b if pieces[a][2] == pieces[b][2] else pieces[a][2] < pieces[b][2])
+		var whole := Rect2i(Vector2i.ZERO, Vector2i(tex_all.get_size()))
+		var owner_img := Image.create_empty(whole.size.x, whole.size.y, false, Image.FORMAT_R8)
+		var paint := owner_img.duplicate() as Image
+		for i in order:
+			var shape: Image = (pieces[i][1] as Sprite2D).texture.get_image()
+			if shape.is_compressed():
+				shape.decompress()
+			paint.fill(Color(float(i + 1) / 255.0, 0, 0))
+			owner_img.blit_rect_mask(paint, shape, whole, Vector2i.ZERO)
+		var mat := ShaderMaterial.new()
+		mat.shader = GLOW_SHADER
+		mat.set_shader_parameter("owner", ImageTexture.create_from_image(owner_img))
+		_glow_mats.append(mat)
+		var g := _sprite(tex_all, 1, self)
+		g.position = _origin(sc)
+		_glow_on(g, mat, 0)
+		for i in pieces.size():
+			var piece: Sprite2D = pieces[i][1]
 			piece.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-			var on_piece := _sprite(g.texture, 0, piece)
-			on_piece.position = Vector2(0, -float(cs[2]))
-			on_piece.material = add
-			_glows.append(on_piece)
+			var on_piece := _sprite(tex_all, 0, piece)
+			on_piece.position = Vector2(0, -float(pieces[i][2]))
+			_glow_on(on_piece, mat, i + 1)
 	for piece in _night_cutouts:
 		piece.material = add
-		_glows.append(piece)
 	_glow = _glows[0] if not _glows.is_empty() else null
 	var tex := GradientTexture2D.new()
 	tex.width = 256
@@ -818,13 +841,36 @@ func _night() -> void:
 			var light := PointLight2D.new()
 			light.texture = tex
 			light.texture_scale = float(l["radius"]) / 128.0
-			light.color = Color("#ffb84a")
+			light.color = LAMP_COLOUR
 			light.position = _origin(sc) + Vector2(l["at"][0], l["at"][1])
 			# how high the lamp hangs, for screens lit by shape (a normal layer); 0 keeps the flat pool
 			light.height = float(l.get("height", 0))
 			light.set_meta("strength", float(l.get("strength", 1.0)))
+			light.set_meta("flicker", bool(l.get("flicker", false)))
+			light.set_meta("piece", _fading_piece_at(light.position))
 			add_child(light)
 			_lights.append(light)
+
+
+## A sprite of the glow layer showing only what belongs to piece `number` (night_glow.gdshader reads
+## the number from the red of self_modulate, and how far the piece has faded from its alpha).
+func _glow_on(s: Sprite2D, mat: ShaderMaterial, number: int) -> void:
+	s.material = mat
+	s.self_modulate = Color(float(number) / 255.0, 1, 1, 1)
+	_glows.append(s)
+
+
+## The front-most see-through piece whose art covers a point (section pixels), or null.
+func _fading_piece_at(at: Vector2) -> Sprite2D:
+	var found: Sprite2D = null
+	var front := -INF
+	for fc in _fade_cutouts:
+		var img: Image = fc[1]
+		var px := Vector2i(at - fc[2])
+		if Rect2i(Vector2i.ZERO, img.get_size()).has_point(px) and img.get_pixelv(px).a > 0.5 and float(fc[3]) > front:
+			front = float(fc[3])
+			found = fc[0]
+	return found
 
 
 func _process(delta: float) -> void:
@@ -862,6 +908,10 @@ func _fade_behind(delta: float) -> void:
 		var piece: Sprite2D = fc[0]
 		var want := BEHIND_ALPHA if hides(fc[1], player.position - fc[2], fc[3]) else 1.0
 		piece.modulate.a = move_toward(piece.modulate.a, want, BEHIND_FADE_RATE * delta)
+		# its lit windows go out first: glass is so bright it would hang in the air by itself
+		for g in piece.get_children():
+			if g in _glows:
+				g.self_modulate.a = inverse_lerp(BEHIND_ALPHA, 1.0, piece.modulate.a)
 
 
 ## True when someone with feet at [param feet] (screen px) is behind the cutout and its art covers
@@ -892,13 +942,24 @@ func live(delta: float) -> void:
 	rs.global_shader_parameter_set("light_lift", _v3(gr["lift"]))
 	rs.global_shader_parameter_set("light_tint", _v3(gr["colour"]))
 	var on := smoothstep(0.35, 0.8, dark)
-	# Additive glow is not darkened by the CanvasModulate, so it keeps its own colour. (It used to be
-	# raised by 1 / tint, which clipped to near white and turned warm glass yellow and lime.)
+	# The glow layer is light itself (unshaded, not darkened by the CanvasModulate): it keeps its own
+	# colours and only fades in and out with the dark.
+	for m in _glow_mats:
+		m.set_shader_parameter("on", on)
 	for g in _glows:
+		g.visible = on > 0.01
+	for g in _night_cutouts:
 		g.self_modulate = Color(1, 1, 1, on)
 		g.visible = on > 0.01
 	for l in _lights:
-		l.energy = float(l.get_meta("strength")) * on * (1.0 + 0.03 * sin(clock * 9.0 + l.position.x))
+		# electric light is steady; only candle flames move, slowly and a little
+		var sway := 1.0
+		if l.get_meta("flicker"):
+			sway += 0.05 * sin(clock * 2.3 + l.position.x) + 0.03 * sin(clock * 5.1 + l.position.y)
+		# a lamp on a house that turns see-through dims with it, or its pool would lie on bare grass
+		var piece: Sprite2D = l.get_meta("piece") if l.has_meta("piece") else null
+		var seen := 1.0 if piece == null else inverse_lerp(BEHIND_ALPHA, 1.0, piece.modulate.a)
+		l.energy = float(l.get_meta("strength")) * on * sway * seen
 		l.enabled = l.energy > 0.01
 	var part := str(phase_at(clock)[0])
 	for w in walkers:

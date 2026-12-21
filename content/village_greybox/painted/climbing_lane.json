@@ -13,76 +13,82 @@
    "night_glow": "assets/painted/climbing_lane/night_glow.png",
    "lights": [
     {
-     "at": [437, 305],
-     "radius": 90,
-     "strength": 1.1,
-     "height": 60
+     "at": [159, 275],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
     },
     {
-     "at": [820, 238],
-     "radius": 100,
-     "strength": 1.1,
-     "height": 70
-    },
-    {
-     "at": [757, 398],
-     "radius": 80,
-     "strength": 0.9,
-     "height": 60
-    },
-    {
-     "at": [395, 578],
-     "radius": 100,
-     "strength": 1.1,
-     "height": 60
-    },
-    {
-     "at": [695, 562],
+     "at": [510, 346],
      "radius": 90,
      "strength": 0.9,
-     "height": 60
+     "height": 45
     },
     {
-     "at": [632, 672],
-     "radius": 100,
-     "strength": 1.1,
-     "height": 60
-    },
-    {
-     "at": [567, 797],
-     "radius": 100,
-     "strength": 1.1,
-     "height": 60
-    },
-    {
-     "at": [525, 942],
-     "radius": 110,
-     "strength": 1.2,
-     "height": 60
-    },
-    {
-     "at": [430, 1010],
+     "at": [436, 310],
      "radius": 90,
-     "strength": 0.7,
-     "height": 30
-    },
-    {
-     "at": [250, 340],
-     "radius": 90,
-     "strength": 0.6,
-     "height": 50
-    },
-    {
-     "at": [150, 640],
-     "radius": 90,
-     "strength": 0.6,
-     "height": 50
-    },
-    {
-     "at": [790, 860],
-     "radius": 80,
-     "strength": 0.5,
+     "strength": 1.0,
      "height": 60
+    },
+    {
+     "at": [160, 564],
+     "radius": 60,
+     "strength": 0.8,
+     "height": 45
+    },
+    {
+     "at": [318, 652],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
+    },
+    {
+     "at": [820, 240],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [760, 404],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [397, 578],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [697, 563],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [636, 678],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [570, 799],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [528, 943],
+     "radius": 90,
+     "strength": 1.0,
+     "height": 60
+    },
+    {
+     "at": [429, 1035],
+     "radius": 90,
+     "strength": 0.9,
+     "height": 45
     }
    ],
    "cutouts": [

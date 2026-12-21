@@ -160,32 +160,17 @@ def flights(mask: np.ndarray) -> list[dict]:
     return out
 
 
-# Night (night_kit): every piece carries its own lights, so they move (and copy) with it in the Placer.
-# Local to the piece image's top-left: "glow" rects (windows, open fronts: their dark pixels glow; optional 5th value = strength 0-1),
-# "lantern" rects (a lamp's lantern: its bright warm pixels glow), "light" {at, radius, strength, height}.
-# Lamps (source lamp-*.png) light up by default, so a lamp copied in the Placer needs nothing more.
-LAMP_NIGHT = {"lantern": [[2, 7, 15, 25]], "light": {"at": [9, 16], "radius": 120, "strength": 1.2, "height": 70}}
+# Night (night_kit): every piece carries its own light sources in "night" (local to its image), so they move
+# and copy with it in the Placer. Lamps (source lamp-*.png) light up by default.
+LAMP_NIGHT = [{"kind": "post", "rect": [2, 7, 16, 25]}]
 
 
-def night_from_pieces(pieces: list) -> dict:
-    out = {"windows": [], "lights": [], "lanterns": []}
+def night_from_pieces(pieces: list) -> list:
+    out = []
     for pc in pieces:
-        spec = pc if ("glow" in pc or "light" in pc or "lantern" in pc) else (
-            LAMP_NIGHT if pc["source"].startswith("lamp") else {})
-        if not spec:
-            continue
+        night = pc.get("night") or (LAMP_NIGHT if pc["source"].startswith("lamp") else [])
         w, h = Image.open(PIECE_DIR / f"{pc['id']}.png").size
-        x0, y0 = pc["at"][0] - (w - 1) // 2, pc["at"][1] - h
-        for i, g in enumerate(spec.get("glow", [])):   # [x0, y0, x1, y1] or [x0, y0, x1, y1, strength]
-            a, b, c, d = g[:4]
-            out["windows"].append({"id": f"{pc['id']}_{i}", "rect": [x0 + a, y0 + b, x0 + c, y0 + d],
-                                   "strength": g[4] if len(g) > 4 else 1.0})
-        for a, b, c, d in spec.get("lantern", []):
-            out["lanterns"].append([x0 + a, y0 + b, x0 + c, y0 + d])
-        lights = spec.get("light", [])
-        for l in (lights if isinstance(lights, list) else [lights]):
-            out["lights"].append({"id": pc["id"], "at": [x0 + l["at"][0], y0 + l["at"][1]], "radius": l["radius"],
-                                  "strength": l.get("strength", 1.0), "height": l.get("height", 0)})
+        out += night_kit.sources_of({**pc, "night": night}, pc["at"][0] - (w - 1) // 2, pc["at"][1] - h)
     return out
 
 
@@ -291,7 +276,7 @@ def main() -> None:
         "exits": EXITS,
         "tags": ["sandbox"],
     }
-    night_kit.light(screen, "market", night_from_pieces(pieces))
+    screen = night_kit.light_doc({"screens": [screen]}, "market", night_from_pieces(pieces))["screens"][0]
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")

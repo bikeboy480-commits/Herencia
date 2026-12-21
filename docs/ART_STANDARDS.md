@@ -10,6 +10,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Painted screens, layers, light | [painted-area-standard.md](painted-area-standard.md) |
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
 | Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
+| Night light: windows, lamps, candles | [night-light-standard.md](night-light-standard.md), `tools/art/night_kit.py` |
 | Edges and shading (anchor: the square) | Section 9 below, `tools/art/edge_check.py` |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
@@ -23,7 +24,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 
 - Each area has one palette of at most 64 colours, in ramps. Section palettes may add accents (up to 16 more colours, 80 in all, D-066) but never change the locked ramps (shadow, stone, ground, structure), so ground and walls match across a whole area. First case: the arrival palette, village + 15 colours from ChatGPT's painting (dusty rose, olive, dirt tones the village palette lacked).
 - Characters and everything that moves use the one cast palette in every area. Area lighting tints them in the game, never in the art.
-- Every image is snapped to its palette before review. No dithering unless the area allows it. No soft alpha: 0 or 255 only (night glow is the one exception).
+- Every image is snapped to its palette before review. No dithering unless the area allows it. No soft alpha: 0 or 255 only (night light is the one exception: [night-light-standard.md](night-light-standard.md)).
 
 ## 3. Ground materials and seams
 
