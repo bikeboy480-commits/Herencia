@@ -1,0 +1,17 @@
+All 16 registered layers reconstruct the 840 x 1540 preview exactly.
+The 13 source layers and walk mask are byte-for-byte the same as the v3 Shaded Rear pack.
+All three additions use exact 2x pixels, binary alpha, and existing palette swatches.
+Both trees retain their prior alpha silhouettes and root contacts outside the walk mask.
+The channel lies outside the walk mask and reaches the left edge at y=1310–1329 in 2x coordinates.
+Every pixel outside the three additions equals the original composition.
+The back tree and the cave grate can each be hidden with an opaque scene underneath.
+Godot import smoke test passed for all 16 textures at 840 x 1540. Alpha and visible RGB match; independent back-tree and grate controls verified in a test scene.
+
+D-063 at native size passed for the channel and both tree layers.
+ok   lane-water-channel.png: rim 0.33 top 0.04 soft 0.08 ramp 0.00 speckle 0.00 line2 0.18 shades 2
+ok   tree-back-corner.png: rim 0.47 top 0.08 soft 0.42 ramp 0.09 speckle 0.02 line2 0.55 shades 2
+ok   tree-left-fig.png: rim 0.45 top 0.07 soft 0.44 ramp 0.11 speckle 0.02 line2 0.42 shades 2
+3 images, 0 miss the edge standard
+
+The existing whole-scene artwork still exceeds the painting thresholds for ramp and speckle. The original measured 19% ramp and 15% speckle. The updated composite measures 17% ramp and 14% speckle.
+Live VM-03 scene hookup and playtesting remain with the Godot integration.

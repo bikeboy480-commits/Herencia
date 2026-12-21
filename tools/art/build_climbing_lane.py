@@ -122,6 +122,28 @@ def mask(path: Path) -> np.ndarray:
     return m.reshape(H, 2, W, 2).mean(axis=(1, 3)) >= 128
 
 
+# Chat's walk mask runs both side lanes as slanted bands that sit low (on the wall cap and face) while the
+# painted paving is nearly level, so its upper half (in front of the houses) was off the walk and people
+# got stuck. Each lane's walk now reaches up to the painted kerb line (x, y) below, down to the mask's own
+# bottom edge (the wall cap). Measured on the 1x ground, 3 px inside the kerb.
+SIDE_LANE_KERBS = (
+    [(0, 641), (150, 650), (300, 655), (450, 663), (600, 678), (690, 685)],               # side lane 1
+    [(0, 341), (150, 343), (300, 348), (450, 355), (600, 365), (700, 375), (770, 381)],   # side lane 2
+)
+
+
+def widen_side_lanes(walk: np.ndarray) -> np.ndarray:
+    walk = walk.copy()
+    for kerb in SIDE_LANE_KERBS:
+        xs, ys = zip(*kerb)
+        for x in range(xs[0], xs[-1] + 1):
+            top = int(round(np.interp(x, xs, ys)))
+            col = np.nonzero(walk[top:top + 90, x])[0]
+            if len(col):
+                walk[top:top + col[0], x] = True
+    return walk
+
+
 def main() -> None:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     pal_entry = palette_entry(plan)
@@ -146,7 +168,7 @@ def main() -> None:
 
     to_1x(SRC / "overhead.png", pal, pal_lab, opaque=False).save(OUT / "overhead.png")
 
-    walk = mask(SRC / "walk-mask.png")
+    walk = widen_side_lanes(mask(SRC / "walk-mask.png"))
     stairs = mask(SRC / "stairs-mask.png") & walk
     st = np.zeros((H, W, 4), np.uint8)
     st[stairs] = (255, 255, 255, 255)

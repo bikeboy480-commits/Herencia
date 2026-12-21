@@ -1,0 +1,309 @@
+{
+  "canvas": [
+    840,
+    1540
+  ],
+  "units": "2x exported pixel coordinates, measured from the upper left. All PNGs have this same size and origin.",
+  "assembly_back_to_front": [
+    {
+      "file": "layers/ground.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": null,
+      "visible_bounds_2x_xywh": [
+        0,
+        0,
+        840,
+        1540
+      ]
+    },
+    {
+      "file": "layers/lane-water-channel.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": null,
+      "visible_bounds_2x_xywh": [
+        0,
+        0,
+        484,
+        1330
+      ]
+    },
+    {
+      "file": "layers/cave-grate.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        520,
+        674
+      ],
+      "visible_bounds_2x_xywh": [
+        430,
+        488,
+        180,
+        188
+      ]
+    },
+    {
+      "file": "layers/shrine.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        197,
+        1272
+      ],
+      "visible_bounds_2x_xywh": [
+        52,
+        974,
+        260,
+        310
+      ]
+    },
+    {
+      "file": "layers/grille-and-piers.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        361,
+        1148
+      ],
+      "visible_bounds_2x_xywh": [
+        304,
+        990,
+        120,
+        160
+      ]
+    },
+    {
+      "file": "layers/bench.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        193,
+        1333
+      ],
+      "visible_bounds_2x_xywh": [
+        130,
+        1288,
+        134,
+        50
+      ]
+    },
+    {
+      "file": "layers/votive-rack.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        328,
+        1256
+      ],
+      "visible_bounds_2x_xywh": [
+        304,
+        1190,
+        50,
+        76
+      ]
+    },
+    {
+      "file": "layers/orange-tree-trunk.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        448,
+        1269
+      ],
+      "visible_bounds_2x_xywh": [
+        414,
+        1202,
+        60,
+        68
+      ]
+    },
+    {
+      "file": "layers/amate-trunk-and-roots.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        332,
+        782
+      ],
+      "visible_bounds_2x_xywh": [
+        212,
+        418,
+        212,
+        394
+      ]
+    },
+    {
+      "file": "layers/front-low-wall.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        184,
+        1486
+      ],
+      "visible_bounds_2x_xywh": [
+        64,
+        1410,
+        466,
+        78
+      ]
+    },
+    {
+      "file": "layers/gate-leaf-left.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        340,
+        1476
+      ],
+      "visible_bounds_2x_xywh": [
+        338,
+        1294,
+        32,
+        184
+      ]
+    },
+    {
+      "file": "layers/gate-leaf-right.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        462,
+        1476
+      ],
+      "visible_bounds_2x_xywh": [
+        436,
+        1292,
+        28,
+        178
+      ]
+    },
+    {
+      "file": "layers/gate-arch-and-piers.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        400,
+        1486
+      ],
+      "visible_bounds_2x_xywh": [
+        292,
+        1248,
+        214,
+        242
+      ]
+    },
+    {
+      "file": "layers/overhead.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": null,
+      "visible_bounds_2x_xywh": [
+        0,
+        246,
+        838,
+        976
+      ]
+    },
+    {
+      "file": "layers/tree-back-corner.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        754,
+        682
+      ],
+      "visible_bounds_2x_xywh": [
+        414,
+        198,
+        424,
+        500
+      ]
+    },
+    {
+      "file": "layers/tree-left-fig.png",
+      "origin": [
+        0,
+        0
+      ],
+      "contact_point_2x": [
+        266,
+        897
+      ],
+      "visible_bounds_2x_xywh": [
+        242,
+        400,
+        312,
+        510
+      ]
+    }
+  ],
+  "review_feet_positions": {
+    "terrace_approach": [
+      399,
+      1520
+    ],
+    "front_gate": [
+      399,
+      1487
+    ],
+    "garden": [
+      399,
+      1336
+    ],
+    "shrine_viewing": [
+      278,
+      1288
+    ],
+    "half_open_grille": [
+      370,
+      1125
+    ],
+    "passage": [
+      403,
+      894
+    ],
+    "cave_stop": [
+      518,
+      705
+    ],
+    "apse_yard": [
+      629,
+      737
+    ]
+  },
+  "cave_closed_layer": "layers/cave-grate.png",
+  "source_guide": "chat-pack-grotto-v3.zip / 01-guide-2x.png",
+  "revision": "Lane water channel and two independent rear tree overlays."
+}
