@@ -39,7 +39,7 @@ OVERLAP = 32
 
 # Painted things people walk behind: mask file -> (base row in section y, index of the screen that holds it).
 CUTOUTS = {
-    "front_pole": (376, 0), "front_pole_w": (248, 0), "front_lamp": (231, 0), "front_planter_pink": (267, 0),
+    "front_pole": (383, 0), "front_pole_w": (248, 0), "front_lamp": (231, 0), "front_planter_pink": (267, 0),
     "front_roof": (272, 0), "front_posts": (235, 1), "front_planters": (227, 1), "front_rod": (384, 1),
 }
 
@@ -73,7 +73,7 @@ LAMP_LIGHT = (-118, 150, 1.0)   # light above a lamp prop's base: dy, radius, st
 EXTRA = {
     "vgb.screen.square_01": {
         "solids": [[270, 190, 24, 18], [0, 176, 64, 36], [134, 176, 52, 37], [370, 190, 34, 14], [406, 196, 56, 28],
-                   [640, 196, 30, 16], [272, 368, 14, 14], [106, 240, 12, 12], [674, 200, 14, 12]],
+                   [640, 196, 30, 16], [270, 378, 14, 10], [106, 240, 12, 12], [674, 200, 14, 12]],
         "spawns": [{"id": "start", "at": [330, 222]}],
         "spots": [{"id": "shopkeeper", "at": [282, 204], "solid": True}, {"id": "smith", "at": [446, 318]}],
         "signs": [

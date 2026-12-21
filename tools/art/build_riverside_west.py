@@ -28,7 +28,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art/painted/riverside_west/chat_v1"
@@ -52,8 +52,36 @@ SKIP = {"scene-figures.png"}
 OVERHEAD = "overhead.png"
 FOOT = 10                                   # cut-out footprint depth (1x px) kept out of the walk area
 # What blocks feet on the hangout platform: (x, y, w, h) in 1x px, from the stand's and the trunk's bases.
-SOLID_LAYERS = {"juice-stand.png": (12, 10), "sabino-tree.png": (22, 8), "bench.png": (46, 6)}   # (half width, depth) at the base centre
+SOLID_LAYERS = {"sabino-tree.png": (22, 8), "bench.png": (46, 6)}   # (half width, depth) at the base centre
 
+# Chat's house layers carry a strip of paving below the wall. As part of the cut-out it covered people walking past
+# (Matt's flag 186), so everything below the wall's real foot goes to the ground: layer -> foot row.
+WALL_FOOT = {"house-green-west.png": 311, "house-purple-middle-east.png": 308}
+# Walk, 1x, traced by hand on the painting (Chat's walk-mask.png is offset: it ran over walls, roofs and hedges).
+WALK = [
+    [(0, 313), (1071, 313), (1071, 336), (0, 336)],                                       # the river walk
+    [(420, 330), (654, 330), (656, 345), (660, 378), (672, 385), (674, 464), (634, 464),
+     (633, 379), (630, 391), (420, 391)],                                                  # hangout and its steps
+    [(820, 0), (846, 0), (843, 60), (835, 110), (826, 130), (827, 160), (830, 205), (836, 275), (846, 314),
+     (802, 314), (802, 130), (810, 60)],                                                   # callejon 1
+    [(227, 314), (217, 262), (206, 225), (202, 200), (203, 182), (222, 164), (226, 138), (250, 134), (244, 150),
+     (240, 168), (238, 200), (237, 222), (246, 255), (258, 300), (260, 314)],               # callejon 2
+]
+FLIGHTS = {
+    "callejon_2_steps": [[204, 224], [262, 224], [262, 303], [204, 303]],
+    "hangout_steps": [[632, 379], [676, 379], [676, 464], [632, 464]],
+    "callejon_1_steps": [[800, 0], [848, 0], [848, 279], [800, 279]],
+}
+# The two trees on the river bank stand in front of the walk but are painted into the ground and the houses: their
+# leaves and trunk are copied out as cut-outs. name -> (base row, outline).
+BANK_TREES = {
+    "bank_tree_west": (425, [(0, 226), (50, 226), (76, 250), (76, 278), (92, 292), (128, 322), (128, 336), (56, 336),
+                             (50, 344), (28, 344), (0, 330)]),
+    "bank_tree_east": (405, [(1071, 250), (1050, 256), (1018, 275), (1010, 284), (1008, 304), (1008, 318), (1030, 330),
+                             (1050, 344), (1071, 344)]),
+}
+
+JUICE_STAND = {"x": 420, "y": 346, "w": 86, "h": 46}     # counter, stools and planter
 SPAWNS = [
     {"id": "from_main_street", "at": [1052, 334], "facing": "left"},
     {"id": "start", "at": [560, 330], "facing": "down"},
@@ -167,6 +195,17 @@ def flights(mask: np.ndarray) -> list[dict]:
     return [{"id": nm, "area": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]} for nm, (x0, y0, x1, y1) in zip(names, out)]
 
 
+def tree_pixels(a: np.ndarray, outline) -> np.ndarray:
+    """Leaf and bark pixels inside the outline (not the wall, paving or sky seen between the leaves)."""
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon(outline, fill=255)
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    lum = (3 * r + 6 * g + b) // 10
+    leaf = (g >= r * 0.88) & (b < g * 0.72) | (g > r + 8) & (lum < 75)
+    bark = (r > b + 12) & (lum < 100)
+    return (np.asarray(m) > 0) & (leaf | bark | (lum < 45))
+
+
 def half(path: Path) -> np.ndarray:
     im = Image.open(path)
     a = np.asarray(im.convert("RGBA") if im.mode != "L" else im)
@@ -196,9 +235,11 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     ground = Image.new("RGBA", (W, H))
-    cutouts, solids = [], []
-    walk = half(SRC / "walk-mask.png") > 127
-    stairs = half(SRC / "stairs-mask.png") > 127
+    cutouts, solids = [], [dict(JUICE_STAND)]
+    walk_im = Image.new("L", (W, H), 0)
+    for poly in WALK:
+        ImageDraw.Draw(walk_im).polygon(poly, fill=255)
+    walk = np.asarray(walk_im) > 0
     for f in reg["assembly_order"]:
         if f in SKIP:
             continue
@@ -206,6 +247,10 @@ def main() -> None:
         if f in GROUND:
             ground.alpha_composite(Image.fromarray(a))
             continue
+        if f in WALL_FOOT:
+            strip = a.copy(); strip[:WALL_FOOT[f]] = 0
+            ground.alpha_composite(Image.fromarray(strip))
+            a[WALL_FOOT[f]:] = 0
         name = Path(f).stem.replace("-", "_")
         Image.fromarray(a).save(OUT / f"{name}.png")
         if f == OVERHEAD:
@@ -223,6 +268,14 @@ def main() -> None:
             hw, dep = SOLID_LAYERS[f]
             cx = int(xs[ys >= base - 6].mean())
             solids.append({"x": cx - hw, "y": base - dep, "w": 2 * hw, "h": dep})
+    for name, (base, outline) in BANK_TREES.items():
+        pic = ground.copy()
+        for f in WALL_FOOT:
+            pic.alpha_composite(Image.open(OUT / (Path(f).stem.replace("-", "_") + ".png")))
+        a = np.array(pic)
+        a[~tree_pixels(a, outline)] = 0
+        Image.fromarray(a).save(OUT / f"{name}.png")
+        cutouts.append({"image": f"{REL}/{name}.png", "base_y": base})
     assert np.asarray(ground)[..., 3].min() == 255, "ground has holes"
     ground.save(OUT / "ground.png")
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
@@ -235,7 +288,7 @@ def main() -> None:
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
         "solids": solids,
-        "stairs": flights(stairs),
+        "stairs": [{"id": k, "area": v} for k, v in FLIGHTS.items()],
         "spawns": SPAWNS,
         "exits": EXITS,
         "tags": ["sandbox"],
