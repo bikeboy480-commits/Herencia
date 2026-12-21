@@ -4,152 +4,172 @@
   {
    "id": "rose_window",
    "rect": [
-    303,
-    343,
-    352,
-    392
+    460,
+    655,
+    522,
+    710
    ],
    "strength": 0.9
   },
   {
    "id": "sacristy_door",
    "rect": [
-    528,
-    453,
-    557,
-    517
+    695,
+    775,
+    722,
+    835
    ],
    "strength": 0.45
   },
   {
-   "id": "house_west",
-   "rect": [
-    8,
-    118,
-    36,
-    147
-   ]
-  },
-  {
-   "id": "house_back",
-   "rect": [
-    263,
-    113,
-    292,
-    142
-   ]
-  },
-  {
    "id": "bell_openings",
    "rect": [
-    133,
-    123,
-    197,
-    177
+    290,
+    430,
+    362,
+    500
    ],
    "strength": 0.3
+  },
+  {
+   "id": "parish_house",
+   "rect": [
+    440,
+    150,
+    560,
+    215
+   ],
+   "strength": 0.8
+  },
+  {
+   "id": "teal_house",
+   "rect": [
+    985,
+    945,
+    1125,
+    1002
+   ]
+  },
+  {
+   "id": "white_house",
+   "rect": [
+    1098,
+    778,
+    1195,
+    812
+   ]
   }
  ],
  "lights": [
   {
    "id": "church_door",
    "at": [
-    327,
-    515
+    490,
+    830
    ],
-   "radius": 130,
+   "radius": 150,
    "strength": 1.1,
    "height": 70
   },
   {
    "id": "sacristy",
    "at": [
-    543,
-    520
+    708,
+    830
    ],
    "radius": 70,
    "strength": 0.8,
    "height": 50
   },
   {
-   "id": "cross_votives",
+   "id": "grotto_shrine",
    "at": [
-    246,
-    640
-   ],
-   "radius": 60,
-   "strength": 0.9,
-   "height": 10
-  },
-  {
-   "id": "gate_west",
-   "at": [
-    218,
-    640
+    203,
+    770
    ],
    "radius": 90,
    "strength": 0.9,
-   "height": 60
-  },
-  {
-   "id": "gate_east",
-   "at": [
-    430,
-    640
-   ],
-   "radius": 90,
-   "strength": 0.9,
-   "height": 60
-  },
-  {
-   "id": "tamales_cart",
-   "at": [
-    475,
-    612
-   ],
-   "radius": 70,
-   "strength": 0.8,
    "height": 30
   },
   {
    "id": "flower_stall",
    "at": [
-    62,
-    600
+    130,
+    880
    ],
-   "radius": 60,
+   "radius": 70,
    "strength": 0.6,
    "height": 30
   },
   {
-   "id": "mirador",
+   "id": "climb_lantern_1",
    "at": [
-    560,
-    175
+    802,
+    672
    ],
-   "radius": 100,
-   "strength": 0.8,
-   "height": 60
+   "radius": 80,
+   "strength": 0.7,
+   "height": 50
   },
   {
-   "id": "east_stairs",
+   "id": "climb_lantern_2",
    "at": [
-    642,
+    833,
+    565
+   ],
+   "radius": 80,
+   "strength": 0.7,
+   "height": 50
+  },
+  {
+   "id": "climb_lantern_3",
+   "at": [
+    686,
+    457
+   ],
+   "radius": 80,
+   "strength": 0.7,
+   "height": 50
+  },
+  {
+   "id": "climb_lantern_4",
+   "at": [
+    737,
     380
    ],
    "radius": 80,
-   "strength": 0.6,
-   "height": 60
+   "strength": 0.7,
+   "height": 50
   },
   {
-   "id": "west_walk",
+   "id": "lookout_lantern",
    "at": [
-    60,
-    340
+    857,
+    380
+   ],
+   "radius": 90,
+   "strength": 0.7,
+   "height": 50
+  },
+  {
+   "id": "parish_gate",
+   "at": [
+    720,
+    272
    ],
    "radius": 80,
+   "strength": 0.7,
+   "height": 50
+  },
+  {
+   "id": "alcove",
+   "at": [
+    985,
+    800
+   ],
+   "radius": 70,
    "strength": 0.6,
-   "height": 60
+   "height": 40
   }
  ]
 }
