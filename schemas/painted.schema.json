@@ -75,7 +75,7 @@
           "night_glow": {
             "type": "string",
             "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
-            "description": "Additive glow under people at night. Soft alpha allowed; not palette checked."
+            "description": "Night light under people (D-073): opaque pixels are lit shapes, soft pixels (alpha 110 or less) are light on walls and ground. Drawn by tools/art/night_kit.py, checked for stray pixels and ragged edges; not palette checked."
           },
           "normal": {
             "type": "string",
@@ -263,6 +263,11 @@
                   "maximum": 512,
                   "default": 0,
                   "description": "How high the light hangs, in pixels, for screens with a normal layer."
+                },
+                "flicker": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Candle flame: moves slowly and a little. Electric light is steady (D-073)."
                 }
               }
             }

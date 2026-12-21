@@ -18,13 +18,10 @@ kept as movable pieces so they can be placed by hand. art/painted/main_street/ h
                   hook points. A piece lists its hooks as "hook": [[dx, dy], ...] relative to its `at`, so wires
                   follow poles and houses when they are moved. A wire ending on a building gets a wall bracket.
 - overhead.png    written by this script: overhead_base.png (if any) plus the wires
-- night           (in pieces.json, D-068) a lamp piece lights: "light": {"at": [dx, dy] from `at`, "radius",
-                  "strength"} (or the lantern is found in the image); a building's "wall_top" (local row where the
-                  front wall begins under the roof; "gable": [apex_row, eave_row] for a gable end) says which of its
-                  pixels face the street. Its "glow" rects (lit windows) and "open" rects (open doorways), local
-                  [x0, y0, x1, y1], glow at night by their dark pixels; an open doorway spills light on the ground.
-                  normal_NN.png (walls face the street, ground and roofs face
-                  up) lets each lamp light the walls that face it.
+- night           (in pieces.json, D-073) what lights up on a piece at night: lit windows, shop fronts, open doors,
+                  bulbs, a lamp's glass, local to its image. night_kit.py draws the glow and places the lights.
+                  Walls ("wall_top", "gable") and ground face different ways (normal_NN.png), which lets each
+                  lamp light the walls that face it.
 - doors           (in pieces.json, D-062) a building's "door": {"rect": local [x0, y0, x1, y1], "to": room screen,
                   "exit": "to_<room>", "spawn": spawn id in the room}: an exit on the sidewalk at the door's foot and
                   a spawn "from_<room>" just in front of it, on the screen that holds them, so a shop door moves with
@@ -247,15 +244,7 @@ def draw_wires(pieces: list, size: tuple[int, int]) -> Image.Image:
     return Image.fromarray(out)
 
 
-# --- night (D-068): lamp light, window and doorway glow, surface normals
-GLOW = (255, 156, 64)
-GLOW_CORE = 0.75
-GLOW_HALO = 0.3
-GLOW_DARK = 0.45            # openings: pixels darker than this inside a glow rect
-SPILL_ROWS = 26             # how far an open doorway's light reaches down the sidewalk
-SPILL_ALPHA = 0.5
-LAMP_LIGHT = {"radius": 150, "strength": 1.5, "height": 100}
-LANTERN = (7, 9)            # half size of the lantern box round the light point, lit on the glow layer
+# --- night (D-068): surface normals (the lights themselves: night_kit.py, from each piece's "night" list)
 # normals as (x right, y up, z out of the screen): the street side of a wall faces the camera and a little
 # down the screen; ground and roofs face up (the camera looks down at atan(0.5))
 N_WALL = (0.0, -0.447, 0.894)
@@ -283,95 +272,26 @@ def wall_mask(p: dict, img: Image.Image) -> np.ndarray:
     return a & wall
 
 
-def openings(p: dict, img: Image.Image) -> tuple[np.ndarray, list]:
-    """Lit openings of a building: the dark pixels (glass, gaps between boards, the dark of a doorway) inside
-    its "glow" and "open" rects (local [x0, y0, x1, y1]). Returns (mask, doorways): doorways are the (x0, x1)
-    spans of the "open" rects, which also spill light on the ground."""
-    a = np.asarray(img)
-    lum = (a[..., :3].astype(np.float32) / 255) @ np.array([0.299, 0.587, 0.114], np.float32)
-    keep = np.zeros(lum.shape, bool)
-    for x0, y0, x1, y1 in p.get("glow", []) + p.get("open", []):
-        keep[y0:y1, x0:x1] |= (lum[y0:y1, x0:x1] < GLOW_DARK) & (a[y0:y1, x0:x1, 3] > 0)
-    return keep, [(x0, x1) for x0, _, x1, _ in p.get("open", [])]
-
-
-def night_layers(pieces: list, imgs: dict, size: tuple[int, int]):
-    """The glow layer (openings lit in proportion to their own shading, a soft halo, doorway spill on the
-    ground), the lights (one per lamp) and the normal map, all section sized."""
-    from PIL import ImageFilter
+def normal_map(pieces: list, imgs: dict, size: tuple[int, int]) -> Image.Image:
+    """Which way every pixel faces, section sized, so lamps light walls and ground by shape."""
     W, H = size
-    core = np.zeros((H, W), np.float32)
-    spill = np.zeros((H, W), np.float32)
     normal = np.zeros((H, W, 4), np.uint8)
     normal[..., :3] = encode_normal(N_TOP)
     normal[..., 3] = 255
-    lights = []
-    standing = sorted((p for p in pieces if p["kind"] != "yard"), key=lambda p: (p["at"][1], p["id"]))
-    for p in standing:
+    for p in sorted((p for p in pieces if p["kind"] != "yard"), key=lambda p: (p["at"][1], p["id"])):
         img = imgs[p["id"]]
         x0, y0 = box_of(p, img)
-        a = np.asarray(img)
-        alpha = a[..., 3] > 0
-        h, w = alpha.shape
-        ys, xs = np.nonzero(alpha)
+        ys, xs = np.nonzero(np.asarray(img)[..., 3] > 0)
         wall = wall_mask(p, img)
         on = (ys + y0 >= 0) & (ys + y0 < H) & (xs + x0 >= 0) & (xs + x0 < W)
         ys, xs = ys[on], xs[on]
         normal[ys + y0, xs + x0, :3] = np.where(wall[ys, xs][:, None], encode_normal(N_WALL), encode_normal(N_TOP))
-        if p["kind"] == "building":
-            lit, doors = openings(p, img)
-            lum = (a[..., :3].astype(np.float32) / 255) @ np.array([0.299, 0.587, 0.114], np.float32)
-            ly, lx = np.nonzero(lit)
-            on = (ly + y0 >= 0) & (ly + y0 < H) & (lx + x0 >= 0) & (lx + x0 < W)
-            ly, lx = ly[on], lx[on]
-            core[ly + y0, lx + x0] = np.maximum(core[ly + y0, lx + x0], 0.55 + lum[ly, lx])
-            base = p["at"][1] - p.get("margin", 0) - 1
-            for dx0, dx1 in doors:
-                for r in range(SPILL_ROWS):
-                    t = r / SPILL_ROWS
-                    grow = int(r * 0.6)
-                    row = base + 1 + r
-                    if 0 <= row < H:
-                        c0, c1 = max(0, x0 + dx0 - grow), min(W, x0 + dx1 + grow)
-                        spill[row, c0:c1] = np.maximum(spill[row, c0:c1], SPILL_ALPHA * (1 - t) ** 1.6)
-        elif p["kind"] == "lamp":
-            spec = p.get("light", {})
-            if "at" in spec:
-                dx, dy = spec["at"]
-            else:                      # the lantern: the widest run of pixels in the top third
-                widths = alpha[:h // 3].sum(1)
-                r = int(np.argmax(widths))
-                cols = np.nonzero(alpha[r])[0]
-                dx, dy = int(cols.mean()) - (w - 1) // 2, r + 3 - h
-            lx0, ly0 = x0 + (w - 1) // 2 + dx, y0 + h + dy
-            box = alpha.copy()
-            box[:max(0, ly0 - y0 - LANTERN[1]), :] = False
-            box[ly0 - y0 + LANTERN[1]:, :] = False
-            box[:, :max(0, lx0 - x0 - LANTERN[0])] = False
-            box[:, lx0 - x0 + LANTERN[0]:] = False
-            by, bx = np.nonzero(box)
-            on = (by + y0 >= 0) & (by + y0 < H) & (bx + x0 >= 0) & (bx + x0 < W)
-            core[by[on] + y0, bx[on] + x0] = 1.0
-            lights.append({"id": p["id"], "at": [p["at"][0] + dx, p["at"][1] + dy],
-                           "radius": int(spec.get("radius", LAMP_LIGHT["radius"])),
-                           "strength": float(spec.get("strength", LAMP_LIGHT["strength"])),
-                           "height": int(spec.get("height", LAMP_LIGHT["height"]))})
-    halo = np.asarray(Image.fromarray((np.clip(core, 0, 1) * 255).astype(np.uint8))
-                      .filter(ImageFilter.GaussianBlur(4))).astype(np.float32) / 255
-    soft_spill = np.asarray(Image.fromarray((np.clip(spill, 0, 1) * 255).astype(np.uint8))
-                            .filter(ImageFilter.GaussianBlur(3))).astype(np.float32) / 255
-    al = np.clip(np.maximum(np.maximum(core * GLOW_CORE, halo * GLOW_HALO * 2), soft_spill), 0, 1)
-    glow = np.zeros((H, W, 4), np.uint8)
-    glow[..., :3] = GLOW
-    glow[..., 3] = (al * 255).astype(np.uint8)
-    glow[al == 0] = 0
-    return Image.fromarray(glow), lights, Image.fromarray(normal)
+    return Image.fromarray(normal)
 
 
 def main() -> None:
     g, masks, pieces, size, imgs = compose()
-    glow, lights, normal = night_layers(pieces, imgs, size)
-    lit = set()
+    normal = normal_map(pieces, imgs, size)
     walk = walk_mask(pieces, size, imgs)
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.png"):
@@ -405,18 +325,8 @@ def main() -> None:
         if cutouts:
             sc["cutouts"] = cutouts
         box = (ox, oy, ox + SIZE[0], oy + SIZE[1])
-        gl = glow.crop(box)
-        if gl.getbbox():
-            gl.save(OUT / f"night_glow_{n:02d}.png")
-            sc["night_glow"] = f"assets/painted/main_street/night_glow_{n:02d}.png"
         normal.crop(box).save(OUT / f"normal_{n:02d}.png")
         sc["normal"] = f"assets/painted/main_street/normal_{n:02d}.png"
-        # each light belongs to the first screen holding it, so overlaps do not light twice
-        here = [l for l in lights if l["id"] not in lit and ox <= l["at"][0] < ox + SIZE[0] and oy <= l["at"][1] < oy + SIZE[1]]
-        lit |= {l["id"] for l in here}
-        if here:
-            sc["lights"] = [{"at": [l["at"][0] - ox, l["at"][1] - oy], "radius": l["radius"], "strength": l["strength"],
-                             "height": l["height"]} for l in here]
         sc["ground"] = [[[x0, y0], [x1 - 1, y0], [x1 - 1, y1 - 1], [x0, y1 - 1]]
                         for x0, y0, x1, y1 in rects(walk[oy:oy + SIZE[1], ox:ox + SIZE[0]])]
         extra = {k: list(v) for k, v in EXTRA.get(n, {}).items()}
@@ -427,8 +337,8 @@ def main() -> None:
 
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": screens}
-    import night_kit  # extra lit windows and lamps (art/painted/main_street/night_extra.json)
-    night_kit.light_sections(doc, "main_street")
+    import night_kit  # lit windows, lamps and shop fronts, from the pieces' own "night" lists
+    night_kit.light_doc(doc, "main_street", night_kit.piece_sources("main_street"))
     (PACK / "painted" / "main_street.json").write_text(_dump(doc), encoding="utf-8")
 
     plan_path = PACK / "world_plan" / "main_village.json"
