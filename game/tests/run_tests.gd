@@ -45,6 +45,7 @@ const TEST_FILES := [
 	"res://tests/test_first_look.gd",
 	"res://tests/test_placer_scene.gd",
 	"res://tests/test_painted_stairs.gd",
+	"res://tests/test_playtest_flags.gd",
 ]
 
 

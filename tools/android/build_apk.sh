@@ -24,6 +24,9 @@ if [ "$PROFILE" = "android_village" ]; then
   PRESET="Android Village"
   VVER="$(sed -n 's/^version\/name="\(.*\)"/\1/p' "$REPO/game/export_presets.cfg" | tail -1)"
   OUT="$REPO/build/herencia-village-${VVER}-debug.apk"
+  # The game reports its version (menu, playtest flags) from config/version.village.
+  GVER="$(sed -n 's/^config\/version.village="\(.*\)"/\1/p' "$REPO/game/project.godot")"
+  [ "$GVER" = "$VVER" ] || { echo "game/project.godot config/version.village ($GVER) != preset version/name ($VVER)"; exit 1; }
 fi
 cd "$REPO"
 mkdir -p "$REPO/build"

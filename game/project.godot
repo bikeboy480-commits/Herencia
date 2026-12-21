@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Herencia"
 config/version="0.1.7"
+config/version.village="0.8.1-village"
 run/main_scene="res://scenes/testing_village/movement_test.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7")

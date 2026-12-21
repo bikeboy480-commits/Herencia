@@ -159,6 +159,8 @@ var audio: AudioDirector
 ## The section's stair flights, and the player's walk speed off them.
 var stairs := PaintedStairs.new()
 var base_speed := 120.0
+## The playtest flag button and sheet (test builds only, PlaytestFlags.enabled()), or null.
+var flag_sheet: FlagSheet
 
 
 func _ready() -> void:
@@ -270,6 +272,16 @@ func _ready() -> void:
 	readout.add_theme_constant_override("outline_size", 3)
 	readout.position = Vector2(6, 4)
 	ui.add_child(readout)
+	if PlaytestFlags.enabled():
+		var flag_layer := CanvasLayer.new()
+		flag_layer.layer = 30
+		add_child(flag_layer)
+		flag_sheet = FlagSheet.new()
+		flag_sheet.menu_rect = touch.menu_rect()
+		flag_sheet.context_provider = flag_context
+		flag_sheet.opened.connect(func(): touch.release_all(); touch.set_active(false))
+		flag_sheet.closed.connect(func(): touch.set_active(not (talk.is_open() or menu.visible or reading != null)))
+		flag_layer.add_child(flag_sheet)
 	var veil := CanvasLayer.new()
 	veil.layer = 50
 	add_child(veil)
@@ -816,7 +828,8 @@ func _night() -> void:
 
 func _process(delta: float) -> void:
 	live(delta)
-	var held := reading != null or travelling or first_look != null or talk.is_open() or menu.visible
+	var held := reading != null or travelling or first_look != null or talk.is_open() or menu.visible \
+		or (flag_sheet != null and flag_sheet.is_open)
 	_walk(player, Vector2.ZERO if held else PlayerController.read_input(), delta)
 	_fade_behind(delta)
 	var person := not held and not talk.in_reach().is_empty()
@@ -1294,6 +1307,37 @@ func _measure(delta: float) -> void:
 	readout.text = "%d fps  low %d" % [Engine.get_frames_per_second(), low_fps]
 
 
+## Where the player is, for a playtest flag: IDs and numbers only (no dialogue text).
+func flag_context() -> Dictionary:
+	var at := player.position
+	var screen := ""
+	for sc in screens:
+		var o := _origin(sc)
+		if Rect2(o, Vector2(sc["size"][0], sc["size"][1])).has_point(at):
+			screen = str(sc["id"])
+			break
+	var h := hour_at(clock)
+	var ctx := {
+		"build": str(ProjectSettings.get_setting("application/config/version", "dev")),
+		"section": section_id,
+		"screen": screen,
+		"position": "%d, %d" % [roundi(at.x), roundi(at.y)],
+		"facing": player.facing,
+		"game_time": "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)],
+		"day_part": str(phase_at(clock)[0]),
+		"indoors": indoors,
+		"fps_low": low_fps,
+		"device": "%s, %s %s" % [OS.get_model_name(), OS.get_name(), OS.get_version()],
+		"view": "%dx%d" % [int(get_viewport_rect().size.x), int(get_viewport_rect().size.y)],
+	}
+	if talk.is_open():
+		ctx["talking_to"] = str(talk.partner.get("id", ""))
+		ctx["dialogue_node"] = str(talk.runner.view.get("node", ""))
+	if reading != null:
+		ctx["reading_sign"] = reading.id
+	return ctx
+
+
 ## The menu button opens the grey-box village.
 ## Menu rows in the painted village: sound, text and language settings only.
 static func menu_items() -> Array:
@@ -1380,6 +1424,19 @@ func end_talk() -> void:
 ## F3 / F4 hear the line again (normal / slow), F5 (hold) records a spoken reply;
 ## other keys and touches go to the panel.
 func _input(event: InputEvent) -> void:
+	if flag_sheet != null and not travelling:
+		var used := false
+		if event is InputEventScreenTouch or event is InputEventScreenDrag:
+			used = flag_sheet.handle_touch(event)
+		elif event is InputEventKey:
+			used = flag_sheet.handle_key(event)
+			# while the sheet is open, keys go to its note field, not the world
+			used = used or (flag_sheet.is_open and not flag_sheet.note.has_focus())
+		if used:
+			get_viewport().set_input_as_handled()
+			return
+		if flag_sheet.is_open:
+			return
 	if menu != null and menu.visible:
 		if event is InputEventKey:
 			menu.handle_key(event)

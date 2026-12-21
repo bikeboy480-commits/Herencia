@@ -16,7 +16,7 @@ signal heard(text: String, confidence: float)
 signal failed(reason: String)
 
 const KEY_PATH := "user://voice.cfg"
-const URL := "https://api.deepgram.com/v1/listen?model=nova-3&language=es&smart_format=false&punctuate=false"
+const URL := "https://api.deepgram.com/v1/listen?model=nova-3&language=%s&smart_format=false&punctuate=false"
 ## Below this Deepgram confidence a reply is treated as unclear (asks again, no penalty).
 const UNSURE_BELOW := 0.55
 const MIN_SECONDS := 0.3
@@ -24,6 +24,8 @@ const MAX_SECONDS := 12.0
 const BUS := "Mic"
 
 var key_path := KEY_PATH
+## Deepgram language: "es" for replies; the playtest flag note uses "multi" (English and Spanish).
+var language := "es"
 var api_key := ""
 var listening := false
 var busy := false
@@ -202,7 +204,7 @@ func send_wav(bytes: PackedByteArray) -> bool:
 
 func send_audio(bytes: PackedByteArray, mime: String) -> bool:
 	var headers := PackedStringArray(["Authorization: Token " + api_key, "Content-Type: " + mime])
-	if _http.request_raw(URL, headers, HTTPClient.METHOD_POST, bytes) != OK:
+	if _http.request_raw(URL % language, headers, HTTPClient.METHOD_POST, bytes) != OK:
 		failed.emit("network")
 		return false
 	busy = true
