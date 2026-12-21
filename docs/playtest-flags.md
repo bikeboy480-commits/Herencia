@@ -34,6 +34,9 @@ Claude picks them up with
 and reads a screenshot with
 `gh api "repos/bikeboy480-commits/herencia/contents/flags/<id>.png?ref=playtest-flags"`.
 
+The repository is public, so anyone can read a flag's note and see its screenshot. Keep private things
+and sealed story out of notes.
+
 ## The GitHub token (once per phone)
 
 The game files issues with a fine-grained personal access token that can only touch this one
