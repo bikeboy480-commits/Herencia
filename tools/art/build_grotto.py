@@ -1,14 +1,18 @@
-"""Grotto: the walled shrine garden behind the bell tower, ChatGPT's VM-03 layer pack wired as a small painted section.
+"""Grotto v3: the shrine garden, the passage behind the church and the cave mouth, ChatGPT's layers as a painted section.
 
-Sources (art/painted/grotto/chat_v1/, 160x176 at 1x, 14 layers in registration.json order, walk-mask-1x.png).
-The pack's colours are the church terrace palette (arrival) but for a few pixels; those snap to the nearest colour.
+Guide: tools/art/grotto_blender.py (Blender, terrace v8 base; Matt 2026-12-21: much deeper, wraps behind the church,
+ends at a real cave; the church is not drawn inside, only its plinth with dark beyond). Chat's pack is exact 2x,
+840x1540, 16 full-canvas layers in registration.json order (art/painted/grotto/chat_v3/), binary alpha.
 
-Until terrace v5 paints the grotto into the terrace, it is its own place (Matt 2026-12-18 "plug in the grotto"):
-the old west stair at the atrio's top-left corner leads up to it. The screen is tagged "closeup" so it is drawn at
-room zoom with soft dark edges, under the outdoor day and night.
+Window: 420x770 at 1x, real scale (26 px/m). Tagged "closeup", so it is drawn at room zoom with soft dark edges, which
+also swallow the dark area where the church would be.
 
-Layers people pass in front of or behind (front wall, gate arch, gate leaves) are cut-outs at their registered
-bases; the two tree canopies hang overhead; everything else is flattened into the ground.
+Palette (vgb.palette.grotto, base vgb.palette.village): village locked ramps + Chat's colours fitted up to 80 (D-066).
+
+Layers: ground and the lane wall's water channel are the ground; the two rear trees (back corner, left fig) are
+cut-outs that fade while the player is behind them; the canopy is the overhead; everything else people pass in front
+of or behind is a cut-out at its base line. The cave grate is its own cut-out (cave_grate.png) so a story flag can
+later lift it and add an exit into the cave; until then the cave mouth is not walkable.
 
     python tools/art/build_grotto.py
 """
@@ -22,77 +26,115 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_church_terrace import _dump, arrival_palette, rects, snap
+import night_kit  # noqa: E402
+from build_riverside_west import _dump, _hex, _lab, fit_palette, rects, snap  # noqa: E402  shared converters
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "art/painted/grotto/chat_v1"
+SRC = ROOT / "art/painted/grotto/chat_v3"
 OUT = ROOT / "content/village_greybox/assets/painted/grotto"
 DATA = ROOT / "content/village_greybox/painted/grotto.json"
 PLAN = ROOT / "content/village_greybox/world_plan/main_village.json"
 REL = "assets/painted/grotto"
-W, H = 160, 176
+W, H = 420, 770
 SECTION = "vgb.section.grotto"
 SCREEN = "vgb.screen.grotto_01"
-CUTOUTS = {"09-front-wall", "10-gate-leaf-left-open", "11-gate-leaf-right-open", "12-gate-arch"}
-OVERHEAD = {"04-orange-tree-canopy", "08-guava-canopy"}
-PAVING = (4, 156, 152, 176)   # x0, x1, y0, y1: the paving outside the gate is walkable edge to edge
-SPAWNS = [{"id": "from_terrace", "at": [102, 168], "facing": "up"}]
-EXITS = [{"id": "to_terrace", "rect": {"x": 60, "y": 172, "w": 84, "h": 4}, "to": "vgb.screen.church_terrace_01",
+PALETTE = "vgb.palette.grotto"
+LOCKED = ("shadow", "stone", "ground", "structure")
+MAX_PAL = 80
+GROUND = {"layers/ground.png", "layers/lane-water-channel.png"}
+OVERHEAD = "layers/overhead.png"
+FADE = {"layers/tree-back-corner.png", "layers/tree-left-fig.png", "layers/amate-trunk-and-roots.png"}
+FOOT = 6                                      # cut-out footprint depth (1x px) kept out of the walk area
+
+SPAWNS = [{"id": "from_terrace", "at": [200, 752], "facing": "up"}]
+EXITS = [{"id": "to_terrace", "rect": {"x": 184, "y": 764, "w": 37, "h": 6}, "to": "vgb.screen.church_terrace_01",
           "spawn": "from_grotto"}]
-# The shrine: where a visitor stops to look (README approach marker).
-SPOTS = [{"id": "shrine", "at": [103, 104]}]
+# Where a visitor stops to look (Chat's review feet positions, halved).
+SPOTS = [{"id": "shrine", "at": [139, 644]}, {"id": "cave_mouth", "at": [259, 352]}]
+# Night: the shrine's candles, the votive rack and the candle stubs at the grate glow (rects 1x).
+NIGHT = {"lanterns": [[84, 584, 124, 606], [150, 594, 180, 616], [224, 326, 252, 344]],
+         "lights": [{"id": "shrine_candles", "at": [104, 596], "radius": 60, "strength": 0.8, "height": 12},
+                    {"id": "votive_rack", "at": [165, 604], "radius": 44, "strength": 0.7, "height": 14},
+                    {"id": "cave_candles", "at": [238, 336], "radius": 40, "strength": 0.6, "height": 6}]}
+
+
+def half(path: Path) -> np.ndarray:
+    a = np.asarray(Image.open(path))
+    return a[::2, ::2].copy()
 
 
 def main() -> None:
     reg = json.loads((SRC / "registration.json").read_text(encoding="utf-8"))
-    pal = arrival_palette()
-    OUT.mkdir(parents=True, exist_ok=True)
-    ground = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    overhead = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    cutouts = []
-    for layer in reg["preview_stack_back_to_front"]:
-        stem = Path(layer["file"]).stem
-        im = snap(Image.open(SRC / layer["file"]).convert("RGBA"), pal)
-        assert im.size == (W, H), stem
-        if stem in OVERHEAD:
-            overhead.alpha_composite(im)
-        elif stem in CUTOUTS:
-            name = stem.split("-", 1)[1].replace("-", "_")
-            im.save(OUT / f"{name}.png")
-            cutouts.append({"image": f"{REL}/{name}.png", "base_y": int(layer["base"][1])})
-        else:
-            ground.alpha_composite(im)
-    assert np.array(ground)[:, :, 3].min() == 255, "ground has holes"
-    ground.save(OUT / "ground.png")
-    overhead.save(OUT / "overhead.png")
-    cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
+    assert tuple(reg["canvas"]) == (2 * W, 2 * H)
+    order = [e["file"] for e in reg["assembly_back_to_front"]]
+    layers = {f: np.asarray(Image.fromarray(half(SRC / f)).convert("RGBA")) for f in order}
 
-    walk = np.asarray(Image.open(SRC / "walk-mask-1x.png").convert("L")) > 127
-    walk = walk.copy()
-    x0, x1, y0, y1 = PAVING
-    walk[y0:y1, x0:x1] = True
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
+    locked_ramps = [r for r in village["ramps"] if r["group"] in LOCKED]
+    locked = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in locked_ramps for c in r["colors"]])
+    seen = np.vstack([a[a[..., 3] > 0][:, :3] for a in layers.values()])
+    u, cnt = np.unique(seen, axis=0, return_counts=True)
+    free = fit_palette(u, cnt.astype(float), locked, MAX_PAL - len(locked))
+    pal = np.vstack([locked, free]); pal_lab = _lab(pal)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    ground = Image.new("RGBA", (W, H))
+    cutouts = []
+    walk = half(SRC / "walk-mask.png") > 127
+    for f in order:
+        a = snap(layers[f], pal, pal_lab)
+        if f in GROUND:
+            ground.alpha_composite(Image.fromarray(a))
+            continue
+        name = Path(f).stem.replace("-", "_")
+        Image.fromarray(a).save(OUT / f"{name}.png")
+        if f == OVERHEAD:
+            continue
+        alpha = a[..., 3] > 0
+        base = int(np.nonzero(alpha)[0].max())
+        c = {"image": f"{REL}/{name}.png", "base_y": base}
+        if f in FADE:
+            c["fade_behind"] = True
+        cutouts.append(c)
+        foot = alpha.copy(); foot[: max(0, base - FOOT)] = False
+        walk &= ~foot
+    assert np.asarray(ground)[..., 3].min() == 255, "ground has holes"
+    ground.save(OUT / "ground.png")
+    cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
     walk_rects = rects(walk)
+
     screen = {
-        "id": SCREEN,
-        "section": SECTION,
-        "origin": [0, 0],
-        "size": [W, H],
+        "id": SCREEN, "section": SECTION, "origin": [0, 0], "size": [W, H],
         "image": f"{REL}/ground.png",
         "overhead": f"{REL}/overhead.png",
         "cutouts": cutouts,
-        "ground": [[[a, b], [c, b], [c, d], [a, d]] for a, b, c, d in walk_rects],
+        "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
         "spawns": SPAWNS,
         "spots": SPOTS,
         "exits": EXITS,
         "tags": ["sandbox", "closeup"],
     }
+    screen = night_kit._order(night_kit.light(screen, "grotto", NIGHT))
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
 
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    ramps = [dict(r) for r in locked_ramps]
+    lab = _lab(free)
+    hue = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
+    idx = list(np.lexsort((lab[:, 0], hue)))
+    for i in range(0, len(idx), 12):
+        ramps.append({"group": "accent", "colors": [_hex(free[j]) for j in idx[i:i + 12]]})
+    pentry = {"id": PALETTE, "base": "vgb.palette.village", "ramps": ramps}
+    ids = [p["id"] for p in plan["palettes"]]
+    if PALETTE in ids:
+        plan["palettes"][ids.index(PALETTE)] = pentry
+    else:   # before the arrival palette: build_arrival.py moves its own palette to the end
+        at = ids.index("vgb.palette.arrival") if "vgb.palette.arrival" in ids else len(ids)
+        plan["palettes"].insert(at, pentry)
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
-             "links": ["vgb.section.church_terrace"], "palette": "vgb.palette.arrival", "tags": ["sandbox"],
+             "links": ["vgb.section.church_terrace"], "palette": PALETTE, "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if SECTION in ids:
@@ -100,7 +142,7 @@ def main() -> None:
     else:
         plan["sections"].insert(ids.index("vgb.section.church_terrace") + 1, entry)
     PLAN.write_text(_dump(plan), encoding="utf-8")
-    print("wrote", DATA.relative_to(ROOT), "cutouts", len(cutouts), "walk rects", len(walk_rects))
+    print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk_rects))
 
 
 if __name__ == "__main__":

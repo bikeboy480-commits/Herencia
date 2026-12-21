@@ -713,6 +713,165 @@
    ]
   },
   {
+   "id": "vgb.palette.grotto",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#c4336f",
+      "#da7579",
+      "#7a1e22",
+      "#b8322e",
+      "#c45a24",
+      "#ef8a3c",
+      "#a57449",
+      "#ed9d4d",
+      "#cd9b6d",
+      "#c19c7b",
+      "#dea668",
+      "#a8741c"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#ffb84a",
+      "#ffc678",
+      "#e0a92f",
+      "#ffd98a",
+      "#ffeac0",
+      "#f4d36a",
+      "#e4cd8c",
+      "#fff2c8",
+      "#6a633e",
+      "#a4a750",
+      "#747935",
+      "#84903b"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#404629",
+      "#a9c46a",
+      "#658c33",
+      "#89a762",
+      "#425829",
+      "#79a653",
+      "#4b7430",
+      "#4f8644",
+      "#33663a",
+      "#234a2a",
+      "#17301f",
+      "#2f7a55"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#6cccc0",
+      "#2a9c98",
+      "#14666a",
+      "#9cc6cf",
+      "#4f86a0",
+      "#2c5470",
+      "#5f82d0",
+      "#101117",
+      "#3452a8",
+      "#7660b0",
+      "#6a4f8f",
+      "#9a7cc0"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#e8669a",
+      "#8a1f4f"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vgb.palette.arrival",
    "base": "vgb.palette.village",
    "ramps": [
@@ -1068,7 +1227,7 @@
    "links": [
     "vgb.section.church_terrace"
    ],
-   "palette": "vgb.palette.arrival",
+   "palette": "vgb.palette.grotto",
    "tags": [
     "sandbox"
    ],
@@ -1076,7 +1235,7 @@
     {
      "id": "vgb.screen.grotto_01",
      "origin": [0, 0],
-     "size": [160, 176]
+     "size": [420, 770]
     }
    ]
   },
