@@ -1,0 +1,44 @@
+PASS: 37 registered PNGs; binary alpha; even dimensions/origins; opaque recomposite; original church/tower visible pixels exactly retained; designated cut and backing masks applied; no edits outside source masks before palette/native sampling.
+Validation does not establish collider fit, imported camera registration, or semantic completeness of edge-cropped structures. D-063 repository checker not run; supplied project checker unavailable in this workspace.
+layers/ground.png: 5441200 opaque pixels
+layers/house_parish.png: 95220 opaque pixels
+layers/house_east_teal.png: 168812 opaque pixels
+layers/house_east_white.png: 68736 opaque pixels
+layers/house_east_upper.png: 29220 opaque pixels
+layers/house_east_roof_middle.png: 9688 opaque pixels
+layers/house_east_roof_upper.png: 7140 opaque pixels
+layers/church.png: 488720 opaque pixels
+layers/tower.png: 144880 opaque pixels
+layers/grotto_gate_leaf_left.png: 4084 opaque pixels
+layers/grotto_gate_leaf_right.png: 3392 opaque pixels
+layers/grotto_gate_arch_and_piers.png: 21756 opaque pixels
+layers/teal_pot_fern_right.png: 1412 opaque pixels
+layers/teal_pot_fern_left.png: 3644 opaque pixels
+layers/teal_pot_bougainvillea.png: 9144 opaque pixels
+layers/alcove_pot.png: 7572 opaque pixels
+layers/alcove_bench.png: 6876 opaque pixels
+layers/parish_orange_far_east.png: 22112 opaque pixels
+layers/parish_orange_east.png: 16300 opaque pixels
+layers/parish_orange_west.png: 16604 opaque pixels
+layers/parish_pot_right.png: 2160 opaque pixels
+layers/parish_pot_middle.png: 1776 opaque pixels
+layers/parish_pot_left.png: 1784 opaque pixels
+layers/mirador_balustrade_rear.png: 15796 opaque pixels
+layers/mirador_tree_trunk.png: 5048 opaque pixels
+layers/mirador_bench.png: 3700 opaque pixels
+layers/mirador_pot_east.png: 9296 opaque pixels
+layers/mirador_pot_west.png: 9636 opaque pixels
+layers/atrio_flower_stall.png: 54336 opaque pixels
+layers/atrio_candle_stool.png: 4588 opaque pixels
+layers/atrio_pot_west_rear.png: 8792 opaque pixels
+layers/atrio_pot_west_front.png: 7780 opaque pixels
+layers/atrio_pot_east.png: 10728 opaque pixels
+layers/atrio_bench_east.png: 3108 opaque pixels
+layers/atrio_bench_west.png: 3772 opaque pixels
+layers/mirador_balustrade_front.png: 17132 opaque pixels
+layers/mirador_tree_canopy.png: 118924 opaque pixels
+
+PASS: independent reassembly from saved files exactly equals composition-2x.png.
+PASS: 2x native cell parity for all 37 exported layers.
+PASS: church and tower rebuilt as a cluster match locked 986x1000 artwork RGBA byte-for-byte.
+PASS: all three VM03 gateway layers match original source RGBA byte-for-byte after inverse registration.

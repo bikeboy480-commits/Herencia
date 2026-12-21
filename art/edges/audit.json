@@ -187,6 +187,129 @@
     "speckle"
    ],
    "batch": "B10 grotto (Chat VM-03, Matt-approved art; repaint with terrace v5)"
+  },
+  "village_greybox:assets/painted/props/terrace_alcove_pot.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_alcove_bench.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_parish_pot_right.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_parish_pot_middle.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_parish_pot_left.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_mirador_bench.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_mirador_pot_east.png": {
+   "miss": [
+    "bare",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_mirador_pot_west.png": {
+   "miss": [
+    "bare",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_flower_stall.png": {
+   "miss": [
+    "shades",
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_candle_stool.png": {
+   "miss": [
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_pot_west_rear.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_pot_west_front.png": {
+   "miss": [
+    "soft",
+    "speckle",
+    "thin_line"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_pot_east.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_bench_east.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
+  },
+  "village_greybox:assets/painted/props/terrace_atrio_bench_west.png": {
+   "miss": [
+    "bare",
+    "shades",
+    "soft"
+   ],
+   "batch": "B11 terrace v8 props (Chat, Matt-approved art)"
   }
  }
 }

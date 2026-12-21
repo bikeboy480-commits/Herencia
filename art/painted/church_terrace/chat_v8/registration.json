@@ -1,0 +1,840 @@
+{
+  "canvas_2x": [
+    2440,
+    2230
+  ],
+  "canvas_1x": [
+    1220,
+    1115
+  ],
+  "approved_review_canvas": [
+    1312,
+    1199
+  ],
+  "review_to_export_scale": [
+    1.8597560975609757,
+    1.859883236030025
+  ],
+  "coordinate_system": "upper-left origin, x right, y down; pixel coordinates at 2x; divide by 2 at import",
+  "assembly_back_to_front": [
+    {
+      "file": "layers/ground.png",
+      "category": "ground",
+      "origin_2x": [
+        0,
+        0
+      ],
+      "size_2x": [
+        2440,
+        2230
+      ],
+      "base_point_2x": null,
+      "local_base_point_2x": null,
+      "note": "Opaque backing; stairs, retaining walls, basin/grate, planted hillside, shrine glimpse and atrial cross retained."
+    },
+    {
+      "file": "layers/house_parish.png",
+      "category": "house",
+      "origin_2x": [
+        696,
+        168
+      ],
+      "size_2x": [
+        462,
+        270
+      ],
+      "base_point_2x": [
+        986,
+        428
+      ],
+      "local_base_point_2x": [
+        290,
+        260
+      ],
+      "note": "Lean-to and attached barrel stocks belong to parish house."
+    },
+    {
+      "file": "layers/house_east_teal.png",
+      "category": "house",
+      "origin_2x": [
+        1824,
+        1710
+      ],
+      "size_2x": [
+        522,
+        382
+      ],
+      "base_point_2x": [
+        2082,
+        2082
+      ],
+      "local_base_point_2x": [
+        258,
+        372
+      ],
+      "note": "Window boxes integral; separate floor pots."
+    },
+    {
+      "file": "layers/house_east_white.png",
+      "category": "house",
+      "origin_2x": [
+        2104,
+        1474
+      ],
+      "size_2x": [
+        336,
+        270
+      ],
+      "base_point_2x": [
+        2322,
+        1718
+      ],
+      "local_base_point_2x": [
+        218,
+        244
+      ],
+      "note": "Window boxes integral. Right edge clipped; visible source silhouette."
+    },
+    {
+      "file": "layers/house_east_upper.png",
+      "category": "house",
+      "origin_2x": [
+        2194,
+        1320
+      ],
+      "size_2x": [
+        246,
+        172
+      ],
+      "base_point_2x": [
+        2344,
+        1482
+      ],
+      "local_base_point_2x": [
+        150,
+        162
+      ],
+      "note": "Visible map-edge building segment; lower wall partly occluded by plants and foreground house."
+    },
+    {
+      "file": "layers/house_east_roof_middle.png",
+      "category": "house",
+      "origin_2x": [
+        2286,
+        962
+      ],
+      "size_2x": [
+        154,
+        132
+      ],
+      "base_point_2x": [
+        2418,
+        1082
+      ],
+      "local_base_point_2x": [
+        132,
+        120
+      ],
+      "note": "Visible map-edge building segment, clipped at right edge."
+    },
+    {
+      "file": "layers/house_east_roof_upper.png",
+      "category": "house",
+      "origin_2x": [
+        2322,
+        716
+      ],
+      "size_2x": [
+        118,
+        104
+      ],
+      "base_point_2x": [
+        2418,
+        810
+      ],
+      "local_base_point_2x": [
+        96,
+        94
+      ],
+      "note": "Visible map-edge building segment, clipped at right edge."
+    },
+    {
+      "file": "layers/church.png",
+      "category": "structure",
+      "origin_2x": [
+        622,
+        858
+      ],
+      "size_2x": [
+        892,
+        820
+      ],
+      "base_point_2x": [
+        982,
+        1678
+      ],
+      "local_base_point_2x": [
+        360,
+        820
+      ],
+      "note": "Exact unchanged pixels from locked church frame; shares fixed origin with tower. Visible cut, not independent architectural redesign."
+    },
+    {
+      "file": "layers/tower.png",
+      "category": "structure",
+      "origin_2x": [
+        528,
+        678
+      ],
+      "size_2x": [
+        254,
+        1000
+      ],
+      "base_point_2x": [
+        642,
+        1678
+      ],
+      "local_base_point_2x": [
+        114,
+        1000
+      ],
+      "note": "Exact unchanged pixels from locked church frame; shares fixed origin with church."
+    },
+    {
+      "file": "layers/grotto_gate_leaf_left.png",
+      "category": "structure",
+      "origin_2x": [
+        336,
+        1422
+      ],
+      "size_2x": [
+        48,
+        200
+      ],
+      "base_point_2x": [
+        406,
+        1622
+      ],
+      "local_base_point_2x": [
+        70,
+        200
+      ],
+      "note": "Original VM-03 v3 artwork byte-exact; fixed threshold in terrace coordinate space."
+    },
+    {
+      "file": "layers/grotto_gate_leaf_right.png",
+      "category": "structure",
+      "origin_2x": [
+        434,
+        1420
+      ],
+      "size_2x": [
+        44,
+        194
+      ],
+      "base_point_2x": [
+        406,
+        1622
+      ],
+      "local_base_point_2x": [
+        -28,
+        202
+      ],
+      "note": "Original VM-03 v3 artwork byte-exact; fixed threshold in terrace coordinate space."
+    },
+    {
+      "file": "layers/grotto_gate_arch_and_piers.png",
+      "category": "structure",
+      "origin_2x": [
+        290,
+        1376
+      ],
+      "size_2x": [
+        230,
+        258
+      ],
+      "base_point_2x": [
+        406,
+        1622
+      ],
+      "local_base_point_2x": [
+        116,
+        246
+      ],
+      "note": "Original VM-03 v3 artwork byte-exact; fixed threshold in terrace coordinate space."
+    },
+    {
+      "file": "layers/teal_pot_fern_right.png",
+      "category": "prop",
+      "origin_2x": [
+        2252,
+        2020
+      ],
+      "size_2x": [
+        74,
+        78
+      ],
+      "base_point_2x": [
+        2294,
+        2090
+      ],
+      "local_base_point_2x": [
+        42,
+        70
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/teal_pot_fern_left.png",
+      "category": "prop",
+      "origin_2x": [
+        1880,
+        1978
+      ],
+      "size_2x": [
+        92,
+        122
+      ],
+      "base_point_2x": [
+        1922,
+        2090
+      ],
+      "local_base_point_2x": [
+        42,
+        112
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/teal_pot_bougainvillea.png",
+      "category": "prop",
+      "origin_2x": [
+        1768,
+        1912
+      ],
+      "size_2x": [
+        124,
+        176
+      ],
+      "base_point_2x": [
+        1834,
+        2078
+      ],
+      "local_base_point_2x": [
+        66,
+        166
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/alcove_pot.png",
+      "category": "prop",
+      "origin_2x": [
+        1864,
+        1540
+      ],
+      "size_2x": [
+        118,
+        140
+      ],
+      "base_point_2x": [
+        1926,
+        1670
+      ],
+      "local_base_point_2x": [
+        62,
+        130
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/alcove_bench.png",
+      "category": "prop",
+      "origin_2x": [
+        1942,
+        1582
+      ],
+      "size_2x": [
+        136,
+        96
+      ],
+      "base_point_2x": [
+        2010,
+        1668
+      ],
+      "local_base_point_2x": [
+        68,
+        86
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_orange_far_east.png",
+      "category": "tree",
+      "origin_2x": [
+        1266,
+        314
+      ],
+      "size_2x": [
+        218,
+        236
+      ],
+      "base_point_2x": [
+        1382,
+        538
+      ],
+      "local_base_point_2x": [
+        116,
+        224
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_orange_east.png",
+      "category": "tree",
+      "origin_2x": [
+        1132,
+        210
+      ],
+      "size_2x": [
+        188,
+        230
+      ],
+      "base_point_2x": [
+        1234,
+        430
+      ],
+      "local_base_point_2x": [
+        102,
+        220
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_orange_west.png",
+      "category": "tree",
+      "origin_2x": [
+        554,
+        298
+      ],
+      "size_2x": [
+        226,
+        192
+      ],
+      "base_point_2x": [
+        674,
+        476
+      ],
+      "local_base_point_2x": [
+        120,
+        178
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_pot_right.png",
+      "category": "prop",
+      "origin_2x": [
+        1066,
+        362
+      ],
+      "size_2x": [
+        70,
+        84
+      ],
+      "base_point_2x": [
+        1102,
+        436
+      ],
+      "local_base_point_2x": [
+        36,
+        74
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_pot_middle.png",
+      "category": "prop",
+      "origin_2x": [
+        1008,
+        360
+      ],
+      "size_2x": [
+        68,
+        82
+      ],
+      "base_point_2x": [
+        1042,
+        432
+      ],
+      "local_base_point_2x": [
+        34,
+        72
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/parish_pot_left.png",
+      "category": "prop",
+      "origin_2x": [
+        870,
+        360
+      ],
+      "size_2x": [
+        58,
+        86
+      ],
+      "base_point_2x": [
+        898,
+        436
+      ],
+      "local_base_point_2x": [
+        28,
+        76
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/mirador_balustrade_rear.png",
+      "category": "structure",
+      "origin_2x": [
+        1710,
+        728
+      ],
+      "size_2x": [
+        518,
+        124
+      ],
+      "base_point_2x": [
+        1934,
+        810
+      ],
+      "local_base_point_2x": [
+        224,
+        82
+      ],
+      "note": "Rear rail, behind player."
+    },
+    {
+      "file": "layers/mirador_tree_trunk.png",
+      "category": "tree",
+      "origin_2x": [
+        1958,
+        696
+      ],
+      "size_2x": [
+        96,
+        148
+      ],
+      "base_point_2x": [
+        2002,
+        834
+      ],
+      "local_base_point_2x": [
+        44,
+        138
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/mirador_bench.png",
+      "category": "prop",
+      "origin_2x": [
+        1874,
+        780
+      ],
+      "size_2x": [
+        124,
+        64
+      ],
+      "base_point_2x": [
+        1934,
+        834
+      ],
+      "local_base_point_2x": [
+        60,
+        54
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/mirador_pot_east.png",
+      "category": "prop",
+      "origin_2x": [
+        2018,
+        700
+      ],
+      "size_2x": [
+        132,
+        142
+      ],
+      "base_point_2x": [
+        2088,
+        832
+      ],
+      "local_base_point_2x": [
+        70,
+        132
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/mirador_pot_west.png",
+      "category": "prop",
+      "origin_2x": [
+        1740,
+        698
+      ],
+      "size_2x": [
+        138,
+        142
+      ],
+      "base_point_2x": [
+        1814,
+        830
+      ],
+      "local_base_point_2x": [
+        74,
+        132
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_flower_stall.png",
+      "category": "prop",
+      "origin_2x": [
+        94,
+        1632
+      ],
+      "size_2x": [
+        302,
+        308
+      ],
+      "base_point_2x": [
+        252,
+        1926
+      ],
+      "local_base_point_2x": [
+        158,
+        294
+      ],
+      "note": "Stock on the tables is integral to this stall; freestanding pots and candle stool are separate."
+    },
+    {
+      "file": "layers/atrio_candle_stool.png",
+      "category": "prop",
+      "origin_2x": [
+        340,
+        1752
+      ],
+      "size_2x": [
+        80,
+        150
+      ],
+      "base_point_2x": [
+        384,
+        1892
+      ],
+      "local_base_point_2x": [
+        44,
+        140
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_pot_west_rear.png",
+      "category": "prop",
+      "origin_2x": [
+        376,
+        1704
+      ],
+      "size_2x": [
+        134,
+        154
+      ],
+      "base_point_2x": [
+        442,
+        1850
+      ],
+      "local_base_point_2x": [
+        66,
+        146
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_pot_west_front.png",
+      "category": "prop",
+      "origin_2x": [
+        82,
+        1814
+      ],
+      "size_2x": [
+        122,
+        150
+      ],
+      "base_point_2x": [
+        138,
+        1954
+      ],
+      "local_base_point_2x": [
+        56,
+        140
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_pot_east.png",
+      "category": "prop",
+      "origin_2x": [
+        1332,
+        1718
+      ],
+      "size_2x": [
+        144,
+        162
+      ],
+      "base_point_2x": [
+        1398,
+        1870
+      ],
+      "local_base_point_2x": [
+        66,
+        152
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_bench_east.png",
+      "category": "prop",
+      "origin_2x": [
+        1266,
+        1824
+      ],
+      "size_2x": [
+        124,
+        58
+      ],
+      "base_point_2x": [
+        1328,
+        1874
+      ],
+      "local_base_point_2x": [
+        62,
+        50
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/atrio_bench_west.png",
+      "category": "prop",
+      "origin_2x": [
+        436,
+        1812
+      ],
+      "size_2x": [
+        134,
+        64
+      ],
+      "base_point_2x": [
+        502,
+        1864
+      ],
+      "local_base_point_2x": [
+        66,
+        52
+      ],
+      "note": ""
+    },
+    {
+      "file": "layers/mirador_balustrade_front.png",
+      "category": "structure",
+      "origin_2x": [
+        1824,
+        826
+      ],
+      "size_2x": [
+        404,
+        124
+      ],
+      "base_point_2x": [
+        1962,
+        930
+      ],
+      "local_base_point_2x": [
+        138,
+        104
+      ],
+      "note": "Foreground rail above player; registered cut, flowers at bastion edge remain ground."
+    },
+    {
+      "file": "layers/mirador_tree_canopy.png",
+      "category": "overhead",
+      "origin_2x": [
+        1634,
+        364
+      ],
+      "size_2x": [
+        638,
+        360
+      ],
+      "base_point_2x": [
+        2002,
+        834
+      ],
+      "local_base_point_2x": [
+        368,
+        470
+      ],
+      "note": "Fadeable canopy; visible branches and holes preserved."
+    }
+  ],
+  "fixed_registration": {
+    "church_original_crop_xywh": [
+      200,
+      40,
+      986,
+      1000
+    ],
+    "church_origin_2x": [
+      528,
+      678
+    ],
+    "church_door_base_2x": [
+      982,
+      1678
+    ],
+    "vm03_gate_threshold_2x": [
+      406,
+      1622
+    ],
+    "front_stair_top_center_2x": [
+      870,
+      1968
+    ],
+    "front_stair_foot_center_2x": [
+      870,
+      2188
+    ],
+    "front_stair_span_2x": [
+      664,
+      1070
+    ],
+    "lane_basin_2x": [
+      56,
+      1854
+    ],
+    "street_drain_2x": [
+      50,
+      2166
+    ],
+    "east_climb_entry_2x": [
+      1482,
+      1724
+    ],
+    "parish_gate_2x": [
+      1312,
+      638
+    ]
+  }
+}

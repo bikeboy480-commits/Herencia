@@ -5,8 +5,8 @@ extends RefCounted
 
 const SCENE := "res://scenes/painted_square/square_screen.tscn"
 const TERRACE := "vgb.section.church_terrace"
-const EAST := Vector2(642, 500)   # foot of the east flight (the west walk closed 2026-12-18)
-const ATRIO := Vector2(330, 690)  # open paving between the square stair and the gate
+const EAST := Vector2(435, 1080)  # foot of the front stair up from the square (terrace v8, 2026-12-21)
+const ATRIO := Vector2(600, 900)  # open paving between the front stair and the east climb
 
 var tree: SceneTree
 
@@ -41,24 +41,24 @@ func _drive(s: Node, at: Vector2, input: Vector2, frames: int) -> Dictionary:
 	return {"moved": s.player.position.distance_to(at), "max_lift": lift, "footfalls": falls}
 
 
-## The west stepped walk is closed (it doubled the climbing lane): only the east flight to the mirador is left,
-## no feet can go up the west walk, and the lane is reached off the atrio's west end.
-func test_terrace_has_the_east_flight_and_a_west_mouth_to_the_lane() -> String:
+## Terrace v8 (2026-12-21): one stairs mask holds the lane's lower flights, the front stair and the east climb; the
+## atrio is flat; the lane is walked up to its exit into the lane section and no further.
+func test_terrace_has_its_flights_and_the_lane_exit() -> String:
 	var s := _terrace()
 	var ids: Array = s.stairs.flights.map(func(f): return f["id"])
-	var east: Dictionary = s.stairs.flight_at(Vector2(640, 400))
+	var front: Dictionary = s.stairs.flight_at(Vector2(435, 1040))
 	var flat: Dictionary = s.stairs.flight_at(ATRIO)
-	var west_walk: bool = s.on_ground(Vector2(60, 400))
+	var above_exit: bool = s.on_ground(Vector2(60, 600))
 	var lane: Dictionary = s._exit_named("to_lane")
 	s.queue_free()
-	if ids != ["east_stairs"]:
+	if ids != ["terrace_flights"]:
 		return "flights %s" % [ids]
-	if east.get("id") != "east_stairs":
-		return "flight lookup wrong: %s" % east.get("id")
-	if west_walk:
-		return "the closed west walk is still walkable"
-	if lane.is_empty() or lane["rect"].position.y < 520:
-		return "the lane mouth is not at atrio level: %s" % [lane]
+	if front.get("id") != "terrace_flights":
+		return "front stair is not a flight: %s" % front.get("id")
+	if above_exit:
+		return "the lane above its exit is still walkable here"
+	if lane.is_empty() or lane["rect"].position.y < 780:
+		return "the lane exit is missing or too high: %s" % [lane]
 	return "" if flat.is_empty() else "atrio paving reads as stairs"
 
 
@@ -74,8 +74,8 @@ func test_climbing_is_slower_than_paving() -> String:
 
 func test_descending_is_quicker_than_climbing() -> String:
 	var s := _terrace()
-	var up: Dictionary = _drive(s, Vector2(642, 440), Vector2.UP, 90)
-	var down: Dictionary = _drive(s, Vector2(642, 340), Vector2.DOWN, 90)
+	var up: Dictionary = _drive(s, Vector2(435, 1085), Vector2.UP, 90)
+	var down: Dictionary = _drive(s, Vector2(435, 985), Vector2.DOWN, 90)
 	s.queue_free()
 	return "" if down["moved"] > up["moved"] * 1.15 else "down %.0f px, up %.0f px" % [down["moved"], up["moved"]]
 

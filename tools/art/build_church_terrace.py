@@ -1,17 +1,23 @@
-"""Church terrace (atrio) in front of the parish church: ChatGPT's layered painting wired as a painted section.
+"""Church terrace v8: ChatGPT's expanded terrace painting (one scene over Claude's Blender v8 model) as a painted section.
 
-Design: ChatGPT over Claude's 3D blockout guide, Matt's church (take 2) and the square's top rows locked pixel for
-pixel (Matt approved 2026-12-17). Zero generations.
+Matt 2026-12-21: the old terrace "put everything in a box". The Blender v8 model (tools/art/terrace_v8_blender.py)
+laid out the whole hillside; Chat painted it as one scene and cut it into 37 registered layers
+(art/painted/church_terrace/chat_v8/, 2440x2230 at 2x, registration.json): the climbing lane's lower flights with its
+stream, catch basin and covered drain on the west; the grotto gateway (VM-03 gate pieces) with the shrine glimpse;
+the atrio with its front stair down to the square; the church (Matt's take 2, pixel-exact); the east switchback past
+the bench alcove to the round look-out and the parish garden home on the hilltop.
 
-Sources (art/painted/church_terrace/chat_v1/), all 1x (Chat's 2x pack halved exactly, nearest):
-- layers/*.png: every layer of the pack; full-canvas layers (backdrop, ground, surface-registration, shadows,
-  overhead) and cropped pieces placed by placement.json (2x numbers, halved here).
-- walk.png: Chat's walk mask (white = feet may go), halved.
+Import: every layer halved (exact 2x cells, nearest) and snapped to the arrival palette (6 stray colours, mostly the
+grotto gate's glow). Ground = the opaque backing. Buildings, gate, balustrades, trunk and orchard trees are cut-outs at
+their registered base lines; the look-out tree's canopy is the overhead layer; benches, pots, the flower stall and the
+candle stool are movable props (props.json, Placer).
 
-Layers people never pass behind (backdrop, terrain, side walls along the stairs, the stairs) are flattened into the
-ground image. Everything people can stand behind is a cut-out at its own base line.
+Walk: Chat's route guide (review/walk-guide-2x.png) plus the paved places it only crosses (atrio, look-out floor, bench
+alcove landing, lane foot, grotto threshold). Stairs: the lane, the front stair and the east climb are flights.
 
-Writes content/village_greybox/assets/painted/church_terrace/ and content/village_greybox/painted/church_terrace.json.
+Writes content/village_greybox/assets/painted/church_terrace/, assets/painted/props/terrace_*.png,
+content/village_greybox/painted/church_terrace.json, art/painted/church_terrace/props.json (when missing) and the
+world plan entry.
 
     python tools/art/build_church_terrace.py
 """
@@ -22,77 +28,80 @@ import re
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "art/painted/church_terrace/chat_v1"
+SRC = ROOT / "art/painted/church_terrace/chat_v8"
 OUT = ROOT / "content/village_greybox/assets/painted/church_terrace"
+PROP_OUT = ROOT / "content/village_greybox/assets/painted/props"
 DATA = ROOT / "content/village_greybox/painted/church_terrace.json"
-REL = "assets/painted/church_terrace"
-W, H = 688, 736
-# Matt 2026-12-18: the bottom 32 rows (a strip of the square's rooftops, kept to line up with the square canvas) read
-# as broken art below the front wall. The screen now ends at the wall's foot; the pack keeps its 736 rows.
-VIEW_H = 704
-GRID = 4
-
-# Flattened into the ground: things beside the walk lines (side walls, stairs, far scenery) that a person
-# overlapping them must stay in front of, plus the locked square strip.
-GROUND_LAYERS = {
-    "backdrop", "ground", "surface-registration", "shadows",
-    "west-banana-foliage", "west-upper-residence", "west-cream-residence", "west-pink-residence-edge",
-    "rear-rectory", "church-side-gardens", "east-terrace-retaining-wall", "west-side-stairs", "east-side-stairs",
-    "west-atrio-boundary-wall", "square-edge-west-locked", "square-edge-east-locked",
-}
-SKIP = {"overhead"}  # empty in this pack
-# Atrio dressing (Matt 2026-12-17): the atrio is Chat's bare paving (atrio-ground-only-2x.png, rows 520-704) and every
-# thing on it is a movable prop in props.json (Placer). The pack's flat-scene atrio layers are no longer used.
-ATRIO_LAYERS = {
-    "atrio-flowering-hedge", "atrio-west-bench", "atrial-cross-votive-shrine", "flower-candle-vendor-stall",
-    "tamales-atole-cart", "atrio-blue-ceramic-fern", "red-parked-motorcycle", "atrio-front-bench",
-    "front-atrio-wall-west", "front-atrio-wall-east", "entrance-pier-west", "entrance-pier-east",
-    "west-atrio-boundary-wall",
-}
-ATRIO = (520, 704)            # paving rows
-ENTRANCE = (236, 412)         # walk between the gate piers, down to the square
 PROPS = ROOT / "art/painted/church_terrace/props.json"
-PACK = ROOT / "content/village_greybox"
-# What a prop blocks: (width, depth) above its base, by image name; flat props (steps) are baked into the ground.
-FOOT = {
-    "flower_stall": (80, 14), "candle_table": (56, 10), "tamales_cart": (80, 14), "atrial_cross": (60, 16),
-    "bench_backed": (52, 10), "bench_backless": (52, 8), "fern_blue_pot": (40, 12), "motorcycle_red": (60, 10),
-    "bougainvillea_hedge": (100, 14), "gate_pier_left": (28, 10), "gate_pier_right": (28, 10),
-    "parapet_module": (112, 10), "flower_bucket": (16, 6), "wicker_basket": (14, 6),
-}
-# Chat's prop revision 2 (2026-12-17): the atrial cross is a clean standalone repaint (art/painted/church_terrace/
-# props_rev2/, also two mirador pots kept for the v5 mirador). The flat ground has a hole where the first cross stood,
-# so that first version (rev1_fill/, at its old 1x spot) only fills the ground; the new cross covers all of it.
-REV1_FILL = {"atrial-cross-votive-shrine": (185, 520)}
-# Stair flights (docs/painted/stairs.md): each stair layer's box becomes a flight area, so the player
-# slows, bobs and is heard on exactly the painted steps.
-STAIR_LAYERS = {"east-side-stairs": "east_stairs"}
-# Matt 2026-12-18 (village map review): the west stepped walk and the climbing lane are the same path, so the
-# west walk is closed (still painted until the v5 west side lands) and the lane is reached straight off the
-# atrio's west end, at atrio level. The step stubs at both atrio corners are gone.
-WEST_WALK_CLOSED = (0, 0, 104, 520)   # x0, y0, x1, y1: no feet here
-WEST_MOUTH = (0, 592, 24, 636)        # open gap between the hedge and the flower stall
-
+REL = "assets/painted/church_terrace"
+W, H = 1220, 1115
+GRID = 4
 SCREEN = "vgb.screen.church_terrace_01"
+
+# Who owns each movable prop (painted props ledger: owner, purpose, anchor; docs/painted/scale-and-props.md).
+PROP_INFO = {
+    "atrio_flower_stall": ("Doña Chela (flowers)", "Flowers and candles for Mass, by the lane foot", "stall"),
+    "atrio_candle_stool": ("Doña Chela (flowers)", "Votive candles beside the stall", "stall"),
+    "atrio_pot_west_rear": ("Parroquia", "Geraniums by the grotto gate", "wall"),
+    "atrio_pot_west_front": ("Doña Chela (flowers)", "Bougainvillea pot at the stall", "stall"),
+    "atrio_pot_east": ("Parroquia", "Geraniums at the foot of the east climb", "wall"),
+    "atrio_bench_east": ("Parroquia", "Seat by the east climb", "sidewalk"),
+    "atrio_bench_west": ("Parroquia", "Seat facing the cross", "sidewalk"),
+    "alcove_pot": ("Familia del alcove", "Pot at the bench alcove", "wall"),
+    "alcove_bench": ("Parroquia", "Rest on the way up the climb", "wall"),
+    "mirador_bench": ("Parroquia", "Seat at the look-out", "wall"),
+    "mirador_pot_east": ("Parroquia", "Bougainvillea on the look-out rail", "wall"),
+    "mirador_pot_west": ("Parroquia", "Bougainvillea on the look-out rail", "wall"),
+    "parish_pot_left": ("Padre (casa cural)", "Herbs at the parish house", "wall"),
+    "parish_pot_middle": ("Padre (casa cural)", "Herbs at the parish house", "wall"),
+    "parish_pot_right": ("Padre (casa cural)", "Herbs at the parish house", "wall"),
+    "teal_pot_bougainvillea": ("Familia de la casa turquesa", "Bougainvillea by the door", "wall"),
+    "teal_pot_fern_left": ("Familia de la casa turquesa", "Fern at the house front", "wall"),
+    "teal_pot_fern_right": ("Familia de la casa turquesa", "Fern at the house front", "wall"),
+}
+# What a prop blocks above its base: (width, depth) at 1x.
+FOOT = {"atrio_flower_stall": (140, 16), "atrio_bench_east": (56, 8), "atrio_bench_west": (60, 8),
+        "alcove_bench": (60, 8), "mirador_bench": (56, 8)}
+OVERHEAD = {"mirador_tree_canopy"}
+# Pots on the teal house's raised front ledge: no feet reach them, so they join the house cut-out.
+FLATTEN = {"teal_pot_bougainvillea": "house_east_teal", "teal_pot_fern_left": "house_east_teal",
+           "teal_pot_fern_right": "house_east_teal"}
+
+# Walk, 1x (Chat's route guide is drawn along the centres; these are the paved places around it).
+ATRIO = [(20, 842), (330, 842), (330, 840), (720, 840), (724, 978), (20, 978)]
+GROTTO_APRON = [(108, 800), (300, 800), (300, 845), (108, 845)]
+LANE_FOOT = [(30, 870), (110, 870), (110, 978), (52, 978), (52, 940), (30, 940)]
+FRONT_STAIR = (338, 976, 532, 1115)            # x0, y0, x1, y1: the stair down to the square's top street
+ALCOVE = [(900, 788), (1060, 788), (1064, 840), (930, 840)]
+LOOKOUT = ((985, 428), (112, 30))              # floor ellipse: centre, radii
+NOT_WALK = [(0, 905, 52, 940)]                 # the lane's catch basin
+LANE_EXIT_Y = 800                              # the lane is walked up to here, then the lane section takes over
+# Flights (docs/painted/stairs.md): the walk inside these polygons is stairs.
+FLIGHTS = {
+    "lane_flights": [(0, 0), (276, 0), (36, 900), (0, 900)],         # west of the stream
+    "front_stair": [(334, 980), (536, 980), (536, 1098), (334, 1098)],
+    "east_climb": [(728, 230), (930, 230), (1000, 560), (960, 760), (900, 790), (930, 840), (760, 892), (728, 892)],
+}
+CARVE_FROM_CLIMB = [((985, 428), (122, 40))]   # the look-out floor is flat, not stairs
+
 SPAWNS = [
-    {"id": "from_square", "at": [324, 694], "facing": "up"},
-    {"id": "from_church", "at": [327, 532], "facing": "down"},
-    {"id": "from_lane", "at": [18, 614], "facing": "right"},
-    {"id": "from_grotto", "at": [60, 532], "facing": "down"},
+    {"id": "from_square", "at": [435, 1090], "facing": "up"},
+    {"id": "from_church", "at": [490, 856], "facing": "down"},
+    {"id": "from_lane", "at": [0, 0], "facing": "down"},          # set on the lane band below the exit
+    {"id": "from_grotto", "at": [203, 826], "facing": "down"},
 ]
 EXITS = [
-    {"id": "to_square", "rect": {"x": 236, "y": 698, "w": 178, "h": 6}, "to": "vgb.screen.square_02", "spawn": "from_church"},
-    {"id": "to_church", "rect": {"x": 300, "y": 520, "w": 54, "h": 6}, "to": "vgb.screen.church_01", "spawn": "from_square"},
-    # The atrio's west end leads to the climbing lane's foot (Matt 2026-12-18).
-    {"id": "to_lane", "rect": {"x": 0, "y": 594, "w": 5, "h": 40}, "to": "vgb.screen.climbing_lane_01",
+    {"id": "to_square", "rect": {"x": 338, "y": 1106, "w": 194, "h": 8}, "to": "vgb.screen.square_02",
+     "spawn": "from_church"},
+    {"id": "to_church", "rect": {"x": 462, "y": 838, "w": 56, "h": 6}, "to": "vgb.screen.church_01",
+     "spawn": "from_square"},
+    {"id": "to_grotto", "rect": {"x": 182, "y": 802, "w": 44, "h": 6}, "to": "vgb.screen.grotto_01",
      "spawn": "from_terrace"},
-    # The old west stair at the atrio's top-left corner leads up to the grotto garden (Matt 2026-12-18), its own
-    # small place until terrace v5 paints the grotto in behind the tower.
-    {"id": "to_grotto", "rect": {"x": 24, "y": 520, "w": 72, "h": 4}, "to": "vgb.screen.grotto_01",
-     "spawn": "from_terrace"},
+    {"id": "to_lane", "rect": {"x": 0, "y": LANE_EXIT_Y, "w": 0, "h": 6}, "to": "vgb.screen.climbing_lane_01",
+     "spawn": "from_terrace"},                                      # x, w set from the lane band
 ]
 
 
@@ -102,16 +111,17 @@ def arrival_palette() -> np.ndarray:
     return np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in pal["ramps"] for c in r["colors"]])
 
 
-def snap(im: Image.Image, pal: np.ndarray) -> Image.Image:
-    """Matt's church (take 2) has 5 colours outside the arrival palette (about 3,700 px, mostly one highlight,
-    nearest match 11 RGB away). The section is at the 80-colour cap, so those pixels take the nearest colour."""
-    a = np.array(im)
+def to_1x(im: Image.Image, pal: np.ndarray) -> Image.Image:
+    """Chat's 2x cells are exact: nearest halving, hard alpha, stray colours to the nearest arrival colour."""
+    a = np.array(im.convert("RGBA").resize((im.width // 2, im.height // 2), Image.NEAREST))
+    a[:, :, 3] = np.where(a[:, :, 3] >= 128, 255, 0)
     rgb = a[:, :, :3].reshape(-1, 3).astype(int)
     known = {tuple(c) for c in pal}
     for c in {tuple(x) for x in np.unique(rgb[a[:, :, 3].reshape(-1) > 0], axis=0)} - known:
         m = np.all(rgb == c, axis=1)
         rgb[m] = pal[((pal - np.array(c)) ** 2).sum(1).argmin()]
     a[:, :, :3] = rgb.reshape(a.shape[0], a.shape[1], 3)
+    a[a[:, :, 3] == 0] = 0
     return Image.fromarray(a)
 
 
@@ -142,84 +152,132 @@ def rects(mask: np.ndarray) -> list[list[int]]:
     return out
 
 
+def poly_mask(polys, ellipses=()) -> np.ndarray:
+    im = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(im)
+    for p in polys:
+        d.polygon(p, fill=255)
+    for (cx, cy), (rx, ry) in ellipses:
+        d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=255)
+    return np.asarray(im) > 0
+
+
+def walk_mask() -> np.ndarray:
+    guide = Image.open(SRC / "review/walk-guide-2x.png").convert("L").resize((W, H), Image.NEAREST)
+    walk = np.asarray(guide) > 127
+    for _ in range(5):                         # the guide is a thin centre line; the painted walks are wider
+        g = walk.copy()
+        g[1:] |= walk[:-1]; g[:-1] |= walk[1:]; g[:, 1:] |= walk[:, :-1]; g[:, :-1] |= walk[:, 1:]
+        walk = g
+    walk &= ~poly_mask([[(0, 0), (300, 0), (300, 330), (130, 760), (100, 905), (0, 905)]]) | poly_mask([FLIGHTS["lane_flights"]])
+    walk = walk | poly_mask([ATRIO, GROTTO_APRON, LANE_FOOT, ALCOVE], [LOOKOUT])
+    x0, y0, x1, y1 = FRONT_STAIR
+    walk[y0:y1, x0:x1] = True
+    for x0, y0, x1, y1 in NOT_WALK:
+        walk[y0:y1, x0:x1] = False
+    lane = poly_mask([FLIGHTS["lane_flights"]])
+    walk[:LANE_EXIT_Y][lane[:LANE_EXIT_Y]] = False        # above the exit the lane section takes over
+    return walk
+
+
 def main() -> None:
-    place = json.loads((SRC / "placement.json").read_text())
-    OUT.mkdir(parents=True, exist_ok=True)
-    ground = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    whole = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # every layer: fills the ground under cut-outs
+    reg = json.loads((SRC / "registration.json").read_text(encoding="utf-8"))
+    assert tuple(reg["canvas_1x"]) == (W, H)
     pal = arrival_palette()
-    cutouts = []
-    for lid, at in REV1_FILL.items():
-        whole.alpha_composite(Image.open(SRC / "rev1_fill" / f"{lid}.png").convert("RGBA"), at)
-    stairs = []
-    for layer in sorted(place["layers"], key=lambda l: l["z"]):
-        lid = layer["id"]
-        if lid in SKIP or lid in ATRIO_LAYERS:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.png"):                  # the v1 pack's files: rebuilt from scratch
+        old.unlink()
+    ground = None
+    overhead = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cutouts, props = [], []
+    for layer in reg["assembly_back_to_front"]:
+        name = Path(layer["file"]).stem
+        im = to_1x(Image.open(SRC / layer["file"]), pal)
+        x, y = layer["origin_2x"][0] // 2, layer["origin_2x"][1] // 2
+        if layer["category"] == "ground":
+            ground = im
             continue
-        im = Image.open(SRC / "layers" / f"{Path(layer['file']).name}").convert("RGBA")
-        x, y = layer["x"] // 2, layer["y"] // 2
-        assert im.size == (layer["width"] // 2, layer["height"] // 2), lid
-        if lid in STAIR_LAYERS:
-            bx0, by0, bx1, by1 = im.getchannel("A").getbbox()
-            x0, y0, x1, y1 = x + bx0, y + by0, min(W, x + bx1) - 1, min(VIEW_H, y + by1) - 1
-            stairs.append({"id": STAIR_LAYERS[lid], "area": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]})
-        if lid == "parish-church-locked":
-            im = snap(im, pal)
-        whole.alpha_composite(im, (x, y))
-        if lid in GROUND_LAYERS:
-            ground.alpha_composite(im, (x, y))
-            continue
-        full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        full.alpha_composite(im, (x, y))
-        name = lid.replace("-", "_")
-        full.crop((0, 0, W, VIEW_H)).save(OUT / f"{name}.png")
-        cutouts.append({"image": f"{REL}/{name}.png", "base_y": layer["base_y"] // 2})
-    filled = whole.copy()
-    filled.alpha_composite(ground)
-    ground = filled
-    assert np.array(ground)[:, :, 3].min() == 255, "ground has holes"
-    paving = Image.open(ROOT / "art/painted/church_terrace/atrio-ground-only-2x.png").convert("RGBA")
-    paving = snap(paving.resize((paving.width // 2, paving.height // 2), Image.NEAREST), pal)
-    ground.alpha_composite(paving)
-    props = json.loads(PROPS.read_text(encoding="utf-8"))
-    ground.crop((0, 0, W, VIEW_H)).save(ROOT / "art/painted/church_terrace/placer_canvas.png")  # the Placer's canvas: no props at all
-    for pr in props:
-        if pr.get("flat"):
-            im = Image.open(PACK / pr["image"]).convert("RGBA")
-            box = im.getbbox()
-            x, y = pr["at"]
-            ground.alpha_composite(im, (x - (box[0] + box[2]) // 2, y - box[3]))
-    ground.crop((0, 0, W, VIEW_H)).save(OUT / "ground.png")
+        bx, by = (layer["base_point_2x"][0] // 2, layer["base_point_2x"][1] // 2)
+        if name in OVERHEAD:
+            overhead.alpha_composite(im, (x, y))
+        elif name in FLATTEN:
+            target = OUT / f"{FLATTEN[name]}.png"
+            full = Image.open(target).convert("RGBA")
+            full.alpha_composite(im, (x, y))
+            full.save(target)
+        elif layer["category"] == "prop":
+            bb = im.getbbox()
+            im = im.crop((bb[0] - 1, bb[1] - 1, bb[2] + 1, bb[3] + 1))   # 1 px clear margin (E_PROP_CLIPPED)
+            im.save(PROP_OUT / f"terrace_{name}.png")
+            owner, purpose, anchor = PROP_INFO[name]
+            props.append({"id": name, "section": "vgb.section.church_terrace",
+                          "image": f"assets/painted/props/terrace_{name}.png", "at": [bx, by],
+                          "owner": owner, "purpose": purpose, "anchor": anchor})
+        else:
+            full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            full.alpha_composite(im, (x, y))
+            full.save(OUT / f"{name}.png")
+            c = {"image": f"{REL}/{name}.png", "base_y": by}
+            if layer["category"] in ("house", "tree") or name == "church":
+                c["fade_behind"] = True
+            cutouts.append(c)
+    assert ground is not None and np.array(ground)[:, :, 3].min() == 255, "ground has holes"
+    ground.save(OUT / "ground.png")
+    ground.save(ROOT / "art/painted/church_terrace/placer_canvas.png")
+    overhead.save(OUT / "overhead.png")
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
 
-    walk = np.asarray(Image.open(SRC / "walk.png").convert("L")) > 127
-    walk = walk.copy()
-    walk[ATRIO[0]:ATRIO[1]] = False
-    walk[ATRIO[0]:ATRIO[1] - 4, 4:W - 4] = True
-    walk[ATRIO[1] - 4:, ENTRANCE[0]:ENTRANCE[1]] = True
-    x0, y0, x1, y1 = WEST_WALK_CLOSED
-    walk[y0:y1, x0:x1] = False
-    x0, y0, x1, y1 = WEST_MOUTH
-    walk[y0:y1, x0:x1] = True
-    walk_rects = rects(walk[:VIEW_H])
+    # Props: the Placer owns props.json once it exists (Matt moves things); a fresh build seeds it from Chat's spots.
+    if PROPS.exists() and all(p["image"].startswith("assets/painted/props/terrace_") for p in
+                              json.loads(PROPS.read_text(encoding="utf-8"))):
+        props = json.loads(PROPS.read_text(encoding="utf-8"))
+    else:
+        PROPS.write_text(_dump(props), encoding="utf-8")
+
+    walk = walk_mask()
+    flights = []
+    climb_carve = poly_mask([], CARVE_FROM_CLIMB)
+    stairs_img = np.zeros((H, W), np.uint8)
+    for fid, poly in FLIGHTS.items():
+        m = poly_mask([poly]) & walk
+        if fid == "east_climb":
+            m &= ~climb_carve
+        stairs_img[m] = 255
+    rgba = np.zeros((H, W, 4), np.uint8)
+    rgba[stairs_img > 0] = 255
+    Image.fromarray(rgba).save(OUT / "stairs.png")
+    flights.append({"id": "terrace_flights", "mask": f"{REL}/stairs.png", "rises": "up", "surface": "stone"})
+
+    # The lane exit sits across the lane band's top row; the lane's own spawn is a few steps below it.
+    lane = poly_mask([FLIGHTS["lane_flights"]])
+    band = np.nonzero(walk[LANE_EXIT_Y] & lane[LANE_EXIT_Y])[0]
+    lx0, lx1 = int(band.min()), int(band.max()) + 1
+    for e in EXITS:
+        if e["id"] == "to_lane":
+            e["rect"]["x"], e["rect"]["w"] = lx0, lx1 - lx0
+    below = np.nonzero(walk[LANE_EXIT_Y + 24] & lane[LANE_EXIT_Y + 24])[0]
+    for s in SPAWNS:
+        if s["id"] == "from_lane":
+            s["at"] = [int(below.mean()), LANE_EXIT_Y + 24]
+
     solids = []
     for pr in props:
-        stem = Path(pr["image"]).stem.removeprefix("atrio_")
-        if pr.get("flat") or stem not in FOOT:
-            continue
-        w, dpt = FOOT[stem]
-        x, y = pr["at"]
-        solids.append({"x": x - w // 2, "y": y - dpt, "w": w, "h": dpt})
+        if pr["id"] in FOOT:
+            w, dpt = FOOT[pr["id"]]
+            x, y = pr["at"]
+            solids.append({"x": x - w // 2, "y": y - dpt, "w": w, "h": dpt})
+    walk_rects = rects(walk)
     screen = {
         "id": SCREEN,
         "section": "vgb.section.church_terrace",
         "origin": [0, 0],
-        "size": [W, VIEW_H],
+        "size": [W, H],
         "image": f"{REL}/ground.png",
+        "overhead": f"{REL}/overhead.png",
         "cutouts": cutouts,
         "ground": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in walk_rects],
         "solids": solids,
-        "stairs": sorted(stairs, key=lambda f: f["id"]),
+        "stairs": flights,
         "spawns": SPAWNS,
         "exits": EXITS,
         "tags": ["sandbox"],
@@ -227,27 +285,24 @@ def main() -> None:
     import night_kit  # windows and lamps that light up at night (art/painted/church_terrace/night.json)
     screen = night_kit._order(night_kit.light(screen, "church_terrace"))
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
-           "screens": [screen], "props": [{k: v for k, v in pr.items() if k != "flat"} for pr in props
-                                           if not pr.get("flat")]}
+           "screens": [screen], "props": props}
     DATA.write_text(_dump(doc), encoding="utf-8")
 
     plan_path = ROOT / "content/village_greybox/world_plan/main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": "vgb.section.church_terrace", "area": "vgb.area.main_village", "status": "painted",
              "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane",
-                       "vgb.section.grotto"],
+                                              "vgb.section.grotto"],
              "palette": "vgb.palette.arrival", "tags": ["sandbox"],
-             "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, VIEW_H]}]}
+             "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if entry["id"] in ids:  # replaced where it stands, so rebuilding never reorders the plan
         plan["sections"][ids.index(entry["id"])] = entry
     else:
         plan["sections"].insert(ids.index("vgb.section.church") + 1, entry)
-    for sec in plan["sections"]:
-        if sec["id"] == "vgb.section.church":  # the church is entered from the terrace now
-            sec["links"] = ["vgb.section.church_terrace"]
     plan_path.write_text(_dump(plan), encoding="utf-8")
-    print("wrote", DATA.relative_to(ROOT), "cutouts", len(cutouts), "walk rects", len(walk_rects))
+    print("wrote", DATA.relative_to(ROOT), "cutouts", len(cutouts), "props", len(props), "walk rects", len(walk_rects),
+          "lane exit x", lx0, lx1)
 
 
 def _dump(doc) -> str:
