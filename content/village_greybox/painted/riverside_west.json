@@ -115,6 +115,16 @@
     {
      "image": "assets/painted/riverside_west/juice_stand.png",
      "base_y": 401
+    },
+    {
+     "image": "assets/painted/riverside_west/house_ochre_bank.png",
+     "base_y": 472,
+     "fade_behind": true
+    },
+    {
+     "image": "assets/painted/riverside_west/house_blue_bank.png",
+     "base_y": 475,
+     "fade_behind": true
     }
    ],
    "ground": [
