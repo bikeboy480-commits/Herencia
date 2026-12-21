@@ -139,8 +139,9 @@ var _night_cutouts: Array = []
 ## [sprite, image, screen origin, base_y] for cutouts marked fade_behind: they turn see-through while
 ## the player stands behind them (a lane passing behind a corner house).
 var _fade_cutouts: Array = []
-## How see-through a fade_behind cutout gets with the player behind it, and how fast (per second).
-const BEHIND_ALPHA := 0.4
+## How see-through a fade_behind cutout gets with the player behind it, and how fast (per second). The same
+## house is painted on the ground below, so the house itself stays solid and the player shows through it.
+const BEHIND_ALPHA := 0.15
 const BEHIND_FADE_RATE := 4.0
 var _glow: Sprite2D
 var _glows: Array[Sprite2D] = []

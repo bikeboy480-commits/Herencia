@@ -14,8 +14,10 @@ block, smooth ramps hardened. The section palette is the village palette plus LA
 colours picked greedily from the painting's own k-means centres to cut the snap error (warm stair stone, rose and
 coral walls, leaf greens, bougainvillea). Low-chroma candidates were left out, so stone and cobble stay village.
 
-Houses are cut-outs sorted at the bottom of their art. A side lane leaves the main stair behind a corner house
-(10 rose, 13 coral), so every house is `fade_behind`: it turns see-through while the player stands behind it.
+Every house is flattened into the ground, so none of them ever disappears (Matt's flags 193 and 194: houses went
+see-through while he stood in FRONT of them). Only the roofs the two side lanes pass behind (BEHIND) are also
+cut-outs, just the part that can cover a walker. The same roof is on the ground below, so when that part fades the
+house still looks solid and the player shows through it.
 
 Writes content/village_greybox/assets/painted/climbing_lane/, content/village_greybox/painted/climbing_lane.json and
 the section + palette in the world plan.
@@ -144,6 +146,28 @@ def widen_side_lanes(walk: np.ndarray) -> np.ndarray:
     return walk
 
 
+# Houses a side lane passes behind -> (first, last) row of that lane's walk behind the house. The cut-out sorts at
+# the last row: people on the stair further down are always in front.
+BEHIND = {
+    "10-stair-rose": (355, 440),
+    "12-stair-turquoise": (655, 750),
+    "13-stair-coral": (655, 750),
+}
+BODY = (14, 52)          # how far a walker's art reaches from the feet: to each side, and up (1x px)
+
+
+def covering(art: np.ndarray, walk: np.ndarray, rows: tuple[int, int]) -> np.ndarray:
+    """The part of a house's art that can cover someone walking the lane behind it."""
+    y0, y1 = rows
+    feet = art & walk
+    feet[:y0] = feet[y1:] = False
+    reach = np.zeros_like(art)
+    side, up = BODY
+    for y, x in zip(*np.nonzero(feet)):
+        reach[max(0, y - up):y + 3, max(0, x - side):x + side + 1] = True
+    return art & reach
+
+
 def main() -> None:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     pal_entry = palette_entry(plan)
@@ -153,22 +177,36 @@ def main() -> None:
 
     ground = to_1x(SRC / "ground.png", pal, pal_lab, opaque=True)
     ground.alpha_composite(to_1x(SRC / "church-context.png", pal, pal_lab, opaque=False))
-    ground.save(OUT / "ground.png")
-
-    cutouts = []
+    walk = widen_side_lanes(mask(SRC / "walk-mask.png"))
+    houses = []
     for f in sorted((SRC / "houses").glob("*.png")):
         im = to_1x(f, pal, pal_lab, opaque=False)
         box = im.getchannel("A").getbbox()
-        if box is None:
-            continue
-        name = "house_" + f.stem.replace("-", "_")
-        im.save(OUT / f"{name}.png")
-        cutouts.append({"image": f"{REL}/{name}.png", "base_y": min(box[3], H - 1), "fade_behind": True})
+        if box is not None:
+            houses.append((box[3], f.stem, im))
+    houses.sort(key=lambda h: h[:2])
+    for old in OUT.glob("house_*.png"):
+        old.unlink()
+    cutouts, front = [], np.zeros((H, W), bool)          # front: art of the houses already done, nearer the viewer
+    for _, stem, im in reversed(houses):
+        a = np.array(im)
+        art = (a[..., 3] > 0) & ~front
+        front |= art
+        hidden = np.zeros((H, W), bool)
+        if stem in BEHIND:
+            hidden = covering(art, walk, BEHIND[stem])
+            a[~hidden] = 0
+            name = "house_" + stem.replace("-", "_")
+            Image.fromarray(a).save(OUT / f"{name}.png")
+            cutouts.append({"image": f"{REL}/{name}.png", "base_y": BEHIND[stem][1], "fade_behind": True})
+        walk &= ~(art & ~hidden)                         # nobody stands on a wall, a doorstep pot or a basket
+    for _, _, im in houses:
+        ground.alpha_composite(im)
+    ground.save(OUT / "ground.png")
     cutouts.sort(key=lambda c: (c["base_y"], c["image"]))
 
     to_1x(SRC / "overhead.png", pal, pal_lab, opaque=False).save(OUT / "overhead.png")
 
-    walk = widen_side_lanes(mask(SRC / "walk-mask.png"))
     stairs = mask(SRC / "stairs-mask.png") & walk
     st = np.zeros((H, W, 4), np.uint8)
     st[stairs] = (255, 255, 255, 255)

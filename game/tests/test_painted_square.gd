@@ -335,12 +335,17 @@ func test_a_house_fades_while_the_player_is_behind_it() -> String:
 	PaintedTravel.go("vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", 0.0)
 	var s := _spawn()
 	var msg := ""
-	if s._fade_cutouts.size() != 14:
-		msg = "expected 14 houses that fade, got %d" % s._fade_cutouts.size()
-	# The lower side lane leaves the stair behind the coral corner house (base 976).
+	if s._fade_cutouts.size() != 3:
+		msg = "expected 3 houses that fade, got %d" % s._fade_cutouts.size()
+	# In front of the tortilleria (playtest flag 194) and on the stair beside a corner house nothing fades.
+	for front_of: Vector2 in [Vector2(512, 380), Vector2(760, 640)]:
+		for fc in s._fade_cutouts:
+			if s.hides(fc[1], front_of, fc[3]):
+				msg = "a house fades for a player in front of it at %s" % front_of
+	# The lower side lane leaves the stair behind the coral corner house.
 	var coral: Array = []
 	for fc in s._fade_cutouts:
-		if is_equal_approx(float(fc[3]), 976.0):
+		if s.hides(fc[1], Vector2(500, 712), fc[3]):
 			coral = fc
 	if msg == "" and coral.is_empty():
 		msg = "coral corner house is not a fading cutout"

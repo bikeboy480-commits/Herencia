@@ -5,12 +5,16 @@ extends SceneTree
 
 const SHOTS := [
 	["vgb.section.church_terrace", "vgb.screen.church_terrace_01", "from_square", [
-		["180_church_corner", 772, 872, 11.0], ["180_atrio_side", 726, 846, 11.0], ["180_stair_foot", 746, 893, 11.0], ["181_climb_first_flight", 820, 850, 11.0], ["181_climb_ramp", 850, 740, 11.0],
+		["180_church_corner", 772, 872, 11.0], ["180_atrio_side", 726, 846, 11.0],
+		["180_stair_foot", 746, 893, 11.0], ["181_climb_first_flight", 820, 850, 11.0], ["181_climb_ramp", 850, 740, 11.0],
 		["181_climb_long_flight", 860, 570, 11.0], ["181_lookout", 830, 425, 11.0], ["190_pier", 321, 952, 11.0],
 		["191_lane_foot", 80, 950, 11.0]]],
 	["vgb.section.riverside_west", "vgb.screen.riverside_west_01", "from_main_street", [
 		["185_ochre_house", 835, 330, 11.0], ["186_green_house", 110, 324, 11.0], ["189_chunk", 910, 330, 11.0],
 		["187_callejon", 822, 200, 11.0]]],
+	["vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", [
+		["193_behind_rose_house", 675, 385, 11.0], ["194_tortilleria", 512, 380, 22.0], ["193_night", 675, 385, 22.0],
+		["193_stair", 712, 640, 11.0], ["193_behind_coral_house", 500, 712, 11.0]]],
 	["vgb.section.square", "vgb.screen.square_04", "", [
 		["182_pole", 272, 330, 11.0], ["183_side_street", 275, 699, 11.0], ["177_stub", 518, 766, 11.0]]],
 ]

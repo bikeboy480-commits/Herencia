@@ -47,6 +47,7 @@ FREE = 50                                   # 80 per section palette (D-066) min
 GROUND = {"ground.png"}
 # The bank houses stand below the walk, but their roofs rise into it on screen: cut-outs, so people on the walk pass
 # BEHIND their roofs (Matt: the walk went over them when they were flattened); the roof fades while someone is behind.
+# The same house is on the ground below, so it still looks solid then and the walker shows through (flags 193, 194).
 FADE_BEHIND = {"house-blue-bank.png", "house-ochre-bank.png"}
 SKIP = {"scene-figures.png"}
 OVERHEAD = "overhead.png"
@@ -261,6 +262,7 @@ def main() -> None:
         cut = {"image": f"{REL}/{name}.png", "base_y": base}
         if f in FADE_BEHIND:
             cut["fade_behind"] = True
+            ground.alpha_composite(Image.fromarray(a))
         cutouts.append(cut)
         foot = alpha.copy(); foot[: max(0, base - FOOT)] = False      # feet never stand inside a cut-out's footprint
         walk &= ~foot
