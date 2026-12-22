@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Camera views (D-075): painted screens may list `views` {area, show}; in the area the camera eases back to show a whole wall, then returns to following. The church's back wall is in sight again from the front of the pews. `PixelCamera2D.set_views`, validator `E_VIEW_SIZE`, `E_VIEW_FEET`, `tools/godot/capture_church_view.gd`.
 - Faint player behind houses (D-074): when a house, stall or roof hides the player, they show through it faintly with a light edge; the house stays solid. `ghost.gdshader`, `tools/godot/capture_behind_houses.gd`. The church terrace flower stall moved from the lane foot to the bell tower.
 - Walk path audit: `tools/art/walk_audit.py` draws where feet may go on every painted section and lists what is wrong; the validator runs the same checks (`W_WALK_*`), accepted findings in `art/walk/accepted.json`, doc `docs/painted/walk-paths.md`. First pass fixed the market, grotto, climbing lane, square, church terrace, arrival and main street walk areas.
 - One night light standard (D-073, Matt 2026-12-21): `docs/night-light-standard.md`; every lit window, lamp and candle in the eight outdoor sections redrawn by `tools/art/night_kit.py` from listed sources; `night_glow.gdshader`; painted lights `flicker` (candles only); validator `E_GLOW_HALF`, `E_GLOW_STRAY`, `E_GLOW_RAGGED`, `E_GLOW_PATCHY`. Fixes playtest flags 178 and 184.

@@ -45,6 +45,19 @@ shade, so a room does not sit as a small box on an empty screen (Matt, 2026-12-1
 - Rooms taller or wider than the zoomed view scroll with the player, like the street.
 - Screenshots: `tools/godot/capture_room_view.gd` (phone size 2400x1080, before and after).
 
+## Views
+
+At 2x a room's follow camera never reaches the top of a tall back wall (the church's stands 240 px, the
+view is 180 px tall). A screen may list `views` (D-075): `{id, area, show}`, both screen pixel rects.
+While the player's feet are in `area` the camera eases (1.1 s) back to a fixed framing of `show`, at the
+closest whole zoom that fits it; when they leave (10 px past the line) it eases back to following.
+
+- `show` is at most 640x360, inside the screen, and holds all open ground in `area`, so the player
+  never leaves the picture. Wider phones see more on each side.
+- At rest the zoom is whole, so pixels stay even. Conversations are framed from the settled view.
+- A view that reaches the top of the room drops the soft shade on the back wall there.
+- Church: `altar_wall`, from the front of the pews to the altar. Clip: `tools/godot/capture_church_view.gd`.
+
 ## Door states
 
 `screens[].buildings[].doors[]` items are either a plain pixel rect (the door stays shut) or:
@@ -73,8 +86,10 @@ painted blank face. Sign wording follows Curriculum's register; signs must be tr
 | E_DOOR_IMAGE | `open_image` is not the size of the door rect |
 | E_EXIT_RETURN | No exit of the target section leads back (mark `one_way` if meant) |
 | E_SIGN_BOARD | Board colour outside the palette, or a board sign that also sets `surface` |
+| E_VIEW_SIZE | A view's `show` is larger than the 640x360 game view |
+| E_VIEW_FEET | A view's `area` has no open ground, or `show` leaves some of it out of the picture |
 | E_LOCAL_MISSING | Door `exit` or `sign` not defined on the screen |
-| E_PAINTED_BOUNDS | Exit rect, or a sign board, outside the screen |
+| E_PAINTED_BOUNDS | Exit rect, view rect, or a sign board, outside the screen |
 
 Existing checks still apply: target screen and spawn exist, spawn and exit on open ground, exits
 and spawns reachable inside their section.
