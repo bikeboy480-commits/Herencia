@@ -6,9 +6,9 @@ Window x 1600..2912, y 1144..1944 (square canvas px). The left edge is main stre
 x 1200), so its two side streets and the river walk run straight on. Layout source: village model draft 2 (approved
 2026-12-18), places 'small school', 'cancha' and open lot OL4.
 
-Nothing here sits square to the screen (Matt 2026-12-22: a town where every front faces the camera looks "videogamey").
-The court and the street run at an angle, the two school blocks open around the yard like a V, the corner shop looks at
-the gate, one house shows its back. A wall turned 90 degrees is invisible to this camera, so turned fronts stay under 45.
+Not every front faces the camera (Matt 2026-12-22: that looks "videogamey"). The court and the street run at an angle and
+the two school blocks open around the yard like a V. Houses keep right angles (Matt, same day): forward, sideways (gable
+end to the camera, the door side shows only as a step and a small roof) or seen from the back.
 
 Levels: school yard -1.7, street -2.1, court -3.9, river walk -4.6, water -7. The benches are cut into the bank between
 the street and the court. Paving fades to dirt going east.
@@ -73,8 +73,8 @@ WAYS = {
     'east_door': [(97.4, -120.1, COURT_H, 2.0), (101.4, -120.0, COURT_H, 1.8)],
     'coffee_path': [(106.6, -82, 0.6, 1.4), (106.3, -88, 0.4, 1.4), (106.3, -93.4, 0.2, 1.5)],
     'coffee_foot': [(106.3, -98.8, YARD_H, 1.5), (105.6, -102.2, -1.9, 1.6), (103.6, -106.4, -2.0, 1.7), (102.2, -110.2, STREET_H, 1.9)],
-    'row2_door': [(68.4, -112.6, None, 1.5), (71.9, -112.6, None, 1.6)],
-    'end_door': [(105.4, -112.0, -2.6, 1.5), (102.2, -111.2, -2.2, 1.8)],
+    'row2_door': [(69.9, -109.6, None, 1.5), (71.9, -110.2, None, 1.6)],
+    'end_door': [(105.6, -110.8, -2.3, 1.5), (102.2, -110.8, -2.2, 1.8)],
     'lot_way': [(101.4, -121.5, COURT_H, 1.6), (105.5, -121.5, COURT_H, 1.6)],
     'river_stairs_foot': [(82.2, -124.8, WALK_H, 1.8), (81.8, -128.0, WALK_H, 1.8)],
     'back_door': [(71.4, -119.6, None, 1.6), (66.2, -119.2, None, 1.5)],
@@ -118,7 +118,7 @@ def colour(X, Y, h):
     X = np.asarray(X, float); Y = np.asarray(Y, float)
     c = np.tile(np.array((116, 142, 82), float), (len(X), 1)); way = way_colour(-((X - 62) * 1.7 + 14))
     c[(X > 61) & (X < 73) & (Y > -112.6) & (Y < -103.6)] = COL['yard']; c[(X > 61) & (X < 71) & (Y > -126.6) & (Y < -118)] = COL['yard']      # yards, as on main street
-    c[(X > 61) & (X < 73) & (Y > -101) & (Y < -97.4)] = COL['yard']; c[inside(X, Y, [(103.4, -108.4), (107.2, -112.4), (105.8, -113.6), (102.6, -110.4)])] = COL['yard']
+    c[(X > 61) & (X < 73) & (Y > -101) & (Y < -97.4)] = COL['yard']; c[inside(X, Y, [(104.4, -107.8), (111.6, -107.8), (111.6, -114.2), (104.4, -114.2)])] = COL['yard']
     c[inside(X, Y, PATIO)] = CONC; c[inside(X, Y, YARDS['court']['poly'])] = CONC
     for name, line in LINES.items():
         m, _ = on_way(X, Y, line); m &= c[:, 0] != CONC[0]; c[m] = way[m]
@@ -153,18 +153,27 @@ def house(name, x, y, deg, w, dep, h, hgt, col, roof, door_u=None, shop=False, t
     block(name, rect(P, -w / 2, w / 2, 0, dep), h, top + (0.7 if roof == 'flat' else 1.3)); S.mark(name, x, y, top)
     if roof == 'flat' and tinaco:
         S.cyl((36, 36, 40), P(w / 2 - 1.0, dep - 1.1), 0.55, top + 0.2, top + 1.5)
-    if abs(deg) < 90:                                                       # swept earth in front of the door
+    if abs(deg) <= 90:                                                      # swept earth in front of the door
         YARDS['front_' + name] = dict(poly=rect(P, -w / 2 + 0.2, w / 2 - 0.2, -1.5, -0.05), h=h)
     return P
 
 
+def sideways(name, x, y, deg, w, dep, h, hgt, col, roof, door_u):
+    """House turned a quarter: windows in the wall we see, a step and a small roof stick out on the door side."""
+    P = house(name, x, y, deg, w, dep, h, hgt, col, roof, door_u=door_u)
+    S.lbox((226, 150, 70), P, door_u - 0.9, door_u + 0.9, -0.95, 0, h + 2.35, h + 2.5); S.lbox(CONC, P, door_u - 0.7, door_u + 0.7, -0.6, 0, h - 0.3, h + 0.16)
+    x0, x1 = sorted((x, P(0, dep)[0])); y0 = y - w / 2
+    for a in (x0 + dep * 0.28, x0 + dep * 0.72):
+        S.box(COL['win'], a - 0.45, a + 0.45, y0 - 0.06, y0 + 0.02, h + 1.0, h + 2.1)
+
+
 # ------------------------------------------------------------------ the last houses of the east block, each its own way
 house('row1_a', 64.7, -97.6, 0, 5.0, 5.6, street_h(-97.6), 3.3, fade(3, -6), 'gable', door_u=-1.0)
-house('gate_shop', 70.6, -98.9, 22, 5.0, 5.4, street_h(-98.6), 3.2, fade(6, -10), 'flat', door_u=-0.6, shop=True)
-house('row2', 66.8, -111.4, 32, 5.8, 4.6, street_h(-111.6), 3.0, fade(5, -10), 'gable', door_u=1.0)
+house('gate_shop', 70.6, -98.3, 0, 5.0, 5.4, street_h(-98.6), 3.2, fade(6, -10), 'flat', door_u=-0.6, shop=True)
+sideways('row2', 69.2, -109.8, 90, 5.4, 6.0, float(street_h(-110.4)), 3.0, fade(5, -10), 'gable', 0.4)
 # this one looks up at side street 2, so the river walk sees its back: washing line, sink, back window
-B = house('row3', 65.6, -120.4, 172, 6.0, 4.6, float(street_h(-122.0)), 3.0, fade(2, -12), 'flat', door_u=0.8)
-BF, _ = turned(65.3, -125.0, -8); bh = float(street_h(-124.6))
+house('row3', 65.4, -120.4, 180, 6.0, 4.6, float(street_h(-122.0)), 3.0, fade(2, -12), 'flat', door_u=0.8)
+BF, _ = turned(65.4, -125.0, 0); bh = float(street_h(-124.6))
 S.lbox(COL['win'], BF, 0.6, 1.7, -0.08, 0.02, bh + 1.2, bh + 2.1); S.lbox(COL['door'], BF, -1.9, -1.0, -0.08, 0.02, bh, bh + 2.1)
 S.lbox(CONC, BF, -0.6, 0.4, -0.75, -0.05, bh, bh + 0.85)
 for u in (-2.6, 2.6):
@@ -172,7 +181,7 @@ for u in (-2.6, 2.6):
 for i, col in enumerate([(236, 236, 230), (214, 90, 80), (90, 140, 190), (236, 200, 90)]):
     S.lbox(col, BF, -2.2 + i * 1.1, -1.4 + i * 1.1, -1.47, -1.43, bh + 1.0, bh + 1.9)
 S.lbox(WIRE, BF, -2.6, 2.6, -1.47, -1.43, bh + 1.9, bh + 1.94)
-house('street_end', 107.3, -110.8, -38, 5.0, 4.6, -2.3, 2.9, fade(1, -46), 'tin', door_u=-0.6)
+sideways('street_end', 106.4, -110.4, -90, 5.0, 5.0, -2.3, 2.9, fade(1, -46), 'tin', 0.3)
 
 # ------------------------------------------------------------------ school: two blocks that open around the yard, toilets, flag
 WALL, BASE = (232, 226, 206), (46, 122, 112)
@@ -281,7 +290,7 @@ for (n, sp) in STEPS.items():
 
 # ------------------------------------------------------------------ trees, orchard edge, river bank, people
 for x, y, h, r in [(74.6, -110.0, -3.0, 1.9), (69.4, -106.6, -2.6, 1.3), (74.4, -126.0, -4.5, 1.3), (92.0, -95.0, YARD_H, 1.6), (106.6, -131.0, WALK_H, 1.7),
-                   (110.2, -129.4, WALK_H, 1.9), (109.4, -95.0, -0.3, 1.8), (102.9, -92.0, 0.0, 1.8), (110.8, -100.4, -1.8, 1.5), (111.0, -116.4, Z, 1.7), (107.4, -115.8, Z, 1.4),
+                   (110.2, -129.4, WALK_H, 1.9), (109.4, -95.0, -0.3, 1.8), (102.9, -92.0, 0.0, 1.8), (110.8, -100.4, -1.8, 1.5), (111.4, -119.6, Z, 1.4),
                    (111.2, -124.0, Z, 1.6), (79.5, -88.8, 0, 1.7), (72.6, -92.2, -0.9, 1.6), (93.4, -89.4, 0, 1.6), (98.2, -88.4, 0, 1.7)]:
     S.tree(x, y, h, r, COL['leaf'] if r > 1.55 else COL['leaf2'], 1.9)
 for x in np.arange(100, 113, 1.1):
@@ -297,7 +306,7 @@ TARGETS = {
     'side street 1, left edge': (62, -101.0, -1.93, 'left'), 'side street 2, left edge': (62, -115.3, -3.33, 'left'), 'river walk, left edge': (62, -128.2, WALK_H, 'left'),
     'coffee path, top edge': (106.6, 0, 0, 'top'), 'school yard': (86, -101.8, YARD_H, ''), 'classroom doors': (86.2, -99.6, YARD_H, ''), 'second block doors': (94.4, -99.8, YARD_H, ''),
     'toilets': (77.2, -100.2, YARD_H, ''), 'corner shop door': (70.6, -100.4, -1.8, ''), 'court': (*C(-3, 0), Z, ''), 'court steps': (*C(0, HV + 1), -3, ''), 'river steps': (*C(-4.1, -HV - 1), -4.3, ''),
-    'house 1 door': (63.7, -98.8, -1.75, ''), 'house 2 door': (68.6, -112.6, -3.0, ''), 'house 3 door': (65.4, -119.4, -3.7, ''), 'end house door': (105.6, -112.0, -2.5, ''), 'east path': (101.3, -121, Z, ''), 'open lot': (106.5, -121.5, Z, ''),
+    'house 1 door': (63.7, -98.8, -1.75, ''), 'house 2 door': (70.4, -109.6, -2.8, ''), 'house 3 door': (65.4, -119.4, -3.7, ''), 'end house door': (105.4, -110.8, -2.3, ''), 'east path': (101.3, -121, Z, ''), 'open lot': (106.5, -121.5, Z, ''),
 }
 LABELS = [
     ('street_1', '<- main street, side street 1', 0, 0, 'link'), ('street_2', '<- main street, side street 2', 0, 0, 'link'),
