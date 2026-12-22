@@ -39,9 +39,16 @@ for name, s in W['ways'].items():
         d.ellipse([x - r, y - r / 2, x + r, y + r / 2], fill=1); pts.append((name, X, Y, z, x, y))
 for name, (x0, x1, yt, yf, ht, hf, n) in W['steps'].items():
     d.rectangle([*px(x0, yt + 0.4, ht), *px(x1, yf - 0.3, hf)], fill=1)
-for name, (x0, x1, y0, y1, z) in W['yards'].items():
+for name, yard in W['yards'].items():
+    if isinstance(yard, dict):                                              # turned: plan polygon
+        d.polygon([px(q[0], q[1], q[2] if len(q) > 2 else yard['h']) for q in yard['poly']], fill=1)
+        continue
+    x0, x1, y0, y1, z = yard
     d.rectangle([*px(x0, y1, z if z is not None else street_h(y1)), *px(x1, y0, z if z is not None else street_h(y0))], fill=1)
 for f in W['foot']:
+    if 'poly' in f:
+        d.polygon([px(X, Y, f['h']) for X, Y in f['poly']], fill=0)
+        continue
     x0, y0 = px(f['x'][0], f['y'][1], f['h']); x1, y1 = px(f['x'][1], f['y'][0], f['h'])
     d.rectangle([x0, y0, x1, y1], fill=0)
 walk = np.asarray(walk)
