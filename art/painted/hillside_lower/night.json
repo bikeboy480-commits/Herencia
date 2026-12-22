@@ -1,0 +1,31 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. No source, no light.",
+ "sources": [
+  {"id": "farm_north_w", "kind": "window", "rect": [59, 119, 81, 149], "panes": [3, 2]},
+  {"id": "farm_south_w", "kind": "window", "rect": [60, 527, 84, 560], "panes": [3, 2]},
+  {"id": "home_up_w1", "kind": "window", "rect": [474, 214, 488, 224], "panes": [2, 2]},
+  {"id": "home_up_w2", "kind": "window", "rect": [573, 214, 588, 224], "panes": [2, 2]},
+  {"id": "home_w", "kind": "window", "rect": [471, 278, 490, 294], "panes": [2, 2]},
+  {"id": "home_door", "kind": "bulb", "at": [554, 273]},
+  {"id": "chapel_door", "kind": "bulb", "at": [335, 185]},
+  {"id": "teal_w", "kind": "window", "rect": [724, 256, 756, 285], "panes": [4, 3]},
+  {"id": "teal_door", "kind": "bulb", "at": [804, 259]},
+  {"id": "coral_w", "kind": "window", "rect": [1008, 340, 1034, 373], "panes": [4, 4]},
+  {"id": "coral_door", "kind": "bulb", "at": [957, 337]},
+  {"id": "ochre_up_w", "kind": "window", "rect": [1160, 244, 1183, 278], "panes": [3, 4]},
+  {"id": "ochre_w", "kind": "window", "rect": [1160, 329, 1183, 362], "panes": [3, 4]},
+  {"id": "ochre_door", "kind": "bulb", "at": [1118, 321]},
+  {"id": "rose_east_w", "kind": "window", "rect": [1287, 330, 1312, 354], "panes": [3, 3]},
+  {"id": "rose_east_door", "kind": "bulb", "at": [1257, 322]},
+  {"id": "peach_w", "kind": "window", "rect": [442, 569, 466, 601], "panes": [4, 4]},
+  {"id": "peach_door", "kind": "bulb", "at": [390, 558]},
+  {"id": "rose_w", "kind": "window", "rect": [637, 569, 661, 594], "panes": [4, 3]},
+  {"id": "gray_w", "kind": "window", "rect": [902, 568, 927, 602], "panes": [4, 4]},
+  {"id": "gray_door", "kind": "bulb", "at": [855, 558]},
+  {"id": "shop_front", "kind": "shop", "rect": [1206, 576, 1248, 635]},
+  {"id": "lamp_farm", "kind": "post", "rect": [123, 212, 133, 218]},
+  {"id": "lamp_middle", "kind": "post", "rect": [301, 381, 311, 387]},
+  {"id": "lamp_lower_pink", "kind": "post", "rect": [680, 537, 690, 546]},
+  {"id": "lamp_shop", "kind": "post", "rect": [1280, 534, 1290, 543]}
+ ]
+}

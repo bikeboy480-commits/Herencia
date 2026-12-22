@@ -164,6 +164,14 @@
    ],
    "batch": "B9"
   },
+  "village_greybox:assets/painted/hillside_lower/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "hillside lower chat-v1 (2026-12-22): Chat's painterly ground, same as riverside west; revisit with the B7 fix"
+  },
   "village_greybox:assets/painted/riverside_west/ground.png": {
    "miss": [
     "shades",

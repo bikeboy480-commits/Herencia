@@ -155,6 +155,18 @@
      [808, 92]
     ],
     [
+     [232, 88],
+     [244, 88],
+     [244, 92],
+     [232, 92]
+    ],
+    [
+     [228, 92],
+     [244, 92],
+     [244, 136],
+     [228, 136]
+    ],
+    [
      [804, 92],
      [840, 92],
      [840, 100],
@@ -185,10 +197,10 @@
      [800, 184]
     ],
     [
-     [228, 136],
-     [248, 136],
-     [248, 140],
-     [228, 140]
+     [224, 136],
+     [252, 136],
+     [252, 140],
+     [224, 140]
     ],
     [
      [224, 140],
@@ -466,6 +478,16 @@
      "id": "start",
      "at": [560, 330],
      "facing": "down"
+    },
+    {
+     "id": "from_hillside_alley",
+     "at": [832, 24],
+     "facing": "down"
+    },
+    {
+     "id": "from_hillside_path",
+     "at": [237, 112],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -479,6 +501,28 @@
      },
      "to": "vgb.screen.main_street_03",
      "spawn": "from_riverside"
+    },
+    {
+     "id": "to_hillside_alley",
+     "rect": {
+      "x": 812,
+      "y": 0,
+      "w": 36,
+      "h": 6
+     },
+     "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_riverside_alley"
+    },
+    {
+     "id": "to_hillside_path",
+     "rect": {
+      "x": 230,
+      "y": 90,
+      "w": 14,
+      "h": 6
+     },
+     "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_riverside_path"
     }
    ],
    "tags": [

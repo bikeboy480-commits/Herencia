@@ -65,7 +65,8 @@ WALK = [
      (633, 379), (630, 391), (420, 391)],                                                  # hangout and its steps
     [(820, 0), (846, 0), (843, 60), (835, 110), (826, 130), (827, 160), (830, 205), (836, 275), (846, 314),
      (802, 314), (802, 130), (810, 60)],                                                   # callejon 1
-    [(227, 314), (217, 262), (206, 225), (202, 200), (203, 182), (222, 164), (226, 138), (250, 134), (244, 150),
+    [(227, 314), (217, 262), (206, 225), (202, 200), (203, 182), (222, 164), (226, 138), (230, 120), (230, 90),
+     (244, 90), (244, 134), (250, 136), (244, 150),
      (240, 168), (238, 200), (237, 222), (246, 255), (258, 300), (260, 314)],               # callejon 2
 ]
 FLIGHTS = {
@@ -86,11 +87,18 @@ JUICE_STAND = {"x": 420, "y": 346, "w": 86, "h": 46}     # counter, stools and p
 SPAWNS = [
     {"id": "from_main_street", "at": [1052, 334], "facing": "left"},
     {"id": "start", "at": [560, 330], "facing": "down"},
+    {"id": "from_hillside_alley", "at": [832, 24], "facing": "down"},
+    {"id": "from_hillside_path", "at": [237, 112], "facing": "down"},
 ]
 # East edge: the river walk carries on east, past the west block, to main street's river walk.
 EXITS = [
     {"id": "to_main_street", "rect": {"x": 1066, "y": 300, "w": 6, "h": 40}, "to": "vgb.screen.main_street_03",
      "spawn": "from_riverside"},
+    # both callejones climb to the side street of the hillside homes
+    {"id": "to_hillside_alley", "rect": {"x": 812, "y": 0, "w": 36, "h": 6}, "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_riverside_alley"},
+    {"id": "to_hillside_path", "rect": {"x": 230, "y": 90, "w": 14, "h": 6}, "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_riverside_path"},
 ]
 
 
@@ -318,7 +326,7 @@ def main() -> None:
         at = ids.index("vgb.palette.arrival") if "vgb.palette.arrival" in ids else len(ids)
         plan["palettes"].insert(at, pentry)
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
-             "links": ["vgb.section.main_street"], "palette": PALETTE, "tags": ["sandbox"],
+             "links": ["vgb.section.main_street", "vgb.section.hillside_lower"], "palette": PALETTE, "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
     if SECTION in ids:

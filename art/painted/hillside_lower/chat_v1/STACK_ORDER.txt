@@ -1,0 +1,80 @@
+HERENCIA — HILLSIDE HOMES / LOWER HALF — FINAL
+2x artist master: 2624 × 1440 px. All PNGs share origin (0,0).
+Do not trim, scale, offset, or resample the art layers.
+
+DRAW SEQUENCE, BACK TO FRONT
+All files in this draw order are located in layers/.
+The painted ground underlay is first. The visible-terrain pass preserves the
+approved surface detail and boundaries exactly; it stays fixed with ground in
+the game. Separate trunk layers are below the corresponding overhanging crowns.
+Buildings include rooftop tanks, washing, dishes, rebar and fixed fittings.
+Foreground objects include ground pots, independent lamps, the remaining lower
+motorcycle, animals, and the circular-bench tree. The salmon-house motorcycle
+was removed, not moved. The overhead layer contains crowns and suspended wires.
+
+ground.png
+terrain_visible.png
+tree_orchard_01.png
+tree_orchard_02.png
+tree_orchard_03.png
+tree_orchard_04.png
+tree_orchard_05.png
+tree_orchard_06.png
+tree_orchard_07.png
+tree_orchard_08.png
+tree_chapel_trunk.png
+tree_maize_trunk.png
+house_farm_north.png
+chapel.png
+home.png
+neighbor_teal.png
+house_coral_terrace.png
+house_ochre_tall.png
+house_rose_east.png
+house_farm_south.png
+house_lower_peach.png
+house_lower_rose.png
+house_lower_ochre.png
+corner_shop.png
+riverside_roof_edge.png
+wire_supports.png
+farm_shelter.png
+pot_shelter_pail.png
+pot_farm_north_small.png
+pot_farm_north_tall.png
+pot_farm_north_bougainvillea.png
+pot_chapel_bougainvillea.png
+pot_chapel_right.png
+pot_home_terracotta.png
+pot_home_silver.png
+pot_teal_bougainvillea.png
+pot_salmon.png
+pot_ochre_yellow.png
+pot_farm_south.png
+pot_ledge_left.png
+pot_ledge_flower.png
+pot_ledge_metal.png
+pot_ledge_right.png
+pot_lower_peach.png
+pot_lower_gray.png
+pot_lower_gray_empty.png
+public_tap.png
+motorbike_lower.png
+lamp_farm.png
+lamp_middle.png
+lamp_lower_pink.png
+lamp_shop.png
+plazuela_tree_bench.png
+dog.png
+hen_01.png
+hen_02.png
+hen_03.png
+hen_04.png
+overhead.png
+
+Do NOT draw walk-mask.png or stairs-mask.png as art. These are binary
+white-passable (white stairs for stairs-mask) and black-blocked mask PNGs.
+Feet and collision shapes should be tested against the actual scene in Godot.
+Static layer masks are intentionally not sprite bounding boxes.
+Screen-edge structures are clipped at the approved map bounds.
+The 2D hidden-surface repaints are approximations of the unseen artwork.
