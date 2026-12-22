@@ -166,6 +166,9 @@ def main() -> None:
         "ground": GROUND,
         "solids": solids,
         "stairs": [{"id": "altar_steps", "area": [[214, 250], [474, 250], [474, 301], [214, 301]]}],
+        # In front of the pews the camera steps back and up, so the whole back wall is in sight (D-075).
+        "views": [{"id": "altar_wall", "area": {"x": 30, "y": 220, "w": 628, "h": 126},
+                   "show": {"x": 24, "y": 0, "w": 640, "h": 360}}],
         "first_look": first_look,
         "spawns": [{"id": "from_square", "at": [338, 700], "facing": "up"}],
         "exits": [{"id": "to_square", "rect": {"x": 300, "y": 726, "w": 76, "h": 10},

@@ -200,3 +200,65 @@ func test_zoomed_framing_uses_world_view() -> String:
 	var r := _eq(view, Vector2i(480, 270), "world view")
 	if r: return r
 	return _eq(Cam.compute_center(Vector2(10, 10), OFF, room, view), Vector2i(168, 135), "zoomed room")
+
+
+# ---------------------------------------------------------------- views (D-075)
+func test_view_zoom_and_center() -> String:
+	# A 688x736 church: the whole back wall needs the street's scale, seen from the top edge.
+	var room := Rect2i(0, 0, 688, 736)
+	var wall := Rect2i(24, 0, 640, 360)
+	var r := _eq(Cam.view_zoom(wall, Vector2(640, 360)), 1.0, "zoom")
+	if r: return r
+	r = _eq(Cam.view_zoom(Rect2i(0, 0, 320, 170), Vector2(808, 360)), 2.0, "small view stays close")
+	if r: return r
+	r = _eq(Cam.view_center(wall, room, VIEW), Vector2i(344, 180), "center")
+	if r: return r
+	return _eq(Cam.view_center(wall, room, Vector2i(808, 360)), Vector2i(344, 180), "wide phone center")
+
+
+func test_view_keeps_hold_just_past_its_area() -> String:
+	var list: Array[Dictionary] = [{"area": Rect2(0, 200, 600, 140), "show": Rect2i(0, 0, 640, 360)}]
+	var r := _eq(Cam.view_at(list, Vector2(300, 345)), -1, "not yet in")
+	if r: return r
+	r = _eq(Cam.view_at(list, Vector2(300, 345), 0), 0, "still in")
+	if r: return r
+	return _eq(Cam.view_at(list, Vector2(300, 355), 0), -1, "left")
+
+
+func test_view_eases_in_and_out_inside_the_map() -> String:
+	var root := Node2D.new()
+	var player := Node2D.new()
+	var cam: Camera2D = Cam.new()
+	cam.target = player
+	cam.bounds = Rect2i(0, 0, 688, 736)
+	root.add_child(player)
+	root.add_child(cam)
+	tree.root.add_child(root)
+	player.global_position = Vector2(338, 400)
+	var list: Array[Dictionary] = [{"area": Rect2(30, 220, 628, 126), "show": Rect2i(24, 0, 640, 360)}]
+	cam.set_views(list, 2.0)
+	var msg := _eq(cam.zoom.x, 2.0, "following zoom")
+	player.global_position = Vector2(338, 330)
+	for i in 90:
+		cam._process(1.0 / 60.0)
+		var top: float = cam.global_position.y - cam.get_viewport_rect().size.y / cam.zoom.y / 2.0
+		if not msg and top < -0.51:
+			msg = "view passes the map's top at step %d: %s" % [i, top]
+	if not msg:
+		msg = _eq(cam.zoom.x, 1.0, "view zoom")
+	if not msg:
+		msg = _eq(int(cam.global_position.y), int(cam.get_viewport_rect().size.y) / 2, "view starts at the wall's top")
+	# A conversation is framed from the settled view, and the view is still there afterwards.
+	cam.begin_conversation([player])
+	cam.end_conversation()
+	if not msg:
+		msg = _eq(cam.zoom.x, 1.0, "zoom in conversation")
+	player.global_position = Vector2(338, 420)
+	for i in 90:
+		cam._process(1.0 / 60.0)
+	if not msg:
+		msg = _eq(cam.zoom.x, 2.0, "zoom after leaving")
+	if not msg:
+		msg = _eq(Vector2i(cam.global_position), cam.desired_center(), "follows again")
+	root.queue_free()
+	return msg

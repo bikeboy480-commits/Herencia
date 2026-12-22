@@ -227,6 +227,32 @@
               }
             }
           },
+          "views": {
+            "type": "array",
+            "description": "Camera views (D-075, docs/painted/doors.md \"Views\"): while the player's feet are in a view's area the camera eases back to a fixed framing of `show`, e.g. a tall back wall that following the player would never bring into sight. Leaving the area eases back to following.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "area",
+                "show"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/local_id"
+                },
+                "area": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect",
+                  "description": "Where the feet must be, in screen pixels."
+                },
+                "show": {
+                  "$ref": "common.schema.json#/$defs/pixel_rect",
+                  "description": "What the camera must show, at the closest whole zoom that fits: at most 640x360, inside the screen, and holding the area's open ground so the player stays in sight."
+                }
+              }
+            }
+          },
           "lights": {
             "type": "array",
             "items": {

@@ -10,6 +10,8 @@
 ##   end_conversation(). It stays inside the map when it can and passes the edge only when it must.
 ## - Zoom (rooms): a zoom above 1 makes each world pixel bigger. Framing works in world
 ##   pixels, so the view and the dialogue panel line are divided by the zoom.
+## - Views (docs/painted/doors.md "Views"): while the target's feet are in a view's area the camera eases
+##   to a fixed framing that shows a whole wall, and eases back to following when they leave.
 ## Built-in Camera2D smoothing and limits stay off; this script owns both.
 class_name PixelCamera2D
 extends Camera2D
@@ -36,6 +38,20 @@ extends Camera2D
 var last_framing: Dictionary = {}
 var _held := false
 
+## Seconds to ease into a view or back out of it.
+const VIEW_EASE_S := 1.1
+## Feet must be this far (px) outside a view's area before the camera leaves it, so standing on
+## the line does not switch back and forth.
+const VIEW_LEAVE_PX := 10.0
+## Zoom while following. Set together with the views (set_views).
+var follow_zoom := 1.0
+## [{area: Rect2, show: Rect2i}] in world pixels. Empty: always follow.
+var views: Array[Dictionary] = []
+## The view being shown or eased out of, -1 for none, and how far into it the camera is (0 to 1).
+var _view := -1
+var _view_in := false
+var _view_t := 0.0
+
 var _exact: Vector2 = Vector2.ZERO
 var _initialized := false
 
@@ -51,6 +67,7 @@ func _ready() -> void:
 func snap_now() -> void:
 	if target == null:
 		return
+	_settle_view()
 	_exact = Vector2(desired_center())
 	_initialized = true
 	global_position = Vector2(_exact.round())
@@ -66,6 +83,7 @@ func begin_conversation(speakers: Array) -> Dictionary:
 		anchors.append((n as Node2D).global_position)
 		# Map objects with a sprite (D-054) carry their frame rectangle relative to the anchor.
 		rects.append((n as Node2D).get_meta("frame_rect") if (n as Node2D).has_meta("frame_rect") else null)
+	_settle_view()
 	var view := world_view()
 	var preferred: Vector2i = desired_center() if target else Vector2i(global_position.round())
 	last_framing = compute_conversation_center(anchors, preferred, bounds, view,
@@ -92,6 +110,11 @@ func _process(delta: float) -> void:
 	if not _initialized:
 		snap_now()
 		return
+	if not views.is_empty():
+		_step_view(delta)
+		if _view >= 0:
+			_place_view()
+			return
 	var want := Vector2(desired_center())
 	if smoothing_speed <= 0.0:
 		_exact = want
@@ -103,6 +126,8 @@ func _process(delta: float) -> void:
 
 
 func desired_center() -> Vector2i:
+	if _view >= 0 and _view_t >= 1.0:
+		return view_center(views[_view]["show"], bounds, world_view())
 	return compute_center(target.global_position, follow_offset, bounds, world_view())
 
 
@@ -110,6 +135,74 @@ func desired_center() -> Vector2i:
 func world_view() -> Vector2i:
 	var v := get_viewport_rect().size / zoom
 	return Vector2i(floori(v.x), floori(v.y))
+
+
+## Sets the views and the zoom used while following, and applies whichever fits the target now.
+func set_views(list: Array[Dictionary], zoom_following: float) -> void:
+	views = list
+	follow_zoom = zoom_following
+	zoom = Vector2(follow_zoom, follow_zoom)
+	snap_now()
+
+
+## The view whose area holds `feet`, else -1. The view already shown keeps hold a little past its area.
+static func view_at(list: Array[Dictionary], feet: Vector2, current: int = -1) -> int:
+	if current >= 0 and (list[current]["area"] as Rect2).grow(VIEW_LEAVE_PX).has_point(feet):
+		return current
+	for i in list.size():
+		if (list[i]["area"] as Rect2).has_point(feet):
+			return i
+	return -1
+
+
+## The closest whole zoom at which `framed` fits on a `screen` (viewport px) sized view, at least 1.
+static func view_zoom(framed: Rect2i, screen: Vector2) -> float:
+	return maxf(1.0, floorf(minf(screen.x / framed.size.x, screen.y / framed.size.y)))
+
+
+## Camera center for a view: `framed` in the middle, moved only to stay inside the map.
+static func view_center(framed: Rect2i, map: Rect2i, view: Vector2i) -> Vector2i:
+	return compute_center(Vector2(framed.get_center()), Vector2i.ZERO, map, view)
+
+
+func _step_view(delta: float) -> void:
+	var at := view_at(views, target.global_position, _view if _view_in else -1)
+	_view_in = at >= 0 and (at == _view or _view < 0)
+	if _view_in:
+		_view = at
+	_view_t = clampf(_view_t + (delta if _view_in else -delta) / VIEW_EASE_S, 0.0, 1.0)
+	if _view_t <= 0.0 and not _view_in:
+		_view = -1
+		zoom = Vector2(follow_zoom, follow_zoom)
+
+
+## Ends any easing at once: after a teleport, and before framing a conversation.
+func _settle_view() -> void:
+	if views.is_empty() or target == null:
+		return
+	_view = view_at(views, target.global_position, _view if _view_in else -1)
+	_view_in = _view >= 0
+	_view_t = 1.0 if _view_in else 0.0
+	var z := view_zoom(views[_view]["show"], get_viewport_rect().size) if _view_in else follow_zoom
+	zoom = Vector2(z, z)
+
+
+## Places the camera between the following frame and the view. The visible rectangle moves in a
+## straight line from one to the other, so it never leaves the map when both ends are inside.
+func _place_view() -> void:
+	var screen := get_viewport_rect().size
+	var u := smoothstep(0.0, 1.0, _view_t)
+	var framed: Rect2i = views[_view]["show"]
+	var near := Vector2i((screen / follow_zoom).floor())
+	var z := view_zoom(framed, screen)
+	var wide := Vector2i((screen / z).floor())
+	var a := Vector2(compute_center(target.global_position, follow_offset, bounds, near))
+	var b := Vector2(view_center(framed, bounds, wide))
+	var now := 1.0 / lerpf(1.0 / follow_zoom, 1.0 / z, u)
+	zoom = Vector2(now, now)
+	_exact = a.lerp(b, u)
+	# Whole pixels at rest; on the way the zoom is not whole, so rounding would only add judder.
+	global_position = _exact.round() if _view_t >= 1.0 else _exact
 
 
 ## Pure framing rule, shared by runtime and tests.

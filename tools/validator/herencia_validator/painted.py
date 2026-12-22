@@ -626,6 +626,7 @@ class PaintedChecker:
         self._check_signs(s, ctx, p, palette, walk)
         self._check_doors(s, ctx, p)
         self._check_stairs(s, ctx, p, walk)
+        self._check_views(s, ctx, p, walk)
         if "first_look" in s:
             self._check_first_look(s, ctx, p, palette)
 
@@ -664,6 +665,36 @@ class PaintedChecker:
             if steps is not None and surface not in steps:
                 v.warn("W_STAIRS_SURFACE", ctx, f"{sp}/surface", "surface {s} is not in the footsteps table; "
                        "the default footstep plays", s=surface)
+
+    # ------------------------------------------------------------------ views (docs/painted/doors.md)
+    def _check_views(self, s, ctx, p, walk):
+        """Each view fits the smallest game view and the screen, and keeps the player's feet in sight
+        wherever they can stand in its area."""
+        v = self.v
+        w, h = s["size"]
+        for j, view in enumerate(s.get("views", [])):
+            vp = f"{p}/views/{j}"
+            for key in ("area", "show"):
+                x0, y0, x1, y1 = _rect(view[key])
+                if x0 < 0 or y0 < 0 or x1 > w or y1 > h:
+                    v.err("E_PAINTED_BOUNDS", ctx, f"{vp}/{key}", "view rect is outside the screen")
+            r = view["show"]
+            if r["w"] > VIEW[0] or r["h"] > VIEW[1]:
+                v.err("E_VIEW_SIZE", ctx, f"{vp}/show", "view {loc} shows {iw}x{ih}, more than the {w}x{h} game view",
+                      loc=Local(view["id"]), iw=r["w"], ih=r["h"], w=VIEW[0], h=VIEW[1])
+            if walk is None:
+                continue
+            x0, y0, x1, y1 = _rect(view["area"])
+            ys, xs = np.nonzero(walk[max(0, y0):max(0, y1), max(0, x0):max(0, x1)])
+            if not len(ys):
+                v.err("E_VIEW_FEET", ctx, f"{vp}/area", "view {loc} covers no open ground", loc=Local(view["id"]))
+                continue
+            sx0, sy0, sx1, sy1 = _rect(r)
+            feet = (max(0, x0) + int(xs.min()), max(0, y0) + int(ys.min()),
+                    max(0, x0) + int(xs.max()), max(0, y0) + int(ys.max()))
+            if feet[0] < sx0 or feet[1] < sy0 or feet[2] >= sx1 or feet[3] >= sy1:
+                v.err("E_VIEW_FEET", ctx, vp, "view {loc} does not show all the open ground in its area",
+                      loc=Local(view["id"]))
 
     def _footsteps(self):
         try:
