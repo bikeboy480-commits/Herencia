@@ -82,6 +82,17 @@ OUT['hillside_lower']=[
    walker('ninos_plazuela','vgb.spr.nino_2',52,[(1060,560),(1100,480),(1100,660),(940,668)],calle,A),
    walker('subida','vgb.spr.hombre_0',24,[callejon,(765,660),(765,450),(420,446),(230,290),(420,446),(765,450),(765,660)],callejon,A,waits={4:('up',6)}),
    walker('paseo_calle','vgb.spr.mujer_2',26,[calle,(500,672),(60,624),(500,672)],calle,A,waits={2:('up',8)})]
+# --- hillside homes, upper half ---
+A=Author('hillside_upper',{})
+abajo=(242,716); plaza=(1296,692); mercado=(1071,20)
+OUT['hillside_upper']=[
+   stand('vecina_mirador','vgb.spr.abuela_1',(935,410),'down',A,home=plaza),
+   stand('vecino_mirador','vgb.spr.hombre_4',(1003,410),'down',A,home=plaza),
+   errand('lava_ropa','vgb.spr.mujer_0',24,(624,672),(648,678),A,wait=14,stay='down'),
+   errand('riega_huerta','vgb.spr.hombre_2',24,mercado,(735,160),A,wait=14,stay='up'),
+   walker('ninos_tinaco','vgb.spr.nino_3',52,[(830,440),(700,455),(780,380),(890,440)],plaza,A),
+   walker('sube_del_centro','vgb.spr.mujer_3',24,[plaza,(1058,680),(1062,440),(400,460),(250,640),(400,460),(1062,440),(1058,680)],plaza,A,waits={3:('down',4)}),
+   walker('baja_a_la_capilla','vgb.spr.hombre_3',26,[mercado,(1070,300),(1070,440),(380,470),(242,700),(380,470),(1070,440),(1070,300)],mercado,A)]
 for name,people in OUT.items():
     bad=[]
     for p in people:

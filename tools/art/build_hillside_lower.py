@@ -2,8 +2,7 @@
 
 Design: ChatGPT over Claude's Blender guide (tools/art/hillside_lower_blender.py). The section sits straight above
 riverside west (same left edge), so both of its alleys come out at riverside's two callejones; its right edge meets
-main street's west side streets. The dirt lane goes on up to the upper half, which is not built yet: a works fence
-closes it until then.
+main street's west side streets, and the dirt lane goes on up to the upper half (build_hillside_upper.py).
 
 Source (art/painted/hillside_lower/chat_v1/): Chat's 2x pack, full canvas 2624x1440, hard alpha, STACK_ORDER.txt gives
 the draw order (it rebuilds the approved painting pixel for pixel). The art is not in exact 2x2 blocks, so colours are
@@ -82,12 +81,12 @@ LANE_WIRE = [(143, 218), (152, 225), (170, 231), (187, 231), (204, 228), (225, 2
 
 # Walk, 1x, traced by hand on the painting.
 WALK = [
-    [(208, 62), (264, 62), (252, 100), (240, 126), (232, 165), (214, 205), (207, 260), (210, 274), (396, 274), (396, 262),
+    [(212, 0), (285, 0), (264, 62), (252, 100), (240, 126), (232, 165), (214, 205), (207, 260), (210, 274), (396, 274), (396, 262),
      (428, 262), (430, 272), (430, 345), (636, 345), (636, 318), (686, 318), (686, 347), (866, 347), (866, 318), (887, 318),
      (887, 373), (400, 373), (396, 326), (330, 326), (262, 326), (232, 330), (226, 336), (238, 358), (252, 376), (264, 394),
      (290, 414), (322, 430), (400, 435), (900, 436), (900, 443), (990, 443), (990, 456), (727, 456), (727, 458), (335, 458),
      (300, 452), (270, 450), (246, 437), (228, 420), (210, 406), (196, 388), (184, 366), (166, 345), (152, 320),
-     (147, 280), (158, 215), (172, 160), (188, 100)],                                      # lane, chapel, yard
+     (147, 280), (158, 215), (172, 160), (188, 100), (208, 62)],                                      # lane, chapel, yard
     [(252, 446), (285, 448), (285, 456), (250, 474), (238, 488), (232, 506), (214, 506), (214, 480), (212, 458)],  # old trail
     [(515, 370), (556, 370), (556, 440), (515, 440)], [(749, 370), (791, 370), (791, 440), (749, 440)],           # yard steps
     [(932, 417), (987, 417), (987, 450), (932, 450)], [(916, 417), (976, 417), (976, 420), (916, 420)],         # coral step
@@ -103,7 +102,7 @@ WALK = [
 STANDS = [(268, 270, 293, 281), (369, 270, 390, 281), (430, 350, 444, 359), (518, 350, 531, 359), (618, 350, 633, 359),
           (442, 340, 602, 349), (655, 335, 675, 344), (642, 300, 662, 326), (694, 340, 712, 350), (738, 366, 752, 374),
           (789, 366, 802, 374), (556, 366, 569, 374), (978, 410, 1000, 421), (1145, 400, 1200, 412), (690, 645, 705, 654),
-          (1290, 645, 1303, 654), (208, 62, 222, 75), (233, 62, 248, 79)]
+          (1290, 645, 1303, 654)]
 BENCH = [(967, 610), (978, 596), (1000, 588), (1022, 588), (1042, 596), (1053, 610), (1052, 632), (1035, 643), (985, 643),
          (968, 632)]
 DOORSTEP = (538, 343, 570, 350)                         # in front of the home's door, between the chairs
@@ -117,11 +116,14 @@ SPAWNS = [
     {"id": "start", "at": [900, 672], "facing": "down"},
     {"id": "from_riverside_alley", "at": [825, 700], "facing": "up"},
     {"id": "from_riverside_path", "at": [222, 702], "facing": "up"},
+    {"id": "from_upper", "at": [246, 28], "facing": "down"},
     {"id": "from_main_street_top", "at": [1294, 424], "facing": "left"},
     {"id": "from_main_street", "at": [1294, 672], "facing": "left"},
 ]
 RIVERSIDE, MAIN = "vgb.screen.riverside_west_01", "vgb.screen.main_street_01"
 EXITS = [
+    {"id": "to_upper", "rect": {"x": 212, "y": 0, "w": 73, "h": 6}, "to": "vgb.screen.hillside_upper_01",
+     "spawn": "from_lower"},
     {"id": "to_riverside_alley", "rect": {"x": 801, "y": 714, "w": 47, "h": 6}, "to": RIVERSIDE,
      "spawn": "from_hillside_alley"},
     {"id": "to_riverside_path", "rect": {"x": 192, "y": 714, "w": 60, "h": 6}, "to": RIVERSIDE,
@@ -130,20 +132,15 @@ EXITS = [
      "spawn": "from_hillside_top"},
     {"id": "to_main_street", "rect": {"x": 1306, "y": 646, "w": 6, "h": 46}, "to": MAIN, "spawn": "from_hillside"},
 ]
-# The lane goes on to the upper half. Until that is built the municipio's works fence closes it, bank to bank: the
-# pipe under the lane is being repaired. Library art taken into the section palette: (image, bottom centre, mirrored).
-WORKS = [("street_fence_corrugated_patched", (220, 58), False), ("street_fence_corrugated_patched", (258, 58), True),
-         ("street_traffic_cone_faded", (214, 74), False), ("street_traffic_cone_faded", (240, 78), False)]
-
-
 def half(path: Path) -> np.ndarray:
     """2x layer to 1x: colour averaged over the pixels the layer has, alpha by majority."""
     a = np.asarray(Image.open(path).convert("RGBA")).astype(np.uint16)
-    a = a.reshape(H, 2, W, 2, 4).transpose(0, 2, 1, 3, 4).reshape(H, W, 4, 4)
+    h, w = a.shape[0] // 2, a.shape[1] // 2
+    a = a.reshape(h, 2, w, 2, 4).transpose(0, 2, 1, 3, 4).reshape(h, w, 4, 4)
     on = a[..., 3] > 127
     n = on.sum(2)
     rgb = (a[..., :3] * on[..., None]).sum(2) / np.maximum(n, 1)[..., None]
-    out = np.zeros((H, W, 4), np.uint8)
+    out = np.zeros((h, w, 4), np.uint8)
     keep = n >= 2
     out[keep, :3] = np.round(rgb[keep]).astype(np.uint8)
     out[keep, 3] = 255
@@ -230,6 +227,45 @@ def over(dst: np.ndarray, src: np.ndarray, where: np.ndarray | None = None) -> N
     dst[m] = src[m]
 
 
+def section_palette(plan: dict, comp: np.ndarray) -> tuple[np.ndarray, list]:
+    """The village's locked colours plus FREE of the painting's own, and the palette's ramps."""
+    village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
+    locked_ramps = [r for r in village["ramps"] if r["group"] in LOCKED]
+    locked = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in locked_ramps for c in r["colors"]])
+    # near-equal colours counted together (5 bits a channel) so the fit stays small
+    px = comp[..., :3].reshape(-1, 3)
+    _, inv, cnt = np.unique(px >> 3, axis=0, return_inverse=True, return_counts=True)
+    mean = np.stack([np.bincount(inv.reshape(-1), px[:, k]) for k in range(3)], 1) / cnt[:, None]
+    free = fit_palette(np.round(mean).astype(int), cnt.astype(float), locked, FREE)
+    pal = np.vstack([locked, free])
+    ramps = [dict(r) for r in locked_ramps]
+    lab = _lab(free)
+    hue = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
+    by_hue = list(np.lexsort((lab[:, 0], hue)))
+    for i in range(0, len(by_hue), 12):
+        ramps.append({"group": "accent", "colors": [_hex(free[j]) for j in by_hue[i:i + 12]]})
+    return pal, ramps
+
+
+def write_plan(plan: dict, section: str, screen: str, size, palette: str, ramps: list, links: list) -> None:
+    """The section and its palette in the world plan, replaced where they stand."""
+    pentry = {"id": palette, "base": "vgb.palette.village", "ramps": ramps}
+    ids = [p["id"] for p in plan["palettes"]]
+    if palette in ids:
+        plan["palettes"][ids.index(palette)] = pentry
+    else:                                               # build_arrival.py keeps its own palette last
+        plan["palettes"].insert(ids.index("vgb.palette.arrival"), pentry)
+    entry = {"id": section, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
+             "links": links, "palette": palette, "tags": ["sandbox"],
+             "screens": [{"id": screen, "origin": [0, 0], "size": list(size)}]}
+    ids = [s["id"] for s in plan["sections"]]
+    if section in ids:
+        plan["sections"][ids.index(section)] = entry
+    else:
+        plan["sections"].append(entry)
+    PLAN.write_text(_dump(plan), encoding="utf-8")
+
+
 def main() -> None:
     order = [l.strip()[:-4] for l in (SRC / "STACK_ORDER.txt").read_text(encoding="utf-8").splitlines()
              if l.strip().endswith(".png") and " " not in l.strip()]
@@ -239,18 +275,10 @@ def main() -> None:
     rose[532:546, 679:694] = rose[552:566, 679:694]
 
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
-    locked_ramps = [r for r in village["ramps"] if r["group"] in LOCKED]
-    locked = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in locked_ramps for c in r["colors"]])
     comp = np.zeros((H, W, 4), np.uint8)
     for n in order:
         over(comp, layers[n])
-    # near-equal colours counted together (5 bits a channel) so the fit stays small
-    px = comp[..., :3].reshape(-1, 3)
-    _, inv, cnt = np.unique(px >> 3, axis=0, return_inverse=True, return_counts=True)
-    mean = np.stack([np.bincount(inv.reshape(-1), px[:, k]) for k in range(3)], 1) / cnt[:, None]
-    free = fit_palette(np.round(mean).astype(int), cnt.astype(float), locked, FREE)
-    pal = np.vstack([locked, free])
+    pal, ramps = section_palette(plan, comp)
 
     # cut the layers: ground, cut-outs, overhead
     ground = np.zeros((H, W, 4), np.uint8)
@@ -292,17 +320,6 @@ def main() -> None:
                 cut[key], bases[key] = piece, base
     assert ground[..., 3].min() == 255, "ground has holes"
 
-    for name, (x, y), mirrored in WORKS:
-        im = Image.open(ROOT / "content/village_greybox/assets/painted/props" / f"{name}.png").convert("RGBA")
-        im = im.crop(im.getbbox())
-        if mirrored:
-            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        key = "lane_works_cone" if "cone" in name else "lane_works_fence"
-        sheet = Image.new("RGBA", (W, H))
-        sheet.paste(im, (x - im.width // 2, y - im.height))
-        cut.setdefault(key, np.zeros((H, W, 4), np.uint8))
-        over(cut[key], snap(np.array(sheet), pal))
-        bases[key] = max(bases.get(key, 0), y - 1)
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.png"):
         f.unlink()
@@ -336,27 +353,8 @@ def main() -> None:
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
 
-    ramps = [dict(r) for r in locked_ramps]
-    lab = _lab(free)
-    hue = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
-    by_hue = list(np.lexsort((lab[:, 0], hue)))
-    for i in range(0, len(by_hue), 12):
-        ramps.append({"group": "accent", "colors": [_hex(free[j]) for j in by_hue[i:i + 12]]})
-    pentry = {"id": PALETTE, "base": "vgb.palette.village", "ramps": ramps}
-    ids = [p["id"] for p in plan["palettes"]]
-    if PALETTE in ids:
-        plan["palettes"][ids.index(PALETTE)] = pentry
-    else:                                               # build_arrival.py keeps its own palette last
-        plan["palettes"].insert(ids.index("vgb.palette.arrival"), pentry)
-    entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 1,
-             "links": ["vgb.section.riverside_west", "vgb.section.main_street"], "palette": PALETTE, "tags": ["sandbox"],
-             "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
-    ids = [s["id"] for s in plan["sections"]]
-    if SECTION in ids:
-        plan["sections"][ids.index(SECTION)] = entry
-    else:
-        plan["sections"].append(entry)
-    PLAN.write_text(_dump(plan), encoding="utf-8")
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps,
+               ["vgb.section.riverside_west", "vgb.section.main_street", "vgb.section.hillside_upper"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk_rects))
 
 

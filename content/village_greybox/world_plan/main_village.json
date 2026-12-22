@@ -1031,6 +1031,165 @@
    ]
   },
   {
+   "id": "vgb.palette.hillside_upper",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#f64c8d",
+      "#f58b9b",
+      "#ec637c",
+      "#a33b4d",
+      "#db3c4b",
+      "#130c0b",
+      "#fc7b64",
+      "#33140b",
+      "#eb642c",
+      "#c35324",
+      "#9b441c",
+      "#743b1c"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#f58334",
+      "#bb6c34",
+      "#a36334",
+      "#d2ac93",
+      "#dc8b4c",
+      "#ec934c",
+      "#a4836c",
+      "#fbac63",
+      "#fbd3ac",
+      "#f5ba75",
+      "#b4832c",
+      "#f5b424"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#846324",
+      "#5b4c1c",
+      "#3c341b",
+      "#ab9323",
+      "#d3bb33",
+      "#ebd31c",
+      "#7b741b",
+      "#f4ec1c",
+      "#a3a31b",
+      "#5b5c1b",
+      "#c4cb2b",
+      "#43441b"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#838b1b",
+      "#6c7b1b",
+      "#749323",
+      "#546b1b",
+      "#cbdb9b",
+      "#3c531b",
+      "#233414",
+      "#2c431b",
+      "#142313",
+      "#547c5b",
+      "#5bb494",
+      "#6b9bd4"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#8a9cbb",
+      "#4c74ac"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vgb.palette.arrival",
    "base": "vgb.palette.village",
    "ramps": [
@@ -1562,7 +1721,8 @@
    "screens_estimate": 1,
    "links": [
     "vgb.section.church_terrace",
-    "vgb.section.climbing_lane"
+    "vgb.section.climbing_lane",
+    "vgb.section.hillside_upper"
    ],
    "palette": "vgb.palette.market",
    "tags": [
@@ -1583,7 +1743,8 @@
    "screens_estimate": 1,
    "links": [
     "vgb.section.riverside_west",
-    "vgb.section.main_street"
+    "vgb.section.main_street",
+    "vgb.section.hillside_upper"
    ],
    "palette": "vgb.palette.hillside_lower",
    "tags": [
@@ -1594,6 +1755,28 @@
      "id": "vgb.screen.hillside_lower_01",
      "origin": [0, 0],
      "size": [1312, 720]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.hillside_upper",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.hillside_lower",
+    "vgb.section.market",
+    "vgb.section.square"
+   ],
+   "palette": "vgb.palette.hillside_upper",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.hillside_upper_01",
+     "origin": [0, 0],
+     "size": [1312, 736]
     }
    ]
   }
