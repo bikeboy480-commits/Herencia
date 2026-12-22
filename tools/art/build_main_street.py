@@ -63,9 +63,16 @@ BLOCKED = [(0, 780, 526, 1000), (678, 780, 1200, 1000), (526, 780, 544, 1024), (
            (288, 1060, 472, 1088), (692, 1060, 856, 1088)]     # roofs of the first arrival houses, painted into the bottom edge
 
 EXTRA = {
-    1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"}],
+    1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"},
+                   {"id": "from_hillside_top", "at": [18, 72], "facing": "right"},
+                   {"id": "from_hillside", "at": [18, 300], "facing": "right"}],
         "exits": [{"id": "to_square", "rect": {"x": 552, "y": 0, "w": 100, "h": 6},
-                   "to": "vgb.screen.square_08", "spawn": "from_main_street"}]},
+                   "to": "vgb.screen.square_08", "spawn": "from_main_street"},
+                  # both west side streets carry on to the hillside homes
+                  {"id": "to_hillside_top", "rect": {"x": 0, "y": 4, "w": 6, "h": 108},
+                   "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street_top"},
+                  {"id": "to_hillside", "rect": {"x": 0, "y": 256, "w": 6, "h": 90},
+                   "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street"}]},
     3: {"spawns": [{"id": "from_arrival", "at": [602, 360], "facing": "up"},
                    {"id": "from_riverside", "at": [16, 38], "facing": "right"}],
         "exits": [{"id": "to_arrival", "rect": {"x": 552, "y": 378, "w": 100, "h": 6},
@@ -345,7 +352,8 @@ def main() -> None:
     plan_path = PACK / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
-             "links": ["vgb.section.arrival", "vgb.section.square", "vgb.section.riverside_west"], "palette": PALETTE,
+             "links": ["vgb.section.arrival", "vgb.section.square", "vgb.section.riverside_west",
+                        "vgb.section.hillside_lower"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"], "size": s["size"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]
