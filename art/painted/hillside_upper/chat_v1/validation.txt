@@ -1,0 +1,18 @@
+Full 2624 x 1472 canvas. All 83,968 pixels of the southern join match reference 03.
+40 registered binary-alpha layers, zero reconstruction differences.
+Walk regions, size and seed [(192566, 2090, 0)]
+Stair regions, size and seed [(5698, 726, 420), (5852, 2098, 420), (16907, 2028, 956)]
+CLEAR 1942 200
+CLEAR 96 1276
+CLEAR 510 966
+CLEAR 978 878
+CLEAR 1310 850
+CLEAR 2398 400
+CLEAR 2380 778
+CLEAR 2408 1316
+CLEAR 950 1340
+CLEAR 1248 1340
+CLEAR 1628 1342
+CLEAR 2140 0
+CLEAR 482 1470
+CLEAR 2622 1376

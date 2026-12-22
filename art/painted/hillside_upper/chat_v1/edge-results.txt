@@ -1,0 +1,42 @@
+ok   composition-2x.png: soft 0.06 ramp 0.00 speckle 0.01 line2 0.88 shades 0 (painting)
+ok   layers\01-shed.png: rim 0.53 top 0.10 soft 0.01 ramp 0.00 speckle 0.00 line2 0.76 shades 0
+ok   layers\02-east-upper.png: rim 0.33 top 0.03 soft 0.01 ramp 0.00 speckle 0.00 line2 0.90 shades 0
+ok   layers\03-east-orange.png: rim 0.48 top 0.05 soft 0.00 ramp 0.00 speckle 0.00 line2 0.93 shades 0
+ok   layers\04-east-rose.png: rim 0.32 top 0.03 soft 0.01 ramp 0.00 speckle 0.00 line2 0.95 shades 0
+ok   layers\05-west.png: rim 0.57 top 0.40 soft 0.01 ramp 0.00 speckle 0.00 line2 0.79 shades 0
+ok   layers\06-tin.png: rim 0.55 top 0.03 soft 0.01 ramp 0.00 speckle 0.00 line2 0.87 shades 0
+ok   layers\07-coral.png: rim 0.59 top 0.06 soft 0.01 ramp 0.00 speckle 0.00 line2 0.90 shades 0
+ok   layers\08-teal.png: rim 0.70 top 0.11 soft 0.01 ramp 0.00 speckle 0.00 line2 0.79 shades 0
+ok   layers\09-yellow.png: rim 0.65 top 0.17 soft 0.01 ramp 0.00 speckle 0.00 line2 0.82 shades 0
+ok   layers\10-rose.png: rim 0.55 top 0.09 soft 0.00 ramp 0.00 speckle 0.00 line2 0.90 shades 0
+ok   layers\11-blue.png: rim 0.61 top 0.12 soft 0.02 ramp 0.00 speckle 0.00 line2 0.82 shades 0
+ok   layers\12-mint-tower.png: rim 0.67 top 0.40 soft 0.01 ramp 0.00 speckle 0.00 line2 0.74 shades 0
+ok   layers\13-bench-0.png: rim 0.62 top 0.23 soft 0.02 ramp 0.00 speckle 0.00 line2 0.48 shades 1
+ok   layers\13-bench-1.png: rim 0.60 top 0.24 soft 0.02 ramp 0.00 speckle 0.00 line2 0.51 shades 1
+ok   layers\14-lookout-rail.png: rim 0.74 top 0.58 soft 0.02 ramp 0.00 speckle 0.00 line2 0.64 shades 1
+ok   layers\15-barrel.png: rim 0.64 top 0.05 soft 0.01 ramp 0.00 speckle 0.00 line2 0.69 shades 0
+ok   layers\16-irrigation.png: rim 0.54 top 0.11 soft 0.02 ramp 0.00 speckle 0.00 line2 0.65 shades 0
+ok   layers\17-lane-post.png: rim 0.63 top 0.26 soft 0.04 ramp 0.00 speckle 0.00 line2 0.71 shades 5
+ok   layers\18-garden-post.png: rim 0.55 top 0.50 soft 0.02 ramp 0.00 speckle 0.00 line2 0.80 shades 1
+ok   layers\19-wash-west.png: rim 0.54 top 0.02 soft 0.02 ramp 0.00 speckle 0.00 line2 0.46 shades 0
+ok   layers\20-wash-east.png: rim 0.52 top 0.01 soft 0.00 ramp 0.00 speckle 0.00 line2 0.48 shades 0
+ok   layers\21-lavadero.png: rim 0.58 top 0.00 soft 0.01 ramp 0.00 speckle 0.00 line2 0.47 shades 0
+ok   layers\22-yard-sink.png: rim 0.58 top 0.07 soft 0.01 ramp 0.00 speckle 0.00 line2 0.61 shades 0
+ok   layers\23-patio-flowers.png: rim 0.57 top 0.18 soft 0.03 ramp 0.00 speckle 0.00 line2 0.56 shades 0
+ok   layers\24-buckets.png: rim 0.59 top 0.10 soft 0.03 ramp 0.00 speckle 0.00 line2 0.66 shades 0
+ok   layers\25-tins.png: rim 0.53 top 0.13 soft 0.04 ramp 0.00 speckle 0.00 line2 0.52 shades 0
+ok   layers\26-front-pots.png: rim 0.57 top 0.22 soft 0.02 ramp 0.00 speckle 0.00 line2 0.66 shades 0
+ok   layers\27-bougainvillea.png: rim 0.54 top 0.16 soft 0.05 ramp 0.00 speckle 0.00 line2 0.49 shades 0
+ok   layers\28-blue-pot.png: rim 0.55 top 0.13 soft 0.03 ramp 0.00 speckle 0.00 line2 0.64 shades 0
+ok   layers\ground.png: soft 0.07 ramp 0.01 speckle 0.00 line2 0.95 shades 0 (painting)
+ok   layers\overhead.png: rim 0.28 top 0.22 soft 0.00 ramp 0.00 speckle 0.00 line2 0.94 shades 0
+ok   layers\trunk-1.png: rim 0.64 top 0.67 soft 0.00 ramp 0.00 speckle 0.00 line2 0.84 shades 1
+ok   layers\trunk-2.png: rim 0.45 top 0.48 soft 0.00 ramp 0.00 speckle 0.00 line2 0.90 shades 0
+ok   layers\trunk-3.png: rim 0.37 top 0.39 soft 0.00 ramp 0.00 speckle 0.00 line2 0.87 shades 0
+ok   layers\trunk-4.png: rim 0.60 top 0.60 soft 0.00 ramp 0.00 speckle 0.00 line2 0.85 shades 0
+ok   layers\trunk-5.png: rim 0.36 top 0.40 soft 0.00 ramp 0.00 speckle 0.00 line2 0.92 shades 1
+ok   layers\trunk-6.png: rim 0.29 top 0.30 soft 0.00 ramp 0.00 speckle 0.00 line2 0.89 shades 0
+ok   layers\trunk-7.png: rim 0.43 top 0.38 soft 0.00 ramp 0.00 speckle 0.00 line2 0.94 shades 0
+ok   layers\trunk-8.png: rim 0.51 top 0.49 soft 0.00 ramp 0.00 speckle 0.00 line2 0.86 shades 0
+ok   layers\trunk-9.png: rim 0.56 top 0.52 soft 0.00 ramp 0.00 speckle 0.00 line2 0.88 shades 0
+41 images, 0 miss the edge standard
