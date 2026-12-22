@@ -82,6 +82,12 @@ EXTRA = {
     "vgb.screen.square_02": {
         "solids": [[0, 232, 46, 30]],
     },
+    # the west lane leads up into the hillside homes (tools/art/build_hillside_upper.py)
+    "vgb.screen.square_04": {
+        "spawns": [{"id": "from_hillside", "at": [20, 346], "facing": "right"}],
+        "exits": [{"id": "to_hillside", "rect": {"x": 0, "y": 316, "w": 6, "h": 64},
+                   "to": "vgb.screen.hillside_upper_01", "spawn": "from_square"}],
+    },
     # the main street mouth leads down the main street (tools/art/build_main_street.py)
     "vgb.screen.square_08": {
         "spawns": [{"id": "from_main_street", "at": [348, 358], "facing": "up"}],

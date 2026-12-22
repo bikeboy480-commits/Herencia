@@ -19,6 +19,16 @@
   "vgb.section.grocery": [
    {"check": "island", "at": [335, 248], "why": "shopkeeper's side of the counter"}
   ],
+  "vgb.section.hillside_upper": [
+   {"check": "roof", "at": [1126, 336], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [950, 358], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [765, 364], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [1008, 361], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [880, 367], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [995, 564], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [1124, 591], "why": "bare orange earth of the painting, not a roof"},
+   {"check": "roof", "at": [568, 566], "why": "bare orange earth of the painting, not a roof"}
+  ],
   "vgb.section.riverside_west": [
    {"check": "stairs", "at": [654, 422], "why": "steps down to the water: they end at the river"}
   ],
