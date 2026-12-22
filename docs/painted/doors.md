@@ -191,6 +191,21 @@ from magenta). Matt: a short brief that locks only the floorplan (size, back wal
 shopkeeper spots, clear floor) gets richer art than a detailed guide. The grey-box script refuses to
 overwrite the painting; `painted/panaderia.json` walk, solids and cutouts are now kept by hand.
 
+## Hillside homes rooms (gate 1 grey-boxes)
+
+Matt (2026-12-22): a few hillside buildings open, "even if nothing happens in them". Three rooms modelled in Blender at the
+game camera by `tools/greybox/build_hillside_rooms.py` (`--plans=DIR` saves renders, labelled plans and .blend files;
+screenshots `tools/godot/capture_hillside_rooms.gd`). The street doors are exits in `build_hillside_lower.py` and
+`build_hillside_upper.py`.
+
+| Room | Building | What differs |
+|---|---|---|
+| `vgb.section.casa_teal` 352x224 | teal house, lower half | two rooms over a half wall, glimpse of the yard, painted plaster |
+| `vgb.section.casa_lamina` 256x216 | tin-roof block house, upper half | everything in one bare block room, wood stove, bed behind a curtain |
+| `vgb.section.capilla` 208x312 | chapel, lower half | deep and narrow, aisle between benches, altar at the end |
+
+One quiet person in each, no dialogue yet.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.

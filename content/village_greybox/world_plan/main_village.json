@@ -1744,7 +1744,9 @@
    "links": [
     "vgb.section.riverside_west",
     "vgb.section.main_street",
-    "vgb.section.hillside_upper"
+    "vgb.section.hillside_upper",
+    "vgb.section.casa_teal",
+    "vgb.section.capilla"
    ],
    "palette": "vgb.palette.hillside_lower",
    "tags": [
@@ -1766,7 +1768,8 @@
    "links": [
     "vgb.section.hillside_lower",
     "vgb.section.market",
-    "vgb.section.square"
+    "vgb.section.square",
+    "vgb.section.casa_lamina"
    ],
    "palette": "vgb.palette.hillside_upper",
    "tags": [
@@ -1777,6 +1780,63 @@
      "id": "vgb.screen.hillside_upper_01",
      "origin": [0, 0],
      "size": [1312, 736]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.casa_teal",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.hillside_lower"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.casa_teal_01",
+     "origin": [0, 0],
+     "size": [352, 224]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.casa_lamina",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.hillside_upper"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.casa_lamina_01",
+     "origin": [0, 0],
+     "size": [256, 216]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.capilla",
+   "area": "vgb.area.main_village",
+   "status": "data",
+   "links": [
+    "vgb.section.hillside_lower"
+   ],
+   "screens_estimate": 1,
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.capilla_01",
+     "origin": [0, 0],
+     "size": [208, 312]
     }
    ]
   }
