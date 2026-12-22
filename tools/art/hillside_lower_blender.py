@@ -13,10 +13,9 @@ Ways in and out (all six meet something that exists or is planned):
   blue steps    side street up to the lane, straight across from callejon 1
 
 Writes OUTDIR/hillside_lower.blend, hillside_lower-model-2x.png, hillside_lower-marks.json and hillside_lower-walk.json
-(walkable strips and house footprints in plan metres, read by hillside_lower_sheet.py).
+(walkable strips and house footprints in plan metres, read by hillside_sheet.py).
 """
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -24,7 +23,9 @@ import bpy  # noqa: F401
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from guide_kit import COL, HOUSE, RAW, Scene, frame  # noqa: E402
+from guide_kit import COL, Scene, frame  # noqa: E402
+from hillside_kit import BLUE, fade, lamp, on_way, samples, steps, street_h, way_colour  # noqa: E402
+from hillside_kit import house as kit_house  # noqa: E402
 
 ARGS = {a.split('=')[0][2:]: a.split('=')[1] for a in sys.argv if a.startswith('--') and '=' in a}
 OUT = Path(sys.argv[-1]); OUT.mkdir(parents=True, exist_ok=True)
@@ -32,13 +33,8 @@ SAMPLES = int(ARGS.get('samples', 20)); SCALE = float(ARGS.get('scale', 2))
 WINDOW = (-1312, 720, 0, 1440)
 S = Scene()
 rng = np.random.default_rng(12)
-BLUE = (44, 104, 186)
 LANE_H, HOME_H, UPPER_H = 1.5, 3.0, 4.5
 WALL_Y = -99.5                                          # face of the big retaining wall along the side street
-
-
-def street_h(Y):
-    return 7.951 + 0.09789 * np.asarray(Y, float)        # main street's slope, same as riverside west
 
 
 # ------------------------------------------------------------------ ways: (X, Y, h or None = street slope, width)
@@ -61,28 +57,7 @@ YARDS = dict(plazuela=(-13.2, -4.9, -100.0, -95.2, None), home_yard=(-34.2, -25.
              neighbour_yard=(-24.4, -16.6, -90.9, -86.0, 3.0), chapel_yard=(-42.6, -35.4, -86.0, -82.0, 3.0))
 
 
-def samples(pts, n=30):
-    P = np.array([(p[0], p[1], p[2] if p[2] is not None else float(street_h(p[1])), p[3]) for p in pts], float)
-    Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); out = []
-    for i in range(1, len(Q) - 2):
-        for t in np.linspace(0, 1, n, endpoint=False):
-            a, b, c, d = Q[i - 1:i + 3]
-            q = 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
-            q[2:] = b[2:] + (c[2:] - b[2:]) * t
-            out.append(q)
-    return np.array(out + [P[-1]])
-
-
 SAMPLES_OF = {k: samples(v) for k, v in WAYS.items()}
-
-
-def on_way(X, Y, name, grow=0.0):
-    s = SAMPLES_OF[name]; X = np.asarray(X, float); Y = np.asarray(Y, float)
-    best = np.full(X.shape, 1e9); h = np.zeros(X.shape); w = np.zeros(X.shape)
-    for q in s:
-        d = np.hypot(X - q[0], Y - q[1]); m = d < best
-        best[m] = d[m]; h[m] = q[2]; w[m] = q[3]
-    return best <= w / 2 + grow, h
 
 
 def ground(X, Y):
@@ -100,7 +75,7 @@ def ground(X, Y):
     h = np.where((X > -13.3) & (Y < -94.6) & (Y > WALL_Y - 0.1), street_h(Y), h)
     h = np.where((X > -8.9) & (Y < -84.0) & (Y > -97), np.interp(Y, [-97, -88, -84], [-1.6, -0.6, -0.4]), h)
     for name in ('side_street', 'front_street', 'lane'):
-        m, hh = on_way(X, Y, name, 0.15); h = np.where(m, street_h(Y) if name == 'side_street' else hh, h)
+        m, hh = on_way(X, Y, SAMPLES_OF[name], 0.15); h = np.where(m, street_h(Y) if name == 'side_street' else hh, h)
     for a, b, _ in AZOTEAS:                                          # the houses under the lane are dug into the terrace
         h = np.where((X > a - 0.1) & (X < b + 0.1) & (Y < WALL_Y + 4.5) & (Y > WALL_Y - 0.1), -2.5, h)
     h = np.where((X < -43.6) & (Y > -100.0) & (Y < -91.0) & (h > -1.7), -1.7, h)      # farm yard, level with the street
@@ -109,23 +84,19 @@ def ground(X, Y):
     return h
 
 
-PAVED, WORN, DIRT = np.array((176, 170, 158.)), np.array((186, 172, 144.)), np.array((182, 150, 108.))
-
-
 def colour(X, Y, h):
     X = np.asarray(X, float); Y = np.asarray(Y, float)
     c = np.tile(np.array((118, 144, 82), float), (len(X), 1))
     c[(Y < -77.5) & (Y > -91.3) & (X > -34.5) & (X < -16)] = COL['yard']
     c[(X < -43.6) & (Y > -100.0) & (Y < -91.0)] = COL['yard']
     c[(X > -15.8) & (X < -8.9) & (Y > -91.8) & (Y < -77.5)] = COL['yard']
-    f = np.clip((-X - 14) / 26, 0, 1)[:, None]                    # fade, not stop: paving > worn > dirt going west
-    way = np.where(f < 0.5, PAVED * (1 - 2 * f) + WORN * 2 * f, WORN * (2 - 2 * f) + DIRT * (2 * f - 1))
+    way = way_colour(X)
     x0, x1, y0, y1, _ = YARDS['plazuela']
     m = (X > x0) & (X < x1) & (Y > y0) & (Y < y1); c[m] = COL['pave']
     x0, x1, y0, y1, _ = YARDS['chapel_yard']
     m = (X > x0) & (X < x1) & (Y > y0) & (Y < y1); c[m] = COL['pave2']
     for name in WAYS:
-        m, _ = on_way(X, Y, name); c[m] = way[m]
+        m, _ = on_way(X, Y, SAMPLES_OF[name]); c[m] = way[m]
     return c
 
 
@@ -157,43 +128,16 @@ for x in (-19.4, -17.4):
     S.wall_run(x, -104.8, x, -108.5, -2.0, -3.6, 0.3, col=(206, 192, 170))
 
 
-def steps(name, rail=None):
-    x0, x1, yt, yf, ht, hf, n = STEPS[name]
-    for k in range(n):
-        S.box(COL['step'] if k % 2 else (210, 198, 180), x0, x1, yt - (yt - yf) * (k + 1) / n, yt, -3.2, ht - (ht - hf) * (k + 1) / n)
-    for x in (x0 - 0.16, x1 + 0.16):
-        for k in range(n // 2):                                             # stepped side walls
-            t0, t1 = k * 2 / n, (k + 1) * 2 / n
-            top = ht - (ht - hf) * t0 + 0.25
-            S.box(COL['stone'], x - 0.15, x + 0.15, yt - (yt - yf) * t1, yt - (yt - yf) * t0, -3.2, top)
-            if rail:
-                y = yt - (yt - yf) * t0 - 0.1
-                S.box(rail, x - 0.05, x + 0.05, y - 0.05, y + 0.05, top, top + 0.85)
-                S.add(rail, [(x + dx, yt - (yt - yf) * t + 0.0, ht - (ht - hf) * t + 0.25 + 0.8 + dz) for t in (t0, t1) for dx in (-0.06, 0.06) for dz in (0, 0.12)],
-                      [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]])
-
-
-steps('blue_steps', BLUE); steps('home_steps'); steps('neighbour_steps')
+for n, rail in (('blue_steps', BLUE), ('home_steps', None), ('neighbour_steps', None)):
+    steps(S, STEPS[n], rail)
 S.mark('blue_steps', -20.6, -98, 0)
 
 # ------------------------------------------------------------------ houses. FOOT = solid footprints for the walk check
 FOOT = []
 
 
-def house(name, x0, x1, yf, dep, h, hgt, col, roof, door_u=None, shop=False, tinaco=True):
-    P = S.house(((x0 + x1) / 2, yf), (0, -1), x1 - x0, dep, h, hgt, col, roof, shop=shop, door_u=door_u, sink=3)
-    top = h + hgt
-    FOOT.append(dict(name=name, x=[x0, x1], y=[yf, yf + dep], h=h, top=top + (0.7 if roof == 'flat' else 1.3)))
-    if roof == 'flat' and tinaco:
-        S.cyl((36, 36, 40), (x1 - 1.0, yf + dep - 1.1), 0.55, top + 0.2, top + 1.5)
-        S.box((236, 236, 240), x0 + 0.5, x1 - 2.0, yf + dep * 0.55, yf + dep * 0.55 + 0.05, top + 0.7, top + 1.5)
-    S.mark(name, (x0 + x1) / 2, yf, top)
-    return P
-
-
-def fade(i, x):
-    f = float(np.clip((-x - 14) / 34, 0, 1)) * 0.8
-    return tuple(np.array(HOUSE[i % 10], float) * (1 - f) + np.array(RAW[i % 4], float) * f)
+def house(*a, **k):
+    kit_house(S, FOOT, *a, **k)
 
 
 house('home', -33.0, -26.2, -86.0, 7.6, HOME_H, 3.5, (236, 206, 150), 'gable', door_u=0.9)
@@ -234,8 +178,7 @@ def car(x, y, h, col):  # noqa: E302
 
 car(-29.2, -101.6, -1.98, (190, 60, 50)); FOOT.append(dict(name='car', x=[-29.2, -25.1], y=[-101.6, -99.9], h=-2, top=-0.5))
 for x, y, h in [(-23.6, -100.2, -1.85), (-10.4, -92.0, 0.0), (-37.6, -95.0, 1.5), (-1.5, -100.0, -1.8), (-44.8, -84.0, 2.9)]:   # lamps
-    S.cyl(COL['iron'], (x, y), 0.07, h, h + 3.6, 6); S.box(COL['iron'], x - 0.5, x, y - 0.04, y + 0.04, h + 3.5, h + 3.6)
-    S.box((250, 226, 150), x - 0.65, x - 0.35, y - 0.12, y + 0.12, h + 3.3, h + 3.5)
+    lamp(S, x, y, h)
 for x in (-32.4, -31.6):                                                                            # yard bits
     S.cyl((178, 96, 60), (x, -86.7), 0.25, HOME_H, HOME_H + 0.5); S.sphere(COL['leaf2'], (x, -86.7, HOME_H + 0.8), 0.4)
 S.box((200, 200, 196), -25.7, -24.7, -84.4, -83.6, HOME_H, HOME_H + 0.9)                              # home lavadero
@@ -257,7 +200,23 @@ S.mark('alley', -18.4, -105.5, -2.3); S.mark('callejon_2', -41.4, -105.5, -2.3);
 S.mark('front_e', -1.5, -86.8, -0.5); S.mark('lane_top', -40.7, -65.5, 4.4); S.mark('lane', -25, -93.2, 1.5)
 S.mark('farm_gate', -47.2, -98.6, -1.7)
 
+# walk check: name -> plan point that must be reachable ('edge' pins it to that side of the window)
+TARGETS = {
+    'alley (callejon 1)': (-18.4, -104, 0, 'bottom'), 'callejon 2': (-41.4, -104, 0, 'bottom'),
+    'side street, right edge': (0, -102, float(street_h(-102)), 'right'), 'front street, right edge': (0, -86.8, -0.5, 'right'),
+    'lane, top edge': (-40.7, 0, 0, 'top'), 'blue steps': (-20.6, -98, -0.3, ''), 'home door': (-28.7, -86.8, 3, ''),
+    'neighbour door': (-19.4, -87, 3, ''), 'chapel door': (-37.3, -82.8, 3, ''), 'farm yard': (-47.2, -98.6, -1.7, ''),
+    'plazuela': (-9, -99, float(street_h(-99)), ''),
+}
+LABELS = [  # mark, text, dx, dy (1x px), style
+    ('alley', 'the alley from the riverside', 0, -8, 'link big'), ('callejon_2', 'second alley from the riverside', 0, -8, 'link'),
+    ('street_e', 'to main street ->', -50, 0, 'link'), ('front_e', 'to main street ->', -50, 0, 'link'),
+    ('lane_top', 'up to the water tower and gardens (next guide)', 120, 0, 'link'), ('blue_steps', 'blue-rail steps', 0, 0, 'big'),
+    ('home', 'HOME', 0, 24, 'big'), ('neighbour', 'neighbour', 0, -30, 'big'), ('chapel', 'chapel', 0, 30, 'big'),
+    ('under_lane_1', 'houses under the lane: roofs at lane level', 90, 50, ''), ('plazuela', 'plazuela: big tree, bench, tap', -20, 0, ''),
+    ('corner', 'corner shop', 0, 60, ''), ('farm', 'farm yard', 0, 66, ''), ('lane', 'lane', -90, 0, ''),
+]
 json.dump(dict(window=WINDOW, ways={k: np.round(v[:, :4], 3).tolist() for k, v in SAMPLES_OF.items()},
-               steps=STEPS, yards={k: list(v) for k, v in YARDS.items()}, foot=FOOT), open(OUT / 'hillside_lower-walk.json', 'w'))
+               steps=STEPS, yards={k: list(v) for k, v in YARDS.items()}, foot=FOOT, targets=TARGETS, labels=LABELS), open(OUT / 'hillside_lower-walk.json', 'w'))
 S.render(OUT, 'hillside_lower', WINDOW, SCALE, SAMPLES)
 print('done')

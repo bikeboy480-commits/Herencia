@@ -1,11 +1,11 @@
-"""Walk check and labelled sheet for the hillside homes lower half guide.
+"""Walk check and labelled sheet for the hillside homes guides (lower and upper half).
 
-python tools/art/hillside_lower_sheet.py RENDER_DIR OUTDIR
+python tools/art/hillside_sheet.py lower|upper RENDER_DIR OUTDIR
 
-RENDER_DIR: output of hillside_lower_blender.py. The layout is not a painted section yet, so tools/art/walk_audit.py cannot
+RENDER_DIR: output of hillside_<half>_blender.py. The layout is not a painted section yet, so tools/art/walk_audit.py cannot
 read it. This checks the same things on the model's own strips: every way in, door and yard is reachable through openings
 of at least 16 px, and lists where a house in front hides the walker. Exits with 1 when something is cut off.
-Writes 01-hillside-lower-model-2x.png, 02-hillside-lower-labelled-2x.png and walk-check.png.
+Writes 01-hillside-<half>-model-2x.png, 02-hillside-<half>-labelled-2x.png and walk-check.png.
 """
 import json
 import shutil
@@ -16,8 +16,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-RD, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
-NAME = 'hillside_lower'
+HALF, RD, OUT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
+NAME = f'hillside_{HALF}'
 J = json.load(open(RD / f'{NAME}-marks.json')); W = json.load(open(RD / f'{NAME}-walk.json'))
 SX0, SY0, SX1, SY1 = J['window']; S = J['scale']; M = J['marks']
 w, h = SX1 - SX0, SY1 - SY0
@@ -48,17 +48,10 @@ for f in W['foot']:
 walk = np.asarray(walk)
 core = ndimage.binary_erosion(np.pad(walk, OPENING, mode='edge'), np.ones((OPENING // 2, OPENING)))[OPENING:-OPENING, OPENING:-OPENING]
 lab, n = ndimage.label(core)
-TARGETS = {
-    'alley (callejon 1)': (*px(-18.4, -104, 0), 'bottom'), 'callejon 2': (*px(-41.4, -104, 0), 'bottom'),
-    'side street, right edge': (w - 10, px(0, -102, street_h(-102))[1], ''), 'front street, right edge': (w - 10, px(0, -86.8, -0.5)[1], ''),
-    'lane, top edge': (px(-40.7, 0, 0)[0], 10, ''), 'blue steps': (*px(-20.6, -98, -0.3), ''), 'home door': (*px(-28.7, -86.8, 3), ''),
-    'neighbour door': (*px(-19.4, -87, 3), ''), 'chapel door': (*px(-37.3, -82.8, 3), ''), 'farm yard': (*px(-47.2, -98.6, street_h(-98.6)), ''),
-    'plazuela': (*px(-9, -99, street_h(-99)), ''),
-}
 bad, ids = [], {}
-for name, (x, y, edge) in TARGETS.items():
-    if edge == 'bottom':
-        y = h - 10
+for name, (X, Y, z, edge) in W['targets'].items():
+    x, y = px(X, Y, z)
+    x, y = dict(right=(w - 10, y), top=(x, 10), bottom=(x, h - 10)).get(edge, (x, y))
     x, y = int(x), int(y); near = lab[max(0, y - 12):y + 13, max(0, x - 14):x + 15]; near = near[near > 0]
     ids[name] = int(np.bincount(near).argmax()) if len(near) else 0
 main = np.bincount([i for i in ids.values() if i]).argmax()
@@ -75,7 +68,7 @@ for name, X, Y, z, x, y in pts:
 print('walker fully hidden behind a house:', ', '.join(f'{a} behind {b}' for a, b in hidden) or 'nowhere')
 
 # ------------------------------------------------------------------ pictures
-shutil.copy(RD / f'{NAME}-model-2x.png', OUT / '01-hillside-lower-model-2x.png')
+shutil.copy(RD / f'{NAME}-model-2x.png', OUT / f'01-hillside-{HALF}-model-2x.png')
 im = Image.open(RD / f'{NAME}-model-2x.png').convert('RGB')
 a = np.asarray(im.resize((w, h))).astype(int); a[walk] = (a[walk] * 6 + np.array((0, 255, 90)) * 4) // 10
 Image.fromarray(a.astype(np.uint8)).save(OUT / 'walk-check.png')
@@ -85,21 +78,10 @@ F, FS = ImageFont.truetype(FONT, int(16 * S)), ImageFont.truetype(FONT, int(12 *
 YEL = (255, 220, 90)
 
 
-def at(name, text, dx=0, dy=0, col=(255, 255, 255), font=FS):
+for name, text, dx, dy, style in W['labels']:
+    font = F if 'big' in style else FS
     x, y = M[name]; x, y = (x - SX0 + dx) * S, (y - SY0 + dy) * S
     half = d.textlength(text, font=font) / 2 + 8; x = min(max(x, half), im.width - half)
-    d.text((x, y), text, font=font, fill=col, anchor='mm', stroke_width=4, stroke_fill=(20, 20, 24))
-
-
-at('alley', 'the alley from the riverside', 0, -8, YEL, F)
-at('callejon_2', 'second alley from the riverside', 0, -8, YEL)
-at('street_e', 'to main street ->', -50, 0, YEL); at('front_e', 'to main street ->', -50, 0, YEL)
-at('lane_top', 'up to the water tower and gardens (next guide)', 120, 0, YEL)
-at('blue_steps', 'blue-rail steps', 0, 0, (150, 200, 255), F)
-at('home', 'HOME', 0, 24, font=F); at('neighbour', 'neighbour', 0, -30, font=F); at('chapel', 'chapel', 0, 30, font=F)
-at('under_lane_1', 'houses under the lane: roofs at lane level', 90, 50)
-at('plazuela', 'plazuela: big tree, bench, tap', -20, 0)
-at('corner', 'corner shop', 0, 60); at('farm', 'farm yard', 0, 66)
-at('lane', 'lane', -90, 0)
-im.save(OUT / '02-hillside-lower-labelled-2x.png')
+    d.text((x, y), text, font=font, fill=YEL if 'link' in style else (255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(20, 20, 24))
+im.save(OUT / f'02-hillside-{HALF}-labelled-2x.png')
 sys.exit(1 if bad else 0)
