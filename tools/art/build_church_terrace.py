@@ -77,7 +77,8 @@ ATRIO = [(112, 808), (262, 808), (262, 842), (754, 842), (754, 838), (766, 838),
          (60, 978), (60, 898), (80, 868), (96, 836)]
 GROTTO_DOOR = [(176, 800), (232, 800), (232, 810), (176, 810)]   # between the grotto gate's piers
 LANE_FOOT = [(0, 868), (84, 868), (84, 900), (0, 900)]          # over the stream's foot, between steps and atrio
-LANE_FRONT = [(0, 944), (62, 944), (62, 978), (34, 978), (34, 1000), (0, 1000)]
+# past the basin, down the paving beside the wall's west end, and along the street to the front stair's foot
+LANE_FRONT = [(0, 944), (62, 944), (62, 976), (15, 976), (15, 1094), (340, 1096), (340, 1112), (0, 1112)]
 FRONT_STAIR = (340, 960, 532, 1115)            # x0, y0, x1, y1: the stair down to the square's top street
 CLIMB = [
     # foot of the climb and the first flight, up to the bench landing

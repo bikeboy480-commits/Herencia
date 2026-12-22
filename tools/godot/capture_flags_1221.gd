@@ -8,9 +8,12 @@ const SHOTS := [
 		["180_church_corner", 772, 872, 11.0], ["180_atrio_side", 726, 846, 11.0],
 		["180_stair_foot", 746, 893, 11.0], ["181_climb_first_flight", 820, 850, 11.0], ["181_climb_ramp", 850, 740, 11.0],
 		["181_climb_long_flight", 860, 570, 11.0], ["181_lookout", 830, 425, 11.0], ["190_pier", 321, 952, 11.0],
-		["191_lane_foot", 80, 950, 11.0]]],
+		["191_lane_foot", 80, 950, 11.0], ["191_beside_wall", 8, 1040, 11.0]]],
+	["vgb.section.grotto", "vgb.screen.grotto_01", "from_terrace", [
+		["179_gate_wall", 200, 600, 11.0], ["179_behind_wall", 235, 560, 11.0], ["179_night", 200, 600, 22.0]]],
 	["vgb.section.riverside_west", "vgb.screen.riverside_west_01", "from_main_street", [
 		["185_ochre_house", 835, 330, 11.0], ["186_green_house", 110, 324, 11.0], ["189_chunk", 910, 330, 11.0],
+		["192_extra_door", 943, 330, 11.0],
 		["187_callejon", 822, 200, 11.0]]],
 	["vgb.section.climbing_lane", "vgb.screen.climbing_lane_01", "from_terrace", [
 		["193_behind_rose_house", 675, 385, 11.0], ["194_tortilleria", 512, 380, 22.0], ["193_night", 675, 385, 22.0],
@@ -23,7 +26,8 @@ const FEET := [
 	["vgb.section.church_terrace", 789, 805, false],
 	["vgb.section.church_terrace", 321, 981, false], ["vgb.section.church_terrace", 820, 850, true],
 	["vgb.section.riverside_west", 129, 301, false], ["vgb.section.riverside_west", 835, 341, false],
-	["vgb.section.square", 272, 330, true],
+	["vgb.section.square", 272, 330, true], ["vgb.section.grotto", 235, 572, false],
+	["vgb.section.church_terrace", 8, 1040, true], ["vgb.section.church_terrace", 27, 990, false],
 ]
 
 
