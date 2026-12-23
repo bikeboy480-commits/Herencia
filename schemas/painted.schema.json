@@ -77,6 +77,11 @@
             "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
             "description": "Night light under people (D-073): opaque pixels are lit shapes, soft pixels (alpha 110 or less) are light on walls and ground. Drawn by tools/art/night_kit.py, checked for stray pixels and ragged edges; not palette checked."
           },
+          "daylight": {
+            "type": "string",
+            "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",
+            "description": "Sunlight on the floor and walls of a room, drawn over the ground painting and under people and cutouts (D-076). Shown by day, fades out with the dark. Its pixels are the lit colours; the ground painting is the room without sun."
+          },
           "normal": {
             "type": "string",
             "pattern": "^assets/painted/([a-z0-9_]+/)*[a-z0-9_]+\\.png$",

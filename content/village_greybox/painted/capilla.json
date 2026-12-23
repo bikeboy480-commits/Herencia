@@ -17,27 +17,27 @@
    "image": "assets/painted/capilla/ground.png",
    "cutouts": [
     {
-     "image": "assets/painted/capilla/front_pew_left_1.png",
+     "image": "assets/painted/capilla/front_pew_1.png",
      "base_y": 177
     },
     {
-     "image": "assets/painted/capilla/front_pew_right_1.png",
+     "image": "assets/painted/capilla/front_pew_2.png",
      "base_y": 177
     },
     {
-     "image": "assets/painted/capilla/front_pew_left_2.png",
+     "image": "assets/painted/capilla/front_pew_3.png",
      "base_y": 245
     },
     {
-     "image": "assets/painted/capilla/front_pew_right_2.png",
+     "image": "assets/painted/capilla/front_pew_4.png",
      "base_y": 245
     },
     {
-     "image": "assets/painted/capilla/front_candle_table.png",
+     "image": "assets/painted/capilla/front_votives.png",
      "base_y": 289
     },
     {
-     "image": "assets/painted/capilla/front_flower_pot.png",
+     "image": "assets/painted/capilla/front_flowers.png",
      "base_y": 291
     },
     {
@@ -216,7 +216,8 @@
    "tags": [
     "sandbox",
     "interior"
-   ]
+   ],
+   "daylight": "assets/painted/capilla/daylight.png"
   }
  ]
 }

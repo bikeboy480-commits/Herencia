@@ -233,3 +233,6 @@ Matt (2026-12-21) chose this over closing the ground behind houses or leaving th
 
 ## D-075 Camera views in tall rooms
 Matt (2026-12-22): the 2x room view lost the church's whole far wall, "too pretty to lose". Compared at phone size: the whole church at 4/3 or 1x loses the closeness everywhere and still cuts the wall's top, because the camera centres on the player. Instead painted screens may list `views`: with the feet in `area` the camera eases back to a fixed framing of `show`, and back to following when they leave. The church has one, from the front of the pews to the altar. Whole zooms at rest. Validator `E_VIEW_SIZE`, `E_VIEW_FEET`. Doc: docs/painted/doors.md "Views".
+
+## D-076 Sunlight in rooms is its own layer
+ChatGPT (2026-12-23) delivers the chapel without sun plus a sunlight layer, because sun painted into a floor stays there at night. A painted screen may name a `daylight` image: drawn over the ground painting, under people and cutouts, graded like the painting, and faded out with the dark. Rooms painted with the sun baked in keep working; they just keep their sun. Doc: docs/painted/doors.md "Hillside homes rooms".

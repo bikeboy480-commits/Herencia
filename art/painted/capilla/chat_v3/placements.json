@@ -1,0 +1,51 @@
+[
+  {
+    "file": "props/pew_1.png",
+    "x": 16,
+    "y": 147,
+    "width": 68,
+    "height": 31
+  },
+  {
+    "file": "props/pew_2.png",
+    "x": 124,
+    "y": 147,
+    "width": 68,
+    "height": 31
+  },
+  {
+    "file": "props/pew_3.png",
+    "x": 16,
+    "y": 215,
+    "width": 68,
+    "height": 31
+  },
+  {
+    "file": "props/pew_4.png",
+    "x": 124,
+    "y": 215,
+    "width": 68,
+    "height": 31
+  },
+  {
+    "file": "props/votives.png",
+    "x": 23,
+    "y": 255,
+    "width": 37,
+    "height": 35
+  },
+  {
+    "file": "props/flowers.png",
+    "x": 145,
+    "y": 256,
+    "width": 28,
+    "height": 36
+  },
+  {
+    "file": "props/broom.png",
+    "x": 173,
+    "y": 248,
+    "width": 17,
+    "height": 45
+  }
+]

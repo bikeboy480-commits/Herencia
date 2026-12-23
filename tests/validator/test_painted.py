@@ -676,6 +676,16 @@ def test_exit_hours_out_of_range_is_schema_error(dws):
     assert "E_SCHEMA" in _hours(dws, {"open": 7, "close": 25}, signs=[SIGN])
 
 
+def test_daylight_layer_is_checked_like_the_painting(pws):
+    """D-076: the sunlight layer must be the screen's size and in its palette."""
+    rel = "assets/painted/p1_sun.png"
+    _png(pws, rel)
+    pws.edit(PAINTED, lambda d: d["screens"][0].update(daylight=rel))
+    assert not [c for c in pws.codes() if c.startswith(("E_SCHEMA", "E_PAINTED"))]
+    _png(pws, rel, size=(W - 2, H))
+    assert "E_PAINTED_SIZE" in pws.codes()
+
+
 # ------------------------------------------------------------------ night light (docs/night-light-standard.md)
 GLOW = "assets/painted/p1_glow.png"
 

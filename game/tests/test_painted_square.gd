@@ -166,6 +166,28 @@ func test_night_glow_is_light_itself() -> String:
 	return msg
 
 
+func test_daylight_fades_with_the_dark() -> String:
+	# D-076: a room's painted sunlight is there by day and gone at night.
+	PaintedTravel.go("vgb.section.capilla", "vgb.screen.capilla_01", "from_street", 0.0)
+	var s := _spawn()
+	var msg := ""
+	if s._daylight.size() != 1:
+		msg = "the chapel has no daylight layer"
+	else:
+		s.clock = 0.0
+		s.live(STEP)
+		if s._daylight[0].self_modulate.a < 0.99:
+			msg = "sunlight not full by day"
+		for i in int(s.loop_s() / STEP):
+			s.live(STEP)
+			if s.dark >= 1.0:
+				break
+		if s._daylight[0].self_modulate.a > 0.01:
+			msg = "sunlight still on the floor at night"
+	s.queue_free()
+	return msg
+
+
 func test_electric_light_is_steady() -> String:
 	# D-073: only candles flicker.
 	var s := _spawn()

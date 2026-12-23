@@ -221,8 +221,9 @@ screenshots `tools/godot/capture_hillside_rooms.gd`). The street doors are exits
 
 One quiet person in each, no dialogue yet.
 
-Chapel painted (2026-12-23): Chat's painting, kept whole as the ground by `tools/art/build_capilla.py`, with the pews, candle
-table, flower pot and broom copied out of it as cut-outs that lie over themselves. The other two rooms are still grey-boxes.
+Painted (2026-12-23): all three rooms now use Chat's layered paintings (`art/painted/<room>/`), built by
+`tools/art/build_hillside_interiors.py`; the grey-box script refuses to overwrite them. The chapel's sunlight is a separate
+`daylight` layer (D-076) that fades out at night. In the two houses the sun is still painted into the floor.
 
 ## Not yet
 

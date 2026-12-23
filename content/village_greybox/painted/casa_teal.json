@@ -17,49 +17,69 @@
    "image": "assets/painted/casa_teal/ground.png",
    "cutouts": [
     {
-     "image": "assets/painted/casa_teal/front_chair_back_left.png",
-     "base_y": 146
+     "image": "assets/painted/casa_teal/front_living_lamp_table.png",
+     "base_y": 145
     },
     {
-     "image": "assets/painted/casa_teal/front_chair_back_right.png",
-     "base_y": 146
+     "image": "assets/painted/casa_teal/front_coffee_table.png",
+     "base_y": 134
     },
     {
-     "image": "assets/painted/casa_teal/front_half_wall.png",
+     "image": "assets/painted/casa_teal/front_living_armchair.png",
      "base_y": 160
     },
     {
-     "image": "assets/painted/casa_teal/front_table.png",
-     "base_y": 165
+     "image": "assets/painted/casa_teal/front_dining_chair_far.png",
+     "base_y": 137
     },
     {
-     "image": "assets/painted/casa_teal/front_chair_front.png",
-     "base_y": 176
+     "image": "assets/painted/casa_teal/front_dining_chair_left.png",
+     "base_y": 154
     },
     {
-     "image": "assets/painted/casa_teal/front_kitchen_table.png",
-     "base_y": 194
+     "image": "assets/painted/casa_teal/front_dining_chair_right.png",
+     "base_y": 153
     },
     {
-     "image": "assets/painted/casa_teal/front_plant.png",
-     "base_y": 196
+     "image": "assets/painted/casa_teal/front_dining_table.png",
+     "base_y": 160
+    },
+    {
+     "image": "assets/painted/casa_teal/front_dining_chair_near.png",
+     "base_y": 166
+    },
+    {
+     "image": "assets/painted/casa_teal/front_monstera.png",
+     "base_y": 205
+    },
+    {
+     "image": "assets/painted/casa_teal/front_blanket_basket.png",
+     "base_y": 207
     }
    ],
    "lights": [
     {
      "at": [
-      88,
-      120
+      48,
+      112
      ],
-     "radius": 100,
+     "radius": 80,
      "strength": 0.45
     },
     {
      "at": [
-      236,
-      130
+      232,
+      92
      ],
-     "radius": 130,
+     "radius": 110,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      130,
+      96
+     ],
+     "radius": 100,
      "strength": 0.45
     }
    ],
@@ -103,78 +123,96 @@
    ],
    "solids": [
     {
-     "x": 24,
+     "x": 18,
      "y": 98,
-     "w": 104,
-     "h": 10
+     "w": 62,
+     "h": 8
     },
     {
-     "x": 127,
+     "x": 80,
      "y": 98,
-     "w": 9,
-     "h": 62
+     "w": 88,
+     "h": 7
     },
     {
-     "x": 148,
+     "x": 168,
      "y": 98,
-     "w": 54,
-     "h": 12
+     "w": 27,
+     "h": 7
     },
     {
-     "x": 252,
+     "x": 195,
      "y": 98,
-     "w": 36,
+     "w": 141,
      "h": 9
     },
     {
-     "x": 304,
-     "y": 98,
-     "w": 26,
-     "h": 8
+     "x": 38,
+     "y": 136,
+     "w": 21,
+     "h": 10
     },
     {
-     "x": 164,
-     "y": 141,
-     "w": 11,
-     "h": 5
-    },
-    {
-     "x": 186,
-     "y": 141,
-     "w": 11,
-     "h": 5
-    },
-    {
-     "x": 156,
-     "y": 147,
-     "w": 50,
-     "h": 18
-    },
-    {
-     "x": 175,
-     "y": 171,
-     "w": 11,
-     "h": 5
-    },
-    {
-     "x": 312,
-     "y": 188,
-     "w": 14,
-     "h": 8
-    },
-    {
-     "x": 36,
-     "y": 180,
-     "w": 44,
+     "x": 105,
+     "y": 121,
+     "w": 47,
      "h": 14
+    },
+    {
+     "x": 57,
+     "y": 142,
+     "w": 45,
+     "h": 19
+    },
+    {
+     "x": 263,
+     "y": 128,
+     "w": 21,
+     "h": 10
+    },
+    {
+     "x": 234,
+     "y": 143,
+     "w": 25,
+     "h": 12
+    },
+    {
+     "x": 293,
+     "y": 143,
+     "w": 22,
+     "h": 11
+    },
+    {
+     "x": 246,
+     "y": 146,
+     "w": 58,
+     "h": 15
+    },
+    {
+     "x": 260,
+     "y": 157,
+     "w": 23,
+     "h": 10
+    },
+    {
+     "x": 24,
+     "y": 190,
+     "w": 28,
+     "h": 16
+    },
+    {
+     "x": 43,
+     "y": 196,
+     "w": 28,
+     "h": 12
     }
    ],
    "spots": [
     {
      "id": "senora",
      "at": [
-      88,
-      122
+      228,
+      119
      ],
      "solid": true
     }

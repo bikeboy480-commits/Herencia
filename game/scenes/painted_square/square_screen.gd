@@ -140,6 +140,8 @@ var _cutout_sprites: Array = []
 var _closed_cutouts: Array = []
 ## Cutouts that light up at night (lit signs), drawn like the night glow.
 var _night_cutouts: Array = []
+## Sunlight painted on its own layer over a room's floor (D-076): full by day, gone at night.
+var _daylight: Array[Sprite2D] = []
 ## [sprite, image, screen origin, base_y] for cutouts marked fade_behind: they turn see-through while
 ## the player stands behind them (a lane passing behind a corner house).
 var _fade_cutouts: Array = []
@@ -202,6 +204,10 @@ func _ready() -> void:
 	_backdrop()
 	for sc in screens:
 		_light(_layer(sc, "image", 0, self), sc)
+		var sun := _layer(sc, "daylight", 0, self)
+		if sun != null:
+			_light(sun, sc)
+			_daylight.append(sun)
 	_doors()
 	_signs()
 	actors = Node2D.new()
@@ -1041,6 +1047,8 @@ func live(delta: float) -> void:
 	for g in _night_cutouts:
 		g.self_modulate = Color(1, 1, 1, on)
 		g.visible = on > 0.01
+	for sun in _daylight:
+		sun.self_modulate.a = 1.0 - dark
 	for l in _lights:
 		# electric light is steady; only candle flames move, slowly and a little
 		var sway := 1.0
