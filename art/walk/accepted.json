@@ -29,6 +29,12 @@
    {"check": "roof", "at": [1124, 591], "why": "bare orange earth of the painting, not a roof"},
    {"check": "roof", "at": [568, 566], "why": "bare orange earth of the painting, not a roof"}
   ],
+  "vgb.section.school_court": [
+   {"check": "roof", "at": [480, 474], "why": "red paint of the court, not a roof"},
+   {"check": "roof", "at": [378, 494], "why": "red paint of the court, not a roof"},
+   {"check": "roof", "at": [848, 510], "why": "red paint of the court, not a roof"},
+   {"check": "roof", "at": [467, 274], "why": "bare orange earth of the painting, not a roof"}
+  ],
   "vgb.section.riverside_west": [
    {"check": "stairs", "at": [654, 422], "why": "steps down to the water: they end at the river"}
   ],

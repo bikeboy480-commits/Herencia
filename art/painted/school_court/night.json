@@ -1,0 +1,19 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. Floodlights and street lamps come from FLOODS and LAMPS in build_school_court.py. The classrooms are dark at night, with a bulb over a door of each block. No source, no light.",
+ "sources": [
+  {"id": "sunflower_w", "kind": "window", "rect": [101, 108, 128, 130], "panes": [4, 2]},
+  {"id": "sunflower_door", "kind": "bulb", "at": [56, 100], "light": false},
+  {"id": "shop_w", "kind": "shop", "rect": [243, 130, 271, 154], "spill": false, "light": false},
+  {"id": "shop_door", "kind": "bulb", "at": [214, 131]},
+  {"id": "blue_w", "kind": "window", "rect": [68, 327, 98, 351], "panes": [4, 2]},
+  {"id": "blue_e", "kind": "window", "rect": [138, 327, 167, 351], "panes": [4, 2]},
+  {"id": "teal_w", "kind": "window", "rect": [132, 519, 160, 545], "panes": [4, 2]},
+  {"id": "teal_door", "kind": "bulb", "at": [66, 508]},
+  {"id": "tin_w", "kind": "window", "rect": [1183, 319, 1211, 338], "panes": [4, 2]},
+  {"id": "tin_e", "kind": "window", "rect": [1243, 319, 1270, 338], "panes": [4, 2]},
+  {"id": "toilets_door", "kind": "bulb", "at": [397, 121], "light": false},
+  {"id": "school_west_door", "kind": "bulb", "at": [635, 112]},
+  {"id": "school_east_door", "kind": "bulb", "at": [962, 148]},
+  {"id": "snack_stand", "kind": "shop", "rect": [552, 233, 600, 254], "spill": false}
+ ]
+}

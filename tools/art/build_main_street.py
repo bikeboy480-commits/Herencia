@@ -65,21 +65,31 @@ BLOCKED = [(0, 780, 526, 1000), (678, 780, 1200, 1000), (526, 780, 544, 1024), (
 EXTRA = {
     1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"},
                    {"id": "from_hillside_top", "at": [18, 72], "facing": "right"},
-                   {"id": "from_hillside", "at": [18, 300], "facing": "right"}],
+                   {"id": "from_hillside", "at": [18, 300], "facing": "right"},
+                   {"id": "from_school", "at": [1180, 314], "facing": "left"}],
         "exits": [{"id": "to_square", "rect": {"x": 552, "y": 0, "w": 100, "h": 6},
                    "to": "vgb.screen.square_08", "spawn": "from_main_street"},
                   # both west side streets carry on to the hillside homes
                   {"id": "to_hillside_top", "rect": {"x": 0, "y": 4, "w": 6, "h": 108},
                    "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street_top"},
                   {"id": "to_hillside", "rect": {"x": 0, "y": 256, "w": 6, "h": 90},
-                   "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street"}]},
+                   "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street"},
+                  # both east side streets and the river walk carry on to the school and the court
+                  {"id": "to_school", "rect": {"x": 1194, "y": 256, "w": 6, "h": 124},
+                   "to": "vgb.screen.school_court_01", "spawn": "from_main_street"}]},
+    2: {"spawns": [{"id": "from_school_low", "at": [1180, 164], "facing": "left"}],
+        "exits": [{"id": "to_school_low", "rect": {"x": 1194, "y": 138, "w": 6, "h": 108},
+                   "to": "vgb.screen.school_court_01", "spawn": "from_main_street_low"}]},
     3: {"spawns": [{"id": "from_arrival", "at": [602, 360], "facing": "up"},
-                   {"id": "from_riverside", "at": [16, 38], "facing": "right"}],
+                   {"id": "from_riverside", "at": [16, 38], "facing": "right"},
+                   {"id": "from_school", "at": [1182, 28], "facing": "left"}],
         "exits": [{"id": "to_arrival", "rect": {"x": 552, "y": 378, "w": 100, "h": 6},
                    "to": "vgb.screen.arrival_01", "spawn": "from_main_street"},
                   # the river walk carries on west, past the west block, to riverside west
                   {"id": "to_riverside_west", "rect": {"x": 0, "y": 4, "w": 6, "h": 66},
-                   "to": "vgb.screen.riverside_west_01", "spawn": "from_main_street"}]},
+                   "to": "vgb.screen.riverside_west_01", "spawn": "from_main_street"},
+                  {"id": "to_school", "rect": {"x": 1194, "y": 4, "w": 6, "h": 56},
+                   "to": "vgb.screen.school_court_01", "spawn": "from_river_walk"}]},
 }
 
 
@@ -353,7 +363,7 @@ def main() -> None:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 3,
              "links": ["vgb.section.arrival", "vgb.section.square", "vgb.section.riverside_west",
-                        "vgb.section.hillside_lower"], "palette": PALETTE,
+                        "vgb.section.hillside_lower", "vgb.section.school_court"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"], "size": s["size"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]

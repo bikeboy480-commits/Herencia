@@ -430,6 +430,11 @@
      "facing": "right"
     },
     {
+     "id": "from_school",
+     "at": [1180, 314],
+     "facing": "left"
+    },
+    {
      "id": "from_farmacia",
      "at": [849, 263],
      "facing": "down"
@@ -467,6 +472,17 @@
       "h": 90
      },
      "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_main_street"
+    },
+    {
+     "id": "to_school",
+     "rect": {
+      "x": 1194,
+      "y": 256,
+      "w": 6,
+      "h": 124
+     },
+     "to": "vgb.screen.school_court_01",
      "spawn": "from_main_street"
     },
     {
@@ -1217,6 +1233,11 @@
    ],
    "spawns": [
     {
+     "id": "from_school_low",
+     "at": [1180, 164],
+     "facing": "left"
+    },
+    {
      "id": "from_panaderia",
      "at": [460, 155],
      "facing": "down"
@@ -1233,6 +1254,17 @@
     }
    ],
    "exits": [
+    {
+     "id": "to_school_low",
+     "rect": {
+      "x": 1194,
+      "y": 138,
+      "w": 6,
+      "h": 108
+     },
+     "to": "vgb.screen.school_court_01",
+     "spawn": "from_main_street_low"
+    },
     {
      "id": "to_panaderia",
      "rect": {
@@ -1446,6 +1478,11 @@
      "id": "from_riverside",
      "at": [16, 38],
      "facing": "right"
+    },
+    {
+     "id": "from_school",
+     "at": [1182, 28],
+     "facing": "left"
     }
    ],
    "exits": [
@@ -1470,6 +1507,17 @@
      },
      "to": "vgb.screen.riverside_west_01",
      "spawn": "from_main_street"
+    },
+    {
+     "id": "to_school",
+     "rect": {
+      "x": 1194,
+      "y": 4,
+      "w": 6,
+      "h": 56
+     },
+     "to": "vgb.screen.school_court_01",
+     "spawn": "from_river_walk"
     }
    ]
   }
