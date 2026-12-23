@@ -221,6 +221,9 @@ screenshots `tools/godot/capture_hillside_rooms.gd`). The street doors are exits
 
 One quiet person in each, no dialogue yet.
 
+Chapel painted (2026-12-23): Chat's painting, kept whole as the ground by `tools/art/build_capilla.py`, with the pews, candle
+table, flower pot and broom copied out of it as cut-outs that lie over themselves. The other two rooms are still grey-boxes.
+
 ## Not yet
 
 - Autosave on area change (D-023): the painted scenes do not run the save system yet.

@@ -172,6 +172,12 @@
    ],
    "batch": "hillside lower chat-v1 (2026-12-22): Chat's painterly ground, same as riverside west; revisit with the B7 fix"
   },
+  "village_greybox:assets/painted/capilla/ground.png": {
+   "miss": [
+    "shades"
+   ],
+   "batch": "capilla chat-v1 (2026-12-23): Chat's first pass, 7 shades in one colour family; recheck when the next pass lands"
+  },
   "village_greybox:assets/painted/hillside_upper/ground.png": {
    "miss": [
     "shades",
