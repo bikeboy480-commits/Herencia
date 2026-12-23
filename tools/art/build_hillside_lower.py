@@ -119,6 +119,8 @@ SPAWNS = [
     {"id": "from_upper", "at": [246, 28], "facing": "down"},
     {"id": "from_main_street_top", "at": [1294, 424], "facing": "left"},
     {"id": "from_main_street", "at": [1294, 672], "facing": "left"},
+    {"id": "from_casa_teal", "at": [804, 360], "facing": "down"},
+    {"id": "from_capilla", "at": [334, 290], "facing": "down"},
 ]
 RIVERSIDE, MAIN = "vgb.screen.riverside_west_01", "vgb.screen.main_street_01"
 EXITS = [
@@ -131,6 +133,10 @@ EXITS = [
     {"id": "to_main_street_top", "rect": {"x": 1306, "y": 404, "w": 6, "h": 39}, "to": MAIN,
      "spawn": "from_hillside_top"},
     {"id": "to_main_street", "rect": {"x": 1306, "y": 646, "w": 6, "h": 46}, "to": MAIN, "spawn": "from_hillside"},
+    {"id": "to_casa_teal", "rect": {"x": 791, "y": 345, "w": 26, "h": 6}, "to": "vgb.screen.casa_teal_01",
+     "spawn": "from_street"},
+    {"id": "to_capilla", "rect": {"x": 321, "y": 274, "w": 26, "h": 6}, "to": "vgb.screen.capilla_01",
+     "spawn": "from_street"},
 ]
 def half(path: Path) -> np.ndarray:
     """2x layer to 1x: colour averaged over the pixels the layer has, alpha by majority."""
@@ -354,7 +360,8 @@ def main() -> None:
     DATA.write_text(_dump(doc), encoding="utf-8")
 
     write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps,
-               ["vgb.section.riverside_west", "vgb.section.main_street", "vgb.section.hillside_upper"])
+               ["vgb.section.riverside_west", "vgb.section.main_street", "vgb.section.hillside_upper",
+                "vgb.section.casa_teal", "vgb.section.capilla"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk_rects))
 
 

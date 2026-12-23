@@ -100,6 +100,7 @@ SPAWNS = [
     {"id": "from_lower", "at": [242, 712], "facing": "up"},
     {"id": "from_market", "at": [1071, 24], "facing": "down"},
     {"id": "from_square", "at": [1294, 690], "facing": "left"},
+    {"id": "from_casa_lamina", "at": [253, 496], "facing": "down"},
 ]
 EXITS = [
     {"id": "to_lower", "rect": {"x": 208, "y": 730, "w": 70, "h": 6}, "to": "vgb.screen.hillside_lower_01",
@@ -108,6 +109,8 @@ EXITS = [
      "spawn": "from_hillside"},
     {"id": "to_square", "rect": {"x": 1306, "y": 660, "w": 6, "h": 56}, "to": "vgb.screen.square_04",
      "spawn": "from_hillside"},
+    {"id": "to_casa_lamina", "rect": {"x": 240, "y": 480, "w": 26, "h": 6}, "to": "vgb.screen.casa_lamina_01",
+     "spawn": "from_street"},
 ]
 
 
@@ -202,7 +205,8 @@ def main() -> None:
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
     write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps,
-               ["vgb.section.hillside_lower", "vgb.section.market", "vgb.section.square"])
+               ["vgb.section.hillside_lower", "vgb.section.market", "vgb.section.square",
+                "vgb.section.casa_lamina"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 

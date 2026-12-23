@@ -1,0 +1,155 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.grotto",
+   "section": "vgb.section.grotto",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "rezadora",
+     "sprite": "vgb.spr.abuela_3",
+     "speed": 20,
+     "start": [
+      203,
+      756
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         182,
+         662
+        ]
+       ],
+       [
+        "go",
+        [
+         140,
+         656
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        22
+       ],
+       [
+        "go",
+        [
+         190,
+         670
+        ]
+       ],
+       [
+        "go",
+        [
+         203,
+         756
+        ]
+       ],
+       [
+        "enter",
+        12
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         203,
+         756
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "barre_patio",
+     "sprite": "vgb.spr.res_municipal",
+     "speed": 22,
+     "start": [
+      215,
+      470
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "go",
+        [
+         235,
+         415
+        ]
+       ],
+       [
+        "look",
+        "right"
+       ],
+       [
+        "wait",
+        7
+       ],
+       [
+        "go",
+        [
+         200,
+         440
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        6
+       ],
+       [
+        "go",
+        [
+         215,
+         470
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         203,
+         756
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

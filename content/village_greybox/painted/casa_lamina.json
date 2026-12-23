@@ -1,0 +1,210 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.casa_lamina_01",
+   "section": "vgb.section.casa_lamina",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    256,
+    216
+   ],
+   "image": "assets/painted/casa_lamina/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/casa_lamina/front_curtain.png",
+     "base_y": 126
+    },
+    {
+     "image": "assets/painted/casa_lamina/front_chair_left.png",
+     "base_y": 162
+    },
+    {
+     "image": "assets/painted/casa_lamina/front_chair_right.png",
+     "base_y": 162
+    },
+    {
+     "image": "assets/painted/casa_lamina/front_table.png",
+     "base_y": 164
+    },
+    {
+     "image": "assets/painted/casa_lamina/front_sacks.png",
+     "base_y": 192
+    },
+    {
+     "image": "assets/painted/casa_lamina/front_buckets.png",
+     "base_y": 192
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      60,
+      116
+     ],
+     "radius": 90,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      150,
+      140
+     ],
+     "radius": 110,
+     "strength": 0.45
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      98
+     ],
+     [
+      239,
+      98
+     ],
+     [
+      239,
+      199
+     ],
+     [
+      16,
+      199
+     ]
+    ],
+    [
+     [
+      140,
+      200
+     ],
+     [
+      175,
+      200
+     ],
+     [
+      175,
+      215
+     ],
+     [
+      140,
+      215
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 20,
+     "y": 98,
+     "w": 50,
+     "h": 15
+    },
+    {
+     "x": 74,
+     "y": 98,
+     "w": 16,
+     "h": 6
+    },
+    {
+     "x": 128,
+     "y": 98,
+     "w": 20,
+     "h": 8
+    },
+    {
+     "x": 166,
+     "y": 98,
+     "w": 72,
+     "h": 27
+    },
+    {
+     "x": 54,
+     "y": 150,
+     "w": 38,
+     "h": 14
+    },
+    {
+     "x": 38,
+     "y": 157,
+     "w": 11,
+     "h": 5
+    },
+    {
+     "x": 97,
+     "y": 157,
+     "w": 11,
+     "h": 5
+    },
+    {
+     "x": 206,
+     "y": 178,
+     "w": 30,
+     "h": 14
+    },
+    {
+     "x": 24,
+     "y": 182,
+     "w": 26,
+     "h": 10
+    }
+   ],
+   "spots": [
+    {
+     "id": "vecino",
+     "at": [
+      112,
+      124
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      158,
+      192
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 140,
+      "y": 206,
+      "w": 36,
+      "h": 10
+     },
+     "to": "vgb.screen.hillside_upper_01",
+     "spawn": "from_casa_lamina"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 224,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}

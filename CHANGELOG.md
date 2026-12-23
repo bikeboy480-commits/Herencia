@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Villagers in the last empty outdoor areas: small market (6 vendors, 6 passers-by), arrival area (8 people beside the animals) and grotto (2), all on the eight-way walk sheets with day, dusk, night and dawn routines. `routines/market.json`, `routines/grotto.json`; `capture_crowds.gd` covers them.
 - Camera views (D-075): painted screens may list `views` {area, show}; in the area the camera eases back to show a whole wall, then returns to following. The church's back wall is in sight again from the front of the pews. `PixelCamera2D.set_views`, validator `E_VIEW_SIZE`, `E_VIEW_FEET`, `tools/godot/capture_church_view.gd`.
 - Faint player behind houses (D-074): when a house, stall or roof hides the player, they show through it faintly with a light edge; the house stays solid. `ghost.gdshader`, `tools/godot/capture_behind_houses.gd`. The church terrace flower stall moved from the lane foot to the bell tower.
 - Walk path audit: `tools/art/walk_audit.py` draws where feet may go on every painted section and lists what is wrong; the validator runs the same checks (`W_WALK_*`), accepted findings in `art/walk/accepted.json`, doc `docs/painted/walk-paths.md`. First pass fixed the market, grotto, climbing lane, square, church terrace, arrival and main street walk areas.

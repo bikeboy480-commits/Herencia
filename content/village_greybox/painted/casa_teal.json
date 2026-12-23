@@ -1,0 +1,226 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.casa_teal_01",
+   "section": "vgb.section.casa_teal",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    352,
+    224
+   ],
+   "image": "assets/painted/casa_teal/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/casa_teal/front_chair_back_left.png",
+     "base_y": 146
+    },
+    {
+     "image": "assets/painted/casa_teal/front_chair_back_right.png",
+     "base_y": 146
+    },
+    {
+     "image": "assets/painted/casa_teal/front_half_wall.png",
+     "base_y": 160
+    },
+    {
+     "image": "assets/painted/casa_teal/front_table.png",
+     "base_y": 165
+    },
+    {
+     "image": "assets/painted/casa_teal/front_chair_front.png",
+     "base_y": 176
+    },
+    {
+     "image": "assets/painted/casa_teal/front_kitchen_table.png",
+     "base_y": 194
+    },
+    {
+     "image": "assets/painted/casa_teal/front_plant.png",
+     "base_y": 196
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      88,
+      120
+     ],
+     "radius": 100,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      236,
+      130
+     ],
+     "radius": 130,
+     "strength": 0.45
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      98
+     ],
+     [
+      335,
+      98
+     ],
+     [
+      335,
+      207
+     ],
+     [
+      16,
+      207
+     ]
+    ],
+    [
+     [
+      232,
+      208
+     ],
+     [
+      269,
+      208
+     ],
+     [
+      269,
+      223
+     ],
+     [
+      232,
+      223
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 24,
+     "y": 98,
+     "w": 104,
+     "h": 10
+    },
+    {
+     "x": 127,
+     "y": 98,
+     "w": 9,
+     "h": 62
+    },
+    {
+     "x": 148,
+     "y": 98,
+     "w": 54,
+     "h": 12
+    },
+    {
+     "x": 252,
+     "y": 98,
+     "w": 36,
+     "h": 9
+    },
+    {
+     "x": 304,
+     "y": 98,
+     "w": 26,
+     "h": 8
+    },
+    {
+     "x": 164,
+     "y": 141,
+     "w": 11,
+     "h": 5
+    },
+    {
+     "x": 186,
+     "y": 141,
+     "w": 11,
+     "h": 5
+    },
+    {
+     "x": 156,
+     "y": 147,
+     "w": 50,
+     "h": 18
+    },
+    {
+     "x": 175,
+     "y": 171,
+     "w": 11,
+     "h": 5
+    },
+    {
+     "x": 312,
+     "y": 188,
+     "w": 14,
+     "h": 8
+    },
+    {
+     "x": 36,
+     "y": 180,
+     "w": 44,
+     "h": 14
+    }
+   ],
+   "spots": [
+    {
+     "id": "senora",
+     "at": [
+      88,
+      122
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      251,
+      200
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 232,
+      "y": 214,
+      "w": 38,
+      "h": 10
+     },
+     "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_casa_teal"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 320,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}

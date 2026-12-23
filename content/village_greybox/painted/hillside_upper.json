@@ -1353,6 +1353,11 @@
      "id": "from_square",
      "at": [1294, 690],
      "facing": "left"
+    },
+    {
+     "id": "from_casa_lamina",
+     "at": [253, 496],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -1388,6 +1393,17 @@
      },
      "to": "vgb.screen.square_04",
      "spawn": "from_hillside"
+    },
+    {
+     "id": "to_casa_lamina",
+     "rect": {
+      "x": 240,
+      "y": 480,
+      "w": 26,
+      "h": 6
+     },
+     "to": "vgb.screen.casa_lamina_01",
+     "spawn": "from_street"
     }
    ],
    "tags": [

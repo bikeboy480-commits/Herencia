@@ -1,0 +1,35 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.casa_lamina",
+   "section": "vgb.section.casa_lamina",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "vecino",
+     "sprite": "vgb.spr.hombre_1",
+     "speed": 0,
+     "start": [
+      112,
+      124
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
