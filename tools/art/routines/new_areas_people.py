@@ -93,6 +93,19 @@ OUT['hillside_upper']=[
    walker('ninos_tinaco','vgb.spr.nino_3',52,[(830,440),(700,455),(780,380),(890,440)],plaza,A),
    walker('sube_del_centro','vgb.spr.mujer_3',24,[plaza,(1058,680),(1062,440),(400,460),(250,640),(400,460),(1062,440),(1058,680)],plaza,A,waits={3:('down',4)}),
    walker('baja_a_la_capilla','vgb.spr.hombre_3',26,[mercado,(1070,300),(1070,440),(380,470),(242,700),(380,470),(1070,440),(1070,300)],mercado,A)]
+# --- school and basketball court ---
+A=Author('school_court',{})
+calle=(16,226); calle2=(16,428); rio=(16,644); reja=(443,280); salon=(618,199)
+OUT['school_court']=[
+   stand('vende_antojitos','vgb.spr.res_food',(650,302),'left',A,home=calle),
+   stand('maestra','vgb.spr.mujer_4',(840,212),'down',A,home=reja),
+   walker('ninos_patio_1','vgb.spr.nino_1',52,[(690,215),(840,240),(980,262),(720,235)],reja,A),
+   walker('ninos_patio_2','vgb.spr.nino_4',50,[(960,255),(700,225),(620,215),(860,245)],reja,A),
+   walker('juega_cancha_1','vgb.spr.nino_2',54,[(500,450),(650,500),(840,470),(700,530)],calle2,A),
+   walker('juega_cancha_2','vgb.spr.nino_3',54,[(860,470),(720,460),(520,510),(640,440)],calle2,A),
+   errand('compra_antojo','vgb.spr.mujer_2',26,calle,(574,304),A,wait=10,stay='up'),
+   walker('vuelta_al_rio','vgb.spr.hombre_1',26,[rio,(640,640),(1070,630),(1060,400),(700,318),(256,300),(256,430)],rio,A,waits={2:('down',5)}),
+   stand('mira_el_juego','vgb.spr.hombre_4',(705,322),'down',A,home=calle)]
 for name,people in OUT.items():
     bad=[]
     for p in people:
