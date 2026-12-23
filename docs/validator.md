@@ -79,6 +79,8 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | E_FIRST_LOOK_SIZE / E_FIRST_LOOK_BOUNDS / E_FIRST_LOOK_PATH | First-look shot (D-065): canvas smaller than the 640x360 view, or a light layer not the canvas size; the view at a path key reaches past the canvas; keys do not start at t 0 or run forward, or the shot is over 20 s. The canvas must also be opaque (`E_PAINTED_ALPHA`) and in the screen palette (`E_PAINTED_PALETTE`) |
 | E_DOOR_STATE / E_DOOR_EXIT / E_DOOR_SIGN / E_DOOR_IMAGE | Building ledger door (D-062): an open door lacks `interior` or `exit`, a door that is not open names an exit, a `closed_sign` door lacks `sign`; the exit is more than 16 px from the door; the sign is not on the door or has no `read_at`; `open_image` is not the door rect's size |
 | E_STAIRS_OFF_GROUND | Stair flight (docs/painted/stairs.md) whose area and mask cover no open ground. An area point outside the screen is E_PAINTED_BOUNDS; a mask not the screen size is E_PAINTED_SIZE |
+| E_VIEW_SIZE | Camera view (docs/painted/doors.md "Views") whose `show` is larger than the 640x360 game view |
+| E_VIEW_FEET | Camera view whose `area` has no open ground, or whose `show` leaves out open ground in the area |
 | E_EXIT_RETURN | Exit into another painted section with no exit of that section leading back, and not marked `one_way` (D-062) |
 | E_EXIT_HOURS | Exit with `hours` whose open equals close, with no `closed_sign` on its screen, or whose closed sign has no `read_at`; or a `closed_sign` without hours (D-070) |
 | E_CUTOUT_CLOSED | Cutout `while_closed` names no exit with `hours` in its section (D-070) |

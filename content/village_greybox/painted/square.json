@@ -1075,6 +1075,26 @@
      "w": 70,
      "h": 40
     }
+   ],
+   "spawns": [
+    {
+     "id": "from_hillside",
+     "at": [20, 346],
+     "facing": "right"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_hillside",
+     "rect": {
+      "x": 0,
+      "y": 316,
+      "w": 6,
+      "h": 64
+     },
+     "to": "vgb.screen.hillside_upper_01",
+     "spawn": "from_square"
+    }
    ]
   },
   {

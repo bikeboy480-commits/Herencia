@@ -386,7 +386,10 @@ func _backdrop() -> void:
 		mat.set_shader_parameter("rect_size", whole)
 		mat.set_shader_parameter("room_pos", Vector2(ROOM_MARGIN, ROOM_MARGIN))
 		mat.set_shader_parameter("room_size", Vector2(size))
-		mat.set_shader_parameter("reach", room_fade)
+		var reach := room_fade
+		if _views().any(func(v): return (v["show"] as Rect2i).position.y <= 0):
+			reach.y = 0.0  # a view shows the back wall to its top: keep it clear of the shade
+		mat.set_shader_parameter("reach", reach)
 		mat.set_shader_parameter("shade", ROOM_BACKDROP)
 		edge.material = mat
 		edge.position = -Vector2(ROOM_MARGIN, ROOM_MARGIN)
@@ -412,9 +415,22 @@ func _backdrop() -> void:
 func _room_view() -> void:
 	var win := get_window()
 	var z := room_zoom(ScreenMetrics.integer_scale(win.size), indoor_zoom if closeup else 1.0)
-	camera.zoom = Vector2(z, z)
+	camera.set_views(_views(), z)
 	win.content_scale_mode = (Window.CONTENT_SCALE_MODE_VIEWPORT if is_equal_approx(z, roundf(z))
 			else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
+
+
+## The screens' camera views (docs/painted/doors.md "Views") in section pixels.
+func _views() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for sc in screens:
+		for v in sc.get("views", []):
+			var a: Dictionary = v["area"]
+			var s: Dictionary = v["show"]
+			out.append({"id": str(v["id"]),
+				"area": Rect2(_origin(sc) + Vector2(a["x"], a["y"]), Vector2(a["w"], a["h"])),
+				"show": Rect2i(Vector2i(_origin(sc)) + Vector2i(s["x"], s["y"]), Vector2i(s["w"], s["h"]))})
+	return out
 
 
 ## The zoom for `want` at integer window scale `scale`: world pixels cover a whole number of

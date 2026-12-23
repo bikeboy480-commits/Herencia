@@ -1,0 +1,23 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). rect = the opening itself [x0, y0, x1, y1), inside its frame; kinds and options in tools/art/night_kit.py. The street lamps come from LAMPS in build_hillside_upper.py. No source, no light.",
+ "sources": [
+  {"id": "tin_w", "kind": "window", "rect": [184, 407, 206, 421], "panes": [4, 2]},
+  {"id": "tin_door", "kind": "bulb", "at": [252, 397]},
+  {"id": "coral_w", "kind": "window", "rect": [541, 358, 566, 373], "panes": [4, 2]},
+  {"id": "coral_door", "kind": "bulb", "at": [489, 351]},
+  {"id": "teal_w", "kind": "window", "rect": [690, 340, 715, 356], "panes": [4, 2]},
+  {"id": "teal_door", "kind": "bulb", "at": [654, 334]},
+  {"id": "yellow_w", "kind": "window", "rect": [502, 592, 525, 608], "panes": [4, 2]},
+  {"id": "yellow_door", "kind": "bulb", "at": [474, 584]},
+  {"id": "rose_w", "kind": "window", "rect": [673, 590, 701, 605], "panes": [4, 2]},
+  {"id": "rose_door", "kind": "bulb", "at": [624, 583]},
+  {"id": "blue_w", "kind": "window", "rect": [850, 589, 874, 605], "panes": [4, 2]},
+  {"id": "blue_door", "kind": "bulb", "at": [814, 581]},
+  {"id": "west_door", "kind": "bulb", "at": [47, 552]},
+  {"id": "east_upper_w", "kind": "window", "rect": [1265, 128, 1293, 145], "panes": [4, 2]},
+  {"id": "orange_w", "kind": "window", "rect": [1256, 306, 1287, 323], "panes": [4, 2]},
+  {"id": "orange_door", "kind": "bulb", "at": [1195, 299]},
+  {"id": "east_rose_w", "kind": "window", "rect": [1258, 583, 1292, 597], "panes": [4, 2]},
+  {"id": "east_rose_door", "kind": "bulb", "at": [1202, 574]}
+ ]
+}
