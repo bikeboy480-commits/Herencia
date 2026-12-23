@@ -35,6 +35,7 @@ List the source; never paint a glow. `tools/art/night_kit.py` draws all of it th
 | `bulb` | over a door | 3 px fixture | 60, 0.8 |
 | `candles` | flames only | 1 x 3 px each | 48, 0.7, flickers |
 | `post` / `wall` / `low` | street lamp / wall lantern / pier or stair lantern | its glass | 140, 0.95 / 90, 1.0 / 70, 0.8 |
+| `flood` | sports floodlight on a tall pole; `aim` is the ground it lights; leave `rect` out when it is seen from behind | its glass | 170, 0.8 |
 
 `rect` is the opening itself, inside its frame. Exact colours, halo strengths and options are the constants at the top of `night_kit.py`; change them there and rebuild, never per section. Relight without a full rebuild: `python tools/art/night_kit.py <section>`.
 

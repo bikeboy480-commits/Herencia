@@ -53,11 +53,12 @@ LIGHTS = {
     "bulb": {"radius": 60, "strength": 0.8, "height": 45},        # bulb over a door
     "shop": {"radius": 90, "strength": 0.9, "height": 45},
     "open": {"radius": 64, "strength": 0.8, "height": 40},
+    "flood": {"radius": 170, "strength": 0.8, "height": 110},     # sports floodlight: lights what it is aimed at
     "candles": {"radius": 48, "strength": 0.7, "height": 14, "flicker": True},
 }
 SHAPED = 1.35               # screens lit by shape (a normal layer) take less light per lamp
 LANTERNS = ("post", "wall", "low")
-KINDS = ("window", "shop", "room", "open", "tracery", "tube", "bulb", "candles") + LANTERNS
+KINDS = ("window", "shop", "room", "open", "tracery", "tube", "bulb", "flood", "candles") + LANTERNS
 
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
@@ -294,6 +295,8 @@ def light_of(s: dict) -> dict | None:
         return None
     if s["kind"] == "bulb":
         at = [s["at"][0], s["at"][1] + 2]
+    elif s["kind"] == "flood":         # the pool lies where the lamp points, not round the pole
+        at = list(s["aim"])
     elif "rect" not in s and "at" in s:
         at = list(s["at"])
     elif s["kind"] == "candles":

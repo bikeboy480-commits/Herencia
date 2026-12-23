@@ -180,6 +180,14 @@
    ],
    "batch": "hillside upper chat-v1 (2026-12-22): Chat's painterly ground, same as the lower half; revisit with the B7 fix"
   },
+  "village_greybox:assets/painted/school_court/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "school and court chat-v1 (2026-12-23): Chat's painterly ground, same as the hillside; revisit with the B7 fix"
+  },
   "village_greybox:assets/painted/riverside_west/ground.png": {
    "miss": [
     "shades",
