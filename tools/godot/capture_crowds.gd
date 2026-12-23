@@ -1,4 +1,4 @@
-## Screenshots of the main street and square crowds by day, at dusk and at night (D-072): people
+## Screenshots of the outdoor crowds (main street, square, market, arrival, grotto) by day, at dusk and at night (D-072): people
 ## follow their routine for the part of the day. Each time is reached by running the crowd for a
 ## few seconds first, so people are mid-routine.
 ##   xvfb-run godot --path game --rendering-driver opengl3 --script res://../tools/godot/capture_crowds.gd -- <out_dir>
@@ -8,6 +8,9 @@ const TIMES := {"day": [10.5, 8.0], "dusk": [17.2, 5.0], "night": [20.2, 22.0]}
 const VIEWS := {
 	"main_street": ["vgb.screen.main_street_01", "from_square", [Vector2(346, 190), Vector2(300, 560)]],
 	"square": ["vgb.screen.square_01", "start", [Vector2(1000, 560), Vector2(420, 420), Vector2(1500, 860)]],
+	"market": ["vgb.screen.market_01", "start", [Vector2(560, 300)]],
+	"arrival": ["vgb.screen.arrival_02", "bus_stop", [Vector2(400, 260), Vector2(860, 240)]],
+	"grotto": ["vgb.screen.grotto_01", "from_terrace", [Vector2(200, 640)]],
 }
 
 var out := ""
