@@ -25,7 +25,15 @@ Each discipline develops independently within Herencia's established creative fo
 | Content Director / Headquarters | Creative direction, continuity and integration |
 | Technical Director | Architecture, implementation, all in-game art production, Herencia-48 and production feasibility |
 
-The Technical Director role is held by Claude. Headquarters is the Narrative & Content Director role held by ChatGPT. Creative specialists execute delegated assignments under Headquarters; Matt retains final creative authority. Specialist conversations cannot execute work merely because a GitHub comment has been posted. Invoke the appropriate existing conversation for the assignment; use GitHub to exchange durable handoffs and verify submissions.
+The Technical Director role is held by Claude. Headquarters is the Narrative & Content Director role held by ChatGPT. Creative specialists execute delegated assignments under Headquarters; Matt retains final creative authority.
+
+## Headquarters delegation
+
+Headquarters uses native subagents for ChatGPT specialist assignments. Check the [private coordination issue](https://github.com/bikeboy480-commits/herencia-content/issues/85) and open work first. Continue with the assigned native specialist when available. Otherwise start a native subagent for the role in the current session.
+
+Pass the actual brief, accessible source files, scope, deliverables and approval boundaries. Confirm the specialist opened the inputs before recording an accepted handoff. A GitHub comment alone does not start an agent. Return results in the originating conversation and record spoiler-safe status and verification in the private issue.
+
+Do not open ChatGPT in a browser, start a separate chat or initiate sign-in to delegate work. If native delegation is unavailable, complete work that is possible in the current session and report any remaining blocker.
 
 ## Shared rules (apply to every specialist)
 
