@@ -464,8 +464,8 @@ def tlapaleria() -> tuple[Room, list[str]]:
     return r, notes
 
 
-def write_data(name: str, r: Room) -> None:
-    """painted/<room>.json, routines/<room>.json and the world plan entry."""
+def write_data(name: str, r: Room, over: bool = True, links: list | None = None) -> None:
+    """painted/<room>.json, routines/<room>.json and the world plan entry. over: the room has an overhead layer."""
     pack = ROOT.parents[1]
     scr, sec = f"vgb.screen.{name}_01", f"vgb.section.{name}"
     ex, ey, ew, eh = r.exit
@@ -485,6 +485,8 @@ def write_data(name: str, r: Room) -> None:
                        "windows": [], "roof_kind": "flat"} for i, (x, y, w, h), doors in r.backs],
         "tags": ["sandbox", "interior"],
     }
+    if not over:
+        del screen["overhead"]
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     (pack / "painted" / f"{name}.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
@@ -496,7 +498,7 @@ def write_data(name: str, r: Room) -> None:
     (pack / "routines" / f"{name}.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     plan_path = pack / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
-    entry = {"id": sec, "area": "vgb.area.main_village", "status": "data", "links": ["vgb.section.main_street"],
+    entry = {"id": sec, "area": "vgb.area.main_village", "status": "data", "links": links or ["vgb.section.main_street"],
              "screens_estimate": 1, "tags": ["sandbox"], "screens": [{"id": scr, "origin": [0, 0], "size": [r.W, r.H]}]}
     ids = [x["id"] for x in plan["sections"]]
     if sec in ids:

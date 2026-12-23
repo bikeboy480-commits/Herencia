@@ -1,0 +1,35 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.capilla",
+   "section": "vgb.section.capilla",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "rezando",
+     "sprite": "vgb.spr.abuela_3",
+     "speed": 0,
+     "start": [
+      128,
+      146
+     ],
+     "routine": {
+      "day": [
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

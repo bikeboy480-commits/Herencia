@@ -165,11 +165,25 @@ class Scene:
 
     # ---------------------------------------------------------------- render
     def render(self, out, name, window, scale=2.0, samples=20):
-        scn = self.scn
-        for col, (v, f) in self.parts.items():
+        self.objects(self.parts)
+        self.stage(window, scale, samples)
+        self.scn.render.filepath = str(out / f'{name}-model-2x.png')
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / f'{name}.blend'))
+        json.dump(dict(window=list(window), scale=scale, marks=self.marks), open(out / f'{name}-marks.json', 'w'), indent=1)
+        bpy.ops.render.render(write_still=True)
+
+    def objects(self, parts):
+        """One mesh object per colour of parts; returns them."""
+        out = []
+        for col, (v, f) in parts.items():
             me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); me.update()
-            o = bpy.data.objects.new('m', me); scn.collection.objects.link(o); o.parent = self.root
-            o.data.materials.append(self.mat(col))
+            o = bpy.data.objects.new('m', me); self.scn.collection.objects.link(o); o.parent = self.root
+            o.data.materials.append(self.mat(col)); out.append(o)
+        return out
+
+    def stage(self, window, scale, samples):
+        """Sun, sky, render settings and the game camera over window."""
+        scn = self.scn
         sd = bpy.data.lights.new('sun', 'SUN'); sd.energy = 4.5; sd.angle = math.radians(2)
         sun = bpy.data.objects.new('sun', sd); scn.collection.objects.link(sun)
         sun.rotation_euler = Vector((-0.5, 0.55, 0.75)).to_track_quat('Z', 'Y').to_euler()
@@ -188,10 +202,6 @@ class Scene:
         up = Vector((0, math.sin(TH), math.cos(TH))); fwd = Vector((0, math.cos(TH), -math.sin(TH)))
         cam.location = Vector(((SX0 + SX1) / 2 / 26, 0, 0)) + up * (-((SY0 + SY1) / 2) / 26.0) - fwd * 900
         scn.render.resolution_x, scn.render.resolution_y = int((SX1 - SX0) * scale), int((SY1 - SY0) * scale)
-        scn.render.filepath = str(out / f'{name}-model-2x.png')
-        bpy.ops.wm.save_as_mainfile(filepath=str(out / f'{name}.blend'))
-        json.dump(dict(window=list(window), scale=scale, marks=self.marks), open(out / f'{name}-marks.json', 'w'), indent=1)
-        bpy.ops.render.render(write_still=True)
 
 
 def frame(O, U, F):

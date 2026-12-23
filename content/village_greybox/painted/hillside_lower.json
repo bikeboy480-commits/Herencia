@@ -1367,6 +1367,16 @@
      "id": "from_main_street",
      "at": [1294, 672],
      "facing": "left"
+    },
+    {
+     "id": "from_casa_teal",
+     "at": [804, 360],
+     "facing": "down"
+    },
+    {
+     "id": "from_capilla",
+     "at": [334, 290],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -1424,6 +1434,28 @@
      },
      "to": "vgb.screen.main_street_01",
      "spawn": "from_hillside"
+    },
+    {
+     "id": "to_casa_teal",
+     "rect": {
+      "x": 791,
+      "y": 345,
+      "w": 26,
+      "h": 6
+     },
+     "to": "vgb.screen.casa_teal_01",
+     "spawn": "from_street"
+    },
+    {
+     "id": "to_capilla",
+     "rect": {
+      "x": 321,
+      "y": 274,
+      "w": 26,
+      "h": 6
+     },
+     "to": "vgb.screen.capilla_01",
+     "spawn": "from_street"
     }
    ],
    "tags": [

@@ -1,0 +1,236 @@
+{
+ "$schema": "../../../schemas/painted.schema.json",
+ "kind": "painted",
+ "schema_version": "0.1",
+ "screens": [
+  {
+   "id": "vgb.screen.capilla_01",
+   "section": "vgb.section.capilla",
+   "origin": [
+    0,
+    0
+   ],
+   "size": [
+    208,
+    312
+   ],
+   "image": "assets/painted/capilla/ground.png",
+   "cutouts": [
+    {
+     "image": "assets/painted/capilla/front_flower_stand.png",
+     "base_y": 130
+    },
+    {
+     "image": "assets/painted/capilla/front_candle_stand.png",
+     "base_y": 132
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_left_1.png",
+     "base_y": 172
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_right_1.png",
+     "base_y": 172
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_left_2.png",
+     "base_y": 204
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_right_2.png",
+     "base_y": 204
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_left_3.png",
+     "base_y": 236
+    },
+    {
+     "image": "assets/painted/capilla/front_bench_right_3.png",
+     "base_y": 236
+    },
+    {
+     "image": "assets/painted/capilla/front_alms_box.png",
+     "base_y": 276
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      104,
+      120
+     ],
+     "radius": 110,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      38,
+      126
+     ],
+     "radius": 50,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      104,
+      230
+     ],
+     "radius": 110,
+     "strength": 0.45
+    }
+   ],
+   "ground": [
+    [
+     [
+      16,
+      98
+     ],
+     [
+      191,
+      98
+     ],
+     [
+      191,
+      295
+     ],
+     [
+      16,
+      295
+     ]
+    ],
+    [
+     [
+      84,
+      296
+     ],
+     [
+      123,
+      296
+     ],
+     [
+      123,
+      311
+     ],
+     [
+      84,
+      311
+     ]
+    ]
+   ],
+   "solids": [
+    {
+     "x": 60,
+     "y": 98,
+     "w": 88,
+     "h": 22
+    },
+    {
+     "x": 24,
+     "y": 122,
+     "w": 26,
+     "h": 10
+    },
+    {
+     "x": 164,
+     "y": 122,
+     "w": 18,
+     "h": 8
+    },
+    {
+     "x": 26,
+     "y": 165,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 128,
+     "y": 165,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 26,
+     "y": 197,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 128,
+     "y": 197,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 26,
+     "y": 229,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 128,
+     "y": 229,
+     "w": 54,
+     "h": 7
+    },
+    {
+     "x": 150,
+     "y": 268,
+     "w": 14,
+     "h": 8
+    }
+   ],
+   "spots": [
+    {
+     "id": "rezando",
+     "at": [
+      128,
+      146
+     ],
+     "solid": true
+    }
+   ],
+   "spawns": [
+    {
+     "id": "from_street",
+     "at": [
+      104,
+      288
+     ],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_street",
+     "rect": {
+      "x": 84,
+      "y": 302,
+      "w": 40,
+      "h": 10
+     },
+     "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_capilla"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "back_wall",
+     "wall": {
+      "x": 16,
+      "y": 8,
+      "w": 176,
+      "h": 90
+     },
+     "storeys": 1,
+     "doors": [],
+     "windows": [],
+     "roof_kind": "flat"
+    }
+   ],
+   "tags": [
+    "sandbox",
+    "interior"
+   ]
+  }
+ ]
+}
