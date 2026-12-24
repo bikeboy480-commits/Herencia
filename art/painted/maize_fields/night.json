@@ -1,0 +1,10 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). Both houses have lit windows and a bulb over the door. The street lamps come from LAMPS in build_maize_fields.py. The tool shed, the corn crib and the fields stay dark. No source, no light.",
+ "sources": [
+  {"id": "block_w", "kind": "window", "rect": [464, 111, 492, 139], "panes": [3, 2]},
+  {"id": "block_e", "kind": "window", "rect": [529, 111, 558, 139], "panes": [3, 2]},
+  {"id": "block_door", "kind": "bulb", "at": [585, 96]},
+  {"id": "porch_e", "kind": "window", "rect": [989, 117, 1011, 139], "panes": [2, 2]},
+  {"id": "porch_door", "kind": "bulb", "at": [932, 118]}
+ ]
+}

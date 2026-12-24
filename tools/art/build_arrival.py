@@ -47,9 +47,17 @@ CELLS = {1: (0, 0), 2: (656, 0), 3: (0, 352), 4: (656, 352)}
 CUT_SCREEN = {"c3r7": 1, "c4r7": 2, "c3r8": 3, "c4r8": 4}
 
 EXTRA = {
-    1: {"spawns": [{"id": "from_main_street", "at": [346, 24], "facing": "down"}],
+    1: {"spawns": [{"id": "from_main_street", "at": [346, 24], "facing": "down"},
+                   {"id": "from_fields", "at": [14, 88], "facing": "right"}],
         "exits": [{"id": "to_main_street", "rect": {"x": 296, "y": 0, "w": 100, "h": 6},
-                   "to": "vgb.screen.main_street_03", "spawn": "from_arrival"}]},
+                   "to": "vgb.screen.main_street_03", "spawn": "from_arrival"},
+                  # the grass behind the farmhouse goes on west to the maize fields
+                  {"id": "to_fields", "rect": {"x": 0, "y": 20, "w": 6, "h": 180},
+                   "to": "vgb.screen.maize_fields_01", "spawn": "from_arrival"}]},
+    # so does the footpath through the farm's own maize
+    3: {"spawns": [{"id": "from_fields", "at": [18, 120], "facing": "right"}],
+        "exits": [{"id": "to_fields", "rect": {"x": 0, "y": 112, "w": 6, "h": 16},
+                   "to": "vgb.screen.maize_fields_01", "spawn": "from_arrival_low"}]},
     2: {"spawns": [{"id": "bus_stop", "at": [204, 200], "facing": "down"}]},
 }
 
@@ -148,7 +156,7 @@ def main() -> None:
     plan_path = PACK / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 4,
-             "links": ["vgb.section.main_street"], "palette": PALETTE,
+             "links": ["vgb.section.main_street", "vgb.section.maize_fields"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]
