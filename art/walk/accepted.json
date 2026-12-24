@@ -11,6 +11,9 @@
    {"check": "island", "at": [577, 594], "why": "sacristy, closed room"},
    {"check": "island", "at": [577, 693], "why": "closed corner behind the front wall"}
   ],
+  "vgb.section.cemetery": [
+   {"check": "roof", "at": [325, 443], "why": "shaded earth under the gate, not a roof"}
+  ],
   "vgb.section.church_terrace": [
    {"check": "stairs", "at": [19, 838], "why": "the lane goes on in the climbing lane section; its foot turns right"},
    {"check": "water", "at": [36, 884], "why": "the only way across the stream until the drain is repainted (flag 191)"},
