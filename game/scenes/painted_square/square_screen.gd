@@ -69,6 +69,17 @@ const STUCK_REROUTE_S := 0.8
 const STUCK_GIVE_UP_S := 4.0
 ## How near the player must be to overhear a line said aloud.
 const HEAR_PX := 190.0
+## A talkable person notices the player this near (px), or this much beyond their own `reach`: they
+## stop, turn to the player and say their `greet` line.
+const NOTICE_PX := 64.0
+const NOTICE_PAST_REACH := 16.0
+## The player must be this much further away before the person notices them again.
+const NOTICE_LEAVE_PX := 24.0
+## A walker waits this long (s) for the player to start talking, and this long after a talk.
+const MEET_WAIT_S := 6.0
+const AFTER_TALK_S := 2.5
+## A person greets again only after this long (s).
+const GREET_AGAIN_S := 30.0
 ## How far (px) nearest_ground looks pixel by pixel before falling back to the outline edges.
 const NEAR_SEARCH := 24
 ## Room view (docs/painted/doors.md "Room view"): how much closer than the street a room is drawn.
@@ -294,7 +305,7 @@ func _ready() -> void:
 	menu_layer.add_child(menu)
 	_apply_settings()
 	for w in walkers:
-		talk.add_person(str(w["id"]), w["who"], w["entry"])
+		make_talkable(w)
 	readout = Label.new()
 	readout.add_theme_font_override("font", load("res://assets/fonts/departure_mono/DepartureMono-Regular.otf"))
 	readout.add_theme_font_size_override("font_size", 11)
@@ -1069,7 +1080,8 @@ func live(delta: float) -> void:
 	for w in walkers:
 		if w["phase"] != part and (talk == null or talk.partner.is_empty() or talk.partner["who"] != w["who"]):
 			_switch_routine(w, part)
-		_round(w, delta)
+		if not _meet(w, delta):
+			_round(w, delta)
 		_tick_speech(w, delta)
 
 
@@ -1275,6 +1287,49 @@ func _point(where) -> Vector2:
 		return Vector2.ZERO
 	var p: Array = list[rng.randi_range(0, list.size() - 1)]
 	return Vector2(p[0], p[1])
+
+
+## Lets the player talk to a crowd person whose entry has a dialogue that can start.
+func make_talkable(w: Dictionary) -> bool:
+	w["talks"] = talk.add_person(str(w["id"]), w["who"], w["entry"])
+	return w["talks"]
+
+
+## A talkable person waits for the player who comes near: they stop, turn and greet. True while
+## their routine is held. A walker goes on after MEET_WAIT_S, so nobody is pinned for good; someone
+## standing keeps looking at the player, and turns back when the player leaves.
+func _meet(w: Dictionary, delta: float) -> bool:
+	if not w.get("talks", false):
+		return false
+	w["greet_in"] = maxf(0.0, float(w.get("greet_in", 0.0)) - delta)
+	var who: PlayerController = w["who"]
+	if talk.is_open():
+		if talk.partner.get("who") == who:
+			w["meet"] = AFTER_TALK_S
+			w["speech_left"] = 0.0  # the greeting has done its job
+		return false
+	var far := who.position.distance_to(player.position)
+	var near := maxf(NOTICE_PX, float(w["entry"].get("reach", 0.0)) + NOTICE_PAST_REACH)
+	if not w.has("meet"):
+		if first_look != null or not who.visible or far > near:
+			return false
+		w["meet"] = MEET_WAIT_S
+		w["faced"] = who.facing
+		if w["greet_in"] <= 0.0 and w["entry"].has("greet"):
+			w["greet_in"] = GREET_AGAIN_S
+			say(w, str(w["entry"]["greet"]))
+	elif not who.visible or far > near + NOTICE_LEAVE_PX:
+		if w["wait"] > 0.0:
+			who.facing = str(w["faced"])
+			who.step(Vector2.ZERO, delta)
+		w.erase("meet")
+		return false
+	w["meet"] = maxf(0.0, float(w["meet"]) - delta)
+	if w["meet"] <= 0.0 and w["wait"] <= 0.0:
+		return false
+	who.step(Vector2.ZERO, delta)
+	who.face_toward(player.position)
+	return w["meet"] > 0.0
 
 
 ## One person's routine: go walks straight there (sliding along edges), wait and work stand

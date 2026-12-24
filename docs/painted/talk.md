@@ -28,6 +28,10 @@ In a `routines` crowd (`schemas/routines.schema.json`), on the person:
   conversation. A person in range comes before a sign in reach.
 - The camera frames both people above the panel (it may leave the room's edge in small rooms).
   Both turn to face each other; the person's routine pauses and their facing is restored after.
+- A talkable person notices the player at 64 px (or 16 px past their `reach`): they stop, turn and say
+  their `greet` line (a text key, optional, shown over their head, at most every 30 s). A walker waits
+  6 s for the player to talk, then goes on; someone standing turns back when the player leaves (D-080).
+  Background people do none of this, so a greeting tells the player who will talk.
 - Esc (or the panel's leave button) ends it.
 
 ## Dialogue help (same as the village)
@@ -46,7 +50,6 @@ do not save progress yet (no save system there).
 
 - Encounter, stage and full-screen view nodes: the conversation ends there with a warning.
 - Saving (flags set by effects are lost when the scene changes) and autosave on area change.
-- Talking to a person who is walking (works, but there is no "wait for me" behaviour).
 
 ## Test content
 

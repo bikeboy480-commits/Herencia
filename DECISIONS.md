@@ -245,3 +245,6 @@ Matt (2026-12-23) saw style drift between areas on the full village map: three c
 
 ## D-079 Greener greens
 Matt (2026-12-23) found why new green trees looked pasted in: the grass was as yellow as the old trees. After seeing before and after pictures he approved turning the yellow in grass and leaves to green. This is the one exception to "keep Chat's colours, no scripted recolouring"; it covers plants only. The section builders apply it (`tools/art/greens.py`) between Chat's layers and the game palette, so Chat's files stay as painted and a rebuild keeps the change. Walls, corn, flowers, awnings and stone keep their colours, and some crowns turn olive so no area has a single green. Used by riverside west, both hillsides, the school, market, cemetery and climbing lane. New paintings are asked for in these greens instead.
+
+## D-080 Villagers who will talk stop and greet you
+Matt (2026-12-24) asked for outdoor villagers the player can talk to. Only people with a conversation react to the player: they stop, turn and say a short greeting, which is how the player tells them from the many background people. A walker waits 6 s, so nobody is pinned in place. ChatGPT writes the conversations and greetings (`docs/content/villager-talk-brief.md`), two villagers in each of five areas.
