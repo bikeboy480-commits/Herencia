@@ -6,7 +6,9 @@
 ##   title + status     how many flags wait to send, and why
 ##   thumbnail | note   type a note, or hold "Hold to talk" and say it (added to the note)
 ##             | Send  Cancel
-## With no GitHub token yet the note field asks for one instead ("Save").
+## A phone is set up once through the same sheet (open_setup, shown on the first start of the
+## village build and from the menu): paste the setup code, first name, English help yes or no.
+## Flags can be made before that; they wait on the phone.
 ## The owner routes touches and keys here first (handle_touch / handle_key) and gives the sheet
 ## the scene context when a flag is sent (context_provider). Text is English: a tester tool.
 class_name FlagSheet
@@ -14,6 +16,10 @@ extends Control
 
 signal opened
 signal closed
+## The tester chose whether to see English under the Spanish.
+signal english_chosen(on: bool)
+## A setup code brought the voice key, saved where the talk mic reads it.
+signal voice_key_saved
 
 const FONT_PATH := "res://assets/fonts/departure_mono/DepartureMono-Regular.otf"
 const BUTTON_SIZE := Vector2(44, 24)
@@ -36,6 +42,8 @@ var context_provider: Callable
 ## The menu button's rect (viewport px): the flag button sits just left of it.
 var menu_rect := Rect2(572, 10, 52, 24)
 var is_open := false
+## What the sheet shows: "note" (a flag), or the setup steps "code", "name", "english".
+var step := "note"
 var shot: Image
 var _thumb: ImageTexture
 var note: LineEdit
@@ -75,7 +83,6 @@ func _init() -> void:
 	box.content_margin_bottom = 0
 	for s in ["normal", "focus", "read_only"]:
 		note.add_theme_stylebox_override(s, box)
-	note.max_length = 400
 	note.context_menu_enabled = false
 	note.visible = false
 	note.text_submitted.connect(func(_t: String): _primary())
@@ -99,41 +106,93 @@ func _right_x() -> float:
 	return panel_rect().position.x + 8 + THUMB.x + 8
 
 
-## Buttons on the bottom row of the sheet, right to left: Cancel, Send / Save, and the mic.
+## Buttons on the bottom row of the sheet, right to left; the mic takes the room left over.
 func buttons() -> Dictionary:
 	var p := panel_rect()
 	var y := p.position.y + 54
 	var out := {}
 	var x := p.end.x - 8
-	var ids := ["cancel", "send"]
-	for id in ids:
+	for id in {"note": ["cancel", "send"], "code": ["skip", "paste"], "name": ["save_name"],
+			"english": ["english_no", "english_yes"]}[step]:
 		var w := font.get_string_size(_label(id), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 16
 		x -= w
 		out[id] = Rect2(x, y, w, 24)
 		x -= 6
-	if _has_good_token():
+	if step == "note":
 		out["mic"] = Rect2(_right_x(), y, x - _right_x(), 24)
 	return out
-
-
-## A token is saved and GitHub has not refused it (else the note field asks for a new one).
-func _has_good_token() -> bool:
-	return flags.has_token() and flags.state != "bad_token"
 
 
 func _label(id: String) -> String:
 	match id:
 		"cancel": return "Cancel"
-		"send": return "Send" if _has_good_token() else "Save"
+		"send": return "Send"
+		"skip": return "Later"
+		"paste": return "Paste the code"
+		"save_name": return "Next"
+		"english_yes": return "Yes, show English"
+		"english_no": return "No, just Spanish"
 		"mic":
 			if not speech.has_key():
-				return "No voice key: type it"
+				return "Type your note above"
 			if speech.listening:
 				return "Listening... let go to stop"
 			if speech.busy:
 				return "Hearing..."
 			return "Hold to talk"
 	return id
+
+
+func needs_setup() -> bool:
+	return not flags.has_token() or flags.tester == ""
+
+
+## Opens the setup steps: the code (skipped when a working token is here), name, English help.
+func open_setup() -> void:
+	if is_open:
+		return
+	shot = null
+	_thumb = null
+	is_open = true
+	_go("name" if flags.has_token() and flags.state != "bad_token" else "code")
+	opened.emit()
+
+
+func _go(to: String) -> void:
+	step = to
+	message = ""
+	note.text = flags.tester if step == "name" else ""
+	note.visible = step != "english"
+	_layout_note()
+	if step == "name" or step == "note":
+		note.grab_focus.call_deferred()
+	else:
+		note.release_focus()
+		DisplayServer.virtual_keyboard_hide()
+	queue_redraw()
+
+
+## Takes a pasted setup code (the whole text message is fine) or a bare flags token.
+func use_code(text: String) -> bool:
+	var code := PlaytestFlags.read_code(text)
+	if not flags.set_token(str(code.get("flags", text))):
+		message = "That is not the code. Copy the whole message again."
+		note.text = ""
+		queue_redraw()
+		return false
+	if str(code.get("voice", "")) != "":
+		speech.set_key(code["voice"])
+		voice_key_saved.emit()
+	_go("name")
+	return true
+
+
+## The text to send to another tester's phone, or "" when this phone has no token.
+func invite() -> String:
+	if not flags.has_token():
+		return ""
+	return ("Herencia setup: copy this whole message, open the game and tap Paste the code.\n"
+		+ PlaytestFlags.make_code(flags.token, speech.api_key))
 
 
 ## Takes the screenshot and opens the sheet.
@@ -148,13 +207,8 @@ func open() -> void:
 		small.resize(int(THUMB.x), int(THUMB.y), Image.INTERPOLATE_BILINEAR)
 		_thumb = ImageTexture.create_from_image(small)
 	is_open = true
-	message = ""
-	_layout_note()
-	note.text = ""
-	note.visible = true
-	note.grab_focus.call_deferred()
+	_go("note")
 	opened.emit()
-	queue_redraw()
 
 
 func close() -> void:
@@ -174,21 +228,32 @@ func close() -> void:
 
 func _layout_note() -> void:
 	var p := panel_rect()
-	note.secret = not _has_good_token()
-	note.placeholder_text = "What's wrong? Type or hold to talk" if _has_good_token() else "Paste your GitHub token, then Save"
-	note.position = Vector2(_right_x(), p.position.y + 28)
-	note.size = Vector2(p.end.x - 8 - _right_x(), 18)
+	var x := _right_x() if step == "note" else p.position.x + 8
+	note.secret = step == "code"
+	note.max_length = {"note": 400, "name": PlaytestFlags.NAME_CHARS}.get(step, 0)
+	note.placeholder_text = {"note": "What did you notice? Type or hold to talk",
+		"code": "Tap Paste the code (or paste it here)", "name": "Your first name or a nickname"}.get(step, "")
+	note.position = Vector2(x, p.position.y + 28)
+	note.size = Vector2(p.end.x - 8 - x, 18)
 
 
-## Send (or Save the token). Sending closes the sheet; the flag waits on the device until sent.
+## Enter in the field, or the step's main button. Sending closes the sheet; the flag waits on
+## the device until sent.
 func _primary() -> void:
-	if not _has_good_token():
-		var ok := flags.set_token(note.text)
-		note.text = ""
-		message = "Token saved." if ok else "That does not look like a GitHub token."
-		_layout_note()
-		queue_redraw()
-		return
+	match step:
+		"code":
+			use_code(note.text)
+			return
+		"name":
+			if note.text.strip_edges() == "":
+				message = "Type a name first."
+				queue_redraw()
+				return
+			flags.set_tester(note.text)
+			_go("english")
+			return
+		"english":
+			return
 	var ctx: Dictionary = context_provider.call() if context_provider.is_valid() else {}
 	flags.add(note.text, shot, ctx)
 	close()
@@ -225,7 +290,7 @@ func handle_touch(event: InputEvent) -> bool:
 	if event is InputEventScreenTouch:
 		var b := buttons()
 		if event.pressed:
-			if note.get_rect().grow(2).has_point(pos):
+			if note.visible and note.get_rect().grow(2).has_point(pos):
 				note.grab_focus()
 				DisplayServer.virtual_keyboard_show(note.text)
 				return true
@@ -248,8 +313,12 @@ func handle_touch(event: InputEvent) -> bool:
 		_pressed = ""
 		if id != "" and b.has(id) and (b[id] as Rect2).grow(8).has_point(pos):
 			match id:
-				"cancel": close()
-				"send": _primary()
+				"cancel", "skip": close()
+				"send", "save_name": _primary()
+				"paste": use_code(DisplayServer.clipboard_get())
+				"english_yes", "english_no":
+					english_chosen.emit(id == "english_yes")
+					close()
 		queue_redraw()
 	return true
 
@@ -265,9 +334,9 @@ func handle_key(event: InputEventKey) -> bool:
 		close()
 		return true
 	if event.physical_keycode == KEY_F5 and not event.echo:
-		if event.pressed:
+		if event.pressed and step == "note":
 			speech.start()
-		else:
+		elif not event.pressed:
 			speech.stop()
 		return true
 	return false
@@ -295,14 +364,24 @@ func _draw() -> void:
 	var p := panel_rect()
 	draw_rect(p, C_FILL)
 	draw_rect(p, C_INK, false, 2.0)
-	draw_string(font, p.position + Vector2(8, 16), "Flag for Claude", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_INK)
+	var title: String = {"note": "Flag this spot", "code": "Welcome to Herencia!", "name": "Who is playing?",
+		"english": "Show English under the Spanish?"}[step]
+	if step != "note" and message != "":
+		title = message
+	draw_string(font, p.position + Vector2(8, 16), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_INK)
 	var status := message if message != "" else flags.status_text()
+	if step != "note":
+		status = ""
 	var sw := font.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(font, Vector2(p.end.x - 8 - sw, p.position.y + 16), status, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_DIM)
-	var tr := Rect2(p.position + Vector2(8, 26), THUMB)
-	if _thumb != null:
-		draw_texture_rect(_thumb, tr, false)
-	draw_rect(tr, C_INK, false, 1.0)
+	if step == "english":
+		draw_string(font, p.position + Vector2(8, 41), "You can change this any time while talking to someone.",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_DIM)
+	if step == "note":
+		var tr := Rect2(p.position + Vector2(8, 26), THUMB)
+		if _thumb != null:
+			draw_texture_rect(_thumb, tr, false)
+		draw_rect(tr, C_INK, false, 1.0)
 	var b := buttons()
 	for id in b:
 		var br: Rect2 = b[id]

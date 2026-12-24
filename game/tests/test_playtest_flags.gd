@@ -161,8 +161,87 @@ func test_token_paste_is_checked_and_kept_on_device() -> String:
 		msg = "short junk accepted"
 	elif not f.set_token("  Bearer github_pat_" + "a".repeat(40) + "  "):
 		msg = "good token refused"
+	elif f.set_token("x".repeat(60)):
+		msg = "a voice key was taken for a GitHub token"
 	elif PlaytestFlags.load_token(KEY) != "github_pat_" + "a".repeat(40):
 		msg = "token not saved cleanly"
+	f.queue_free()
+	_clean()
+	return msg
+
+
+func test_setup_code_survives_a_text_message() -> String:
+	var pat := "github_pat_" + "aB3_".repeat(20)
+	var code := PlaytestFlags.make_code(pat, "voicekey+/123")
+	var got := PlaytestFlags.read_code("Hi! Herencia setup:\n%s\nSee you Saturday" % code)
+	if got != {"flags": pat, "voice": "voicekey+/123"}:
+		return "code did not survive"
+	for junk in ["", "hello", "HERENCIA1:", "HERENCIA1:abcde", "HERENCIA1:abcd", code.left(40)]:
+		if not PlaytestFlags.read_code(junk).is_empty():
+			return "junk or cut code accepted: %d chars" % junk.length()
+	return ""
+
+
+func test_setup_steps_set_up_a_phone() -> String:
+	var s := _scene()
+	await tree.process_frame
+	var fs: FlagSheet = s.flag_sheet
+	fs.speech.key_path = "user://test_flag_voice.cfg"
+	s.talk.speech.key_path = fs.speech.key_path
+	s.talk.settings.path = ""
+	s.talk.panel.english_help = false
+	_clean()
+	fs.flags.tester = ""
+	var msg := ""
+	# before setup a flag is still kept
+	fs.open()
+	fs.note.text = "early"
+	fs._primary()
+	if fs.flags.pending().size() != 1:
+		msg = "flag before setup was lost"
+	if fs.invite() != "":
+		msg = "invite without a token"
+	fs.open_setup()
+	if fs.use_code("not it") or fs.step != "code":
+		msg = "junk code accepted"
+	var pat := "github_pat_" + "c".repeat(60)
+	fs.use_code("Setup " + PlaytestFlags.make_code(pat, "v".repeat(40)))
+	if fs.step != "name" or fs.flags.token != pat:
+		msg = "code not taken"
+	if s.talk.speech.api_key != "v".repeat(40):
+		msg = "talk mic did not get the voice key"
+	fs.note.text = "Ana"
+	fs._primary()
+	if fs.step != "english" or PlaytestFlags.load_tester(KEY) != "Ana":
+		msg = "name not kept"
+	var b: Rect2 = fs.buttons()["english_yes"]
+	for down in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.position = b.get_center()
+		e.pressed = down
+		fs.handle_touch(e)
+	if fs.is_open or not s.talk.panel.english_help or fs.needs_setup():
+		msg = "setup did not finish"
+	var id := fs.flags.add("later", null, {"section": "s"})
+	if str(fs.flags.read(id)["context"].get("tester")) != "Ana":
+		msg = "flag lacks the tester"
+	if PlaytestFlags.read_code(fs.invite()) != {"flags": pat, "voice": "v".repeat(40)}:
+		msg = "invite does not carry the setup"
+	DirAccess.remove_absolute(fs.speech.key_path)
+	s.queue_free()
+	_clean()
+	return msg
+
+
+func test_shared_token_limits_retry_instead_of_asking_again() -> String:
+	var f := _flags()
+	f.token = "t"
+	f._step = {"step": "issue", "id": "x"}
+	f._on_response(HTTPRequest.RESULT_SUCCESS, 403, PackedStringArray(), "{\"message\": \"You have exceeded a secondary rate limit\"}".to_utf8_buffer())
+	var msg := "" if f.state == "error" else "rate limit read as %s" % f.state
+	f._on_response(HTTPRequest.RESULT_SUCCESS, 401, PackedStringArray(), "{}".to_utf8_buffer())
+	if f.state != "bad_token":
+		msg = "refused token read as %s" % f.state
 	f.queue_free()
 	_clean()
 	return msg
