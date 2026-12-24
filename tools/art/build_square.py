@@ -5,7 +5,8 @@
 The square is painted as ONE canvas (docs/ART_STANDARDS.md section 2): art/painted/square/ holds
 the section layers in section pixels (2000 x 1088):
 
-- ground.png      the ground painting (materials laid by script, facades, roofs)
+- ground.png      the ground painting (materials laid by script, facades, roofs; the church stair and wall at the top
+                  are the church terrace's own pixels, laid by square_church_stair.py)
 - overhead.png    wires and papel picado strings drawn over people
 - night.json      what lights up at night (night_kit.py draws the glow and places the lights)
 - walk.png        where feet may go (white), on a 4 px grid so every screen cuts it the same way
@@ -227,6 +228,7 @@ def main() -> None:
     for sec in plan["sections"]:
         if sec["id"] == SECTION:
             sec["screens"] = [{"id": s["id"], "origin": s["origin"]} for s in screens]
+            sec["palette"] = "vgb.palette.arrival"  # village colours plus the church terrace's stone (square_church_stair.py)
     by_cell = {cell: screens[i] for i, cell in enumerate(ORDER)}
     joins = [j for j in plan.get("joins", []) if not j["id"].startswith("vgb.join.square_")]
     for (c, r), a in sorted(by_cell.items(), key=lambda kv: (kv[0][1], kv[0][0])):

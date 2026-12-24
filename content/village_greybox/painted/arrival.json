@@ -221,6 +221,11 @@
      "id": "from_main_street",
      "at": [346, 24],
      "facing": "down"
+    },
+    {
+     "id": "from_fields",
+     "at": [14, 88],
+     "facing": "right"
     }
    ],
    "exits": [
@@ -233,6 +238,17 @@
       "h": 6
      },
      "to": "vgb.screen.main_street_03",
+     "spawn": "from_arrival"
+    },
+    {
+     "id": "to_fields",
+     "rect": {
+      "x": 0,
+      "y": 20,
+      "w": 6,
+      "h": 180
+     },
+     "to": "vgb.screen.maize_fields_01",
      "spawn": "from_arrival"
     }
    ]
@@ -663,6 +679,26 @@
      [687, 383],
      [260, 383]
     ]
+   ],
+   "spawns": [
+    {
+     "id": "from_fields",
+     "at": [18, 120],
+     "facing": "right"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_fields",
+     "rect": {
+      "x": 0,
+      "y": 112,
+      "w": 6,
+      "h": 16
+     },
+     "to": "vgb.screen.maize_fields_01",
+     "spawn": "from_arrival_low"
+    }
    ]
   },
   {

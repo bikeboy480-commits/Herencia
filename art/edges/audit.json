@@ -196,6 +196,14 @@
    ],
    "batch": "coffee edge chat-v1 (2026-12-24): Chat's painterly ground, same as the cemetery; revisit with the B7 fix"
   },
+  "village_greybox:assets/painted/maize_fields/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "maize fields chat-v1 (2026-12-24): Chat's painterly ground, same as the coffee edge; revisit with the B7 fix"
+  },
   "village_greybox:assets/painted/cemetery/ground.png": {
    "miss": [
     "shades",

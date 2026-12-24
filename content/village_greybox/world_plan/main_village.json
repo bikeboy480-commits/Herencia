@@ -1594,74 +1594,233 @@
      "colors": [
       "#f080a0",
       "#e04860",
-      "#100808",
+      "#802010",
       "#e84020",
-      "#882810",
-      "#c04820",
-      "#381808",
-      "#e87830",
-      "#b08870",
-      "#d8b098",
-      "#804820",
-      "#a86838"
+      "#b03918",
+      "#281810",
+      "#e87028",
+      "#884820",
+      "#c09880",
+      "#b86828",
+      "#603818",
+      "#e89048"
      ]
     },
     {
      "group": "accent",
      "colors": [
-      "#e89850",
+      "#987860",
+      "#a06838",
       "#c88850",
-      "#f0a868",
-      "#f0c8a0",
-      "#282018",
-      "#fdc888",
-      "#f0b038",
-      "#907030",
-      "#b89038",
-      "#584820",
-      "#e0c848",
-      "#f0e0a8"
+      "#e8a060",
+      "#e8c0a0",
+      "#f0b078",
+      "#f0a030",
+      "#504840",
+      "#fdd098",
+      "#f0b868",
+      "#685020",
+      "#b89038"
      ]
     },
     {
      "group": "accent",
      "colors": [
-      "#919931",
-      "#687129",
-      "#9aaa63",
-      "#b0e040",
-      "#283018",
-      "#80b828",
-      "#a8d860",
+      "#907028",
+      "#f0c848",
+      "#302810",
+      "#818831",
+      "#181810",
+      "#99a939",
+      "#6a723a",
+      "#414922",
+      "#a8d838",
+      "#609018",
       "#304018",
+      "#78b028"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
       "#507818",
-      "#588818",
-      "#609818",
-      "#406818"
+      "#385018",
+      "#406818",
+      "#a0d868",
+      "#78b050",
+      "#a1c888",
+      "#213018",
+      "#619048",
+      "#487038",
+      "#385830",
+      "#182818",
+      "#a0b0d0"
      ]
     },
     {
      "group": "accent",
      "colors": [
-      "#385818",
-      "#304818",
-      "#80b850",
-      "#182010",
-      "#68a048",
-      "#508038",
-      "#314029",
-      "#a0d888",
-      "#406038",
-      "#689868",
-      "#c8e8c8",
-      "#101810"
+      "#7088b8",
+      "#101010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vgb.palette.maize_fields",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
      ]
     },
     {
      "group": "accent",
      "colors": [
-      "#a0b0d0",
-      "#7088b8"
+      "#f35b69",
+      "#c93140",
+      "#342421",
+      "#492d21",
+      "#68402b",
+      "#e07c42",
+      "#9f704e",
+      "#f09952",
+      "#b18057",
+      "#c49264",
+      "#a08b78",
+      "#b89f88"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#d9a873",
+      "#9c6825",
+      "#faba70",
+      "#897765",
+      "#74501e",
+      "#edc697",
+      "#bc8328",
+      "#4b3718",
+      "#dba33d",
+      "#efbf52",
+      "#f9d679",
+      "#ffe69a"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#aabb65",
+      "#81933f",
+      "#95aa49",
+      "#424d1d",
+      "#687b2f",
+      "#b6d384",
+      "#96bc62",
+      "#598033",
+      "#67923e",
+      "#7ba94f",
+      "#496a2a",
+      "#3d5825"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#729459",
+      "#304721",
+      "#22341c",
+      "#557953",
+      "#142419",
+      "#37634a",
+      "#39938a",
+      "#132625",
+      "#247373",
+      "#175358",
+      "#163439",
+      "#171a1c"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#5688ac",
+      "#484446"
      ]
     }
    ]
@@ -2072,7 +2231,8 @@
      "id": "vgb.screen.square_09",
      "origin": [1312, 704]
     }
-   ]
+   ],
+   "palette": "vgb.palette.arrival"
   },
   {
    "id": "vgb.section.test_store",
@@ -2220,7 +2380,8 @@
    "status": "painted",
    "screens_estimate": 4,
    "links": [
-    "vgb.section.main_street"
+    "vgb.section.main_street",
+    "vgb.section.maize_fields"
    ],
    "palette": "vgb.palette.arrival",
    "screens": [
@@ -2252,7 +2413,8 @@
     "vgb.section.square",
     "vgb.section.riverside_west",
     "vgb.section.hillside_lower",
-    "vgb.section.school_court"
+    "vgb.section.school_court",
+    "vgb.section.maize_fields"
    ],
    "palette": "vgb.palette.arrival",
    "screens": [
@@ -2537,6 +2699,27 @@
    "screens": [
     {
      "id": "vgb.screen.coffee_edge_01",
+     "origin": [0, 0],
+     "size": [1312, 832]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.maize_fields",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.main_street",
+    "vgb.section.arrival"
+   ],
+   "palette": "vgb.palette.maize_fields",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.maize_fields_01",
      "origin": [0, 0],
      "size": [1312, 832]
     }
