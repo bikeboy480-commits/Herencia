@@ -129,6 +129,16 @@ OUT['coffee_edge']=[
    walker('ninos_cafetal','vgb.spr.nino_2',52,[(480,410),(640,340),(760,268),(600,360)],plaza,A),
    walker('sube_al_panteon','vgb.spr.abuela_1',20,[plaza,(420,400),(740,270),(766,180),panteon,(766,180),(740,270),(420,400)],plaza,A),
    walker('vuelta_del_camino','vgb.spr.hombre_0',26,[calle,(420,690),(780,640),(1080,570),(1210,400),(1100,275),(800,280),(400,410)],calle,A,waits={4:('left',6)})]
+# --- orchards ---
+A=Author('orchards',{})
+camino=(18,402); paseo=(18,603); casa=(679,284)
+OUT['orchards']=[
+   stand('corta_naranja','vgb.spr.hombre_2',(200,232),'up',A,home=camino),
+   stand('puesto_fruta','vgb.spr.mujer_4',(604,314),'left',A,home=casa),
+   stand('escoge_fruta','vgb.spr.hombre_4',(850,280),'up',A,home=casa),
+   stand('nino_playa','vgb.spr.nino_2',(520,726),'down',A,home=paseo),
+   errand('carga_durazno','vgb.spr.res_repair',28,(505,372),(840,284),A,wait=7,stay='up'),
+   walker('vuelta_del_rio','vgb.spr.abuela_1',20,[camino,(110,380),(200,332),(300,312),(450,312),(590,314),(700,304),(850,320),(930,370),(985,440),(960,520),(912,600),(800,608),(400,608),(110,605)],camino,A,waits={11:('down',8)})]
 for name,people in OUT.items():
     bad=[]
     for p in people:

@@ -137,6 +137,16 @@
       "L"
      ],
      "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    },
+    {
+     "section": "vgb.section.orchards",
+     "image": "village_greybox:assets/painted/orchards/ground.png",
+     "box": [640, 765, 140, 25],
+     "miss": [
+      "L",
+      "a"
+     ],
+     "fix": "R1 river strip: main street and school banks and water painted as one strip"
     }
    ]
   },
@@ -243,7 +253,7 @@
     },
     {
      "section": "vgb.section.school_court",
-     "image": "village_greybox:assets/painted/school_court/overhead.png",
+     "image": "village_greybox:assets/painted/school_court/trunk_3.png",
      "box": [1100, 500, 120, 90]
     },
     {
@@ -260,6 +270,11 @@
      "section": "vgb.section.coffee_edge",
      "image": "village_greybox:assets/painted/coffee_edge/overhead.png",
      "box": [310, 90, 220, 120]
+    },
+    {
+     "section": "vgb.section.orchards",
+     "image": "village_greybox:assets/painted/orchards/guava.png",
+     "box": [795, 340, 100, 60]
     }
    ]
   },
@@ -305,6 +320,11 @@
      "section": "vgb.section.coffee_edge",
      "image": "village_greybox:assets/painted/coffee_edge/ground.png",
      "box": [1100, 730, 150, 60]
+    },
+    {
+     "section": "vgb.section.orchards",
+     "image": "village_greybox:assets/painted/orchards/ground.png",
+     "box": [60, 150, 200, 8]
     }
    ]
   }

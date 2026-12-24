@@ -1,0 +1,11 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). The packing shed has a bulb over the sorting table. The pink house shows its back, one window lit. Street lamps come from LAMPS in build_orchards.py. No source, no light.",
+ "sources": [
+  {"id": "farm_w", "kind": "window", "rect": [721, 215, 741, 234], "panes": [2, 2]},
+  {"id": "farm_door", "kind": "bulb", "at": [679, 214]},
+  {"id": "shed", "kind": "bulb", "at": [857, 206]},
+  {"id": "pink_w", "kind": "window", "rect": [736, 437, 762, 459], "panes": [3, 2]},
+  {"id": "end_w", "kind": "window", "rect": [1002, 330, 1024, 356], "panes": [3, 2]},
+  {"id": "end_e", "kind": "window", "rect": [1045, 330, 1067, 356], "panes": [3, 2]}
+ ]
+}

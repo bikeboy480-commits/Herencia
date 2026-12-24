@@ -18,6 +18,7 @@ const SHOTS := [
 	["vgb.section.hillside_upper", "vgb.screen.hillside_upper_01", "start", [[330, 180], [980, 180], [330, 540], [980, 540]]],
 	["vgb.section.school_court", "vgb.screen.school_court_01", "start", [[330, 250], [980, 250], [330, 560], [980, 560]]],
 	["vgb.section.coffee_edge", "vgb.screen.coffee_edge_01", "start", [[330, 420], [960, 262], [180, 720], [800, 620], [1100, 560]]],
+	["vgb.section.orchards", "vgb.screen.orchards_01", "start", [[330, 230], [760, 300], [330, 560], [820, 600]]],
 	["vgb.section.cemetery", "vgb.screen.cemetery_01", "start", [[340, 200], [740, 245], [740, 500], [576, 640]]],
 	["vgb.section.grotto", "vgb.screen.grotto_01", "from_terrace", [[139, 644], [239, 360]]],
 	["vgb.section.cafe", "vgb.screen.cafe_01", "from_square", [[176, 170]]],
