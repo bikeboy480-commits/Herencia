@@ -70,6 +70,7 @@ Creative decisions still open but not blocking anything (placeholder IDs are use
 | C-10 | HQ with Curriculum: decide the beginner onramp for day one (UI language, which home scenes use `locale: en`, ramp into Spanish). Raised by Matt | P1 | Decision on issue 9 ([TD comment](https://github.com/bikeboy480-commits/herencia-content/issues/85#issuecomment-7925723587)) | None |
 | C-12 | World and Dialogue: check all existing A07 text (encounter `sl1.enc.e001`, `sl1.dlg.w14` to `w16`, Guide `sl1.fg.f01`, A07 lines in content PRs 42/43) against Matt's constraint: never say it listens, understands or signals; no movement a static sprite cannot show. TD read: current B08 text describes movement | P2 | Content PR with text edits ([plan](https://github.com/bikeboy480-commits/herencia-content/issues/85#issuecomment-7925726317)) | None |
 | C-13 | Art: draw the Field Guide page for `sl1.fg.f01` from the approved A07 design; suggest a role for Creature X01 (Matt decides) | P2 | Guide art PR in herencia-content; role suggestion on issue 9 ([plan](https://github.com/bikeboy480-commits/herencia-content/issues/85#issuecomment-7925726317)) | None |
+| C-15 | Everyday conversations for ten outdoor villagers, two in each of arrival, square, main street, market and church terrace | P1 | Five engine PRs, one at a time ([request](docs/content/villager-talk-brief.md)) | Engine side: D-080 |
 
 ## Needs Claude
 

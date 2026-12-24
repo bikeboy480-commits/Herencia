@@ -49,4 +49,4 @@ Map legend entries carry the ground rules: `speed` (slows the player), `cover` (
 
 ## Next
 
-- Talkable people on painted sections (needs the painted square to run conversations).
+- Conversations for ten outdoor villagers: [request for ChatGPT](content/villager-talk-brief.md). Talking on painted sections: [painted/talk.md](painted/talk.md).

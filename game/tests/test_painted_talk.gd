@@ -294,3 +294,127 @@ func test_tendero_conversation_and_typed_order() -> String:
 	if result != "intent" or node != "r01":
 		return "typed order matched %s, went to %s" % [result, node]
 	return "" if closed else "conversation still open after end_talk"
+
+
+## A street person given a conversation, with the player far away.
+func _street(id: String) -> Array:
+	PaintedTravel.go("vgb.section.main_street", "vgb.screen.main_street_01", "", 0.0)
+	var s: Node = load(SCENE).instantiate()
+	tree.root.add_child(s)
+	s.set_process(false)
+	s.talk.settings = UiSettings.new().load_file("")
+	for w in s.walkers:
+		if w["id"] == id:
+			w["entry"] = (w["entry"] as Dictionary).duplicate()
+			w["entry"]["dialogue"] = "vgb.dlg.shop_barista"
+			w["entry"]["greet"] = "vgb.str.cafe_01_01"
+			# only this person talks, whoever else on the street has a conversation in content
+			s.talk.people.clear()
+			for other in s.walkers:
+				other["talks"] = false
+			s.make_talkable(w)
+			s.player.position = w["who"].position + Vector2(0, 300)
+			return [s, w]
+	return [s, {}]
+
+
+func test_walker_stops_turns_and_greets() -> String:
+	var got := _street("mujer_calle")
+	var s: Node = got[0]
+	var w: Dictionary = got[1]
+	var who: PlayerController = w["who"]
+	w["wait"] = 0.0
+	for i in 30:
+		s.live(0.05)
+	var walked := who.position
+	s.player.position = who.position + Vector2(40, 0)
+	for i in 40:
+		s.live(0.05)
+	var held: bool = who.position == walked
+	var faces := who.facing
+	var greeted: bool = w.get("speech") != null
+	var opened: bool = s.talk.start()
+	for i in 200:
+		s.live(0.05)
+	var stayed: bool = who.position == walked and w.get("speech") == null
+	s.end_talk()
+	for i in 200:
+		s.live(0.05)
+	var went_on: bool = who.position != walked
+	s.queue_free()
+	if not held or faces != "right" or not greeted:
+		return "held %s, faces %s, greeted %s" % [held, faces, greeted]
+	if not opened or not stayed:
+		return "opened %s, stayed while talking %s" % [opened, stayed]
+	return "" if went_on else "the walker never went on"
+
+
+func test_standing_person_turns_back_when_the_player_leaves() -> String:
+	var got := _street("vecina_platica")
+	var s: Node = got[0]
+	var w: Dictionary = got[1]
+	var who: PlayerController = w["who"]
+	for i in 10:
+		s.live(0.05)
+	var before := who.facing
+	s.player.position = who.position + Vector2(40, 0)
+	for i in 200:
+		s.live(0.05)
+	var near := who.facing
+	s.player.position = who.position + Vector2(0, 300)
+	for i in 3:
+		s.live(0.05)
+	var after := who.facing
+	s.queue_free()
+	return "" if [before, near, after] == ["left", "right", "left"] else "faced %s, %s, %s" % [before, near, after]
+
+
+## Content check: everyone with a dialogue on a painted section can be walked up to, has a name to
+## show, and their conversation opens with both people in view.
+func test_every_talkable_person_opens() -> String:
+	var reg := ContentRegistry.new()
+	reg.load_roots(ContentRegistry.default_roots())
+	var errors := PackedStringArray()
+	var checked := 0
+	for cid in reg.crowds:
+		var section := str(reg.crowds[cid].get("section", ""))
+		var folk: Array = reg.crowds[cid].get("people", []).filter(func(p): return p.has("dialogue"))
+		if section == "" or folk.is_empty():
+			continue
+		PaintedTravel.go(section, str(reg.section_screens(section)[0]["id"]), "", 0.0)
+		var s: Node = load(SCENE).instantiate()
+		tree.root.add_child(s)
+		s.set_process(false)
+		s.talk.settings = UiSettings.new().load_file("")
+		for p in folk:
+			checked += 1
+			var problem := _opens(s, p)
+			if problem != "":
+				errors.append("%s/%s %s" % [cid, p["id"], problem])
+		s.queue_free()
+	if checked < 6:
+		errors.append("only %d talkable people found" % checked)
+	return "; ".join(errors)
+
+
+## "" when the player can stand near person `p` and open their conversation.
+func _opens(s: Node, p: Dictionary) -> String:
+	var found: Array = s.talk.people.filter(func(x): return x["id"] == p["id"])
+	if found.is_empty():
+		return "is not talkable"
+	if s.registry.character_name(str(p.get("character", ""))) == "":
+		return "has no name"
+	var who: PlayerController = found[0]["who"]
+	who.visible = true
+	for d: float in [18, 26, 34, 42, 60, 80]:
+		for a: int in 16:
+			var at: Vector2 = who.position + Vector2.from_angle(TAU * a / 16.0) * d
+			if s.keep_out(at) != at:
+				continue
+			s.player.position = at
+			if s.talk.in_reach().get("id", "") != p["id"]:
+				continue
+			var ok: bool = s.talk.start()
+			s.end_talk()
+			return "" if ok else "does not open"
+	return "cannot be reached"
