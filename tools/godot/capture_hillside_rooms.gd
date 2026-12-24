@@ -4,7 +4,7 @@ extends SceneTree
 
 const ROOMS := [  # room, street section, the exit's middle, a spot inside, the room's own way out, more spots to look from
 	["casa_teal", "vgb.section.hillside_lower", Vector2(804, 348), Vector2(238, 184), Vector2(251, 219),
-		[Vector2(128, 114), Vector2(90, 180), Vector2(276, 116)]],
+		[Vector2(128, 114), Vector2(80, 166), Vector2(80, 138), Vector2(276, 116)]],
 	["capilla", "vgb.section.hillside_lower", Vector2(334, 277), Vector2(104, 172), Vector2(104, 307), [Vector2(104, 118), Vector2(60, 160), Vector2(160, 226)]],
 	["casa_lamina", "vgb.section.hillside_upper", Vector2(253, 483), Vector2(140, 170), Vector2(158, 211),
 		[Vector2(128, 116), Vector2(180, 140), Vector2(60, 160)]],
