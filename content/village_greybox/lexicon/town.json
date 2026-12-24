@@ -1,0 +1,936 @@
+{
+  "kind": "lexicon",
+  "schema_version": "0.1",
+  "units": [
+    {
+      "id": "vgb.lex.town_venir",
+      "lemma": "venir",
+      "pos": "verb",
+      "gloss": "vgb.str.town_lex_venir",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_de_donde",
+      "lemma": "de dónde",
+      "pos": "phrase",
+      "gloss": "vgb.str.town_lex_de_donde",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_de_aqui",
+      "lemma": "de aquí",
+      "pos": "phrase",
+      "gloss": "vgb.str.town_lex_de_aqui",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_de_fuera",
+      "lemma": "de fuera",
+      "pos": "phrase",
+      "gloss": "vgb.str.town_lex_de_fuera",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_camion",
+      "lemma": "camión",
+      "pos": "noun",
+      "gloss": "vgb.str.town_lex_camion",
+      "usage": "mx_common",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ],
+      "gender": "m"
+    },
+    {
+      "id": "vgb.lex.town_esperar",
+      "lemma": "esperar",
+      "pos": "verb",
+      "gloss": "vgb.str.town_lex_esperar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_naranja",
+      "lemma": "naranja",
+      "pos": "noun",
+      "gloss": "vgb.str.town_lex_naranja",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ],
+      "gender": "f"
+    },
+    {
+      "id": "vgb.lex.town_dulce",
+      "lemma": "dulce",
+      "pos": "adjective",
+      "gloss": "vgb.str.town_lex_dulce",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_bonito",
+      "lemma": "bonito",
+      "pos": "adjective",
+      "gloss": "vgb.str.town_lex_bonito",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    },
+    {
+      "id": "vgb.lex.town_probar",
+      "lemma": "probar",
+      "pos": "verb",
+      "gloss": "vgb.str.town_lex_probar",
+      "usage": "pan_hispanic",
+      "difficulty": 1,
+      "review_status": "draft",
+      "tags": [
+        "town_practice"
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "id": "vgb.int.town_from_here",
+      "meaning": "vgb.str.town_intent_from_here",
+      "function": "provide_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_from_here_1",
+          "text": "De aquí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_aqui",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_here_2",
+          "text": "Soy de aquí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_aqui",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_here_3",
+          "text": "Vengo de aquí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_aqui",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_here_4",
+          "text": "Aquí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_aqui",
+            "vgb.lex.town_venir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_from_us",
+      "meaning": "vgb.str.town_intent_from_us",
+      "function": "provide_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_from_us_1",
+          "text": "De Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_2",
+          "text": "Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_3",
+          "text": "Soy de Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_4",
+          "text": "Vengo de Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_5",
+          "text": "De EE. UU.",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_6",
+          "text": "EE. UU.",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_venir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_from_elsewhere",
+      "meaning": "vgb.str.town_intent_from_elsewhere",
+      "function": "provide_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_from_elsewhere_1",
+          "text": "De fuera",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_2",
+          "text": "Soy de fuera",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_3",
+          "text": "Vengo de fuera",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_4",
+          "text": "De otro pueblo",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_5",
+          "text": "De otra ciudad",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_6",
+          "text": "De otro país",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_7",
+          "text": "De México",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_8",
+          "text": "Soy de México",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_9",
+          "text": "México",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_de_fuera",
+            "vgb.lex.town_venir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_bus_waiting",
+      "meaning": "vgb.str.town_intent_bus_waiting",
+      "function": "provide_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_bus_waiting_1",
+          "text": "Espero el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_2",
+          "text": "Estoy esperando el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_3",
+          "text": "Sí, espero el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_4",
+          "text": "Sí, estoy esperando el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_5",
+          "text": "También espero el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_6",
+          "text": "Sí, voy a tomar el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_esperar",
+            "vgb.lex.town_camion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_negative",
+      "meaning": "vgb.str.town_intent_negative",
+      "function": "provide_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_negative_1",
+          "text": "No",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.town_negative_2",
+          "text": "No, por ahora no",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.town_negative_3",
+          "text": "No, todavía no",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_bus_when",
+      "meaning": "vgb.str.town_intent_bus_when",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_bus_when_1",
+          "text": "¿Cuándo pasa el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_2",
+          "text": "¿A qué hora pasa el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_3",
+          "text": "¿Cuándo llega el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_4",
+          "text": "¿A qué hora llega el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_5",
+          "text": "¿Cuándo pasa?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_6",
+          "text": "¿A qué hora pasa?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_7",
+          "text": "¿Cuándo llega?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_8",
+          "text": "¿A qué hora llega?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "mx_common",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_camion",
+            "vgb.lex.shop_pasar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_orange_compliment",
+      "meaning": "vgb.str.town_intent_orange_compliment",
+      "function": "compliment",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_orange_compliment_1",
+          "text": "¡Qué bonitas!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_2",
+          "text": "¡Qué bonitas naranjas!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_3",
+          "text": "¡Qué naranjas tan bonitas!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_4",
+          "text": "Se ven muy bien",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_5",
+          "text": "Se ven muy ricas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_6",
+          "text": "Se ven deliciosas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_7",
+          "text": "¡Qué bonitas están!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_8",
+          "text": "Están muy bonitas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_bonito",
+            "vgb.lex.town_naranja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_orange_sweet",
+      "meaning": "vgb.str.town_intent_orange_sweet",
+      "function": "request_information",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_orange_sweet_1",
+          "text": "¿Son dulces?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_sweet_2",
+          "text": "¿Están dulces?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_sweet_3",
+          "text": "¿Las naranjas son dulces?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_sweet_4",
+          "text": "¿Están dulces las naranjas?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_dulce"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_orange_sweet_5",
+          "text": "¿Son naranjas dulces?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_dulce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vgb.int.town_accept_offer",
+      "meaning": "vgb.str.town_intent_accept_offer",
+      "function": "accept",
+      "difficulty": 1,
+      "tags": [
+        "town_practice"
+      ],
+      "formulations": [
+        {
+          "id": "vgb.frm.town_accept_offer_1",
+          "text": "Sí, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_2",
+          "text": "Sí, gracias",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_3",
+          "text": "Sí, me gustaría",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_4",
+          "text": "Me gustaría probar una",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_5",
+          "text": "Una naranja, por favor",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_naranja",
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_6",
+          "text": "Quiero probar una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_7",
+          "text": "Me gustaría",
+          "formality": "neutral",
+          "register": "polite",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "lexicon": [
+            "vgb.lex.town_probar"
+          ]
+        }
+      ]
+    }
+  ]
+}
