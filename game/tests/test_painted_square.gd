@@ -167,7 +167,7 @@ func test_night_glow_is_light_itself() -> String:
 
 
 func test_daylight_fades_with_the_dark() -> String:
-	# D-076: a room's painted sunlight is there by day and gone at night.
+	# D-077: a room's painted sunlight is there by day and gone at night.
 	PaintedTravel.go("vgb.section.capilla", "vgb.screen.capilla_01", "from_street", 0.0)
 	var s := _spawn()
 	var msg := ""

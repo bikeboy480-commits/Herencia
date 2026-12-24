@@ -677,7 +677,7 @@ def test_exit_hours_out_of_range_is_schema_error(dws):
 
 
 def test_daylight_layer_is_checked_like_the_painting(pws):
-    """D-076: the sunlight layer must be the screen's size and in its palette."""
+    """D-077: the sunlight layer must be the screen's size and in its palette."""
     rel = "assets/painted/p1_sun.png"
     _png(pws, rel)
     pws.edit(PAINTED, lambda d: d["screens"][0].update(daylight=rel))

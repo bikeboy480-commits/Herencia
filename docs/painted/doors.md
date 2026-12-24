@@ -223,7 +223,7 @@ One quiet person in each, no dialogue yet.
 
 Painted (2026-12-23): all three rooms now use Chat's layered paintings (`art/painted/<room>/`), built by
 `tools/art/build_hillside_interiors.py`; the grey-box script refuses to overwrite them. The chapel's sunlight is a separate
-`daylight` layer (D-076) that fades out at night. In the two houses the sun is still painted into the floor.
+`daylight` layer (D-077) that fades out at night. In the two houses the sun is still painted into the floor.
 
 ## Not yet
 
