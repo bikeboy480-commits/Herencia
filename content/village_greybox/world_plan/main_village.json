@@ -1595,7 +1595,8 @@
      "id": "vgb.screen.square_09",
      "origin": [1312, 704]
     }
-   ]
+   ],
+   "palette": "vgb.palette.arrival"
   },
   {
    "id": "vgb.section.test_store",
