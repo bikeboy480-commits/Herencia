@@ -1499,6 +1499,11 @@
      "id": "from_school",
      "at": [1182, 28],
      "facing": "left"
+    },
+    {
+     "id": "from_fields",
+     "at": [18, 340],
+     "facing": "right"
     }
    ],
    "exits": [
@@ -1534,6 +1539,17 @@
      },
      "to": "vgb.screen.school_court_01",
      "spawn": "from_river_walk"
+    },
+    {
+     "id": "to_fields",
+     "rect": {
+      "x": 0,
+      "y": 300,
+      "w": 6,
+      "h": 80
+     },
+     "to": "vgb.screen.maize_fields_01",
+     "spawn": "from_river_path"
     }
    ]
   }

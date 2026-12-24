@@ -260,6 +260,11 @@
      "section": "vgb.section.coffee_edge",
      "image": "village_greybox:assets/painted/coffee_edge/overhead.png",
      "box": [310, 90, 220, 120]
+    },
+    {
+     "section": "vgb.section.maize_fields",
+     "image": "village_greybox:assets/painted/maize_fields/overhead.png",
+     "box": [90, 490, 190, 130]
     }
    ]
   },
@@ -305,6 +310,11 @@
      "section": "vgb.section.coffee_edge",
      "image": "village_greybox:assets/painted/coffee_edge/ground.png",
      "box": [1100, 730, 150, 60]
+    },
+    {
+     "section": "vgb.section.maize_fields",
+     "image": "village_greybox:assets/painted/maize_fields/ground.png",
+     "box": [1140, 150, 140, 60]
     }
    ]
   }

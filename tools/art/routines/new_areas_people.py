@@ -129,6 +129,17 @@ OUT['coffee_edge']=[
    walker('ninos_cafetal','vgb.spr.nino_2',52,[(480,410),(640,340),(760,268),(600,360)],plaza,A),
    walker('sube_al_panteon','vgb.spr.abuela_1',20,[plaza,(420,400),(740,270),(766,180),panteon,(766,180),(740,270),(420,400)],plaza,A),
    walker('vuelta_del_camino','vgb.spr.hombre_0',26,[calle,(420,690),(780,640),(1080,570),(1210,400),(1100,275),(800,280),(400,410)],calle,A,waits={4:('left',6)})]
+# --- maize fields (cart track y 198-232, cross paths x 770, x 326 and y 500, west path x 60, ditch path y 790) ---
+A=Author('maize_fields',{})
+rio=(1064,14); llegada=(1300,92); milpa=(1300,472); casa=(933,180); bloque=(585,176)
+OUT['maize_fields']=[
+   stand('lava_ropa','vgb.spr.mujer_2',(700,180),'up',A,home=bloque),
+   stand('abuelo_portal','vgb.spr.hombre_4',(985,199),'down',A,home=casa),
+   stand('sombra_mango','vgb.spr.hombre_1',(190,640),'down',A,home=bloque),
+   errand('riega_milpa','vgb.spr.hombre_2',28,casa,(600,706),A,wait=9,stay='down'),
+   walker('ninos_milpa','vgb.spr.nino_1',52,[(770,300),(770,500),(1066,440),(770,500),(326,512),(326,300),(326,214),(770,214)],bloque,A),
+   walker('camino_al_rio','vgb.spr.mujer_0',26,[rio,(1080,190),(770,214),(60,216),(60,500),(150,600),(60,500),(60,216),(770,214),(1080,190)],rio,A,waits={5:('down',6)}),
+   walker('vuelta_milpa','vgb.spr.hombre_0',26,[milpa,(1000,488),(770,508),(770,740),(778,790),(1100,790),(778,790),(770,740),(770,508),(1000,488)],milpa,A,waits={5:('up',6)})]
 for name,people in OUT.items():
     bad=[]
     for p in people:
