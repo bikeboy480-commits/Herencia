@@ -74,6 +74,8 @@ def refit(before: np.ndarray, after: np.ndarray, locked: np.ndarray, old_free: n
     """The free palette colours after the change: those the untouched pixels live on stay, the rest are fitted anew to
     the plants. before/after: the same n x 3 pixels; fit, lab: fit_palette and _lab of build_riverside_west.py."""
     moved = (before != after).any(1)
+    if not moved.any():                                 # painted green already
+        return old_free
     pal = np.vstack([locked, old_free])
     u, inv = np.unique(before, axis=0, return_inverse=True)
     plab = lab(pal)

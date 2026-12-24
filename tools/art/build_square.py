@@ -94,6 +94,12 @@ EXTRA = {
         "exits": [{"id": "to_main_street", "rect": {"x": 300, "y": 378, "w": 96, "h": 6},
                    "to": "vgb.screen.main_street_01", "spawn": "from_square"}],
     },
+    # the east street goes on to the coffee edge (tools/art/build_coffee_edge.py)
+    "vgb.screen.square_09": {
+        "spawns": [{"id": "from_coffee", "at": [662, 122], "facing": "left"}],
+        "exits": [{"id": "to_coffee", "rect": {"x": 682, "y": 36, "w": 6, "h": 148},
+                   "to": "vgb.screen.coffee_edge_01", "spawn": "from_square"}],
+    },
 }
 
 

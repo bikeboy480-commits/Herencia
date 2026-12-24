@@ -3180,6 +3180,26 @@
      "w": 11,
      "h": 8
     }
+   ],
+   "spawns": [
+    {
+     "id": "from_coffee",
+     "at": [662, 122],
+     "facing": "left"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_coffee",
+     "rect": {
+      "x": 682,
+      "y": 36,
+      "w": 6,
+      "h": 148
+     },
+     "to": "vgb.screen.coffee_edge_01",
+     "spawn": "from_square"
+    }
    ]
   }
  ],

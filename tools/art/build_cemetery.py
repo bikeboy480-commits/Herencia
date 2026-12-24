@@ -1,7 +1,7 @@
 """Cemetery, Calvario chapel and look-out: ChatGPT's layered painting wired as a painted section.
 
 Design: ChatGPT over Claude's Blender guide (tools/art/cemetery_blender.py). One way in: the path at the bottom, which
-will come up from the coffee edge. Until that is built it joins the school's log steps directly.
+comes up from the coffee edge.
 
 Source (art/painted/cemetery/chat_v1/): full canvas 1920x1584 layers with hard alpha; stack-order.txt gives the draw
 order and rebuilds composition-2x.png; walk-mask.png and stairs-mask.png mark the ground. Conversion, palette and
@@ -48,9 +48,8 @@ SPAWNS = [
     {"id": "start", "at": [576, 740], "facing": "up"},
     {"id": "from_path", "at": [579, 768], "facing": "up"},
 ]
-# The coffee edge comes between the two once it is painted; then this exit and the school's to_cemetery go there.
 EXITS = [
-    {"id": "to_path", "rect": {"x": 554, "y": 786, "w": 48, "h": 6}, "to": "vgb.screen.school_court_01",
+    {"id": "to_path", "rect": {"x": 554, "y": 786, "w": 48, "h": 6}, "to": "vgb.screen.coffee_edge_01",
      "spawn": "from_cemetery"},
 ]
 
@@ -125,7 +124,7 @@ def main() -> None:
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
-    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.school_court"])
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.coffee_edge"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 

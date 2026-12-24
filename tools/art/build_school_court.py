@@ -2,7 +2,7 @@
 
 Design: ChatGPT over Claude's Blender guide (tools/art/school_blender.py, layout approved by Matt 2026-12-22). It sits
 straight east of main street: both side streets and the river walk carry on into it and fade from paving to dirt. The
-log steps at the top will go on to the coffee edge; until that is built they lead straight to the cemetery path.
+log steps at the top go on to the coffee edge.
 
 Source (art/painted/school_court/chat_v1/): full canvas 2624x1600 layers with hard alpha; stack-order.txt gives the
 draw order and rebuilds composition-2x.png pixel for pixel. Conversion, palette and layer rules are the hillside's
@@ -101,7 +101,7 @@ SPAWNS = [
     {"id": "from_main_street", "at": [18, 226], "facing": "right"},
     {"id": "from_main_street_low", "at": [18, 428], "facing": "right"},
     {"id": "from_river_walk", "at": [18, 644], "facing": "right"},
-    {"id": "from_cemetery", "at": [1170, 72], "facing": "down"},
+    {"id": "from_coffee", "at": [1170, 72], "facing": "down"},
 ]
 EXITS = [
     {"id": "to_main_street", "rect": {"x": 0, "y": 180, "w": 6, "h": 82}, "to": "vgb.screen.main_street_01",
@@ -110,9 +110,8 @@ EXITS = [
      "spawn": "from_school_low"},
     {"id": "to_river_walk", "rect": {"x": 0, "y": 606, "w": 6, "h": 70}, "to": "vgb.screen.main_street_03",
      "spawn": "from_school"},
-    # Stand-in: goes to the coffee edge once that is built.
-    {"id": "to_cemetery", "rect": {"x": 1150, "y": 44, "w": 42, "h": 6}, "to": "vgb.screen.cemetery_01",
-     "spawn": "from_path"},
+    {"id": "to_coffee", "rect": {"x": 1150, "y": 44, "w": 42, "h": 6}, "to": "vgb.screen.coffee_edge_01",
+     "spawn": "from_school"},
 ]
 
 
@@ -231,7 +230,7 @@ def main() -> None:
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
-    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.cemetery"])
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.coffee_edge"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 

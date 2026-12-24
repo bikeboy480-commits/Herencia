@@ -1508,6 +1508,165 @@
    ]
   },
   {
+   "id": "vgb.palette.coffee_edge",
+   "base": "vgb.palette.village",
+   "ramps": [
+    {
+     "group": "shadow",
+     "label": "shadow and ink",
+     "colors": [
+      "#1b1725",
+      "#2b2433",
+      "#3d3445",
+      "#574a5c"
+     ]
+    },
+    {
+     "group": "stone",
+     "label": "cantera stone",
+     "colors": [
+      "#6e5f63",
+      "#8c7a72",
+      "#a8968a",
+      "#c4b29f",
+      "#ddcdb7",
+      "#f1e6d2"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "cobbles and concrete",
+     "colors": [
+      "#5a5a62",
+      "#7a7a80",
+      "#9a9893",
+      "#bab5aa"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "clay tile and brick",
+     "colors": [
+      "#5e2a22",
+      "#86392b",
+      "#ad4e36",
+      "#cc6a45",
+      "#e48e62"
+     ]
+    },
+    {
+     "group": "ground",
+     "label": "earth and adobe",
+     "colors": [
+      "#6b4a33",
+      "#8f6847",
+      "#b38a5e",
+      "#d4ae80"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "wood and iron",
+     "colors": [
+      "#3f2a22",
+      "#5f3f2d",
+      "#83593b"
+     ]
+    },
+    {
+     "group": "structure",
+     "label": "lime white",
+     "colors": [
+      "#e5dccb",
+      "#f7f1e3"
+     ]
+    },
+    {
+     "group": "shadow",
+     "label": "night",
+     "colors": [
+      "#252a4a",
+      "#3a4170"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#f080a0",
+      "#e04860",
+      "#100808",
+      "#e84020",
+      "#882810",
+      "#c04820",
+      "#381808",
+      "#e87830",
+      "#b08870",
+      "#d8b098",
+      "#804820",
+      "#a86838"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#e89850",
+      "#c88850",
+      "#f0a868",
+      "#f0c8a0",
+      "#282018",
+      "#fdc888",
+      "#f0b038",
+      "#907030",
+      "#b89038",
+      "#584820",
+      "#e0c848",
+      "#f0e0a8"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#919931",
+      "#687129",
+      "#9aaa63",
+      "#b0e040",
+      "#283018",
+      "#80b828",
+      "#a8d860",
+      "#304018",
+      "#507818",
+      "#588818",
+      "#609818",
+      "#406818"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#385818",
+      "#304818",
+      "#80b850",
+      "#182010",
+      "#68a048",
+      "#508038",
+      "#314029",
+      "#a0d888",
+      "#406038",
+      "#689868",
+      "#c8e8c8",
+      "#101810"
+     ]
+    },
+    {
+     "group": "accent",
+     "colors": [
+      "#a0b0d0",
+      "#7088b8"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vgb.palette.arrival",
    "base": "vgb.palette.village",
    "ramps": [
@@ -2166,7 +2325,7 @@
    "screens_estimate": 1,
    "links": [
     "vgb.section.main_street",
-    "vgb.section.cemetery"
+    "vgb.section.coffee_edge"
    ],
    "palette": "vgb.palette.school_court",
    "tags": [
@@ -2186,7 +2345,7 @@
    "status": "painted",
    "screens_estimate": 1,
    "links": [
-    "vgb.section.school_court"
+    "vgb.section.coffee_edge"
    ],
    "palette": "vgb.palette.cemetery",
    "tags": [
@@ -2197,6 +2356,29 @@
      "id": "vgb.screen.cemetery_01",
      "origin": [0, 0],
      "size": [960, 792]
+    }
+   ]
+  },
+  {
+   "id": "vgb.section.coffee_edge",
+   "area": "vgb.area.main_village",
+   "status": "painted",
+   "screens_estimate": 1,
+   "links": [
+    "vgb.section.square",
+    "vgb.section.main_street",
+    "vgb.section.school_court",
+    "vgb.section.cemetery"
+   ],
+   "palette": "vgb.palette.coffee_edge",
+   "tags": [
+    "sandbox"
+   ],
+   "screens": [
+    {
+     "id": "vgb.screen.coffee_edge_01",
+     "origin": [0, 0],
+     "size": [1312, 832]
     }
    ]
   }
