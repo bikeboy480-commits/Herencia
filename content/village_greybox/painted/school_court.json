@@ -1900,7 +1900,7 @@
      "facing": "right"
     },
     {
-     "id": "from_cemetery",
+     "id": "from_coffee",
      "at": [1170, 72],
      "facing": "down"
     }
@@ -1940,15 +1940,15 @@
      "spawn": "from_school"
     },
     {
-     "id": "to_cemetery",
+     "id": "to_coffee",
      "rect": {
       "x": 1150,
       "y": 44,
       "w": 42,
       "h": 6
      },
-     "to": "vgb.screen.cemetery_01",
-     "spawn": "from_path"
+     "to": "vgb.screen.coffee_edge_01",
+     "spawn": "from_school"
     }
    ],
    "tags": [

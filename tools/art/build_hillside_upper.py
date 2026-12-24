@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import night_kit
+from greens import greener
 from build_hillside_lower import PLAN, half, leaves, over, section_palette, snap, tidy, write_plan
 from build_riverside_west import ROOT, _dump, rects
 
@@ -131,6 +132,10 @@ def walk_mask() -> np.ndarray:
     return np.asarray(im) > 0
 
 
+# Greener greens (greens.py): crowns that turn olive instead, and yellow things among the leaves that stay.
+GREENS = {"olive": [(60, 283, 142, 367), (920, 426, 997, 502), (-60, 190, 66, 292)],
+          "keep": [(0, 444, 106, 522)]}
+
 def main() -> None:
     order = [l.strip()[:-4] for l in (SRC / "stack-order.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     layers = {n: half(SRC / "layers" / f"{n}.png") for n in order if n not in LEFT_OUT}
@@ -138,12 +143,12 @@ def main() -> None:
     for a in layers.values():
         over(comp, a)
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    pal, ramps = section_palette(plan, comp)
+    pal, ramps = section_palette(plan, comp, greener(comp, **GREENS))
 
     ground = np.zeros((H, W, 4), np.uint8)
     cut: dict[str, np.ndarray] = {}
     for n, a in layers.items():
-        a = snap(a, pal)
+        a = snap(greener(a, **GREENS), pal)
         if n in CUTOUTS:
             cut[n] = a
             continue
@@ -181,7 +186,7 @@ def main() -> None:
     keep = xs + BUSH_BY[0] < W
     ys, xs = ys[keep], xs[keep]
     a = np.zeros((H, W, 4), np.uint8)
-    a[ys + BUSH_BY[1], xs + BUSH_BY[0]] = snap(comp, pal)[ys, xs]
+    a[ys + BUSH_BY[1], xs + BUSH_BY[0]] = snap(greener(comp, **GREENS), pal)[ys, xs]
     pieces.append(("yard_bush", a, int(ys.max()) + BUSH_BY[1]))
 
     OUT.mkdir(parents=True, exist_ok=True)

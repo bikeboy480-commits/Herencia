@@ -41,6 +41,7 @@ The five that set the drawing:
 | T27 | Prickly pear, tall shrub | pale green | South fields, dry walls | Tree pack |
 
 Use:
+- Judge a tree standing in its area, never alone on a sheet. It needs the same warm sun as the area, a contact shadow and a few grass blades over its foot.
 - Each area uses at least four kinds, with at least one green and one olive, and at least two clearly different outlines (round, flat, tall, weeping, palm). A planted orchard row may be one kind.
 - No two of the same shape side by side: use another shape of the kind, or flip it.
 - Leaf highlights are pale green or dull olive, never lemon yellow. `tools/art/look_check.py` measures it (`tree_crown`, at most 3%). Bushes and grass follow the same rule.

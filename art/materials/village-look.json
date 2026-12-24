@@ -1,7 +1,19 @@
 {
  "format": "herencia.village_look",
  "note": "One look per material (D-078, ART_STANDARDS section 13). limits: mean CIELAB L, a, b and share of lemon yellow, [low, high]. A surface with miss + fix is known and planned; remove both when its repaint lands (W_LOOK_STALE says so). Every new area adds its surfaces here.",
- "not_measured": ["vgb.section.test_store", "vgb.section.cafe", "vgb.section.grocery", "vgb.section.church", "vgb.section.grotto", "vgb.section.panaderia", "vgb.section.farmacia", "vgb.section.tlapaleria", "vgb.section.casa_teal", "vgb.section.casa_lamina", "vgb.section.capilla"],
+ "not_measured": [
+  "vgb.section.test_store",
+  "vgb.section.cafe",
+  "vgb.section.grocery",
+  "vgb.section.church",
+  "vgb.section.grotto",
+  "vgb.section.panaderia",
+  "vgb.section.farmacia",
+  "vgb.section.tlapaleria",
+  "vgb.section.casa_teal",
+  "vgb.section.casa_lamina",
+  "vgb.section.capilla"
+ ],
  "materials": {
   "street_cobble": {
    "name": "Street cobble",
@@ -26,8 +38,21 @@
      "section": "vgb.section.hillside_lower",
      "image": "village_greybox:assets/painted/hillside_lower/ground.png",
      "box": [880, 648, 140, 48],
-     "miss": ["a", "b"],
+     "miss": [
+      "a",
+      "b"
+     ],
      "fix": "R2 street stone: laid from the street cobble tile"
+    },
+    {
+     "section": "vgb.section.coffee_edge",
+     "image": "village_greybox:assets/painted/coffee_edge/ground.png",
+     "box": [40, 420, 120, 60]
+    },
+    {
+     "section": "vgb.section.coffee_edge",
+     "image": "village_greybox:assets/painted/coffee_edge/ground.png",
+     "box": [40, 735, 140, 30]
     }
    ]
   },
@@ -59,15 +84,24 @@
      "section": "vgb.section.main_street",
      "image": "village_greybox:assets/painted/main_street/screen_03.png",
      "box": [100, 78, 140, 26],
-     "miss": ["L"],
+     "miss": [
+      "L"
+     ],
      "fix": "R1 river strip: main street and school banks and water painted as one strip"
     },
     {
      "section": "vgb.section.school_court",
      "image": "village_greybox:assets/painted/school_court/ground.png",
      "box": [500, 680, 240, 50],
-     "miss": ["b"],
+     "miss": [
+      "b"
+     ],
      "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    },
+    {
+     "section": "vgb.section.coffee_edge",
+     "image": "village_greybox:assets/painted/coffee_edge/bank_wall_6.png",
+     "box": [330, 715, 60, 25]
     }
    ]
   },
@@ -89,14 +123,19 @@
      "section": "vgb.section.main_street",
      "image": "village_greybox:assets/painted/main_street/screen_03.png",
      "box": [100, 140, 140, 80],
-     "miss": ["a", "b"],
+     "miss": [
+      "a",
+      "b"
+     ],
      "fix": "R1 river strip: main street and school banks and water painted as one strip"
     },
     {
      "section": "vgb.section.school_court",
      "image": "village_greybox:assets/painted/school_court/ground.png",
      "box": [400, 745, 140, 50],
-     "miss": ["L"],
+     "miss": [
+      "L"
+     ],
      "fix": "R1 river strip: main street and school banks and water painted as one strip"
     }
    ]
@@ -129,21 +168,28 @@
      "section": "vgb.section.square",
      "image": "village_greybox:assets/painted/square/screen_02.png",
      "box": [270, 95, 140, 38],
-     "miss": ["L", "a"],
+     "miss": [
+      "L",
+      "a"
+     ],
      "fix": "R3 steps: one Chat piece per flight"
     },
     {
      "section": "vgb.section.climbing_lane",
      "image": "village_greybox:assets/painted/climbing_lane/ground.png",
      "box": [680, 720, 80, 50],
-     "miss": ["b"],
+     "miss": [
+      "b"
+     ],
      "fix": "R3 steps: one Chat piece per flight"
     },
     {
      "section": "vgb.section.market",
      "image": "village_greybox:assets/painted/market/ground.png",
      "box": [790, 150, 70, 55],
-     "miss": ["b"],
+     "miss": [
+      "b"
+     ],
      "fix": "R3 steps: one Chat piece per flight"
     }
    ]
@@ -178,44 +224,87 @@
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/bank_tree_east.png",
-     "box": [1008, 250, 64, 95],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [1008, 250, 64, 95]
     },
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/bank_tree_west.png",
-     "box": [0, 215, 130, 110],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [0, 215, 130, 110]
     },
     {
      "section": "vgb.section.hillside_lower",
      "image": "village_greybox:assets/painted/hillside_lower/plazuela_tree_bench.png",
-     "box": [932, 440, 180, 120],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [932, 440, 180, 120]
     },
     {
      "section": "vgb.section.hillside_upper",
      "image": "village_greybox:assets/painted/hillside_upper/ground.png",
-     "box": [90, 50, 130, 90],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [90, 50, 130, 90]
     },
     {
      "section": "vgb.section.school_court",
      "image": "village_greybox:assets/painted/school_court/overhead.png",
-     "box": [1100, 500, 120, 90],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [1100, 500, 120, 90]
     },
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/sabino_tree.png",
-     "box": [378, 104, 294, 130],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [378, 104, 294, 130]
+    },
+    {
+     "section": "vgb.section.cemetery",
+     "image": "village_greybox:assets/painted/cemetery/ground.png",
+     "box": [10, 480, 320, 110]
+    },
+    {
+     "section": "vgb.section.coffee_edge",
+     "image": "village_greybox:assets/painted/coffee_edge/overhead.png",
+     "box": [310, 90, 220, 120]
+    }
+   ]
+  },
+  "grass": {
+   "name": "Grass",
+   "anchor": "riverside west after the greener greens (D-079)",
+   "limits": {
+    "a": [-40, -5],
+    "neon": [0, 0.03]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/ground.png",
+     "box": [680, 110, 90, 110]
+    },
+    {
+     "section": "vgb.section.school_court",
+     "image": "village_greybox:assets/painted/school_court/ground.png",
+     "box": [1060, 400, 140, 80]
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/ground.png",
+     "box": [640, 130, 60, 24]
+    },
+    {
+     "section": "vgb.section.hillside_upper",
+     "image": "village_greybox:assets/painted/hillside_upper/ground.png",
+     "box": [180, 20, 60, 60]
+    },
+    {
+     "section": "vgb.section.cemetery",
+     "image": "village_greybox:assets/painted/cemetery/ground.png",
+     "box": [230, 560, 80, 60]
+    },
+    {
+     "section": "vgb.section.market",
+     "image": "village_greybox:assets/painted/market/ground.png",
+     "box": [10, 360, 45, 100]
+    },
+    {
+     "section": "vgb.section.coffee_edge",
+     "image": "village_greybox:assets/painted/coffee_edge/ground.png",
+     "box": [1100, 730, 150, 60]
     }
    ]
   }

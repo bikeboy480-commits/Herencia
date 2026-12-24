@@ -5,6 +5,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Greener greens (D-079): `tools/art/greens.py` turns yellow grass and leaves to green while a section is built; seven sections rebuilt. `village-look.json` gains a grass check, and all planned yellow tree misses are closed.
 - Hillside homes interiors: the teal house, the tin-roof block house and the chapel, built from ChatGPT's layered paintings by `tools/art/build_hillside_interiors.py`. Painted screens may have a `daylight` layer (D-077): sunlight that fades out at night.
 - Tester setup (D-076): the village build's first start asks for a setup code, a first name and English help; Menu gains "Tester setup" and "Copy setup code for another phone". Flags name the tester and are kept when a phone is not set up yet. `tools/godot/capture_tester_setup.gd`.
 - Villagers in the last empty outdoor areas: small market (6 vendors, 6 passers-by), arrival area (8 people beside the animals) and grotto (2), all on the eight-way walk sheets with day, dusk, night and dawn routines. `routines/market.json`, `routines/grotto.json`; `capture_crowds.gd` covers them.

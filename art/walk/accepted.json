@@ -11,6 +11,11 @@
    {"check": "island", "at": [577, 594], "why": "sacristy, closed room"},
    {"check": "island", "at": [577, 693], "why": "closed corner behind the front wall"}
   ],
+  "vgb.section.coffee_edge": [
+   {"check": "roof", "at": [446, 262], "why": "bare orange earth round the big tree, not a roof"},
+   {"check": "roof", "at": [437, 355], "why": "bare orange earth under the bench, not a roof"},
+   {"check": "roof", "at": [750, 49], "why": "bare orange earth of the cemetery path, not a roof"}
+  ],
   "vgb.section.cemetery": [
    {"check": "roof", "at": [325, 443], "why": "shaded earth under the gate, not a roof"}
   ],
