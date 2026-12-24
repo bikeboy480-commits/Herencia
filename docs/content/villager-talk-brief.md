@@ -15,7 +15,7 @@ People already have a sprite, a place and a daily routine. The person has to mat
 | PR | Section file (`routines/`) | Person ID | Who the player sees | Suggested practice |
 |---|---|---|---|---|
 | 1 | `arrival.json` | `espera_camion` | Older woman in the bus shelter; likely the first person a new player meets | Greeting, where are you from, waiting for the bus |
-| 1 | `arrival.json` | `naranjera` | Older woman with an apron, picking oranges | Compliment, offering and accepting or refusing |
+| 1 | `arrival.json` | `naranjera` | Woman with grey hair and an apron, picking oranges | Compliment, offering and accepting or refusing |
 | 2 | `square.json` | `vend_elotes` | Older man with a corn cart | Ordering with toppings: with, without, a little |
 | 2 | `square.json` | `vend_periodico` | Older man at a newsstand | Asking where a place is |
 | 3 | `main_street.json` | `municipal` | Young municipal worker in an orange vest and helmet | Asking for and following directions |
@@ -25,7 +25,10 @@ People already have a sprite, a place and a daily routine. The person has to mat
 | 5 | `church_terrace.json` | `senor_banca` | Man on a bench | Introducing yourself, how are you, the view |
 | 5 | `church_terrace.json` | `chela_flores` | Older woman selling flowers | Colours, how many, who they are for |
 
-Directions may name only places the player can reach today: the bus stop, main street, the square, the market, the church, the bakery, the pharmacy, the hardware store, the grocery and the café. Ask me if you need to know which way something is; do not guess left or right.
+Directions may name only these places. Left and right are as the player sees them on the screen, where up is north.
+
+- From `municipal`, at the top of main street: the square is right behind him, up the street. Going down the street: the pharmacy is on the first side street to the right; the bakery and, past it, the hardware store are on the second side street to the left; the grocery is further down on the right; the bus stop is at the very bottom, over the bridge.
+- From `vend_periodico`, on the upper side of the square: the church is to the left along the same side; the café is to the right and a little down; main street starts at the bottom of the square, in the middle.
 
 ## What each conversation is
 
