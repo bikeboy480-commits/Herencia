@@ -49,16 +49,22 @@ CUTOUTS = {
 # Cut-outs on a slope: layer -> width of the pieces; each piece stands on its own lowest row.
 SLICED = {"coffee-row-01": 36, "coffee-row-02": 36, "coffee-row-04": 48, "coffee-row-05": 48, "bank-wall": 64}
 # The farmhouse porch can be walked: its wall is ground, the posts, the porch roof and what hangs there stand in front.
-PORCH_ROOF, PORCH_BASE = 186, 261                       # rows
+PORCH_ROOF, PORCH_BASE = 187, 264                       # rows, once level
 PORCH_POSTS = [(884, 896), (970, 984), (1061, 1073)]    # columns
 PORCH_HUNG = ("farmhouse-hammock", "farmhouse-vine")
+# Chat painted the farmhouse running uphill to the right (10 px over its width). It is levelled here: every column of it
+# and of the things on its porch moves down, the further right the more. Uprights stay upright.
+LEVEL_FROM, LEVEL = 876, 0.055                          # column that stays, px down per px right
+LEVELLED = ("farmhouse", *PORCH_HUNG, "farmhouse-chair-left", "farmhouse-chair-middle", "farmhouse-chair-right",
+            "farmhouse-palm", "farmhouse-pot-right")
 
 # Feet of posts and pots that stand on walkable ground: x0, y0, x1, y1.
-STANDS = [(884, 254, 896, 264), (970, 252, 984, 264), (1061, 250, 1073, 262), (849, 258, 869, 268), (14, 366, 38, 377),
+STANDS = [(884, 256, 896, 266), (968, 255, 986, 268), (1061, 256, 1073, 266), (849, 258, 869, 268), (14, 366, 38, 377),
           (690, 590, 703, 604)]
 FIG = (292, 72, 558, 262)                               # box round its crown
 
-PICKUP = ("street_car_pickup_ochre_side", (884, 718))   # foot, on the bare earth by the vegetable patch
+PICKUP = ("street_car_pickup_ochre_side", (876, 722))   # foot, on the bare earth by the vegetable patch
+PICKUP_SIZE = 1.3                                       # drawn for main street, small beside these houses
 LAMPS = {"lamp_square": ((198, 398), False), "lamp_steps": ((736, 240), False), "lamp_patio": ((602, 640), False),
          "lamp_bend": ((1244, 446), True)}              # foot, mirrored
 
@@ -90,6 +96,34 @@ def flights() -> list[dict]:
     return out
 
 
+def bigger(im: np.ndarray, by: float) -> np.ndarray:
+    """A sprite enlarged with its edges kept: doubled twice by its own corners (EPX), then brought down to size."""
+    a = np.pad(im, ((2, 2), (2, 2), (0, 0)))
+    a[a[..., 3] < 128] = 0
+    for _ in range(2):
+        p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode="edge")
+        up, down, left, right = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+        same = {k: (x == y).all(-1) for k, (x, y) in {
+            "lu": (left, up), "ur": (up, right), "ld": (left, down), "rd": (right, down)}.items()}
+        out = a.repeat(2, 0).repeat(2, 1)
+        for (oy, ox), k, notk, src in (((0, 0), "lu", ("ld", "ur"), up), ((0, 1), "ur", ("lu", "rd"), right),
+                                       ((1, 0), "ld", ("rd", "lu"), left), ((1, 1), "rd", ("ur", "ld"), down)):
+            m = same[k] & ~same[notk[0]] & ~same[notk[1]]
+            out[oy::2, ox::2][m] = src[m]
+        a = out
+    h, w = (round(n * by / 4) for n in a.shape[:2])
+    ys, xs = (((np.arange(n) + 0.5) * m / n).astype(int) for n, m in zip((h, w), a.shape[:2]))
+    return a[ys][:, xs]
+
+
+def level(a: np.ndarray) -> np.ndarray:
+    out = np.zeros_like(a)
+    for x in range(W):
+        d = max(0, round((x - LEVEL_FROM) * LEVEL))
+        out[d:, x] = a[:H - d, x]
+    return out
+
+
 def fig_olive(a: np.ndarray) -> np.ndarray:
     x0, y0, x1, y1 = FIG
     out = a.copy()
@@ -111,6 +145,8 @@ def main() -> None:
     order = [l.strip()[:-4] for l in (SRC / "stack-order.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     layers = {n: half(SRC / "layers" / f"{n}.png") for n in order}
     layers["vegetables"][700:724, 1014:] = 0            # a stray copy of the hen house's feet
+    for n in LEVELLED:
+        layers[n] = level(layers[n])
     layers["overhead"] = fig_olive(layers["overhead"])
     comp = np.zeros((H, W, 4), np.uint8)
     for a in layers.values():
@@ -160,7 +196,12 @@ def main() -> None:
                 pieces.append((f"{name}_{i + 1}", p, int(np.nonzero(p[..., 3].any(1))[0].max())))
 
     walk_on = np.array(Image.open(WALK).convert("L")) > 127
-    truck, _, _ = stood(snap(np.array(Image.open(PROPS / f"{PICKUP[0]}.png").convert("RGBA")), pal), PICKUP[1])
+    for x in range(LEVEL_FROM, 1077):                   # the porch, level like the house: free from the chairs to its edge
+        floor = 252 + min(6, round((x - LEVEL_FROM) * LEVEL))
+        walk_on[240:floor, x] = False
+        walk_on[floor:276, x] = True
+    truck = bigger(np.array(Image.open(PROPS / f"{PICKUP[0]}.png").convert("RGBA")), PICKUP_SIZE)
+    truck, _, _ = stood(snap(truck, pal), PICKUP[1])
     pieces.append(("pickup", truck, PICKUP[1][1]))
     xs = np.nonzero(truck[..., 3].any(0))[0]
     walk_on[PICKUP[1][1] - 24:PICKUP[1][1] + 2, xs.min():xs.max() + 1] = False
