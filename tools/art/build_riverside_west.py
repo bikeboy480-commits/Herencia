@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from greens import greener, refit
+
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art/painted/riverside_west/chat_v1"
 OUT = ROOT / "content/village_greybox/assets/painted/riverside_west"
@@ -103,6 +105,9 @@ EXITS = [
 
 
 # ------------------------------------------------------------------ colour
+OLIVE = [(-12, 470, 186, 604), (486, 28, 606, 104), (-20, 222, 122, 346)]     # crowns that turn olive (greens.py)
+
+
 def _lab(rgb: np.ndarray) -> np.ndarray:
     c = rgb.astype(float) / 255.0
     c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
@@ -221,25 +226,29 @@ def half(path: Path) -> np.ndarray:
     return a[::2, ::2].copy()
 
 
+def pixels(layers: dict[str, np.ndarray]) -> np.ndarray:
+    """Every colour the palette must serve: the whole picture, then each layer above the ground (n x 3)."""
+    comp = Image.new("RGBA", layers["ground.png"].shape[1::-1])
+    for a in layers.values():
+        comp.alpha_composite(Image.fromarray(a))
+    return np.vstack([np.asarray(comp)[..., :3].reshape(-1, 3)]
+                     + [a[a[..., 3] > 0][:, :3] for f, a in layers.items() if f != "ground.png"])
+
+
 def main() -> None:
     reg = json.loads((SRC / "registration.json").read_text(encoding="utf-8"))
     assert tuple(reg["canvas_2x"]) == (2 * W, 2 * H)
-    layers = {f: half(SRC / f) for f in reg["assembly_order"] if f not in SKIP}
+    raw = {f: half(SRC / f) for f in reg["assembly_order"] if f not in SKIP}
+    layers = {f: greener(a, olive=OLIVE, all_leaves=f == OVERHEAD) for f, a in raw.items()}
 
     # palette: village locked ramps + Chat's own colours
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
     locked_ramps = [r for r in village["ramps"] if r["group"] in LOCKED]
     locked = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in locked_ramps for c in r["colors"]])
-    comp = Image.new("RGBA", (W, H))
-    for f, a in layers.items():
-        comp.alpha_composite(Image.fromarray(a))
-    seen = [np.asarray(comp)[..., :3].reshape(-1, 3)]
-    for f, a in layers.items():
-        if f != "ground.png":
-            seen.append(a[a[..., 3] > 0][:, :3])
-    u, cnt = np.unique(np.vstack(seen), axis=0, return_counts=True)
-    free = fit_palette(u, cnt.astype(float), locked, FREE)
+    before, after = pixels(raw), pixels(layers)
+    u, cnt = np.unique(before, axis=0, return_counts=True)
+    free = refit(before, after, locked, fit_palette(u, cnt.astype(float), locked, FREE), fit_palette, _lab)
     pal = np.vstack([locked, free]); pal_lab = _lab(pal)
 
     OUT.mkdir(parents=True, exist_ok=True)

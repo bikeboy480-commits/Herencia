@@ -435,6 +435,11 @@
      "facing": "left"
     },
     {
+     "id": "from_coffee",
+     "at": [1180, 66],
+     "facing": "left"
+    },
+    {
      "id": "from_farmacia",
      "at": [849, 263],
      "facing": "down"
@@ -472,6 +477,17 @@
       "h": 90
      },
      "to": "vgb.screen.hillside_lower_01",
+     "spawn": "from_main_street"
+    },
+    {
+     "id": "to_coffee",
+     "rect": {
+      "x": 1194,
+      "y": 0,
+      "w": 6,
+      "h": 116
+     },
+     "to": "vgb.screen.coffee_edge_01",
      "spawn": "from_main_street"
     },
     {

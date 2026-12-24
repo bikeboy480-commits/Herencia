@@ -66,7 +66,8 @@ EXTRA = {
     1: {"spawns": [{"id": "from_square", "at": [602, 40], "facing": "down"},
                    {"id": "from_hillside_top", "at": [18, 72], "facing": "right"},
                    {"id": "from_hillside", "at": [18, 300], "facing": "right"},
-                   {"id": "from_school", "at": [1180, 314], "facing": "left"}],
+                   {"id": "from_school", "at": [1180, 314], "facing": "left"},
+                   {"id": "from_coffee", "at": [1180, 66], "facing": "left"}],
         "exits": [{"id": "to_square", "rect": {"x": 552, "y": 0, "w": 100, "h": 6},
                    "to": "vgb.screen.square_08", "spawn": "from_main_street"},
                   # both west side streets carry on to the hillside homes
@@ -74,6 +75,9 @@ EXTRA = {
                    "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street_top"},
                   {"id": "to_hillside", "rect": {"x": 0, "y": 256, "w": 6, "h": 90},
                    "to": "vgb.screen.hillside_lower_01", "spawn": "from_main_street"},
+                  # the top road goes on east to the coffee edge
+                  {"id": "to_coffee", "rect": {"x": 1194, "y": 0, "w": 6, "h": 116},
+                   "to": "vgb.screen.coffee_edge_01", "spawn": "from_main_street"},
                   # both east side streets and the river walk carry on to the school and the court
                   {"id": "to_school", "rect": {"x": 1194, "y": 256, "w": 6, "h": 124},
                    "to": "vgb.screen.school_court_01", "spawn": "from_main_street"}]},

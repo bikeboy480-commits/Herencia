@@ -464,8 +464,10 @@ def tlapaleria() -> tuple[Room, list[str]]:
     return r, notes
 
 
-def write_data(name: str, r: Room, over: bool = True, links: list | None = None) -> None:
-    """painted/<room>.json, routines/<room>.json and the world plan entry. over: the room has an overhead layer."""
+def write_data(name: str, r: Room, over: bool = True, links: list | None = None,
+               extra: dict | None = None) -> None:
+    """painted/<room>.json, routines/<room>.json and the world plan entry. over: the room has an overhead layer.
+    extra: more screen keys."""
     pack = ROOT.parents[1]
     scr, sec = f"vgb.screen.{name}_01", f"vgb.section.{name}"
     ex, ey, ew, eh = r.exit
@@ -487,6 +489,7 @@ def write_data(name: str, r: Room, over: bool = True, links: list | None = None)
     }
     if not over:
         del screen["overhead"]
+    screen.update(extra or {})
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     (pack / "painted" / f"{name}.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")

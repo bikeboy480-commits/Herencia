@@ -31,7 +31,8 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import night_kit  # noqa: E402
-from build_riverside_west import _dump, _hex, _lab, fit_palette, rects, snap  # noqa: E402  shared converters
+from greens import greener, refit  # noqa: E402
+from build_riverside_west import _dump, _hex, _lab, fit_palette, pixels, rects, snap  # noqa: E402  shared converters
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art/painted/market/chat_v2"
@@ -77,6 +78,9 @@ EXITS = [
 ]
 
 
+FIG = (172, 96, 390, 256)
+
+
 def box_half(path: Path) -> np.ndarray:
     im = Image.open(path)
     if im.mode == "L":
@@ -100,7 +104,7 @@ def _piece_image(path: Path, pal, pal_lab) -> np.ndarray:
     pad[:h, :w] = a
     rgb = np.asarray(Image.fromarray(pad[..., :3]).reduce(2))
     alpha = np.maximum.reduce([pad[0::2, 0::2, 3], pad[1::2, 0::2, 3], pad[0::2, 1::2, 3], pad[1::2, 1::2, 3]])
-    out = snap(np.dstack([rgb, alpha]).copy(), pal, pal_lab)
+    out = snap(greener(np.dstack([rgb, alpha])), pal, pal_lab)
     return out
 
 
@@ -182,7 +186,9 @@ def main() -> None:
     man = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
     assert tuple(man["canvas_2x"]) == (2 * W, 2 * H)
     order = ["ground.png"] + man["layer_order"] + ["overhead.png"]
-    layers = {f: box_half(SRC / f) for f in order}
+    raw = {f: box_half(SRC / f) for f in order}
+    # the lawns are painted in orange light; the fig stays olive (T4 of the tree set)
+    layers = {f: greener(a, olive=[FIG], low=40 if f in ("ground.png", "overhead.png") else 48) for f, a in raw.items()}
     strip = np.asarray(Image.open(SRC / man["bottom_strip"]["file"]).convert("RGBA"))[::2, ::2].copy()
     sx, sy = (v // 2 for v in man["bottom_strip"]["xy"])
 
@@ -193,15 +199,9 @@ def main() -> None:
     have = {tuple(c) for c in locked}
     strip_extra = sorted({tuple(int(v) for v in c) for c in strip[..., :3].reshape(-1, 3)} - have) if PASTE_STRIP else []
     locked = np.array(locked + [list(c) for c in strip_extra])
-    comp = Image.new("RGBA", (W, H))
-    for a in layers.values():
-        comp.alpha_composite(Image.fromarray(a))
-    seen = [np.asarray(comp)[..., :3].reshape(-1, 3)]
-    for f, a in layers.items():
-        if f != "ground.png":
-            seen.append(a[a[..., 3] > 0][:, :3])
-    u, cnt = np.unique(np.vstack(seen), axis=0, return_counts=True)
-    free = fit_palette(u, cnt.astype(float), locked, MAX_PAL - len(locked))
+    before, after = pixels(raw), pixels(layers)
+    u, cnt = np.unique(before, axis=0, return_counts=True)
+    free = refit(before, after, locked, fit_palette(u, cnt.astype(float), locked, MAX_PAL - len(locked)), fit_palette, _lab)
     pal = np.vstack([locked, free]); pal_lab = _lab(pal)
 
     OUT.mkdir(parents=True, exist_ok=True)
