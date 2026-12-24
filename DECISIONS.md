@@ -236,3 +236,6 @@ Matt (2026-12-22): the 2x room view lost the church's whole far wall, "too prett
 
 ## D-076 Tester setup by one pasted code
 Family playtest (2026-12-23): testers get the village build on their own phones. A phone that is already set up copies a setup code (flags token and voice key) to send in a text message; the new phone pastes it once, then asks for a first name and English help. Flags name the tester and are kept when a phone is not set up yet. Matt chose to keep flags in the engine repo and share his own token, because the testers are two trusted people. Nothing secret is in the build or git. Doc: docs/playtest-flags.md.
+
+## D-077 Sunlight in rooms is its own layer
+ChatGPT (2026-12-23) delivers the chapel without sun plus a sunlight layer, because sun painted into a floor stays there at night. A painted screen may name a `daylight` image: drawn over the ground painting, under people and cutouts, graded like the painting, and faded out with the dark. Rooms painted with the sun baked in keep working; they just keep their sun. Doc: docs/painted/doors.md "Hillside homes rooms".

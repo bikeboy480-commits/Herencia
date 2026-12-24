@@ -223,7 +223,7 @@ class PaintedChecker:
     @staticmethod
     def _layers(s, p):
         out = [(s["image"], p + "/image")]
-        for key in ("overhead", "night_glow", "normal"):
+        for key in ("overhead", "daylight", "night_glow", "normal"):
             if key in s:
                 out.append((s[key], f"{p}/{key}"))
         for j, c in enumerate(s.get("cutouts", [])):

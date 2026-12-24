@@ -17,45 +17,53 @@
    "image": "assets/painted/casa_lamina/ground.png",
    "cutouts": [
     {
-     "image": "assets/painted/casa_lamina/front_curtain.png",
-     "base_y": 126
+     "image": "assets/painted/casa_lamina/front_bed.png",
+     "base_y": 162
     },
     {
      "image": "assets/painted/casa_lamina/front_chair_left.png",
-     "base_y": 162
+     "base_y": 175
     },
     {
      "image": "assets/painted/casa_lamina/front_chair_right.png",
-     "base_y": 162
+     "base_y": 175
     },
     {
      "image": "assets/painted/casa_lamina/front_table.png",
-     "base_y": 164
+     "base_y": 178
     },
     {
-     "image": "assets/painted/casa_lamina/front_sacks.png",
-     "base_y": 192
+     "image": "assets/painted/casa_lamina/front_marigolds.png",
+     "base_y": 191
     },
     {
-     "image": "assets/painted/casa_lamina/front_buckets.png",
-     "base_y": 192
+     "image": "assets/painted/casa_lamina/front_dahlias.png",
+     "base_y": 197
     }
    ],
    "lights": [
     {
      "at": [
-      60,
-      116
+      46,
+      92
      ],
-     "radius": 90,
+     "radius": 70,
      "strength": 0.45
     },
     {
      "at": [
-      150,
-      140
+      120,
+      96
      ],
-     "radius": 110,
+     "radius": 100,
+     "strength": 0.45
+    },
+    {
+     "at": [
+      190,
+      120
+     ],
+     "radius": 90,
      "strength": 0.45
     }
    ],
@@ -99,57 +107,39 @@
    ],
    "solids": [
     {
-     "x": 20,
+     "x": 16,
      "y": 98,
-     "w": 50,
-     "h": 15
+     "w": 48,
+     "h": 11
+    },
+    {
+     "x": 66,
+     "y": 98,
+     "w": 53,
+     "h": 10
+    },
+    {
+     "x": 194,
+     "y": 98,
+     "w": 46,
+     "h": 65
     },
     {
      "x": 74,
-     "y": 98,
-     "w": 16,
-     "h": 6
+     "y": 164,
+     "w": 65,
+     "h": 15
     },
     {
-     "x": 128,
-     "y": 98,
-     "w": 20,
-     "h": 8
-    },
-    {
-     "x": 166,
-     "y": 98,
-     "w": 72,
-     "h": 27
-    },
-    {
-     "x": 54,
-     "y": 150,
-     "w": 38,
-     "h": 14
-    },
-    {
-     "x": 38,
-     "y": 157,
-     "w": 11,
-     "h": 5
-    },
-    {
-     "x": 97,
-     "y": 157,
-     "w": 11,
-     "h": 5
-    },
-    {
-     "x": 206,
-     "y": 178,
-     "w": 30,
-     "h": 14
-    },
-    {
-     "x": 24,
+     "x": 20,
      "y": 182,
-     "w": 26,
+     "w": 21,
+     "h": 10
+    },
+    {
+     "x": 39,
+     "y": 188,
+     "w": 22,
      "h": 10
     }
    ],
@@ -157,8 +147,8 @@
     {
      "id": "vecino",
      "at": [
-      112,
-      124
+      156,
+      122
      ],
      "solid": true
     }
