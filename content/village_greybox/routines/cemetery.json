@@ -1,0 +1,491 @@
+{
+ "$schema": "../../../schemas/routines.schema.json",
+ "kind": "routines",
+ "schema_version": "0.1",
+ "crowds": [
+  {
+   "id": "vgb.crowd.cemetery",
+   "section": "vgb.section.cemetery",
+   "clock": "vgb.clock.square",
+   "people": [
+    {
+     "id": "reza_cruz",
+     "sprite": "vgb.spr.abuela_2",
+     "speed": 24,
+     "start": [
+      341,
+      178
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         341,
+         178
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         341,
+         178
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cuida_tumba",
+     "sprite": "vgb.spr.mujer_1",
+     "speed": 24,
+     "start": [
+      290,
+      226
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         290,
+         226
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         290,
+         226
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "trae_flores",
+     "sprite": "vgb.spr.hombre_2",
+     "speed": 24,
+     "start": [
+      578,
+      774
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        3
+       ],
+       [
+        "go",
+        [
+         518,
+         586
+        ]
+       ],
+       [
+        "go",
+        [
+         362,
+         450
+        ]
+       ],
+       [
+        "go",
+        [
+         290,
+         322
+        ]
+       ],
+       [
+        "look",
+        "left"
+       ],
+       [
+        "wait",
+        14
+       ],
+       [
+        "go",
+        [
+         378,
+         470
+        ]
+       ],
+       [
+        "go",
+        [
+         526,
+         594
+        ]
+       ],
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        10
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mira_valle_1",
+     "sprite": "vgb.spr.hombre_4",
+     "speed": 24,
+     "start": [
+      700,
+      545
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         700,
+         545
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         700,
+         545
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mira_valle_2",
+     "sprite": "vgb.spr.mujer_3",
+     "speed": 24,
+     "start": [
+      728,
+      545
+     ],
+     "routine": {
+      "day": [
+       [
+        "go",
+        [
+         728,
+         545
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "wait",
+        600
+       ]
+      ],
+      "dusk": [
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        4
+       ],
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ],
+      "dawn": [
+       [
+        "go",
+        [
+         728,
+         545
+        ]
+       ],
+       [
+        "look",
+        "down"
+       ],
+       [
+        "work",
+        600
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sube_al_calvario",
+     "sprite": "vgb.spr.abuela_4",
+     "speed": 18,
+     "start": [
+      560,
+      700
+     ],
+     "routine": {
+      "day": [
+       [
+        "wait",
+        2
+       ],
+       [
+        "go",
+        [
+         494,
+         518
+        ]
+       ],
+       [
+        "go",
+        [
+         500,
+         512
+        ]
+       ],
+       [
+        "go",
+        [
+         598,
+         434
+        ]
+       ],
+       [
+        "go",
+        [
+         617,
+         433
+        ]
+       ],
+       [
+        "go",
+        [
+         736,
+         385
+        ]
+       ],
+       [
+        "go",
+        [
+         736,
+         245
+        ]
+       ],
+       [
+        "look",
+        "up"
+       ],
+       [
+        "wait",
+        10
+       ],
+       [
+        "go",
+        [
+         736,
+         385
+        ]
+       ],
+       [
+        "go",
+        [
+         617,
+         433
+        ]
+       ],
+       [
+        "go",
+        [
+         546,
+         466
+        ]
+       ],
+       [
+        "go",
+        [
+         500,
+         512
+        ]
+       ],
+       [
+        "go",
+        [
+         490,
+         530
+        ]
+       ],
+       [
+        "go",
+        [
+         534,
+         626
+        ]
+       ],
+       [
+        "go",
+        [
+         560,
+         700
+        ]
+       ]
+      ],
+      "dusk": [
+       [
+        "go",
+        [
+         578,
+         774
+        ]
+       ],
+       [
+        "enter",
+        999
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

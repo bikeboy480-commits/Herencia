@@ -99,10 +99,6 @@
    ],
    "cutouts": [
     {
-     "image": "assets/painted/school_court/steps_works_1.png",
-     "base_y": 40
-    },
-    {
      "image": "assets/painted/school_court/lamp_school.png",
      "base_y": 198
     },
@@ -1902,6 +1898,11 @@
      "id": "from_river_walk",
      "at": [18, 644],
      "facing": "right"
+    },
+    {
+     "id": "from_cemetery",
+     "at": [1170, 72],
+     "facing": "down"
     }
    ],
    "exits": [
@@ -1937,6 +1938,17 @@
      },
      "to": "vgb.screen.main_street_03",
      "spawn": "from_school"
+    },
+    {
+     "id": "to_cemetery",
+     "rect": {
+      "x": 1150,
+      "y": 44,
+      "w": 42,
+      "h": 6
+     },
+     "to": "vgb.screen.cemetery_01",
+     "spawn": "from_path"
     }
    ],
    "tags": [

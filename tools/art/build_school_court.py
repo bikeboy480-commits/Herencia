@@ -2,7 +2,7 @@
 
 Design: ChatGPT over Claude's Blender guide (tools/art/school_blender.py, layout approved by Matt 2026-12-22). It sits
 straight east of main street: both side streets and the river walk carry on into it and fade from paving to dirt. The
-log steps at the top go on to the coffee edge, which is not built yet: a works fence closes them until then.
+log steps at the top will go on to the coffee edge; until that is built they lead straight to the cemetery path.
 
 Source (art/painted/school_court/chat_v1/): full canvas 2624x1600 layers with hard alpha; stack-order.txt gives the
 draw order and rebuilds composition-2x.png pixel for pixel. Conversion, palette and layer rules are the hillside's
@@ -64,9 +64,6 @@ LAMPS = {"lamp_school": ((330, 198), False), "lamp_benches": ((506, 318), False)
          "lamp_bend": ((1095, 588), False), "lamp_corner": ((1120, 332), False)}
 LAMP_GLASS = (11, 17, 21, 19)                           # on the 44x115 picture
 
-# The steps go on to the coffee edge. Until that is built the municipio's works fence closes them at the top.
-WORKS = [("street_fence_corrugated_patched", (1172, 40))]
-
 # Walk, 1x, traced by hand on the painting.
 WALK = [
     [(0, 180), (262, 183), (318, 203), (348, 220), (352, 247), (400, 256), (482, 268), (656, 293), (787, 307), (1050, 327),
@@ -103,6 +100,7 @@ SPAWNS = [
     {"id": "from_main_street", "at": [18, 226], "facing": "right"},
     {"id": "from_main_street_low", "at": [18, 428], "facing": "right"},
     {"id": "from_river_walk", "at": [18, 644], "facing": "right"},
+    {"id": "from_cemetery", "at": [1170, 72], "facing": "down"},
 ]
 EXITS = [
     {"id": "to_main_street", "rect": {"x": 0, "y": 180, "w": 6, "h": 82}, "to": "vgb.screen.main_street_01",
@@ -111,6 +109,9 @@ EXITS = [
      "spawn": "from_school_low"},
     {"id": "to_river_walk", "rect": {"x": 0, "y": 606, "w": 6, "h": 70}, "to": "vgb.screen.main_street_03",
      "spawn": "from_school"},
+    # Stand-in: goes to the coffee edge once that is built.
+    {"id": "to_cemetery", "rect": {"x": 1150, "y": 44, "w": 42, "h": 6}, "to": "vgb.screen.cemetery_01",
+     "spawn": "from_path"},
 ]
 
 
@@ -204,9 +205,6 @@ def main() -> None:
         if mirrored:
             x0, x1 = lamp.shape[1] - x1, lamp.shape[1] - x0
         lights.append({"id": name, "kind": "post", "rect": [x0 + dx, y0 + dy, x1 + dx, y1 + dy], "dark_glass": True})
-    for i, (name, foot) in enumerate(WORKS):
-        im = Image.open(ROOT / "content/village_greybox/assets/painted/props" / f"{name}.png").convert("RGBA")
-        pieces.append((f"steps_works_{i + 1}", stand(snap(np.array(im), pal), foot)[0], foot[1]))
 
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.png"):
@@ -229,7 +227,7 @@ def main() -> None:
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
-    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street"])
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.cemetery"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 
