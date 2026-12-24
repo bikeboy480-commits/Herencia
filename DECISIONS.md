@@ -233,3 +233,6 @@ Matt (2026-12-21) chose this over closing the ground behind houses or leaving th
 
 ## D-075 Camera views in tall rooms
 Matt (2026-12-22): the 2x room view lost the church's whole far wall, "too pretty to lose". Compared at phone size: the whole church at 4/3 or 1x loses the closeness everywhere and still cuts the wall's top, because the camera centres on the player. Instead painted screens may list `views`: with the feet in `area` the camera eases back to a fixed framing of `show`, and back to following when they leave. The church has one, from the front of the pews to the altar. Whole zooms at rest. Validator `E_VIEW_SIZE`, `E_VIEW_FEET`. Doc: docs/painted/doors.md "Views".
+
+## D-076 Tester setup by one pasted code
+Family playtest (2026-12-23): testers get the village build on their own phones. A phone that is already set up copies a setup code (flags token and voice key) to send in a text message; the new phone pastes it once, then asks for a first name and English help. Flags name the tester and are kept when a phone is not set up yet. Matt chose to keep flags in the engine repo and share his own token, because the testers are two trusted people. Nothing secret is in the build or git. Doc: docs/playtest-flags.md.

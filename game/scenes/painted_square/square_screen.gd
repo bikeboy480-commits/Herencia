@@ -178,6 +178,8 @@ var stairs := PaintedStairs.new()
 var base_speed := 120.0
 ## The playtest flag button and sheet (test builds only, PlaytestFlags.enabled()), or null.
 var flag_sheet: FlagSheet
+## What the "Copy setup code" menu row says after a tap.
+var invite_note := ""
 
 
 func _ready() -> void:
@@ -303,7 +305,11 @@ func _ready() -> void:
 		flag_sheet.context_provider = flag_context
 		flag_sheet.opened.connect(func(): touch.release_all(); touch.set_active(false))
 		flag_sheet.closed.connect(func(): touch.set_active(not (talk.is_open() or menu.visible or reading != null)))
+		flag_sheet.english_chosen.connect(func(on: bool): talk.panel.set_english_help(on))
+		flag_sheet.voice_key_saved.connect(func(): talk.speech.api_key = SpeechInput.load_key(talk.speech.key_path))
 		flag_layer.add_child(flag_sheet)
+		if OS.has_feature("village") and flag_sheet.needs_setup():
+			flag_sheet.open_setup.call_deferred()
 	var veil := CanvasLayer.new()
 	veil.layer = 50
 	add_child(veil)
@@ -1496,6 +1502,8 @@ static func menu_items() -> Array:
 	var items: Array = ["music", "sfx", "large_text", "menus_spanish"]
 	if TesterLanguage.available():
 		items.append(PauseMenu.TESTER_ITEM)
+	if PlaytestFlags.enabled():
+		items.append_array(["tester_setup", "tester_invite"])
 	items.append("close")
 	return items
 
@@ -1508,6 +1516,7 @@ func open_menu() -> void:
 	touch.release_all()
 	touch.set_active(false)
 	menu.items = menu_items()
+	invite_note = ""
 	_refresh_menu()
 	menu.open()
 
@@ -1525,6 +1534,8 @@ func _refresh_menu() -> void:
 		"large_text": TesterLanguage.ui("Letra grande: %s") % yes.call("large_text"),
 		"menus_spanish": TesterLanguage.menu_language_label(),
 		PauseMenu.TESTER_ITEM: TesterLanguage.menu_label(),
+		"tester_setup": "Tester setup (code and name)",
+		"tester_invite": invite_note if invite_note != "" else "Copy setup code for another phone",
 		"close": TesterLanguage.ui("Volver"),
 	}
 	menu.info = "%s\nHerencia %s" % [ScreenMetrics.report(), PlaytestFlags.build_version()]
@@ -1538,6 +1549,15 @@ func _on_menu(id: String) -> void:
 		"large_text", "menus_spanish", PauseMenu.TESTER_ITEM:
 			talk.settings.set_flag(id, not talk.settings.get_flag(id))
 			_apply_settings()
+		"tester_setup":
+			close_menu()
+			flag_sheet.open_setup()
+			return
+		"tester_invite":
+			var text := flag_sheet.invite()
+			if text != "":
+				DisplayServer.clipboard_set(text)
+			invite_note = "Copied: paste it in a text message" if text != "" else "Do Tester setup on this phone first"
 		"close":
 			close_menu()
 			return
