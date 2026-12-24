@@ -27,6 +27,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 import night_kit
+from greens import greener, refit
 from build_riverside_west import LOCKED, FREE, _dump, _hex, _lab, fit_palette, rects
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -138,6 +139,9 @@ EXITS = [
     {"id": "to_capilla", "rect": {"x": 321, "y": 274, "w": 26, "h": 6}, "to": "vgb.screen.capilla_01",
      "spawn": "from_street"},
 ]
+# Greener greens (greens.py): crowns that turn olive instead, and yellow things among the leaves that stay.
+GREENS = {"olive": [(930, 434, 1110, 594), (370, 138, 442, 250), (836, -30, 966, 104), (1100, -30, 1215, 100)]}
+
 def half(path: Path) -> np.ndarray:
     """2x layer to 1x: colour averaged over the pixels the layer has, alpha by majority."""
     a = np.asarray(Image.open(path).convert("RGBA")).astype(np.uint16)
@@ -233,8 +237,8 @@ def over(dst: np.ndarray, src: np.ndarray, where: np.ndarray | None = None) -> N
     dst[m] = src[m]
 
 
-def section_palette(plan: dict, comp: np.ndarray) -> tuple[np.ndarray, list]:
-    """The village's locked colours plus FREE of the painting's own, and the palette's ramps."""
+def section_palette(plan: dict, comp: np.ndarray, turned: np.ndarray) -> tuple[np.ndarray, list]:
+    """The village's locked colours plus FREE of the painting's own, and the palette's ramps. turned = greener(comp, **GREENS)."""
     village = next(p for p in plan["palettes"] if p["id"] == "vgb.palette.village")
     locked_ramps = [r for r in village["ramps"] if r["group"] in LOCKED]
     locked = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for r in locked_ramps for c in r["colors"]])
@@ -243,6 +247,7 @@ def section_palette(plan: dict, comp: np.ndarray) -> tuple[np.ndarray, list]:
     _, inv, cnt = np.unique(px >> 3, axis=0, return_inverse=True, return_counts=True)
     mean = np.stack([np.bincount(inv.reshape(-1), px[:, k]) for k in range(3)], 1) / cnt[:, None]
     free = fit_palette(np.round(mean).astype(int), cnt.astype(float), locked, FREE)
+    free = refit(px, turned[..., :3].reshape(-1, 3), locked, free, fit_palette, _lab)
     pal = np.vstack([locked, free])
     ramps = [dict(r) for r in locked_ramps]
     lab = _lab(free)
@@ -284,7 +289,7 @@ def main() -> None:
     comp = np.zeros((H, W, 4), np.uint8)
     for n in order:
         over(comp, layers[n])
-    pal, ramps = section_palette(plan, comp)
+    pal, ramps = section_palette(plan, comp, greener(comp, **GREENS))
 
     # cut the layers: ground, cut-outs, overhead
     ground = np.zeros((H, W, 4), np.uint8)
@@ -294,7 +299,7 @@ def main() -> None:
     parts = {n: [(k, box_mask(b), base) for k, (l, b, base) in SPLIT.items() if l == n] for n in order}
     for n in order:
         raw = layers[n]
-        a = snap(raw, pal)
+        a = snap(greener(raw, **GREENS), pal)
         above = np.arange(H)[:, None]
         if n == "overhead":
             box = box_mask([OVERHEAD_CROWN])

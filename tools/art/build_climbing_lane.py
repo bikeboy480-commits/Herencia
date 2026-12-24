@@ -34,6 +34,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from greens import greener  # noqa: E402
 from build_church_terrace import (
     _dump,
     rects,
@@ -91,7 +92,7 @@ def to_1x(path: Path, pal: np.ndarray, pal_lab: np.ndarray, opaque: bool) -> Ima
     """2x layer -> 1x palette layer. Every 2x pixel snaps (CIELAB nearest) to the palette, each 2x2 block takes its
     most common colour (a pixel is kept where at least 2 of its 4 are opaque), then the middle pixel of any smooth
     3-pixel ramp left by the render takes the nearer end, so edges are hard (edge standard, ART_STANDARDS s9)."""
-    src = np.asarray(Image.open(path).convert("RGBA"))[:H * 2, :W * 2]
+    src = greener(np.asarray(Image.open(path).convert("RGBA"))[:H * 2, :W * 2])
     solid = np.ones(src.shape[:2], bool) if opaque else src[..., 3] >= 128
     idx = np.full(src.shape[:2], -1)
     px = lab(src[..., :3][solid].astype(float))

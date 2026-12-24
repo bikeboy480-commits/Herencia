@@ -178,44 +178,77 @@
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/bank_tree_east.png",
-     "box": [1008, 250, 64, 95],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [1008, 250, 64, 95]
     },
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/bank_tree_west.png",
-     "box": [0, 215, 130, 110],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [0, 215, 130, 110]
     },
     {
      "section": "vgb.section.hillside_lower",
      "image": "village_greybox:assets/painted/hillside_lower/plazuela_tree_bench.png",
-     "box": [932, 440, 180, 120],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [932, 440, 180, 120]
     },
     {
      "section": "vgb.section.hillside_upper",
      "image": "village_greybox:assets/painted/hillside_upper/ground.png",
-     "box": [90, 50, 130, 90],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [90, 50, 130, 90]
     },
     {
      "section": "vgb.section.school_court",
      "image": "village_greybox:assets/painted/school_court/overhead.png",
-     "box": [1100, 500, 120, 90],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [1100, 500, 120, 90]
     },
     {
      "section": "vgb.section.riverside_west",
      "image": "village_greybox:assets/painted/riverside_west/sabino_tree.png",
-     "box": [378, 104, 294, 130],
-     "miss": ["neon"],
-     "fix": "R4 trees: swap for the tree set"
+     "box": [378, 104, 294, 130]
+    },
+    {
+     "section": "vgb.section.cemetery",
+     "image": "village_greybox:assets/painted/cemetery/ground.png",
+     "box": [10, 480, 320, 110]
+    }
+   ]
+  },
+  "grass": {
+   "name": "Grass",
+   "anchor": "riverside west after the greener greens (D-079)",
+   "limits": {
+    "a": [-40, -5],
+    "neon": [0, 0.03]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/ground.png",
+     "box": [680, 110, 90, 110]
+    },
+    {
+     "section": "vgb.section.school_court",
+     "image": "village_greybox:assets/painted/school_court/ground.png",
+     "box": [1060, 400, 140, 80]
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/ground.png",
+     "box": [640, 130, 60, 24]
+    },
+    {
+     "section": "vgb.section.hillside_upper",
+     "image": "village_greybox:assets/painted/hillside_upper/ground.png",
+     "box": [180, 20, 60, 60]
+    },
+    {
+     "section": "vgb.section.cemetery",
+     "image": "village_greybox:assets/painted/cemetery/ground.png",
+     "box": [230, 560, 80, 60]
+    },
+    {
+     "section": "vgb.section.market",
+     "image": "village_greybox:assets/painted/market/ground.png",
+     "box": [10, 360, 45, 100]
     }
    ]
   }

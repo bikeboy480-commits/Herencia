@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import night_kit
+from greens import greener
 from build_hillside_lower import PLAN, half, over, section_palette, snap, write_plan
 from build_riverside_west import ROOT, _dump, rects
 
@@ -115,6 +116,9 @@ EXITS = [
 ]
 
 
+# Greener greens (greens.py): crowns that turn olive instead, and yellow things among the leaves that stay.
+GREENS = {"olive": [(248, 480, 360, 578), (1212, 393, 1312, 487), (1192, -20, 1320, 92)]}
+
 def box(x0: int, y0: int, x1: int, y1: int) -> np.ndarray:
     m = np.zeros((H, W), bool)
     m[y0:y1, x0:x1] = True
@@ -153,13 +157,13 @@ def main() -> None:
     for a in layers.values():
         over(comp, a)
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    pal, ramps = section_palette(plan, comp)
+    pal, ramps = section_palette(plan, comp, greener(comp, **GREENS))
 
     ground = np.zeros((H, W, 4), np.uint8)
     cut: dict[str, np.ndarray] = {}
     overhead = None
     for n, a in layers.items():
-        a = snap(a, pal)
+        a = snap(greener(a, **GREENS), pal)
         if n in CUTOUTS or n in SPLIT:
             cut[n] = a
             continue

@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image
 
 import night_kit
+from greens import greener
 from build_hillside_lower import PLAN, half, over, section_palette, snap, write_plan
 from build_riverside_west import ROOT, _dump, rects
 from build_school_court import LAMP_GLASS
@@ -71,13 +72,13 @@ def main() -> None:
     for a in layers.values():
         over(comp, a)
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    pal, ramps = section_palette(plan, comp)
+    pal, ramps = section_palette(plan, comp, greener(comp))
 
     ground = np.zeros((H, W, 4), np.uint8)
     cut: dict[str, np.ndarray] = {}
     overhead = None
     for n, a in layers.items():
-        a = snap(a, pal)
+        a = snap(greener(a), pal)
         if n in CUTOUTS:
             cut[n] = a
         elif n == "overhead":

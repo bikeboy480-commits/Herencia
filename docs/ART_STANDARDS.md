@@ -235,6 +235,7 @@ Areas were each checked on their own, so one river had three waters and one vill
 | River water | Clear teal, broken white ripples | Riverside west |
 | Houses, roofs, outlines | **May differ.** Square and main street crisp, everywhere else worn and painted | Matt: it reads as the main square getting more maintenance. Never repaint houses only to match. Within one row the drawing still matches |
 | Trees | Green and olive, mixed. **No lemon yellow leaves** | 27 kinds, only from the [tree set](art/village-trees.md), at least four kinds per area |
+| Grass and bushes | Green, in the same light as the trees. **Never yellow** | Builders call `greener` (`tools/art/greens.py`, D-079). A tree looks pasted in when the grass under it has another tone |
 
 - Every ChatGPT environment pack carries `docs/art/village-swatches.png` and the tree page, and says: "match these for drawing, stone size and colour".
 - Check a converted painting before Matt sees it: `python tools/art/look_check.py new.png --box x,y,w,h:river_water`. With no arguments it lists every area side by side.
@@ -250,6 +251,6 @@ A miss is fixed or planned, never just listed. `village-look.json` holds each kn
 | R1 | River bank and water at main street and the school, as one strip | 1 ChatGPT pack |
 | R2 | Street cobble in the square and lower hillside | 1 ChatGPT tile, laid on the ground layer |
 | R3 | Church steps in the square; climbing lane and market stair | 2 ChatGPT packs |
-| R4 | Yellow trees at riverside west, both hillsides and the school | The tree set, swapped in |
+| R4 | Yellow trees and grass at riverside west, both hillsides, the school, market, cemetery and climbing lane | Done 2026-12-24: greener greens (D-079). The tree set comes in as new trees |
 
 The square's larger cobble passes on colour; R2 changes its stone size, which the check does not measure. `art/edges/audit.json` (section 9) keeps its entries until each image is next repainted. An R fix that replaces an image removes that image's entry in the same pull request. No new entry is added for a new area without a fix and Matt's yes.
