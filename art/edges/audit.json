@@ -180,6 +180,14 @@
    ],
    "batch": "hillside upper chat-v1 (2026-12-22): Chat's painterly ground, same as the lower half; revisit with the B7 fix"
   },
+  "village_greybox:assets/painted/orchards/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "orchards chat-v3 (2026-12-24): Chat's painterly ground, same as the coffee edge; revisit with the B7 fix"
+  },
   "village_greybox:assets/painted/coffee_edge/ground.png": {
    "miss": [
     "shades",

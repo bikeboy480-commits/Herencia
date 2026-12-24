@@ -2,7 +2,8 @@
 
 Design: ChatGPT over Claude's Blender guide (tools/art/school_blender.py, layout approved by Matt 2026-12-22). It sits
 straight east of main street: both side streets and the river walk carry on into it and fade from paving to dirt. The
-log steps at the top go on to the coffee edge.
+log steps at the top go on to the coffee edge. On the right the lane, the lawn and the river path go on to the orchards:
+their painting brings the two trails and the half of the big river tree that stands on this side (school_strip).
 
 Source (art/painted/school_court/chat_v1/): full canvas 2624x1600 layers with hard alpha; stack-order.txt gives the
 draw order and rebuilds composition-2x.png pixel for pixel. Conversion, palette and layer rules are the hillside's
@@ -25,6 +26,7 @@ from PIL import Image, ImageDraw
 import night_kit
 from greens import greener
 from build_hillside_lower import PLAN, half, over, section_palette, snap, write_plan
+from build_orchards import JOIN, STRIP, school_strip
 from build_riverside_west import ROOT, _dump, rects
 
 SRC = ROOT / "art/painted/school_court/chat_v1"
@@ -40,6 +42,7 @@ PALETTE = "vgb.palette.school_court"
 CUTOUTS = {
     "house-blue": 397, "house-teal": 603, "house-tin": 379, "flagpole": 226, "laundry": 614, "laundry-sink": 610,
     "school-gate": 254, "snack-stand": 295, "stand-planter": 289, "trunk-1": 373, "trunk-2": 611, "trunk-12": 289,
+    "trunk-3": 656,
     "cactus": 403, "blue-pots": 398, "teal-pot": 610, "tin-pot": 386, "court-fence-east-lower": 601,
 }
 # Slanted pieces, cut in parts: layer -> (part, x0, y0, x1, y1, base row).
@@ -53,7 +56,11 @@ SPLIT = {
 }
 JOINED = {"flag": "flagpole"}                           # hangs on another cut-out
 # Tree crowns next to the paths go with their trunks: box in the overhead layer -> cut-out.
-OVERHEAD_OF = {(265, 224, 405, 345): "trunk-1", (244, 474, 372, 572): "trunk-2", (170, 196, 260, 290): "trunk-12"}
+OVERHEAD_OF = {(265, 224, 405, 345): "trunk-1", (244, 474, 372, 572): "trunk-2", (170, 196, 260, 290): "trunk-12",
+               (1206, 390, 1312, 480): "trunk-5", (1096, 500, 1226, 616): "trunk-3",
+               (1226, 480, 1312, 616): "trunk-4"}
+LAWN_PATCH = (1204, 396, 108, 96)
+REPLACED = ("trunk-4", "trunk-5")                       # old trees where the orchards' river tree stands now
 
 # Light poles: foot (section px), picture, mirrored.
 FLOODS = {"flood_back_west": ((386, 384), "floodlight-front"), "flood_back_east": ((1002, 430), "floodlight-front"),
@@ -95,13 +102,21 @@ FLIGHTS = {
     "river_steps": [[508, 552], [553, 554], [548, 608], [498, 606]],
 }
 TRAIL = [(1150, 44), (1192, 44), (1190, 56), (1152, 56)]                                   # above the log steps
-STANDS = [(746, 202, 798, 227), (541, 262, 607, 297), (607, 262, 635, 291), (194, 380, 226, 399), (0, 390, 38, 404)]
+RIVER_TREE = 736                                        # base row of the orchards' big tree
+# Lawn and trails between the loop path and the orchards (the open lot: keep it empty).
+LOT = [(1070, 392), (1190, 389), (1312, 381), (1312, 616), (1200, 628), (1104, 646), (1076, 590), (1044, 540), (1042, 505),
+       (1050, 480), (1072, 430)]
+STANDS = [(746, 202, 798, 227), (541, 262, 607, 297), (607, 262, 635, 291), (194, 380, 226, 399), (0, 390, 38, 404), (1152, 640, 1168, 659)]
 SPAWNS = [
     {"id": "start", "at": [420, 290], "facing": "up"},
     {"id": "from_main_street", "at": [18, 226], "facing": "right"},
     {"id": "from_main_street_low", "at": [18, 428], "facing": "right"},
     {"id": "from_river_walk", "at": [18, 644], "facing": "right"},
     {"id": "from_coffee", "at": [1170, 72], "facing": "down"},
+    {"id": "from_orchards_lane", "at": [1294, 402], "facing": "left"},
+    {"id": "from_orchards_lot_top", "at": [1294, 455], "facing": "left"},
+    {"id": "from_orchards_lot_low", "at": [1294, 545], "facing": "left"},
+    {"id": "from_orchards_river", "at": [1294, 603], "facing": "left"},
 ]
 EXITS = [
     {"id": "to_main_street", "rect": {"x": 0, "y": 180, "w": 6, "h": 82}, "to": "vgb.screen.main_street_01",
@@ -112,7 +127,8 @@ EXITS = [
      "spawn": "from_school"},
     {"id": "to_coffee", "rect": {"x": 1150, "y": 44, "w": 42, "h": 6}, "to": "vgb.screen.coffee_edge_01",
      "spawn": "from_school"},
-]
+] + [{"id": f"to_orchards_{n}", "rect": {"x": W - 6, "y": y0, "w": 6, "h": y1 - y0}, "to": "vgb.screen.orchards_01",
+      "spawn": f"from_school_{n}"} for n, y0, y1 in JOIN]
 
 
 # Greener greens (greens.py): crowns that turn olive instead, and yellow things among the leaves that stay.
@@ -129,7 +145,7 @@ def walk_mask() -> np.ndarray:
     d = ImageDraw.Draw(im)
     streets, yard, court = WALK
     flights = [[tuple(p) for p in f] for f in FLIGHTS.values()]
-    for polys, value in (([streets], 255), (CLOSED, 0), ([yard, court, TRAIL, *flights], 255)):
+    for polys, value in (([streets], 255), (CLOSED, 0), ([yard, court, TRAIL, LOT, *flights], 255)):
         for poly in polys:
             d.polygon(poly, fill=value)
     poles = [(x - 5, y - 5, x + 6, y + 3) for (x, y), _ in [*FLOODS.values(), *LAMPS.values()]]
@@ -149,6 +165,16 @@ def stand(im: np.ndarray, foot: tuple[int, int]) -> tuple[np.ndarray, int, int]:
     return a, dx, dy
 
 
+def relay_lawn(ground: np.ndarray) -> None:
+    """The ground under the old tree by the lane was only a blurred fill: lawn from beside it, mirrored, with a rough edge."""
+    x0, y0, w, h = LAWN_PATCH
+    yy, xx = np.mgrid[0:h, 0:w]
+    rough = np.random.default_rng(5).normal(0, 0.05, (h, w))
+    inside = ((xx - 62) / 64) ** 2 + ((yy - h / 2) / (h / 2)) ** 2 + rough < 0.97
+    lawn = ground[y0:y0 + h, x0 - w:x0][:, ::-1].copy()
+    ground[y0:y0 + h, x0:x0 + w][inside] = lawn[inside]
+
+
 def main() -> None:
     order = [l.strip()[:-4] for l in (SRC / "stack-order.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     layers = {n: half(SRC / "layers" / f"{n}.png") for n in order}
@@ -163,7 +189,7 @@ def main() -> None:
     overhead = None
     for n, a in layers.items():
         a = snap(greener(a, **GREENS), pal)
-        if n in CUTOUTS or n in SPLIT:
+        if n in CUTOUTS or n in SPLIT or n in REPLACED:
             cut[n] = a
             continue
         if n in JOINED:
@@ -180,7 +206,13 @@ def main() -> None:
         over(ground, a)
     assert ground[..., 3].min() == 255, "ground has holes"
 
-    pieces = []
+    for n in REPLACED:
+        del cut[n]
+    relay_lawn(ground)
+    trails, tree = (np.pad(greener(a), ((0, 0), (W - STRIP, 0), (0, 0))) for a in school_strip())
+    over(ground, snap(trails, pal))
+
+    pieces = [("orchards_river_tree", snap(tree, pal), RIVER_TREE)]
     for n, a in cut.items():
         name = n.replace("-", "_")
         if n in CUTOUTS:
@@ -230,7 +262,8 @@ def main() -> None:
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
-    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.coffee_edge"])
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.coffee_edge",
+                                                                   "vgb.section.orchards"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 
