@@ -14,6 +14,7 @@ from scipy import ndimage
 
 from . import buildings as bld
 from . import density, edges
+from . import look as village_look
 from . import signs as sign_text
 from . import walk as walk_paths
 from .model import Id, Local, pointer
@@ -262,6 +263,7 @@ class PaintedChecker:
             self._check_walk_paths(sec, items)
         self._check_returns(by_section)
         self._check_closed_cutouts()
+        self._check_look()
         self._check_placements(by_section)
         self._check_joins()
         for items in by_section.values():
@@ -870,6 +872,37 @@ class PaintedChecker:
                 if s["section"] not in leads[dest]:
                     v.err("E_EXIT_RETURN", ctx, f"{p}/exits/{j}", "no exit of {id} leads back here; mark the exit "
                           "one_way if that is meant", id=Id(dest))
+
+    def _check_look(self):
+        """D-078: the same material reads the same in every area (art/materials/village-look.json)."""
+        v = self.v
+        sections = {s["id"]: (ctx, p) for s, ctx, p in self.sections}
+        try:
+            materials = village_look.load()["materials"]
+        except (OSError, ValueError, KeyError):
+            return
+        for name, mat in materials.items():
+            for sf in mat["surfaces"]:
+                pack, rel = sf["image"].split(":", 1)
+                ctx, p = sections.get(sf["section"], (None, None))
+                if ctx is None or ctx.pack.id != pack:
+                    continue
+                img = v.art.image(ctx.pack, rel)
+                m = village_look.measure(img, sf["box"]) if img is not None else None
+                if m is None:
+                    v.warn("W_LOOK_BOX", ctx, p, "the {name} box {box} is off its image or empty: measure it again in "
+                           "art/materials/village-look.json", name=name, box=sf["box"])
+                    continue
+                missed = village_look.misses(m, mat["limits"])
+                known = sf.get("miss", [])
+                new = [k for k in missed if k not in known]
+                if new:
+                    v.warn("W_LOOK_MATERIAL", ctx, p, "{name} in box {box} does not match the village look ({what}): "
+                           "ART_STANDARDS section 13", name=name, box=sf["box"],
+                           what=", ".join(f"{k} {m[k]:.2f}" for k in new))
+                elif known and not missed:
+                    v.warn("W_LOOK_STALE", ctx, p, "{name} in box {box} now matches the village look; remove its miss "
+                           "and fix from art/materials/village-look.json", name=name, box=sf["box"])
 
     def edge_audit(self):
         """Known misses from the T-41 audit (art/edges/audit.json): '<pack>:<image>' -> problem kinds. They are

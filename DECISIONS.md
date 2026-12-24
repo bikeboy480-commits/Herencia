@@ -239,3 +239,6 @@ Family playtest (2026-12-23): testers get the village build on their own phones.
 
 ## D-077 Sunlight in rooms is its own layer
 ChatGPT (2026-12-23) delivers the chapel without sun plus a sunlight layer, because sun painted into a floor stays there at night. A painted screen may name a `daylight` image: drawn over the ground painting, under people and cutouts, graded like the painting, and faded out with the dark. Rooms painted with the sun baked in keep working; they just keep their sun. Doc: docs/painted/doors.md "Hillside homes rooms".
+
+## D-078 One village look per material
+Matt (2026-12-23) saw style drift between areas on the full village map: three cobbles, three river waters and banks, two ways of drawing houses. Cause: every check compared an area only with itself, and misses were listed as exceptions. Matt compared every area's materials side by side. Houses may differ ("it actually reads like the main square gets more maintenance"). Trees lose the lemon yellow, stay a mix of green and olive, and come from one fixed set. Street cobble follows main street, steps the church terrace, river bank and water riverside west (Claude's picks, shown to Matt, who raised no objection). Rules and the plan for old exceptions: docs/ART_STANDARDS.md section 13, docs/art/village-trees.md. Check: `tools/art/look_check.py`, validator `W_LOOK_*`.
