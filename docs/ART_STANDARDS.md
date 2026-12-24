@@ -234,7 +234,7 @@ Areas were each checked on their own, so one river had three waters and one vill
 | Walls and river bank | Round grey-brown fieldstone, pale cap, boulders at the water | Riverside west. Replaces the brown bank wall exception of 2026-12-15 |
 | River water | Clear teal, broken white ripples | Riverside west |
 | Houses, roofs, outlines | **May differ.** Square and main street crisp, everywhere else worn and painted | Matt: it reads as the main square getting more maintenance. Never repaint houses only to match. Within one row the drawing still matches |
-| Trees | Green and olive, mixed. **No lemon yellow leaves** | Only trees from the [tree set](art/village-trees.md) |
+| Trees | Green and olive, mixed. **No lemon yellow leaves** | 27 kinds, only from the [tree set](art/village-trees.md), at least four kinds per area |
 
 - Every ChatGPT environment pack carries `docs/art/village-swatches.png` and the tree page, and says: "match these for drawing, stone size and colour".
 - Check a converted painting before Matt sees it: `python tools/art/look_check.py new.png --box x,y,w,h:river_water`. With no arguments it lists every area side by side.
