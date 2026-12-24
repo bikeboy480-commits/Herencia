@@ -1,0 +1,44 @@
+[
+  {
+    "file": "props/bed.png",
+    "x": 194,
+    "y": 62,
+    "width": 46,
+    "height": 101
+  },
+  {
+    "file": "props/chair_left.png",
+    "x": 73,
+    "y": 140,
+    "width": 23,
+    "height": 36
+  },
+  {
+    "file": "props/chair_right.png",
+    "x": 118,
+    "y": 140,
+    "width": 21,
+    "height": 36
+  },
+  {
+    "file": "props/table.png",
+    "x": 86,
+    "y": 133,
+    "width": 37,
+    "height": 46
+  },
+  {
+    "file": "props/marigolds.png",
+    "x": 17,
+    "y": 142,
+    "width": 31,
+    "height": 50
+  },
+  {
+    "file": "props/dahlias.png",
+    "x": 37,
+    "y": 148,
+    "width": 31,
+    "height": 50
+  }
+]

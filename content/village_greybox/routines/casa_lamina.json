@@ -13,8 +13,8 @@
      "sprite": "vgb.spr.hombre_1",
      "speed": 0,
      "start": [
-      112,
-      124
+      156,
+      122
      ],
      "routine": {
       "day": [

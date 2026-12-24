@@ -13,8 +13,8 @@
      "sprite": "vgb.spr.abuela_3",
      "speed": 0,
      "start": [
-      128,
-      146
+      134,
+      142
      ],
      "routine": {
       "day": [

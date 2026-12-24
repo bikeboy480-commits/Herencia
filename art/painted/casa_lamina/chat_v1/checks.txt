@@ -1,0 +1,9 @@
+ok   layers\casa_lamina_background.png: soft 0.07 ramp 0.00 speckle 0.00 line2 0.88 shades 3 (painting)
+ok   layers\props\bed.png: rim 0.42 top 0.08 soft 0.07 ramp 0.01 speckle 0.00 line2 0.94 shades 4
+ok   layers\props\chair_left.png: rim 0.31 top 0.11 soft 0.00 ramp 0.00 speckle 0.00 line2 1.00 shades 1
+ok   layers\props\chair_right.png: rim 0.29 top 0.06 soft 0.00 ramp 0.00 speckle 0.00 line2 1.00 shades 1
+ok   layers\props\dahlias.png: rim 0.33 top 0.17 soft 0.21 ramp 0.00 speckle 0.02 line2 0.67 shades 1
+ok   layers\props\marigolds.png: rim 0.33 top 0.17 soft 0.13 ramp 0.00 speckle 0.02 line2 0.67 shades 2
+ok   layers\props\table.png: rim 0.39 top 0.03 soft 0.12 ramp 0.01 speckle 0.01 line2 1.00 shades 2
+ok   room.png: soft 0.08 ramp 0.00 speckle 0.00 line2 0.87 shades 3 (painting)
+8 images, 0 miss the edge standard

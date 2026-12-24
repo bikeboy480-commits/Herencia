@@ -13,8 +13,8 @@
      "sprite": "vgb.spr.mujer_2",
      "speed": 0,
      "start": [
-      88,
-      122
+      228,
+      119
      ],
      "routine": {
       "day": [
