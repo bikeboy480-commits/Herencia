@@ -1,0 +1,223 @@
+{
+ "format": "herencia.village_look",
+ "note": "One look per material (D-078, ART_STANDARDS section 13). limits: mean CIELAB L, a, b and share of lemon yellow, [low, high]. A surface with miss + fix is known and planned; remove both when its repaint lands (W_LOOK_STALE says so). Every new area adds its surfaces here.",
+ "not_measured": ["vgb.section.test_store", "vgb.section.cafe", "vgb.section.grocery", "vgb.section.church", "vgb.section.grotto", "vgb.section.panaderia", "vgb.section.farmacia", "vgb.section.tlapaleria", "vgb.section.casa_teal", "vgb.section.casa_lamina", "vgb.section.capilla"],
+ "materials": {
+  "street_cobble": {
+   "name": "Street cobble",
+   "anchor": "main street",
+   "limits": {
+    "L": [46, 60],
+    "a": [-3, 6],
+    "b": [-4, 8]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.main_street",
+     "image": "village_greybox:assets/painted/main_street/screen_01.png",
+     "box": [60, 45, 140, 55]
+    },
+    {
+     "section": "vgb.section.square",
+     "image": "village_greybox:assets/painted/square/screen_04.png",
+     "box": [420, 300, 140, 60]
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/ground.png",
+     "box": [880, 648, 140, 48],
+     "miss": ["a", "b"],
+     "fix": "R2 street stone: laid from the street cobble tile"
+    }
+   ]
+  },
+  "fieldstone": {
+   "name": "Fieldstone walls and river bank",
+   "anchor": "riverside west",
+   "limits": {
+    "L": [40, 56],
+    "a": [-2, 11],
+    "b": [8, 20]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/ground.png",
+     "box": [440, 400, 140, 55]
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/ground.png",
+     "box": [640, 385, 100, 40]
+    },
+    {
+     "section": "vgb.section.church_terrace",
+     "image": "village_greybox:assets/painted/church_terrace/ground.png",
+     "box": [30, 1000, 70, 60]
+    },
+    {
+     "section": "vgb.section.main_street",
+     "image": "village_greybox:assets/painted/main_street/screen_03.png",
+     "box": [100, 78, 140, 26],
+     "miss": ["L"],
+     "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    },
+    {
+     "section": "vgb.section.school_court",
+     "image": "village_greybox:assets/painted/school_court/ground.png",
+     "box": [500, 680, 240, 50],
+     "miss": ["b"],
+     "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    }
+   ]
+  },
+  "river_water": {
+   "name": "River water",
+   "anchor": "riverside west",
+   "limits": {
+    "L": [39, 48],
+    "a": [-30, -19],
+    "b": [-11, -1]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/ground.png",
+     "box": [440, 500, 140, 80]
+    },
+    {
+     "section": "vgb.section.main_street",
+     "image": "village_greybox:assets/painted/main_street/screen_03.png",
+     "box": [100, 140, 140, 80],
+     "miss": ["a", "b"],
+     "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    },
+    {
+     "section": "vgb.section.school_court",
+     "image": "village_greybox:assets/painted/school_court/ground.png",
+     "box": [400, 745, 140, 50],
+     "miss": ["L"],
+     "fix": "R1 river strip: main street and school banks and water painted as one strip"
+    }
+   ]
+  },
+  "cut_steps": {
+   "name": "Cut stone steps",
+   "anchor": "church terrace front steps",
+   "limits": {
+    "L": [46, 62],
+    "a": [2, 12],
+    "b": [9, 24]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.church_terrace",
+     "image": "village_greybox:assets/painted/church_terrace/ground.png",
+     "box": [360, 1000, 140, 80]
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/ground.png",
+     "box": [740, 520, 55, 120]
+    },
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/ground.png",
+     "box": [640, 395, 30, 55]
+    },
+    {
+     "section": "vgb.section.square",
+     "image": "village_greybox:assets/painted/square/screen_02.png",
+     "box": [270, 95, 140, 38],
+     "miss": ["L", "a"],
+     "fix": "R3 steps: one Chat piece per flight"
+    },
+    {
+     "section": "vgb.section.climbing_lane",
+     "image": "village_greybox:assets/painted/climbing_lane/ground.png",
+     "box": [680, 720, 80, 50],
+     "miss": ["b"],
+     "fix": "R3 steps: one Chat piece per flight"
+    },
+    {
+     "section": "vgb.section.market",
+     "image": "village_greybox:assets/painted/market/ground.png",
+     "box": [790, 150, 70, 55],
+     "miss": ["b"],
+     "fix": "R3 steps: one Chat piece per flight"
+    }
+   ]
+  },
+  "tree_crown": {
+   "name": "Tree crowns (green or olive, no lemon yellow)",
+   "anchor": "tree set, docs/art/village-trees.md",
+   "limits": {
+    "neon": [0, 0.03]
+   },
+   "surfaces": [
+    {
+     "section": "vgb.section.arrival",
+     "image": "village_greybox:assets/painted/arrival/screen_03.png",
+     "box": [500, 30, 90, 70]
+    },
+    {
+     "section": "vgb.section.square",
+     "image": "village_greybox:assets/painted/props/laurel.png",
+     "box": [0, 0, 240, 169]
+    },
+    {
+     "section": "vgb.section.market",
+     "image": "village_greybox:assets/painted/market/overhead.png",
+     "box": [170, 95, 220, 120]
+    },
+    {
+     "section": "vgb.section.church_terrace",
+     "image": "village_greybox:assets/painted/church_terrace/overhead.png",
+     "box": [820, 180, 320, 150]
+    },
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/bank_tree_east.png",
+     "box": [1008, 250, 64, 95],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    },
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/bank_tree_west.png",
+     "box": [0, 215, 130, 110],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    },
+    {
+     "section": "vgb.section.hillside_lower",
+     "image": "village_greybox:assets/painted/hillside_lower/plazuela_tree_bench.png",
+     "box": [932, 440, 180, 120],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    },
+    {
+     "section": "vgb.section.hillside_upper",
+     "image": "village_greybox:assets/painted/hillside_upper/ground.png",
+     "box": [90, 50, 130, 90],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    },
+    {
+     "section": "vgb.section.school_court",
+     "image": "village_greybox:assets/painted/school_court/overhead.png",
+     "box": [1100, 500, 120, 90],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    },
+    {
+     "section": "vgb.section.riverside_west",
+     "image": "village_greybox:assets/painted/riverside_west/sabino_tree.png",
+     "box": [378, 104, 294, 130],
+     "miss": ["neon"],
+     "fix": "R4 trees: swap for the tree set"
+    }
+   ]
+  }
+ }
+}
