@@ -110,6 +110,7 @@ Errors (`E_`) block. Warnings (`W_`) flag likely mistakes.
 | W_PROP_KIND | Prop `kind` is not in the size table |
 | W_PROP_EDGE | Painted prop misses the edge standard (ART_STANDARDS section 9, D-063): closed near-black outline including the lit top edge, no outline at all, a shadow-side line only 1 px thick, single-pixel speckle inside, soft (anti-aliased) edges, or more than 5 shades per colour family. Papel picado, strings, wires and flags are exempt from the outline test |
 | W_PAINTED_EDGE | Ground painting has soft edges (smooth ramps on more than 5% of strong changes; the square is 1 to 2%), speckle (over 8% single pixels; the square is 2 to 4%) or more than 5 shades per colour family (D-063) |
+| W_LOOK_MATERIAL / W_LOOK_STALE / W_LOOK_BOX | A measured surface (cobble, fieldstone, river water, cut steps, tree crowns) does not match the one village look; a planned fix has landed, so its entry can go; a box is off its image (D-078, `art/materials/village-look.json`) |
 | W_UNREACHABLE | Dialogue node or quest stage unreachable from start |
 | W_NO_EXIT | No `end` or `jump` reachable in a dialogue |
 | W_CALL_NOT_FRAGMENT | `call` node targets a dialogue not marked `fragment` |

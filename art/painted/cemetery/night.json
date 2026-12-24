@@ -1,0 +1,20 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). The candles are painted unlit on the graves; about half of them burn. \"light\": false = shares its neighbour's light. The street lamp comes from LAMPS in build_cemetery.py. No source, no light.",
+ "sources": [
+  {"id": "grave_l1a", "kind": "candles", "flames": [[84, 197], [105, 197]]},
+  {"id": "grave_l1c", "kind": "candles", "flames": [[190, 197], [211, 197]], "light": false},
+  {"id": "grave_r1a", "kind": "candles", "flames": [[399, 197], [420, 197]]},
+  {"id": "grave_l2b", "kind": "candles", "flames": [[137, 251], [160, 251]]},
+  {"id": "grave_l3a", "kind": "candles", "flames": [[89, 296], [107, 296]], "light": false},
+  {"id": "grave_l3c", "kind": "candles", "flames": [[190, 296], [211, 295]]},
+  {"id": "grave_l4d", "kind": "candles", "flames": [[246, 342], [268, 342]]},
+  {"id": "grave_r4a", "kind": "candles", "flames": [[401, 342], [422, 342]], "light": false},
+  {"id": "grave_r4b", "kind": "candles", "flames": [[458, 342], [478, 342]]},
+  {"id": "grave_l4b", "kind": "candles", "flames": [[141, 344], [162, 344]], "light": false},
+  {"id": "grave_l5a", "kind": "candles", "flames": [[86, 389], [108, 389]]},
+  {"id": "grave_r5b", "kind": "candles", "flames": [[458, 390], [479, 390]]},
+  {"id": "niche_left", "kind": "candles", "flames": [[254, 290], [259, 291]], "light": false},
+  {"id": "niche_right", "kind": "candles", "flames": [[408, 290], [414, 291]]},
+  {"id": "chapel_door", "kind": "bulb", "at": [742, 149]}
+ ]
+}

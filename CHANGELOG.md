@@ -5,6 +5,9 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 ## [Unreleased]
 
 ### Added
+- Greener greens (D-079): `tools/art/greens.py` turns yellow grass and leaves to green while a section is built; seven sections rebuilt. `village-look.json` gains a grass check, and all planned yellow tree misses are closed.
+- Hillside homes interiors: the teal house, the tin-roof block house and the chapel, built from ChatGPT's layered paintings by `tools/art/build_hillside_interiors.py`. Painted screens may have a `daylight` layer (D-077): sunlight that fades out at night.
+- Tester setup (D-076): the village build's first start asks for a setup code, a first name and English help; Menu gains "Tester setup" and "Copy setup code for another phone". Flags name the tester and are kept when a phone is not set up yet. `tools/godot/capture_tester_setup.gd`.
 - Villagers in the last empty outdoor areas: small market (6 vendors, 6 passers-by), arrival area (8 people beside the animals) and grotto (2), all on the eight-way walk sheets with day, dusk, night and dawn routines. `routines/market.json`, `routines/grotto.json`; `capture_crowds.gd` covers them.
 - Camera views (D-075): painted screens may list `views` {area, show}; in the area the camera eases back to show a whole wall, then returns to following. The church's back wall is in sight again from the front of the pews. `PixelCamera2D.set_views`, validator `E_VIEW_SIZE`, `E_VIEW_FEET`, `tools/godot/capture_church_view.gd`.
 - Faint player behind houses (D-074): when a house, stall or roof hides the player, they show through it faintly with a light edge; the house stays solid. `ghost.gdshader`, `tools/godot/capture_behind_houses.gd`. The church terrace flower stall moved from the lane foot to the bell tower.
@@ -22,6 +25,7 @@ Format follows Keep a Changelog. Versions refer to the schema and tooling set.
 - Edge and shading standard (D-063, T-41, proposal): `docs/ART_STANDARDS.md` section 9 (anchor: the square; broken outline, hard edges, clustered shading); `tools/validator/herencia_validator/edges.py`; validator `W_PROP_EDGE`, `W_PAINTED_EDGE`; `tools/art/edge_check.py` (audit), `tools/art/edge_fix.py` (one-asset pilot, never in place, changed-pixel diff).
 
 ### Changed
+- One stair to the church (Matt 2026-12-24): the square's north edge shows the church terrace's own stone stair and front wall instead of the older cream stair, laid pixel for pixel by `tools/art/square_church_stair.py` (rerun it when the terrace front is repainted). The way up starts at the foot of the stair; the square section uses the arrival palette.
 - CI uses fewer Actions minutes: Godot tests moved to `godot.yml` and run only when `game/`, `content/` or test fixtures change; validator tests skip docs-only changes; draft PRs are skipped; a new push cancels the PR run it replaces.
 - Edge fix batch 3 (Matt approved 2026-12-15): the 68 grocery prop candidates from PR 86 (incl. facings) re-edged; packed merchandise displays skip the speckle and shade limits (`MERCHANDISE_KINDS`); all 68 meet the edge standard. This PR carries PR 86's commits.
 - Edge fix batch 1 (T-41, Matt approved 2026-12-15): 32 placed square prop images re-edged with `tools/art/edge_fix.py` (lit-side outline from the own ramp, 2 px shadow-side line, despeckle); `art/edges/audit.json` now lists 14 remaining misses plus the grocery painting (batch B3), which made main's shipped-content test fail after PR 84 and 87 met.

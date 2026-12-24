@@ -11,6 +11,7 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Village kit and life | [painted/square-recipe.md](painted/square-recipe.md) |
 | Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
 | Night light: windows, lamps, candles | [night-light-standard.md](night-light-standard.md), `tools/art/night_kit.py` |
+| One look per material across all areas, swatch page | Section 13 below, `tools/art/look_check.py`, [art/village-trees.md](art/village-trees.md) |
 | Edges and shading (anchor: the square) | Section 9 below, `tools/art/edge_check.py` |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
@@ -48,7 +49,7 @@ Scripts: herencia-content `art-src/` alongside each area's screens (village squa
 |---|---|---|
 | Street cobble | Roads and the square. The bridge deck keeps its own rounded stones recoloured to the grey cobble ramp, with a threshold line where it meets the street (Matt, 2026-12-14) | The cobble material above, laid from the square sample |
 | Cantera dressed stone | Sidewalks, kerbs, steps, parapets, church trim | The sidewalk material or cut cantera blocks |
-| Fieldstone | Bank and retaining walls | Rough stones in the grey stone ramp with dark mortar |
+| Fieldstone | Bank and retaining walls | Round grey-brown stones, pale cap (section 13) |
 
 Where two stone kinds meet, a kerb or threshold line separates them. Check: `python tools/art/stone_check.py image.png --box x0,y0,x1,y1:label` per stone surface; more than 15% of a stone box in the earth, wood or brick ramps is a miss (`art/materials/village-stone.json`). Measured: square cobble 0%, the first bridge draft's deck 67% and bank wall 64%. Approved exceptions are listed in `exceptions` in that file with their box and Matt's approval (first: the river bank wall stays brown fieldstone, Matt 2026-12-15).
 
@@ -217,3 +218,39 @@ read as "a pixely mess" in game even though it passed every check.
 
 Reference: [readability-tlapaleria-before-after-2x.png](art/readability-tlapaleria-before-after-2x.png)
 (left: first pass, right: approved readable version). The farmacia got the same pass (engine PR 131).
+
+## 13. One village look (D-078, Matt, 2026-12-24)
+
+Areas were each checked on their own, so one river had three waters and one village had three cobbles. These materials now look the same everywhere. Where this section and an older one disagree, this one wins.
+
+![Swatch page](art/village-swatches.png)
+
+| Material | The look | Notes |
+|---|---|---|
+| Street cobble | Main street's: mid-size grey stones, a few warm ones | Streets and the square. Village edges are dirt, not cobble |
+| Plaza and stair paving | Flat cut stone | Church, market, climbing lane only |
+| Sidewalk | Cream slabs | Centre only, none at the edges |
+| Steps | Cut stone, pale front lip | Home-made steps at the edges (dirt, logs, loose stone) are each different |
+| Walls and river bank | Round grey-brown fieldstone, pale cap, boulders at the water | Riverside west. Replaces the brown bank wall exception of 2026-12-15 |
+| River water | Clear teal, broken white ripples | Riverside west |
+| Houses, roofs, outlines | **May differ.** Square and main street crisp, everywhere else worn and painted | Matt: it reads as the main square getting more maintenance. Never repaint houses only to match. Within one row the drawing still matches |
+| Trees | Green and olive, mixed. **No lemon yellow leaves** | 27 kinds, only from the [tree set](art/village-trees.md), at least four kinds per area |
+| Grass and bushes | Green, in the same light as the trees. **Never yellow** | Builders call `greener` (`tools/art/greens.py`, D-079). A tree looks pasted in when the grass under it has another tone |
+
+- Every ChatGPT environment pack carries `docs/art/village-swatches.png` and the tree page, and says: "match these for drawing, stone size and colour".
+- Check a converted painting before Matt sees it: `python tools/art/look_check.py new.png --box x,y,w,h:river_water`. With no arguments it lists every area side by side.
+- A new area adds its surfaces to `art/materials/village-look.json` when it is wired. The validator then warns `W_LOOK_MATERIAL` if it drifts.
+- Look at a new area on the full village map beside its neighbours, not only alone.
+
+### Retiring the old exceptions
+
+A miss is fixed or planned, never just listed. `village-look.json` holds each known miss with its fix:
+
+| Fix | What | Work |
+|---|---|---|
+| R1 | River bank and water at main street and the school, as one strip | 1 ChatGPT pack |
+| R2 | Street cobble in the square and lower hillside | 1 ChatGPT tile, laid on the ground layer |
+| R3 | Church steps in the square; climbing lane and market stair | 2 ChatGPT packs |
+| R4 | Yellow trees and grass at riverside west, both hillsides, the school, market, cemetery and climbing lane | Done 2026-12-24: greener greens (D-079). The tree set comes in as new trees |
+
+The square's larger cobble passes on colour; R2 changes its stone size, which the check does not measure. `art/edges/audit.json` (section 9) keeps its entries until each image is next repainted. An R fix that replaces an image removes that image's entry in the same pull request. No new entry is added for a new area without a fix and Matt's yes.

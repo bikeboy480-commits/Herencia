@@ -5,7 +5,8 @@
 The square is painted as ONE canvas (docs/ART_STANDARDS.md section 2): art/painted/square/ holds
 the section layers in section pixels (2000 x 1088):
 
-- ground.png      the ground painting (materials laid by script, facades, roofs)
+- ground.png      the ground painting (materials laid by script, facades, roofs; the church stair and wall at the top
+                  are the church terrace's own pixels, laid by square_church_stair.py)
 - overhead.png    wires and papel picado strings drawn over people
 - night.json      what lights up at night (night_kit.py draws the glow and places the lights)
 - walk.png        where feet may go (white), on a 4 px grid so every screen cuts it the same way
@@ -93,6 +94,12 @@ EXTRA = {
         "spawns": [{"id": "from_main_street", "at": [348, 358], "facing": "up"}],
         "exits": [{"id": "to_main_street", "rect": {"x": 300, "y": 378, "w": 96, "h": 6},
                    "to": "vgb.screen.main_street_01", "spawn": "from_square"}],
+    },
+    # the east street goes on to the coffee edge (tools/art/build_coffee_edge.py)
+    "vgb.screen.square_09": {
+        "spawns": [{"id": "from_coffee", "at": [662, 122], "facing": "left"}],
+        "exits": [{"id": "to_coffee", "rect": {"x": 682, "y": 36, "w": 6, "h": 148},
+                   "to": "vgb.screen.coffee_edge_01", "spawn": "from_square"}],
     },
 }
 
@@ -221,6 +228,7 @@ def main() -> None:
     for sec in plan["sections"]:
         if sec["id"] == SECTION:
             sec["screens"] = [{"id": s["id"], "origin": s["origin"]} for s in screens]
+            sec["palette"] = "vgb.palette.arrival"  # village colours plus the church terrace's stone (square_church_stair.py)
     by_cell = {cell: screens[i] for i, cell in enumerate(ORDER)}
     joins = [j for j in plan.get("joins", []) if not j["id"].startswith("vgb.join.square_")]
     for (c, r), a in sorted(by_cell.items(), key=lambda kv: (kv[0][1], kv[0][0])):

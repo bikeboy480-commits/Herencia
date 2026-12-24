@@ -1,0 +1,17 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). The coffee mill has a bulb in the open shed and one over the store door. The street lamps come from LAMPS in build_coffee_edge.py. The plank house shows its back, one window lit. No source, no light.",
+ "sources": [
+  {"id": "yellow_door", "kind": "bulb", "at": [86, 294]},
+  {"id": "blue_w", "kind": "window", "rect": [210, 307, 239, 334], "panes": [4, 2]},
+  {"id": "blue_e", "kind": "window", "rect": [266, 307, 295, 334], "panes": [4, 2]},
+  {"id": "farm_w", "kind": "window", "rect": [999, 188, 1021, 205], "panes": [2, 2]},
+  {"id": "farm_porch", "kind": "bulb", "at": [943, 187]},
+  {"id": "corn_mill", "kind": "open", "rect": [42, 636, 61, 684]},
+  {"id": "corn_w", "kind": "window", "rect": [117, 630, 136, 648], "panes": [3, 2], "light": false},
+  {"id": "coral_w", "kind": "window", "rect": [222, 626, 243, 650], "panes": [3, 2]},
+  {"id": "coral_door", "kind": "bulb", "at": [282, 611], "light": false},
+  {"id": "coffee_mill", "kind": "bulb", "at": [790, 511]},
+  {"id": "mill_store", "kind": "bulb", "at": [884, 519], "light": false},
+  {"id": "plank_w", "kind": "window", "rect": [1237, 637, 1259, 658], "panes": [2, 1]}
+ ]
+}
