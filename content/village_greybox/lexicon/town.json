@@ -269,6 +269,183 @@
           "lexicon": [
             "vgb.lex.town_venir"
           ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_7",
+          "text": "De los Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_us_8",
+          "text": "Soy de los Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_us_9",
+          "text": "Los Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_us_10",
+          "text": "Vengo de los Estados Unidos",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_us_11",
+          "text": "Soy estadounidense",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_us_12",
+          "text": "Soy de {lugar}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "lugar",
+              "values": [
+                {
+                  "text": "Texas",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "California",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Florida",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Illinois",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Chicago",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Nueva York",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Wisconsin",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Michigan",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Ohio",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Arizona",
+                  "gender": "n",
+                  "number": "sg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vgb.frm.town_from_us_13",
+          "text": "De {lugar}",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "slots": [
+            {
+              "name": "lugar",
+              "values": [
+                {
+                  "text": "Texas",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "California",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Florida",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Illinois",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Chicago",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Nueva York",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Wisconsin",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Michigan",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Ohio",
+                  "gender": "n",
+                  "number": "sg"
+                },
+                {
+                  "text": "Arizona",
+                  "gender": "n",
+                  "number": "sg"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -397,6 +574,62 @@
             "vgb.lex.town_de_fuera",
             "vgb.lex.town_venir"
           ]
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_10",
+          "text": "De otro lugar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_11",
+          "text": "Soy de otro lugar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_12",
+          "text": "Vengo de otro lugar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_13",
+          "text": "Otro lugar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_14",
+          "text": "No soy de aquí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.town_from_elsewhere_15",
+          "text": "No, de otro lugar",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
         }
       ]
     },
@@ -486,6 +719,51 @@
             "vgb.lex.town_esperar",
             "vgb.lex.town_camion"
           ]
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_7",
+          "text": "Yo también",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_8",
+          "text": "También",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_9",
+          "text": "Sí, también",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_10",
+          "text": "Sí, yo también",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_waiting_11",
+          "text": "Voy a tomar el camión",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -527,6 +805,61 @@
           "difficulty": 1,
           "review_status": "draft",
           "negated": true
+        },
+        {
+          "id": "vgb.frm.town_negative_4",
+          "text": "No, estoy de paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft",
+          "negated": true
+        },
+        {
+          "id": "vgb.frm.town_negative_5",
+          "text": "Estoy de paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_negative_6",
+          "text": "Ando de paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_negative_7",
+          "text": "De paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_negative_8",
+          "text": "Nada más de paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_negative_9",
+          "text": "Ando nada más de paso",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -642,6 +975,42 @@
             "vgb.lex.town_camion",
             "vgb.lex.shop_pasar"
           ]
+        },
+        {
+          "id": "vgb.frm.town_bus_when_9",
+          "text": "¿Cuándo viene el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_when_10",
+          "text": "¿A qué hora viene el camión?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_when_11",
+          "text": "¿Cuándo viene?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_bus_when_12",
+          "text": "¿A qué hora viene?",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -757,6 +1126,78 @@
             "vgb.lex.town_bonito",
             "vgb.lex.town_naranja"
           ]
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_9",
+          "text": "Bonitas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_10",
+          "text": "Muy bonitas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_11",
+          "text": "Son bonitas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_12",
+          "text": "Son muy bonitas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_13",
+          "text": "Me gustan",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_14",
+          "text": "Me gustan mucho",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_15",
+          "text": "Se ven ricas",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_orange_compliment_16",
+          "text": "¡Qué ricas!",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     },
@@ -929,6 +1370,33 @@
           "lexicon": [
             "vgb.lex.town_probar"
           ]
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_8",
+          "text": "Sí, quiero una",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_9",
+          "text": "Claro que sí",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
+        },
+        {
+          "id": "vgb.frm.town_accept_offer_10",
+          "text": "Sí, claro",
+          "formality": "neutral",
+          "register": "neutral",
+          "usage": "pan_hispanic",
+          "difficulty": 1,
+          "review_status": "draft"
         }
       ]
     }

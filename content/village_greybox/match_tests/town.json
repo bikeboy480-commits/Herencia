@@ -1055,6 +1055,279 @@
       "expect": {
         "intent": "vgb.int.town_accept_offer"
       }
+    },
+    {
+      "id": "form_town_from_us_7",
+      "input": "De los Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_8",
+      "input": "Soy de los Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_9",
+      "input": "Los Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_10",
+      "input": "Vengo de los Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_11",
+      "input": "Soy estadounidense",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_10",
+      "input": "De otro lugar",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_11",
+      "input": "Soy de otro lugar",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_12",
+      "input": "Vengo de otro lugar",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_13",
+      "input": "Otro lugar",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_14",
+      "input": "No soy de aquí",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_15",
+      "input": "No, de otro lugar",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_negative_4",
+      "input": "No, estoy de paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_5",
+      "input": "Estoy de paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_6",
+      "input": "Ando de paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_7",
+      "input": "De paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_8",
+      "input": "Nada más de paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_9",
+      "input": "Ando nada más de paso",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_7",
+      "input": "Yo también",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_8",
+      "input": "También",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_9",
+      "input": "Sí, también",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_10",
+      "input": "Sí, yo también",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_11",
+      "input": "Voy a tomar el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_when_9",
+      "input": "¿Cuándo viene el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_10",
+      "input": "¿A qué hora viene el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_11",
+      "input": "¿Cuándo viene?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_12",
+      "input": "¿A qué hora viene?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_9",
+      "input": "Bonitas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_10",
+      "input": "Muy bonitas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_11",
+      "input": "Son bonitas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_12",
+      "input": "Son muy bonitas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_13",
+      "input": "Me gustan",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_14",
+      "input": "Me gustan mucho",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_15",
+      "input": "Se ven ricas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_16",
+      "input": "¡Qué ricas!",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_8",
+      "input": "Sí, quiero una",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_9",
+      "input": "Claro que sí",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_10",
+      "input": "Sí, claro",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_from_us_12",
+      "input": "Soy de Texas",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_13",
+      "input": "De Texas",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
     }
   ]
 }

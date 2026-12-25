@@ -410,6 +410,10 @@
               "next": "acepta"
             },
             {
+              "intent": "vgb.int.shop_count_one",
+              "next": "acepta"
+            },
+            {
               "intent": "pdp.int.refuse",
               "next": "rechaza"
             },
