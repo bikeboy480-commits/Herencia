@@ -1,0 +1,1060 @@
+{
+  "kind": "match_tests",
+  "schema_version": "0.1",
+  "cases": [
+    {
+      "id": "espera_camion_origen_1",
+      "input": "Soy de aquí",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "espera_camion_origen_2",
+      "input": "De Estados Unidos",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "espera_camion_origen_3",
+      "input": "De otro pueblo",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "espera_camion_origen_4",
+      "input": "Hola",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "espera_camion_origen_5",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "espera_camion_origen_6",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "espera_camion_origen_7",
+      "input": "Muchas gracias",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "espera_camion_origen_8",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "espera_camion_origen_extra1",
+      "input": "de aqui",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "espera_camion_origen_extra2",
+      "input": "estados unidos",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "espera_camion_origen_extra3",
+      "input": "de fuera",
+      "candidates": [
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "espera_camion_espera_1",
+      "input": "Sí",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.affirm"
+      }
+    },
+    {
+      "id": "espera_camion_espera_2",
+      "input": "No",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "espera_camion_espera_3",
+      "input": "¿Cuándo pasa el camión?",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "espera_camion_espera_4",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "espera_camion_espera_5",
+      "input": "Hasta luego",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "espera_camion_espera_6",
+      "input": "Estoy esperando el camión",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "espera_camion_espera_7",
+      "input": "Muchas gracias",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "espera_camion_espera_8",
+      "input": "No, gracias",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "espera_camion_espera_extra1",
+      "input": "cuando pasa el camion",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "espera_camion_espera_extra2",
+      "input": "espero el camion",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "espera_camion_espera_extra3",
+      "input": "no",
+      "candidates": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_when",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "vgb.int.town_bus_waiting",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_1",
+      "input": "¡Qué bonitas!",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_2",
+      "input": "¿Son dulces?",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_3",
+      "input": "Hola",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.greet"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_4",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_5",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_6",
+      "input": "Muchas gracias",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_7",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_extra1",
+      "input": "se ven muy ricas",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "naranjera_naranjas_extra2",
+      "input": "estan dulces",
+      "candidates": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "pdp.int.greet",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.thanks",
+        "pdp.int.refuse"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_1",
+      "input": "Sí, por favor",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_2",
+      "input": "No, gracias",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_3",
+      "input": "¿Puede repetirlo?",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "pdp.int.repeat"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_4",
+      "input": "Hasta luego",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "vgb.int.shop_bakery_leave"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_5",
+      "input": "Sí",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "pdp.int.affirm"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_6",
+      "input": "No",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_7",
+      "input": "Muchas gracias",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "pdp.int.thanks"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_extra1",
+      "input": "una naranja por favor",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "naranjera_respuesta_extra2",
+      "input": "no gracias",
+      "candidates": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.refuse",
+        "pdp.int.repeat",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.thanks"
+      ],
+      "expect": {
+        "intent": "pdp.int.refuse"
+      }
+    },
+    {
+      "id": "form_town_from_here_1",
+      "input": "De aquí",
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "form_town_from_here_2",
+      "input": "Soy de aquí",
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "form_town_from_here_3",
+      "input": "Vengo de aquí",
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "form_town_from_here_4",
+      "input": "Aquí",
+      "expect": {
+        "intent": "vgb.int.town_from_here"
+      }
+    },
+    {
+      "id": "form_town_from_us_1",
+      "input": "De Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_2",
+      "input": "Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_3",
+      "input": "Soy de Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_4",
+      "input": "Vengo de Estados Unidos",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_5",
+      "input": "De EE. UU.",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_us_6",
+      "input": "EE. UU.",
+      "expect": {
+        "intent": "vgb.int.town_from_us"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_1",
+      "input": "De fuera",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_2",
+      "input": "Soy de fuera",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_3",
+      "input": "Vengo de fuera",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_4",
+      "input": "De otro pueblo",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_5",
+      "input": "De otra ciudad",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_6",
+      "input": "De otro país",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_7",
+      "input": "De México",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_8",
+      "input": "Soy de México",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_from_elsewhere_9",
+      "input": "México",
+      "expect": {
+        "intent": "vgb.int.town_from_elsewhere"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_1",
+      "input": "Espero el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_2",
+      "input": "Estoy esperando el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_3",
+      "input": "Sí, espero el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_4",
+      "input": "Sí, estoy esperando el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_5",
+      "input": "También espero el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_bus_waiting_6",
+      "input": "Sí, voy a tomar el camión",
+      "expect": {
+        "intent": "vgb.int.town_bus_waiting"
+      }
+    },
+    {
+      "id": "form_town_negative_1",
+      "input": "No",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_2",
+      "input": "No, por ahora no",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_negative_3",
+      "input": "No, todavía no",
+      "expect": {
+        "intent": "vgb.int.town_negative"
+      }
+    },
+    {
+      "id": "form_town_bus_when_1",
+      "input": "¿Cuándo pasa el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_2",
+      "input": "¿A qué hora pasa el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_3",
+      "input": "¿Cuándo llega el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_4",
+      "input": "¿A qué hora llega el camión?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_5",
+      "input": "¿Cuándo pasa?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_6",
+      "input": "¿A qué hora pasa?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_7",
+      "input": "¿Cuándo llega?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_bus_when_8",
+      "input": "¿A qué hora llega?",
+      "expect": {
+        "intent": "vgb.int.town_bus_when"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_1",
+      "input": "¡Qué bonitas!",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_2",
+      "input": "¡Qué bonitas naranjas!",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_3",
+      "input": "¡Qué naranjas tan bonitas!",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_4",
+      "input": "Se ven muy bien",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_5",
+      "input": "Se ven muy ricas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_6",
+      "input": "Se ven deliciosas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_7",
+      "input": "¡Qué bonitas están!",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_compliment_8",
+      "input": "Están muy bonitas",
+      "expect": {
+        "intent": "vgb.int.town_orange_compliment"
+      }
+    },
+    {
+      "id": "form_town_orange_sweet_1",
+      "input": "¿Son dulces?",
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "form_town_orange_sweet_2",
+      "input": "¿Están dulces?",
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "form_town_orange_sweet_3",
+      "input": "¿Las naranjas son dulces?",
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "form_town_orange_sweet_4",
+      "input": "¿Están dulces las naranjas?",
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "form_town_orange_sweet_5",
+      "input": "¿Son naranjas dulces?",
+      "expect": {
+        "intent": "vgb.int.town_orange_sweet"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_1",
+      "input": "Sí, por favor",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_2",
+      "input": "Sí, gracias",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_3",
+      "input": "Sí, me gustaría",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_4",
+      "input": "Me gustaría probar una",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_5",
+      "input": "Una naranja, por favor",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_6",
+      "input": "Quiero probar una",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    },
+    {
+      "id": "form_town_accept_offer_7",
+      "input": "Me gustaría",
+      "expect": {
+        "intent": "vgb.int.town_accept_offer"
+      }
+    }
+  ]
+}

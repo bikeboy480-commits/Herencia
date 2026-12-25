@@ -1,0 +1,208 @@
+{
+  "kind": "curriculum",
+  "schema_version": "0.1",
+  "competencies": [
+    {
+      "id": "vgb.cmp.town_origins",
+      "domain": "personal_information",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.town_cmp_origins",
+      "items": [
+        "pdp.int.greet",
+        "vgb.int.town_from_here",
+        "vgb.int.town_from_us",
+        "vgb.int.town_from_elsewhere",
+        "vgb.lex.town_venir",
+        "vgb.lex.town_de_donde",
+        "vgb.lex.town_de_aqui",
+        "vgb.lex.town_de_fuera"
+      ]
+    },
+    {
+      "id": "vgb.cmp.town_bus",
+      "domain": "transport_mobility",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.town_cmp_bus",
+      "items": [
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "vgb.int.town_bus_waiting",
+        "vgb.int.town_bus_when",
+        "vgb.lex.town_camion",
+        "vgb.lex.town_esperar",
+        "vgb.lex.shop_pasar"
+      ]
+    },
+    {
+      "id": "vgb.cmp.town_offer",
+      "domain": "social_interaction",
+      "stage": "vgb.stg.shop_p0",
+      "name": "vgb.str.town_cmp_offer",
+      "items": [
+        "vgb.int.town_accept_offer",
+        "pdp.int.affirm",
+        "vgb.int.town_negative",
+        "pdp.int.refuse",
+        "pdp.int.thanks",
+        "vgb.int.shop_bakery_leave",
+        "pdp.int.repeat",
+        "vgb.lex.town_probar"
+      ]
+    },
+    {
+      "id": "vgb.cmp.town_produce",
+      "domain": "food_preferences",
+      "stage": "vgb.stg.shop_p1",
+      "name": "vgb.str.town_cmp_produce",
+      "items": [
+        "vgb.int.town_orange_compliment",
+        "vgb.int.town_orange_sweet",
+        "vgb.lex.town_naranja",
+        "vgb.lex.town_dulce",
+        "vgb.lex.town_bonito"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "ref": "vgb.lex.town_venir",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_de_donde",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_de_aqui",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_de_fuera",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_camion",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_esperar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_naranja",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_dulce",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_bonito",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.lex.town_probar",
+      "type": "unit",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_from_here",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_from_us",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_from_elsewhere",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_bus_waiting",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_negative",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_bus_when",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_orange_compliment",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_orange_sweet",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p1",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "vgb.int.town_accept_offer",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    },
+    {
+      "ref": "pdp.int.affirm",
+      "type": "intent",
+      "stage": "vgb.stg.shop_p0",
+      "tier": "core",
+      "status": "authored"
+    }
+  ]
+}

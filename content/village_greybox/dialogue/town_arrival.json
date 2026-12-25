@@ -1,0 +1,510 @@
+{
+  "kind": "dialogue",
+  "schema_version": "0.1",
+  "dialogues": [
+    {
+      "id": "vgb.dlg.town_espera_camion",
+      "start": "inicio",
+      "participants": [
+        "vgb.chr.town_espera_camion"
+      ],
+      "tags": [
+        "town_practice",
+        "test_only"
+      ],
+      "nodes": [
+        {
+          "id": "inicio",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_inicio",
+          "next": "origen"
+        },
+        {
+          "id": "origen",
+          "type": "input",
+          "speaker": "vgb.chr.town_espera_camion",
+          "prompt": "vgb.str.town_espera_camion_origen_prompt",
+          "accept": [
+            {
+              "intent": "vgb.int.town_from_here",
+              "next": "local"
+            },
+            {
+              "intent": "vgb.int.town_from_us",
+              "next": "us"
+            },
+            {
+              "intent": "vgb.int.town_from_elsewhere",
+              "next": "visitante"
+            },
+            {
+              "intent": "pdp.int.greet",
+              "next": "saludo"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "origen_aclara"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "origen_aclara",
+          "on_unmatched": "origen_aclara",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.town_espera_camion_origen_h1"
+            },
+            {
+              "id": "h2",
+              "tier": 2,
+              "text": "vgb.str.town_espera_camion_origen_h2"
+            }
+          ],
+          "menu": "origen_menu"
+        },
+        {
+          "id": "origen_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_town_from_here",
+              "next": "local"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_town_from_us",
+              "next": "us"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_town_from_elsewhere",
+              "next": "visitante"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_greet",
+              "next": "saludo"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_repeat",
+              "next": "origen_aclara"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_origen_option_shop_bakery_leave",
+              "next": "adios"
+            }
+          ]
+        },
+        {
+          "id": "origen_aclara",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_origen_aclara",
+          "next": "origen"
+        },
+        {
+          "id": "local",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_local",
+          "next": "camion"
+        },
+        {
+          "id": "us",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_us",
+          "next": "camion"
+        },
+        {
+          "id": "visitante",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_visitante",
+          "next": "camion"
+        },
+        {
+          "id": "saludo",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_saludo",
+          "next": "origen"
+        },
+        {
+          "id": "camion",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_camion",
+          "next": "espera"
+        },
+        {
+          "id": "espera",
+          "type": "input",
+          "speaker": "vgb.chr.town_espera_camion",
+          "prompt": "vgb.str.town_espera_camion_espera_prompt",
+          "accept": [
+            {
+              "intent": "pdp.int.affirm",
+              "next": "tambien"
+            },
+            {
+              "intent": "vgb.int.town_negative",
+              "next": "no_espera"
+            },
+            {
+              "intent": "vgb.int.town_bus_when",
+              "next": "hora"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "espera_aclara"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
+            },
+            {
+              "intent": "vgb.int.town_bus_waiting",
+              "next": "tambien"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "espera_aclara",
+          "on_unmatched": "espera_aclara",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.town_espera_camion_espera_h1"
+            },
+            {
+              "id": "h2",
+              "tier": 2,
+              "text": "vgb.str.town_espera_camion_espera_h2"
+            }
+          ],
+          "menu": "espera_menu"
+        },
+        {
+          "id": "espera_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.town_espera_camion_espera_option_affirm",
+              "next": "tambien"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_espera_option_town_negative",
+              "next": "no_espera"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_espera_option_town_bus_when",
+              "next": "hora"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_espera_option_repeat",
+              "next": "espera_aclara"
+            },
+            {
+              "text": "vgb.str.town_espera_camion_espera_option_shop_bakery_leave",
+              "next": "adios"
+            }
+          ]
+        },
+        {
+          "id": "espera_aclara",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_espera_aclara",
+          "next": "espera"
+        },
+        {
+          "id": "tambien",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_tambien",
+          "next": "adios"
+        },
+        {
+          "id": "no_espera",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_no_espera",
+          "next": "adios"
+        },
+        {
+          "id": "hora",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_hora",
+          "next": "adios"
+        },
+        {
+          "id": "adios",
+          "type": "line",
+          "speaker": "vgb.chr.town_espera_camion",
+          "text": "vgb.str.town_espera_camion_adios",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "vgb.dlg.town_naranjera",
+      "start": "inicio",
+      "participants": [
+        "vgb.chr.town_naranjera"
+      ],
+      "tags": [
+        "town_practice",
+        "test_only"
+      ],
+      "nodes": [
+        {
+          "id": "inicio",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_inicio",
+          "next": "naranjas"
+        },
+        {
+          "id": "naranjas",
+          "type": "input",
+          "speaker": "vgb.chr.town_naranjera",
+          "prompt": "vgb.str.town_naranjera_naranjas_prompt",
+          "accept": [
+            {
+              "intent": "vgb.int.town_orange_compliment",
+              "next": "elogio"
+            },
+            {
+              "intent": "vgb.int.town_orange_sweet",
+              "next": "sabor"
+            },
+            {
+              "intent": "pdp.int.greet",
+              "next": "saludo"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "naranjas_aclara"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "naranjas_aclara",
+          "on_unmatched": "naranjas_aclara",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.town_naranjera_naranjas_h1"
+            },
+            {
+              "id": "h2",
+              "tier": 2,
+              "text": "vgb.str.town_naranjera_naranjas_h2"
+            }
+          ],
+          "menu": "naranjas_menu"
+        },
+        {
+          "id": "naranjas_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.town_naranjera_naranjas_option_town_orange_compliment",
+              "next": "elogio"
+            },
+            {
+              "text": "vgb.str.town_naranjera_naranjas_option_town_orange_sweet",
+              "next": "sabor"
+            },
+            {
+              "text": "vgb.str.town_naranjera_naranjas_option_greet",
+              "next": "saludo"
+            },
+            {
+              "text": "vgb.str.town_naranjera_naranjas_option_repeat",
+              "next": "naranjas_aclara"
+            },
+            {
+              "text": "vgb.str.town_naranjera_naranjas_option_shop_bakery_leave",
+              "next": "adios"
+            }
+          ]
+        },
+        {
+          "id": "naranjas_aclara",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_naranjas_aclara",
+          "next": "naranjas"
+        },
+        {
+          "id": "elogio",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_elogio",
+          "next": "oferta"
+        },
+        {
+          "id": "sabor",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_sabor",
+          "next": "oferta"
+        },
+        {
+          "id": "saludo",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_saludo",
+          "next": "naranjas"
+        },
+        {
+          "id": "oferta",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_oferta",
+          "next": "respuesta"
+        },
+        {
+          "id": "respuesta",
+          "type": "input",
+          "speaker": "vgb.chr.town_naranjera",
+          "prompt": "vgb.str.town_naranjera_respuesta_prompt",
+          "accept": [
+            {
+              "intent": "vgb.int.town_accept_offer",
+              "next": "acepta"
+            },
+            {
+              "intent": "pdp.int.refuse",
+              "next": "rechaza"
+            },
+            {
+              "intent": "pdp.int.repeat",
+              "next": "respuesta_aclara"
+            },
+            {
+              "intent": "vgb.int.shop_bakery_leave",
+              "next": "adios"
+            },
+            {
+              "intent": "pdp.int.affirm",
+              "next": "acepta"
+            },
+            {
+              "intent": "vgb.int.town_negative",
+              "next": "rechaza"
+            },
+            {
+              "intent": "pdp.int.thanks",
+              "next": "adios"
+            }
+          ],
+          "on_unclear": "respuesta_aclara",
+          "on_unmatched": "respuesta_aclara",
+          "hints": [
+            {
+              "id": "h1",
+              "tier": 1,
+              "text": "vgb.str.town_naranjera_respuesta_h1"
+            },
+            {
+              "id": "h2",
+              "tier": 2,
+              "text": "vgb.str.town_naranjera_respuesta_h2"
+            }
+          ],
+          "menu": "respuesta_menu"
+        },
+        {
+          "id": "respuesta_menu",
+          "type": "choice",
+          "options": [
+            {
+              "text": "vgb.str.town_naranjera_respuesta_option_town_accept_offer",
+              "next": "acepta"
+            },
+            {
+              "text": "vgb.str.town_naranjera_respuesta_option_refuse",
+              "next": "rechaza"
+            },
+            {
+              "text": "vgb.str.town_naranjera_respuesta_option_repeat",
+              "next": "respuesta_aclara"
+            },
+            {
+              "text": "vgb.str.town_naranjera_respuesta_option_shop_bakery_leave",
+              "next": "adios"
+            }
+          ]
+        },
+        {
+          "id": "respuesta_aclara",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_respuesta_aclara",
+          "next": "respuesta"
+        },
+        {
+          "id": "acepta",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_acepta",
+          "next": "adios"
+        },
+        {
+          "id": "rechaza",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_rechaza",
+          "next": "adios"
+        },
+        {
+          "id": "adios",
+          "type": "line",
+          "speaker": "vgb.chr.town_naranjera",
+          "text": "vgb.str.town_naranjera_adios",
+          "next": "fin"
+        },
+        {
+          "id": "fin",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}
