@@ -2,8 +2,8 @@
 
 Design: ChatGPT over Claude's Blender guide (tools/art/maize_blender.py), final art approved by Matt 2026-12-24. It sits
 straight west of the arrival area. The river path at the top comes from the bridge; the cart track and the footpath on
-the right go on into the arrival's grass and maize. The field gate on the left is shut for good. The path beyond the
-ditch will go on to the road south, which is not built yet: a works fence closes it until then.
+the right go on into the arrival's grass and maize; the path beyond the ditch goes on to the road south. The field gate
+on the left is shut for good.
 
 Source (art/painted/maize_fields/chat_v1/): full canvas 2624x1664 layers in exact 2x2 blocks with hard alpha;
 stack-order.txt gives the draw order and rebuilds composition-2x.png pixel for pixel. walk-mask.png is Chat's walk mask;
@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import night_kit
-from build_coffee_edge import LAMP, PROPS
+from build_coffee_edge import LAMP
 from build_hillside_lower import PLAN, half, over, section_palette, snap, write_plan
 from build_riverside_west import ROOT, _dump, rects
 from build_school_court import LAMP_GLASS
@@ -65,15 +65,12 @@ STANDS = [(293, 160, 326, 175), (333, 168, 367, 185), (366, 124, 388, 134), (641
           (956, 168, 1048, 184), (595, 150, 612, 160)]
 
 LAMPS = {"lamp_river": ((1112, 156), False), "lamp_yard": ((392, 196), False), "lamp_planks": ((818, 726), False)}
-# The path beyond the ditch goes on to the road south. Until that is built the municipio's works fence closes it.
-WORKS = [("street_fence_corrugated_patched", (1262, 800)), ("street_traffic_cone_faded", (1214, 802))]
-WORKS_FROM = 1208
-
 SPAWNS = [
     {"id": "start", "at": [700, 214], "facing": "down"},
     {"id": "from_river_path", "at": [1064, 28], "facing": "down"},
     {"id": "from_arrival", "at": [1292, 92], "facing": "left"},
     {"id": "from_arrival_low", "at": [1292, 472], "facing": "left"},
+    {"id": "from_road_south", "at": [1292, 792], "facing": "left"},
 ]
 EXITS = [
     {"id": "to_river_path", "rect": {"x": 1018, "y": 0, "w": 45, "h": 6}, "to": "vgb.screen.main_street_03",
@@ -81,6 +78,8 @@ EXITS = [
     {"id": "to_arrival", "rect": {"x": 1306, "y": 65, "w": 6, "h": 163}, "to": "vgb.screen.arrival_01",
      "spawn": "from_fields"},
     {"id": "to_arrival_low", "rect": {"x": 1306, "y": 464, "w": 6, "h": 16}, "to": "vgb.screen.arrival_03",
+     "spawn": "from_fields"},
+    {"id": "to_road_south", "rect": {"x": 1306, "y": 781, "w": 6, "h": 22}, "to": "vgb.screen.road_south_01",
      "spawn": "from_fields"},
 ]
 
@@ -102,7 +101,7 @@ def walk_mask(cones: list[np.ndarray]) -> np.ndarray:
     d = ImageDraw.Draw(im)
     for poly in OPEN:
         d.polygon(poly, fill=255)
-    for x0, y0, x1, y1 in SHUT + STANDS + [(WORKS_FROM, 770, W, H)]:
+    for x0, y0, x1, y1 in SHUT + STANDS:
         d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=0)
     d.rectangle((921, 170, 945, 192), fill=255)         # up to the porch door
     for a in cones:
@@ -146,9 +145,6 @@ def main() -> None:
 
     pieces = [(n.replace("-", "_"), a, base) for n, (a, base) in cut.items()]
     walk_on = walk_mask([cut[n][0] for n in CONES])
-    for i, (name, foot) in enumerate(WORKS):
-        im = np.array(Image.open(PROPS / f"{name}.png").convert("RGBA"))
-        pieces.append((f"path_works_{i + 1}", stood(snap(im, pal), foot)[0], foot[1]))
     lights = []
     lamp = snap(half(LAMP), pal)
     for name, (foot, mirrored) in LAMPS.items():
@@ -179,7 +175,8 @@ def main() -> None:
     doc = {"$schema": "../../../schemas/painted.schema.json", "kind": "painted", "schema_version": "0.1",
            "screens": [screen]}
     DATA.write_text(_dump(doc), encoding="utf-8")
-    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.arrival"])
+    write_plan(plan, SECTION, SCREEN, (W, H), PALETTE, ramps, ["vgb.section.main_street", "vgb.section.arrival",
+                                                                 "vgb.section.road_south"])
     print("wrote", DATA.relative_to(ROOT), "palette", len(pal), "cutouts", len(cutouts), "walk rects", len(walk))
 
 

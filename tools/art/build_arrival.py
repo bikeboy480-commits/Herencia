@@ -55,9 +55,17 @@ EXTRA = {
                   {"id": "to_fields", "rect": {"x": 0, "y": 20, "w": 6, "h": 180},
                    "to": "vgb.screen.maize_fields_01", "spawn": "from_arrival"}]},
     # so does the footpath through the farm's own maize
-    3: {"spawns": [{"id": "from_fields", "at": [18, 120], "facing": "right"}],
+    3: {"spawns": [{"id": "from_fields", "at": [18, 120], "facing": "right"},
+                   {"id": "from_road_south", "at": [346, 358], "facing": "up"}],
         "exits": [{"id": "to_fields", "rect": {"x": 0, "y": 112, "w": 6, "h": 16},
-                   "to": "vgb.screen.maize_fields_01", "spawn": "from_arrival_low"}]},
+                   "to": "vgb.screen.maize_fields_01", "spawn": "from_arrival_low"},
+                  # the road and the orange trees go on south to the highway
+                  {"id": "to_road_south", "rect": {"x": 260, "y": 378, "w": 396, "h": 6},
+                   "to": "vgb.screen.road_south_01", "spawn": "from_arrival"}]},
+    # and the cart track goes on down through the pasture
+    4: {"spawns": [{"id": "from_road_south", "at": [382, 358], "facing": "up"}],
+        "exits": [{"id": "to_road_south", "rect": {"x": 56, "y": 378, "w": 602, "h": 6},
+                   "to": "vgb.screen.road_south_01", "spawn": "from_pasture"}]},
     2: {"spawns": [{"id": "bus_stop", "at": [204, 200], "facing": "down"}]},
 }
 
@@ -156,7 +164,7 @@ def main() -> None:
     plan_path = PACK / "world_plan" / "main_village.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": SECTION, "area": "vgb.area.main_village", "status": "painted", "screens_estimate": 4,
-             "links": ["vgb.section.main_street", "vgb.section.maize_fields"], "palette": PALETTE,
+             "links": ["vgb.section.main_street", "vgb.section.maize_fields", "vgb.section.road_south"], "palette": PALETTE,
              "screens": [{"id": s["id"], "origin": s["origin"]} for s in screens]}
     # replaced where it stands, so rebuilding one section never reorders the plan
     ids = [s["id"] for s in plan["sections"]]
