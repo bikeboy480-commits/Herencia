@@ -134,6 +134,14 @@ SIDE_LANE_KERBS = (
     [(0, 341), (150, 343), (300, 348), (450, 355), (600, 365), (700, 375), (770, 381)],   # side lane 2
 )
 
+# The other edge (Matt's flag 229: feet too low): the mask's lower edge ran over the cap stones of the retaining wall.
+# The walk ends where the paving meets the caps, traced the same way. Behind the roofs at the right the mask's own edge stays.
+SIDE_LANE_CAPS = (
+    [(0, 686), (50, 689), (115, 694), (175, 699), (240, 704), (300, 709), (350, 713), (419, 717)],                # side lane 1
+    [(0, 364), (60, 378), (140, 385), (180, 387), (250, 391), (287, 400), (350, 404), (400, 406), (450, 408), (500, 411),
+     (545, 414)],                                                                                                  # side lane 2
+)
+
 
 def widen_side_lanes(walk: np.ndarray) -> np.ndarray:
     walk = walk.copy()
@@ -144,6 +152,11 @@ def widen_side_lanes(walk: np.ndarray) -> np.ndarray:
             col = np.nonzero(walk[top:top + 90, x])[0]
             if len(col):
                 walk[top:top + col[0], x] = True
+    for caps in SIDE_LANE_CAPS:
+        xs, ys = zip(*caps)
+        for x in range(xs[0], xs[-1] + 1):
+            y = int(round(np.interp(x, xs, ys)))
+            walk[y:y + 24, x] = False
     return walk
 
 

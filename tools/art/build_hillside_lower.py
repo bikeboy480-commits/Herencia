@@ -94,11 +94,15 @@ WALK = [
     [(735, 440), (794, 440), (794, 660), (735, 660)],                                      # the blue steps
     [(1088, 404), (1312, 404), (1312, 443), (1168, 443), (1168, 500), (1152, 506), (1150, 548), (1130, 550), (1128, 646),
      (974, 646), (974, 492), (1080, 492), (1080, 422)],                                    # upper street and plazuela
-    [(0, 604), (126, 604), (133, 580), (152, 553), (158, 537), (180, 535), (176, 552), (164, 574), (155, 592), (151, 612),
+    [(0, 604), (126, 604), (130, 592), (155, 592), (151, 612),
      (160, 634), (190, 646), (240, 652), (330, 648), (1312, 646), (1312, 692), (848, 692), (848, 720), (801, 720),
      (801, 692), (262, 692), (254, 704), (252, 720), (192, 720), (188, 700), (150, 688), (118, 676), (92, 656),
      (52, 644), (0, 640)],                                                                 # street and the two alleys
 ]
+# The neighbour's firewood, stacked across the gap beside the yard fence: the gap ended at a wall (Matt's flag 223).
+# The coffee edge's pile; (x, y) is the middle of its foot.
+FIREWOOD = ROOT / "art/painted/coffee_edge/chat_v1/layers/firewood.png"
+FIREWOOD_AT = (143, 590)
 # What stands on the walk: rectangles x0, y0, x1, y1 and the round bench.
 STANDS = [(268, 270, 293, 281), (369, 270, 390, 281), (430, 350, 444, 359), (518, 350, 531, 359), (618, 350, 633, 359),
           (442, 340, 602, 349), (655, 335, 675, 344), (642, 300, 662, 326), (694, 340, 712, 350), (738, 366, 752, 374),
@@ -330,6 +334,11 @@ def main() -> None:
                 piece[~m] = 0
                 cut[key], bases[key] = piece, base
     assert ground[..., 3].min() == 255, "ground has holes"
+    pile = Image.fromarray(half(FIREWOOD))
+    pile = pile.crop(pile.getbbox())
+    sheet = Image.new("RGBA", (W, H))
+    sheet.paste(pile, (FIREWOOD_AT[0] - pile.width // 2, FIREWOOD_AT[1] - pile.height))
+    cut["firewood"], bases["firewood"] = snap(np.array(sheet), pal), FIREWOOD_AT[1] - 1
 
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.png"):
