@@ -2,7 +2,9 @@
 
     python tools/art/edge_check.py image.png [more.png | folder ...] [--painting] [--csv out.csv]
 
-Same code as the validator (W_PROP_EDGE on painted props, W_PAINTED_EDGE on ground paintings). Images with no
+For props and rooms. Outdoor areas: tools/art/style_check.py (the riverside).
+
+Same code as the validator (W_PROP_EDGE on painted props, W_PAINTED_EDGE on room paintings). Images with no
 transparent pixels are judged as paintings (softness and shades only). Characters and creatures follow the
 cast rules and are reported, not judged: pass them only to look. Exit code 1 when any image misses the
 standard. Prints numbers and file names only.

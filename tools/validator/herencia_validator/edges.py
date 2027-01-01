@@ -1,6 +1,8 @@
 """Edges and shading (T-41, D-063, docs/ART_STANDARDS.md section 9).
 
-The approved square is the anchor (Matt, 2026-12-14). Its objects have a broken outline: the shadow side,
+Props and rooms. Whole outdoor areas are checked against the riverside instead (style.py, Matt, 2027-01-01).
+
+The approved square is the anchor here (Matt, 2026-12-14). Its objects have a broken outline: the shadow side,
 the base and the crevices go dark (the area ink or the darkest shade of the object's own colour), while the
 lit top edge often stays in the object's own mid or dark shade. Edges are hard: no in-between colours
 smoothing a step. Each material has 2 to 4 shades.
@@ -30,7 +32,7 @@ RING_TOP = 0.80        # ... with the lit top edge this dark too: a closed dark 
 BARE_RIM = 0.20        # rim darker than this share: no outline at all
 SOFT = 0.45            # sprites: share of hard steps smoothed by an in-between colour
 RAMP = 0.15            # sprites: share of hard steps drawn as a smooth 2-pixel ramp (anti-aliasing, blur)
-RAMP_PAINTING = 0.05   # paintings: the square measures 0.01 to 0.02
+RAMP_PAINTING = 0.05   # room paintings: the square measures 0.01 to 0.02
 THIN = 0.6             # rim pixels / opaque pixels above this: a thin object (string, paper flag), no outline test
 SPECKLE = 0.20         # props: share of inside pixels unlike all 4 neighbours (square screens 2-4%, its painted pots 9-17%)
 SPECKLE_PAINTING = 0.08
