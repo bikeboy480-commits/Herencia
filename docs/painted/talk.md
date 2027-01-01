@@ -27,6 +27,9 @@ In a `routines` crowd (`schemas/routines.schema.json`), on the person:
 - E, Enter or Space (or the talk button on a phone, which lights up in range) starts the
   conversation. A person in range comes before a sign in reach.
 - The camera frames both people above the panel (it may leave the room's edge in small rooms).
+  Rooms are drawn at 2x, so when the two frames are too tall together the empty rows above their heads
+  may leave the screen, and when that is not enough the view steps back to 1x for the talk. A talk opens
+  from every spot where the button lights.
   Both turn to face each other; the person's routine pauses and their facing is restored after.
 - A talkable person notices the player at 64 px (or 16 px past their `reach`): they stop, turn and say
   their `greet` line (a text key, optional, shown over their head, at most every 30 s). A walker waits

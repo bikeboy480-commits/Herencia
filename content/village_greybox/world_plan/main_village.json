@@ -2319,7 +2319,8 @@
     "vgb.section.square",
     "vgb.section.church",
     "vgb.section.climbing_lane",
-    "vgb.section.grotto"
+    "vgb.section.grotto",
+    "vgb.section.market"
    ],
    "palette": "vgb.palette.arrival",
    "tags": [

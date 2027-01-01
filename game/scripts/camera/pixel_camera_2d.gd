@@ -34,9 +34,14 @@ extends Camera2D
 @export var speaker_frame: Vector2i = Vector2i(48, 64)
 @export var speaker_anchor: Vector2i = Vector2i(24, 60)
 
+## Empty rows above the tallest person's hair in a 48x64 frame (the cast starts at row 14).
+const HEADROOM := 13
+
 ## Result of the last begin_conversation(): {center, fits, out_of_bounds}.
 var last_framing: Dictionary = {}
 var _held := false
+## The zoom to return to after a talk that stepped the view back, 0 when it did not.
+var _stepped_back := 0.0
 
 ## Seconds to ease into a view or back out of it.
 const VIEW_EASE_S := 1.1
@@ -77,13 +82,17 @@ func snap_now() -> void:
 ## Returns {center: Vector2i, fits: bool, out_of_bounds: bool}. When fits is false the camera
 ## still holds a best-effort center; the caller must apply a fallback before opening the panel.
 func begin_conversation(speakers: Array) -> Dictionary:
+	_settle_view()
+	return _frame(speakers)
+
+
+func _frame(speakers: Array) -> Dictionary:
 	var anchors: Array[Vector2] = []
 	var rects: Array = []
 	for n in speakers:
 		anchors.append((n as Node2D).global_position)
 		# Map objects with a sprite (D-054) carry their frame rectangle relative to the anchor.
 		rects.append((n as Node2D).get_meta("frame_rect") if (n as Node2D).has_meta("frame_rect") else null)
-	_settle_view()
 	var view := world_view()
 	var preferred: Vector2i = desired_center() if target else Vector2i(global_position.round())
 	last_framing = compute_conversation_center(anchors, preferred, bounds, view,
@@ -95,9 +104,39 @@ func begin_conversation(speakers: Array) -> Dictionary:
 	return last_framing
 
 
+## begin_conversation() for a talk that must open wherever the talk button lights. When the whole
+## frames do not fit above the panel (a room at 2x), the empty rows over people's heads may go off
+## the top; when that is not enough either, the view steps back to the next whole zoom for the talk.
+func begin_talk(speakers: Array) -> Dictionary:
+	_settle_view()
+	var frame := speaker_frame
+	var anchor := speaker_anchor
+	var r := {}
+	var z := zoom.x
+	var was := z
+	while true:
+		zoom = Vector2(z, z)
+		for cut: int in [0, HEADROOM]:
+			speaker_frame = frame - Vector2i(0, cut)
+			speaker_anchor = anchor - Vector2i(0, cut)
+			r = _frame(speakers)
+			if r["fits"]:
+				break
+		if r["fits"] or z <= 1.0:
+			break
+		z = maxf(1.0, ceilf(z) - 1.0)
+	speaker_frame = frame
+	speaker_anchor = anchor
+	_stepped_back = was if z != was else 0.0
+	return r
+
+
 ## Resumes following the target. Smoothing, if enabled, eases back.
 func end_conversation() -> void:
 	_held = false
+	if _stepped_back > 0.0:
+		zoom = Vector2(_stepped_back, _stepped_back)
+		_stepped_back = 0.0
 
 
 func is_holding() -> bool:

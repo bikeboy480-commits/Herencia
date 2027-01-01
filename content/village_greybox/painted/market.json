@@ -823,7 +823,7 @@
    "spawns": [
     {
      "id": "from_atrio",
-     "at": [868, 287],
+     "at": [856, 290],
      "facing": "left"
     },
     {
@@ -843,6 +843,17 @@
     }
    ],
    "exits": [
+    {
+     "id": "to_atrio",
+     "rect": {
+      "x": 876,
+      "y": 232,
+      "w": 4,
+      "h": 156
+     },
+     "to": "vgb.screen.church_terrace_01",
+     "spawn": "from_market"
+    },
     {
      "id": "to_lane",
      "rect": {

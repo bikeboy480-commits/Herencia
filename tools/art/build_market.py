@@ -62,15 +62,17 @@ PASTE_STRIP = False
 SIGN_SLOT = (357, 119, 173, 18)               # hall sign band, 1x (x, y, w, h), for when the market gets its sign
 
 SPAWNS = [
-    {"id": "from_atrio", "at": [868, 287], "facing": "left"},
+    {"id": "from_atrio", "at": [856, 290], "facing": "left"},
     {"id": "from_lane", "at": [610, 310], "facing": "left"},
     {"id": "start", "at": [560, 300], "facing": "down"},
     {"id": "from_hillside", "at": [76, 520], "facing": "up"},
 ]
 # Up the lane stair: the market shows the lane's first flights; their top (world y -512) is lane-local y 832.
-# The walled path on the left runs down to the hillside homes' back gardens. The atrio (east edge) joins once that
-# section is rebuilt.
+# The walled path on the left runs down to the hillside homes' back gardens. The plaza's east edge is the
+# church terrace's west edge (Matt's flag 228).
 EXITS = [
+    {"id": "to_atrio", "rect": {"x": 876, "y": 232, "w": 4, "h": 156}, "to": "vgb.screen.church_terrace_01",
+     "spawn": "from_market"},
     {"id": "to_lane", "rect": {"x": 804, "y": 0, "w": 72, "h": 6}, "to": "vgb.screen.climbing_lane_01",
      "spawn": "from_market"},
     {"id": "to_hillside", "rect": {"x": 44, "y": 538, "w": 88, "h": 6}, "to": "vgb.screen.hillside_upper_01",

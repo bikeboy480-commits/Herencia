@@ -177,7 +177,7 @@ class Section:
         for y, x in zip(*np.nonzero(self.solid & ndimage.binary_dilation(self.open, iterations=2 * STEP))):
             px, py = float(x) + 0.5, float(y) + 0.5
             for r in self.solid_rects[order[y, x] - 1:]:
-                px, py = push_out(px, py, r)
+                px, py = push_out(px, py, r, self.solid_rects, self.ground)
             qx, qy = math.floor(px), math.floor(py)
             push[y, x] = qy * w + qx if 0 <= qx < w and 0 <= qy < h else -1
         pushed = push.ravel()
@@ -335,7 +335,7 @@ class Section:
         for y, x in zip(*np.nonzero(near)):
             px, py = float(x) + 0.5, float(y) + 0.5
             for r in self.solid_rects:
-                px, py = push_out(px, py, r)
+                px, py = push_out(px, py, r, self.solid_rects, self.ground)
             if not self._is_open((math.floor(px), math.floor(py))):
                 bad[y, x] = True
         return self._blobs(bad, "solid_push", 12, join=1)
@@ -419,17 +419,17 @@ def split_accepted(findings, accepted):
     return left, [a for i, a in enumerate(accepted) if i not in used]
 
 
-def push_out(px, py, r):
-    """square_screen.gd keep_out for one solid."""
+def push_out(px, py, r, solids=(), ground=None):
+    """square_screen.gd _push_out: out of the nearest side that is open ground and not inside another solid."""
     x0, y0, x1, y1 = r
     if not (x0 <= px < x1 and y0 <= py < y1):
         return px, py
-    left, right, up, down = px - x0, x1 - px, py - y0, y1 - py
-    m = min(left, right, up, down)
-    if m == left:
-        return x0 - 0.5, py
-    if m == right:
-        return x1 + 0.5, py
-    if m == up:
-        return px, y0 - 0.5
-    return px, y1 + 0.5
+    ways = sorted(((px - x0 + 0.5, x0 - 0.5, py), (x1 - px + 0.5, x1 + 0.5, py),
+                   (py - y0 + 0.5, px, y0 - 0.5), (y1 - py + 0.5, px, y1 + 0.5)), key=lambda q: q[0])
+    for _, qx, qy in ways:
+        x, y = math.floor(qx), math.floor(qy)
+        if ground is not None and not (0 <= y < ground.shape[0] and 0 <= x < ground.shape[1] and ground[y, x]):
+            continue
+        if not any(a <= qx < c and b <= qy < d for a, b, c, d in solids):
+            return qx, qy
+    return ways[0][1:]

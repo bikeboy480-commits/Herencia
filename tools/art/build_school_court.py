@@ -175,6 +175,34 @@ def relay_lawn(ground: np.ndarray) -> None:
     ground[y0:y0 + h, x0:x0 + w][inside] = lawn[inside]
 
 
+# The bank at the main street end was painted in other stone with a blue river under it, cut off in a straight line
+# (Matt's flag 226). It is laid again from the bank further east, BANK_FROM px along, below the kerb, which stays.
+BANK_FROM = 573
+BANK_KERB = [(0, 692), (67, 689), (123, 684), (157, 680), (180, 678)]       # first row under the kerb
+BANK_JOIN = (146, 178)                                  # the join wanders between these columns, along the dark gaps
+
+
+def relay_bank(ground: np.ndarray) -> None:
+    x0, x1 = BANK_JOIN
+    top = 678
+    old, new = ground[top:, :x1].copy(), ground[top:, BANK_FROM:BANK_FROM + x1].copy()
+    a, b = (p[:, x0:x1, :3].astype(float) for p in (old, new))
+    cost = np.abs(a - b).sum(-1) + 0.6 * (a + b).sum(-1) / 2     # cut where both are alike, or dark
+    for y in range(1, len(cost)):
+        before = np.pad(cost[y - 1], 1, constant_values=np.inf)
+        cost[y] += np.minimum(np.minimum(before[:-2], before[1:-1]), before[2:])
+    cut = int(cost[-1].argmin())
+    for y in range(len(cost) - 1, -1, -1):
+        if y < len(cost) - 1:
+            lo = max(0, cut - 1)
+            cut = lo + int(cost[y, lo:cut + 2].argmin())
+        old[y, :x0 + cut] = new[y, :x0 + cut]
+    xs, ys = zip(*BANK_KERB)
+    kerb = np.interp(np.arange(x1), xs, ys).round().astype(int)
+    below = np.arange(top, H)[:, None] >= kerb
+    ground[top:, :x1][below] = old[below]
+
+
 def main() -> None:
     order = [l.strip()[:-4] for l in (SRC / "stack-order.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     layers = {n: half(SRC / "layers" / f"{n}.png") for n in order}
@@ -209,6 +237,7 @@ def main() -> None:
     for n in REPLACED:
         del cut[n]
     relay_lawn(ground)
+    relay_bank(ground)
     trails, tree = (np.pad(greener(a), ((0, 0), (W - STRIP, 0), (0, 0))) for a in school_strip())
     over(ground, snap(trails, pal))
 

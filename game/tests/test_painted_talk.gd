@@ -418,3 +418,58 @@ func _opens(s: Node, p: Dictionary) -> String:
 			s.end_talk()
 			return "" if ok else "does not open"
 	return "cannot be reached"
+
+
+## Matt's flag 225: the talk button lit at the bakery till and did nothing, because a room at 2x is too
+## low for two whole frames. Every open spot where the button lights must open the talk, on a phone-wide
+## and on a plain view, and the room's zoom comes back after.
+func test_talk_opens_wherever_the_button_lights() -> String:
+	var errors := PackedStringArray()
+	for sec: String in ["panaderia", "grocery", "farmacia", "tlapaleria", "cafe"]:
+		PaintedTravel.go("vgb.section." + sec, "vgb.screen.%s_01" % sec, "from_street", 0.0)
+		var s: Node = load(SCENE).instantiate()
+		tree.root.add_child(s)
+		s.set_process(false)
+		s.camera.set_views([] as Array[Dictionary], 2.0)
+		for p in s.talk.people:
+			var who: PlayerController = p["who"]
+			var reach := int(p["reach"])
+			var spots := 0
+			for dx in range(-reach, reach + 1, 4):
+				for dy in range(-reach, reach + 1, 4):
+					var at := who.position + Vector2(dx, dy)
+					if s.keep_out(at) != at:
+						continue
+					s.player.position = at
+					if s.talk.in_reach() != p:
+						continue
+					spots += 1
+					var r: Dictionary = s.camera.begin_talk([s.player, who])
+					s.camera.end_conversation()
+					if not r["fits"] or s.camera.zoom != Vector2(2, 2):
+						errors.append("%s at %s fits %s, zoom after %s" % [p["id"], at, r["fits"], s.camera.zoom])
+			if spots < 20:
+				errors.append("%s: only %d spots" % [p["id"], spots])
+		if sec == "panaderia":
+			s.player.position = Vector2(59, 188)
+			if not s.talk.start() or s.talk.partner["id"] != "cajera" or s.camera.zoom != Vector2(2, 2):
+				errors.append("the till itself does not open at 2x")
+			s.end_talk()
+		s.queue_free()
+	return "; ".join(errors.slice(0, 5))
+
+
+## Matt's flag 224: the grocery counter is drawn in steps, and feet slipped along the lines between them.
+func test_nobody_walks_onto_the_grocery_counter() -> String:
+	var s := _grocery()
+	var errors := PackedStringArray()
+	for y in range(160, 345):
+		s.player.position = s.keep_out(Vector2(236, y + 0.5))
+		for dir: Vector2 in [Vector2(1, 0), Vector2(1, 0.4), Vector2(1, -0.4)]:
+			for i in 60:
+				s._walk(s.player, dir, 1.0 / 60)
+				if s._touches_solid(s.player.position) or (s.player.position.x > 275 and s.player.position.y < 345):
+					errors.append("from y %d reached %s" % [y, s.player.position])
+					break
+	s.queue_free()
+	return "; ".join(errors.slice(0, 5))

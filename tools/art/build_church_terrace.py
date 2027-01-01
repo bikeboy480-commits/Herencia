@@ -76,7 +76,8 @@ FLATTEN = {"teal_pot_bougainvillea": "house_east_teal", "teal_pot_fern_left": "h
 ATRIO = [(112, 808), (262, 808), (262, 842), (754, 842), (754, 838), (766, 838), (722, 862), (716, 889), (716, 978),
          (60, 978), (60, 898), (80, 868), (96, 836)]
 GROTTO_DOOR = [(176, 800), (232, 800), (232, 810), (176, 810)]   # between the grotto gate's piers
-LANE_FOOT = [(0, 868), (84, 868), (84, 900), (0, 900)]          # over the stream's foot, between steps and atrio
+# From the lane's last step past the basin's left side to the paving (flag 230: people used to wade across the stream)
+LANE_FOOT = [(0, 868), (20, 868), (18, 876), (11, 892), (11, 944), (0, 944)]
 # past the basin, down the paving beside the wall's west end, and along the street to the front stair's foot
 LANE_FRONT = [(0, 944), (62, 944), (62, 976), (15, 976), (15, 1094), (340, 1096), (340, 1112), (0, 1112)]
 FRONT_STAIR = (340, 960, 532, 1115)            # x0, y0, x1, y1: the stair down to the square's top street
@@ -127,7 +128,7 @@ STANDING = {
     "climb_wall_post": (876, [[(719, 852), (722, 849), (734, 845), (737, 844), (737, 890), (719, 890)]]),
     "climb_wall": (856, [[(738, 843), (750, 837), (757, 833), (757, 861), (738, 873)]]),
 }
-NOT_WALK = [(0, 901, 56, 943)]                 # the lane's catch basin
+NOT_WALK = [(11, 901, 56, 943)]                # the lane's catch basin
 LANE_EXIT_Y = 800                              # the lane is walked up to here, then the lane section takes over
 # Flights (docs/painted/stairs.md): the walk inside these polygons is stairs.
 FLIGHTS = {
@@ -144,6 +145,7 @@ SPAWNS = [
     {"id": "from_church", "at": [490, 856], "facing": "down"},
     {"id": "from_lane", "at": [0, 0], "facing": "down"},          # set on the lane band below the exit
     {"id": "from_grotto", "at": [203, 826], "facing": "down"},
+    {"id": "from_market", "at": [26, 961], "facing": "right"},
 ]
 EXITS = [
     {"id": "to_square", "rect": {"x": 338, "y": 1106, "w": 194, "h": 8}, "to": "vgb.screen.square_02",
@@ -154,6 +156,9 @@ EXITS = [
      "spawn": "from_terrace"},
     {"id": "to_lane", "rect": {"x": 0, "y": LANE_EXIT_Y, "w": 0, "h": 6}, "to": "vgb.screen.climbing_lane_01",
      "spawn": "from_terrace"},                                      # x, w set from the lane band
+    # the paving runs on west into the market plaza (flag 228)
+    {"id": "to_market", "rect": {"x": 0, "y": 950, "w": 4, "h": 150}, "to": "vgb.screen.market_01",
+     "spawn": "from_atrio"},
 ]
 
 
@@ -318,7 +323,7 @@ def main() -> None:
     below = np.nonzero(walk[LANE_EXIT_Y + 24] & lane[LANE_EXIT_Y + 24])[0]
     for s in SPAWNS:
         if s["id"] == "from_lane":
-            s["at"] = [int(below.mean()), LANE_EXIT_Y + 24]
+            s["at"] = [min(7, int(below.mean())), LANE_EXIT_Y + 24]      # straight down leads past the basin
 
     solids = []
     for pr in props:
@@ -354,7 +359,7 @@ def main() -> None:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     entry = {"id": "vgb.section.church_terrace", "area": "vgb.area.main_village", "status": "painted",
              "screens_estimate": 1, "links": ["vgb.section.square", "vgb.section.church", "vgb.section.climbing_lane",
-                                              "vgb.section.grotto"],
+                                              "vgb.section.grotto", "vgb.section.market"],
              "palette": "vgb.palette.arrival", "tags": ["sandbox"],
              "screens": [{"id": SCREEN, "origin": [0, 0], "size": [W, H]}]}
     ids = [s["id"] for s in plan["sections"]]
