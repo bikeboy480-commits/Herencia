@@ -119,10 +119,9 @@ func start(typing: bool = false) -> bool:
 	if p.is_empty():
 		return false
 	var who: PlayerController = p["who"]
-	var r := camera.begin_conversation([player, who])
+	var r := camera.begin_talk([player, who])
 	if not r["fits"]:
-		camera.end_conversation()
-		return false
+		push_warning("talk: %s and the player do not fit above the panel" % p["id"])
 	partner = p
 	p["facing"] = who.facing
 	player.step(Vector2.ZERO, 0.0)

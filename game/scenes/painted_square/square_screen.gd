@@ -1448,25 +1448,36 @@ func on_ground(p: Vector2) -> bool:
 	return x >= 0 and y >= 0 and x < size.x and y < size.y and walkable.get_bit(x, y)
 
 
+## The nearest place feet may stand: on open ground, pushed sideways out of any solid. Out of the
+## nearest side that does not lead into another solid, so stacked solids (a counter drawn in steps)
+## hold as one and nobody slips along the line where two of them touch.
 func keep_out(p: Vector2) -> Vector2:
 	if not on_ground(p):
 		p = nearest_ground(p)
 	for r: Rect2 in solids:
 		if r.has_point(p):
-			var left := p.x - r.position.x
-			var right := r.end.x - p.x
-			var up := p.y - r.position.y
-			var down := r.end.y - p.y
-			var m := minf(minf(left, right), minf(up, down))
-			if m == left:
-				p.x = r.position.x - 0.5
-			elif m == right:
-				p.x = r.end.x + 0.5
-			elif m == up:
-				p.y = r.position.y - 0.5
-			else:
-				p.y = r.end.y + 0.5
+			p = _push_out(p, r)
 	return p
+
+
+func _push_out(p: Vector2, r: Rect2) -> Vector2:
+	var ways: Array[Vector2] = [Vector2(r.position.x - 0.5, p.y), Vector2(r.end.x + 0.5, p.y),
+		Vector2(p.x, r.position.y - 0.5), Vector2(p.x, r.end.y + 0.5)]
+	var best := Vector2.INF
+	var near := Vector2.INF
+	for q in ways:
+		if p.distance_squared_to(q) < p.distance_squared_to(near):
+			near = q
+		if p.distance_squared_to(q) < p.distance_squared_to(best) and not _touches_solid(q):
+			best = q
+	return best if best != Vector2.INF else near
+
+
+func _touches_solid(p: Vector2) -> bool:
+	for r: Rect2 in solids:
+		if r.has_point(p):
+			return true
+	return false
 
 
 func _round_person(p: Vector2, q: Vector2) -> Vector2:
