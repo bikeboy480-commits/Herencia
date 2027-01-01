@@ -12,7 +12,8 @@ Two layers, as decided on 2026-12-11: these game rules apply everywhere, and eac
 | Section pipeline, facade kit | [art-section-pipeline.md](art-section-pipeline.md) |
 | Night light: windows, lamps, candles | [night-light-standard.md](night-light-standard.md), `tools/art/night_kit.py` |
 | One look per material across all areas, swatch page | Section 13 below, `tools/art/look_check.py`, [art/village-trees.md](art/village-trees.md) |
-| Edges and shading (anchor: the square) | Section 9 below, `tools/art/edge_check.py` |
+| Style of every outdoor area (master: riverside west) | Section 9 below, `tools/art/style_check.py` |
+| Edges of props and rooms | Section 9 below, `tools/art/edge_check.py` |
 | Sprites, frames, cast palette | [art-asset-contract.md](art-asset-contract.md), [art-production-workflow.md](art-production-workflow.md), `art/palette/herencia-cast.json` |
 
 ## 1. Scale
@@ -140,16 +141,52 @@ In data, props are placed in section space in the painted file's `props` list wi
 
 A rule changes when Matt approves it. Every rule Matt adds after a review goes into this page, or into the linked doc that owns it, the same day.
 
-## 9. Edges and shading (D-063, proposal for Matt's approval)
+## 9. Style: the riverside (D-063, approved by Matt 2027-01-01)
 
-**Anchor: the approved square** (Matt, 2026-12-14). Every in-world image is drawn the way the square's painted screens draw their objects. Found because props placed in a painting read as stickers (the PixelLab prop library: closed near-black ring) or as blurred illustration (the first ChatGPT interiors: soft, no outline). "No hard black outlines on scenery" and "sun from the upper left" were already rules ([painted-area-standard.md](painted-area-standard.md)); the palette check could not see a black ring because the ink is a palette colour. This section makes the look measurable.
+**Master: riverside west.** Every outdoor area should look drawn by the same artist. Matt picked it as the best mix of video game and realism, and approved the page below with its limits. It replaces the square as the anchor for outdoor areas: 13 of 15 areas missed the square's limits, the riverside included, and were listed as exceptions.
+
+![Style page](art/riverside-style.png)
+
+**The same everywhere:** size of shapes, amount of detail, line width, lines dark in the material's own colour, light from above, the camera, how each material is painted. **May differ by place:** what is there, what grows there, time of day, and age and upkeep. New, lived-in and old buildings stand side by side, so wear is a choice for each house and never a style fault.
+
+| Number | What it sees | Riverside itself | Allowed |
+|---|---|---|---|
+| `line_weight` | Share of dark lines 2 px or thicker, % | 45 to 55 | 40 or more |
+| `line_count` | Dark lines per 1,000 pixels | 28 to 48 | 20 to 50 |
+| `blurry_edges` | Strong changes drawn as a smooth ramp, % | up to 13 | up to 18 |
+| `stray_pixels` | Pixels unlike all four neighbours, % | up to 23 | up to 28 |
+| `shades` | Shades per colour family, median | up to 7 | up to 10 |
+| `detail` | Mean lightness difference from a 2 px blur | 7.1 to 9.2 | 7 to 10 |
+| `shadow` | Pixels darker than L* 22, % | 8.6 to 20 | 5 to 20 |
+| `near_black` | Pixels darker than L* 10, % | up to 2.1 | up to 4 |
+
+Where two areas meet, 200 px strips on each side differ by at most 2.5 in `detail` and 25 in `line_count`. `art/style/limits.json` also has limits for eight materials, and for single buildings and trees.
+
+Rules:
+1. **Outside the limits means stop** until Matt has looked at it beside its neighbours. Neither Claude nor ChatGPT adds an exception. The square is the only named one.
+2. **Inside the limits is not approval.** Matt's eye decides every painting.
+3. **Measure the whole area at game size:** ground, buildings, trees and props together. Never the bare ground layer, never a 2x file. A render goes through `--to` first.
+4. **Two stages stay:** the full artistic render first, then the pixel version made from it.
+5. **The camera never changes:** 26.57 degrees down, never turned, no vanishing point, no side walls. No number sees this, so check it by eye.
+6. **Same zoom for every painting:** the riverside frame, 1072 x 704 game pixels.
+7. **Show an image model only right examples:** the clean riverside picture and the "just right" crops (content repo, `handoff/riverside-style/`). It copies what it sees, bad examples included.
+
+How it is enforced:
+- `python tools/art/style_check.py` lists every outdoor area. `python tools/art/style_check.py render.png --to 1072x704` checks a new render; `--box stone:x0,y0,x1,y1` one material; `--asset building:x0,y0,x1,y1` one house or tree; `--join a b --edge right` two neighbours.
+- The validator composes every outdoor area and warns `W_STYLE_AREA`. `art/style/areas.json` lists the areas outside the limits: orchards, arrival, coffee edge, maize fields and grotto are **waiting**, not accepted. Only Matt's yes adds one.
+- `art/style/test-assets/` holds seven permanent examples, right and wrong, with their results. The freshly painted house is a known false alarm (dark window bars). Do not tune the limits to hide it.
+- The limits were set on the same 15 areas they judge, and they are weak on walls, roofs and paths.
+
+### Props and rooms
+
+The rest of this section is for standalone props and for rooms. Their anchor is still the approved square (Matt, 2026-12-14): they are drawn the way the square's painted screens draw their objects. Found because props placed in a painting read as stickers (the PixelLab prop library: closed near-black ring) or as blurred illustration (the first ChatGPT interiors: soft, no outline). "No hard black outlines on scenery" and "sun from the upper left" were already rules ([painted-area-standard.md](painted-area-standard.md)); the palette check could not see a black ring because the ink is a palette colour. This section makes the look measurable.
 
 | Rule | What it means | Measured (tools/art/edge_check.py) | Square | Limit |
 |---|---|---|---|---|
 | Broken outline (selective outline) | The shadow side, the base and the crevices go dark: the area ink (village #1b1725) or the darkest shade of the object's own ramp. The lit top edge and upper-left side use the object's own dark or mid shade, not ink. Never a closed near-black ring | `rim_dark`: share of the outer rim darker than luminance 50; `top_dark`: same on the lit top edge | painted pots 46 to 72% rim | ring: rim 85% or more and top 80% or more; bare: rim under 20% |
 | Line weight | The shadow-side line is 2 px: the ink outside, the shadow ramp's second shade (#2b2433) or the object's darkest shade inside it. A 1 px line all round reads too thin beside the square (Matt, 2026-12-14). Buildings keep their 1 px ink side line (section 3) | `line2`: share of dark lines (1 to 6 px runs) that are 2 px or thicker | painted pots and screens 44 to 68% | props: 40% |
-| Clusters, not speckle | Colour changes come in clusters of 2 or more pixels, like the square's walls and pots. No single stray pixels of another colour scattered inside an object (Matt, 2026-12-14: the sacks look noisy next to the walls and pots) | `speckle`: share of inside pixels unlike all four neighbours | screens 2 to 4%, painted pots 9 to 17% | props: 20%; paintings: 8% |
-| Hard edges | 1 px clusters, no anti-aliasing, no blur, no halo, alpha 0 or 255. A step between two colours is a step, not a ramp of in-between colours | `soft`: hard steps (60+ luminance over 2 px) with an in-between middle; `ramp`: changes drawn as smooth 2-pixel ramps | screens: soft 12 to 19%, ramp 1 to 2% | props: soft 45%, ramp 15%; paintings: ramp 5% |
+| Clusters, not speckle | Colour changes come in clusters of 2 or more pixels, like the square's walls and pots. No single stray pixels of another colour scattered inside an object (Matt, 2026-12-14: the sacks look noisy next to the walls and pots) | `speckle`: share of inside pixels unlike all four neighbours | screens 2 to 4%, painted pots 9 to 17% | props: 20%; room paintings: 8% |
+| Hard edges | 1 px clusters, no anti-aliasing, no blur, no halo, alpha 0 or 255. A step between two colours is a step, not a ramp of in-between colours | `soft`: hard steps (60+ luminance over 2 px) with an in-between middle; `ramp`: changes drawn as smooth 2-pixel ramps | screens: soft 12 to 19%, ramp 1 to 2% | props: soft 45%, ramp 15%; room paintings: ramp 5% |
 | Light | Sun from the upper left, neutral daylight. Tops are the lightest plane, the right and the underside the darkest. Shadows are cool and coloured (the shadow ramp), never pure black | reviewed at 3x | | |
 | Shading | Each material uses 2 to 4 shades of its palette ramp, placed as clusters, not blended gradients. Highlights are a few deliberate pixels | `shades`: median shades per colour family | 2 to 4 | 5 |
 | Ground contact | A ground prop touches the paving with a short dark line or contact shadow on its base, like the square's pots | reviewed at 3x | | |
@@ -162,10 +199,10 @@ Exceptions:
 
 How it is enforced:
 - `python tools/art/edge_check.py <png or folder>` before review. It prints the numbers and MISS lines; exit code 1 on a miss.
-- The validator warns: `W_PROP_EDGE` on every painted prop, `W_PAINTED_EDGE` on ground paintings. Warnings, not errors, until the audit's fixes land.
+- The validator warns: `W_PROP_EDGE` on every painted prop, `W_PAINTED_EDGE` on room paintings. Warnings, not errors, until the audit's fixes land.
 - Fixes are piloted on one asset (`tools/art/edge_fix.py`, never in place: it changes only rim and in-between pixels and writes a changed-pixel diff), reviewed at 3x placed in an approved screen beside the anchor, then run in batches Matt approves.
 - Every new standalone prop is reviewed placed in an approved environment at 3x, not on a blank background.
-- Generation briefs (PixelLab or the ChatGPT image model) carry a square crop as the style reference and this line: "selective outline: dark only on the shadow side, base and crevices, 2 px thick there; lit edges in the object's own shade; hard 1 px edges, no anti-aliasing; colour in clusters, no single-pixel speckle; 2 to 4 shades per material; sun upper left".
+- Generation briefs for outdoor art carry the riverside pictures (rule 7 above). Every brief carries this line: "selective outline: dark only on the shadow side, base and crevices, 2 px thick there; lit edges in the object's own shade; hard 1 px edges, no anti-aliasing; colour in clusters, no single-pixel speckle; 2 to 4 shades per material; sun upper left".
 
 
 ## 10. Clean pieces (proposal for Matt's approval, 2026-12-16)
@@ -253,4 +290,4 @@ A miss is fixed or planned, never just listed. `village-look.json` holds each kn
 | R3 | Church steps in the square; climbing lane and market stair | 2 ChatGPT packs |
 | R4 | Yellow trees and grass at riverside west, both hillsides, the school, market, cemetery and climbing lane | Done 2026-12-24: greener greens (D-079). The tree set comes in as new trees |
 
-The square's larger cobble passes on colour; R2 changes its stone size, which the check does not measure. `art/edges/audit.json` (section 9) keeps its entries until each image is next repainted. An R fix that replaces an image removes that image's entry in the same pull request. No new entry is added for a new area without a fix and Matt's yes.
+The square's larger cobble passes on colour; R2 changes its stone size, which the check does not measure. `art/edges/audit.json` (section 9) holds props and rooms only since 2027-01-01; whole outdoor areas are in `art/style/areas.json`. A fix that replaces an image removes its entry in the same pull request. No new entry is added for a new area without a fix and Matt's yes.

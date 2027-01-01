@@ -1,0 +1,63 @@
+{
+ "format": "herencia.style_areas",
+ "note": "Every outdoor area against the riverside limits (D-063, ART_STANDARDS section 9). waiting = outside the limits and not accepted: Matt looks at it beside its neighbours. exception = Matt named it. Only Matt's own yes adds a waiting area or an exception. The validator warns W_STYLE_AREA on a miss that is not listed here and W_STYLE_STALE when a listed one is gone.",
+ "areas": {
+  "vgb.section.riverside_west": {
+   "status": "master"
+  },
+  "vgb.section.square": {
+   "status": "exception",
+   "miss": ["near_black"],
+   "why": "Matt, 2027-01-01: the village's best kept place, crisper and darker on purpose. The only named exception"
+  },
+  "vgb.section.main_street": {
+   "status": "inside"
+  },
+  "vgb.section.church_terrace": {
+   "status": "inside"
+  },
+  "vgb.section.climbing_lane": {
+   "status": "inside"
+  },
+  "vgb.section.market": {
+   "status": "inside"
+  },
+  "vgb.section.grotto": {
+   "status": "waiting",
+   "miss": ["detail", "near_black", "shadow"],
+   "why": "Dark on purpose, but Matt has not decided it yet"
+  },
+  "vgb.section.hillside_lower": {
+   "status": "inside"
+  },
+  "vgb.section.hillside_upper": {
+   "status": "inside"
+  },
+  "vgb.section.school_court": {
+   "status": "inside"
+  },
+  "vgb.section.cemetery": {
+   "status": "inside"
+  },
+  "vgb.section.coffee_edge": {
+   "status": "waiting",
+   "miss": ["detail", "near_black", "shades", "stray_pixels"],
+   "why": "Repaint waits for the proof test"
+  },
+  "vgb.section.maize_fields": {
+   "status": "waiting",
+   "miss": ["blurry_edges"],
+   "why": "Repaint waits for the proof test"
+  },
+  "vgb.section.orchards": {
+   "status": "waiting",
+   "miss": ["detail", "line_count", "near_black", "shades", "shadow", "stray_pixels"],
+   "why": "In the two-piece proof test"
+  },
+  "vgb.section.arrival": {
+   "status": "waiting",
+   "miss": ["blurry_edges", "detail", "shadow"],
+   "why": "In the two-piece proof test"
+  }
+ }
+}

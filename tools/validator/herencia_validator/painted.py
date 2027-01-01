@@ -16,6 +16,7 @@ from . import buildings as bld
 from . import density, edges
 from . import look as village_look
 from . import signs as sign_text
+from . import style as riverside
 from . import walk as walk_paths
 from .model import Id, Local, pointer
 
@@ -264,6 +265,7 @@ class PaintedChecker:
         self._check_returns(by_section)
         self._check_closed_cutouts()
         self._check_look()
+        self._check_style(by_section)
         self._check_placements(by_section)
         self._check_joins()
         for items in by_section.values():
@@ -575,7 +577,7 @@ class PaintedChecker:
                 self._check_density(img, ctx, rp)
             if rp.endswith("/night_glow"):
                 self._check_glow(img, ctx, rp)
-            if rp == p + "/image":
+            if rp == p + "/image" and not self._outdoor(s["section"]):
                 self._check_edges(img, ctx, rp, rel, painting=True)
             if palette is not None and not rp.endswith(("/night_glow", "/normal")):
                 colors = img.getcolors(maxcolors=w * h) or []
@@ -904,6 +906,52 @@ class PaintedChecker:
                     v.warn("W_LOOK_STALE", ctx, p, "{name} in box {box} now matches the village look; remove its miss "
                            "and fix from art/materials/village-look.json", name=name, box=sf["box"])
 
+    def _style_areas(self):
+        if getattr(self, "_styles", None) is None:
+            try:
+                self._styles = riverside.load("areas.json")["areas"]
+            except (OSError, ValueError, KeyError):
+                self._styles = {}
+        return self._styles
+
+    def _outdoor(self, section):
+        """Outdoor areas are judged whole against the riverside; rooms keep the painting limits of edges.py.
+        Outdoor: listed in art/style/areas.json, or any of its screens has a night_glow layer (rooms have none)."""
+        if getattr(self, "_glowing", None) is None:
+            self._glowing = {s["section"] for s, _, _ in self.screens if s.get("night_glow")}
+        return section in self._style_areas() or section in self._glowing
+
+    def _check_style(self, by_section):
+        """D-063: every outdoor area, composed at game size, against the riverside's limits."""
+        v = self.v
+        try:
+            limits = riverside.load("limits.json")["whole_painting"]
+        except (OSError, ValueError, KeyError):
+            return
+        props = defaultdict(list)
+        for pr, _, _ in self.props:
+            props[pr["section"]].append(pr)
+        for section, items in by_section.items():
+            if not self._outdoor(section):
+                continue
+            ctx, p = items[0][1], items[0][2]
+            img = riverside.compose([s for s, _, _ in items], props[section], lambda rel: v.art.image(ctx.pack, rel))
+            if img is None or img.width < riverside.MIN_AREA[0] or img.height < riverside.MIN_AREA[1]:
+                continue
+            m = riverside.measure(img)
+            missed = riverside.misses(m, limits)
+            known = self._style_areas().get(section, {}).get("miss", [])
+            new = [k for k in missed if k not in known]
+            if new:
+                v.warn("W_STYLE_AREA", ctx, p, "{id} is outside the riverside's limits ({what}): stop until Matt has "
+                       "looked at it beside its neighbours (ART_STANDARDS section 9)", id=Id(section),
+                       what=", ".join(f"{k} {m[k]}, allowed {limits[k]['allowed'][0]} to {limits[k]['allowed'][1]}"
+                                      for k in new))
+            gone = [k for k in known if k not in missed]
+            if gone:
+                v.warn("W_STYLE_STALE", ctx, p, "{id} is now inside the riverside's limits for {what}; remove it from "
+                       "art/style/areas.json", id=Id(section), what=", ".join(gone))
+
     def edge_audit(self):
         """Known misses from the T-41 audit (art/edges/audit.json): '<pack>:<image>' -> problem kinds. They are
         tracked in the audit's fix plan instead of warning on every run, until their batch is fixed."""
@@ -915,7 +963,7 @@ class PaintedChecker:
         return self._edge_audit
 
     def _check_edges(self, img, ctx, ptr, rel, painting=False, kind=None):
-        """D-063: edges and shading against the square (docs/ART_STANDARDS.md section 9)."""
+        """D-063: edges and shading of props and rooms (docs/ART_STANDARDS.md section 9)."""
         code = "W_PAINTED_EDGE" if painting else "W_PROP_EDGE"
         found = edges.problems(edges.measure(img), painting=painting, kind=kind)
         known = self.edge_audit().get(f"{ctx.pack.id}:{rel}")

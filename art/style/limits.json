@@ -1,0 +1,509 @@
+{
+ "about": "target = what the riverside itself measures; allowed = outside this, stop and Matt looks",
+ "whole_painting": {
+  "line_weight": {
+   "target": [
+    45,
+    55
+   ],
+   "allowed": [
+    40,
+    100
+   ]
+  },
+  "line_count": {
+   "target": [
+    28,
+    48
+   ],
+   "allowed": [
+    20,
+    50
+   ]
+  },
+  "blurry_edges": {
+   "target": [
+    0,
+    13
+   ],
+   "allowed": [
+    0,
+    18
+   ]
+  },
+  "stray_pixels": {
+   "target": [
+    0,
+    23
+   ],
+   "allowed": [
+    0,
+    28
+   ]
+  },
+  "shades": {
+   "target": [
+    0,
+    7
+   ],
+   "allowed": [
+    0,
+    10
+   ]
+  },
+  "detail": {
+   "target": [
+    7.1,
+    9.2
+   ],
+   "allowed": [
+    7,
+    10
+   ]
+  },
+  "shadow": {
+   "target": [
+    8.6,
+    20
+   ],
+   "allowed": [
+    5,
+    20
+   ]
+  },
+  "near_black": {
+   "target": [
+    0,
+    2.1
+   ],
+   "allowed": [
+    0,
+    4
+   ]
+  }
+ },
+ "materials": {
+  "leaves": {
+   "detail": {
+    "target": [
+     7.6,
+     10.4
+    ],
+    "allowed": [
+     7,
+     12
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     3.1
+    ],
+    "allowed": [
+     0,
+     5
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     32.9
+    ],
+    "allowed": [
+     0,
+     40
+    ]
+   }
+  },
+  "trunk": {
+   "detail": {
+    "target": [
+     9.3,
+     9.9
+    ],
+    "allowed": [
+     8,
+     11
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     6.2
+    ],
+    "allowed": [
+     0,
+     8
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     23.9
+    ],
+    "allowed": [
+     0,
+     35
+    ]
+   }
+  },
+  "stone": {
+   "detail": {
+    "target": [
+     7.4,
+     9.0
+    ],
+    "allowed": [
+     6,
+     10.5
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     2.7
+    ],
+    "allowed": [
+     0,
+     4
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     27.7
+    ],
+    "allowed": [
+     0,
+     40
+    ]
+   }
+  },
+  "wall": {
+   "detail": {
+    "target": [
+     0.8,
+     8.2
+    ],
+    "allowed": [
+     0,
+     8.5
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     2.7
+    ],
+    "allowed": [
+     0,
+     4
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     24.7
+    ],
+    "allowed": [
+     0,
+     30
+    ]
+   }
+  },
+  "roof": {
+   "detail": {
+    "target": [
+     13.6,
+     13.9
+    ],
+    "allowed": [
+     9,
+     15
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     1.0
+    ],
+    "allowed": [
+     0,
+     4
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     33.0
+    ],
+    "allowed": [
+     0,
+     40
+    ]
+   }
+  },
+  "path": {
+   "detail": {
+    "target": [
+     6.1,
+     6.2
+    ],
+    "allowed": [
+     5,
+     9
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     0.0
+    ],
+    "allowed": [
+     0,
+     2
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     16.7
+    ],
+    "allowed": [
+     0,
+     30
+    ]
+   }
+  },
+  "grass": {
+   "detail": {
+    "target": [
+     4.2,
+     5.5
+    ],
+    "allowed": [
+     3.5,
+     7
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     0.0
+    ],
+    "allowed": [
+     0,
+     1
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     20.4
+    ],
+    "allowed": [
+     0,
+     30
+    ]
+   }
+  },
+  "water": {
+   "detail": {
+    "target": [
+     4.4,
+     6.2
+    ],
+    "allowed": [
+     3.5,
+     7.5
+    ]
+   },
+   "near_black": {
+    "target": [
+     0,
+     0.8
+    ],
+    "allowed": [
+     0,
+     2
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     0,
+     14.5
+    ],
+    "allowed": [
+     0,
+     20
+    ]
+   }
+  }
+ },
+ "assets": {
+  "building": {
+   "line_weight": {
+    "target": [
+     38.8,
+     54.4
+    ],
+    "allowed": [
+     29.1,
+     68.0
+    ]
+   },
+   "line_count": {
+    "target": [
+     40.0,
+     59.4
+    ],
+    "allowed": [
+     30.0,
+     74.2
+    ]
+   },
+   "blurry_edges": {
+    "target": [
+     9.0,
+     12.3
+    ],
+    "allowed": [
+     6.8,
+     15.4
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     17.2,
+     36.9
+    ],
+    "allowed": [
+     12.9,
+     46.1
+    ]
+   },
+   "shades": {
+    "target": [
+     5.0,
+     10.0
+    ],
+    "allowed": [
+     3.8,
+     12.5
+    ]
+   },
+   "detail": {
+    "target": [
+     7.8,
+     10.5
+    ],
+    "allowed": [
+     5.8,
+     13.1
+    ]
+   },
+   "shadow": {
+    "target": [
+     13.9,
+     25.6
+    ],
+    "allowed": [
+     10.4,
+     32.0
+    ]
+   },
+   "near_black": {
+    "target": [
+     1.2,
+     2.8
+    ],
+    "allowed": [
+     0,
+     3.5
+    ]
+   }
+  },
+  "tree": {
+   "line_weight": {
+    "target": [
+     55.3,
+     66.2
+    ],
+    "allowed": [
+     41.5,
+     82.8
+    ]
+   },
+   "line_count": {
+    "target": [
+     40.5,
+     64.2
+    ],
+    "allowed": [
+     30.4,
+     80.2
+    ]
+   },
+   "blurry_edges": {
+    "target": [
+     11.2,
+     14.0
+    ],
+    "allowed": [
+     8.4,
+     17.5
+    ]
+   },
+   "stray_pixels": {
+    "target": [
+     21.0,
+     28.1
+    ],
+    "allowed": [
+     15.8,
+     35.1
+    ]
+   },
+   "shades": {
+    "target": [
+     4.0,
+     6.0
+    ],
+    "allowed": [
+     3.0,
+     7.5
+    ]
+   },
+   "detail": {
+    "target": [
+     7.4,
+     9.5
+    ],
+    "allowed": [
+     5.6,
+     11.9
+    ]
+   },
+   "shadow": {
+    "target": [
+     14.9,
+     29.1
+    ],
+    "allowed": [
+     11.2,
+     36.4
+    ]
+   },
+   "near_black": {
+    "target": [
+     1.3,
+     3.5
+    ],
+    "allowed": [
+     0,
+     4.4
+    ]
+   }
+  }
+ }
+}
