@@ -8,7 +8,11 @@ village model draft 2 (approved 2026-12-18), 'road_out'.
 The dirt road leaves the welcome arch, bends downhill past the last plots and comes out at a paved two-lane highway.
 The highway is where the village stops: it runs off both sides, and feet stay on its near shoulder.
 
-Levels: arrival -5, highway -7.
+Levels: arrival -5, highway -7. Away from the road the land falls in one step, an earth and stone bank: the last house and
+the unfinished one stand above it, the tyre shop and the food stand below. The road runs down between on a ramp.
+
+Every piece of land has a use and trees stand in groves, hedges and thickets (v6, 2027-01-01): the first guide had
+single trees spread evenly over empty grass, and the painting came back looking like stickers on a lawn.
 
 Ways in and out:
   top edge     the road (x about 1002), the pasture's cart track (x about 1700)
@@ -31,8 +35,14 @@ ASPHALT, YELLOW, WHITE = (92, 92, 96), (222, 180, 70), (226, 224, 214)
 
 
 def fall(X, Y):
-    """Flat at the arrival, 2 m down to the highway, then the valley drops away behind the guard rail."""
-    return np.interp(-np.asarray(Y, float), [214, 222, 252, 270, 271.5, 290], [-5.0, -5.15, -7.0, -7.0, -7.4, -14.0])
+    """Flat at the arrival, 2 m down to the highway, then the valley drops away behind the guard rail.
+    By the road an even slope; to both sides a level terrace that ends in a bank 1.4 m high."""
+    X, D = np.asarray(X, float), -np.asarray(Y, float)
+    slope = np.interp(D, [214, 222, 252, 270, 271.5, 290], [-5.0, -5.15, -7.0, -7.0, -7.4, -14.0])
+    edge = np.where(X > 1150 / 26, 238.6, 241.6) + 0.45 * np.sin(X * 0.55) + 0.25 * np.sin(X * 1.3 + 1)
+    step = -5.1 - 1.4 * np.clip((D - edge) / 0.9, 0, 1) - 0.5 * np.clip((D - edge - 0.9) / (251 - edge), 0, 1)
+    side = np.clip(np.maximum(X - 1262 / 26, 1030 / 26 - X) / 3.0, 0, 1) * np.clip((D - 222) / 5, 0, 1) * (D < 252)
+    return slope * (1 - side) + step * side
 
 
 A = Area((656, 2848, 2000, 3680), fall, 21); S = A.S
@@ -48,8 +58,11 @@ A.way('roadside', [(1190, 3400, 2.4), (1090, 3432, 2.2), (960, 3440, 2.2)], GRAV
 A.way('forecourt', [(1210, 3420, 3.0), (1330, 3436, 3.2), (1480, 3440, 3.2)], GRAVEL)
 A.set_ditch([(590, 2866), (720, 2868), (840, 2880), (912, 2920), (944, 3000), (985, 3090), (1052, 3172), (1104, 3270), (1112, 3360), (1108, 3404)], 1.2)
 # ------------------------------------------------------------------ plots
-A.pad(1488, 3080, 1622, 3192, A.at(1560, 3170)[2]); A.pad(752, 3140, 930, 3250, A.at(840, 3215)[2], (172, 156, 128)); A.pad(1318, 3330, 1530, 3420, A.at(1420, 3404)[2], GRAVEL)
+A.pad(1446, 3080, 1640, 3196, A.at(1560, 3170)[2]); A.pad(752, 3140, 930, 3250, A.at(840, 3215)[2], (172, 156, 128)); A.pad(1318, 3330, 1530, 3420, A.at(1420, 3404)[2], GRAVEL)
 A.field(676, 2976, 868, 3080, kind='beans', name='beans', slant=0.03)
+A.field(1772, 3098, 1936, 3176, kind='squash', name='squash')
+A.way('mud', [(1846, 2922, 2.4), (1890, 2930, 3.0), (1926, 2926, 2.0)], (126, 100, 72))        # where the animals drink
+A.way('shrine', [(1180, 3196, 1.2), (1240, 3184, 2.0), (1330, 3160, 3.0)], COL['yard']); A.way('stand_yard', [(760, 3428, 2.4), (960, 3428, 2.4)], COL['yard'])
 A.terrain()
 A.bridge(888, 2918, 960, 2968, col=CONC, name='slab bridge'); A.bridge(1066, 3180, 1128, 3240, col=PLANK, name='plank bridge')
 A.plant()
@@ -69,7 +82,7 @@ for x in np.arange(650, 2030, 52):                                          # gu
     S.box((120, 124, 126), x / 26 - 0.06, x / 26 + 0.06, HY - 4.6, HY - 4.5, -7.6, -6.3)
 S.box((196, 200, 200), 600 / 26, 2060 / 26, HY - 4.45, HY - 4.38, -6.65, -6.3)
 for x in np.arange(640, 2040, 46):                                          # tree tops in the valley
-    X, Y, h, _ = A.at(x + A.rng.uniform(-10, 10), 3688 + A.rng.uniform(-6, 10)); S.sphere(COL['leaf'] if A.rng.random() < 0.6 else COL['leaf2'], (X, Y, h + 0.2), A.rng.uniform(0.8, 1.15))
+    X, Y, h, _ = A.at(x + A.rng.uniform(-10, 10), 3676 + A.rng.uniform(-22, 14)); S.sphere(COL['leaf'] if A.rng.random() < 0.6 else COL['leaf2'], (X, Y, h + 0.2), A.rng.uniform(0.9, 1.9))
 for y0, y1 in ((3404, 3452),):                                              # culvert that takes the ditch under the shoulder
     X, Y, h, _ = A.at(1108, y0); S.box(CONC, X - 1.1, X + 1.1, Y - 0.5, Y + 0.1, h - 1, h + 0.35); S.box((40, 40, 44), X - 0.5, X + 0.5, Y + 0.09, Y + 0.13, h - 0.9, h - 0.1)
     A.block('culvert', X - 1.1, X + 1.1, Y - 0.5, Y + 0.1, h, h + 0.35)
@@ -127,15 +140,41 @@ S.box((40, 110, 84), X - 1.3, X + 1.3, Y - 0.1, Y - 0.05, h + 1.8, h + 2.9); A.b
 A.wall([(1361, 2840), (1361, 2992), (1500, 3000), (1676, 3006)]); A.wall([(1744, 3006), (1860, 3000), (1981, 2990)]); A.wall([(1981, 2840), (1981, 2990)])
 for x in (1676, 1744):
     X, Y, h, _ = A.at(x, 3006); S.box(COL['wood'], X - 0.14, X + 0.14, Y - 0.14, Y + 0.14, h - 0.3, h + 1.5)
-for x, y, r in [(1130, 2904, 1.4), (1240, 2944, 1.5), (1300, 2880, 1.3), (1160, 3020, 1.4), (1290, 3010, 1.4), (1850, 2920, 1.5), 
-                (1790, 3150, 1.9), (1900, 3090, 1.7), (1960, 3260, 1.9), (1840, 3350, 1.7), (700, 3300, 1.9), (980, 3340, 1.4), (1650, 3340, 1.6), (1270, 3352, 1.4)]:
+
+
+def bush(x, y, r, col=None):
+    X, Y, h, _ = A.at(x, y); S.sphere(col or (COL['leaf'] if A.rng.random() < 0.5 else COL['leaf2']), (X, Y, h + r * 0.35), r, 0.8, 5)
+    A.block('bush', X - r * 0.8, X + r * 0.8, Y - 0.3, Y + 0.3, h, h + 0.4)
+
+
+def hedge(pts, r=0.6, step=20):
+    """Bushes run into each other along screen points, uneven in size."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(1, int(np.hypot(x1 - x0, y1 - y0) / step))
+        for k in range(n):
+            bush(x0 + (x1 - x0) * k / n + A.rng.uniform(-5, 5), y0 + (y1 - y0) * k / n + A.rng.uniform(-4, 4), r * A.rng.uniform(0.65, 1.25))
+
+
+# the orange grove comes down from the arrival; no crown may cross the top edge, the arrival's art ends there
+for x, y in [(1106, 2962), (1168, 2956), (1232, 2964), (1300, 2958), (1134, 3004), (1198, 3000), (1264, 3008), (1326, 3002), (1126, 3050), (1190, 3046),
+             (1256, 3054), (1156, 3094)]:
+    A.tree(x, y, A.rng.uniform(1.15, 1.4), 1.4)
+for x, y in [(1712, 3306), (1772, 3298), (1832, 3308), (1890, 3296), (1682, 3348), (1742, 3350), (1802, 3346), (1862, 3354), (1716, 3392), (1778, 3390), (1838, 3396), (1900, 3388)]:
+    A.tree(x, y, A.rng.uniform(1.0, 1.3), 1.0)                                # lime plot below the bank
+for x, y, r in [(1982, 3060, 2.0), (1960, 3118, 1.6), (1990, 3170, 2.1), (1956, 3226, 1.8), (1992, 3290, 2.0), (1966, 3350, 1.7), (1990, 3410, 1.9),     # thicket closing the right edge
+                (1400, 2980, 1.4), (1446, 2984, 1.2), (1944, 2978, 1.3),                     # shade for the animals
+                (672, 3120, 2.0), (690, 3176, 2.3), (664, 3232, 1.9), (676, 3300, 2.0), (716, 3318, 1.6), (664, 3372, 1.7),     # thicket on the left edge
+                (946, 3160, 1.2), (976, 3338, 1.4), (1020, 3356, 1.2),                                         # by the ditch
+                (1268, 3340, 1.7), (1290, 3296, 1.4), (1572, 3326, 1.7), (1610, 3300, 1.5)]:  # house yard, both sides of the tyre shop
     A.tree(x, y, r, 1.8)
-A.tree(1400, 3140, 2.6, 2.6, (124, 150, 62), 'big_tree'); A.tree(690, 3180, 2.2, 2.8)
-for x0, x1, y in [(1560, 1960, 3410), (680, 780, 3380)]:                    # agave hedges
+A.tree(1338, 3136, 2.7, 2.6, (124, 150, 62), 'big_tree')
+hedge([(1570, 3244), (1650, 3248)]); hedge([(1800, 3240), (1940, 3246)], 0.5); hedge([(1250, 3246), (1310, 3250)], 0.5); hedge([(724, 3290), (770, 3288)], 0.5); hedge([(930, 3292), (976, 3294)], 0.5)   # top of the bank
+hedge([(1940, 3080), (1946, 3200), (1936, 3400)], 0.7); hedge([(668, 3100), (664, 3400)], 0.7, 26)
+hedge([(892, 2990), (928, 3076), (980, 3160)], 0.4, 24); hedge([(1370, 2880), (1374, 2984), (1480, 2990)], 0.45, 26); hedge([(1776, 3068), (1930, 3062)], 0.4)
+A.fence([(1758, 3082), (1758, 3196), (1930, 3196)]); A.fence([(1480, 3196), (1480, 3206)]); A.fence([(1660, 3424), (1940, 3424)])
+for x0, x1, y in [(1670, 1940, 3434), (700, 770, 3392)]:                    # agave hedges
     for x in np.arange(x0, x1, 30):
         X, Y, h, _ = A.at(x, y)
-        if x0 > 1000 and 1628 < x < 1680:
-            continue
         for k in range(7):
             a = k * 0.9; S.add((70, 128, 124), [(X - 0.1 * np.sin(a), Y + 0.1 * np.cos(a), h), (X + 0.1 * np.sin(a), Y - 0.1 * np.cos(a), h), (X + 0.5 * np.cos(a), Y + 0.5 * np.sin(a), h + 0.75)], [[0, 1, 2]])
         A.block('agave', X - 0.4, X + 0.4, Y - 0.2, Y + 0.2, h, h + 0.5)
@@ -150,8 +189,8 @@ A.goal('tyre shop door', 1358, 3408); A.goal('food stand', 850, 3426); A.goal('h
 A.goal('highway shoulder, west', 700, 3468); A.goal('highway shoulder, east', 1950, 3468)
 for x, y, t, st in [(1002, 2866, '^ the welcome arch', 'link'), (1700, 2866, '^ pasture', 'link'), (730, 2892, '<- ditch path, maize fields', 'link'), (1330, 3586, 'PAVED HIGHWAY: the edge of the area, nobody crosses', 'big'),
                     (1430, 3280, 'TYRE SHOP', 'big'), (850, 3322, 'food stand', ''), (840, 3110, 'house still being built', ''), (1560, 3048, 'sideways house', ''), (1240, 3088, 'roadside chapel', ''),
-                    (1400, 3036, 'big shade tree', ''), (1040, 3360, 'blank road sign', ''), (1110, 3250, 'planks', ''), (925, 2976, 'slab', ''), (780, 3040, 'beans', ''), (980, 3060, 'ditch', ''),
-                    (1840, 3410, 'agave hedge', ''), (1340, 3660, 'guard rail, valley falls away', ''), (1710, 3020, 'pasture gate', '')]:
+                    (1338, 3030, 'big shade tree', ''), (1040, 3360, 'blank road sign', ''), (1110, 3250, 'planks', ''), (925, 2976, 'slab', ''), (780, 3040, 'beans', ''), (980, 3060, 'ditch', ''),
+                    (1800, 3446, 'fence and agaves', ''), (1800, 3340, 'lime plot', ''), (1216, 2950, 'orange grove', ''), (1854, 3132, 'squash', ''), (1700, 3268, 'earth and stone bank', ''), (860, 3306, 'earth and stone bank', ''), (1886, 2940, 'mud', ''), (1340, 3660, 'guard rail, valley falls away', ''), (1710, 3020, 'pasture gate', '')]:
     A.label(x, y, t, st)
 A.finish(OUT, 'road_south', float(ARGS.get('scale', 2)), int(ARGS.get('samples', 20)))
 print('done')
