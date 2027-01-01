@@ -1449,7 +1449,7 @@ func on_ground(p: Vector2) -> bool:
 
 
 ## The nearest place feet may stand: on open ground, pushed sideways out of any solid. Out of the
-## nearest side that does not lead into another solid, so stacked solids (a counter drawn in steps)
+## nearest side that is open ground and not inside another solid, so stacked solids (a counter drawn in steps)
 ## hold as one and nobody slips along the line where two of them touch.
 func keep_out(p: Vector2) -> Vector2:
 	if not on_ground(p):
@@ -1468,7 +1468,7 @@ func _push_out(p: Vector2, r: Rect2) -> Vector2:
 	for q in ways:
 		if p.distance_squared_to(q) < p.distance_squared_to(near):
 			near = q
-		if p.distance_squared_to(q) < p.distance_squared_to(best) and not _touches_solid(q):
+		if p.distance_squared_to(q) < p.distance_squared_to(best) and on_ground(q) and not _touches_solid(q):
 			best = q
 	return best if best != Vector2.INF else near
 

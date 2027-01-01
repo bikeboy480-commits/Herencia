@@ -96,10 +96,11 @@ def test_roof_and_water_colours():
     assert checks(section(ground, paint=[((80, 60, 140, 110), ROOF)], tags=["interior"])) == []
 
 
-def test_solid_pushing_into_another():
-    solids = [{"x": 100, "y": 82, "w": 60, "h": 30}, {"x": 100, "y": 80, "w": 60, "h": 2}]
-    assert "solid_push" in checks(section([rect(0, 0, 199, 159)], solids=solids))
-    assert "solid_push" not in checks(section([rect(0, 0, 199, 159)], solids=solids[:1]))
+def test_touching_solids_hold_as_one():
+    # a counter drawn in steps (the grocery): nobody slips along the line where two solids touch
+    solids = [{"x": 90, "y": 0, "w": 30, "h": 80}, {"x": 95, "y": 80, "w": 30, "h": 80}]
+    got = checks(section([rect(0, 0, 199, 159)], solids=solids))
+    assert "island" in got and "solid_push" not in got
 
 
 def test_out_of_sight_is_not_a_warning():
