@@ -630,6 +630,9 @@
     {
      "id": "espera_camion",
      "sprite": "vgb.spr.abuela_0",
+     "character": "vgb.chr.town_espera_camion",
+     "dialogue": "vgb.dlg.town_espera_camion",
+     "greet": "vgb.str.town_espera_camion_greet",
      "speed": 22,
      "start": [
       850,
@@ -941,6 +944,9 @@
     {
      "id": "naranjera",
      "sprite": "vgb.spr.mujer_4",
+     "character": "vgb.chr.town_naranjera",
+     "dialogue": "vgb.dlg.town_naranjera",
+     "greet": "vgb.str.town_naranjera_greet",
      "speed": 26,
      "start": [
       520,

@@ -1,0 +1,24 @@
+{
+  "kind": "characters",
+  "schema_version": "0.1",
+  "characters": [
+    {
+      "id": "vgb.chr.town_espera_camion",
+      "name": "vgb.str.town_espera_camion_name",
+      "sprite": "vgb.spr.abuela_0",
+      "tags": [
+        "town_practice",
+        "test_only"
+      ]
+    },
+    {
+      "id": "vgb.chr.town_naranjera",
+      "name": "vgb.str.town_naranjera_name",
+      "sprite": "vgb.spr.mujer_4",
+      "tags": [
+        "town_practice",
+        "test_only"
+      ]
+    }
+  ]
+}

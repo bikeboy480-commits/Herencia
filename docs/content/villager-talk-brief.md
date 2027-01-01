@@ -65,7 +65,7 @@ Then connect the person by adding three fields to their existing entry in the se
 "greet": "vgb.str.town_espera_camion_greet",
 ```
 
-Reuse intents that exist before adding any: `pdp.int.greet`, `thanks`, `refuse`, `affirm`, `repeat`, `ask_price`, and the shop, café and grocery ones. Two intents may not share a wording (`E_AMBIGUOUS_FORMULATION`). Accept short beginner answers ("dos", "con chile") as well as full sentences.
+Reuse intents that exist before adding any: `pdp.int.greet`, `thanks`, `refuse`, `affirm`, `repeat`, `ask_price`, and the shop, café and grocery ones. Two intents may not share a wording (`E_AMBIGUOUS_FORMULATION`). Accept short beginner answers ("dos", "con chile") as well as full sentences. Learned from PR 220: whatever a villager offers in a question or a repeat line ("¿es de aquí o viene de otro lugar?") must be accepted as an answer, with and without "sí" or "no" in front. For each input, write down ten things a beginner would really say and check that they match. The matcher needs near exact wording. When an answer already belongs to a shop intent ("una, por favor"), accept that intent too.
 
 ## Order
 
