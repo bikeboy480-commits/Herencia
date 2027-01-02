@@ -23,6 +23,8 @@ This repository holds the engine, schemas, validator, sandbox content and techni
 - [COLLABORATION.md](COLLABORATION.md): roles, workflow and spoiler rules
 - [docs/team-roles.md](docs/team-roles.md): authoritative specialist charter (plot, world, curriculum, critique, art, dialogue and encounters, Headquarters, technical) and production gates
 - [CHANGELOG.md](CHANGELOG.md): notable changes
+- [DEVNOTES.md](DEVNOTES.md): what changed and why, in plain words
+- [LESSONS.md](LESSONS.md): mistakes, wins and how systems work, with an index
 - [docs/content-authoring-spec.md](docs/content-authoring-spec.md): Content Authoring Specification v0.1 (start here to author content)
 - [docs/storyboard-vocabulary.md](docs/storyboard-vocabulary.md): engine terms and the per-beat record for storyboards (HQ-09)
 - [docs/pack-format.md](docs/pack-format.md): content pack layout and manifest
