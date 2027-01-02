@@ -685,6 +685,11 @@
      "id": "from_fields",
      "at": [18, 120],
      "facing": "right"
+    },
+    {
+     "id": "from_road_south",
+     "at": [346, 358],
+     "facing": "up"
     }
    ],
    "exits": [
@@ -698,6 +703,17 @@
      },
      "to": "vgb.screen.maize_fields_01",
      "spawn": "from_arrival_low"
+    },
+    {
+     "id": "to_road_south",
+     "rect": {
+      "x": 260,
+      "y": 378,
+      "w": 396,
+      "h": 6
+     },
+     "to": "vgb.screen.road_south_01",
+     "spawn": "from_arrival"
     }
    ]
   },
@@ -820,6 +836,26 @@
      [659, 383],
      [56, 383]
     ]
+   ],
+   "spawns": [
+    {
+     "id": "from_road_south",
+     "at": [382, 358],
+     "facing": "up"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_road_south",
+     "rect": {
+      "x": 56,
+      "y": 378,
+      "w": 602,
+      "h": 6
+     },
+     "to": "vgb.screen.road_south_01",
+     "spawn": "from_pasture"
+    }
    ]
   }
  ]

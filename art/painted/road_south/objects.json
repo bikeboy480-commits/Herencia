@@ -1,0 +1,446 @@
+{
+ "pasture_walls_01_00": {
+  "id": 1,
+  "base": 41
+ },
+ "trough_1": {
+  "id": 2,
+  "base": 43
+ },
+ "trough_2": {
+  "id": 3,
+  "base": 62
+ },
+ "trough_3": {
+  "id": 4,
+  "base": 77
+ },
+ "pasture_walls_02_00": {
+  "id": 5,
+  "base": 77
+ },
+ "trough_4": {
+  "id": 6,
+  "base": 82
+ },
+ "thorn_09": {
+  "id": 7,
+  "base": 87
+ },
+ "thorn_08": {
+  "id": 8,
+  "base": 89
+ },
+ "pasture_walls_05_00": {
+  "id": 9,
+  "base": 104
+ },
+ "orange_01": {
+  "id": 10,
+  "base": 108
+ },
+ "trough_5": {
+  "id": 11,
+  "base": 109
+ },
+ "ash_07": {
+  "id": 12,
+  "base": 116
+ },
+ "orange_03": {
+  "id": 13,
+  "base": 123
+ },
+ "orange_02": {
+  "id": 14,
+  "base": 144
+ },
+ "pasture_walls_15_00": {
+  "id": 15,
+  "base": 145
+ },
+ "orange_00": {
+  "id": 16,
+  "base": 147
+ },
+ "pasture_walls_07_03": {
+  "id": 17,
+  "base": 147
+ },
+ "pasture_walls_09_00": {
+  "id": 18,
+  "base": 148
+ },
+ "pasture_walls_09_02": {
+  "id": 19,
+  "base": 148
+ },
+ "pasture_walls_07_02": {
+  "id": 20,
+  "base": 149
+ },
+ "pasture_walls_09_01": {
+  "id": 21,
+  "base": 151
+ },
+ "pasture_walls_07_01": {
+  "id": 22,
+  "base": 152
+ },
+ "pasture_walls_09_03": {
+  "id": 23,
+  "base": 154
+ },
+ "pasture_walls_07_00": {
+  "id": 24,
+  "base": 156
+ },
+ "pasture_walls_09_04": {
+  "id": 25,
+  "base": 156
+ },
+ "fences_02_00": {
+  "id": 26,
+  "base": 182
+ },
+ "fences_01_00": {
+  "id": 27,
+  "base": 183
+ },
+ "mango_17": {
+  "id": 28,
+  "base": 202
+ },
+ "orange_04": {
+  "id": 29,
+  "base": 211
+ },
+ "avocado_11": {
+  "id": 30,
+  "base": 222
+ },
+ "odds_1": {
+  "id": 31,
+  "base": 225
+ },
+ "fences_06_00": {
+  "id": 32,
+  "base": 233
+ },
+ "orange_05": {
+  "id": 33,
+  "base": 244
+ },
+ "fences_07_00": {
+  "id": 34,
+  "base": 246
+ },
+ "avocado_18": {
+  "id": 35,
+  "base": 313
+ },
+ "oak_06": {
+  "id": 36,
+  "base": 319
+ },
+ "chapel": {
+  "id": 37,
+  "base": 319
+ },
+ "last_house": {
+  "id": 38,
+  "base": 320
+ },
+ "last_house_thing_10": {
+  "id": 39,
+  "base": 324
+ },
+ "last_house_thing_11": {
+  "id": 40,
+  "base": 324
+ },
+ "last_house_thing_09": {
+  "id": 41,
+  "base": 326
+ },
+ "fences_21_00": {
+  "id": 42,
+  "base": 326
+ },
+ "fences_22_00": {
+  "id": 43,
+  "base": 326
+ },
+ "mango_10": {
+  "id": 44,
+  "base": 330
+ },
+ "fences_14_00": {
+  "id": 45,
+  "base": 331
+ },
+ "fences_11_00": {
+  "id": 46,
+  "base": 332
+ },
+ "fences_16_01": {
+  "id": 47,
+  "base": 335
+ },
+ "fences_26_00": {
+  "id": 48,
+  "base": 336
+ },
+ "willow": {
+  "id": 49,
+  "base": 343
+ },
+ "fences_10_00": {
+  "id": 50,
+  "base": 343
+ },
+ "fences_12_00": {
+  "id": 51,
+  "base": 343
+ },
+ "fences_03_00": {
+  "id": 52,
+  "base": 344
+ },
+ "fences_16_00": {
+  "id": 53,
+  "base": 344
+ },
+ "fences_10_01": {
+  "id": 54,
+  "base": 345
+ },
+ "fences_15_00": {
+  "id": 55,
+  "base": 345
+ },
+ "fences_13_00": {
+  "id": 56,
+  "base": 347
+ },
+ "unfinished": {
+  "id": 57,
+  "base": 364
+ },
+ "trough_6": {
+  "id": 58,
+  "base": 366
+ },
+ "unfinished_thing_10": {
+  "id": 59,
+  "base": 368
+ },
+ "unfinished_thing_09": {
+  "id": 60,
+  "base": 378
+ },
+ "odds_2": {
+  "id": 61,
+  "base": 411
+ },
+ "coral_19": {
+  "id": 62,
+  "base": 430
+ },
+ "pasture_walls_22_00": {
+  "id": 63,
+  "base": 433
+ },
+ "pasture_walls_17_00": {
+  "id": 64,
+  "base": 440
+ },
+ "pasture_walls_24_00": {
+  "id": 65,
+  "base": 443
+ },
+ "pasture_walls_17_01": {
+  "id": 66,
+  "base": 444
+ },
+ "pasture_walls_17_02": {
+  "id": 67,
+  "base": 444
+ },
+ "pasture_walls_30_00": {
+  "id": 68,
+  "base": 444
+ },
+ "pasture_walls_29_00": {
+  "id": 69,
+  "base": 446
+ },
+ "pasture_walls_20_00": {
+  "id": 70,
+  "base": 455
+ },
+ "pasture_walls_20_01": {
+  "id": 71,
+  "base": 457
+ },
+ "pasture_walls_37_00": {
+  "id": 72,
+  "base": 457
+ },
+ "pasture_walls_28_00": {
+  "id": 73,
+  "base": 458
+ },
+ "mango_15": {
+  "id": 74,
+  "base": 459
+ },
+ "mango_12": {
+  "id": 75,
+  "base": 460
+ },
+ "pasture_walls_25_00": {
+  "id": 76,
+  "base": 461
+ },
+ "lime_27": {
+  "id": 77,
+  "base": 471
+ },
+ "ash_21": {
+  "id": 78,
+  "base": 475
+ },
+ "lime_24": {
+  "id": 79,
+  "base": 475
+ },
+ "mango_16": {
+  "id": 80,
+  "base": 490
+ },
+ "guava_13": {
+  "id": 81,
+  "base": 502
+ },
+ "avocado_14": {
+  "id": 82,
+  "base": 502
+ },
+ "banana_1": {
+  "id": 83,
+  "base": 505
+ },
+ "lime_22": {
+  "id": 84,
+  "base": 514
+ },
+ "lime_25": {
+  "id": 85,
+  "base": 519
+ },
+ "banana_0": {
+  "id": 86,
+  "base": 530
+ },
+ "tyre_shop": {
+  "id": 87,
+  "base": 549
+ },
+ "lime_26": {
+  "id": 88,
+  "base": 551
+ },
+ "lime_23": {
+  "id": 89,
+  "base": 554
+ },
+ "fences_38_00": {
+  "id": 90,
+  "base": 559
+ },
+ "food_stand": {
+  "id": 91,
+  "base": 560
+ },
+ "tyre_shop_thing_06": {
+  "id": 92,
+  "base": 561
+ },
+ "tyre_shop_thing_07": {
+  "id": 93,
+  "base": 561
+ },
+ "road_sign_1": {
+  "id": 94,
+  "base": 566
+ },
+ "tyre_shop_thing_08": {
+  "id": 95,
+  "base": 567
+ },
+ "tyre_shop_thing_01": {
+  "id": 96,
+  "base": 568
+ },
+ "tyre_shop_thing_02": {
+  "id": 97,
+  "base": 568
+ },
+ "fences_29_00": {
+  "id": 98,
+  "base": 568
+ },
+ "food_stand_thing_05": {
+  "id": 99,
+  "base": 569
+ },
+ "food_stand_thing_06": {
+  "id": 100,
+  "base": 569
+ },
+ "avocado_20": {
+  "id": 101,
+  "base": 573
+ },
+ "fences_29_01": {
+  "id": 102,
+  "base": 576
+ },
+ "food_stand_thing_10": {
+  "id": 103,
+  "base": 577
+ },
+ "fences_27_00": {
+  "id": 104,
+  "base": 577
+ },
+ "fences_27_01": {
+  "id": 105,
+  "base": 577
+ },
+ "fences_30_00": {
+  "id": 106,
+  "base": 577
+ },
+ "fences_31_00": {
+  "id": 107,
+  "base": 577
+ },
+ "food_stand_thing_11": {
+  "id": 108,
+  "base": 578
+ },
+ "fences_28_00": {
+  "id": 109,
+  "base": 578
+ },
+ "food_stand_thing_07": {
+  "id": 110,
+  "base": 580
+ },
+ "food_stand_thing_12": {
+  "id": 111,
+  "base": 588
+ }
+}

@@ -196,6 +196,14 @@
    ],
    "batch": "coffee edge chat-v1 (2026-12-24): Chat's painterly ground, same as the cemetery; revisit with the B7 fix"
   },
+  "village_greybox:assets/painted/road_south/ground.png": {
+   "miss": [
+    "shades",
+    "soft",
+    "speckle"
+   ],
+   "batch": "road south (2027-01-02): Chat's painterly ground, same as the maize fields; passes the riverside style limits; revisit with the B7 fix"
+  },
   "village_greybox:assets/painted/maize_fields/ground.png": {
    "miss": [
     "shades",
