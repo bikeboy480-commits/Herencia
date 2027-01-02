@@ -1,0 +1,12 @@
+{
+ "about": "Night light sources, section pixels (docs/night-light-standard.md). The house has its two windows lit, the tyre shop its open bay and a bulb over the door, the food stand a bulb under its roof that lights the counter, the chapel its candles. The street lamps come from LAMPS in build_road_south.py. The unfinished house stays dark. No source, no light.",
+ "sources": [
+  {"id": "casa_w", "kind": "window", "rect": [861, 258, 886, 285], "panes": [2, 3]},
+  {"id": "casa_e", "kind": "window", "rect": [921, 258, 946, 285], "panes": [2, 3]},
+  {"id": "llantera_bay", "kind": "shop", "rect": [736, 500, 840, 546], "floor": 550},
+  {"id": "llantera_door", "kind": "bulb", "at": [702, 472]},
+  {"id": "stand_counter", "kind": "shop", "rect": [124, 502, 263, 549], "floor": 556},
+  {"id": "stand", "kind": "bulb", "at": [212, 498]},
+  {"id": "chapel", "kind": "candles", "flames": [[577, 294], [581, 293], [585, 291], [590, 294]]}
+ ]
+}

@@ -335,6 +335,11 @@
      "section": "vgb.section.maize_fields",
      "image": "village_greybox:assets/painted/maize_fields/ground.png",
      "box": [1140, 150, 140, 60]
+    },
+    {
+     "section": "vgb.section.road_south",
+     "image": "village_greybox:assets/painted/road_south/ground.png",
+     "box": [1120, 205, 120, 30]
     }
    ]
   }

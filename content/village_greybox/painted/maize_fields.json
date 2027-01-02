@@ -187,14 +187,6 @@
     {
      "image": "assets/painted/maize_fields/lamp_planks.png",
      "base_y": 726
-    },
-    {
-     "image": "assets/painted/maize_fields/path_works_1.png",
-     "base_y": 800
-    },
-    {
-     "image": "assets/painted/maize_fields/path_works_2.png",
-     "base_y": 802
     }
    ],
    "ground": [
@@ -824,8 +816,8 @@
     ],
     [
      [356, 780],
-     [1208, 780],
-     [1208, 804],
+     [1312, 780],
+     [1312, 804],
      [356, 804]
     ]
    ],
@@ -848,6 +840,11 @@
     {
      "id": "from_arrival_low",
      "at": [1292, 472],
+     "facing": "left"
+    },
+    {
+     "id": "from_road_south",
+     "at": [1292, 792],
      "facing": "left"
     }
    ],
@@ -883,6 +880,17 @@
       "h": 16
      },
      "to": "vgb.screen.arrival_03",
+     "spawn": "from_fields"
+    },
+    {
+     "id": "to_road_south",
+     "rect": {
+      "x": 1306,
+      "y": 781,
+      "w": 6,
+      "h": 22
+     },
+     "to": "vgb.screen.road_south_01",
      "spawn": "from_fields"
     }
    ],
